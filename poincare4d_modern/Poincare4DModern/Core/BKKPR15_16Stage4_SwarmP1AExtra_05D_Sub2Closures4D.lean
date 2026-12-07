@@ -77,17 +77,31 @@ private lemma extra05_filled_disc_union_closed
       {p : ClosedD2 × ClosedD2 |
         (F.label a, p.1, F.offset a) ≠ (F.label b, p.2, F.offset b) ∧
         (F.cap a).disc.core p.1 = (F.cap b).disc.core p.2} → C(ClosedD2, M))
-    (hD_bdry : ∀ a b p (z : BoundaryS1),
+    (hD_bdry : ∀ (a b : F.Idx)
+      (p : {p : ClosedD2 × ClosedD2 |
+        (F.label a, p.1, F.offset a) ≠ (F.label b, p.2, F.offset b) ∧
+        (F.cap a).disc.core p.1 = (F.cap b).disc.core p.2}) (z : BoundaryS1),
       D_ab a b p (boundaryS1ToD2 z) =
         whitneySegLoop (F.cap a).disc.core (F.cap b).disc.core
           p.1.1 ((pair a b).inv p).1.1 p.1.2 ((pair a b).inv p).1.2
           ((pair a b).hit p) ((pair a b).hit ((pair a b).inv p)) z)
-    (hD_disj : ∀ a b p, Disjoint (Set.range (D_ab a b p)) Z_tgt)
-    (hD_small : ∀ a b p, HasControlDiameter r η_D (Set.range (D_ab a b p))) :
+    (hD_disj : ∀ (a b : F.Idx)
+      (p : {p : ClosedD2 × ClosedD2 |
+        (F.label a, p.1, F.offset a) ≠ (F.label b, p.2, F.offset b) ∧
+        (F.cap a).disc.core p.1 = (F.cap b).disc.core p.2}),
+      Disjoint (Set.range (D_ab a b p)) Z_tgt)
+    (hD_small : ∀ (a b : F.Idx)
+      (p : {p : ClosedD2 × ClosedD2 |
+        (F.label a, p.1, F.offset a) ≠ (F.label b, p.2, F.offset b) ∧
+        (F.cap a).disc.core p.1 = (F.cap b).disc.core p.2}),
+      HasControlDiameter r η_D (Set.range (D_ab a b p))) :
     ∃ Z_fill : Set M,
       IsClosed Z_fill ∧
       Disjoint Z_fill Z_tgt ∧
-      (∀ a b p,
+      (∀ (a b : F.Idx)
+        (p : {p : ClosedD2 × ClosedD2 |
+          (F.label a, p.1, F.offset a) ≠ (F.label b, p.2, F.offset b) ∧
+          (F.cap a).disc.core p.1 = (F.cap b).disc.core p.2}),
         ∃ D : C(ClosedD2, M),
           (∀ z : BoundaryS1, D (boundaryS1ToD2 z) =
             whitneySegLoop (F.cap a).disc.core (F.cap b).disc.core
@@ -170,6 +184,7 @@ private lemma extra05_filled_disc_union_closed
     mem_iUnion.mpr ⟨⟨a, rfl⟩,
       mem_iUnion.mpr ⟨⟨b, ⟨p.1, p.2⟩⟩, mem_iUnion.mpr ⟨p, hx⟩⟩⟩⟩
 
+omit [MetricSpace M] [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
 /-- Two-set overlapping `HasControlDiameter` step via `chainControlRadius _ 3`. -/
 private lemma extra05_union_small_of_chain3
     {η_out : ControlRadius} {A B : Set M}
@@ -192,14 +207,14 @@ private lemma extra05_union_small_of_chain3
   have hbd := chainControlRadius_step_bound η_out (N := 3) (by omega) (by omega) p hstep
   have hlt := chainControlRadius_mul_lt η_out (N := 3) (by omega) (p 0)
   have hpos := (chainControlRadius η_out 3 (by omega)).pos (p 0)
-  change dist (p 0) (p ⟨2, by omega⟩) < η_out (p 0)
+  change dist (p 0) (p 2) < η_out (p 0)
   push_cast at hbd hlt
   linarith
 
-/-- Every point on `closedD2Seg u v t` (`u, v` strictly inside `ball 0 (1/2)`) satisfies `‖·‖ < 1/2`. -/
+/-- Every point on `closedD2Seg u v t ht0 ht1` (`u, v` strictly inside `ball 0 (1/2)`) satisfies `‖·‖ < 1/2`. -/
 private lemma extra05_norm_closedD2Seg_lt_half {u v : ClosedD2}
     (hu : ‖(u : Euc 2)‖ < 1 / 2) (hv : ‖(v : Euc 2)‖ < 1 / 2) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    ‖((closedD2Seg u v t : ClosedD2) : Euc 2)‖ < 1 / 2 := by
+    ‖((closedD2Seg u v t ht0 ht1 : ClosedD2) : Euc 2)‖ < 1 / 2 := by
   change ‖(1 - t) • (u : Euc 2) + t • (v : Euc 2)‖ < 1 / 2
   calc ‖(1 - t) • (u : Euc 2) + t • (v : Euc 2)‖
       ≤ ‖(1 - t) • (u : Euc 2)‖ + ‖t • (v : Euc 2)‖ := norm_add_le _ _
@@ -211,6 +226,30 @@ private lemma extra05_norm_closedD2Seg_lt_half {u v : ClosedD2}
         · have htpos : 0 < t := lt_of_le_of_ne ht0 (Ne.symm htz)
           nlinarith
     _ = 1 / 2 := by ring
+
+omit [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
+/-- Generic `whitneySegLoop` avoidance for any set `Z` avoided on `{‖u‖ < 1/2}` by both `f` and `g`. -/
+private lemma extra05_whitneySegLoop_inner_disj
+    {Z : Set M} {f g : C(ClosedD2, M)} {u₁ u₂ v₁ v₂ : ClosedD2}
+    (h1 : f u₁ = g v₁) (h2 : f u₂ = g v₂)
+    (hu₁ : ‖(u₁ : Euc 2)‖ < 1 / 2) (hu₂ : ‖(u₂ : Euc 2)‖ < 1 / 2)
+    (hv₁ : ‖(v₁ : Euc 2)‖ < 1 / 2) (hv₂ : ‖(v₂ : Euc 2)‖ < 1 / 2)
+    (hf : ∀ u : ClosedD2, ‖(u : Euc 2)‖ < 1 / 2 → f u ∉ Z)
+    (hg : ∀ v : ClosedD2, ‖(v : Euc 2)‖ < 1 / 2 → g v ∉ Z) :
+    Disjoint (Set.range (whitneySegLoop f g u₁ u₂ v₁ v₂ h1 h2)) Z := by
+  rw [Set.disjoint_left]
+  rintro _ ⟨z, rfl⟩ hzS
+  have hzx : |(z : Euc 2) 0| ≤ 1 := by
+    have h1n : ‖(z : Euc 2)‖ = 1 := mem_sphere_zero_iff_norm.mp z.2
+    have h2n : |(z : Euc 2) 0| ≤ ‖(z : Euc 2)‖ := by
+      simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (z : Euc 2) 0
+    linarith
+  have ht0 : 0 ≤ (1 - (z : Euc 2) 0) / 2 := by linarith [(abs_le.mp hzx).2]
+  have ht1 : (1 - (z : Euc 2) 0) / 2 ≤ 1 := by linarith [(abs_le.mp hzx).1]
+  simp only [whitneySegLoop, ContinuousMap.coe_mk] at hzS
+  split_ifs at hzS
+  · exact hf _ (extra05_norm_closedD2Seg_lt_half hu₁ hu₂ ht0 ht1) hzS
+  · exact hg _ (extra05_norm_closedD2Seg_lt_half hv₁ hv₂ ht0 ht1) hzS
 
 end SharedHelpers
 
@@ -238,12 +277,14 @@ lemma extra05_canonicalCapB_inner_clear_neckSlab
       rcases swarmBlendNeckShifted_core_mem_body_or_puncture (1 / 16) hw with hB | ⟨p, hp⟩
       · left; rw [hLift.body_thickening_eq l]; exact ⟨_, hB, rfl⟩
       · right; exact ⟨p, by rw [hLift.puncture_framing_eq l p, hp]⟩
+    dsimp only at hEq
     rw [hEq] at hmem_bp
     rcases hmem_bp with hB | hP
     · by_cases hkl : k = l
       · subst hkl
         exact Set.disjoint_left.mp (hFull.capSmooth_inner_disj_own_body k jB)
-          ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), hu_lt.le, rfl⟩ hB
+          ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩),
+            show ‖(u : Euc 2)‖ ≤ 1 / 2 from le_of_lt hu_lt, rfl⟩ hB
       · exact Set.disjoint_left.mp (Qv.cap_foreign_body_clear k l hkl jB)
           (by rw [← Qv.capSmooth_eq]; exact (Qv.capSmooth k jB).disc.range_core_subset ⟨u, rfl⟩) hB
     · exact Set.disjoint_left.mp (Qv.cap_puncture_clear k l jB)
@@ -274,14 +315,17 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
       (⋃ l : {l : Qv.Q.S.κ // l ≠ k}, Set.range (Qv.Q.torusPuncture l.1).framing)
   have hPunc_lf : LocallyFinite fun l : Qv.Q.S.κ => Set.range (Qv.Q.torusPuncture l).framing :=
     hFull.cornerChart_lf.subset fun l =>
-      (Qv.Q.puncture_chart l).trans (Qv.Q.clifford l).tubNhd_subset_imgBall
+      (Qv.Q.puncture_chart l).trans
+        ((Qv.Q.clifford l).tubNhd_subset.trans
+          ((Qv.Q.cornerChart l).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart l).scale_four.le))
   have hZ_cl (k : Qv.Q.S.κ) : IsClosed (Z_fix k) := by
     have hW_lf : LocallyFinite fun l : {l : Qv.Q.S.κ // l ≠ k} => Set.range (Qv.Q.S.whitney l.1).core :=
       (Qv.Q.S.whitney_lf.subset fun l => (Qv.Q.S.whitney l).range_core_subset).comp_injective
         Subtype.val_injective
     have hB_lf : LocallyFinite fun l : {l : Qv.Q.S.κ // l ≠ k} =>
         (Qv.Q.transverseSurface l.1).body.thickening :=
-      (Qv.Q.transverse_lf.subset fun l => subset_union_left).comp_injective Subtype.val_injective
+      (Qv.Q.transverse_lf.subset fun l => subset_union_left.trans subset_union_left).comp_injective
+        Subtype.val_injective
     have hP_lf : LocallyFinite fun l : {l : Qv.Q.S.κ // l ≠ k} =>
         Set.range (Qv.Q.torusPuncture l.1).framing :=
       hPunc_lf.comp_injective Subtype.val_injective
@@ -290,23 +334,24 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
       (hB_lf.isClosed_iUnion fun l =>
         (Qv.Q.transverseSurface l.1).body.isCompact_thickening.isClosed)).union
       (hP_lf.isClosed_iUnion fun l =>
-        (isCompact_range (Qv.Q.torusPuncture l.1).isEmbedding.continuous).isClosed)
+        (isCompact_range (Qv.Q.torusPuncture l.1).framing.continuous).isClosed)
   have hZ_disj (k : Qv.Q.S.κ) :
       Disjoint ((Qv.Q.transverseSurface k).body.thickening ∪
         Set.range (Qv.Q.torusPuncture k).framing) (Z_fix k) := by
     refine Disjoint.union_right (Disjoint.union_right (Disjoint.union_right ?_ ?_) ?_) ?_
     · refine disjoint_iUnion_right.mpr fun l => Disjoint.union_left
         (Qv.body_foreign_whitney_clear k l.1 l.2.symm)
-        ((Qv.Q.puncture_avoids_whitney k).mono_right (subset_iUnion _ l.1))
+        ((Qv.Q.puncture_avoids_whitney k).mono_right
+          (subset_iUnion (fun m : Qv.Q.S.κ => Set.range (Qv.Q.S.whitney m).core) l.1))
     · refine disjoint_iUnion_right.mpr fun l => Disjoint.union_left
-        ((Qv.Q.transverse_full_collar_clear k l).mono_left subset_union_left)
+        ((Qv.Q.transverse_full_collar_clear k l).mono_left (subset_union_left.trans subset_union_left))
         (Qv.torusPuncture_collar_clear k l)
     · refine disjoint_iUnion_right.mpr fun l => Disjoint.union_left
         (Qv.Q.body_pw l.2.symm)
-        (Qv.torusPuncture_foreign_clear k l.1 l.2.symm).1
+        ((Qv.torusPuncture_foreign_clear k l.1 l.2.symm).mono_right subset_union_left)
     · refine disjoint_iUnion_right.mpr fun l => Disjoint.union_left
-        (Qv.torusPuncture_foreign_clear l.1 k l.2).1.symm
-        (Qv.torusPuncture_foreign_clear k l.1 l.2.symm).2
+        ((Qv.torusPuncture_foreign_clear l.1 k l.2).mono_right subset_union_left).symm
+        ((Qv.torusPuncture_foreign_clear k l.1 l.2.symm).mono_right subset_union_right)
   let outA (k : Qv.Q.S.κ) :=
     Classical.choice (SwarmV5Close.v5c_exists_outward_capA_universal Qv hLift k (hZ_cl k) (hZ_disj k))
   let capB (k : Qv.Q.S.κ) := Qv.capSmooth k (extra05_capBIdx Qv k)
@@ -323,8 +368,8 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
       (SwarmV5Geom.cliffRhoSq_lt_bounds
         (by linarith [SwarmV5Geom.cliffR0_pos, (outA k).delta_pos])
         (by linarith [SwarmV5Geom.cliffR0_lt_16, (outA k).delta_le]) hz.le).2.2.2.2
-    exact (Qv.Q.cornerChart k).chart.scaledEmbed_mem_imgBall
-      (Qv.Q.cornerChart k).scale_four.le (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4) hz2)
+    exact (Qv.Q.cornerChart k).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart k).scale_four.le
+      ⟨z, Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4) hz2), rfl⟩
   have hPiece_le_chain3 : ∀ t,
       stage4PieceRadius_A3 (stage4TwoRoundEta_v4 η_fill) t ≤
         chainControlRadius (extra05_r1CapRadius η_fill) 3 (by omega) t := fun t =>
@@ -347,10 +392,10 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
       · rw [← Qv.capB_matches_model_collar k p₁ hp₁]
         exact Qv.swarm_cap_range_sub_carrier k (extra05_capBIdx Qv k)
           ⟨p₁, by rw [Qv.capSmooth_eq]⟩
-      · exact (Qv.Q.cornerChart k).chart.scaledEmbed_mem_imgBall
-          (Qv.Q.cornerChart k).scale_four.le
-          (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
-            (swarmModelMeridianB_framing_subset_ball2 ⟨p₁, rfl⟩))
+      · exact (Qv.Q.cornerChart k).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart k).scale_four.le
+          ⟨swarmModelMeridianB.framing p₁, Metric.ball_subset_closedBall
+            (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
+              (swarmModelMeridianB_framing_subset_ball2 ⟨p₁, rfl⟩)), rfl⟩
     exact (extra05_union_small_of_chain3
       (hasControlDiameter_mono_radius hPiece_le_chain3 (Qv.Q.transverse_small k))
       (hasControlDiameter_mono_radius hPiece_le_chain3 (Qv.Q.cornerChart k).imgBall_small)
@@ -365,13 +410,17 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
       by_cases hlk : l = k
       · subst hlk; exact (outA l).out_disj_own_whitney
       · exact Disjoint.mono_left (outA k).out_range_sub <| Disjoint.union_left
-          (by rw [Qv.capSmooth_eq]; exact (Qv.Q.final_cap_whitney_clear k _).mono_right (subset_iUnion _ l))
+          (by
+            rw [Qv.capSmooth_eq]
+            exact (Qv.Q.final_cap_whitney_clear k _).mono_right
+              (subset_iUnion (fun m : Qv.Q.S.κ => Set.range (Qv.Q.S.whitney m).core) l))
           ((hNhd_disj_Z k).mono_right <|
             (((subset_iUnion (fun m : {m // m ≠ k} => Set.range (Qv.Q.S.whitney m.1).core) ⟨l, hlk⟩).trans
               subset_union_left).trans subset_union_left).trans subset_union_left)
     capB_disj_whitney := fun k l => by
       dsimp only [capB]; rw [Qv.capSmooth_eq]
-      exact (Qv.Q.final_cap_whitney_clear k _).mono_right (subset_iUnion _ l)
+      exact (Qv.Q.final_cap_whitney_clear k _).mono_right
+        (subset_iUnion (fun m : Qv.Q.S.κ => Set.range (Qv.Q.S.whitney m).core) l)
     capA_disj_collar := fun k l =>
       Disjoint.mono_left (outA k).out_range_sub <| Disjoint.union_left
         ((Qv.Q.transverse_full_collar_clear k l).mono_left
@@ -405,6 +454,7 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
     capB_disj_punc := fun k l => by
       dsimp only [capB]; rw [Qv.capSmooth_eq]; exact Qv.cap_puncture_clear k l _
     carrierUnion_closed := by
+      let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace Euc4 M
       let U (k : Qv.Q.S.κ) : Set M :=
         Set.range (outA k).capOut.disc.framing ∪ Set.range (capB k).disc.framing
       have hU_lf : LocallyFinite U := by
@@ -428,8 +478,8 @@ theorem swarmP1AExtra_sub2_1_outwardCaps_extraFull_uncond :
             by linarith [(hC (r x) hxr).trans_eq rfl,
               show (0 : ℝ) ≤ C from (le_of_lt ((extra05_r1CapRadius η_fill).pos (r x))).trans (hC (r x) hxr)]⟩
       exact hU_lf.isClosed_iUnion fun k =>
-        (isCompact_range (outA k).capOut.disc.isEmbedding.continuous).isClosed.union
-          (isCompact_range (capB k).disc.isEmbedding.continuous).isClosed
+        (isCompact_range (outA k).capOut.disc.framing.continuous).isClosed.union
+          (isCompact_range (capB k).disc.framing.continuous).isClosed
   }⟩
 
 end Sub2_1_Closure
@@ -523,11 +573,11 @@ private lemma extra05_capIndex_eq_bool
     (Qv : P1APreparedStage3Output_v5 η P) (k : Qv.Q.S.κ)
     (j : PreparedCapIndex (Qv.Q.transverseSurface k)) :
     j = if j.isRight then extra05_capBIdx Qv k else extra05_capAIdx Qv k := by
-  rcases j with i | i
-  · simp only [Sum.isRight_inl, Bool.false_eq_true, ↓reduceIte, extra05_capAIdx]
-    congr 1; ext; have := i.isLt; rw [Qv.Q.genus_one k] at this; omega
-  · simp only [Sum.isRight_inr, ↓reduceIte, extra05_capBIdx]
-    congr 1; ext; have := i.isLt; rw [Qv.Q.genus_one k] at this; omega
+  rcases j with i | i <;> simp only [Sum.isRight_inl, Sum.isRight_inr, Bool.false_eq_true, ↓reduceIte]
+  · congr 1; apply Fin.ext; have hi : i.val < 1 := Qv.Q.genus_one k ▸ i.2
+    simp only [Fin.val_cast, Fin.val_zero]; omega
+  · congr 1; apply Fin.ext; have hi : i.val < 1 := Qv.Q.genus_one k ▸ i.2
+    simp only [Fin.val_cast, Fin.val_zero]; omega
 
 /-- Helper rewriting `(F.cap a).disc.core u` into `(Qv.capSmooth k j).disc.framing (φ u, offset)`. -/
 private lemma extra05_parSubCap_core_as_framing
@@ -541,14 +591,10 @@ private lemma extra05_parSubCap_core_as_framing
       by rw [mem_closedBall_zero_iff, SwarmV5.swarmCapOffset_norm]; linarith [F.offset_le a]⟩
     (F.cap a).disc.core u = (Qv.capSmooth (F.label a).1 (F.label a).2).disc.framing (φu, w) := by
   intro φu w
-  have h1 : (F.cap a).disc.core u =
-      SwarmV5.discOffsetCore4D (Qv.capSmooth (F.label a).1 (F.label a).2).disc w.1 φu.1 := by
-    change (F.cap a).disc.framing (u, ⟨0, mem_closedBall_self zero_le_one⟩) = _
-    rw [← (F.cap a).disc.extMap_eq]
-    exact (Qv.capSmooth (F.label a).1 (F.label a).2).swarm_parallel_coreMap_eq_v5
-      (F.sgn a) (F.offset_le a) (F.width_pos a) (F.width_le a) u.1
-  rw [h1]
-  exact ((Qv.capSmooth (F.label a).1 (F.label a).2).disc.extMap_eq (φu, w))
+  change (F.cap a).disc.framing (u, ⟨0, mem_closedBall_self zero_le_one⟩) = _
+  rw [← (F.cap a).disc.extMap_eq, ← (Qv.capSmooth (F.label a).1 (F.label a).2).disc.extMap_eq]
+  exact (Qv.capSmooth (F.label a).1 (F.label a).2).swarm_parallel_coreMap_eq_v5
+    (F.sgn a) (F.offset_le a) (F.width_pos a) (F.width_le a) u.1
 
 /-- Under `SwarmP1AStage3ExtraFull`, EVERY distinct-label/point/offset intersection between two
 parallel subcaps in `F` satisfies `‖u‖ < 1 / 2 ∧ ‖v‖ < 1 / 2`. -/
@@ -561,6 +607,20 @@ private lemma extra05_parSubCap_hit_inner
     (hne : (F.label a, u, F.offset a) ≠ (F.label b, v, F.offset b))
     (heq : (F.cap a).disc.core u = (F.cap b).disc.core v) :
     ‖(u : Euc 2)‖ < 1 / 2 ∧ ‖(v : Euc 2)‖ < 1 / 2 := by
+  have hMod : ∀ (k : Qv.Q.S.κ) (j : PreparedCapIndex (Qv.Q.transverseSurface k)) (p : StandardHandle),
+      (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ →
+      (Qv.capSmooth k j).disc.framing p =
+        (Qv.Q.cornerChart k).chart.scaledEmbed
+          ((if j.isRight then (swarmModelMeridianB.framing : StandardHandle → Euc4)
+            else (swarmModelMeridianA.framing : StandardHandle → Euc4)) p) := by
+    intro k j p hp
+    have hj := extra05_capIndex_eq_bool Qv k j
+    rw [Qv.capSmooth_eq]
+    rcases j with i | i
+    · simp only [Sum.isRight_inl, Bool.false_eq_true, ↓reduceIte] at hj ⊢
+      rw [hj]; exact hFull.capA_matches_model_collar k p hp
+    · simp only [Sum.isRight_inr, ↓reduceIte] at hj ⊢
+      rw [hj]; exact Qv.capB_matches_model_collar k p hp
   have hOne : ∀ (a₁ a₂ : F.Idx) (u₁ u₂ : ClosedD2),
       (F.label a₁, u₁, F.offset a₁) ≠ (F.label a₂, u₂, F.offset a₂) →
       (F.cap a₁).disc.core u₁ = (F.cap a₂).disc.core u₂ →
@@ -568,8 +628,6 @@ private lemma extra05_parSubCap_hit_inner
     intro a₁ a₂ u₁ u₂ hne' heq'
     by_contra hge
     have hu₁ : (1 / 2 : ℝ) ≤ ‖(u₁ : Euc 2)‖ := not_lt.mp hge
-    let k₁ := (F.label a₁).1; let b₁ := (F.label a₁).2.isRight
-    let k₂ := (F.label a₂).1; let b₂ := (F.label a₂).2.isRight
     let p₁ : StandardHandle :=
       (⟨swarmPuncDiskDiffeo2D.toEquiv u₁.1,
         by rw [mem_closedBall_zero_iff, norm_swarmPuncDiskDiffeo2D]; exact mem_closedBall_zero_iff.mp u₁.2⟩,
@@ -585,48 +643,45 @@ private lemma extra05_parSubCap_hit_inner
       rw [norm_swarmPuncDiskDiffeo2D]; exact hu₁
     rw [extra05_parSubCap_core_as_framing Qv F a₁ u₁,
         extra05_parSubCap_core_as_framing Qv F a₂ u₂] at heq'
-    have hj₁ := extra05_capIndex_eq_bool Qv k₁ (F.label a₁).2
-    have hj₂ := extra05_capIndex_eq_bool Qv k₂ (F.label a₂).2
-    have hMod₁ : (Qv.capSmooth k₁ (F.label a₁).2).disc.framing p₁ =
-        (Qv.Q.cornerChart k₁).chart.scaledEmbed
-          ((if b₁ then swarmModelMeridianB.framing else swarmModelMeridianA.framing) p₁) := by
-      rw [Qv.capSmooth_eq]
-      cases hb₁ : b₁ <;> simp only [hb₁, Bool.false_eq_true, ↓reduceIte] at hj₁ ⊢
-      · rw [hj₁]; exact hFull.capA_matches_model_collar k₁ p₁ hp₁
-      · rw [hj₁]; exact Qv.capB_matches_model_collar k₁ p₁ hp₁
-    have hMem₂ : (Qv.capSmooth k₂ (if b₂ then extra05_capBIdx Qv k₂ else extra05_capAIdx Qv k₂)).disc.framing p₂ ∈
+    have heq'' : (Qv.capSmooth (F.label a₁).1 (F.label a₁).2).disc.framing p₁ =
+        (Qv.capSmooth (F.label a₂).1 (F.label a₂).2).disc.framing p₂ := heq'
+    rcases hfl₁ : F.label a₁ with ⟨k₁, j₁⟩
+    rcases hfl₂ : F.label a₂ with ⟨k₂, j₂⟩
+    rw [hfl₁, hfl₂] at heq''
+    dsimp only at heq''
+    have hj₂ := extra05_capIndex_eq_bool Qv k₂ j₂
+    have hMod₁ := hMod k₁ j₁ p₁ hp₁
+    have hMem₂ : (Qv.capSmooth k₂ (if j₂.isRight then extra05_capBIdx Qv k₂ else extra05_capAIdx Qv k₂)).disc.framing p₂ ∈
         (Qv.Q.cornerChart k₁).chart.scaledEmbed ''
-          ((if b₁ then swarmModelMeridianB.framing else swarmModelMeridianA.framing) ''
+          ((if j₁.isRight then swarmModelMeridianB.framing else swarmModelMeridianA.framing) ''
             {q : StandardHandle | (1 / 2 : ℝ) ≤ ‖(q.1 : Euc 2)‖}) := by
       refine ⟨_, ⟨p₁, hp₁, rfl⟩, ?_⟩
-      rw [← hj₂]; exact (hMod₁.symm.trans heq')
-    by_cases hcond : (k₂, b₂) ≠ (k₁, b₁) ∨ ‖(p₂.1 : Euc 2)‖ < 1 / 2
-    · exact hFull.cap_outer_meridian_disj k₂ k₁ b₂ b₁ p₂ hcond hMem₂
-    · push_neg at hcond
+      rw [← hj₂]; exact hMod₁.symm.trans heq''
+    by_cases hcond : (k₂, j₂.isRight) ≠ (k₁, j₁.isRight) ∨ ‖(p₂.1 : Euc 2)‖ < 1 / 2
+    · exact hFull.cap_outer_meridian_disj k₂ k₁ j₂.isRight j₁.isRight p₂ hcond hMem₂
+    · push Not at hcond
       obtain ⟨hkb, hp₂⟩ := hcond
       have hk : k₂ = k₁ := congrArg Prod.fst hkb
-      have hb : b₂ = b₁ := congrArg Prod.snd hkb
-      have hMod₂ : (Qv.capSmooth k₂ (F.label a₂).2).disc.framing p₂ =
-          (Qv.Q.cornerChart k₂).chart.scaledEmbed
-            ((if b₂ then swarmModelMeridianB.framing else swarmModelMeridianA.framing) p₂) := by
-        rw [Qv.capSmooth_eq]
-        cases hb₂ : b₂ <;> simp only [hb₂, Bool.false_eq_true, ↓reduceIte] at hj₂ ⊢
-        · rw [hj₂]; exact hFull.capA_matches_model_collar k₂ p₂ hp₂
-        · rw [hj₂]; exact Qv.capB_matches_model_collar k₂ p₂ hp₂
+      have hb : j₂.isRight = j₁.isRight := congrArg Prod.snd hkb
+      have hMod₂ := hMod k₂ j₂ p₂ hp₂
       have hEqSc : (Qv.Q.cornerChart k₁).chart.scaledEmbed
-          ((if b₁ then swarmModelMeridianB.framing else swarmModelMeridianA.framing) p₁) =
+          ((if j₁.isRight then (swarmModelMeridianB.framing : StandardHandle → Euc4)
+            else (swarmModelMeridianA.framing : StandardHandle → Euc4)) p₁) =
         (Qv.Q.cornerChart k₁).chart.scaledEmbed
-          ((if b₁ then swarmModelMeridianB.framing else swarmModelMeridianA.framing) p₂) := by
-        rw [← hMod₁, heq', hMod₂]; cases hk; cases hb; rfl
+          ((if j₁.isRight then (swarmModelMeridianB.framing : StandardHandle → Euc4)
+            else (swarmModelMeridianA.framing : StandardHandle → Euc4)) p₂) := by
+        rw [← hMod₁, heq'', hMod₂, hb]; subst hk; rfl
       have hInj4 := (Qv.Q.cornerChart k₁).chart.scaledEmbed_injOn (Qv.Q.cornerChart k₁).scale_four.le
       have hp12 : p₁ = p₂ := by
-        cases b₁ <;> simp only [Bool.false_eq_true, ↓reduceIte] at hEqSc
-        · exact swarmMeridianA_handle_injective <| hInj4
+        cases hjb : j₁.isRight
+        · simp only [hjb, Bool.false_eq_true, ↓reduceIte] at hEqSc
+          exact swarmMeridianA_handle_injective <| hInj4
             (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
               (swarmModelMeridianA_framing_subset_ball2 ⟨p₁, rfl⟩)))
             (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
               (swarmModelMeridianA_framing_subset_ball2 ⟨p₂, rfl⟩))) hEqSc
-        · exact swarmMeridianB_handle_injective <| hInj4
+        · simp only [hjb, ↓reduceIte] at hEqSc
+          exact swarmMeridianB_handle_injective <| hInj4
             (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
               (swarmModelMeridianB_framing_subset_ball2 ⟨p₁, rfl⟩)))
             (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
@@ -637,13 +692,8 @@ private lemma extra05_parSubCap_hit_inner
       have ho12 : F.offset a₁ = F.offset a₂ :=
         SwarmV5.swarmCapOffset_injective (congrArg (fun p : StandardHandle => p.2.1) hp12)
       have hl12 : F.label a₁ = F.label a₂ := by
-        rcases h1 : F.label a₁ with ⟨la₁, ja₁⟩
-        rcases h2 : F.label a₂ with ⟨la₂, ja₂⟩
-        have hka : la₂ = la₁ := by simpa [k₁, k₂, h1, h2] using hk
-        have hba : ja₂.isRight = ja₁.isRight := by simpa [b₁, b₂, h1, h2] using hb
-        subst hka
-        congr 1
-        rw [extra05_capIndex_eq_bool Qv la₂ ja₁, extra05_capIndex_eq_bool Qv la₂ ja₂, hba]
+        rw [hfl₁, hfl₂]; subst hk; congr 1
+        rw [extra05_capIndex_eq_bool Qv k₂ j₁, extra05_capIndex_eq_bool Qv k₂ j₂, hb]
       exact hne' (Prod.ext hl12 (Prod.ext hu12 ho12))
   exact ⟨hOne a b u v hne heq, hOne b a v u hne.symm heq.symm⟩
 
@@ -706,20 +756,14 @@ theorem swarmP1AExtra_sub2_3_slabCupRetraction_extraFull_uncond :
     obtain ⟨hq1, hq2⟩ := extra05_parSubCap_hit_inner hFull F ((pair a b).inv p).2.1 ((pair a b).inv p).2.2
     have hD_bdry_slab (k : Qv.Q.S.κ) :
         Disjoint (Set.range (D ∘ boundaryS1ToD2)) (v6attack_capBOuterSlab Qv k) := by
-      rw [Set.disjoint_left]; rintro _ ⟨z, rfl⟩ hzS
-      change D (boundaryS1ToD2 z) ∈ _ at hzS
-      rw [hD_bdry z] at hzS
-      have hzx : |(z : Euc 2) 0| ≤ 1 := by
-        have h1 : ‖(z : Euc 2)‖ = 1 := mem_sphere_zero_iff_norm.mp z.2
-        have h2 : |(z : Euc 2) 0| ≤ ‖(z : Euc 2)‖ := by
-          simpa [Real.norm_eq_abs] using PiLp.norm_apply_le (z : Euc 2) 0
-        linarith
-      have ht0 : 0 ≤ (1 - (z : Euc 2) 0) / 2 := by linarith [(abs_le.mp hzx).2]
-      have ht1 : (1 - (z : Euc 2) 0) / 2 ≤ 1 := by linarith [(abs_le.mp hzx).1]
-      simp only [whitneySegLoop, ContinuousMap.coe_mk] at hzS
-      split_ifs at hzS
-      · exact hInner_not_slab a _ k (extra05_norm_closedD2Seg_lt_half hp1 hq1 ht0 ht1) hzS
-      · exact hInner_not_slab b _ k (extra05_norm_closedD2Seg_lt_half hp2 hq2 ht0 ht1) hzS
+      have heq : (D ∘ boundaryS1ToD2 : BoundaryS1 → M) =
+          whitneySegLoop (F.cap a).disc.core (F.cap b).disc.core
+            p.1.1 ((pair a b).inv p).1.1 p.1.2 ((pair a b).inv p).1.2
+            ((pair a b).hit p) ((pair a b).hit ((pair a b).inv p)) := funext hD_bdry
+      rw [heq]
+      exact extra05_whitneySegLoop_inner_disj
+        ((pair a b).hit p) ((pair a b).hit ((pair a b).inv p)) hp1 hq1 hp2 hq2
+        (fun u hu => hInner_not_slab a u k hu) (fun v hv => hInner_not_slab b v k hv)
     obtain ⟨D', hbd', hclr_ns, hobs', hsm'⟩ :=
       v6attack_disc_clear_all_neckAndSlabs Qv hLift hFull.toV6AttackExtra
         Qv.swarm_bodyObstacle_v4_closed Subset.rfl hSlab_disj_bodyObs

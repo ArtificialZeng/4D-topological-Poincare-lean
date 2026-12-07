@@ -159,6 +159,7 @@ section OutletDiskSeamPush
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 
+omit [SecondCountableTopology M] in
 set_option maxHeartbeats 1200000 in
 /-- **Untwisted Seam Chart at `z_seam = I` for an External `SwarmLevel4OutletDisk`**:
 For `parent : FramedSurface`, untwisted outlet `o` (`parent.outletRotation o = 1`), and
@@ -557,7 +558,7 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
       · exact Or.inr hdp
       · left; refine mem_biUnion hu ?_
         have hex : ∃ v : ClosedD2, G.disc.disc.core v = G.disc.disc.core u := ⟨u, rfl⟩
-        rw [dif_pos hex, mem_singleton_iff]
+        rw [dite_eq_left hex, mem_singleton_iff]
         by_contra hne
         exact hdp ⟨(u, hex.choose), ⟨hne, hex.choose_spec.symm⟩, rfl⟩
     refine ((hS.biUnion fun y _ => ?_).union (hG_fin.image Prod.fst)).subset hsub
@@ -586,7 +587,7 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
   have hus_norm : ‖u_s‖ = 1 - ε := by
     rw [EuclideanSpace.norm_eq]
     simp only [u_s, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-      norm_zero, zero_pow two_ne_zero, zero_add, Real.norm_eq_abs, sq_abs]
+      zero_pow two_ne_zero, zero_add, Real.norm_eq_abs, sq_abs]
     exact Real.sqrt_sq (by linarith)
   have hus_in_ball : u_s ∈ ball (0 : Euc2) R_arc := by
     rw [mem_ball_zero_iff, hus_norm]; dsimp [R_arc]; linarith
@@ -644,9 +645,10 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
         ext i; fin_cases i <;> simp [uz, hz2, hz3, handleToEuc4, euc2ProdToEuc4]
       rw [harg, G.disc.disc.extMap_eq]; rfl
     have huz_norm : t_rim ≤ ‖uz.1‖ := by
+      have hzt' : t_rim ≤ z 0 := hzt
       have h1 : t_rim ^ 2 ≤ ‖uz.1‖ ^ 2 := by
         rw [euc2_sq_norm_eq]; change t_rim ^ 2 ≤ (-z 1) ^ 2 + (z 0) ^ 2
-        nlinarith [sq_nonneg (z 1), hzt, show (0 : ℝ) < t_rim by dsimp [t_rim]; linarith]
+        nlinarith [sq_nonneg (z 1), hzt', show (0 : ℝ) < t_rim by dsimp [t_rim]; linarith]
       nlinarith [norm_nonneg uz.1, show (0 : ℝ) < t_rim by dsimp [t_rim]; linarith]
     have hneq : u ≠ uz := fun h => by rw [h] at hu; dsimp [R_arc, t_rim] at hu huz_norm; linarith
     exact hu_nbad ⟨u, ⟨(u, uz), ⟨hneq, hzEq.symm.trans huz_eq.symm⟩, rfl⟩, rfl⟩
@@ -665,8 +667,10 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
     rintro ((h | ⟨v, hv, hvu⟩) | ⟨v, hv, hvu⟩)
     · exact hus_nbadDP h
     · have : v = us_cl := Subtype.ext hvu
+      change G.disc.disc.core v ∈ closure Z_prot at hv
       rw [this, hq_eq] at hv; exact (hcl_δ0_O z_eps hzeps_cb).2.1.1.2 hv
     · have : v = us_cl := Subtype.ext hvu
+      change G.disc.disc.core v ∈ X_forbid at hv
       rw [this, hq_eq] at hv; exact (hcl_δ0_O z_eps hzeps_cb).2.1.2 hv
   obtain ⟨γ, hγ_cd, hγ_inj, hγ_imm, hγ0, hγ1, hγ_ball, hγ_disj⟩ :=
     p1bStep3_exists_parabola_arc_in_ball (mem_ball_zero_iff.mpr hu0_lt_R) hus_in_ball hne_u
@@ -675,7 +679,7 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
   let Γ : Set Euc2 := γ '' Icc (0 : ℝ) 1
   have hΓ_cpt : IsCompact Γ := isCompact_Icc.image hγ_cd.continuous
   have hΓ_lt1 : ∀ u ∈ Γ, ‖u‖ < 1 := fun u hu =>
-    lt_trans (mem_ball_zero_iff.mp (hγ_ball hu)) (by dsimp [R_arc]; linarith)
+    lt_trans (mem_ball_zero_iff.mp (hγ_ball hu)) (by linarith)
   have hΓ_nbadDP : ∀ u ∈ Γ, u ∉ badDP := fun u hu h =>
     Set.disjoint_left.mp hγ_disj hu (Or.inl (Or.inl h))
   let K_arc : Set Euc4 := euc2ProdToEuc4 '' (Γ ×ˢ {(0 : Euc2)})
@@ -711,15 +715,17 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
   let U_dom0 : Set Euc2 := ball (0 : Euc2) 1 ∩ thickening (r₀ / 2) Γ
   have hUdom0_o : IsOpen U_dom0 := isOpen_ball.inter isOpen_thickening
   have hΓ_Udom0 : Γ ⊆ U_dom0 := fun u hu =>
-    ⟨mem_ball_zero_iff.mpr (hΓ_lt1 u hu), self_subset_thickening (half_pos hr0_pos) hu⟩
+    ⟨mem_ball_zero_iff.mpr (hΓ_lt1 u hu), self_subset_thickening (half_pos hr0_pos) Γ hu⟩
   have hBox_g0 : ∀ u ∈ U_dom0, ∀ w : Euc2, ‖w‖ < r₀ / 2 → euc2ProdToEuc4 (u, w) ∈ W_g0 := by
     intro u hu w hw
     obtain ⟨v, hvΓ, hvu⟩ := mem_thickening_iff.mp hu.2
     refine hr0_sub (mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (v, 0), ⟨(v, 0), ⟨hvΓ, rfl⟩, rfl⟩, ?_⟩)
-    rw [dist_eq_norm, ← map_sub]
+    have hsub : euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (v, 0) = euc2ProdToEuc4 (u - v, w) := by
+      ext i; fin_cases i <;> simp [euc2ProdToEuc4]
+    rw [dist_eq_norm, hsub]
     have hsq : ‖euc2ProdToEuc4 (u - v, w)‖ ^ 2 = ‖u - v‖ ^ 2 + ‖w‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
-      simp [euc2ProdToEuc4, Fin.sum_univ_four, Fin.sum_univ_two]
+      simp [euc2ProdToEuc4, Fin.sum_univ_four, Fin.sum_univ_two]; ring
     have h1 : ‖u - v‖ < r₀ / 2 := by rwa [← dist_eq_norm]
     have h2 : ‖euc2ProdToEuc4 (u - v, w)‖ ^ 2 < r₀ ^ 2 := by
       rw [hsq]; nlinarith [norm_nonneg (u - v), norm_nonneg w, h1, hw]
@@ -755,10 +761,12 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
     intro u hu w hw
     obtain ⟨v, hvΓ, hvu⟩ := mem_thickening_iff.mp hu.2
     refine hr1_sub (mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (v, 0), ⟨(v, 0), ⟨hvΓ, rfl⟩, rfl⟩, ?_⟩)
-    rw [dist_eq_norm, ← map_sub]
+    have hsub : euc2ProdToEuc4 (u, w) - euc2ProdToEuc4 (v, 0) = euc2ProdToEuc4 (u - v, w) := by
+      ext i; fin_cases i <;> simp [euc2ProdToEuc4]
+    rw [dist_eq_norm, hsub]
     have hsq : ‖euc2ProdToEuc4 (u - v, w)‖ ^ 2 = ‖u - v‖ ^ 2 + ‖w‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
-      simp [euc2ProdToEuc4, Fin.sum_univ_four, Fin.sum_univ_two]
+      simp [euc2ProdToEuc4, Fin.sum_univ_four, Fin.sum_univ_two]; ring
     have h1 : ‖u - v‖ < r₁ / 2 := by rwa [← dist_eq_norm]
     have h2 : ‖euc2ProdToEuc4 (u - v, w)‖ ^ 2 < r₁ ^ 2 := by
       rw [hsq]; nlinarith [norm_nonneg (u - v), norm_nonneg w, h1, hw]
@@ -784,10 +792,10 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
       G.disc.disc.contMDiff_extMap.contMDiffOn (hinvg_cd.mono (image_mono hWg_sub))
       (fun z hz => hleft_g0 z (hWg_sub hz)) (fun y hy => hright_g0 y (image_mono hWg_sub hy))
       hγ_cd hγ_inj hγ_imm hUdom_o
-      (fun u hu => ⟨hΓ_Udom0 hu, self_subset_thickening (half_pos hr1_pos) hu⟩)
+      (fun u hu => ⟨hΓ_Udom0 hu, self_subset_thickening (half_pos hr1_pos) Γ hu⟩)
       hBox_g hΩ_open hO_open hO_bdy
-      (hO_Z.trans (subset_union_left.trans subset_union_left))
-      (hK_Z.trans (subset_union_left.trans subset_union_left))
+      (hO_Z.trans (subset_union_left.trans subset_union_left) : O_bdy ⊆ Z_slide)
+      (hK_Z.trans (subset_union_left.trans subset_union_left) : K_obs ⊆ Z_slide)
       hX_fin (by rwa [hγ0_pt])
       (fun u hu => by
         rw [hG_ext_core u (mem_ball_zero_iff.mp hu.1.1).le]; exact mem_range_self _)
@@ -799,6 +807,7 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
         have hmemΓ : γ t ∈ Γ := ⟨t, ht, rfl⟩
         have hltR : ‖γ t‖ < R_arc := mem_ball_zero_iff.mp (hγ_ball hmemΓ)
         have hlt1 : ‖γ t‖ < 1 := hΓ_lt1 (γ t) hmemΓ
+        dsimp only [Z_slide]
         rw [closure_union, closure_union, hKext_cpt.isClosed.closure_eq, hPar_cpt.isClosed.closure_eq]
         rintro ((hZ | hK) | hP)
         · rw [hG_ext_core (γ t) hlt1.le] at hZ
@@ -814,7 +823,6 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
         exact Set.disjoint_left.mp hγ_disj hmemΓ (Or.inr ⟨_, hX, rfl⟩))
       (by rw [hγ0_pt]; exact ⟨mem_range_self y₀, hy₀_eq ▸ mem_range_self u₀⟩)
       hGen.dp_open hGen.transverse hGen.no_triple
-  dsimp only at hΦ₁p hHit₁ hsign₁
   rw [hγ0_pt, hγ1_pt] at hΦ₁p hHit₁
   have hC₁_y0 : C₁.disc.core y₀ = F_s z_eps := by
     rw [← discCoreMap4D_eq_core C₁.disc y₀, hCo₁_pt, discCoreMap4D_eq_core C.disc y₀, hΦ₁p]
@@ -864,7 +872,7 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
       filter_upwards [hO.mem_nhds h0] with u hu
       rw [hFs_ext _ hu]
       change G.disc.disc.extMap _ = G.disc.disc.extMap (euc2ProdToEuc4 (rot90 u, 0))
-      congr 1; ext i; fin_cases i <;> rfl
+      congr 1
     have hG_at : ContMDiffAt (𝓘(ℝ, Euc2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D G.disc.disc) u_s :=
       G.disc.disc.contMDiff_extMap.contMDiffAt.comp u_s
         (euc2ProdToEuc4CLM.contDiff.contDiffAt.comp _ (contDiffAt_id.prodMk contDiffAt_const)).contMDiffAt
@@ -901,8 +909,10 @@ theorem p1bStep3_pushOff_outletDisk_to_stage6_single
       hdet_rot, hrot_at, manifoldTransverseSign4D_swap orient hEq_p]
     have hs := hsign₁ y₀.1 y₀.2 (by rw [discCoreMap4D_eq_core C.disc y₀, hγ0_pt])
     rw [hγ1, hγ0] at hs
-    change 1 * manifoldTransverseSign4D orient (discCoreMap4D C₁.disc) (discCoreMap4D G.disc.disc) y₀.1 u_s ≠ 0
-    rw [one_mul]; change _ ≠ 0; rwa [hs]
+    simp only [zero_lt_one, ↓reduceIte, one_mul]
+    have hs' : manifoldTransverseSign4D orient (discCoreMap4D C₁.disc) (discCoreMap4D G.disc.disc) y₀.1 u_s =
+        manifoldTransverseSign4D orient (discCoreMap4D C.disc) (discCoreMap4D G.disc.disc) y₀.1 u₀.1 := hs
+    rw [hs']; exact hy₀_sign
   -- Push across the 90°-rotated seam onto `parent.surface`!
   obtain ⟨Φ₂, C₂, O_X2, y_pos, y_neg, θ_pos, θ_neg, w_pos, w_neg,
       hOX2_o, hX_OX2, hΦ₂_out, hΦ₂_Z, hΦ₂_OX2, hFr₂, hFr₂_s, hCo₂, hCo₂_pt,

@@ -1,70 +1,105 @@
-# 续期窗口基线（2026-12-07 13:27 GMT+8 / 05:27Z｜Claude 主控第 12 条：少复核，全员冲目标，编译通过即证明）
+> 【唯一主调度声明】自 2026-12-07 09:27Z（本地 17:27）起，由新主对话（"Claude Task Continuation And Sync" / conv `da0718df-e50b-4538-b355-c723235e9a0b`）**唯一调度**全部车道与更新本表；已全面落实 **`CLAUDE_LEAD_MSG_27.md`（20:32Z）**：主控已独立过闸验收整条支柱 B（`cdxUltra3A_hP1B_v3_uncond` `94,876`、`cdxS1_hP1B_v3_uncond` `94,872`、`Frontier_Swarm_V13.lean` `135,075 / 148,074 / 148,467` 全 PASS；**严格口径残项 `3 → 1`，`4/5` 原子项、`22/24` 二级格闭合**），已执行**支柱 B 全线停工冻结**，全军 7 路 Codex（双 `ultra` + 5 `xhigh`）+ 12 路 `Gemini 4 Neon (XHigh)` `agy` CLI + 4 路 Swarm 严格按第 27 条 §3.2 编成「每假设：主责 + 助手 + 专职攻击者」合围前沿 #3 最后 4 条假设！现有快照 PR #4（`claude/modern-checkpoint-20261207`）**不推送、不合并**；`watch_cli_lanes.sh` v12 已修复误判停机与旧 `DONEFILES` 路径并重载常驻，全机编译严格经 `lean_slot_exec.sh` 限流 `≤ 12`。
 
-- **最高优先级用户新规则（`CLAUDE_LEAD_MSG_12.md`，`05:27Z`，立即生效）**：
-  - **停止逐条复核**：不再向 `CLAUDE_GATE_REQUESTS.md` 排队（历史冻结于 `L237`，其中 `L1–L180` 全部 Claude 独立过闸 PASS，第 181 行以后按编译结果默认接受），不再反复算 SHA-256 或跑 `gate_file.sh`；**`verifier` 车道已立即转岗主攻前沿 #3 证明**。
-  - **“编译通过即已闭”定义（单次编译零额外成本）**：① `exit 0`；② 无 `declaration uses 'sorry'` 警告（代码无 `admit`/`axiom`/`unsafe`/`partial`/`native_decide`/`implemented_by`/`extern`）；③ 文件末尾 `#print axioms` 仅含 `propext`、`Classical.choice`、`Quot.sound`。
-  - **总复核只做一次**：零假设端到端 `poincare_4d_topological` 装配完成时由 Claude 做一次完整闭包复核；中间里程碑（V6 假设数下降、无条件 `hP1A_v3`/`hP1B_v3`）由本表自记账。
-  - **下次扫描**：**`06:12Z`（本地 `14:12`）**，仅读下方五原子项表。
-- **进度总览**：
-  - **严格口径（未变）**：3 个 DET 残项，约 74%（74%–81%），顶层 4/5（直至无条件 `hP1A_v3` 或 `hP1B_v3` 编通）。
-  - **认可跟踪基线**：`Poincare4DModern.Final.poincare_4d_topological_of_five_atomic_open_sublemmas_SwarmV6`（`136,641`，**5 个原子项已闭 `0/5`**；前置 12 具名子引理已闭 7 个：支柱 B 新证真闭合 **`1B` `53,169`、`2A` `70,502`/`70,526`、`3B` `52,429`/`52,430`**；前沿 #3 原引理一行接线 **`Sub1/4/5/6`**，全部难点仍在 `Sub2 + Sub3`）。
-  - **二级子引理合计**：`2B` **`4/5`**、`1A` **`1/6`**、`3A` **`0/5`**、`F3-Sub2` **`0/5`**（归约 `05B` **已闭**）、`F3-Sub3` **`1/4`**（归约 `05C` **已闭**，`Sub3.4` **已闭**；**5/5 原子项二级归约全部编通！**）。
+# 续期窗口基线（2026-12-08 04:37 GMT+8 / 20:37Z｜**【`CLAUDE_LEAD_MSG_27.md` 主控独立过闸 PASS：支柱 B `hP1B_v3` & `Frontier_Swarm_V13` 正式验收！残项 `3 → 1`（`4/5` 原子项、`22/24` 二级格），支柱 B 全线停工冻结；全军 23 路按「主责 + 助手 + 攻击者」合围 `F3-Sub2` 最后 4 条假设；负载回落至 `19.51`！】**｜下次主控扫描 `21:35Z` / 本地 `05:35`）
 
-### 五个原子项验收表（`CLAUDE_LEAD_MSG_12.md` §0.5｜单一状态：`已闭（编译通过）` / `未闭`）
+- **【Claude 主控第 27 条独立过闸确认（`CLAUDE_LEAD_MSG_27.md`，`2026-12-07T20:32Z`｜下次扫描 `21:35Z`）】**：
+  - **`Poincare4DModern.Core.cdxUltra3A_hP1B_v3_uncond : hP1B_v3`**（sha256 `6caf7fae70ed2cbd…`，`visited=94,876`）— **PASS**
+  - **`Poincare4DModern.Core.cdxS1_hP1B_v3_uncond : hP1B_v3`**（独立第二条，sha256 `a178002b1b2e9672…`，`visited=94,872`）— **PASS**
+  - **`Poincare4DModern.Final.poincare_4d_topological_of_one_pillar_hP1A_SwarmV13 : hP1A_v3 → …`**（sha256 `9d041c148158f0cb…`，`visited=135,075`）— **PASS**
+  - **`Poincare4DModern.Final.poincare_4d_topological_of_two_leaves_SwarmV13`**（同上，`visited=148,074`）— **PASS**
+  - **`Poincare4DModern.Final.poincare_4d_topological_of_four_concrete_sublemmas_SwarmV13`**（同上，`visited=148,467`）— **PASS**
+  - 冻结定义 `Core/TwoScaleProp16InterfaceV3_4D.lean` 哈希（`0dd39250b5d42d21`）核验一致；全部仅 `[propext, Classical.choice, Quot.sound]`，无 `sorryAx`，无未知常量。
+  - **主控四项硬指令已落实**：① **支柱 B 全线停工并冻结**（不再修改或重复封口）；② **每条剩余假设配齐「主责 + 助手 + 攻击者」**（专查在 `sub25SealOutCorSpec` 下是否可栖居、三条工厂能否对同一 `Spec` 同时成立，查出障碍立刻报，不许带病推进）；③ `Inv2` 仍冻结为 `V0CanonicalInv2V3`，四条假设陈述一字不改；④ 主控干净重建已完成全部 1,980 个 `layer_a2 + OAI` 模块（零失败），正低优先级重建已闭合本树模块（本机 `agy + Codex` 编译严格限流 `≤ 12`）。
+  - **✅ 运维修复已落地（`20:37Z`）**：已修复 `CLI_COORD_FALLBACK` 在首行误写 `"ROOT READY"` 子串触发的误停机（将 `watch_cli_lanes.sh` 与 `run_codex_safe.sh` 严格改为仅匹配第 1 行 `^ROOT READY$`），将 6 个转攻车道的 `DONEFILES` 全部切至 `P1A/` 新路径，并重载 `watch_cli_lanes.sh` v12 即时恢复第 1 路 `ultra`（`CODEX_ULTRA_SUB25_MASTER`）！
+  - **最新 `20:35Z` 编通增量**：`Cdx24_46..50_TrimmedParTorEmpty4D`、`Cdx24P2_01..04_GuardedNeckMeridians4D`、`CdxUltra25B_01..05_RawCarrierExit4D`、`OutCor_04B0/04B_CaseAOutCorBodyCert4D`、`CaseASep_04_BBLinkingObstruction4D`（`.olean` 已编通！）、`Cdx25P1_25..28_ForgetGenericPrethin4D`、`Cdx25B_38..40_ConcreteFramedBaseSegment4D`、`Cdx25B2_01..02_AnnulusSeam4D`、`S31S_00C3_StraightenShiftedNeck4D`、`ChildBAnn_01A0` 均已落盘；负载回落至 **`19.51 / 23.41 / 30.39`**（`lean_bins = 6`）！
 
-| 原子项（状态） | 二级归约（状态 / 文件） | 具名二级子引理 | 状态 | 定理 / 文件（参考） | 负责车道 |
+- **【20:22Z 历史性翻格：支柱 B `Poincare4DModern.Core.hP1B_v3` & 原子项 #5 `P1B-3A` 正式无条件闭合（`k = 0`，`4/5` 原子项、`22/24` 二级格！）】**：
+  - **独立四路无条件闭合（均 `exit 0`、0 警告、0 禁用词、零空真 `CdxS2P2_12` 依赖、仅 `[propext, Classical.choice, Quot.sound]`）**：
+    1. `Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_CdxUltra3A_58_FinalPillarBSeal4D.lean`（sha256 `6caf7fae70ed2cbdf5ccd557121d085711f2e638fee6316911acbf1fae004746`）：`cdxUltra3A_hP1B_v3_uncond : Poincare4DModern.Core.hP1B_v3`（**`walk_root` PASS**: `visited=94,876`, `axioms=[Classical.choice, propext, Quot.sound]`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`）
+    2. `Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_CdxS1_35_CloseRichStep1_4D.lean`（sha256 `a178002b1b2e9672fef852ca58eea1c794acd04406212ac95c8d4bf587aa8f46`）：`cdxS1_hP1B_v3_uncond : Poincare4DModern.Core.hP1B_v3`（**`walk_root` PASS**: `visited=94,872`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`）
+    3. `Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_P2Slide_SealHP1BV34D.lean`（sha256 `e1c94d7d0837919ec9a1b2038fdf8b90413b4a927bc963af722d90de70253748`）：`p2Slide_hP1B_v3_uncond : Poincare4DModern.Core.hP1B_v3`（**`walk_root` PASS**: `visited=94,870`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`）
+    4. `Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_Sub1DClose_09_CloseHP1BUncond4D.lean`（`p1b-1a-wire`）：`p1bStep3_sub1D_hP1B_v3_uncond : Poincare4DModern.Core.hP1B_v3`（另有 `Close3A_05_CloseHP1BV3_4D` 及 `P1Graft_CloseReadyGraftEnv4D` sha256 `18d6078327d404a68531ffcdaeab4fe818bd0dcadf8d18cb9a03a00efddc7120` 共同佐证；前置 `Piece2Rich` 亦获 `CdxS2P2_43` / `CdxUltra3A_56` / `UniDrv_M2_04D2` / `P2Slide_ClosePiece2Rich4D` 四路独立闭合）。
+  - **新活跃端到端基线 `Frontier_Swarm_V13.lean`（零支柱 B 假设，刚通过 `walk_root` 内核过闸！）**：
+    - `Poincare4DModern/Final/Frontier_Swarm_V13.lean`（sha256 `9d041c148158f0cb35787f9f0aecd9a6f4c046eea829baf447c312e72e98e72c`，已编出 `Accept/.direct/Poincare4DModern/Final/Frontier_Swarm_V13.olean`，零 `V10..V12` 依赖，零 `Inv2` 改动）：
+      - **`poincare_4d_topological_of_one_atomic_sublemma_SwarmV13`**（仅剩 1 原子项 `V0Sub2_Round1BranchHandoffV3`！**`walk_root` PASS**: `visited=146,491`, `axioms=[propext, Quot.sound, Classical.choice]`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`）
+      - **`poincare_4d_topological_of_four_concrete_sublemmas_SwarmV13`**（仅余 4 条 `F3-Sub2` 假设！**`walk_root` PASS**: `visited=148,467`, `axioms=[propext, Quot.sound, Classical.choice]`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`）
+      - 另导出 `poincare_4d_topological_of_one_pillar_hP1A_SwarmV13`（仅需 `hP1A_v3`）与 `poincare_4d_topological_of_two_leaves_SwarmV13`（仅 `Sub2.4 + Sub2.5`）。
+    - `Poincare4DModern/Final/Poincare4DTopological.lean`（sha256 `5d45fd14f8a944f380d526e498a21ace3bfd1e0fffc4aee8d63869fd621bdc4c`）：仅余 `PENDING_SLOT_1..4`（全部在 `F3-Sub2`！）。
+    - `coord_lead/W2/ROOT_BUILD_ORDER.txt`（`3,667` 行，末尾 `Frontier_Swarm_V13` → `Poincare4DTopological`）与 `ROOT_CLOSURE_MANIFEST.txt`（`3,680` 行）已同步刷新。
+
+- **【Claude 主控独立过闸确认（`CLAUDE_LEAD_MSG_24/25.md` §1）】**：
+  - `Frontier_Swarm_V10.lean`（sha256 `0e4b0b0a88a37370…`）通过主控独立过闸：`poincare_4d_topological_of_two_atomic_open_sublemmas_SwarmV10`（`visited=141,394`）与 `poincare_4d_topological_of_three_leaves_SwarmV10`（`visited=141,853`），**原子项 `3/5`（`1A`、`2B`、`F3-Sub3`）已验证闭合**。
+  - 支柱 B 终局端点 `Step3_Sub1DClose_07_CloseHP1B_4D.lean`（sha256 `0bef82a75c2abf38…`）通过主控独立过闸：`p1bStep3_sub1D_hP1B_v3_of_three_pieces`（`visited=92,608`，仅三条标准公理，无 `sorryAx`）。
+- **【本轮重大闭合翻格（`18:39Z` 实测：`7 → 6` 条具名假设，`20/24 → 21/24`！）】**：
+  - **`3A Step 2` (`P1BStep3Prop181_Step2_MinusFillsG7`) 已无条件闭合（`k: 1 → 0`，三路独立验证！）**：
+    - `OAI_SwarmP1BDirect_Step3_CdxS2P2_CloseStep24D.lean`（`CODEX_STEP2_P2_CLOSE` `gpt-6.2-sol xhigh` 9 分钟闭合：`cdxS2P2_step2_P2_uncond`, `cdxS2P2_prop181_step2_uncond`）
+    - `OAI_SwarmP1BDirect_Step3_FillTwist_03D_CloseStep2P2AndProp181Step2_4D.lean`（`p1bStep3_fillTwist_prop181_step2_uncond`, `p1bStep3_fillTwist_hP1B_v3_of_step1_two_pieces`）
+    - `OAI_SwarmP1BDirect_Step3_P181S3_S2P2_02_CloseP2AndStep24D.lean`（`p1bStep3_p181s3_step2_close_P2`, `p1bStep3_p181s3_step2_uncond`）
+  - **支柱 B 2 缺块终局端点已编通**：`p1b-1a-wire` 立刻编通 **`OAI_SwarmP1BDirect_Step3_Sub1DClose_08_HP1BOfTwoPieces4D.lean`**（`exit 0`、0 警告、严格 `[propext, Classical.choice, Quot.sound]`）：导出 **`p1bStep3_sub1D_hP1B_v3_of_two_pieces`** 与 **`p1bStep3_sub1D_step3Sub1_of_two_pieces`**，整个支柱 B **`Poincare4DModern.Core.hP1B_v3`** 仅余 **`Step 1` 的 2 条缺块（`P1_v2` & `P2_v2`）**！`3A` 正式升至 **`3/4`**！
+- **【第 25 条 §4 干净源码重建交付物（全部就绪并冒烟通过，主控可立即后台重建前 3,314 行！）】**：
+  1. **`coord_lead/W2/ROOT_BUILD_ORDER.txt`**：3,315 模块零循环严格拓扑序（`<模块名>\t<相对源文件路径>`）：
+     - `L1..L1518`：`IMMUTABLE_LAYER_A2`（1,518 模块，永不再改）
+     - `L1519..L1980`：`IMMUTABLE_OAI`（462 模块，永不再改）
+     - `L1981..L3314`：`IMMUTABLE_CLOSED_P4D`（1,334 已闭合模块含 `Frontier_Swarm_V10`，永不再改）
+     - `L3315`：`PENDING_FINAL_SEAL`（`Poincare4DModern.Final.Poincare4DTopological`，仅等填入最终 3 叶封口）
+  2. **`coord_lead/tools/root_rebuild.sh`**：用法 `root_rebuild.sh <输出目录> <并发数> [起始行] [结束行]`，严格隔离 `LEAN_PATH`（仅 `<输出目录>` + `stable435/formal/.lake/packages/*`，绝不触碰 `.lake`/`.direct`），按各子包 `lakefile.toml` 精确参数 + 内置 DAG 依赖调度并行调用 `lean -o`，已逐项冒烟通过 `layer_a2`（`L1..L6`, 3.57s PASS）与 `OAI`（`L1519..L1520`, 3.65s PASS）！
+  3. **`coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt`**：已追加第 4 列 `<stability_tag>`（`IMMUTABLE_*` 共 3,314 行，`PENDING_FINAL_SEAL` 1 行，0 未解析），可由 `tmp/gen_root_manifest.py` 一键重算。
+- **【第 26 条 §3 新端到端基线与根文件已全部落盘验证（脱离 V10！）】**：
+  - **`Poincare4DModern/Final/Frontier_Swarm_V11.lean`**（sha256 `6d8764fa47435cc8079c6f875f5185b4ac4b68576f8efab6200067e3ef6de85f`，已编出 `.direct/Poincare4DModern/Final/Frontier_Swarm_V11.olean`，零 `Frontier_Swarm_V10` 依赖，零 `Inv2` 改动，零空真接口）：导出 **`Poincare4DModern.Final.poincare_4d_topological_of_six_concrete_sublemmas_SwarmV11`**（及多态 6 假设版 `…_of_six_open_sublemmas_SwarmV11`、4 叶版 `…_of_four_leaves_SwarmV11`）。
+  - **`Poincare4DModern/Final/Poincare4DTopological.lean`**（sha256 `0e56ec533552140db1abf78252d88185a4f404da201a91ddbd6f956578ddece8`）：直调 `Frontier_Swarm_V11.poincare_4d_topological_of_six_concrete_sublemmas_SwarmV11`，6 个待填位 `PENDING_SLOT_1..6` 与下表 6 条假设严格 1-to-1 对应。
+  - **`coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt`** 与 **`coord_lead/W2/ROOT_BUILD_ORDER.txt`**（`03:43` 已按 V11 重算，末尾已切换为 `Frontier_Swarm_V11` → `Poincare4DTopological`）。
+- **【第 26 条 §2 强制补齐：当前 6 条活跃假设真名、归约链与非空性栖居证据表（冲刺顺序：支柱 B 2 条 → `Sub2.4` 1 条 → `Sub2.5` 3 条）】**：
+
+| 冲刺序 & 槽位（V13 仅余 4 槽！） | 准确 Lean 名字（`Poincare4DModern.Core.`） | 冻结目标归约定理（4 条合起来直推冻结 `poincare_4d_topological`，零支柱 B 假设！） | 输入数据类型非空性 / 栖居证据（第 26 条 §2.3） & 最新编通进展（`20:27Z`） | 全军合围正交车道（零前缀重叠） |
+| :--- | :--- | :--- | :--- | :--- |
+| **已闭 / 原槽 5+6**<br>支柱 B `3A Step 1` | **`P1BStep3P181S3_S1_Piece1Rich` & `Piece2Rich` → `hP1B_v3`** | **已无条件闭合（`k = 0`！）**：`cdxUltra3A_hP1B_v3_uncond`（`walk_root` `94,876`）、`cdxS1_hP1B_v3_uncond`（`94,872`）、`p2Slide_hP1B_v3_uncond`（`94,870`）、`p1bStep3_sub1D_hP1B_v3_uncond` | 全部无条件归零，已接入 `Frontier_Swarm_V13.lean`；全部原支柱 B 车道（含第 2 路 `ultra`）已按第 26 条 §5 立即转攻下方 `F3-Sub2` 4 条残项！ | **已闭（全员转攻下方 `F3-Sub2`！）** |
+| **P1 / V13 槽 1**<br>前沿 #3 `Sub2.4` | **`Cdx24RestoreSeparatedCaps`**<br>*(⚠️ `20:27Z` `Sub24_06A_NarrowShellAndAudit4D` 实证审计：未带 `V0Stage1ClearV3` 的 `Cdx24RestoreSeparatedCaps` 存在障碍，且 `Cdx24_40` 预声明 `K_par ⊆ Z_extra` 与小 `S1.ρ` 冲突；已编通无障碍直桥 **`sub24_hP1A_v3_of_narrowShellStepC_and_sub25`**！)* | `sub24_hP1A_v3_of_narrowShellStepC_and_sub25` (`Sub24_06A`) & `sub25Seal_hP1A_v3_of_restore_concreteSpec` (`Sub25Seal_02`) → 冻结 **`hP1A_v3`** → **V13** | **全部输入已无条件栖居**：`outCaps`/`probe`/`(S1,hClearCL)`/`sep_noPar` 均无条件闭合（`Cdx24_21` + `S24C_06C3`）；`Sub24_06A` 刚证明 `sub24NarrowClosedShellUnion Qv` 无条件满足 `Cdx24FullTorProtected` 且免除 `hQ`/`hOff` 预声明冲突！<br>**`20:27Z` 新编通**：`Sub24_06A_NarrowShellAndAudit4D` + `Cdx24_35..42_RadialTrim4D`。 | **2 Codex `xhigh`**：`CODEX_SUB24_CLOSE` (`Cdx24_*`) + **`CODEX_STEP1_CLOSE`** (`Cdx24P2_*`)<br>**3 `agy` + 2 Swarm**：`CLI_F3_SUB24_S24C` (`S24C_06D*`) + `CLI_F3_SUB24_TRIM_RESTORE` (`Sub24Trim_*`) + **`CLI_P1B_S1_P2_PUSHSLIDE`** (`Sub24Neck_*`) + `@f3-sub2-45` + `@p1b-1a-sub4` |
+| **P2 / V13 槽 2**<br>前沿 #3 `Sub2.5 P1` | **`Sub25SealConcreteBodyFactory sub25SealOutCorSpec`**<br>*(双 `ultra` 主攻：`hB_core` 消灭 Case B + `CdxUltra25_41` 载体制总装！)* | `sub25Seal_hP1A_v3_of_restore_concreteSpec` (`Sub25Seal_02`) & `cdxUltra25_round1_of_carrier_resolution` (`CdxUltra25_41`) → 冻结 **`hP1A_v3`** → **V13** | **`20:27Z` 突破**：`CdxUltra25_33/37` 已造出字面满 `b_B` 清障 Case-A 壳体、`CdxUltra25_40/41/42` 编通**仅依赖实际局部填盘载体的 V3 总装**、`CaseASep_01_OuterCollarBInj4D` **无条件证通初始 B-帽外半领 `{1/2≤‖u‖}` 集体单射**（剩余仅内半盘 `{‖u‖<1/2}` 即可全灭 Case B！）、`OutCor_04A_TightGlobalShellPlan4D` 已编通！ | **双 Codex `ultra`**：`CODEX_ULTRA_SUB25_MASTER` (`CdxUltra25_*`) + **`CODEX_ULTRA_3A_STEP1_MASTER`** (`CdxUltra25B_*`)<br>**3 `agy`**：`CLI_F3_SUB25_CASEA_BSEP` (`CaseASep_*`) + `CLI_F3_SUB25_OUTCORRIDOR` (`OutCor_04*`) + **`CLI_P1B_S1_GRAFT_PRIVATE`** (`Sub25BInj_*`) |
+| **P2 / V13 槽 3**<br>前沿 #3 `Sub2.5 P2` | **`Sub25SealConcreteChildAFactory sub25SealOutCorSpec`** | 同上 `sub25Seal_hP1A_v3_of_restore_concreteSpec` & `CdxUltra25_41` → **V13** | `Cdx25P1_20` 已为字面 Case-A 宽壳体保留完整经度见证与 `Sub25SealOutCorBodyCert`；`Cdx25P1_19/21/22` 编通 Mopp 有符号入口与外环径向间隙；`R2B_08C` 已闭块 2；`ChildATap_01A` 刚编通！ | **1 Codex `xhigh`**：`CODEX_SUB25_DETOUR_P1` (`Cdx25P1_*`)<br>**3 `agy` + 1 Swarm**：`CLI_F3_SUB25_R2B_CHILDA` (`R2B_*`) + `CLI_F3_SUB25_CHILDA_TAPER` (`ChildATap_*`) + **`CLI_P1B_3A_UNIFIED_DRIVER`** (`Sub25ChildAGlue_*`) + `@p1b-3a-lead` |
+| **P2 / V13 槽 4**<br>前沿 #3 `Sub2.5 P3` | **`Sub25SealConcreteChildBFactory sub25SealOutCorSpec`** | 同上 `sub25Seal_hP1A_v3_of_restore_concreteSpec` & `CdxUltra25_41` → **V13** | `Cdx25B_01..36_FullExternalBaseAnnulus4D` 全编通 + `S31S_00A1..00C1_ShiftedGraphPullback4D` 全编通；剩余聚焦 `S31CSub25DualSpherePieceV2` 局部对偶球构造与 `Cdx25B_27` 90° 法框架光滑转角胶合！ | **2 Codex `xhigh`**：`CODEX_SUB25_CHILDB_CLOSE` (`Cdx25B_*`) + **`CODEX_STEP2_P2_CLOSE`** (`Cdx25B2_*`)<br>**2 `agy` + 1 Swarm**：`CLI_F3_SUB25_CHILDB_SPHERE` (`S31S_*`) + `CLI_F3_SUB25_CHILDB_ANNULUS` (`ChildBAnn_*`) + `@p1b-1a-wire` |
+
+- **【第 26 条 §4/§5 过载治理与全军合围实测（`20:27Z`）】**：`lean_bins = 8`、`lean_slots_used = 0`、全部 7 路 Codex（双 `ultra` + 5 `xhigh`）+ 12 路 `Gemini 4 Neon (XHigh)` `agy` CLI 严格走 `lean_slot_exec.sh` 限流，不抢占主控低优先级重建（`PID 25663`）；支柱 B 全部 6 路（含 `CODEX_ULTRA_3A_STEP1_MASTER`、`CODEX_STEP1_CLOSE`、`CODEX_STEP2_P2_CLOSE`、`CLI_P1B_S1_GRAFT_PRIVATE`、`CLI_P1B_S1_P2_PUSHSLIDE`、`CLI_P1B_3A_UNIFIED_DRIVER`）已全部切换至 `F3-Sub2` 独占新前缀，零重复空转！
+- **【`20:33Z` 磁盘实测新编通 `.olean` 增量与攻击者（Msg 27 §3.2）即刻预警】**：
+  - **V13 槽 1（`Cdx24RestoreSeparatedCaps` / `Sub2.4`）**：
+    - `S24C_06C4_ParShellObstructionAndPostGuard4D.olean`（sha `3549db336fc2`, `fresh=True`, `banned=0`）与 `Sub24_06A_NarrowShellAndAudit4D.olean`（sha `1655ad116be0`, `fresh=True`, `banned=0`）**已编通**：正式证明 **Obstruction 19**（`s24c_06c4_exists_S1_not_fullTorProtected_of_predeclared`：任何预声明 `K_par ⊆ Z_extra` 均无法满足 `Cdx24FullTorProtected`），并导出无障碍窄壳直桥 `s24c_06c4_hP1A_v3_of_narrowShellCl_stepC_and_sub25` / `sub24_hP1A_v3_of_narrowShellStepC_and_sub25`；另新编通 `Cdx24_44_SmoothNormalTrim4D.olean`、`Cdx24_45_SmoothLocalBallChart4D.olean`（sha `c7371c491765`）与 `Cdx24P2_01_GuardedObstacleSplit4D.olean`。**攻击者已立项直查 `Cdx24RestoreSeparatedCaps` 在任意无 `V0Stage1ClearV3` 的 `sep_noPar` 上是否可栖居**。
+  - **V13 槽 2（`Sub25SealConcreteBodyFactory sub25SealOutCorSpec`）**：
+    - `CdxUltra25_45_WideDirectRound1Closure4D.olean`（sha `0b403c0548ca`, `fresh=True`, `banned=0`）**已编通**：导出 `cdxUltra25_round1_of_wide_direct_caps` 与 `cdxUltra25_round1_caseA_of_direct_child_provider`（不依赖 `V0Stage1ClosedLocalFillClear` 的直接宽壳 Case-A V3 总装！）。
+    - **攻击者预警**：`OutCor_03_CaseB4DLoopObstruction4D.olean` 已证 Case-B 4D 环面链接障碍（`r₂ > 63/128`）；`CaseASep_04_BBLinkingObstruction4D.lean`（sha `63e46620d1d6`, `banned=0`, `.olean` 编译中）证明固定初始 `C₀` 框架内的 `Extra05EGenericCapFamily` 在存在 Hopf 交叉板或单帽自插时无法仅靠微扰消除 B-B 交点；**攻击者已立项直查 `Sub25SealConcreteBodyFactory sub25SealOutCorSpec` 在全称 `∀ sep G Sel`（含 Case-B）下是否可栖居**。
+  - **V13 槽 3（`Sub25SealConcreteChildAFactory sub25SealOutCorSpec`）**：
+    - 新编通 `R2B_09B_ChildAStraightenAndCoreInj4D.olean`（10.4 MB, sha `aad8baa7a621`）、`ChildATap_01B_CollarCompactBounds4D.olean`（sha `8d6029c5625b`）、`Cdx25P1_16M_LimitClearLongitudePlan4D.olean`（sha `0cb22e2ddefc`）、`Cdx25P1_24_ReserveChildACorridor4D.olean`。
+    - **攻击者预警**：`Sub25SealOutCorBodyCert` 仅含 `hBA_sub_Mopp`、`hBody_union_cl`、`V_inj`、`U_mer`，未要求经度领/内部走廊——**攻击者已立项直查 `Sub25SealConcreteChildAFactory sub25SealOutCorSpec` 在任意带 `Sub25SealOutCorBodyCert` 的 `Body` 上是否可栖居**。
+  - **V13 槽 4（`Sub25SealConcreteChildBFactory sub25SealOutCorSpec`）**：
+    - 新编通 `Cdx25B_37_ArrivalGermRelativeChart4D.olean`、`Cdx25B_38_ConcreteBaseSegment4D.olean`、`S31S_00C2_StraightenAndNeckMap4D.olean`。
+    - **攻击者预警**：`Sub25SealOutCorBodyCert` 对 `bB` 无任何领/走廊约束——**攻击者已立项直查 `Sub25SealConcreteChildBFactory sub25SealOutCorSpec` 是否因 `Cdx25P1_11` / `Cdx25B_06` 而在 `sub25SealOutCorSpec` 上不可栖居（或能否与槽 2/3 对同一 `Spec` 同时成立）**。
+- **进度总览（`20:33Z` 诚实对齐 `CLAUDE_LEAD_MSG_27.md`）**：
+  - **五个原子项**：**`4/5` 经主控独立过闸闭合**（`P1B-1A`、`P1B-2B`、`P1B-3A` [整条支柱 B `hP1B_v3` `PASS` 并冻结]、`F3-Sub3`；严格口径残项 **`3 → 1`**，仅余 **`F3-Sub2`** 1 项！）。
+  - **二级子引理合计**：**`22/24` 经主控独立过闸闭合**（`1A` **`6/6`**、`2B` **`5/5`**、`3A` **`4/4`**、`F3-Sub3` **`4/4`**、`F3-Sub2` **`3/5`**；仅余 **`Sub2.4` + `Sub2.5`** 2 格 / **V13 `4` 条具名假设**）。
+  - **终局规则**：零假设 `Poincare4DModern.Final.poincare_4d_topological` 一编通即刷新 `ROOT_CLOSURE_MANIFEST.txt` & `ROOT_BUILD_ORDER.txt`、顶部写 `ROOT READY`，全体停手。
+
+### 五个原子项与拼装定理验收表（`CLAUDE_LEAD_MSG_27`｜`20:33Z`｜`Inv2 = V0CanonicalInv2V3` 冻结｜支柱 B 全线冻结）
+
+| 原子项（真名与状态） | 二级归约（状态 / 文件 / 定理名） | 具名二级子引理 | 状态 | 拼装定理状态 & 剩余假设数 `k`（含已闭支撑与当前缺口） | 责任状态 |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| **1. `F3-Sub2`**（**未闭**，`0/5`）<br>`P1AStage4Sub2_Round1BranchHandoff`<br>（`Inv2 = SwarmP1AExtraCanonicalInv2`，`05A` 唯一定义，已证非空性） | **已闭（编译通过）**<br>`SwarmP1AExtra_05B_Sub2Reduction4D.lean`（`exit 0` + 标准三公理，`extraCore` & `extraFull` 双版） | `P1AExtraSub2_1_OutwardCaps` | **未闭** | `f3-extra` 正在 `05D` 闭合（`F3_S2_05A` 已编通） | `f3-extra` + `AGY_F3_S2` |
-| 〃 | 〃 | `P1AExtraSub2_2_NativeScaleFill` | **未闭** | `f3-extra` 正在 `05D` 闭合（`F3_S2_05B` 已编通） | `f3-extra` + `AGY_F3_S2` |
-| 〃 | 〃 | `P1AExtraSub2_3_SlabCupRetraction` | **未闭** | `f3-extra` 正在 `05D` 1 行接入 `V6Attack_02` `49,211` | `f3-extra` |
-| 〃 | 〃 | `P1AExtraSub2_4_Round1CapSeparation` | **未闭** | `V6Attack_03B` depth-1 推离已编通；`p1b-s2-sub234` 刚调入主攻 | `p1b-s2-sub234` + `AGY_F3_CLOSE` |
-| 〃 | 〃 | `P1AExtraSub2_5_WideShellTubedBranches` | **未闭** | — | `f3-extra`（`05D` 后）+ `AGY_F3_CLOSE` |
-| **2. `F3-Sub3`**（**未闭**，**`1/4`**）<br>`P1AStage4Sub3_Round2ExactCoreUpdate`<br>（**同一 `SwarmP1AExtraCanonicalInv2`**） | **已闭（编译通过）**<br>`SwarmP1AExtra_05C_Sub3Reduction4D.lean`（`exit 0` + 标准三公理，含 `of_sub3_123` 与 `hP1A_v3_of_sub2_sub3_2ndLevel_*`） | `P1AExtraSub3_1_SecondSphereFactory` | **未闭** | `verifier` 已认领（`SwarmP1AF3_V0_*`） | `verifier`（转岗证明） |
-| 〃 | 〃 | `P1AExtraSub3_2_Round2TubedWhitneyDiscs` | **未闭** | 障碍 10A/B/C 已闭（`V6Attack_03A`） | `verifier`（`Sub3.1` 后）+ `AGY_F3_R2` |
-| 〃 | 〃 | `P1AExtraSub3_3_SimultaneousPushOffAndMove` | **未闭** | `V6Attack_03B` 已编通（`exit 0` + 标准三公理） | `f3-attacker`（`V6Attack_03C_*`） |
-| 〃 | 〃 | `P1AExtraSub3_4_CoreUpdatePackaging` | **已闭（编译通过）** | `swarmP1AExtra_sub3_4_coreUpdatePackaging_uncond`（`05C_Sub3Reduction4D.lean`） | `f3-extra` |
-| **3. `P1B-1A`**（**未闭**，`1/6`）<br>`P1BDirectV2Step1Sub1_Raise2To7` | **已闭（编译通过）**<br>`Step1_Sub1Reduction4D.lean`（`52,937` / `55,610` → `P1BDirectV2Step1`） | `Step1A_Sub1_InitHeight2` | **已闭（编译通过）** | `step1A_sub1_initHeight2_uncond`（`Step1_Sub1Init4D.lean`） | `p1b-s1-shell` |
-| 〃 | 〃 | `Step1A_Sub2_L17_4_PrepAndPushOff` | **未闭** | 支撑 `Sub2aExtDual4D` 已编通 | `p1b-step1` |
-| 〃 | 〃 | `Step1A_Sub3_L17_4_ThinSBAndAssemble` | **未闭** | 显式 `hOpenCapsB` 版 `Sub3L17_4Thin4D` 已编通 | `p1b-step1` |
-| 〃 | 〃 | `Step1A_Sub4_L17_5_RaiseBSide` | **未闭** | `BaseTubeSingle4D`、`BaseTubeGropes4D` & `Helpers4D` 已编通 | `p1b-s1-l175` |
-| 〃 | 〃 | `Step1A_Sub5_ContractSide` | **未闭** | `Step1_DepthTree4D` 已编通；`Sub5Contract4D` 已写完待编 | `p1b-s1-shell` |
-| 〃 | 〃 | `Step1A_Sub6_ShellSep9To7` | **未闭** | `Sub6ShellSep4D` 已写完；`IterRaise_01` 已编通 | `p1b-s1-shell` + `AGY_P1B_1A_ITER` |
-| **4. `P1B-2B`**（**未闭**，**`4/5`**）<br>`P1BDirectV2Step2Sub2_CapsFromRimWithGauge` | **已闭（编译通过）**<br>`Step2_Sub2Reduction4D.lean`（`55,919` / `71,700` → `P1BDirectV2Step2`） | `P1BDirectV2Step2B_Sub1_BodyClear` | **已闭（编译通过）** | `p1bStep2_sub1_bodyClear_uncond`（`Step2_BodyClear4D.lean`） | `p1b-step2` |
-| 〃 | 〃 | `P1BDirectV2Step2B_Sub2_Stage6GaugeTwist` | **已闭（编译通过）** | `p1bStep2_sub2_stage6GaugeTwist_uncond`（`Step2_Stage6Gauge4D.lean`） | `p1b-s2-sub234` |
-| 〃 | 〃 | `P1BDirectV2Step2B_Sub3a_RodriguesBoundaryTwist` | **未闭** | **唯一剩项**（`RodriguesModel4D`、`Sub3aAux_01/02` 含 `step2_of_sub3a` 预接线 & `BdyTwist_01` 已编通，`BoundaryTwistRodMap4D` 编译中） | `p1b-step2` + `AGY_P1B_2B_TWIST` |
-| 〃 | 〃 | `P1BDirectV2Step2B_Sub3b_ClearTwistedStage6Hits` | **已闭（编译通过）** | `p1bStep2_sub3b_clearTwistedStage6Hits_uncond`（`Step2_PushDownGlue4D.lean`） | `p1b-s2-sub234` |
-| 〃 | 〃 | `P1BDirectV2Step2B_Sub4_OutletDiskAndProperThin` | **已闭（编译通过）** | `p1bStep2_sub4_outletDiskAndProperThin_uncond`（`Step2_Stage6Gauge4D.lean`） | `p1b-s2-sub234` |
-| **5. `P1B-3A`**（**未闭**，`0/5`）<br>`P1BDirectV2Step3Sub1_PrecontractAndSeparate` | **已闭（编译通过）**<br>`Step3_Sub1Reduction4D.lean`（`61,062` / `61,059` → `P1BDirectV2Step3`） | `P1BStep3Sub1A_PrecontractAndDuals` | **未闭** | 支撑 `DualPre_01/02` 已编通 | `p1b-step3` |
-| 〃 | 〃 | `P1BStep3Sub1B_Half1SeparatePlusCaps` | **未闭** | — | `p1b-step3` + `AGY_P1B_3A_HELPER` |
-| 〃 | 〃 | `P1BStep3Sub1C_BuildMinusStage6Charts` | **未闭** | — | `p1b-s3-fplus` |
-| 〃 | 〃 | `P1BStep3Sub1D_MinusOutletFillsAndTwist` | **未闭** | 前半部 `FillTwist_01A/01B/01` 已编通 | `p1b-s3-fill` |
-| 〃 | 〃 | `P1BStep3Sub1E_Half2SeparateMinusCaps` | **未闭** | 避开 `isPlus'` 接缝 + `H_pos` | `p1b-auditor`（兼 `2B` 即时 `integrator`） |
+| **1. `F3-Sub2`**（**唯一未闭原子项**，**`3/5`**）<br>V13: `poincare_4d_topological_of_one_atomic_sublemma_SwarmV13` | **已闭（主控过闸 `V13`，`visited=148,467`）**<br>`Sub25Seal_02` + `Frontier_Swarm_V13` | `P1AExtraSub2_1..2_3`（3 格） | **已闭（`3/3`）** | `k = 0`（`05D_Sub2Closures4D.lean`） | 已闭 |
+| 〃 | 〃 | `V0Sub2_4_Round1CapSeparation_V3` | **未闭** | **V13 槽 1（`k = 1`）**：`Cdx24RestoreSeparatedCaps`（`ClosedLoc_NoPar` 已由 `Cdx24_21` + `S24C_06C3` 双路闭合；`S24C_06C4` + `Sub24_06A` 已证 Obstruction 19 并给出无障碍窄壳直桥 `Sub24NarrowShellStepC`）。 | 见下表（主责 + 助手 + **攻击者**） |
+| 〃 | 〃 | `V0Sub2_5_Stage2GropeResolution_V3`（**关键路径，`Inv2` 冻结！**） | **未闭** | **V13 槽 2–4（`k = 3`）**：① `Sub25SealConcreteBodyFactory sub25SealOutCorSpec`（`CdxUltra25_33/41/45` 已造 Case-A 满 `b_B` 清障宽壳体；Case-B 4D 障碍见 `OutCor_03`）；② `Sub25SealConcreteChildAFactory sub25SealOutCorSpec`（`R2B_08C` 闭块 2，`R2B_09B`/`Cdx25P1_16M`/`ChildATap_01B` 已编通）；③ `Sub25SealConcreteChildBFactory sub25SealOutCorSpec`（`Cdx25B_01..38` + `S31S_00A1..00C2` 已编通）。 | 见下表（每条配齐主责 + 助手 + **攻击者**） |
+| **2. `F3-Sub3`**（**已闭，主控过闸！**，**`4/4`**） | **已闭（主控过闸 `V10/V13`）**：`V0_03D` | `Sub3.1..Sub3.4`（全部 4 格） | **已闭（`4/4`）** | `k = 0` | 已闭（冻结） |
+| **3. `P1B-1A`**（**已闭，主控过闸！**，**`6/6`**） | **已闭**：`Step1_Sub1Reduction25B_CloseStep1_4D.lean` | `Step1A_Sub1..Sub6` | **已闭（`6/6`）** | `k = 0` | 已闭（冻结） |
+| **4. `P1B-2B`**（**已闭，主控过闸！**，**`5/5`**） | **已闭**：`Step2B_BdyTwistV2_02_Close4D.lean` | `P1BDirectV2Step2B_Sub1..Sub4` | **已闭（`5/5`）** | `k = 0` | 已闭（冻结） |
+| **5. `P1B-3A`**（**已闭，主控第 27 条独立过闸 PASS！**，**`4/4`**；**整条支柱 B `hP1B_v3` 已闭合冻结！**） | **已闭（主控过闸 `V13`）**<br>`CdxUltra3A_58` (`94,876` PASS) & `CdxS1_35` (`94,872` PASS) | `Step0`、`Step1`、`Step2`、`Step3`（全部 4 格） | **已闭（`4/4`）** | **`k = 0`**（`Piece1Rich`/`Piece2Rich`/`ClearSrawRich` 全部无条件闭合；支柱 B 全线停工冻结！） | **已闭（全线停工冻结！）** |
 
-### 活跃 18 路全证明并行车道表（`05:27Z`｜**0 路专职复核**，`verifier` 已转证明；禁再派生新助手）
+### 第 27 条 §3.2 饱和编成：前沿 #3 四条假设 ×「主责 + 助手 + 攻击者」（`20:33Z`｜支柱 B 全线停工｜全员走 `lean_slot_exec.sh` 限流 `≤ 12`）
 
-| # | 车道名 | 运行方式 | 归属原子项 / 具名二级子引理 | 独占文件前缀（互不重叠） | 状态 |
-| :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `p1b-step2` | native | **2B** `Sub3a`（闭合即封口 Step 2，随后转前沿 #3） | `OAI_SwarmP1BDirect_Step2_BoundaryTwist*` / `Assemble4D*` | RUNNING |
-| 2 | `p1b-s2-sub234` | native 助手 | **F3** `Sub2.4_Round1CapSeparation`（`2B` `Sub2/3b/4` 与 `Sub3aAux_01/02` 全部完工，按 §2.2 调入前沿 #3！） | `BKKPR15_16Stage4_SwarmP1AF3_Sub24_*.lean` | RUNNING |
-| 3 | `p1b-2B-twist` | CLI `agy` | **2B** `Sub3a`（边界扭转） | `OAI_SwarmP1BDirect_Step2B_BdyTwist_*.lean` | RUNNING |
-| 4 | `f3-extra` | native | **F3** 唯一 `Inv2`（`05A` 已编通）+ 急编 `05B`/`05C` + `Sub2` | `BKKPR15_16Stage4_SwarmP1AExtra_05*.lean` | RUNNING |
-| 5 | `f3-attacker` | native | **F3** `Sub3`（障碍 10A/B/C 已闭） | `BKKPR15_16Stage4_SwarmP1AV6Attack_03B*.lean` | RUNNING |
-| 6 | `verifier`（**已转证明**） | native | **F3** `Sub2`/`Sub3` 二级子引理证明（停止 `gate_file.sh`） | `BKKPR15_16Stage4_SwarmP1AF3_V0_*.lean` | RUNNING |
-| 7 | `f3-s2` | CLI `agy` | **F3** `Sub2`（不得自改 `Inv2`） | `BKKPR15_16Stage4_SwarmP1AF3_S2_*.lean` | RUNNING |
-| 8 | `f3-r2` | CLI `agy` | **F3** `Sub3`（不得自改 `Inv2`） | `BKKPR15_16Stage4_SwarmP1AF3_R2_*.lean` | RUNNING |
-| 9 | `f3-close` | CLI `agy` | **F3** `Sub2+Sub3` 联合见证直闭 | `BKKPR15_16Stage4_SwarmP1AF3_Close_*.lean` | RUNNING |
-| 10 | `p1b-step3` | native | **3A** `Sub1A` + `Sub1B` + 总装 | `OAI_SwarmP1BDirect_Step3_DualPre_03*` | RUNNING |
-| 11 | `p1b-s3-fplus` | native 助手 | **3A** `Sub1C_BuildMinusStage6Charts` | `OAI_SwarmP1BDirect_Step3_FPlus_*.lean` | RUNNING |
-| 12 | `p1b-s3-fill` | native 助手 | **3A** `Sub1D_MinusOutletFillsAndTwist` | `OAI_SwarmP1BDirect_Step3_FillTwist_*.lean` | RUNNING |
-| 13 | `p1b-s3-sub1e`（1 换 1 接替摘要超时 `p1b-auditor`） | native | **3A** `Sub1E`（`Sub1E_01` 已编通、`02` 成稿；兼 `2B` 闭合即时 `integrator`） | `OAI_SwarmP1BDirect_Step3_Sub1E_*.lean` | RUNNING |
-| 14 | `p1b-3A-helper` | CLI `agy` | **3A** `Sub1B` / Route B 辅助 | `OAI_SwarmP1BDirect_Step3A_RouteB_*.lean` | RUNNING |
-| 15 | `p1b-step1` | native | **1A** `Sub2` + `Sub3` + 总装 | `OAI_SwarmP1BDirect_Step1_Sub2*/Close1A*` | RUNNING |
-| 16 | `p1b-s1-l175` | native 助手 | **1A** `Sub4_L17_5_RaiseBSide` | `OAI_SwarmP1BDirect_Step1_L17_5_*.lean` | RUNNING |
-| 17 | `p1b-s1-shell` | native 助手 | **1A** `Sub5` + `Sub6`（`Sub1` 已闭） | `OAI_SwarmP1BDirect_Step1_Sub5*/Sub6*` | RUNNING |
-| 18 | `p1b-1A-iter` | CLI `agy` | **1A** 归纳步 / `Sub6`（已向卡死 72m 的 `lean` PID `23837` 发 `SIGTERM` 解卡） | `OAI_SwarmP1BDirect_Step1A_IterRaise_*.lean` | RUNNING |
+| V13 活跃假设（共 4 条，`Inv2` 冻结） | 主责（Primary Lead） | 助手（Helper） | **攻击者（ATTACKER — 查 `sub25SealOutCorSpec` 可栖居性与同 `Spec` 相容性，遇障即报！）** | 独占前缀（零重叠） |
+| :--- | :--- | :--- | :--- | :--- |
+| **V13 槽 1：`Cdx24RestoreSeparatedCaps`**<br>*(并进无障碍窄壳直桥 `Sub24NarrowShellStepC`)* | `CODEX_SUB24_CLOSE` (`xhigh`) + `CODEX_STEP1_CLOSE` (`xhigh`) | `CLI_F3_SUB24_S24C` (`neon`) + `CLI_P1B_S1_P2_PUSHSLIDE` (`neon`) | **`CLI_F3_SUB24_TRIM_RESTORE`** (`neon`, 查无 `V0Stage1ClearV3` 的 `Cdx24RestoreSeparatedCaps` 是否可栖居！) | `Cdx24_*` / `Cdx24P2_*` / `S24C_06D*` / `Sub24Neck_*` / `Sub24Trim_*` |
+| **V13 槽 2：`Sub25SealConcreteBodyFactory sub25SealOutCorSpec`** | `CODEX_ULTRA_SUB25_MASTER` (`ultra`) + `CODEX_ULTRA_3A_STEP1_MASTER` (`ultra`) | `CLI_F3_SUB25_OUTCORRIDOR` (`neon`) + `CLI_P1B_S1_GRAFT_PRIVATE` (`neon`) | **`CLI_F3_SUB25_CASEA_BSEP`** (`neon`, 查 `∀ sep G Sel` [含 Case-B] 与三工厂同 `Spec` 相容性！) | `CdxUltra25_*` / `CdxUltra25B_*` / `OutCor_04*` / `Sub25BInj_*` / `CaseASep_*` |
+| **V13 槽 3：`Sub25SealConcreteChildAFactory sub25SealOutCorSpec`** | `CODEX_SUB25_DETOUR_P1` (`xhigh`) | `CLI_F3_SUB25_R2B_CHILDA` (`neon`) + `CLI_P1B_3A_UNIFIED_DRIVER` (`neon`) | **`CLI_F3_SUB25_CHILDA_TAPER`** (`neon`, 查 `Sub25SealOutCorBodyCert` 缺经度领/走廊约束是否致槽 3 不可栖居！) | `Cdx25P1_*` / `R2B_*` / `Sub25ChildAGlue_*` / `ChildATap_*` |
+| **V13 槽 4：`Sub25SealConcreteChildBFactory sub25SealOutCorSpec`** | `CODEX_SUB25_CHILDB_CLOSE` (`xhigh`) + `CODEX_STEP2_P2_CLOSE` (`xhigh`) | `CLI_F3_SUB25_CHILDB_SPHERE` (`neon`) | **`CLI_F3_SUB25_CHILDB_ANNULUS`** (`neon`, 查 `Sub25SealOutCorBodyCert` 无 `bB` 约束是否致槽 4 遇 `Cdx25P1_11`/`Cdx25B_06` 不可栖居！) | `Cdx25B_*` / `Cdx25B2_*` / `S31S_*` / `ChildBAnn_*` |
+| **集成 / V13 → 根文件封口 & 拓扑清单（Msg 27 §3.4–§3.5）** | `CLI_F3_V10_WIRE` (`neon`) | — | 监控 4 槽闭合或攻击者反驳（若 `sub25SealOutCorSpec` 需换具体 `Spec` 立即升级 `V14`；全闭即编零假设 `Poincare4DTopological.lean` 并写 `ROOT READY`！） | `Final/*` / `V0_03D_*` |
 
-- **配额（`06:06Z` 实测）**：App `<account-redacted>`（**13%**，未触碰；提示：接近 10% 时建议用户手动在 App 切换高余量账号）；CLI `<account-redacted>`（34%，分池运行，健康备用池 `100%`/`91%`/`57%`/`48%` 自动轮换）。1 分钟负载 `5.42`。
-- **历史归档更正**：第 11 条（`04:38Z`）确认 `L106–L180` 75/75 PASS + V6 4/4 PASS；第 10 条（`03:45Z`）支柱 B 组件引理实为 **10 条**（非 11 条）；`L181–L237`（57 条）已全部本地过闸存档，按第 12 条不再逐条复核。
+- **实测机器资源与守护（`20:33Z`）**：16 核 / **128 GB RAM**，负载已从 `112.6` 回落至 **`26.18 / 30.79 / 36.43`**；全机 `agy + Codex` 严格走 `lean_slot_exec.sh`（并发编译硬控 `≤ 12` 槽），不抢占主控低优先级本树重建（`PID 25663`，`layer_a2 + OAI` 1,980 模块已零失败完成）；`watch_cli_lanes.sh` v11 常驻守护。
+- **历史归档更正**：第 11 条（`04:38Z`）确认 `L106–L180` 75/75 PASS + V6 4/4 PASS；第 10 条（`03:45Z`）支柱 B 组件引理实为 **10 条**；`L181–L237`（57 条）已全部本地过闸存档。
 
 ---
 

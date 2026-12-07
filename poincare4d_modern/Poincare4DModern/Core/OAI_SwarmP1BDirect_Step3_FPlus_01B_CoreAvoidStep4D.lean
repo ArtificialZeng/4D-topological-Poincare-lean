@@ -62,7 +62,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
     p1bStep3_oai_stage_openTube r.surface hWo hr_W
   obtain ⟨δ_pt, hδpt_pos, hδpt⟩ := p1bStep3_exists_puncturedTorus_axis_width
   choose K_ho hKho_cpt hKho_int hKho_split using fun o : r.Outlet =>
-    fplus_towerBody_split (hadm.children o) (lt_min (hδz_pos o) (by positivity : 0 < ρ_tube0 / 2))
+    fplus_towerBody_split (hadm.sub o) (lt_min (hδz_pos o) (by positivity : 0 < ρ_tube0 / 2))
   choose ρ_sep_ho hρsho_pos hSep_ho using fun o : r.Outlet =>
     p1bStep3_oai_compact_disj_surfaceTube r.surface hWo hr_W (hKho_cpt o)
       ((hUc_disj o).mono ((hKho_int o).trans (hUc_int o)) subset_union_left)
@@ -168,16 +168,20 @@ theorem fplus_lift_oaiTower_step_coreAvoid
   have hρ_rad_c : ρ_base < 4 * (1 - η_c / 8) := lt_of_lt_of_le hρ_lt (Finset.min'_le R_all _ (by simp [R_all]))
   have hρ_c_lt : ∀ o, ρ_base < 8 * ρ_c o := fun o => lt_of_lt_of_le hρ_lt (Finset.min'_le R_all _ (by
     simp only [R_all, Finset.mem_insert, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and]
-    tauto))
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inl (Or.inl (Or.inl ⟨o, rfl⟩)))))))))))))
   have hρ_g_lt : ∀ o, ρ_base < 8 * δ_germ o := fun o => lt_of_lt_of_le hρ_lt (Finset.min'_le R_all _ (by
     simp only [R_all, Finset.mem_insert, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and]
-    tauto))
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inl (Or.inl (Or.inr ⟨o, rfl⟩)))))))))))))
   have hρ_sb_lt : ∀ o, ρ_base < ρ_sep_b o := fun o => lt_of_lt_of_le hρ_lt (Finset.min'_le R_all _ (by
     simp only [R_all, Finset.mem_insert, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and]
-    tauto))
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inl (Or.inr ⟨o, rfl⟩))))))))))))
   have hρ_sho_lt : ∀ o, ρ_base < ρ_sep_ho o := fun o => lt_of_lt_of_le hρ_lt (Finset.min'_le R_all _ (by
     simp only [R_all, Finset.mem_insert, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and]
-    tauto))
+    exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr ⟨o, rfl⟩)))))))))))
   obtain ⟨e, S, hG, hS_W, hS_tube, hS_twoZone, _, hS_torNorm, hS_basis, hS_torus, _, hS_base⟩ :=
     hSurf ρ_base hρ0 hρ_surf hTW_cd hTW_bij hTW_inj hTW_norm hTW_snd hTW_id hsgn hb_eq
   let ρ_tor : ℝ := ρ_base / 8
@@ -297,18 +301,19 @@ theorem fplus_lift_oaiTower_step_coreAvoid
     have h1 := hΦ_inj (hUbox_W (hOsurf_cl_sub (subset_closure (hCol_in_Osurf x₁ p₁ hge₁))))
       (hUbox_W (hOsurf_cl_sub (subset_closure (hCol_in_Osurf x₂ p₂ hge₂)))) hEq
     rw [heq₁, heq₂] at h1
-    have h2 := e_r.injOn
+    have h1_src : (r.surface.sites.torusInclusion (outOf x₁).1.1.1 _, _) ∈ e_r.source :=
       (htube_sub0 ⟨hsurf_sub (r.surface.sites.torus_mem_surface (outOf x₁).1.1.2 _ ht₁), mem_ball_zero_iff.mpr ht0₁⟩).1
+    have h2_src : (r.surface.sites.torusInclusion (outOf x₂).1.1.1 _, _) ∈ e_r.source :=
       (htube_sub0 ⟨hsurf_sub (r.surface.sites.torus_mem_surface (outOf x₂).1.1.2 _ ht₂), mem_ball_zero_iff.mpr ht0₂⟩).1
-      (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
+    have h2 := e_r.injOn h1_src h2_src (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
     have h3 := r.surface.sites.torusInclusion_eq (outOf x₁).1.1.2 (outOf x₂).1.1.2
       (puncturedTorus_subset_chart ht₁) (puncturedTorus_subset_chart ht₂) (congrArg Prod.fst h2)
     have hf_ne : (outOf x₁).1.2 ≠ (outOf x₂).1.2 := fun hf =>
       hne' (houtOf_inj (Subtype.ext (Prod.ext (Subtype.ext h3.1) hf)))
     cases hf1 : (outOf x₁).1.2 <;> cases hf2 : (outOf x₂).1.2
     · exact hf_ne (hf1.trans hf2.symm)
-    · linarith [hpos₁ hf1, hneg₂ hf2, congrArg (fun q : r.sites.ambientSurface × ℂ => q.2.re) h2]
-    · linarith [hneg₁ hf1, hpos₂ hf2, congrArg (fun q : r.sites.ambientSurface × ℂ => q.2.re) h2]
+    · linarith [hpos₁ hf1, hneg₂ hf2, congrArg (fun q : r.surface.sites.ambientSurface × ℂ => q.2.re) h2]
+    · linarith [hneg₁ hf1, hpos₂ hf2, congrArg (fun q : r.surface.sites.ambientSurface × ℂ => q.2.re) h2]
     · exact hf_ne (hf1.trans hf2.symm)
   have hKc_disj_col : ∀ o₁ x₂ (p₂ : StandardHandle), o₁ ≠ outOf x₂ → 1 - η_c / 8 ≤ ‖(p₂.1 : Euc2)‖ →
       Φ ((h (outOf x₂)).attachingBoundary.chart
@@ -342,7 +347,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
         rw [heq] at hy_S
         have hle := hS_torNorm (Sum.elim (fun j => j.cast hG) (fun j => j.cast hG) x) _ _ ht
           (by rcases x with j | j <;> exact hy_S) htube
-        linarith [hexit hlt]
+        have hgt := hexit hlt; dsimp only [ρ_tor] at hgt; linarith
       · have hp1 : ‖(p.1 : Euc2)‖ = 1 := le_antisymm (mem_closedBall_zero_iff.mp p.1.2) (not_lt.mp hlt)
         exact ⟨⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩, by simpa [TW_n] using hb_match x ⟨p, mem_sphere_zero_iff_norm.mpr hp1⟩⟩
   have hChild_pw : Pairwise (fun x₁ x₂ =>
@@ -373,7 +378,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
       rw [heq] at hy_S
       have hle := hS_torNorm (Sum.elim (fun j => j.cast hG) (fun j => j.cast hG) x) _ _ ht
         (by rcases x with j | j <;> exact hy_S) htube
-      linarith [hexit hlt]
+      have hgt := hexit hlt; dsimp only [ρ_tor] at hgt; linarith
   have hChild_open_disj_one : ∀ x y_idx,
       Disjoint (SmoothModelGrope4D.openCapsCarrier (G_x x)) (SmoothModelGrope4D.bodyCarrier (G_x y_idx)) := by
     intro x y_idx
@@ -386,7 +391,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
             ((hΦ_inj (hUbox_W (hUc_sub _ (hKc_sub _ hz₁))) (hUbox_W (hUc_sub _ (hKc_sub _ hz₂))) hEq.symm) ▸ hKc_sub _ hz₂)
         · exact hKc_disj_col (outOf x) y_idx p₂ (fun h => hxy (houtOf_inj h)) hge₂ (hEq ▸ ⟨z₁, hKc_sub _ hz₁, rfl⟩)
       · rcases hGx_body y_idx _ hy_b with ⟨z₂, hz₂, hEq⟩ | ⟨p₂, hge₂, hEq⟩
-        · exact hKc_disj_col (outOf y_idx) x p₁ (fun h => hxy.symm (houtOf_inj h)) hge₁ ⟨z₂, hKc_sub _ hz₂, hEq⟩
+        · exact hKc_disj_col (outOf y_idx) x p₁ (fun h => Ne.symm hxy (houtOf_inj h)) hge₁ ⟨z₂, hKc_sub _ hz₂, hEq⟩
         · exact hCol_pw_disj x y_idx p₁ p₂ hxy hge₁ hge₂ hEq
   let G : SmoothModelGrope4D b (d + 1) :=
     { stage := S
@@ -394,11 +399,12 @@ theorem fplus_lift_oaiTower_step_coreAvoid
       childB := fun j => G_x (Sum.inr j)
       childA_inter_stage := fun j => hChild_inter_stage (Sum.inl j)
       childB_inter_stage := fun j => hChild_inter_stage (Sum.inr j)
-      child_body_pw := hChild_pw
-      child_openCaps_disj_body := fun x =>
-        Disjoint.union_right (Disjoint.union_right (hChild_open_disj_S x)
-          (disjoint_iUnion_right.mpr fun j => hChild_open_disj_one x (Sum.inl j)))
-          (disjoint_iUnion_right.mpr fun j => hChild_open_disj_one x (Sum.inr j)) }
+      child_body_pw := by rintro (j₁ | j₁) (j₂ | j₂) hne <;> exact hChild_pw hne
+      child_openCaps_disj_body := by
+        rintro (j | j) <;>
+        exact Disjoint.union_right (Disjoint.union_right (hChild_open_disj_S _)
+          (disjoint_iUnion_right.mpr fun k => hChild_open_disj_one _ (Sum.inl k)))
+          (disjoint_iUnion_right.mpr fun k => hChild_open_disj_one _ (Sum.inr k)) }
   have hS_zone_K : ∀ y ∈ S.toThickened.thickening, y ∈ Φ '' K_body ∨
       ∃ p : StandardHandle, 1 - η / 8 ≤ ‖(p.1 : Euc2)‖ ∧
         y = Φ (r.surface.attachingBoundary.chart (p1bStep3_polarCollarMap η ρ_base sgn (TW (handleToEuc4 p)))) := by
@@ -422,11 +428,12 @@ theorem fplus_lift_oaiTower_step_coreAvoid
     obtain ⟨heq, ht, _, _, _, ht0, hpos, hneg, _⟩ := hCol_props x p hge
     have h1 := hΦ_inj (hr_W ⟨s, hs, rfl⟩) (hUbox_W (hOsurf_cl_sub (subset_closure (hCol_in_Osurf x p hge)))) hEq
     rw [heq] at h1
-    have h2 := e_r.injOn
+    have hs_src : (s, (0 : ℂ)) ∈ e_r.source :=
       (htube_sub0 ⟨hsurf_sub hs, mem_ball_zero_iff.mpr (by rw [norm_zero]; exact hρt0_pos)⟩).1
+    have ht_src : (r.surface.sites.torusInclusion (outOf x).1.1.1 _, _) ∈ e_r.source :=
       (htube_sub0 ⟨hsurf_sub (r.surface.sites.torus_mem_surface (outOf x).1.1.2 _ ht), mem_ball_zero_iff.mpr ht0⟩).1
-      (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
-    have hre := congrArg (fun q : r.sites.ambientSurface × ℂ => q.2.re) h2
+    have h2 := e_r.injOn hs_src ht_src (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
+    have hre := congrArg (fun q : r.surface.sites.ambientSurface × ℂ => q.2.re) h2
     cases hf : (outOf x).1.2
     · linarith [hpos hf, Complex.zero_re]
     · linarith [hneg hf, Complex.zero_re]
@@ -438,7 +445,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
     rcases hKho_split o' z_b hzb with hzK | ⟨zc, hlo, hhi, rfl⟩
     · exact hKc_disj_col o' x p hne'.symm hge ⟨z_b, hUc_int o' (hKho_int o' hzK), hEq⟩
     · have hg0 : (h o').attachingBoundary.chart (zc, 0) =
-          r.surface.chart (r.sites.outletChart o'.1.1.1 o'.1.2 1 (zc, 0)) := by
+          r.surface.chart (r.surface.sites.outletChart o'.1.1.1 o'.1.2 1 (zc, 0)) := by
         rw [hδz_eq o' zc (by linarith [min_le_left (δ_z o') (ρ_tube0 / 2)]) hhi, hOutChart_eq o']; rfl
       rw [hg0, fplus_outletChart_zero_eq] at hEq
       obtain ⟨heq, ht, _, _, _, ht0, hpos, hneg, _⟩ := hCol_props x p hge
@@ -450,14 +457,14 @@ theorem fplus_lift_oaiTower_step_coreAvoid
         htube_sub0 ⟨hsurf_sub (r.surface.sites.torus_mem_surface o'.1.1.2 _ hpt), mem_ball_zero_iff.mpr hwn⟩
       have h1 := hΦ_inj ho_src.2 (hUbox_W (hOsurf_cl_sub (subset_closure (hCol_in_Osurf x p hge)))) hEq
       rw [heq] at h1
-      have h2 := e_r.injOn ho_src.1
+      have ht_src : (r.surface.sites.torusInclusion (outOf x).1.1.1 _, _) ∈ e_r.source :=
         (htube_sub0 ⟨hsurf_sub (r.surface.sites.torus_mem_surface (outOf x).1.1.2 _ ht), mem_ball_zero_iff.mpr ht0⟩).1
-        (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
+      have h2 := e_r.injOn ho_src.1 ht_src (by rw [congrFun he_eq, congrFun he_eq]; exact h1)
       have h3 := r.surface.sites.torusInclusion_eq o'.1.1.2 (outOf x).1.1.2
         (puncturedTorus_subset_chart hpt) (puncturedTorus_subset_chart ht) (congrArg Prod.fst h2)
       have hf_ne : o'.1.2 ≠ (outOf x).1.2 := fun hf =>
         hne'.symm (Subtype.ext (Prod.ext (Subtype.ext h3.1) hf))
-      have hre := congrArg (fun q : r.sites.ambientSurface × ℂ => q.2.re) h2
+      have hre := congrArg (fun q : r.surface.sites.ambientSurface × ℂ => q.2.re) h2
       cases hfo : o'.1.2 <;> cases hfx : (outOf x).1.2
       · exact hf_ne (hfo.trans hfx.symm)
       · have hge0 : 0 ≤ (toComplex (TorusFactor.first.signedDistance (1 - ‖zc‖)) 0).re := by
@@ -533,7 +540,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
     have hstage_disj_all : ∀ {b' : FramedDiskBoundary M K} (S' : SmoothModelSurfaceStage4D b'),
         S'.toThickened.thickening ⊆ S.toThickened.thickening →
         Disjoint S'.toThickened.thickening (Φ '' r.surface.image) →
-        (∀ (p : ScaledDisk) (_hp : p ∈ r.sites.sites) (f : TorusFactor) (z : ℂ),
+        (∀ (p : ScaledDisk) (_hp : p ∈ r.surface.sites.sites) (f : TorusFactor) (z : ℂ),
           1 - ρ_tube0 < ‖z‖ → ‖z‖ ≤ 1 →
           Φ (r.surface.chart (r.surface.sites.outletChart p f 1 (z, 0))) ∉ S'.toThickened.thickening) →
         Disjoint S'.toThickened.thickening (Φ '' fplusTowerBody (Tower.attach r h)) := by
@@ -555,10 +562,10 @@ theorem fplus_lift_oaiTower_step_coreAvoid
           (Φ '' fplusTowerBody (Tower.attach r h)) := by
       intro j; rw [hbody_eq]
       have hsubA : ((G_x (Sum.inl j)).subGrope hαA hρs0 hρ32).1.carrier ⊆ (G_x (Sum.inl j)).carrier :=
-        union_subset ((G_x (Sum.inl j)).subGrope hαA hρs0 hρ32).2.1
+        union_subset_union ((G_x (Sum.inl j)).subGrope hαA hρs0 hρ32).2.1
           ((G_x (Sum.inl j)).subGrope hαA hρs0 hρ32).2.2.1
       have hsubB : ((G_x (Sum.inr j)).subGrope hαB hρs0 hρ32).1.carrier ⊆ (G_x (Sum.inr j)).carrier :=
-        union_subset ((G_x (Sum.inr j)).subGrope hαB hρs0 hρ32).2.1
+        union_subset_union ((G_x (Sum.inr j)).subGrope hαB hρs0 hρ32).2.1
           ((G_x (Sum.inr j)).subGrope hαB hρs0 hρ32).2.2.1
       refine ⟨Disjoint.union_right ((hGx_avoid_other _).1.mono_left hsubA)
           (disjoint_iUnion_right.mpr fun o' => ?_),
@@ -572,7 +579,8 @@ theorem fplus_lift_oaiTower_step_coreAvoid
         · exact ((hGx_avoid_other _).2 o' he).mono_left hsubB
     have hcarrier_union : ∀ {b' : FramedDiskBoundary M K} (H : SmoothModelGrope4D b' (d + 1)),
         H.carrier ⊆ H.stage.toThickened.thickening ∪
-          (⋃ j, (H.childA j).carrier) ∪ (⋃ j, (H.childB j).carrier) := by
+          (⋃ j, SmoothModelGrope4D.carrier (H.childA j)) ∪
+          (⋃ j, SmoothModelGrope4D.carrier (H.childB j)) := by
       intro _ H y hy
       rcases hy with ((h1 | h2) | h3) | (h4 | h5)
       · exact Or.inl (Or.inl h1)
@@ -621,24 +629,30 @@ theorem fplus_lift_stage3_child_coreAvoid
         FramedDisk d U₅) :
     FPlusPolarLiftCoreSpec (K := OG.obstacleWExt) 2 (dec.h₃ i₁ i₂ i₃) T6.W U_box T6.Φ := by
   have ha₁ : (Tower.attach dec.r₁ dec.h₁).Admissible := dec.eq₁ ▸ T6.admissible
-  have ha₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).Admissible := dec.eq₂ i₁ ▸ ha₁.children i₁
-  have ha₃ : (Tower.attach (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)).Admissible := dec.eq₃ i₁ i₂ ▸ ha₂.children i₂
-  have ha₄ : (Tower.attach (dec.r₄ i₁ i₂ i₃) (dec.h₄ i₁ i₂ i₃)).Admissible := dec.eq₄ i₁ i₂ i₃ ▸ ha₃.children i₃
+  have ha₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).Admissible := dec.eq₂ i₁ ▸ ha₁.sub i₁
+  have ha₃ : (Tower.attach (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)).Admissible := dec.eq₃ i₁ i₂ ▸ ha₂.sub i₂
+  have ha₄ : (Tower.attach (dec.r₄ i₁ i₂ i₃) (dec.h₄ i₁ i₂ i₃)).Admissible := dec.eq₄ i₁ i₂ i₃ ▸ ha₃.sub i₃
   have hW_K : Disjoint (T6.Φ '' T6.W) OG.obstacleWExt :=
     disjoint_compl_left.mono_left (T6.image_sub.trans (H5.U_sub_ext k))
+  have hs₁ : (Tower.attach dec.r₁ dec.h₁).support ⊆ T6.W :=
+    dec.eq₁ ▸ (subset_union_left.trans T6.base_sub)
+  have hs₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).support ⊆ T6.W :=
+    dec.eq₂ i₁ ▸ (Tower.child_subset dec.h₁ i₁).trans hs₁
+  have hs₃ : (Tower.attach (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)).support ⊆ T6.W :=
+    dec.eq₃ i₁ i₂ ▸ (Tower.child_subset (dec.h₂ i₁) i₂).trans hs₂
   have hh₃_W : (dec.h₃ i₁ i₂ i₃).support ⊆ T6.W :=
-    ((dec.h₃_sub_tower i₁ i₂ i₃).trans subset_union_left).trans T6.base_sub
+    (Tower.child_subset (dec.h₃ i₁ i₂) i₃).trans hs₃
   rw [dec.eq₄ i₁ i₂ i₃] at hSub hh₃_W ⊢
   refine fplus_lift_oaiTower_step_coreAvoid (dec.r₄ i₁ i₂ i₃) (dec.h₄ i₁ i₂ i₃)
-    (dec.ne₄ i₁ i₂ i₃) ha₄ T6.openW T6.smooth T6.regular T6.injective hh₃_W hW_K hUo hUW hSub ?_
+    (by obtain ⟨x⟩ := dec.ne₄ i₁ i₂ i₃; exact ⟨x.1, x.2⟩) ha₄ T6.openW T6.smooth T6.regular T6.injective hh₃_W hW_K hUo hUW hSub ?_
   intro i₄ U₄ hU₄_o hU₄_sub hU₄_int _
   have ha₅ : (Tower.attach (dec.r₅ i₁ i₂ i₃ i₄) (dec.h₅ i₁ i₂ i₃ i₄)).Admissible :=
-    dec.eq₅ i₁ i₂ i₃ i₄ ▸ ha₄.children i₄
+    dec.eq₅ i₁ i₂ i₃ i₄ ▸ ha₄.sub i₄
   have hh₄_W : (dec.h₄ i₁ i₂ i₃ i₄).support ⊆ T6.W :=
     (Tower.child_subset (dec.h₄ i₁ i₂ i₃) i₄).trans hh₃_W
   rw [dec.eq₅ i₁ i₂ i₃ i₄] at hU₄_int hh₄_W ⊢
   refine fplus_lift_oaiTower_step_coreAvoid (dec.r₅ i₁ i₂ i₃ i₄) (dec.h₅ i₁ i₂ i₃ i₄)
-    (dec.ne₅ i₁ i₂ i₃ i₄) ha₅ T6.openW T6.smooth T6.regular T6.injective hh₄_W hW_K
+    (by obtain ⟨x⟩ := dec.ne₅ i₁ i₂ i₃ i₄; exact ⟨x.1, x.2⟩) ha₅ T6.openW T6.smooth T6.regular T6.injective hh₄_W hW_K
     hU₄_o (hU₄_sub.trans hUW) hU₄_int ?_
   intro i₅ U₅ hU₅_o hU₅_sub hU₅_int hU₅_disj
   obtain ⟨d, hgerm, hd⟩ := hd₆ i₄ i₅ U₅ hU₅_o (hU₅_sub.trans hU₄_sub) hU₅_int hU₅_disj
@@ -661,15 +675,19 @@ theorem fplus_lift_stage2_child_coreAvoid
     (hSub : (dec.h₂ i₁ i₂).interiorSupport ⊆ U_box) :
     FPlusPolarLiftCoreSpec (K := OG.obstacleWExt) 3 (dec.h₂ i₁ i₂) T6.W U_box T6.Φ := by
   have ha₁ : (Tower.attach dec.r₁ dec.h₁).Admissible := dec.eq₁ ▸ T6.admissible
-  have ha₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).Admissible := dec.eq₂ i₁ ▸ ha₁.children i₁
-  have ha₃ : (Tower.attach (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)).Admissible := dec.eq₃ i₁ i₂ ▸ ha₂.children i₂
+  have ha₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).Admissible := dec.eq₂ i₁ ▸ ha₁.sub i₁
+  have ha₃ : (Tower.attach (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)).Admissible := dec.eq₃ i₁ i₂ ▸ ha₂.sub i₂
   have hW_K : Disjoint (T6.Φ '' T6.W) OG.obstacleWExt :=
     disjoint_compl_left.mono_left (T6.image_sub.trans (H5.U_sub_ext k))
+  have hs₁ : (Tower.attach dec.r₁ dec.h₁).support ⊆ T6.W :=
+    dec.eq₁ ▸ (subset_union_left.trans T6.base_sub)
+  have hs₂ : (Tower.attach (dec.r₂ i₁) (dec.h₂ i₁)).support ⊆ T6.W :=
+    dec.eq₂ i₁ ▸ (Tower.child_subset dec.h₁ i₁).trans hs₁
   have hh₂_W : (dec.h₂ i₁ i₂).support ⊆ T6.W :=
-    ((dec.h₂_sub_tower i₁ i₂).trans subset_union_left).trans T6.base_sub
+    (Tower.child_subset (dec.h₂ i₁) i₂).trans hs₂
   rw [dec.eq₃ i₁ i₂] at hSub hh₂_W ⊢
   refine fplus_lift_oaiTower_step_coreAvoid (dec.r₃ i₁ i₂) (dec.h₃ i₁ i₂)
-    (dec.ne₃ i₁ i₂) ha₃ T6.openW T6.smooth T6.regular T6.injective hh₂_W hW_K hUo hUW hSub ?_
+    (by obtain ⟨x⟩ := dec.ne₃ i₁ i₂; exact ⟨x.1, x.2⟩) ha₃ T6.openW T6.smooth T6.regular T6.injective hh₂_W hW_K hUo hUW hSub ?_
   intro i₃ U₃ hU₃_o hU₃_sub hU₃_int _
   refine fplus_lift_stage3_child_coreAvoid T6 dec i₁ i₂ i₃ hU₃_o (hU₃_sub.trans hUW) hU₃_int ?_
   intro i₄ i₅ U₅ hU₅_o _ hU₅_int _

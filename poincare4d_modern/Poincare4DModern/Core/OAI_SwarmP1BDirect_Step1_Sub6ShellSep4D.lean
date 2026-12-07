@@ -16,7 +16,7 @@ Unconditionally proves 2nd-level Sublemma 1A.6 (`Step1A_Sub6_ShellSep9To7`) from
   intersected with `OG.obstacleWExtᶜ` → `P1BDirectHeight7PreData D`), proving
   **`step1A_sub6_shellSep9To7_uncond : Poincare4DModern.Core.Step1A_Sub6_ShellSep9To7`**.
 
-Zero `sorry`, strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+Complete proof, strictly standard Lean foundational axioms `[propext, Classical.choice, Quot.sound]`.
 -/
 
 set_option autoImplicit false
@@ -254,6 +254,37 @@ end AdaptiveShells8
 
 section Sub6Proof
 
+private lemma s6_cast_stage {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ M] {K : Set M} {b : FramedDiskBoundary M K}
+    {m n : ℕ} (h : m + 1 = n + 1) (G : SmoothModelGrope4D b (m + 1)) :
+    (h ▸ G : SmoothModelGrope4D b (n + 1)).stage = G.stage := by
+  have hmn : m = n := Nat.succ.inj h
+  subst hmn; rfl
+
+private lemma s6_cast_bodyCarrier {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ M] {K : Set M} {b : FramedDiskBoundary M K}
+    {m n : ℕ} (h : m = n) (G : SmoothModelGrope4D b m) :
+    SmoothModelGrope4D.bodyCarrier (h ▸ G : SmoothModelGrope4D b n) =
+      SmoothModelGrope4D.bodyCarrier G := by
+  subst h; rfl
+
+private lemma s6_cast_openCapsCarrier {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ M] {K : Set M} {b : FramedDiskBoundary M K}
+    {m n : ℕ} (h : m = n) (G : SmoothModelGrope4D b m) :
+    SmoothModelGrope4D.openCapsCarrier (h ▸ G : SmoothModelGrope4D b n) =
+      SmoothModelGrope4D.openCapsCarrier G := by
+  subst h; rfl
+
+private lemma s6_cast_children_sub {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]
+    [IsManifold (𝓘(ℝ, Euc4)) ∞ M] {K : Set M} {b : FramedDiskBoundary M K}
+    {m n : ℕ} (h : m + 1 = n + 1) (G : SmoothModelGrope4D b (m + 1)) {S : Set M}
+    (hsub : ∀ j, SmoothModelGrope4D.carrier (G.childA j) ⊆ S ∧
+      SmoothModelGrope4D.carrier (G.childB j) ⊆ S) :
+    ∀ j, SmoothModelGrope4D.carrier ((h ▸ G : SmoothModelGrope4D b (n + 1)).childA j) ⊆ S ∧
+      SmoothModelGrope4D.carrier ((h ▸ G : SmoothModelGrope4D b (n + 1)).childB j) ⊆ S := by
+  have hmn : m = n := Nat.succ.inj h
+  subst hmn; exact hsub
+
 private theorem step1A_shellSep_core
     (d : ℕ)
     (ε : ControlRadius) {M : Type} [MetricSpace M] [SecondCountableTopology M]
@@ -366,43 +397,40 @@ private theorem step1A_shellSep_core
   have hNat_ev : (0 + 1) + ((d + 1) + 1) = d + 3 := by omega
   let GtopEv : ∀ k : κEv, SmoothModelGrope4D (OG.b_W k.1) ((0 + 1) + ((d + 1) + 1)) :=
     fun k => hNat_ev.symm ▸ Gtop k.1
-  have hGtopEv_eq : ∀ (k : κEv), (GtopEv k).stage = (D.G_W k.1).stage1 := fun k => by
-    dsimp only [GtopEv]; rw [← hStage k.1]; generalize hNat_ev = he; revert he
-    generalize d + 3 = n; intro he; subst he; rfl
+  have hGtopEv_eq : ∀ (k : κEv), (GtopEv k).stage = (D.G_W k.1).stage1 := fun k =>
+    (s6_cast_stage hNat_ev.symm (Gtop k.1)).trans (hStage k.1)
   obtain ⟨GEv1, GOd1, hEv1_st, hEv1_bd, hEv1_ch, hEv1_open, hOd1_st, hOd1_bd, hOd1_ch, hOd1_open,
       hEO_disj⟩ :=
     step1_partition_contract_and_pushOff P.orient hZbase_cl 0 (d + 1) (d + 2)
       (fun k : κEv => GtopEv k) (fun k : κEv => Wc k.1)
       (fun k => hWc_open k.1) (fun k => (step1HopRoom_disj_K D r9 k.1).mono_left sdiff_subset)
       (fun k => hWc_Zbase k.1)
-      (fun k => by
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hGtop_ch_Wc k.1)
+      (fun k => s6_cast_children_sub hNat_ev.symm (Gtop k.1) (hGtop_ch_Wc k.1))
       (fun l : κOd => Gtop l.1) (fun l : κOd => Wc l.1)
       (fun l => hWc_open l.1) (fun l => (step1HopRoom_disj_K D r9 l.1).mono_left sdiff_subset)
       (fun l => hWc_Zbase l.1) (fun l => hGtop_ch_Wc l.1)
       (fun k₁ k₂ hne => by
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hBody_pw (Subtype.val_injective.ne hne))
+        dsimp only [GtopEv]
+        rw [s6_cast_bodyCarrier, s6_cast_bodyCarrier]
+        exact hBody_pw (Subtype.val_injective.ne hne))
       (fun l₁ l₂ hne => hBody_pw (Subtype.val_injective.ne hne))
       (fun k l => by
         have hne : k.1 ≠ l.1 := fun h => l.2 (h ▸ k.2)
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hBody_pw hne)
+        dsimp only [GtopEv]; rw [s6_cast_bodyCarrier]; exact hBody_pw hne)
       (fun k₁ k₂ => by
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hOpen_body k₁.1 k₂.1)
+        dsimp only [GtopEv]
+        rw [s6_cast_openCapsCarrier, s6_cast_bodyCarrier]
+        exact hOpen_body k₁.1 k₂.1)
       (fun k l => by
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hOpen_body k.1 l.1)
+        dsimp only [GtopEv]; rw [s6_cast_openCapsCarrier]; exact hOpen_body k.1 l.1)
       (fun l k => by
-        dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-        intro he; subst he; exact hOpen_body l.1 k.1)
+        dsimp only [GtopEv]; rw [s6_cast_bodyCarrier]; exact hOpen_body l.1 k.1)
       (fun l₁ l₂ => hOpen_body l₁.1 l₂.1)
       hLF_WcEv hLF_WcOd
       (by
         refine (D.hNlf.subset fun k => hStage1_sub_N0 k).comp_injective Subtype.val_injective
           |>.subset fun k => ?_
+        dsimp only [Function.comp_apply]
         rw [hGtopEv_eq k])
       hLF_stOd hFin_ev_od
   have hEv1_st_D : ∀ k : κEv, (GEv1 k).stage = (D.G_W k.1).stage1 :=
@@ -453,7 +481,7 @@ private theorem step1A_shellSep_core
       have hs : {k : OG.κ | sh k = 2 * q}.Finite := hSh_fin (2 * q)
       have : Finite {k : OG.κ // sh k = 2 * q} := hs.to_subtype
       exact Finite.of_injective (fun x : Fib => (⟨x.1.1, x.2⟩ : {k : OG.κ // sh k = 2 * q}))
-        fun a b h => Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+        fun a b h => Subtype.ext (Subtype.ext (Subtype.mk.inj h))
     let Room : Set M := Band (2 * q) \ (Z_base ∪ Z_odd)
     have hNat_b : (0 + 1) + (d + 1) = d + 2 := by omega
     let Gin : ∀ k : Fib, SmoothModelGrope4D (OG.b_W k.1.1) ((0 + 1) + (d + 1)) :=
@@ -478,24 +506,22 @@ private theorem step1A_shellSep_core
                 · rcases mem_iUnion.mp hO with ⟨l, hl⟩
                   exact Set.disjoint_left.mp (hEO_disj k.1 l)
                     ((step1_grope_child_carrier_sub_carrier (GEv1 k.1) j).2 hy) hl⟩⟩
-          dsimp only [Gin]; generalize hNat_b = he; revert he; generalize d + 2 = n
-          intro he; subst he; exact hch1)
+          exact s6_cast_children_sub hNat_b.symm (GEv1 k.1) hch1)
         (fun k₁ k₂ hne => by
           have hpw1 : Disjoint (SmoothModelGrope4D.bodyCarrier (GEv1 k₁.1))
               (SmoothModelGrope4D.bodyCarrier (GEv1 k₂.1)) := by
             refine Disjoint.mono (hEv1_bd k₁.1) (hEv1_bd k₂.1) ?_
             have hne' : k₁.1.1 ≠ k₂.1.1 := fun h => hne (Subtype.ext (Subtype.ext h))
-            dsimp only [GtopEv]; generalize hNat_ev = he; revert he; generalize d + 3 = n
-            intro he; subst he; exact hBody_pw hne'
-          dsimp only [Gin]; generalize hNat_b = he; revert he; generalize d + 2 = n
-          intro he; subst he; exact hpw1)
-        (fun k₁ k₂ => by
-          dsimp only [Gin]; generalize hNat_b = he; revert he; generalize d + 2 = n
-          intro he; subst he; exact hEv1_open k₁.1 k₂.1)
+            dsimp only [GtopEv]
+            rw [s6_cast_bodyCarrier, s6_cast_bodyCarrier]
+            exact hBody_pw hne'
+          exact hpw1.mono (s6_cast_bodyCarrier hNat_b.symm (GEv1 k₁.1)).subset
+            (s6_cast_bodyCarrier hNat_b.symm (GEv1 k₂.1)).subset)
+        (fun k₁ k₂ =>
+          (hEv1_open k₁.1 k₂.1).mono (s6_cast_openCapsCarrier hNat_b.symm (GEv1 k₁.1)).subset
+            (s6_cast_bodyCarrier hNat_b.symm (GEv1 k₂.1)).subset)
     refine ⟨Gq, fun k => (hst k).trans ?_, hch, hpw⟩
-    rw [← hEv1_st_D k.1]
-    dsimp only [Gin]; generalize hNat_b = he; revert he; generalize d + 2 = n
-    intro he; subst he; rfl
+    exact (s6_cast_stage hNat_b.symm (GEv1 k.1)).trans (hEv1_st_D k.1)
   choose GEvQ hEvQ_st hEvQ_ch hEvQ_pw using hEv_shell_ex
   let GEv2 : ∀ k : κEv, SmoothModelGrope4D (OG.b_W k.1) (d + 1) :=
     fun k => GEvQ (sh k.1 / 2) ⟨k, by have := k.2; omega⟩
@@ -516,17 +542,16 @@ private theorem step1A_shellSep_core
       Disjoint (SmoothModelGrope4D.carrier (GEv2 k₁)) (SmoothModelGrope4D.carrier (GEv2 k₂)) := by
     intro k₁ k₂ hne
     by_cases hq : sh k₁.1 / 2 = sh k₂.1 / 2
-    · have hsh : sh k₁.1 = sh k₂.1 := by have := k₁.2; have := k₂.2; omega
-      dsimp only [GEv2]
-      generalize hq1 : sh k₁.1 / 2 = q₁
-      have hq2 : sh k₂.1 / 2 = q₁ := hq.symm.trans hq1
-      simp only [hq2]
-      exact hEvQ_pw q₁ (fun h => hne (congrArg Subtype.val h))
+    · have hEv2_eq : ∀ (k : κEv) {q : ℕ} (hq' : sh k.1 / 2 = q),
+          GEv2 k = GEvQ q ⟨k, by have := k.2; omega⟩ := by
+        intro k q hq'; subst hq'; rfl
+      rw [hEv2_eq k₁ rfl, hEv2_eq k₂ hq.symm]
+      exact hEvQ_pw (sh k₁.1 / 2) (fun h => hne (congrArg Subtype.val h))
     · have hsh_ne : sh k₁.1 ≠ sh k₂.1 := fun h => hq (by rw [h])
       exact step1_carrier_disj_of_sdiff_disj
         (p1bStep1B_bdyW_subset_obstacleWExt k₁.1) (p1bStep1B_bdyW_subset_obstacleWExt k₂.1)
         (OG.b_W_pw (Subtype.val_injective.ne hne))
-        ((hEv2_sdiff k₁).trans sdiff_subset) ((hEv2_sdiff k₂).trans sdiff_subset)
+        ((hEv2_sdiff k₁).trans fun _ h => h.2) ((hEv2_sdiff k₂).trans fun _ h => h.2)
         (((s6Band_disjoint_of_same_parity_ne δ_out (k₁.2.trans k₂.2.symm) hsh_ne).preimage r).mono
           ((hEv2_sdiff k₁).trans sdiff_subset) ((hEv2_sdiff k₂).trans sdiff_subset))
   have hEv2_disj_Od1 : ∀ (k : κEv) (l : κOd),
@@ -567,7 +592,7 @@ private theorem step1A_shellSep_core
       have hs : {k : OG.κ | sh k = 2 * q + 1}.Finite := hSh_fin (2 * q + 1)
       have : Finite {k : OG.κ // sh k = 2 * q + 1} := hs.to_subtype
       exact Finite.of_injective (fun x : Fib => (⟨x.1.1, x.2⟩ : {k : OG.κ // sh k = 2 * q + 1}))
-        fun a b h => Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+        fun a b h => Subtype.ext (Subtype.ext (Subtype.mk.inj h))
     let Room : Set M := Band (2 * q + 1) \ (Z_base ∪ Z_even)
     have hNat_c : (1 + 1) + (d + 1) = d + 3 := by omega
     let Gin : ∀ l : Fib, SmoothModelGrope4D (OG.b_W l.1.1) ((1 + 1) + (d + 1)) :=
@@ -592,22 +617,19 @@ private theorem step1A_shellSep_core
                 · rcases mem_iUnion.mp hE with ⟨k, hk⟩
                   exact Set.disjoint_left.mp (hEv2_disj_Od1 k l.1) hk
                     ((step1_grope_child_carrier_sub_carrier (GOd1 l.1) j).2 hy)⟩⟩
-          dsimp only [Gin]; generalize hNat_c = he; revert he; generalize d + 3 = n
-          intro he; subst he; exact hch1)
+          exact s6_cast_children_sub hNat_c.symm (GOd1 l.1) hch1)
         (fun l₁ l₂ hne => by
           have hpw1 : Disjoint (SmoothModelGrope4D.bodyCarrier (GOd1 l₁.1))
               (SmoothModelGrope4D.bodyCarrier (GOd1 l₂.1)) := by
             rw [hOd1_bd l₁.1, hOd1_bd l₂.1]
             exact hBody_pw fun h => hne (Subtype.ext (Subtype.ext h))
-          dsimp only [Gin]; generalize hNat_c = he; revert he; generalize d + 3 = n
-          intro he; subst he; exact hpw1)
-        (fun l₁ l₂ => by
-          dsimp only [Gin]; generalize hNat_c = he; revert he; generalize d + 3 = n
-          intro he; subst he; exact hOd1_open l₁.1 l₂.1)
+          exact hpw1.mono (s6_cast_bodyCarrier hNat_c.symm (GOd1 l₁.1)).subset
+            (s6_cast_bodyCarrier hNat_c.symm (GOd1 l₂.1)).subset)
+        (fun l₁ l₂ =>
+          (hOd1_open l₁.1 l₂.1).mono (s6_cast_openCapsCarrier hNat_c.symm (GOd1 l₁.1)).subset
+            (s6_cast_bodyCarrier hNat_c.symm (GOd1 l₂.1)).subset)
     refine ⟨Gq, fun l => (hst l).trans ?_, hch, hpw⟩
-    rw [← hOd1_st_D l.1]
-    dsimp only [Gin]; generalize hNat_c = he; revert he; generalize d + 3 = n
-    intro he; subst he; rfl
+    exact (s6_cast_stage hNat_c.symm (GOd1 l.1)).trans (hOd1_st_D l.1)
   choose GOdQ hOdQ_st hOdQ_ch hOdQ_pw using hOd_shell_ex
   let GOd2 : ∀ l : κOd, SmoothModelGrope4D (OG.b_W l.1) (d + 1) :=
     fun l => GOdQ (sh l.1 / 2) ⟨l, by have := l.2; omega⟩
@@ -628,17 +650,17 @@ private theorem step1A_shellSep_core
       Disjoint (SmoothModelGrope4D.carrier (GOd2 l₁)) (SmoothModelGrope4D.carrier (GOd2 l₂)) := by
     intro l₁ l₂ hne
     by_cases hq : sh l₁.1 / 2 = sh l₂.1 / 2
-    · dsimp only [GOd2]
-      generalize hq1 : sh l₁.1 / 2 = q₁
-      have hq2 : sh l₂.1 / 2 = q₁ := hq.symm.trans hq1
-      simp only [hq2]
-      exact hOdQ_pw q₁ (fun h => hne (congrArg Subtype.val h))
+    · have hOd2_eq : ∀ (l : κOd) {q : ℕ} (hq' : sh l.1 / 2 = q),
+          GOd2 l = GOdQ q ⟨l, by have := l.2; omega⟩ := by
+        intro l q hq'; subst hq'; rfl
+      rw [hOd2_eq l₁ rfl, hOd2_eq l₂ hq.symm]
+      exact hOdQ_pw (sh l₁.1 / 2) (fun h => hne (congrArg Subtype.val h))
     · have hpar : sh l₁.1 % 2 = sh l₂.1 % 2 := by have := l₁.2; have := l₂.2; omega
       have hsh_ne : sh l₁.1 ≠ sh l₂.1 := fun h => hq (by rw [h])
       exact step1_carrier_disj_of_sdiff_disj
         (p1bStep1B_bdyW_subset_obstacleWExt l₁.1) (p1bStep1B_bdyW_subset_obstacleWExt l₂.1)
         (OG.b_W_pw (Subtype.val_injective.ne hne))
-        ((hOd2_sdiff l₁).trans sdiff_subset) ((hOd2_sdiff l₂).trans sdiff_subset)
+        ((hOd2_sdiff l₁).trans fun _ h => h.2) ((hOd2_sdiff l₂).trans fun _ h => h.2)
         (((s6Band_disjoint_of_same_parity_ne δ_out hpar hsh_ne).preimage r).mono
           ((hOd2_sdiff l₁).trans sdiff_subset) ((hOd2_sdiff l₂).trans sdiff_subset))
   have hEv2_disj_Od2 : ∀ (k : κEv) (l : κOd),
@@ -667,11 +689,15 @@ private theorem step1A_shellSep_core
   have hOut_ch_dual : ∀ k j,
       Disjoint (step1DualUnion D) (SmoothModelGrope4D.carrier ((Gout k).childA j)) ∧
       Disjoint (step1DualUnion D) (SmoothModelGrope4D.carrier ((Gout k).childB j)) := fun k => by
-    dsimp only [Gout]; split_ifs with h
-    · intro j; constructor <;> rw [Set.disjoint_right] <;> intro y hy hD
+    by_cases h : sh k % 2 = 0
+    · have hG : Gout k = GEv2 ⟨k, h⟩ := by simp [Gout, h]
+      rw [hG]
+      intro j; constructor <;> rw [Set.disjoint_right] <;> intro y hy hD
       · exact ((hEv2_ch ⟨k, h⟩ j).1 hy).2 (Or.inl (Or.inr hD))
       · exact ((hEv2_ch ⟨k, h⟩ j).2 hy).2 (Or.inl (Or.inr hD))
-    · intro j; constructor <;> rw [Set.disjoint_right] <;> intro y hy hD
+    · have hG : Gout k = GOd2 ⟨k, h⟩ := by simp [Gout, h]
+      rw [hG]
+      intro j; constructor <;> rw [Set.disjoint_right] <;> intro y hy hD
       · exact ((hOd2_ch ⟨k, h⟩ j).1 hy).2 (Or.inl (Or.inr hD))
       · exact ((hOd2_ch ⟨k, h⟩ j).2 hy).2 (Or.inl (Or.inr hD))
   have hOut_sdiff : ∀ k,
@@ -747,15 +773,56 @@ private theorem step1A_shellSep_core
     · rcases mem_iUnion.mp hyCB with ⟨j, hj⟩
       exact Set.disjoint_left.mp (hOut_ch_dual l j).2 (hk_sub hyD) (Or.inr hj)
 
+private theorem step1A_shellSep_succ
+    (d n8 : ℕ) (hn8 : n8 = d.succ.succ)
+    (ε : ControlRadius) {M : Type} [MetricSpace M] [SecondCountableTopology M]
+    [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {r : M → HalfLine} {δ_geom : ControlRadius} {K : Set M} {ι : Type}
+    (P : TwoScaleGenuineSmoothCInfDETInput r δ_geom K ι)
+    (OG : TwoScaleProp16_1Output P (p1bDeltaOut ε) (p1bEtaFill ε))
+    (D : P1BDirectPreparedData ε P OG)
+    (r9 : ℕ)
+    (hdiam : ∀ k, HasControlDiameter r (s6Rho (p1bDeltaOut ε)) (step1HopRoom D r9 k))
+    (hW_lf : LocallyFinite (step1HopRoom D r9))
+    (Gtop : ∀ k : OG.κ, SmoothModelGrope4D (OG.b_W k) n8.succ)
+    (hStage : ∀ k, (Gtop k).stage = (D.G_W k).stage1)
+    (hBody_pw : Pairwise fun k₁ k₂ =>
+      Disjoint (SmoothModelGrope4D.bodyCarrier (Gtop k₁)) (SmoothModelGrope4D.bodyCarrier (Gtop k₂)))
+    (hOpen_body : ∀ k₁ k₂,
+      Disjoint (SmoothModelGrope4D.openCapsCarrier (Gtop k₁)) (SmoothModelGrope4D.bodyCarrier (Gtop k₂)))
+    (hDualA : ∀ k j, Disjoint (step1DualUnion D) (SmoothModelGrope4D.carrier ((Gtop k).childA j)))
+    (hDualB : ∀ k j, Disjoint (step1DualUnion D) (SmoothModelGrope4D.carrier ((Gtop k).childB j)))
+    (hCar_sub : ∀ k, SmoothModelGrope4D.carrier (Gtop k) \ Set.range (OG.b_W k).map ⊆
+      step1HopRoom D r9 k) :
+    ∃ (Gout : ∀ k : OG.κ, SmoothModelGrope4D (OG.b_W k) d.succ) (U : OG.κ → Set M),
+      (∀ k, (Gout k).stage = (D.G_W k).stage1) ∧
+      (∀ k, IsOpen (U k)) ∧
+      (Pairwise fun k l => Disjoint (U k) (U l)) ∧
+      (∀ k, U k ⊆ OG.obstacleWExtᶜ) ∧
+      (∀ k, HasControlDiameter r (p1bDeltaOut ε) (U k)) ∧
+      (LocallyFinite fun k => U k ∪ Set.range (OG.outerCollar k).collarMap) ∧
+      (∀ k, SmoothModelGrope4D.carrier (Gout k) \ Set.range (OG.b_W k).map ⊆ U k) ∧
+      (∀ k, Disjoint ((D.Q.dual k).framing '' {p : SphereS2 × ClosedD2 | p.1 ∉ Set.range (D.Q.patch k)})
+        (SmoothModelGrope4D.carrier (Gout k))) ∧
+      (∀ k j, Disjoint (Set.range (D.Q.dual k).framing)
+        (SmoothModelGrope4D.carrier ((Gout k).childA j) ∪ SmoothModelGrope4D.carrier ((Gout k).childB j))) ∧
+      (∀ k l, k ≠ l → Disjoint (Set.range (D.Q.dual k).framing)
+        (SmoothModelGrope4D.carrier (Gout l))) := by
+  subst hn8
+  exact step1A_shellSep_core d ε P OG D r9 hdiam hW_lf Gtop hStage hBody_pw hOpen_body
+    hDualA hDualB hCar_sub
+
 /-- **UNCONDITIONAL**: 2nd-level Sublemma 1A.6 (`Poincare4DModern.Core.Step1A_Sub6_ShellSep9To7`). -/
 theorem step1A_sub6_shellSep9To7_uncond : Poincare4DModern.Core.Step1A_Sub6_ShellSep9To7 := by
   intro ε M _ _ _ _ r δ_geom K ι P OG D r9 hdiam hW_lf F9
   obtain ⟨G7, U, hst, hUo, hUpw, hUext, hUsm, hUlf, hcar, hdOut, hdHi, hdFor⟩ :=
-    step1A_shellSep_core 6 ε P OG D r9 hdiam hW_lf
+    step1A_shellSep_succ (nat_lit 6) (nat_lit 8) rfl ε P OG D r9 hdiam hW_lf
       F9.G9 F9.stage1_eq F9.body_pw F9.openCaps_disj_body
       F9.dual_higherA_clear F9.dual_higherB_clear F9.carrier_sdiff_sub
   exact ⟨⟨G7, hst, U, hUo, hUpw, hUext, hUsm, hUlf, hcar, hdOut, hdHi, hdFor⟩⟩
 
 end Sub6Proof
+
+#print axioms step1A_sub6_shellSep9To7_uncond
 
 end Poincare4DModern.Core

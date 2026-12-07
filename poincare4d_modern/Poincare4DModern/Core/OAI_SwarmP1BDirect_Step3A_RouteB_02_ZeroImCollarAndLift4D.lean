@@ -140,9 +140,15 @@ lemma p1bStep3A_extRadNorm2D_amp_pos {δ Λ r : ℝ} (hΛ0 : 0 < Λ) (hΛ2 : Λ 
   have hc := p1bStep3A_extChi_mem_Icc δ r
   unfold p1bStep3A_extAmp
   by_cases h1 : r ≤ 1
-  · nlinarith [hc.1, hΛ0, h1]
-  · nlinarith [hc.1, hc.2, hΛ0, hΛ2, hr_hi]
+  · have hnn : 0 ≤ p1bStep3A_extChi δ r * Λ * (1 - r) :=
+      mul_nonneg (mul_nonneg hc.1 hΛ0.le) (by linarith)
+    linarith
+  · have hχΛ : p1bStep3A_extChi δ r * Λ ≤ 1 / 2 := by nlinarith [hc.1, hc.2, hΛ0, hΛ2]
+    have hprod : -(1 / 2 : ℝ) * (r - 1) ≤ p1bStep3A_extChi δ r * Λ * (1 - r) := by
+      nlinarith [hc.1, hΛ0, hχΛ, h1]
+    linarith
 
+set_option maxHeartbeats 800000 in
 /-- Core 2D diffeomorphism + `StrictAntiOn` global injectivity theorem for `p1bStep3A_extRadNorm2D`
 using the `cos² + sin² = 1` determinant identity and strict monotonicity of `1 - R` along fixed `W_im`! -/
 lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
@@ -191,19 +197,23 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
           ((χ' * Λ) • ContinuousLinearMap.fst ℝ ℝ ℝ) (r, v₁) := by
         simpa [mul_comm, smul_smul] using hchi_hd.mul_const Λ
       have h2 : HasFDerivAt (fun p : ℝ × ℝ => 1 - p.1) ((-1 : ℝ) • ContinuousLinearMap.fst ℝ ℝ ℝ) (r, v₁) := by
-        simpa using (hasFDerivAt_const (1 : ℝ) (r, v₁)).sub (hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (r, v₁)))
+        refine ((hasFDerivAt_const (1 : ℝ) (r, v₁)).sub
+          (hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ) (p := (r, v₁)))).congr_fderiv ?_
+        apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp
       have hprod := (hasFDerivAt_const (1 : ℝ) (r, v₁)).add (h1.mul h2)
       refine hprod.congr_fderiv ?_
-      ext ⟨dr, dv⟩ <;> simp [χ, χ'] <;> ring
+      apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp [χ, χ']; ring
     have hcos_hd : HasFDerivAt (fun p : ℝ × ℝ => Real.cos (p.2 / 8))
         ((-s / 8) • ContinuousLinearMap.snd ℝ ℝ ℝ) (r, v₁) := by
-      have hd0 : HasDerivAt (fun x : ℝ => Real.cos (x / 8)) (-s / 8) v₁ := by
-        simpa [s, mul_one_div] using (Real.hasDerivAt_cos (v₁ / 8)).comp v₁ ((hasDerivAt_id v₁).div_const 8)
+      have h0 := (Real.hasDerivAt_cos (v₁ / 8)).comp v₁ ((hasDerivAt_id v₁).div_const 8)
+      have hd0 : HasDerivAt (fun x : ℝ => Real.cos (x / 8)) (-s / 8) v₁ :=
+        h0.congr_deriv (by dsimp [s]; ring)
       exact hd0.comp_hasFDerivAt (h₂ := fun x : ℝ => Real.cos (x / 8)) (r, v₁) (hasFDerivAt_snd (p := (r, v₁)))
     have hsin_hd : HasFDerivAt (fun p : ℝ × ℝ => Real.sin (p.2 / 8))
         ((c / 8) • ContinuousLinearMap.snd ℝ ℝ ℝ) (r, v₁) := by
-      have hd0 : HasDerivAt (fun x : ℝ => Real.sin (x / 8)) (c / 8) v₁ := by
-        simpa [c, mul_one_div] using (Real.hasDerivAt_sin (v₁ / 8)).comp v₁ ((hasDerivAt_id v₁).div_const 8)
+      have h0 := (Real.hasDerivAt_sin (v₁ / 8)).comp v₁ ((hasDerivAt_id v₁).div_const 8)
+      have hd0 : HasDerivAt (fun x : ℝ => Real.sin (x / 8)) (c / 8) v₁ :=
+        h0.congr_deriv (by dsimp [c]; ring)
       exact hd0.comp_hasFDerivAt (h₂ := fun x : ℝ => Real.sin (x / 8)) (r, v₁) (hasFDerivAt_snd (p := (r, v₁)))
     let a11 : ℝ := (1 - χ) + χ' * (1 - r) - ρ * Λ * (χ' * (1 - r) - χ) * c
     let a12 : ℝ := ρ * amp * (s / 8)
@@ -215,20 +225,20 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
           (((1 - χ) + χ' * (1 - r)) • ContinuousLinearMap.fst ℝ ℝ ℝ) (r, v₁) := by
         have h := (((hasFDerivAt_const (1 : ℝ) (r, v₁)).sub hchi_hd).mul (hasFDerivAt_fst (p := (r, v₁)))).add hchi_hd
         refine h.congr_fderiv ?_
-        ext ⟨dr, dv⟩ <;> simp [χ, χ'] <;> ring
+        apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp [χ, χ']; ring
       have hpart2 : HasFDerivAt (fun p : ℝ × ℝ => ρ * p1bStep3A_extAmp δ Λ p.1 * Real.cos (p.2 / 8))
           ((ρ * Λ * (χ' * (1 - r) - χ) * c) • ContinuousLinearMap.fst ℝ ℝ ℝ +
             (-(ρ * amp * (s / 8))) • ContinuousLinearMap.snd ℝ ℝ ℝ) (r, v₁) := by
         have h := (hamp_hd.const_mul ρ).mul hcos_hd
         refine h.congr_fderiv ?_
-        ext ⟨dr, dv⟩ <;> simp [amp, c, s] <;> ring
+        apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp [amp, c, s]; ring
       refine (hpart1.sub hpart2).congr_fderiv ?_
-      ext ⟨dr, dv⟩ <;> simp [a11, a12] <;> ring
+      apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp [a11, a12]; ring
     have hF2 : HasFDerivAt (fun p : ℝ × ℝ => (p1bStep3A_extRadNorm2D δ ρ Λ sgn p.1 p.2).2)
         (a21 • ContinuousLinearMap.fst ℝ ℝ ℝ + a22 • ContinuousLinearMap.snd ℝ ℝ ℝ) (r, v₁) := by
       have h := ((hamp_hd.const_mul ρ).mul hsin_hd).const_mul sgn
       refine h.congr_fderiv ?_
-      ext ⟨dr, dv⟩ <;> simp [a21, a22, amp, c, s] <;> ring
+      apply ContinuousLinearMap.ext; rintro ⟨dr, dv⟩; simp [a21, a22, amp, c, s]; ring
     have hF_fd := (hF1.prodMk hF2).fderiv
     have hdet_eq : a11 * a22 - a12 * a21 =
         sgn * (ρ * amp / 8) * ((1 - χ) * c + χ * (ρ * Λ) + χ' * (1 - r) * (c - ρ * Λ)) := by
@@ -282,7 +292,8 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
         have := p1bStep3A_extRadNorm2D_amp_pos (δ := δ) (r := r) hΛ0 hΛ2 (by linarith); positivity
       have hc_nn : 0 ≤ Real.cos (v / 8) := by linarith [p1bStep3A_cos_eighth_ge hv]
       have hsq : (ρ * p1bStep3A_extAmp δ Λ r) ^ 2 - y ^ 2 = (ρ * p1bStep3A_extAmp δ Λ r * Real.cos (v / 8)) ^ 2 := by
-        rw [← hyr]; have hcs := Real.cos_sq_add_sin_sq (v / 8); linear_combination (ρ * p1bStep3A_extAmp δ Λ r) ^ 2 * hcs
+        rw [← hyr]; have hcs := Real.cos_sq_add_sin_sq (v / 8)
+        linear_combination -(ρ * p1bStep3A_extAmp δ Λ r) ^ 2 * hcs
       rw [hsq, Real.sqrt_sq (mul_nonneg hamp_pos.le hc_nn)]
       unfold p1bStep3A_extRadNorm2D; ring
     have hr_eq : r₁ = r₂ := by
@@ -297,18 +308,26 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
             _ ≤ 3 / 16 := by linarith
         dsimp only [y]
         rw [abs_mul, abs_mul, abs_of_pos hρ0, abs_of_pos hamp1]
-        nlinarith
+        have hρa : 0 < ρ * p1bStep3A_extAmp δ Λ r₁ := mul_pos hρ0 hamp1
+        nlinarith [hρa, hsin_le]
       have hamp_le1 : ∀ r ∈ Icc (1 - δ) 1, 1 ≤ p1bStep3A_extAmp δ Λ r ∧ p1bStep3A_extAmp δ Λ r ≤ 1 + Λ * δ := by
         intro r hr; unfold p1bStep3A_extAmp
         have hc := p1bStep3A_extChi_mem_Icc δ r
-        exact ⟨by nlinarith [hc.1, hΛ0, hr.2], by nlinarith [hc.1, hc.2, hΛ0, hr.1, hr.2]⟩
+        have hnn : 0 ≤ p1bStep3A_extChi δ r * Λ := mul_nonneg hc.1 hΛ0.le
+        have hleΛ : p1bStep3A_extChi δ r * Λ ≤ Λ := by nlinarith [hc.2, hΛ0]
+        exact ⟨by nlinarith [hnn, hr.2], by nlinarith [hnn, hleΛ, hr.1, hr.2]⟩
       have hrad_pos : ∀ r ∈ Icc (1 - δ) 1, ((7 / 8 : ℝ) * (ρ * p1bStep3A_extAmp δ Λ r)) ^ 2 ≤
           (ρ * p1bStep3A_extAmp δ Λ r) ^ 2 - y ^ 2 := by
         intro r hr
         have ha1 := hamp_le1 r₁ ⟨hr1_lo, hr1_hi⟩
         have har := hamp_le1 r hr
         have hy_le : |y| ≤ (1 / 4 : ℝ) * (ρ * p1bStep3A_extAmp δ Λ r) := by
-          nlinarith [hy_bd, ha1.2, har.1, hρ0, hΛ0, hΛ2, hδ8]
+          have h1 : Λ * δ ≤ 1 / 16 := by nlinarith [hΛ0, hΛ2, hδ0, hδ8]
+          have h2 : (3 / 16 : ℝ) * ρ * p1bStep3A_extAmp δ Λ r₁ ≤ (3 / 16) * ρ * (1 + Λ * δ) := by
+            nlinarith [ha1.2, hρ0]
+          have h3 : (3 / 16 : ℝ) * ρ * (1 + Λ * δ) ≤ (1 / 4) * ρ := by nlinarith [h1, hρ0]
+          have h4 : (1 / 4 : ℝ) * ρ ≤ (1 / 4) * (ρ * p1bStep3A_extAmp δ Λ r) := by nlinarith [har.1, hρ0]
+          linarith
         have hy2_le : y ^ 2 ≤ ((1 / 4 : ℝ) * (ρ * p1bStep3A_extAmp δ Λ r)) ^ 2 := by
           rw [← sq_abs y]; nlinarith [abs_nonneg y, hy_le, hρ0, har.1]
         nlinarith [hρ0, har.1]
@@ -322,6 +341,7 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
         have hχ := p1bStep3A_extChi_mem_Icc δ r
         have hχ' := p1bStep3A_extChi_deriv_nonneg hδ0 r
         have har := hamp_le1 r hr
+        have hamp_pos' : 0 < amp := by linarith [har.1]
         have hrad_ge := hrad_pos r hr
         have hrad_strict : 0 < (ρ * amp) ^ 2 - y ^ 2 := by
           have : 0 < ((7 / 8 : ℝ) * (ρ * amp)) ^ 2 := by positivity
@@ -338,11 +358,11 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
         have hrad_d : HasDerivAt (fun t => (ρ * p1bStep3A_extAmp δ Λ t) ^ 2 - y ^ 2)
             (2 * (ρ * amp) * (ρ * (Λ * (χ' * (1 - r) - χ)))) r := by
           have h := ((hamp_d.const_mul ρ).pow 2).sub_const (y ^ 2)
-          refine h.congr_deriv ?_; simp [amp]; ring
+          refine h.congr_deriv ?_; dsimp [amp]; ring
         have hsq_d : HasDerivAt (fun t => Real.sqrt ((ρ * p1bStep3A_extAmp δ Λ t) ^ 2 - y ^ 2))
             ((ρ * amp) * (ρ * (Λ * (χ' * (1 - r) - χ))) / Real.sqrt ((ρ * amp) ^ 2 - y ^ 2)) r := by
           have h := (Real.hasDerivAt_sqrt hrad_strict.ne').comp r hrad_d
-          refine h.congr_deriv ?_; field_simp [hsqrt_pos.ne']; ring
+          refine h.congr_deriv ?_; field_simp [hsqrt_pos.ne']
         have hlin_d : HasDerivAt (fun t => (1 - p1bStep3A_extChi δ t) * (1 - t))
             (-(1 - χ) - χ' * (1 - r)) r := by
           have h := ((hasDerivAt_const r (1 : ℝ)).sub hcd_chi).mul ((hasDerivAt_const r (1 : ℝ)).sub (hasDerivAt_id r))
@@ -357,13 +377,17 @@ lemma p1bStep3A_extRadNorm2D_props {δ ρ Λ sgn : ℝ}
           dsimp [q]; field_simp [hsqrt_pos.ne']; ring
         refine ⟨_, ?_, hlin_d.add hsq_d⟩
         rw [hd_val]
-        have hqρΛ_lt : q * ρ * Λ < 1 := by nlinarith [hq_pos, hq_le, hρ0, hρ16, hΛ0, hΛ2]
+        have hρΛ : ρ * Λ ≤ 1 / 32 := by nlinarith [hρ0, hρ16, hΛ0, hΛ2]
+        have hqρΛ_lt : q * ρ * Λ < 1 := by
+          have h1 : q * (ρ * Λ) ≤ (8 / 7) * (1 / 32) := by nlinarith [hq_pos, hq_le, hρΛ, hρ0, hΛ0]
+          linarith
         have h3 : 0 ≤ (1 - q * ρ * Λ) * (χ' * (1 - r)) :=
           mul_nonneg (by linarith) (mul_nonneg hχ' (by linarith [hr.2]))
         have h12 : 0 < (1 - χ) + (q * ρ * Λ) * χ := by
+          have hqρΛ_pos : 0 < q * ρ * Λ := by positivity
           by_cases hχhalf : χ ≤ 1 / 2
-          · nlinarith [hχ.1, hχ.2, hq_pos, hρ0, hΛ0]
-          · nlinarith [hχ.1, hχ.2, hq_pos, hρ0, hΛ0]
+          · nlinarith [hχ.1, hχ.2, hqρΛ_pos]
+          · nlinarith [hχ.1, hχ.2, hqρΛ_pos]
         linarith
       have hx_anti : StrictAntiOn xfun (Icc (1 - δ) 1) := by
         refine strictAntiOn_of_deriv_neg (convex_Icc (1 - δ) 1) ?_ ?_
@@ -401,7 +425,7 @@ lemma p1bStep3A_extPolarCollarMap_eq_polar {η δ ρ Λ sgn : ℝ} {z : Euc4}
   unfold p1bStep3A_extPolarCollarMap; exact ite_eq_left hu
 
 lemma p1bStep3A_extPolarCollarMap_eq_outer {η δ ρ Λ sgn : ℝ}
-    (hη0 : 0 < η) (hδ0 : 0 < δ) (hδ_η : δ ≤ η / 8) (hδ8 : δ ≤ 1 / 8)
+    (hη0 : 0 < η) (hδ0 : 0 < δ) (hδ_η : δ ≤ η / 8) (_hδ8 : δ ≤ 1 / 8)
     {z : Euc4} (hu : 1 - δ ≤ ‖(euc4ToEuc2Prod z).1‖) :
     let u := (euc4ToEuc2Prod z).1
     let v := (euc4ToEuc2Prod z).2
@@ -418,7 +442,7 @@ lemma p1bStep3A_extPolarCollarMap_eq_outer {η δ ρ Λ sgn : ℝ}
 
 /-- Exact `w.im = 0 ↔ v₁ = 0` equivalence everywhere on `‖u‖ ≤ 1 + 1/4, |v₁| ≤ 3/2`! -/
 lemma p1bStep3A_extPolarCollarMap_im_eq_zero_iff {η δ ρ Λ sgn : ℝ}
-    (hη0 : 0 < η) (hδ0 : 0 < δ) (hρ0 : 0 < ρ) (hΛ0 : 0 < Λ) (hΛ2 : Λ ≤ 1 / 2) (hsgn : |sgn| = 1)
+    (_hη0 : 0 < η) (_hδ0 : 0 < δ) (hρ0 : 0 < ρ) (hΛ0 : 0 < Λ) (hΛ2 : Λ ≤ 1 / 2) (hsgn : |sgn| = 1)
     {z : Euc4} (hu : ‖(euc4ToEuc2Prod z).1‖ ≤ 1 + 1 / 4) (hv1 : |(euc4ToEuc2Prod z).2 1| ≤ 3 / 2) :
     (p1bStep3A_extPolarCollarMap η δ ρ Λ sgn z).2.im = 0 ↔ (euc4ToEuc2Prod z).2 1 = 0 := by
   have hsgn_ne : sgn ≠ 0 := by intro h; rw [h, abs_zero] at hsgn; norm_num at hsgn
@@ -439,16 +463,18 @@ lemma p1bStep3A_extPolarCollarMap_im_eq_zero_iff {η δ ρ Λ sgn : ℝ}
         have hc := p1bStep3_collarChi_mem_Icc η ‖u‖
         by_contra hvne
         rcases lt_or_gt_of_ne hvne with hlt | hgt
-        · have hsin_neg : Real.sin (v 1 / 8) < 0 := by
-            have := Real.sin_neg_of_neg_of_neg_pi_lt (by linarith) (by linarith [(abs_le.mp hv1).1, Real.two_le_pi])
-            exact this
+        · have hsin_neg : Real.sin (v 1 / 8) < 0 :=
+            Real.sin_neg_of_neg_of_neg_pi_lt (x := v 1 / 8) (by linarith)
+              (by linarith [(abs_le.mp hv1).1, Real.two_le_pi])
           have hsum_neg : (1 - p1bStep3_collarChi η ‖u‖) * (ρ / 8) * v 1 +
               p1bStep3_collarChi η ‖u‖ * ρ * Real.sin (v 1 / 8) < 0 := by
             by_cases hc0 : p1bStep3_collarChi η ‖u‖ = 0
             · rw [hc0]; nlinarith [hρ0, hlt]
             · have hcpos : 0 < p1bStep3_collarChi η ‖u‖ := lt_of_le_of_ne hc.1 (Ne.symm hc0)
-              have ht1 : (1 - p1bStep3_collarChi η ‖u‖) * (ρ / 8) * v 1 ≤ 0 := by nlinarith [hc.2, hρ0, hlt]
-              have ht2 : p1bStep3_collarChi η ‖u‖ * ρ * Real.sin (v 1 / 8) < 0 := by nlinarith [hcpos, hρ0, hsin_neg]
+              have ht1 : (1 - p1bStep3_collarChi η ‖u‖) * (ρ / 8) * v 1 ≤ 0 :=
+                mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by linarith [hc.2]) (by positivity)) hlt.le
+              have ht2 : p1bStep3_collarChi η ‖u‖ * ρ * Real.sin (v 1 / 8) < 0 :=
+                mul_neg_of_pos_of_neg (mul_pos hcpos hρ0) hsin_neg
               linarith
           linarith
         · have hsin_pos : 0 < Real.sin (v 1 / 8) :=
@@ -458,8 +484,10 @@ lemma p1bStep3A_extPolarCollarMap_im_eq_zero_iff {η δ ρ Λ sgn : ℝ}
             by_cases hc0 : p1bStep3_collarChi η ‖u‖ = 0
             · rw [hc0]; nlinarith [hρ0, hgt]
             · have hcpos : 0 < p1bStep3_collarChi η ‖u‖ := lt_of_le_of_ne hc.1 (Ne.symm hc0)
-              have ht1 : 0 ≤ (1 - p1bStep3_collarChi η ‖u‖) * (ρ / 8) * v 1 := by nlinarith [hc.2, hρ0, hgt]
-              have ht2 : 0 < p1bStep3_collarChi η ‖u‖ * ρ * Real.sin (v 1 / 8) := by nlinarith [hcpos, hρ0, hsin_pos]
+              have ht1 : 0 ≤ (1 - p1bStep3_collarChi η ‖u‖) * (ρ / 8) * v 1 :=
+                mul_nonneg (mul_nonneg (by linarith [hc.2]) (by positivity)) hgt.le
+              have ht2 : 0 < p1bStep3_collarChi η ‖u‖ * ρ * Real.sin (v 1 / 8) :=
+                mul_pos (mul_pos hcpos hρ0) hsin_pos
               linarith
           linarith
       · intro hv0; rw [hv0]; simp
@@ -479,9 +507,9 @@ and `f.outletCoordinates ∘ p1bStep3A_extPolarCollarMap η δ ρ Λ sgn_ch ∘ 
 lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
     {η δ ρ Λ sgn_par : ℝ} (hη0 : 0 < η) (hη1 : η < 1) (hδ0 : 0 < δ) (hδ_η : δ ≤ η / 8) (hδ8 : δ ≤ 1 / 8)
     (hρ0 : 0 < ρ) (hρ_le : ρ ≤ 1 / (16 * Real.pi)) (hΛ0 : 0 < Λ) (hΛ2 : Λ ≤ 1 / 2)
-    (hsgn : |sgn_par| = 1) (side : Bool)
+    (_hsgn : |sgn_par| = 1) (side : Bool)
     {z : Euc4} (hu_lo : 1 - δ / 4 ≤ ‖(euc4ToEuc2Prod z).1‖) (hu_hi : ‖(euc4ToEuc2Prod z).1‖ ≤ 1)
-    (hv0 : |(euc4ToEuc2Prod z).2 0| ≤ 1) (hv1 : |(euc4ToEuc2Prod z).2 1| ≤ 1) :
+    (hv0 : |(euc4ToEuc2Prod z).2 0| ≤ 1) (_hv1 : |(euc4ToEuc2Prod z).2 1| ≤ 1) :
     let lam := 2 * Real.pi * ρ
     let TW := p1bStep3_collarTwistEuc4 η (p1bStep3_pinchBridgeLift lam)
     let f : TorusFactor := if side then .second else .first
@@ -568,7 +596,9 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
     apply Subtype.ext
     have hrad : radialDirection (euc2ToComplex_A9 u) = radialDirection (euc2ToComplex_A9 dir) := by
       have hsc : euc2ToComplex_A9 u = ‖u‖ • euc2ToComplex_A9 dir := by
-        dsimp [dir]; rw [map_smul, smul_smul, mul_inv_cancel₀ hu_pos.ne', one_smul]
+        dsimp [dir]
+        simp only [map_smul, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul,
+          mul_inv_cancel₀ hu_pos.ne', Complex.ofReal_one, one_mul]
       rw [hsc, radialDirection_smul hu_pos]
     rw [hrad, p1bStep3_radialDirection_euc2ToComplex (mem_sphere_zero_iff_norm.mpr hdir1)]
   -- Evaluate RHS (`f.outletCoordinates (extPolarCollarMap (TW z))`):
@@ -582,7 +612,11 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
     congr 1
     rw [← Complex.ofReal_mul, div_mul_cancel₀ _ hu_pos.ne']
   have h1m_pos : 0 < 1 - ρ * amp * Real.cos (v 1 / 8) := by
-    have hcos := Real.cos_le_one (v 1 / 8); nlinarith
+    have hcos := Real.cos_le_one (v 1 / 8)
+    have hρa : ρ * amp ≤ 1 / 8 := by nlinarith [hρ0, hρ_lt16, hamp_pos, hamp_le2]
+    have hsub : ρ * amp * Real.cos (v 1 / 8) ≤ ρ * amp :=
+      mul_le_of_le_one_right (mul_nonneg hρ0.le hamp_pos.le) hcos
+    linarith
   have hnorm_rhs1 : ‖(1 - ρ * amp * Real.cos (v 1 / 8)) • u_pinch.val‖ = 1 - ρ * amp * Real.cos (v 1 / 8) := by
     rw [norm_smul, Real.norm_of_nonneg h1m_pos.le, unitSphere.unit u_pinch, mul_one]
   have hrad_rhs1 : radialDirection ((1 - ρ * amp * Real.cos (v 1 / 8)) • u_pinch.val) = u_pinch := by
@@ -591,7 +625,7 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
   rw [hRHS_ext, hcl_eq]
   cases side
   · -- `side = false` (`f = .first`, `sgn_ch = sgn_par`):
-    dsimp only [extBasisModel4D, euc4ToEuc2Prod_euc2ProdToEuc4, hnorm_cl, Bool.false_eq_true, ↓reduceIte,
+    simp only [extBasisModel4D, euc4ToEuc2Prod_euc2ProdToEuc4, hnorm_cl, Bool.false_eq_true, ↓reduceIte,
       f, sgn_ch]
     rw [smul_smul, inv_mul_cancel₀ hrcl_pos.ne', one_smul, hamp_eq]
     have hv_norm_lt : ‖amp • rotAngle2D (v 1 / 8) torusBaseE0‖ < 2 := by
@@ -599,7 +633,9 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
       dsimp [amp]; nlinarith
     have hinv := torusThickMap_wide_inv_ext hdir1 hcross1 hv_norm_lt
     unfold p1bStep3_oaiTorusPinchedMapSigned p1bStep3_oaiTorusPinchedMap p1bStep3_normalSign
-    rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2, dif_pos hdir1, dif_pos hcross1]
+    rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2]
+    dsimp only
+    rw [dite_eq_left hdir1, dite_eq_left hcross1]
     change ((u_pinch, _), _) = TorusFactor.first.outletCoordinates _
     rw [hrot_cross]
     unfold TorusFactor.outletCoordinates TorusFactor.permute TorusFactor.signedDistance
@@ -608,16 +644,18 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
     refine Prod.ext rfl ?_
     apply Complex.ext
     · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusBaseE0]; ring
-    · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusBaseE0]; ring
+    · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusBaseE0]; exact Or.inl (by ring)
   · -- `side = true` (`f = .second`, `sgn_ch = -sgn_par`):
-    dsimp only [extBasisModel4D, euc4ToEuc2Prod_euc2ProdToEuc4, hnorm_cl, ↓reduceIte, f, sgn_ch]
+    simp only [extBasisModel4D, euc4ToEuc2Prod_euc2ProdToEuc4, hnorm_cl, ↓reduceIte, f, sgn_ch]
     rw [smul_smul, inv_mul_cancel₀ hrcl_pos.ne', one_smul, hamp_eq]
     have hv_norm_lt : ‖amp • rotAngle2D (v 1 / 8) torusAntiE0‖ < 2 := by
       rw [norm_smul, Real.norm_of_nonneg hamp_pos.le, norm_rotAngle2D, p1bStep3_norm_torusAntiE0, mul_one]
       dsimp [amp]; nlinarith
     have hinv := torusThickMap_wide_inv_ext hcross1 hdir1 hv_norm_lt
     unfold p1bStep3_oaiTorusPinchedMapSigned p1bStep3_oaiTorusPinchedMap p1bStep3_normalSign
-    rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2, dif_pos hcross1, dif_pos hdir1]
+    rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2]
+    dsimp only
+    rw [dite_eq_left hcross1, dite_eq_left hdir1]
     change ((_, u_pinch), _) = TorusFactor.second.outletCoordinates _
     rw [hrot_cross]
     unfold TorusFactor.outletCoordinates TorusFactor.permute TorusFactor.signedDistance
@@ -626,7 +664,25 @@ lemma p1bStep3A_oaiTorusPinchedMapSigned_extBasis_eq
     refine Prod.ext rfl ?_
     apply Complex.ext
     · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusAntiE0]; ring
-    · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusAntiE0]; ring
+    · simp [toComplex, euc2ToComplex_A9, rotAngle2D_torusAntiE0]; exact Or.inl (by ring)
+
+private lemma p1bStep3A_hasFDerivAt_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {x : E} (hx : x ≠ 0) :
+    HasFDerivAt (fun w : E => ‖w‖) ((‖x‖⁻¹ : ℝ) • innerSL ℝ x) x := by
+  have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have hsq : HasFDerivAt (fun w : E => @inner ℝ _ _ w w) ((2 : ℝ) • innerSL ℝ x) x := by
+    refine ((hasFDerivAt_id (𝕜 := ℝ) x).inner ℝ (hasFDerivAt_id (𝕜 := ℝ) x)).congr_fderiv ?_
+    ext v; simp [real_inner_comm v x]; ring
+  have hpos_i : 0 < @inner ℝ _ _ x x := by rw [real_inner_self_eq_norm_sq]; exact pow_pos hpos 2
+  have hsqrt := (Real.hasDerivAt_sqrt hpos_i.ne').comp_hasFDerivAt
+    (f := fun w : E => @inner ℝ _ _ w w) x hsq
+  have heq_n : (Real.sqrt ∘ fun w : E => @inner ℝ _ _ w w) = fun w : E => ‖w‖ := funext fun w => by
+    change Real.sqrt (@inner ℝ _ _ w w) = ‖w‖
+    rw [real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg w)]
+  rw [heq_n] at hsqrt
+  refine hsqrt.congr_fderiv ?_; ext v
+  simp only [smul_apply, real_inner_self_eq_norm_sq, Real.sqrt_sq hpos.le, smul_eq_mul]
+  field_simp [hpos.ne']
 
 set_option maxHeartbeats 800000 in
 /-- Smoothness, bijective derivative, and global injectivity of `p1bStep3A_extPolarCollarMap`
@@ -660,12 +716,21 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
     intro r v₁ hr_lo hr_hi _
     have hc := p1bStep3A_extChi_mem_Icc δ r
     have hamp : p1bStep3A_extAmp δ Λ r ≤ 2 := by
-      unfold p1bStep3A_extAmp; nlinarith [hc.1, hc.2, hΛ0, hΛ2, hr_lo, hr_hi]
+      unfold p1bStep3A_extAmp
+      have hχΛ : p1bStep3A_extChi δ r * Λ ≤ 1 / 2 := by nlinarith [hc.1, hc.2, hΛ0, hΛ2]
+      have hnn : 0 ≤ p1bStep3A_extChi δ r * Λ := mul_nonneg hc.1 hΛ0.le
+      nlinarith [hχΛ, hnn, hr_lo, hr_hi, hδ8]
     have hcos := Real.cos_le_one (v₁ / 8)
     have hamp_nn : 0 ≤ p1bStep3A_extAmp δ Λ r := by
       linarith [p1bStep3A_extRadNorm2D_amp_pos (δ := δ) (r := r) hΛ0 hΛ2 (by linarith)]
-    unfold p1bStep3A_extRadNorm2D
-    nlinarith [hc.1, hc.2, hr_lo, hδ8, hρ0, hρ16, hamp, hamp_nn, hcos]
+    change 0 < (1 - p1bStep3A_extChi δ r) * r + p1bStep3A_extChi δ r -
+      ρ * p1bStep3A_extAmp δ Λ r * Real.cos (v₁ / 8)
+    have hbase : 1 - δ ≤ (1 - p1bStep3A_extChi δ r) * r + p1bStep3A_extChi δ r := by
+      nlinarith [hc.1, hc.2, hr_lo, hδ8]
+    have hρa : ρ * p1bStep3A_extAmp δ Λ r ≤ 1 / 8 := by nlinarith [hρ0, hρ16, hamp, hamp_nn]
+    have hsub : ρ * p1bStep3A_extAmp δ Λ r * Real.cos (v₁ / 8) ≤ ρ * p1bStep3A_extAmp δ Λ r :=
+      mul_le_of_le_one_right (mul_nonneg hρ0.le hamp_nn) hcos
+    linarith [hδ8]
   have hsm_bij : ∀ z ∈ U, ContDiffAt ℝ ∞ (p1bStep3A_extPolarCollarMap η δ ρ Λ sgn) z ∧
       Function.Bijective (fderiv ℝ (p1bStep3A_extPolarCollarMap η δ ρ Λ sgn) z) := by
     intro z hz
@@ -732,11 +797,11 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
           (Complex.reCLM.comp (ContinuousLinearMap.snd ℝ ℂ ℂ)).hasFDerivAt.comp z hG_diff.hasFDerivAt
         have hwv0 : wv 0 = 0 := by
           have h0 := congrArg (fun L : Euc4 →L[ℝ] ℝ => L w) (hre_hd.unique hre_comp)
-          simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, hw, map_zero] at h0
+          simp only [ContinuousLinearMap.comp_apply, smul_apply, smul_eq_mul, hw, map_zero] at h0
           exact (mul_eq_zero.mp h0).resolve_left (by positivity)
         have hnorm_hd : HasFDerivAt (fun q : Euc4 => ‖(euc4ToEuc2Prod q).1‖)
             ((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM) z := by
-          have hn := hasFDerivAt_norm ℝ hu_ne
+          have hn := p1bStep3A_hasFDerivAt_norm hu_ne
           have hcomp := hn.comp z euc4FstCLM.hasFDerivAt
           refine hcomp.congr_fderiv ?_; ext q; simp [r₀, u₀, innerSL_apply_apply]
         have hpair_hd : HasFDerivAt (fun q : Euc4 => (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1))
@@ -744,8 +809,10 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
           hnorm_hd.prodMk ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).comp euc4SndCLM).hasFDerivAt
         have hF2_comp_hd : HasFDerivAt (fun q : Euc4 => F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1))
             ((fderiv ℝ F2 (r₀, v₀ 1)).comp
-              (((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM).prod ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).comp euc4SndCLM))) z :=
-          (hRN_cd.differentiable (by simp) (r₀, v₀ 1)).hasFDerivAt.comp z hpair_hd
+              (((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM).prod ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).comp euc4SndCLM))) z := by
+          have hF2_d : HasFDerivAt F2 (fderiv ℝ F2 (r₀, v₀ 1)) (r₀, v₀ 1) :=
+            (hRN_cd.differentiable (by simp) (r₀, v₀ 1)).hasFDerivAt
+          exact hF2_d.comp z hpair_hd
         have hF2_fst_eq : (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1) =ᶠ[𝓝 z]
             fun q => ‖(G q).1‖ := by
           have hopen2 : IsOpen {q : Euc4 | 1 - δ < ‖(euc4ToEuc2Prod q).1‖ ∧ ‖(euc4ToEuc2Prod q).1‖ < 1 + 1 / 4 ∧
@@ -761,43 +828,64 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
         have hG1_ne : (G z).1 ≠ 0 := by
           rw [← norm_ne_zero_iff, ← hF2_fst_eq.eq_of_nhds]; exact hrn1_pos.ne'
         have hnormG1_hd : HasFDerivAt (fun q : Euc4 => ‖(G q).1‖)
-            ((fderiv ℝ (fun c : ℂ => ‖c‖) (G z).1).comp ((ContinuousLinearMap.fst ℝ ℂ ℂ).comp (fderiv ℝ G z))) z :=
-          ((hasFDerivAt_norm ℝ hG1_ne).fderiv ▸ (hasFDerivAt_norm ℝ hG1_ne)).comp z
+            (((‖(G z).1‖⁻¹ : ℝ) • innerSL ℝ (G z).1).comp ((ContinuousLinearMap.fst ℝ ℂ ℂ).comp (fderiv ℝ G z))) z :=
+          (p1bStep3A_hasFDerivAt_norm hG1_ne).comp z
             ((ContinuousLinearMap.fst ℝ ℂ ℂ).hasFDerivAt.comp z hG_diff.hasFDerivAt)
+        have hF2_1_hd : HasFDerivAt (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1)
+            ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp ((fderiv ℝ F2 (r₀, v₀ 1)).comp
+              (((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM).prod
+                ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).comp euc4SndCLM)))) z :=
+          (ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd
         have hF2_1_zero : ((fderiv ℝ F2 (r₀, v₀ 1)) (@inner ℝ _ _ u₀ wu / r₀, wv 1)).1 = 0 := by
-          have h1 := ((ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd).congr_of_eventuallyEq hF2_fst_eq.symm
+          have h1 := hF2_1_hd.congr_of_eventuallyEq hF2_fst_eq.symm
           have h0 := congrArg (fun L : Euc4 →L[ℝ] ℝ => L w) (h1.unique hnormG1_hd)
-          simpa [u₀, r₀, wu, wv, hw, innerSL_apply_apply, div_eq_inv_mul] using h0
+          have hfst_w : euc4FstCLM w = wu := rfl
+          have hsnd_w : euc4SndCLM w = wv := rfl
+          simpa [u₀, r₀, wu, wv, hw, hfst_w, hsnd_w, innerSL_apply_apply, div_eq_inv_mul] using h0
         have hF2_2_zero : ((fderiv ℝ F2 (r₀, v₀ 1)) (@inner ℝ _ _ u₀ wu / r₀, wv 1)).2 = 0 := by
-          have h1 := (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd
+          have h1 : HasFDerivAt (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).2) _ z :=
+            (ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd
           have h2 : HasFDerivAt (fun q : Euc4 => (G q).2.im)
               ((Complex.imCLM.comp (ContinuousLinearMap.snd ℝ ℂ ℂ)).comp (fderiv ℝ G z)) z :=
             (Complex.imCLM.comp (ContinuousLinearMap.snd ℝ ℂ ℂ)).hasFDerivAt.comp z hG_diff.hasFDerivAt
           have h0 := congrArg (fun L : Euc4 →L[ℝ] ℝ => L w) (h1.unique h2)
-          simpa [u₀, r₀, wu, wv, hw, innerSL_apply_apply, div_eq_inv_mul] using h0
+          have hfst_w : euc4FstCLM w = wu := rfl
+          have hsnd_w : euc4SndCLM w = wv := rfl
+          simpa [u₀, r₀, wu, wv, hw, hfst_w, hsnd_w, innerSL_apply_apply, div_eq_inv_mul] using h0
         have hker : (@inner ℝ _ _ u₀ wu / r₀, wv 1) = (0, 0) :=
           hF2_bij_z.1 ((Prod.ext hF2_1_zero hF2_2_zero).trans (map_zero _).symm)
         have hdr0 : @inner ℝ _ _ u₀ wu / r₀ = 0 := congrArg Prod.fst hker
         have hwv1 : wv 1 = 0 := congrArg Prod.snd hker
+        have hinv_d : HasDerivAt (fun t : ℝ => t⁻¹) (-(r₀ ^ 2)⁻¹) r₀ := hasDerivAt_inv hpos.ne'
+        have hinv_hd : HasFDerivAt (fun q : Euc4 => ‖(euc4ToEuc2Prod q).1‖⁻¹)
+            ((-(r₀ ^ 2)⁻¹ : ℝ) • ((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM)) z :=
+          hinv_d.comp_hasFDerivAt z hnorm_hd
+        have hdiv_hd : HasFDerivAt (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1 /
+            ‖(euc4ToEuc2Prod q).1‖)
+            ((F2 (r₀, v₀ 1)).1 • ((-(r₀ ^ 2)⁻¹ : ℝ) • ((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM)) +
+              r₀⁻¹ • ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp ((fderiv ℝ F2 (r₀, v₀ 1)).comp
+                (((r₀⁻¹ • innerSL ℝ u₀).comp euc4FstCLM).prod
+                  ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).comp euc4SndCLM))))) z := by
+          convert hF2_1_hd.mul hinv_hd using 1
+          ext q; exact div_eq_mul_inv _ _
         have hsc_hd : HasFDerivAt (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1 /
             ‖(euc4ToEuc2Prod q).1‖)
             (fderiv ℝ (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1 /
               ‖(euc4ToEuc2Prod q).1‖) z) z :=
-          (((ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd).div hnorm_hd hpos.ne').differentiableAt.hasFDerivAt
+          hdiv_hd.differentiableAt.hasFDerivAt
         have hsc_zero : fderiv ℝ (fun q : Euc4 => (F2 (‖(euc4ToEuc2Prod q).1‖, (euc4ToEuc2Prod q).2 1)).1 /
             ‖(euc4ToEuc2Prod q).1‖) z w = 0 := by
-          have hdiv := ((ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt.comp z hF2_comp_hd).div hnorm_hd hpos.ne'
-          rw [hdiv.fderiv]
+          rw [hdiv_hd.fderiv]
           have h2 : r₀⁻¹ * @inner ℝ _ _ u₀ (euc4FstCLM w) = 0 := by
             change r₀⁻¹ * @inner ℝ _ _ u₀ wu = 0; rw [← div_eq_inv_mul]; exact hdr0
           have hwv1' : (euc4SndCLM w) 1 = 0 := hwv1
-          simp [h2, hwv1']; right; change ((fderiv ℝ F2 (r₀, v₀ 1)) 0).1 = 0; simp
+          simp [h2, hwv1']; exact Or.inr (by change ((fderiv ℝ F2 (r₀, v₀ 1)) 0).1 = 0; simp)
         have hG1_hd := hsc_hd.smul (euc2ToComplex_A9.toContinuousLinearEquiv.toContinuousLinearMap.comp euc4FstCLM).hasFDerivAt
         have hG1_comp : HasFDerivAt (fun q : Euc4 => (G q).1) ((ContinuousLinearMap.fst ℝ ℂ ℂ).comp (fderiv ℝ G z)) z :=
           (ContinuousLinearMap.fst ℝ ℂ ℂ).hasFDerivAt.comp z hG_diff.hasFDerivAt
         have hwu : wu = 0 := by
           have h0 := congrArg (fun L : Euc4 →L[ℝ] ℂ => L w) (hG1_hd.unique hG1_comp)
-          simp [hsc_zero, hw, u₀, wu] at h0
+          simp [hsc_zero, hw] at h0
           rcases h0 with (hF0 | hu0) | hw0
           · exact absurd hF0 hrn1_pos.ne'
           · exact absurd hu0 hu_ne
@@ -854,21 +942,40 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
               have hc := p1bStep3_collarChi_mem_Icc η ‖u₁‖
               have hcg := p1bStep3A_cos_eighth_ge hz₁.2
               have hrn1_pos' : 0 < (p1bStep3_radNorm2D η ρ sgn ‖u₁‖ (v₁ 1)).1 := by
-                unfold p1bStep3_radNorm2D; nlinarith [hc.1, hc.2, Real.cos_le_one (v₁ 1 / 8), hρ0, hρ16, hη1, not_le.mp hin]
+                change 0 < ‖u₁‖ - ρ * p1bStep3_collarChi η ‖u₁‖ * Real.cos (v₁ 1 / 8)
+                have hρχ : ρ * p1bStep3_collarChi η ‖u₁‖ ≤ ρ := by nlinarith [hc.2, hρ0]
+                have hsub : ρ * p1bStep3_collarChi η ‖u₁‖ * Real.cos (v₁ 1 / 8) ≤ ρ := by
+                  nlinarith [mul_nonneg hρ0.le hc.1, hρχ, Real.cos_le_one (v₁ 1 / 8)]
+                linarith [not_le.mp hin, hη1, hρ16]
               rw [norm_smul, Real.norm_of_nonneg (div_nonneg hrn1_pos'.le (norm_nonneg _)),
                 LinearIsometryEquiv.norm_map, div_mul_cancel₀ _ (by linarith : ‖u₁‖ ≠ 0)]
-              unfold p1bStep3_radNorm2D; nlinarith [hc.1, hcg, hρ0, h1lt]
+              change ‖u₁‖ - ρ * p1bStep3_collarChi η ‖u₁‖ * Real.cos (v₁ 1 / 8) < 1 - δ
+              have hnn : 0 ≤ ρ * p1bStep3_collarChi η ‖u₁‖ * Real.cos (v₁ 1 / 8) :=
+                mul_nonneg (mul_nonneg hρ0.le hc.1) (by linarith [hcg])
+              linarith [h1lt]
           have hnorm2_ge : 1 - δ < ‖(p1bStep3A_extPolarCollarMap η δ ρ Λ sgn z₂).1‖ := by
             rw [p1bStep3A_extPolarCollarMap_eq_outer hη0 hδ0 hδ_η hδ8 (by linarith)]
             rw [norm_smul, Real.norm_of_nonneg (div_nonneg (hrn_pos _ _ (by linarith) (by linarith [hz₂.1]) hz₂.2).le (norm_nonneg _)),
               LinearIsometryEquiv.norm_map, div_mul_cancel₀ _ (by linarith : ‖u₂‖ ≠ 0)]
             have hc := p1bStep3A_extChi_mem_Icc δ ‖u₂‖
             have hamp : p1bStep3A_extAmp δ Λ ‖u₂‖ ≤ 2 := by
-              unfold p1bStep3A_extAmp; nlinarith [hc.1, hc.2, hΛ0, hΛ2, h2gt, hz₂.1]
+              unfold p1bStep3A_extAmp
+              have hχΛ : p1bStep3A_extChi δ ‖u₂‖ * Λ ≤ 1 / 2 := by nlinarith [hc.1, hc.2, hΛ0, hΛ2]
+              have hnn : 0 ≤ p1bStep3A_extChi δ ‖u₂‖ * Λ := mul_nonneg hc.1 hΛ0.le
+              nlinarith [hχΛ, hnn, h2gt, hz₂.1, hδ8]
             have hamp_nn : 0 ≤ p1bStep3A_extAmp δ Λ ‖u₂‖ := by
               linarith [p1bStep3A_extRadNorm2D_amp_pos (δ := δ) (r := ‖u₂‖) hΛ0 hΛ2 (by linarith [hz₂.1])]
-            unfold p1bStep3A_extRadNorm2D
-            nlinarith [hc.1, hc.2, h2gt, hz₂.1, hρ0, hρ_δ, hamp, hamp_nn, Real.cos_le_one (v₂ 1 / 8)]
+            change 1 - δ < (1 - p1bStep3A_extChi δ ‖u₂‖) * ‖u₂‖ + p1bStep3A_extChi δ ‖u₂‖ -
+              ρ * p1bStep3A_extAmp δ Λ ‖u₂‖ * Real.cos (v₂ 1 / 8)
+            have hbase : 1 - δ / 2 < (1 - p1bStep3A_extChi δ ‖u₂‖) * ‖u₂‖ + p1bStep3A_extChi δ ‖u₂‖ := by
+              have heq : (1 - p1bStep3A_extChi δ ‖u₂‖) * ‖u₂‖ + p1bStep3A_extChi δ ‖u₂‖ =
+                  ‖u₂‖ + p1bStep3A_extChi δ ‖u₂‖ * (1 - ‖u₂‖) := by ring
+              have hnn : 0 ≤ p1bStep3A_extChi δ ‖u₂‖ * (1 - ‖u₂‖) := mul_nonneg hc.1 (by linarith [hz₂.1])
+              linarith [h2gt]
+            have hρa : ρ * p1bStep3A_extAmp δ Λ ‖u₂‖ < δ / 4 := by nlinarith [hρ0, hρ_δ, hamp, hamp_nn]
+            have hsub : ρ * p1bStep3A_extAmp δ Λ ‖u₂‖ * Real.cos (v₂ 1 / 8) ≤ ρ * p1bStep3A_extAmp δ Λ ‖u₂‖ :=
+              mul_le_of_le_one_right (mul_nonneg hρ0.le hamp_nn) (Real.cos_le_one _)
+            linarith [hδ0]
           rw [hEq] at hnorm1_le; linarith
     · by_cases h2 : ‖u₂‖ ≤ 1 - δ / 2
       · by_cases h2ge : 1 - δ ≤ ‖u₂‖
@@ -904,21 +1011,40 @@ lemma p1bStep3A_extPolarCollarMap_contDiff_bij_inj {η δ ρ Λ sgn C : ℝ}
               have hc := p1bStep3_collarChi_mem_Icc η ‖u₂‖
               have hcg := p1bStep3A_cos_eighth_ge hz₂.2
               have hrn2_pos' : 0 < (p1bStep3_radNorm2D η ρ sgn ‖u₂‖ (v₂ 1)).1 := by
-                unfold p1bStep3_radNorm2D; nlinarith [hc.1, hc.2, Real.cos_le_one (v₂ 1 / 8), hρ0, hρ16, hη1, not_le.mp hin]
+                change 0 < ‖u₂‖ - ρ * p1bStep3_collarChi η ‖u₂‖ * Real.cos (v₂ 1 / 8)
+                have hρχ : ρ * p1bStep3_collarChi η ‖u₂‖ ≤ ρ := by nlinarith [hc.2, hρ0]
+                have hsub : ρ * p1bStep3_collarChi η ‖u₂‖ * Real.cos (v₂ 1 / 8) ≤ ρ := by
+                  nlinarith [mul_nonneg hρ0.le hc.1, hρχ, Real.cos_le_one (v₂ 1 / 8)]
+                linarith [not_le.mp hin, hη1, hρ16]
               rw [norm_smul, Real.norm_of_nonneg (div_nonneg hrn2_pos'.le (norm_nonneg _)),
                 LinearIsometryEquiv.norm_map, div_mul_cancel₀ _ (by linarith : ‖u₂‖ ≠ 0)]
-              unfold p1bStep3_radNorm2D; nlinarith [hc.1, hcg, hρ0, h2lt]
+              change ‖u₂‖ - ρ * p1bStep3_collarChi η ‖u₂‖ * Real.cos (v₂ 1 / 8) < 1 - δ
+              have hnn : 0 ≤ ρ * p1bStep3_collarChi η ‖u₂‖ * Real.cos (v₂ 1 / 8) :=
+                mul_nonneg (mul_nonneg hρ0.le hc.1) (by linarith [hcg])
+              linarith [h2lt]
           have hnorm1_ge : 1 - δ < ‖(p1bStep3A_extPolarCollarMap η δ ρ Λ sgn z₁).1‖ := by
             rw [p1bStep3A_extPolarCollarMap_eq_outer hη0 hδ0 hδ_η hδ8 (by linarith)]
             rw [norm_smul, Real.norm_of_nonneg (div_nonneg (hrn_pos _ _ (by linarith) (by linarith [hz₁.1]) hz₁.2).le (norm_nonneg _)),
               LinearIsometryEquiv.norm_map, div_mul_cancel₀ _ (by linarith : ‖u₁‖ ≠ 0)]
             have hc := p1bStep3A_extChi_mem_Icc δ ‖u₁‖
             have hamp : p1bStep3A_extAmp δ Λ ‖u₁‖ ≤ 2 := by
-              unfold p1bStep3A_extAmp; nlinarith [hc.1, hc.2, hΛ0, hΛ2, h1gt, hz₁.1]
+              unfold p1bStep3A_extAmp
+              have hχΛ : p1bStep3A_extChi δ ‖u₁‖ * Λ ≤ 1 / 2 := by nlinarith [hc.1, hc.2, hΛ0, hΛ2]
+              have hnn : 0 ≤ p1bStep3A_extChi δ ‖u₁‖ * Λ := mul_nonneg hc.1 hΛ0.le
+              nlinarith [hχΛ, hnn, h1gt, hz₁.1, hδ8]
             have hamp_nn : 0 ≤ p1bStep3A_extAmp δ Λ ‖u₁‖ := by
               linarith [p1bStep3A_extRadNorm2D_amp_pos (δ := δ) (r := ‖u₁‖) hΛ0 hΛ2 (by linarith [hz₁.1])]
-            unfold p1bStep3A_extRadNorm2D
-            nlinarith [hc.1, hc.2, h1gt, hz₁.1, hρ0, hρ_δ, hamp, hamp_nn, Real.cos_le_one (v₁ 1 / 8)]
+            change 1 - δ < (1 - p1bStep3A_extChi δ ‖u₁‖) * ‖u₁‖ + p1bStep3A_extChi δ ‖u₁‖ -
+              ρ * p1bStep3A_extAmp δ Λ ‖u₁‖ * Real.cos (v₁ 1 / 8)
+            have hbase : 1 - δ / 2 < (1 - p1bStep3A_extChi δ ‖u₁‖) * ‖u₁‖ + p1bStep3A_extChi δ ‖u₁‖ := by
+              have heq : (1 - p1bStep3A_extChi δ ‖u₁‖) * ‖u₁‖ + p1bStep3A_extChi δ ‖u₁‖ =
+                  ‖u₁‖ + p1bStep3A_extChi δ ‖u₁‖ * (1 - ‖u₁‖) := by ring
+              have hnn : 0 ≤ p1bStep3A_extChi δ ‖u₁‖ * (1 - ‖u₁‖) := mul_nonneg hc.1 (by linarith [hz₁.1])
+              linarith [h1gt]
+            have hρa : ρ * p1bStep3A_extAmp δ Λ ‖u₁‖ < δ / 4 := by nlinarith [hρ0, hρ_δ, hamp, hamp_nn]
+            have hsub : ρ * p1bStep3A_extAmp δ Λ ‖u₁‖ * Real.cos (v₁ 1 / 8) ≤ ρ * p1bStep3A_extAmp δ Λ ‖u₁‖ :=
+              mul_le_of_le_one_right (mul_nonneg hρ0.le hamp_nn) (Real.cos_le_one _)
+            linarith [hδ0]
           rw [hEq] at hnorm1_ge; linarith
       · have h1ge : 1 - δ ≤ ‖u₁‖ := by linarith [not_le.mp h1]
         have h2ge : 1 - δ ≤ ‖u₂‖ := by linarith [not_le.mp h2]
@@ -966,8 +1092,10 @@ lemma p1bStep3A_normalStrip_snd_ne_zero {α ρ : ℝ} (hα0 : α ≠ 0) (hα16 :
   have hρ32 : ρ ≤ 1 / 32 := by
     have : |Real.sin α| ≤ 1 / 16 := Real.abs_sin_le_abs.trans hα16
     linarith
-  have h1 := normalStripMap_y_close hα16 hρ0 hρ32 hv
-  have h2 := normalStripBlendMap_y_close hα16 hρ0 hρ32 (u := u) hv
+  have h1 : |(normalStripMap α ρ v) 1 - Real.sin α| ≤ 2 * ρ := by
+    have h := normalStripBlendMap_y_in_band hα16 hρ0 hρ32 (u := 0) hv
+    rwa [normalStripBlendMap_eq_strip (by simp)] at h
+  have h2 := normalStripBlendMap_y_in_band hα16 hρ0 hρ32 (u := u) hv
   constructor
   · intro hz; rw [hz, zero_sub, abs_neg] at h1; linarith
   · intro hz; rw [hz, zero_sub, abs_neg] at h2; linarith
@@ -982,7 +1110,7 @@ theorem p1bStep3A_subStage_disj_zeroImSlice
     {K : Set M} {b : FramedDiskBoundary M K}
     (r : FramedSurface)
     {W : Set complexTwoSpace} {Φ : complexTwoSpace → M}
-    (hWo : IsOpen W) (hΦ_inj : InjOn Φ W) (hr_W : r.image ⊆ W)
+    (_hWo : IsOpen W) (hΦ_inj : InjOn Φ W) (_hr_W : r.image ⊆ W)
     {e_r : OpenPartialHomeomorph (r.sites.ambientSurface × ℂ) complexTwoSpace}
     {U_surf : Set r.sites.ambientSurface} {ρ_tube : ℝ}
     (he_eq : ⇑e_r = r.chart)
@@ -995,7 +1123,7 @@ theorem p1bStep3A_subStage_disj_zeroImSlice
     {TW : Euc4 → Euc4} (hTW_norm : ∀ z : Euc4, ‖(euc4ToEuc2Prod (TW z)).1‖ = ‖(euc4ToEuc2Prod z).1‖)
     (hTW_snd : ∀ z : Euc4, (euc4ToEuc2Prod (TW z)).2 = (euc4ToEuc2Prod z).2)
     (hS_base : ∀ p : StandardHandle, p ∈ puncturedDiscBase S.toThickened.genus S.genus_pos →
-      ∃ u' : ClosedD2, u'.1 ∈ r.sites.planeChartSource ∧
+      ∃ u' : ClosedD2, euc2ToComplex_A9 u'.1 ∈ r.sites.planeChartSource ∧
         let q := p1bStep3A_extPolarCollarMap η δ ρ_base Λ sgn (TW (handleToEuc4 (u', p.2)))
         q.1 ∈ r.sites.puncturedDisk ∧ ‖q.2‖ ≤ 2 * ρ_base ∧
         S.baseMap (handleToEuc4 p) = Φ (r.chart (r.sites.thickenedBase q)))
@@ -1028,10 +1156,10 @@ theorem p1bStep3A_subStage_disj_zeroImSlice
     set q := p1bStep3A_extPolarCollarMap η δ ρ_base Λ sgn (TW (handleToEuc4 (u', v')))
     have hbase_arg : baseStripMap4D α ρ_s (handleToEuc4 p) = handleToEuc4 (p.1, v') := by
       simp [baseStripMap4D, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4, v']
-    change S.baseMap (baseStripMap4D α ρ_s (handleToEuc4 p)) = _ at hEq
+    change Φ (r.chart (a, w)) = S.baseMap (baseStripMap4D α ρ_s (handleToEuc4 p)) at hEq
     rw [hbase_arg, hbase_eq] at hEq
     have hmem_q : r.sites.thickenedBase q ∈ e_r.source ∩ r.chart ⁻¹' W :=
-      htube_sub ⟨hsurf_sub (r.sites.plane_mem_surface hq_pd), mem_ball_zero_iff.mpr (by linarith)⟩
+      htube_sub ⟨hsurf_sub (r.sites.plane_mem_surface hq_pd), mem_ball_zero_iff.mpr (by change ‖q.2‖ < ρ_tube; linarith)⟩
     have hchart_eq : r.chart (r.sites.thickenedBase q) = r.chart (a, w) :=
       hΦ_inj hmem_q.2 hmem_aw.2 hEq.symm
     have hpair_eq : r.sites.thickenedBase q = (a, w) :=
@@ -1052,7 +1180,7 @@ theorem p1bStep3A_subStage_disj_zeroImSlice
     have hz_mem : torusStripMap α ρ_s z ∈ modelPuncturedTorus4D :=
       torusStripMap_maps_modelPuncturedTorus4D hα16 hρs0 hρs32 ⟨z, hz, rfl⟩
     obtain ⟨s_t, t, ht_pt, hw_le, htor_eq⟩ := hS_tor j (torusStripMap α ρ_s z) hz_mem
-    change S.torusMap j (torusStripMap α ρ_s z) = _ at hEq
+    change Φ (r.chart (a, w)) = S.torusMap j (torusStripMap α ρ_s z) at hEq
     rw [htor_eq] at hEq
     set v_s := torusThickInvV (torusStripMap α ρ_s z)
     set w_t : ℂ := ⟨(ρ_base / 8) * v_s 0, sgn * ((ρ_base / 8) * v_s 1)⟩
@@ -1075,9 +1203,9 @@ theorem p1bStep3A_subStage_disj_zeroImSlice
       dsimp only [v_s, torusStripMap]
       rw [hinv0.2.1, hinv0.2.2.1, hinv0.2.2.2]
       have hp1 : ‖circlePinchMap (thetaPinchScale ρ_s v.1) θ.1‖ = 1 :=
-        mem_sphere_zero_iff_norm.mp (circlePinchMap_maps_S1 _ hθ1)
+        (norm_circlePinchMap _ _).trans hθ1
       have hp2 : ‖circlePinchMap (phiPinchScale ρ_s v.1) φ.1‖ = 1 :=
-        mem_sphere_zero_iff_norm.mp (circlePinchMap_maps_S1 _ hφ1)
+        (norm_circlePinchMap _ _).trans hφ1
       have hvn : ‖normalStripMap α ρ_s v.1‖ < 2 :=
         (normalStripMap_maps_closedD2 hα16 hρs0 hρs32 hv1).trans_lt (by norm_num)
       exact (torusThickMap_wide_inv_ext hp1 hp2 hvn).2.2.2
@@ -1104,7 +1232,7 @@ theorem p1bStep3A_rotSubStage_disj_oaiImage
     {TW : Euc4 → Euc4} (hTW_norm : ∀ z : Euc4, ‖(euc4ToEuc2Prod (TW z)).1‖ = ‖(euc4ToEuc2Prod z).1‖)
     (hTW_snd : ∀ z : Euc4, (euc4ToEuc2Prod (TW z)).2 = (euc4ToEuc2Prod z).2)
     (hS_base : ∀ p : StandardHandle, p ∈ puncturedDiscBase S.toThickened.genus S.genus_pos →
-      ∃ u' : ClosedD2, u'.1 ∈ r.sites.planeChartSource ∧
+      ∃ u' : ClosedD2, euc2ToComplex_A9 u'.1 ∈ r.sites.planeChartSource ∧
         let q := p1bStep3A_extPolarCollarMap η δ ρ_base Λ sgn (TW (handleToEuc4 (u', p.2)))
         q.1 ∈ r.sites.puncturedDisk ∧ ‖q.2‖ ≤ 2 * ρ_base ∧
         S.baseMap (handleToEuc4 p) = Φ (r.chart (r.sites.thickenedBase q)))
@@ -1146,10 +1274,10 @@ theorem p1bStep3A_rotSubStage_disj_oaiImage
     have hbase_arg : collarRotMap (-(Real.pi / 2)) (baseStripMap4D α ρ_s (handleToEuc4 p)) =
         handleToEuc4 (p.1, v') := by
       simp [baseStripMap4D, collarRotMap, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4, v', v_rot_val, v_strip]
-    change S.baseMap (collarRotMap (-(Real.pi / 2)) (baseStripMap4D α ρ_s (handleToEuc4 p))) = _ at hEq
+    change Φ (r.parametrization a) = S.baseMap (collarRotMap (-(Real.pi / 2)) (baseStripMap4D α ρ_s (handleToEuc4 p))) at hEq
     rw [hbase_arg, hbase_eq] at hEq
     have hmem_q : r.sites.thickenedBase q ∈ e_r.source ∩ r.chart ⁻¹' W :=
-      htube_sub ⟨hsurf_sub (r.sites.plane_mem_surface hq_pd), mem_ball_zero_iff.mpr (by linarith)⟩
+      htube_sub ⟨hsurf_sub (r.sites.plane_mem_surface hq_pd), mem_ball_zero_iff.mpr (by change ‖q.2‖ < ρ_tube; linarith)⟩
     have hchart_eq : r.chart (r.sites.thickenedBase q) = r.chart (a, 0) :=
       hΦ_inj hmem_q.2 hmem_a0.2 hEq.symm
     have hpair_eq : r.sites.thickenedBase q = (a, 0) :=
@@ -1184,10 +1312,12 @@ theorem p1bStep3A_rotSubStage_disj_oaiImage
     have hsub : (S.rotNegPiDivTwo.subStage hα200 hρs0 hρs32).torusMap = (S.subStage hα200 hρs0 hρs32).torusMap := rfl
     have hdisj := p1bStep3A_subStage_disj_zeroImSlice r hWo hΦ_inj hr_W he_eq hsurf_sub htube_sub
       S hη0 hδ0 hρ0 hρ_tube hΛ0 hΛ2 hsgn hTW_norm hTW_snd hS_base hS_tor hα0 hα200 hρs0 hρs
-    refine Set.disjoint_left.mp hdisj ?_ ?_
-    · rw [(S.subStage hα200 hρs0 hρs32).thickening_eq]; exact Or.inr (hsub ▸ hyTor)
-    · rw [← hEq]; exact ⟨r.chart (a, 0), ⟨(a, 0), ⟨hsurf_sub ha, by simp; linarith, rfl⟩, rfl⟩, rfl⟩
+    dsimp only at hdisj
+    exact Set.disjoint_left.mp hdisj
+      (by rw [(S.subStage hα200 hρs0 hρs32).thickening_eq]; exact Or.inr (hsub ▸ hyTor))
+      (by rw [← hEq]; exact ⟨r.chart (a, 0), ⟨(a, 0), ⟨hsurf_sub ha, by simp; linarith, rfl⟩, rfl⟩, rfl⟩)
 
+omit [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] in
 /-- **Exact Pointwise Zero-Section Membership on Actual OAI Surface**:
 For ANY child OAI surface `r_ch` attached to `r_par` along `(p_j, f)` (`SameBoundaryGerm` with
 `r_par.chart ∘ r_par.sites.outletChart p_j f 1`), EVERY point
@@ -1196,25 +1326,21 @@ For ANY child OAI surface `r_ch` attached to `r_par` along `(p_j, f)` (`SameBoun
 `Φ (r_ch.parametrization (r_ch.sites.planeInclusion z_hit))` with `z_hit ∈ r_ch.sites.puncturedDisk`! -/
 theorem p1bStep3A_extBasis_zero_on_oaiSurface
     (r_par r_ch : FramedSurface)
-    {W : Set complexTwoSpace} {Φ : complexTwoSpace → M}
+    {_W : Set complexTwoSpace} {Φ : complexTwoSpace → M}
     (p_j : r_par.sites.sites) (side : Bool)
     (hgerm : SameBoundaryGerm r_ch.attachingBoundary.chart
       (r_par.chart ∘ r_par.sites.outletChart p_j.1 (if side then .second else .first) 1))
     {η ρ_tor Λ sgn_par : ℝ}
     (hη0 : 0 < η) (hη1 : η < 1 / 2)
     (hη_sites : ∀ p ∈ r_ch.sites.sites, ‖p.center‖ + 2 * p.radius < 1 - η)
-    (hρ0 : 0 < ρ_tor) (hρ_le : ρ_tor ≤ 1 / (16 * Real.pi))
+    (_hρ0 : 0 < ρ_tor) (_hρ_le : ρ_tor ≤ 1 / (16 * Real.pi))
     (hΛ0 : 0 < Λ) (hΛ2 : Λ ≤ 1 / 2) (hsgn : |sgn_par| = 1) :
     ∃ δ_hit : ℝ, 0 < δ_hit ∧ δ_hit ≤ η / 8 ∧
       (∀ (ρ_t : ℝ), 0 < ρ_t → ρ_t < δ_hit → ρ_t ≤ 1 / (16 * Real.pi) →
         ∀ (u : Euc 2), 1 - δ_hit / 4 ≤ ‖u‖ → ‖u‖ ≤ 1 →
           let lam := 2 * Real.pi * ρ_t
-          let dir : Euc2 := ‖u‖⁻¹ • u
           let u_pinch : unitCircle :=
-            p1bStep3_pinchBridgeCircle lam (unitCircleEquivBoundaryS1_A9.symm
-              ⟨dir, mem_sphere_zero_iff_norm.mpr (by
-                dsimp [dir]; rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (by linarith),
-                  inv_mul_cancel₀ (by linarith : ‖u‖ ≠ 0)])⟩)
+            p1bStep3_pinchBridgeCircle lam (radialDirection (euc2ToComplex_A9 u))
           let z_hit : ℂ := (1 - ρ_t * (1 + Λ * (1 - ‖u‖))) • u_pinch.val
           z_hit ∈ r_ch.sites.puncturedDisk ∧
           Φ (r_par.chart (Prod.map (r_par.sites.torusInclusion p_j.1) id
@@ -1230,16 +1356,21 @@ theorem p1bStep3A_extBasis_zero_on_oaiSurface
   have hδ_η : δ_hit ≤ η / 8 := min_le_right _ _
   have hδ_ε : δ_hit ≤ ε₀ / 4 := min_le_left _ _
   refine ⟨δ_hit, hδ_pos, hδ_η, fun ρ_t hρt0 hρt_lt hρt_pi u hu_lo hu_hi => ?_⟩
-  intro lam dir u_pinch z_hit
+  intro lam u_pinch z_hit
   have hamp_le2 : 1 + Λ * (1 - ‖u‖) ≤ 2 := by nlinarith
   have h1m_pos : 0 < 1 - ρ_t * (1 + Λ * (1 - ‖u‖)) := by nlinarith
-  have h1m_lt1 : 1 - ρ_t * (1 + Λ * (1 - ‖u‖)) < 1 := by nlinarith
+  have h1m_lt1 : 1 - ρ_t * (1 + Λ * (1 - ‖u‖)) < 1 := by
+    have hprod : 0 < ρ_t * (1 + Λ * (1 - ‖u‖)) := mul_pos hρt0 (by nlinarith [hΛ0, hu_hi])
+    linarith
   have hz_norm : ‖z_hit‖ = 1 - ρ_t * (1 + Λ * (1 - ‖u‖)) := by
-    dsimp [z_hit]; rw [norm_smul, Real.norm_of_nonneg h1m_pos.le, unitSphere.unit u_pinch, mul_one]
+    dsimp [z_hit]
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h1m_pos.le,
+      unitSphere.unit u_pinch, mul_one]
   have hz_pd : z_hit ∈ r_ch.sites.puncturedDisk := by
-    refine ⟨mem_closedUnitDisk_iff.mpr hz_norm.le, fun p hp => ?_⟩
-    rw [ScaledDisk.mem_image_iff, mem_ball_zero_iff]
-    intro hlt
+    refine ⟨mem_closedUnitDisk_iff.mpr (hz_norm.le.trans h1m_lt1.le), ?_⟩
+    intro hmem
+    rcases Set.mem_iUnion₂.mp hmem with ⟨p, hp, hlt⟩
+    rw [ScaledDisk.mem_image_iff, mem_ball_zero_iff] at hlt
     have hdist : ‖z_hit - p.center‖ < p.radius := by
       have hinv : p.inverse.parametrize z_hit = (p.radius⁻¹ : ℝ) • (z_hit - p.center) := by
         change (-p.radius⁻¹) • p.center + p.radius⁻¹ • z_hit = _; rw [neg_smul, smul_sub]; abel
@@ -1250,15 +1381,17 @@ theorem p1bStep3A_extBasis_zero_on_oaiSurface
       calc ‖z_hit‖ = ‖p.center + (z_hit - p.center)‖ := by ring_nf
         _ ≤ ‖p.center‖ + ‖z_hit - p.center‖ := norm_add_le _ _
     have hs := hη_sites p hp
-    linarith [p.radius_pos, hz_norm]
+    have h2ρ : ρ_t * (1 + Λ * (1 - ‖u‖)) ≤ 2 * ρ_t := by nlinarith [hρt0, hamp_le2]
+    linarith [p.radius_pos, hz_norm, h2ρ, hρt_lt, hδ_η, hs, htri, hdist]
   refine ⟨hz_pd, ?_⟩
   have hz_V : (z_hit, (0 : ℂ)) ∈ V := by
     apply hV'_mem; apply hε₀_thick
     refine Metric.mem_thickening_iff.mpr ⟨(u_pinch.val, 0), attachingCircle_iff.mpr ⟨unitSphere.unit u_pinch, rfl⟩, ?_⟩
     rw [Prod.dist_eq, dist_self, max_eq_left dist_nonneg, dist_eq_norm]
-    have hsub : z_hit - u_pinch.val = (-(ρ_t * (1 + Λ * (1 - ‖u‖)))) • u_pinch.val := by
-      dsimp [z_hit]; rw [sub_smul, one_smul]; abel
-    rw [hsub, norm_smul, Real.norm_eq_abs, abs_neg, abs_of_pos (by nlinarith), unitSphere.unit u_pinch, mul_one]
+    have hsub : z_hit - u_pinch.val = ((-(ρ_t * (1 + Λ * (1 - ‖u‖))) : ℝ) : ℂ) * u_pinch.val := by
+      dsimp [z_hit]; push_cast; ring
+    rw [hsub, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_neg,
+      abs_of_pos (mul_pos hρt0 (by nlinarith [hΛ0, hu_hi])), unitSphere.unit u_pinch, mul_one]
     nlinarith
   have hgerm_at : r_ch.attachingBoundary.chart (z_hit, 0) =
       r_par.chart (r_par.sites.outletChart p_j.1 (if side then .second else .first) 1 (z_hit, 0)) :=
@@ -1286,28 +1419,20 @@ theorem p1bStep3A_extBasis_zero_on_oaiSurface
       p1bStep3_collarTwist_eq_circle hη0 (by linarith) (p1bStep3_pinchBridgeCircle_circleParam lam)
         (by rw [LinearIsometryEquiv.norm_map]; linarith),
       LinearIsometryEquiv.norm_map]
-    congr 2; dsimp only [u_pinch]; congr 1; apply Subtype.ext
-    have hu_pos : 0 < ‖u‖ := by linarith
-    have hrad : radialDirection (euc2ToComplex_A9 u) = radialDirection (euc2ToComplex_A9 dir) := by
-      have hsc : euc2ToComplex_A9 u = ‖u‖ • euc2ToComplex_A9 dir := by
-        dsimp [dir]; rw [map_smul, smul_smul, mul_inv_cancel₀ hu_pos.ne', one_smul]
-      rw [hsc, radialDirection_smul hu_pos]
-    rw [hrad, p1bStep3_radialDirection_euc2ToComplex (mem_sphere_zero_iff_norm.mpr (by
-      dsimp [dir]; rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hu_pos, inv_mul_cancel₀ hu_pos.ne']))]
   have hpol_eq : p1bStep3A_extPolarCollarMap η δ_hit ρ_t Λ (if side then -sgn_par else sgn_par)
       (TW (euc2ProdToEuc4 (u, 0))) = (z_hit, 0) := by
     rw [p1bStep3A_extPolarCollarMap_eq_outer hη0 hδ_pos hδ_η (by linarith) (by rw [hTW_norm]; linarith)]
     rw [hTW_norm, hTW_snd, p1bStep3A_extRadNorm2D_eq_ext hδ_pos hu_lo]
     refine Prod.ext ?_ (by apply Complex.ext <;> simp)
+    dsimp only [z_hit]
     rw [hTW_fst, Complex.real_smul, Complex.real_smul, ← mul_assoc]
     simp only [PiLp.zero_apply, zero_div, Real.cos_zero, mul_one]
     rw [← Complex.ofReal_mul, div_mul_cancel₀ _ (by linarith : ‖u‖ ≠ 0)]
-    rfl
   rw [hEq_tor, hpol_eq]
-  have hout : r_par.sites.outletChart p_j.1 (if side then .second else .first) 1 (z_hit, 0) =
+  have hout : r_par.sites.outletChart p_j.1 (if side then TorusFactor.second else TorusFactor.first) 1 (z_hit, 0) =
       Prod.map (r_par.sites.torusInclusion p_j.1) id
-        ((if side then .second else .first).outletCoordinates (z_hit, 0)) := by
-    simp [HandleSites.outletChart, rotateNormal]
+        ((if side then TorusFactor.second else TorusFactor.first).outletCoordinates (z_hit, 0)) := by
+    simp [HandleSites.outletChart]
   rw [← hout, ← hgerm_at]
   rfl
 

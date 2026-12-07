@@ -365,3 +365,32 @@ Lead's reading:
 ## 2026-12-07 05:27Z — change of procedure (user's instruction)
 
 From this point the lead does NOT gate requests scan by scan (lines 181 onward are not gated). Progress is taken from the swarm's own compiled results and is labelled as such. One total re-verification (closure walk) is reserved for the root gate: the hypothesis-free end-to-end `poincare_4d_topological`. Everything above this line was gated by the lead; nothing below is, until that final entry.
+
+
+## 2026-12-07 18:07Z — lead gate on `Final/Frontier_Swarm_V10.lean` (audit requested by the user)
+
+File sha256 `0e4b0b0a88a37370…` (16 hex digits shown), scratch recompilation against the lead's union overlay, closure walked with `walk_root.lean.part`:
+- `Poincare4DModern.Final.poincare_4d_topological_of_two_atomic_open_sublemmas_SwarmV10` — PASS, visited 141,394, axioms `propext`, `Quot.sound`, `Classical.choice`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`. Type: `V0Sub2_Round1BranchHandoffV3 SwarmP1AStage3ExtraFullPred V0CanonicalInv2V3 → P1BDirectV2Step3Sub1_PrecontractAndSeparate (True) (True) → ` the frozen statement.
+- `Poincare4DModern.Final.poincare_4d_topological_of_three_leaves_SwarmV10` — PASS, visited 141,853. Type: `V0Sub2_4_Round1CapSeparation_V3 → V0Sub2_5_Stage2GropeResolution_V3 → P1BDirectV2Step3Sub1_PrecontractAndSeparate (True) (True) → ` the frozen statement.
+So three of the five atomic hypotheses of the V6 baseline (Pillar B 1A and 2B, frontier #3 Sub3) are discharged in a theorem that passes the lead's gate. Not checked here: a clean rebuild of the import closure from source (reserved for the root gate).
+
+
+## 2026-12-07 18:29Z — lead gate on the Pillar B endpoint (second audit requested by the user)
+
+`Core/OAI_SwarmP1BDirect_Step3_Sub1DClose_07_CloseHP1B_4D.lean` (sha256 `0bef82a75c2abf38…`): `Poincare4DModern.Core.p1bStep3_sub1D_hP1B_v3_of_three_pieces` — PASS, visited 92,608, axioms `propext`, `Quot.sound`, `Classical.choice`, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`. Type: `P1BStep3Step1Piece1V2_MinusR6AndDuals → P1BStep3Step1Piece2V2_PlusCapsToHeight4AvoidSclean → P1BStep3Step2_P2_SpliceClearFinalizeOnTwisted → hP1B_v3`. The frozen Pillar B target is reduced to exactly three named pieces.
+
+
+## 2026-12-07 20:27Z — lead gate: Pillar B CLOSED (`hP1B_v3` unconditional); end-to-end V13 (urgent audit requested by the user)
+
+Scratch recompilation against the lead's union overlay, closure walked with `walk_root.lean.part`; every root: axioms `propext`, `Classical.choice`, `Quot.sound` only, `sorryAx_reached=false`, `unknown=0`, `unsafe_or_partial=0`, `exit=0`.
+
+| root | file (sha256, 16 hex) | visited | type |
+| :-- | :-- | --: | :-- |
+| `Poincare4DModern.Core.cdxUltra3A_hP1B_v3_uncond` | `Core/OAI_SwarmP1BDirect_Step3_CdxUltra3A_58_FinalPillarBSeal4D.lean` (`6caf7fae70ed2cbd`) | 94,876 | `hP1B_v3` |
+| `Poincare4DModern.Core.cdxS1_hP1B_v3_uncond` | `Core/OAI_SwarmP1BDirect_Step3_CdxS1_35_CloseRichStep1_4D.lean` (`a178002b1b2e9672`) | 94,872 | `hP1B_v3` |
+| `Poincare4DModern.Final.poincare_4d_topological_of_one_pillar_hP1A_SwarmV13` | `Final/Frontier_Swarm_V13.lean` (`9d041c148158f0cb`) | 135,075 | `hP1A_v3 →` frozen statement |
+| `…of_two_leaves_SwarmV13` | same | 148,074 | `Cdx24RestoreSeparatedCaps → V0Sub2_5_Stage2GropeResolution_V3 →` frozen statement |
+| `…of_four_concrete_sublemmas_SwarmV13` | same | 148,467 | `Cdx24RestoreSeparatedCaps → Sub25SealConcreteBodyFactory sub25SealOutCorSpec → Sub25SealConcreteChildAFactory sub25SealOutCorSpec → Sub25SealConcreteChildBFactory sub25SealOutCorSpec →` frozen statement |
+
+The file defining `hP1B_v3`, `Core/TwoScaleProp16InterfaceV3_4D.lean`, has sha256 `0dd39250b5d42d21…`, equal to the copy in the lead's snapshot of 2026-12-07 09:20Z (PR #4); last modified 2026-12-05.
+**Residual count: 3 → 1.** The frozen Pillar B target is proved; the final theorem now needs only `hP1A_v3` (frontier #3), i.e. four named hypotheses. Not done here: clean rebuild from source of this closure (in progress for the frozen part; reserved for the root gate).

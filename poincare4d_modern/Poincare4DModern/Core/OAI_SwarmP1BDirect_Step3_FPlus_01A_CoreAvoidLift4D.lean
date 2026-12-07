@@ -250,7 +250,7 @@ def fplusTowerBody : Tower → Set complexTwoSpace
 
 lemma fplusTowerBody_subset_support : ∀ T : Tower, fplusTowerBody T ⊆ T.support
   | .terminal _ => Subset.rfl
-  | @Tower.attach .uncapped r h =>
+  | @Tower.attach .uncapped _r h =>
       union_subset (Tower.stage h) (iUnion_subset fun o =>
         (fplusTowerBody_subset_support (h o)).trans (Tower.child_subset h o))
   | @Tower.attach .partiallyCapped r _ =>
@@ -543,8 +543,8 @@ lemma fplus_oaiStage_subStage_avoid
       have hnv : ‖normalStripMap α ρ v.1‖ ≤ 1 := by
         have := normalStripBlendMap_maps_closedD2 hα16 hρs0 hρ32 (u := 0) hv
         rwa [normalStripBlendMap_eq_strip (by simp)] at this
-      have h2 := (torusThickInv_leftInverse (circlePinchMap_norm_eq _ hθ)
-        (circlePinchMap_norm_eq _ hφ) hnv).2.2
+      have h2 := (torusThickInv_leftInverse ((norm_circlePinchMap (thetaPinchScale ρ v.1) θ.1).trans hθ)
+        ((norm_circlePinchMap (phiPinchScale ρ v.1) φ.1).trans hφ) hnv).2.2
       exact h1.symm.trans h2
     let jc : Fin (Fintype.card r.sites.sites) := j.cast hG
     have hj_eq : S.torusMap j (torusThickMap θ'.1 φ'.1 v'.1) =
@@ -657,7 +657,7 @@ lemma fplus_oaiStage_subStage_avoid
         have hfst : (euc4ToEuc2Prod zc).1 = p.1.1 := by
           simp only [zc, collarRotMap, euc4ToEuc2Prod_euc2ProdToEuc4]
         calc zc = euc2ProdToEuc4 (euc4ToEuc2Prod zc) := (euc2ProdToEuc4_euc4ToEuc2Prod zc).symm
-          _ = euc2ProdToEuc4 (p.1.1, v2.1) := by rw [hfst]
+          _ = euc2ProdToEuc4 (p.1.1, v2.1) := congrArg euc2ProdToEuc4 (Prod.ext hfst rfl)
       rw [hbe, hbeq]; exact hbase_avoid u' v2 hv2_ne hrad
     · rcases mem_iUnion.mp htor with ⟨j, z, hz, rfl⟩
       exact htorus_avoid j z hz

@@ -22,4 +22,4 @@ done
 f="$1"
 out="Poincare4DModern/Accept/.direct/${f%.lean}"
 mkdir -p "${out:h}"
-"$PWD/../toolchains/lean-4.35.0-darwin_aarch64/bin/lean" -o "$out.olean" -i "$out.ilean" "$f"
+exec zsh "$PWD/../tmp/lean_slot_exec.sh" "$PWD/../toolchains/lean-4.35.0-darwin_aarch64/bin/lean" -o "$out.olean" -i "$out.ilean" "$f"
