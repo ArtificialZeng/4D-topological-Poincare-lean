@@ -1,0 +1,44 @@
+## W2-S3 status: BLOCKED — certified reduction delivered
+
+The unconditional frozen Step 3 obligation is not closed. However, I found and **machine-verified a remaining defect in its neck-builder clause**:
+
+```lean
+theorem step3_frozen_iff_controlled_geometry_empty :
+    BKKPR20Step3Obligation5D ↔
+      Step3ControlledGeometryObligation5D IsEmpty
+```
+
+The frozen clause permits smooth, locally injective framings with singular derivatives, which contradict the neck's required bijective derivative. Consequently, the frozen obligation forces the excess-pair index to be empty—requiring geometric cancellation before the intended Whitney-disc construction.
+
+### Compiled results
+
+- **N6 discharged:** stable parallelizability of the actual regular middle level.
+- All-scale controlled loop filling, prescribed-diagonal excess pairing, spin compatibility, and controlled dual-system assembly verified.
+- Three of the four previously unbuilt modules now compile.
+- The fourth module's Euclidean primitives compile separately; its global neck-blend theorem remains unfinished.
+
+### Acceptance file
+
+`Poincare4DModern/Accept/S3.lean` compiles with the explicit residual `Step3CompactGeometricCancellationResidual5D`.
+
+The axiom audit reports:
+
+```text
+'Poincare4DModern.Accept.step3_closed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+```
+
+This is a conditional reduction, not unconditional closure.
+
+### Proposed repair
+
+The new `BKKPR20Step3Obligation5D_preparedNecks` replaces the defective universal builder with a prepared existential neck witness. Its full capped-cylinder product consumer also compiles. The remaining mathematical work is global finger-move/collar/dual production and construction of the prepared neck witnesses.
+
+All four frozen SHA-256 hashes remain unchanged.
+
+- [Detailed report](coord_lead/W2/S3/REPORT.md)
+- [Full Lean statements](coord_lead/W2/S3/STATEMENTS.md)
+- [Successful acceptance build](coord_lead/W2/S3/build_accept_compact.log)
+- [Consolidated axiom audit](coord_lead/W2/S3/build_proof_audit.log)
+
+The proposed interface repair has been recorded in `INTERFACE_NOTES.md` for lead adoption.

@@ -299,8 +299,7 @@ def AnnularCInfFramedSphere.applyLocalChartDiffeo
     have hm' : m ∈ Set.range φ_val := hrange_eq.symm ▸ hm
     have h1 : (e_range (e_range.symm ⟨m, hm'⟩)).1 = m :=
       congrArg Subtype.val (e_range.apply_symm_apply ⟨m, hm'⟩)
-    have h2 : (e_range (e_range.symm ⟨m, hm'⟩)).1 = φ (e_range.symm ⟨m, hm'⟩).1 := by
-      simp [e_range, φ_val]
+    have h2 : (e_range (e_range.symm ⟨m, hm'⟩)).1 = φ (e_range.symm ⟨m, hm'⟩).1 := rfl
     simp only [invφ, dite_eq_left hm']
     exact h2.symm.trans h1
   have hinvφ_sm : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ invφ (φ '' V_dom) := by
@@ -889,7 +888,9 @@ theorem exists_transverseChart_and_meridian_4d
         have hq_norm : ‖q‖ = 1 := mem_sphere_zero_iff_norm.mp (sphereReflectTo_mem_sphere s_dual w.2)
         have hq2 : q 2 = inner ℝ w.1 s_dual.1 := by
           have h1 : inner ℝ q Core.northPoleS2.1 = inner ℝ w.1 s_dual.1 := by
-            dsimp only [q]; rw [← sphereReflectTo_northPole s_dual, sphereReflectTo_inner]
+            dsimp only [q]
+            conv_lhs => rw [← sphereReflectTo_involutive s_dual Core.northPoleS2.1]
+            rw [sphereReflectTo_inner, sphereReflectTo_northPole]
           rw [← h1, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three]
           simp [Core.northPoleS2]
         have hq2_gt : -1 < q 2 := by
@@ -927,7 +928,7 @@ theorem exists_transverseChart_and_meridian_4d
           · change 2 * u 0 / stereoDenom u = q 0
             rw [hden]; simp only [u, WithLp.ofLp_toLp, Matrix.cons_val_zero]; field_simp [hd]
           · change 2 * u 1 / stereoDenom u = q 1
-            rw [hden]; simp only [u, WithLp.ofLp_toLp, Matrix.cons_val_one, Matrix.head_cons]; field_simp [hd]
+            rw [hden]; simp only [u, Matrix.cons_val_one, Matrix.cons_val_zero]; field_simp [hd]
           · change (1 - u 0 ^ 2 - u 1 ^ 2) / stereoDenom u = q 2
             have h01 : u 0 ^ 2 + u 1 ^ 2 = ‖u‖ ^ 2 := by
               rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
@@ -995,7 +996,7 @@ theorem exists_transverseChart_and_meridian_4d
     change e₀.symm (ph (0 + sc • z)) ∈ Set.range sph.core
     rw [zero_add, hPA.2, zero_add]
     change e₀.symm (e₀ (g₁ _)) ∈ _
-    rw [e₀.left_inv (by simpa [zero_add] using hPA.1), hg₁_eq]
+    rw [e₀.left_inv (by simpa [V₁, zero_add] using hPA.1), hg₁_eq]
     exact ⟨_, rfl⟩
   have hT_planeB : C.scaledEmbed '' (DiffTop.PlaneB ∩ Metric.closedBall (0 : Euc4) 1) ⊆ Set.range dual.core := by
     rintro _ ⟨z, ⟨hzB, hz1⟩, rfl⟩
@@ -1006,7 +1007,7 @@ theorem exists_transverseChart_and_meridian_4d
     change e₀.symm (ph (0 + sc • z)) ∈ Set.range dual.core
     rw [zero_add, hPB.2, zero_add]
     change e₀.symm (e₀ (g₂ _)) ∈ _
-    rw [e₀.left_inv (by simpa [zero_add] using hPB.1), hg₂_eq]
+    rw [e₀.left_inv (by simpa [V₂, zero_add] using hPB.1), hg₂_eq]
     exact ⟨_, rfl⟩
   let T : SmoothTransverseChart r δ_tiny ∅ (Set.range sph.core) (Set.range dual.core) p :=
     { chart := C
@@ -1051,7 +1052,7 @@ theorem exists_transverseChart_and_meridian_4d
         have hpL : projLeft (rfl : 2 + 2 = 4) zA = u := by ext i; fin_cases i <;> rfl
         rw [hpL]
         change e₀.symm (e₀ (g₁ u)) = _
-        rw [e₀.left_inv (by simpa [zero_add, hpL] using hPA.1), hg₁_eq, hθEq]
+        rw [e₀.left_inv (by simpa [V₁, zero_add, hpL] using hPA.1), hg₁_eq, hθEq]
       have hsz_eq_zA : sc • z = zA := by
         have hinj := e_new.symm.injOn (hcb_tgt hsz_R) (hcb_tgt hzA_R)
           (by change e_new.symm (sc • z) = e_new.symm zA; rw [hzA_eq]; change e_new.symm (sc • z) = e_new.symm (0 + sc • z); rw [zero_add])
@@ -1092,7 +1093,7 @@ theorem exists_transverseChart_and_meridian_4d
     change dual.core _ = e₀.symm (ph (0 + sc • w))
     rw [zero_add, hPB.2, zero_add, hpR]
     change dual.core _ = e₀.symm (e₀ (g₂ ((sc / 2) • (z : Euc 2))))
-    rw [e₀.left_inv (by simpa [zero_add, hpR] using hPB.1), hg₂_eq]
+    rw [e₀.left_inv (by simpa [V₂, zero_add, hpR] using hPB.1), hg₂_eq]
     congr 1; exact Subtype.ext (puncturedSphereCap_boundary pole (half_pos hsc_pos) z)
 
 /-- Pointwise minimum of two `ControlRadius` functions. -/

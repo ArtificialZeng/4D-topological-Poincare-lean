@@ -1,0 +1,12 @@
+import Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeNullhomotopy5D
+import Poincare4DModern.Outer.BKKPR20_Step3_ImmersedPushoffAndArc5D
+import Poincare4DModern.Outer.BKKPR20_Step3_RadialBallSquash4D
+import Poincare4DModern.Outer.BKKPR20_Step3_ArbitraryDiagonalPairs5D
+import Poincare4DModern.Outer.BKKPR20_Step3_RepairedPipeline5D
+import Poincare4DModern.Outer.BKKPR20_Step3_PreparedPipeline5D
+import Poincare4DModern.Outer.BKKPR20_Step3_EuclideanNeckPrimitives5D
+import Poincare4DModern.Accept.S3
+
+#print axioms Poincare4DModern.Outer.smoothDoubleTube_nullhomotopic_4d
+#print axioms Poincare4DModern.Outer.smoothDoubleTube_to_cinfFramedSphere_4d
+#print axioms Poincare4DModern.Accept.step3_closed

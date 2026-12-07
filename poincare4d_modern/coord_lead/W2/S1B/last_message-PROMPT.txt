@@ -1,0 +1,31 @@
+## W2-S1B status: **REDUCED**
+
+The acceptance file compiles against the exact frozen obligation, with three explicit residual hypotheses. Unconditional closure has not been established.
+
+### Progress
+
+- **N8 resolved:** constructed unit-vertical boundary collars while preserving uniform spread ≤ 4, the control map, and critical-point germs.
+- **N10 partially resolved:** established exact Morse and `morseGrad2` normal forms for the prepared bounded-spread structure.
+- **N9 reduced:** proved that certified local surgery plans assemble into global bounded-spread structures while preserving control and vertical collars.
+
+### Remaining obligations
+
+| Residual hypothesis | Missing geometry |
+|---|---|
+| `W2ZeroFivePlanHyp5D` | Controlled elimination of index 0/5 critical points |
+| `W2OneFourPlanHyp5D` | Controlled 1→3 and 4→2 handle trading |
+| `W2SameLevelPlanHyp5D` | Exact same-level rearrangement |
+
+### Machine verification
+
+`lake build Poincare4DModern.Accept.S1B` **succeeded**.
+
+```text
+'Poincare4DModern.Accept.step1B_closed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+```
+
+All four frozen file hashes remain unchanged.
+
+- [Acceptance file](Poincare4DModern/Accept/S1B.lean)
+- [Detailed REPORT](coord_lead/W2/S1B/REPORT.md) — dependency chain, typing audit, full theorem statements, residual hypotheses, and build verification.

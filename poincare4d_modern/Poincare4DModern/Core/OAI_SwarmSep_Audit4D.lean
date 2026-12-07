@@ -1,0 +1,32 @@
+import Poincare4DModern.Core.OAI_SwarmSep_FinitePush4D
+import Poincare4DModern.Core.OAI_SwarmSep_OddBatch4D
+import Poincare4DModern.Core.OAI_SwarmSep_ParallelContract4D
+import Poincare4DModern.Core.OAI_SwarmSep_ProperAssembly4D
+
+/-! Explicit transitive axiom audit for the completed separation components.
+No unconditional assertion of Frontier #4 v2 is made by this file. -/
+
+set_option autoImplicit false
+
+#print axioms Poincare4DModern.Core.sepEnlargedNhd_axioms
+#print axioms Poincare4DModern.Core.V3BalancedCoreCaps_v2.exists_separatedFrames
+#print axioms Poincare4DModern.Core.disc_parallelOffset_signs_tripleFree
+#print axioms Poincare4DModern.Core.glueCapsIntoPuncturedBase4D_exact
+#print axioms Poincare4DModern.Core.torusBendCap4D_exact
+#print axioms Poincare4DModern.Core.contractPuncturedTorusA_balanced
+#print axioms Poincare4DModern.Core.asymmetricContractSurfaceStageA_balanced
+#print axioms Poincare4DModern.Core.asymmetricContractSurfaceStageB_balanced
+#print axioms Poincare4DModern.Core.sepFiniteTripleFreeCaps
+#print axioms Poincare4DModern.Core.sepFiniteV3_jointPreparation
+#print axioms Poincare4DModern.Core.sepFinite_batchedCorePush
+#print axioms Poincare4DModern.Core.sepFinite_parallelBalancedContractA
+#print axioms Poincare4DModern.Core.sepLocallyFinite_disjointOpen
+#print axioms Poincare4DModern.Core.sepOddCarrier_roundOneOpen
+#print axioms Poincare4DModern.Core.sepEnlargedNhd_finite_neighbors
+#print axioms Poincare4DModern.Core.sepCoreBoundary_pair_of_core_pair
+#print axioms Poincare4DModern.Core.sepCore_pair_of_shell_neighbors
+#print axioms Poincare4DModern.Core.sepBalancedCaps_of_local_surgery
+
+#print axioms Poincare4DModern.Core.SmoothCap4D.sep_thinProperIntoOpen
+#print axioms Poincare4DModern.Core.isOpen_sepSurgeryOpen
+#print axioms Poincare4DModern.Core.sepBalancedCaps_of_coreSurgery

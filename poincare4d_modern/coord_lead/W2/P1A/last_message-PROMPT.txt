@@ -1,0 +1,21 @@
+## W2-P1A — REDUCED
+
+The revised `hP1A_v2` acceptance theorem compiles in [P1A.lean](Poincare4DModern/Accept/P1A.lean), conditional on three explicitly named residual hypotheses:
+
+- `P1ACassonIterationHyp` — controlled local geometric edits.
+- `P1AWhitneyCompletionHyp` — Whitney-disc and collar construction.
+- `P1AStage4TubingAttachments` — smooth grope tubing and upper-stage attachments.
+
+The global stabilization argument, signed intersection pairing, rebased control-radius ladder, and assembly of all nine V2 conclusion clauses now compile.
+
+**Axiom audit:**
+```text
+'Poincare4DModern.Accept.p1a_closed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+```
+
+N3 and the A4′ local typing obstruction have also been machine-checked. Frozen file hashes remain unchanged.
+
+The old Stage 3 Whitney-move module remains uncompiled despite reducing its reported errors from 55 to 17. Consequently, this is a compiled reduction, **not an unconditional closure**.
+
+Full dependency audit, theorem statements, residuals, and build results: [REPORT.md](coord_lead/W2/P1A/REPORT.md).

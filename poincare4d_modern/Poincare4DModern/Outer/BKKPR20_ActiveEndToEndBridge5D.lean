@@ -2,6 +2,8 @@ import Poincare4DModern.Core.TwoScaleProp16Interface4D
 import Poincare4DModern.Outer.SimplyConnectedOrientationAndL0Control5D
 import Poincare4DModern.Outer.WallTrappedMorseSmaleUnconditional5D
 import Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerCobordism5D
+import Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadLayers5D
+import Poincare4DModern.Outer.BKKPR20_Step2_ReindexCobordism5D
 import Poincare4DModern.Outer.BKKPR20_Step3_UnconditionalStep3Bridge5D
 
 /-! # Conditional capped-cylinder product via BKKPR Chapter 20 and two-scale DET -/
@@ -16,9 +18,8 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped ContinuousMap ContDiff Manifold BigOperators
 
-/-- Step 1B supplies the pure same-level Morse structure and its boundary collars.
-The bottom homotopy must be controlled by the very control map used in the Morse structure. -/
-def BKKPR20Step1BObligation5D : Prop :=
+/-- Legacy wall-trapped Step 1B obligation (pure same-level wall-trapped Morse structure + boundary collars). -/
+def BKKPR20Step1BObligation5D_wallTrapped : Prop :=
   ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
     [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
     {U : Set P} (hU : IsOpen U) (D : CappedProperEndData U) (eU : U ≃ₜ Euc4)
@@ -34,6 +35,32 @@ def BKKPR20Step1BObligation5D : Prop :=
         dist (S.Wctrl.r (cappedBottom U (L₀ (t, x)))) (S.Wctrl.r (cappedBottom U x)) <
           δ_in (S.Wctrl.r (cappedBottom U (L₀ (t, x)))))
 
+/-- Step 1B supplies the bounded-spread pure same-level Morse structure, its regular 2/3
+cobordism package, and control of the bottom homotopy by the very control map used in the
+Morse structure. -/
+def BKKPR20Step1BObligation5D : Prop :=
+  ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
+    [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
+    {U : Set P} (hU : IsOpen U) (D : CappedProperEndData U) (eU : U ≃ₜ Euc4)
+    (L₀ : (D.r₀.comp (cappedBottom U)).Homotopy (ContinuousMap.id P))
+    (_hL₀_proper : IsProperMap L₀) (δ_in : ControlRadius),
+    ∃ S : BoundedSpreadPure23Data5D hU D eU δ_in,
+      Nonempty (BoundedSpreadCobordismPackage5D S) ∧
+      (∀ (x : P) (t : unitInterval),
+        dist (S.Wctrl.r (cappedBottom U (L₀ (t, x)))) (S.Wctrl.r (cappedBottom U x)) <
+          δ_in (S.Wctrl.r (cappedBottom U (L₀ (t, x)))))
+
+/-- Any discharge of the legacy wall-trapped Step 1B obligation immediately discharges the
+bounded-spread `BKKPR20Step1BObligation5D` via `BoundedSpreadCobordismPackage5D.ofPure23`. -/
+theorem step1B_of_wallTrapped
+    (h : BKKPR20Step1BObligation5D_wallTrapped) :
+    BKKPR20Step1BObligation5D := by
+  intro P _ _ _ _ _ _ U hU D eU L₀ hL₀_proper δ_in
+  obtain ⟨S, hPure23, hSameLevel, ⟨C_col⟩, hL₀_track⟩ := h hU D eU L₀ hL₀_proper δ_in
+  obtain ⟨pkg⟩ := exists_regular23_cobordism_and_slabControl_of_pure23_morse_5d S hPure23 hSameLevel C_col
+  exact ⟨S.toBoundedSpreadPure23 hPure23 hSameLevel,
+    ⟨BoundedSpreadCobordismPackage5D.ofPure23 hPure23 hSameLevel pkg⟩, hL₀_track⟩
+
 section RegularMiddleLevel
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
@@ -42,39 +69,47 @@ variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactS
   {δ_in : ControlRadius}
 
 /-- The regular level used by the Step 1A package. -/
-abbrev BKKPR20MiddleLevel5D (S : WallTrappedSelfIndexedStructure hU D eU δ_in) :=
+abbrev BKKPR20MiddleLevel5D (S : BoundedSpreadPure23Data5D hU D eU δ_in) :=
   {w : CappedInterior U // S.F_self w.1 = 5 / 2}
 
 private theorem exists_middleOrientation
-    [ContractibleSpace P] (S : WallTrappedSelfIndexedStructure hU D eU δ_in) :
+    [ContractibleSpace P] (S : BoundedSpreadPure23Data5D hU D eU δ_in) :
     letI : ChartedSpace Euc4 (BKKPR20MiddleLevel5D S) :=
-      regularLevelChartedSpace S.F_self_smooth_int (regular_level_five_halves_5d S)
+      regularLevelChartedSpace S.F_self_smooth_int S.regular_level_five_halves
     letI : IsManifold (𝓘(ℝ, Euc4)) ∞ (BKKPR20MiddleLevel5D S) :=
-      (regular_level_is_smooth_4manifold S.F_self_smooth_int (regular_level_five_halves_5d S)).1
+      (regular_level_is_smooth_4manifold S.F_self_smooth_int S.regular_level_five_halves).1
     Nonempty (SmoothOrientation4D (BKKPR20MiddleLevel5D S)) := by
   obtain ⟨orientP, _⟩ := exists_locallyConst_smoothOrientation_of_contractible (m := 4) (M := P)
   let : ChartedSpace Euc4 (BKKPR20MiddleLevel5D S) :=
-    regularLevelChartedSpace S.F_self_smooth_int (regular_level_five_halves_5d S)
+    regularLevelChartedSpace S.F_self_smooth_int S.regular_level_five_halves
   let : IsManifold (𝓘(ℝ, Euc4)) ∞ (BKKPR20MiddleLevel5D S) :=
-    (regular_level_is_smooth_4manifold S.F_self_smooth_int (regular_level_five_halves_5d S)).1
+    (regular_level_is_smooth_4manifold S.F_self_smooth_int S.regular_level_five_halves).1
   let orient : SmoothOrientation 4 (BKKPR20MiddleLevel5D S) :=
     inducedRegularLevelOrientation_4d_general (smoothOrientation_of_product_interval U orientP)
-      S.F_self_smooth_int (regular_level_five_halves_5d S)
+      S.F_self_smooth_int S.regular_level_five_halves
   exact ⟨⟨orient.chartSign, orient.chartSign_eq_pm_one, orient.chartSign_compat,
     orient.chartSign_locallyConstant⟩⟩
 
 end RegularMiddleLevel
 
 /-- Step 2 produces the slid cobordism on the original cylinder with its bottom marking,
-and annular spheres realizing its tubes and geometric Kronecker intersection matrix.
-The handle indices may change under rebinning. -/
+uniform slab control of the slid cobordism, and annular spheres realizing its tubes and
+geometric Kronecker intersection matrix. The handle indices may change under rebinning. -/
 structure BKKPR20Step2Data5D
-    {P : Type} [MetricSpace P] [ChartedSpace Euc4 P] {U : Set P} (hU : IsOpen U)
+    {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
+    [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]
+    {U : Set P} (hU : IsOpen U) {D : CappedProperEndData U} {eU : U ≃ₜ Euc4} {δ : ControlRadius}
+    (Wctrl : ProperControlMapWitness (singleEndProperHCobordismOfCapped hU D eU) δ)
     {M_mid : Type} [MetricSpace M_mid] [ChartedSpace Euc4 M_mid]
     [IsManifold (𝓘(ℝ, Euc4)) ∞ M_mid] (orient : SmoothOrientation4D M_mid) where
   ι : Type
   κ : Type
   R : Regular23HandleCobordism5D (CappedCylinder U) P M_mid (⟨U, hU⟩ : TopologicalSpace.Opens P) ι κ
+  c₂ : ℕ → ℕ
+  c₃ : ℕ → ℕ
+  eι : (Σ n, Fin (c₂ n)) ≃ ι
+  eκ : (Σ m, Fin (c₃ m)) ≃ κ
+  ctrl : Regular23SlabControl5D Wctrl (reindexRegular23Cobordism5D R eι eκ)
   bot_eq : ∀ x : P,
     (R.lo.collarLoHomeo.symm (x, ⟨0, le_rfl, by norm_num⟩)).1.1 = cappedBottom U x
 
@@ -129,74 +164,86 @@ def BKKPR20Step2Obligation5D : Prop :=
   ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
     [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
     {U : Set P} {hU : IsOpen U} {D : CappedProperEndData U} {eU : U ≃ₜ Euc4}
-    {δ_in : ControlRadius} (S : WallTrappedSelfIndexedStructure hU D eU δ_in)
-    (_pkg : Pure23RegularCobordismPackage5D S)
+    {δ_in : ControlRadius} (S : BoundedSpreadPure23Data5D hU D eU δ_in)
+    (_pkg : BoundedSpreadCobordismPackage5D S)
     (_hδ_small : ∀ t : HalfLine, δ_in t ≤ 1 / 8)
     (L₀ : (D.r₀.comp (cappedBottom U)).Homotopy (ContinuousMap.id P))
     (_hL₀_track : ∀ (x : P) (t : unitInterval),
       dist (S.Wctrl.r (cappedBottom U (L₀ (t, x)))) (S.Wctrl.r (cappedBottom U x)) <
         δ_in (S.Wctrl.r (cappedBottom U (L₀ (t, x))))),
     letI : ChartedSpace Euc4 (BKKPR20MiddleLevel5D S) :=
-      regularLevelChartedSpace S.F_self_smooth_int (regular_level_five_halves_5d S)
+      regularLevelChartedSpace S.F_self_smooth_int S.regular_level_five_halves
     letI : IsManifold (𝓘(ℝ, Euc4)) ∞ (BKKPR20MiddleLevel5D S) :=
-      (regular_level_is_smooth_4manifold S.F_self_smooth_int (regular_level_five_halves_5d S)).1
+      (regular_level_is_smooth_4manifold S.F_self_smooth_int S.regular_level_five_halves).1
     ∀ orient : SmoothOrientation4D (BKKPR20MiddleLevel5D S),
-      Nonempty (BKKPR20Step2Data5D hU orient)
+      Nonempty (BKKPR20Step2Data5D hU S.Wctrl orient)
 
-/-- Step 3 supplies the compiled collar, loop-filling, spin and neck inputs at every DET
-scale. The collar construction chooses its excess-pair index set. Its built-in
-`excess_cover` field requires coverage of all excess intersections. -/
+/-- Step 3 applies finger moves to produce updated Step 2 data `A'` and supplies the compiled
+collar, loop-filling, spin and neck inputs at every DET scale. The collar construction chooses
+its excess-pair index set; its built-in `excess_cover` field requires coverage of all excess
+intersections. -/
 def BKKPR20Step3Obligation5D : Prop :=
   ∀ {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
     [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P] [ContractibleSpace P]
     {U : Set P} {hU : IsOpen U} {D : CappedProperEndData U} {eU : U ≃ₜ Euc4}
-    {δ_in : ControlRadius} (S : WallTrappedSelfIndexedStructure hU D eU δ_in)
-    (_pkg : Pure23RegularCobordismPackage5D S),
+    {δ_in : ControlRadius} (S : BoundedSpreadPure23Data5D hU D eU δ_in)
+    (_pkg : BoundedSpreadCobordismPackage5D S)
+    (_hδ_small : ∀ t : HalfLine, δ_in t ≤ 1 / 8)
+    (L₀ : (D.r₀.comp (cappedBottom U)).Homotopy (ContinuousMap.id P))
+    (_hL₀_track : ∀ (x : P) (t : unitInterval),
+      dist (S.Wctrl.r (cappedBottom U (L₀ (t, x)))) (S.Wctrl.r (cappedBottom U x)) <
+        δ_in (S.Wctrl.r (cappedBottom U (L₀ (t, x))))),
     let M_mid := BKKPR20MiddleLevel5D S
     letI : ChartedSpace Euc4 M_mid :=
-      regularLevelChartedSpace S.F_self_smooth_int (regular_level_five_halves_5d S)
+      regularLevelChartedSpace S.F_self_smooth_int S.regular_level_five_halves
     letI : IsManifold (𝓘(ℝ, Euc4)) ∞ M_mid :=
-      (regular_level_is_smooth_4manifold S.F_self_smooth_int (regular_level_five_halves_5d S)).1
-    ∀ (orient : SmoothOrientation4D M_mid) (A : BKKPR20Step2Data5D hU orient),
-    let ι := A.ι
-    let κ := A.κ
-    let belt := A.belt
-    let att := A.att
-    let perm := A.perm
-    ∀ (θ_S θ_T : ι → SphereS2) (p : ι → M_mid),
-      (∀ i, (belt i).core (θ_S i) = p i) →
-      (∀ i, (att (perm i)).core (θ_T i) = p i) →
-      (∀ i, manifoldTransverseSign4D orient
-        (annularSphereLocalCoreMap4D (belt i) (θ_S i))
-        (annularSphereLocalCoreMap4D (att (perm i)) (θ_T i))
-        (sphereLocalCoord4D (θ_S i)) (sphereLocalCoord4D (θ_T i)) = 1) →
-      ∃ (χ : Type) (pairX : χ → ι) (pairY : χ → κ),
-        ∀ δ_det : ControlRadius,
-        ∃ (r : M_mid → HalfLine)
-          (_hr : Continuous r)
-          (_hr_prop : Filter.Tendsto r (Filter.cocompact M_mid) (Filter.cocompact HalfLine))
-          (C : SmoothOuterCollarSystem r (step3CollarRadius δ_det) ι κ χ belt att perm p pairX pairY)
-          (S_sys : AnnularSphereCollarDualSystem r δ_det (ι ⊕ κ) χ)
-          (S_big : AnnularSphereCollarDualSystem r (step3CollarRadius δ_det) (ι ⊕ κ) χ),
-          (∀ l : χ, HasControlDiameter r (chainControlRadius δ_det 4 (by omega))
-            (C.φ l '' whitneyModelOuterThickOpen)) ∧
-          S_sys.sph = SmoothOuterCollarSystem.sph belt att ∧
-          (∀ l : χ, S_sys.colCore l = C.φ l '' whitneyModelOuterCollar) ∧
-          S_big.sph = SmoothOuterCollarSystem.sph belt att ∧
-          (∀ l : χ, S_big.colCore l = C.φ l '' whitneyModelBigCollar) ∧
-          (∀ γ : C(BoundaryS1, M_mid),
-            ∃ G : C(ClosedD2, M_mid),
-              (∀ z : BoundaryS1, G (boundaryS1ToD2 z) = γ z) ∧
-              ∀ u : ClosedD2, ∃ z : BoundaryS1,
-                dist (r (G u)) (r (γ z)) <
-                  min (chainControlRadius δ_det 4 (by omega) (r (G u)))
-                    (chainControlRadius (step3CollarRadius δ_det) 4 (by omega) (r (G u)))) ∧
-          (∀ k : χ, IsSpinCompatibleWhitneyCollar (C.φ k)) ∧
-          Nonempty (∀ (discCInf : ∀ k : χ, CInfFramedDisc (C.b_int k))
-            (L : χ → AnnularCInfFramedSphere M_mid ∅),
-            (∀ (k : χ) (u : ClosedD2), ‖(u : Euc 2)‖ ≤ 63 / 64 → (discCInf k).core u ∉ S_big.ObsAll) →
-            (∀ k : χ, Set.range (L k).framing ⊆ C.φ k '' whitneyModelBigCollar) →
-            DoubleTubedCliffordNeckFamily orient C discCInf L)
+      (regular_level_is_smooth_4manifold S.F_self_smooth_int S.regular_level_five_halves).1
+    ∀ (orient : SmoothOrientation4D M_mid) (A : BKKPR20Step2Data5D hU S.Wctrl orient),
+    ∃ A' : BKKPR20Step2Data5D hU S.Wctrl orient,
+      ∀ (θ_S θ_T : A'.ι → SphereS2) (p : A'.ι → M_mid),
+        (∀ i, (A'.belt i).core (θ_S i) = p i) →
+        (∀ i, (A'.att (A'.perm i)).core (θ_T i) = p i) →
+        (∀ i, manifoldTransverseSign4D orient
+          (annularSphereLocalCoreMap4D (A'.belt i) (θ_S i))
+          (annularSphereLocalCoreMap4D (A'.att (A'.perm i)) (θ_T i))
+          (sphereLocalCoord4D (θ_S i)) (sphereLocalCoord4D (θ_T i)) = 1) →
+        ∃ (χ : Type) (pairX : χ → A'.ι) (pairY : χ → A'.κ),
+          ∀ δ_det : ControlRadius,
+          ∃ (r : M_mid → HalfLine)
+            (_hr : Continuous r)
+            (_hr_prop : Filter.Tendsto r (Filter.cocompact M_mid) (Filter.cocompact HalfLine))
+            (C : SmoothOuterCollarSystem r (step3CollarRadius δ_det) A'.ι A'.κ χ
+              A'.belt A'.att A'.perm p pairX pairY)
+            (S_sys : AnnularSphereCollarDualSystem r δ_det (A'.ι ⊕ A'.κ) χ)
+            (S_big : AnnularSphereCollarDualSystem r (step3CollarRadius δ_det) (A'.ι ⊕ A'.κ) χ),
+            (∀ l : χ, HasControlDiameter r (chainControlRadius δ_det 4 (by omega))
+              (C.φ l '' whitneyModelOuterThickOpen)) ∧
+            S_sys.sph = SmoothOuterCollarSystem.sph A'.belt A'.att ∧
+            (∀ l : χ, S_sys.colCore l = C.φ l '' whitneyModelOuterCollar) ∧
+            S_big.sph = SmoothOuterCollarSystem.sph A'.belt A'.att ∧
+            (∀ l : χ, S_big.colCore l = C.φ l '' whitneyModelBigCollar) ∧
+            (∀ γ : C(BoundaryS1, M_mid),
+              ∃ G : C(ClosedD2, M_mid),
+                (∀ z : BoundaryS1, G (boundaryS1ToD2 z) = γ z) ∧
+                ∀ u : ClosedD2, ∃ z : BoundaryS1,
+                  dist (r (G u)) (r (γ z)) <
+                    min (chainControlRadius δ_det 4 (by omega) (r (G u)))
+                      (chainControlRadius (step3CollarRadius δ_det) 4 (by omega) (r (G u)))) ∧
+            (∀ k : χ, IsSpinCompatibleWhitneyCollar (C.φ k)) ∧
+            Nonempty (∀ (discCInf : ∀ k : χ, CInfFramedDisc (C.b_int k))
+              (L : χ → AnnularCInfFramedSphere M_mid ∅),
+              (∀ (k : χ) (u : ClosedD2), ‖(u : Euc 2)‖ ≤ 63 / 64 → (discCInf k).core u ∉ S_big.ObsAll) →
+              (∀ k : χ, Set.range (L k).framing ⊆ C.φ k '' whitneyModelBigCollar) →
+              (∀ (k : χ) (w : SphereS2) (v : ClosedD2), |w.1 2| ≤ 7 / 8 → (L k).framing (w, v) ∉ C.K_W) →
+              (∀ (k l : χ), Disjoint (Set.range (L k).framing) (Set.range (C.b_int l).map)) →
+              Pairwise (Disjoint on fun k : χ => Set.range (L k).framing) →
+              (∀ k : χ, ∃ (u₀ : ClosedD2) (w₀ : SphereS2),
+                |w₀.1 2| < 3 / 4 ∧
+                (∀ (u : ClosedD2) (w : SphereS2), (discCInf k).core u = (L k).core w ↔ u = u₀ ∧ w = w₀) ∧
+                manifoldTransverseSign4D orient (discCoreMap4D (discCInf k))
+                  (annularSphereLocalCoreMap4D (L k) w₀) u₀.1 (sphereLocalCoord4D w₀) ≠ 0) →
+              (∀ k₁ k₂ : χ, k₁ ≠ k₂ → Disjoint (Set.range (discCInf k₁).core) (Set.range (L k₂).core)) →
+              DoubleTubedCliffordNeckFamily orient C discCInf L)
 
 private theorem exists_cappedCylinder_product_preserving_bottom
     (hDET : TwoScaleGenuineSmoothCInfDETStatement)
@@ -209,32 +256,32 @@ private theorem exists_cappedCylinder_product_preserving_bottom
     ∃ e : CappedCylinder U ≃ₜ P × unitInterval, ∀ x : P, e (cappedBottom U x) = (x, 0) := by
   classical
   let δ : ControlRadius := ControlRadius.const (1 / 8) (by norm_num)
-  obtain ⟨S, hPure23, hSameLevel, ⟨C_col⟩, hL₀_track⟩ := hStep1B hU D eU L₀ hL₀_proper δ
-  obtain ⟨pkg⟩ := exists_regular23_cobordism_and_slabControl_of_pure23_morse_5d S hPure23 hSameLevel C_col
+  obtain ⟨S, ⟨pkg⟩, hL₀_track⟩ := hStep1B hU D eU L₀ hL₀_proper δ
   let M_mid := BKKPR20MiddleLevel5D S
   let : ChartedSpace Euc4 M_mid :=
-    regularLevelChartedSpace S.F_self_smooth_int (regular_level_five_halves_5d S)
+    regularLevelChartedSpace S.F_self_smooth_int S.regular_level_five_halves
   let : IsManifold (𝓘(ℝ, Euc4)) ∞ M_mid :=
-    (regular_level_is_smooth_4manifold S.F_self_smooth_int (regular_level_five_halves_5d S)).1
+    (regular_level_is_smooth_4manifold S.F_self_smooth_int S.regular_level_five_halves).1
   obtain ⟨orient⟩ := exists_middleOrientation S
   obtain ⟨A⟩ := hStep2 S pkg (fun _ => le_rfl) L₀ hL₀_track orient
+  obtain ⟨A', buildA'⟩ := hStep3 S pkg (fun _ => le_rfl) L₀ hL₀_track orient A
   obtain ⟨θ_S, θ_T, p, _, _, _, _, _, _, _, _, _, hp_S, hp_T, hdiag, _⟩ :=
-    extract_excess_pairs_of_kronecker_delta_4d orient A.belt A.att A.hbelt_inj A.hatt_inj
-      A.perm A.hfin A.htrans A.hkronecker
-  let T := mkLocalC1TransversePairData_of_annularSpheres A.R A.belt A.att
-    A.cS A.hcS_pos A.hcS_le A.cT A.hcT_pos A.hcT_le A.hloTube_eq A.hhiTube_eq A.perm p θ_S θ_T hp_S hp_T
+    extract_excess_pairs_of_kronecker_delta_4d orient A'.belt A'.att A'.hbelt_inj A'.hatt_inj
+      A'.perm A'.hfin A'.htrans A'.hkronecker
+  let T := mkLocalC1TransversePairData_of_annularSpheres A'.R A'.belt A'.att
+    A'.cS A'.hcS_pos A'.hcS_le A'.cT A'.hcT_pos A'.hcT_le A'.hloTube_eq A'.hhiTube_eq A'.perm p θ_S θ_T hp_S hp_T
     (fun i => by
-      simpa only [show (A.belt i).framing (θ_S i, ⟨0, mem_closedBall_self zero_le_one⟩) = p i from hp_S i]
-        using A.hbelt_bij i (θ_S i) ⟨0, mem_closedBall_self zero_le_one⟩)
+      simpa only [show (A'.belt i).framing (θ_S i, ⟨0, mem_closedBall_self zero_le_one⟩) = p i from hp_S i]
+        using A'.hbelt_bij i (θ_S i) ⟨0, mem_closedBall_self zero_le_one⟩)
     (fun i => by
-      simpa only [show (A.att (A.perm i)).framing (θ_T i, ⟨0, mem_closedBall_self zero_le_one⟩) = p i from hp_T i]
-        using A.hatt_bij (A.perm i) (θ_T i) ⟨0, mem_closedBall_self zero_le_one⟩)
+      simpa only [show (A'.att (A'.perm i)).framing (θ_T i, ⟨0, mem_closedBall_self zero_le_one⟩) = p i from hp_T i]
+        using A'.hatt_bij (A'.perm i) (θ_T i) ⟨0, mem_closedBall_self zero_le_one⟩)
     (fun i => isManifoldTransverseAt_of_manifoldTransverseSign4D_ne_zero orient
       (by rw [hdiag i]; norm_num))
-  obtain ⟨χ, pairX, pairY, buildStep3⟩ := hStep3 S pkg orient A θ_S θ_T p hp_S hp_T hdiag
+  obtain ⟨χ, pairX, pairY, buildStep3⟩ := buildA' θ_S θ_T p hp_S hp_T hdiag
   have buildGeom : ∀ δ_det : ControlRadius,
-      ∃ (r : M_mid → HalfLine) (G : BKKPR20Step34AnnularGeomData r δ_det A.ι A.κ χ),
-        G.perm = T.perm ∧ G.p = T.p ∧ G.S_sys.sph = SmoothOuterCollarSystem.sph A.belt A.att := by
+      ∃ (r : M_mid → HalfLine) (G : BKKPR20Step34AnnularGeomData r δ_det A'.ι A'.κ χ),
+        G.perm = T.perm ∧ G.p = T.p ∧ G.S_sys.sph = SmoothOuterCollarSystem.sph A'.belt A'.att := by
     intro δ_det
     obtain ⟨r, hr, hr_prop, C, S_sys, S_big, hφ, hS_sph, hS_col, hSb_sph, hSb_col,
       hfill, hSpin, ⟨buildNecks⟩⟩ := buildStep3 δ_det
@@ -244,29 +291,29 @@ private theorem exists_cappedCylinder_product_preserving_bottom
         C hφ S_sys hS_sph hS_col S_big hSb_sph hSb_col hfill hSpin buildNecks
     exact ⟨r, G, hG_perm, hG_p, hG_S ▸ hS_sph⟩
   choose r G hPerm hP hS using buildGeom
-  obtain ⟨e, he⟩ := product_of_regular23_and_annularGeomData_and_DET_5d hDET A.R T
+  obtain ⟨e, he⟩ := product_of_regular23_and_annularGeomData_and_DET_5d hDET A'.R T
     (fun δ_det => ⟨r δ_det, G δ_det⟩) hPerm hP
     (fun δ_det i => by
       rw [hS δ_det]
-      change Set.range (A.belt i).core = _
+      change Set.range (A'.belt i).core = _
       ext m
       have hcore (θ : SphereS2) :
-          A.R.loTube i (⟨0, by simp⟩, (θ : unitSphere 3)) = (A.belt i).core θ := by
-        rw [A.hloTube_eq i ⟨0, by simp⟩ (θ : unitSphere 3)]
+          A'.R.loTube i (⟨0, by simp⟩, (θ : unitSphere 3)) = (A'.belt i).core θ := by
+        rw [A'.hloTube_eq i ⟨0, by simp⟩ (θ : unitSphere 3)]
         simp only [smul_zero]; rfl
       exact ⟨fun ⟨θ, hθ⟩ => ⟨(θ : unitSphere 3), (hcore θ).trans hθ⟩,
         fun ⟨θ, hθ⟩ => ⟨(θ : SphereS2), (hcore θ).symm.trans hθ⟩⟩)
     (fun δ_det j => by
       rw [hS δ_det]
-      change Set.range (A.att j).core = _
+      change Set.range (A'.att j).core = _
       ext m
       have hcore (θ : SphereS2) :
-          A.R.hiTube j ((θ : unitSphere 3), ⟨0, by simp⟩) = (A.att j).core θ := by
-        rw [A.hhiTube_eq j (θ : unitSphere 3) ⟨0, by simp⟩]
+          A'.R.hiTube j ((θ : unitSphere 3), ⟨0, by simp⟩) = (A'.att j).core θ := by
+        rw [A'.hhiTube_eq j (θ : unitSphere 3) ⟨0, by simp⟩]
         simp only [smul_zero]; rfl
       exact ⟨fun ⟨θ, hθ⟩ => ⟨(θ : unitSphere 3), (hcore θ).trans hθ⟩,
         fun ⟨θ, hθ⟩ => ⟨(θ : SphereS2), (hcore θ).symm.trans hθ⟩⟩)
-  exact ⟨e, fun m => A.bot_eq m ▸ he m⟩
+  exact ⟨e, fun m => A'.bot_eq m ▸ he m⟩
 
 /-- The active Chapter 20 pipeline gives a capped-cylinder product. -/
 theorem cappedCylinder_product_of_active_BKKPR20_pipeline_5d
@@ -366,5 +413,6 @@ end CappedCylinder
 
 end Poincare4DModern.Outer
 
+#print axioms Poincare4DModern.Outer.step1B_of_wallTrapped
 #print axioms Poincare4DModern.Outer.cappedCylinder_product_of_active_BKKPR20_pipeline_5d
 #print axioms Poincare4DModern.Outer.cappedCylinder_product_of_active_BKKPR20_pipeline_and_prop16_and_ch17_18_5d

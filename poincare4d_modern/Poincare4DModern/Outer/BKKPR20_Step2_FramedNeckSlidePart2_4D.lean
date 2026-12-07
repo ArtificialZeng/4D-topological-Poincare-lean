@@ -1,5 +1,6 @@
 import Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart1_4D
 import Poincare4DModern.Outer.BKKPR20_Step2_CobordismSlide5D
+import Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingBirthLift5D
 
 /-!
 # BKKPR Ch. 20 Step 2C (Part 2) — Upper-Half Reparametrization, Extended Belt Chart, & Local Straightening
@@ -18,6 +19,27 @@ local notation "∞" => ((⊤ : ℕ∞) : WithTop ℕ∞)
 /-! ## Part 2A — Upper-Half Reparametrization, Smooth Manifold Diffeotopy Lifting, & Extended Belt Chart -/
 
 section Part2AUpperHalfAndExtendedBelt
+
+lemma contDiffAt_neckSlideSphereLocalInv4D {θ₀ : SphereS2} {w : Euc 3}
+    (hw : if 0 ≤ θ₀.1 2 then -1 < w 2 else w 2 < 1) :
+    ContDiffAt ℝ ∞ (sphereLocalInv4D θ₀) w := by
+  have hc : ∀ j : Fin 3, ContDiffAt ℝ ∞ (fun x : Euc 3 => x j) w := fun j =>
+    (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.contDiffAt
+  unfold sphereLocalInv4D
+  split_ifs with h
+  · rw [ite_eq_left h] at hw
+    have hd : (1 : ℝ) + w 2 ≠ 0 := by linarith
+    have h0 := (hc 0).div (contDiffAt_const.add (hc 2)) hd
+    have h1 := (hc 1).div (contDiffAt_const.add (hc 2)) hd
+    exact (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.contDiffAt.comp w
+      (contDiffAt_pi.mpr fun i => by fin_cases i; exact h0; exact h1)
+  · rw [ite_eq_right h] at hw
+    have hd : (1 : ℝ) - w 2 ≠ 0 := by linarith
+    have h0 := (hc 0).div (contDiffAt_const.sub (hc 2)) hd
+    have h1 := ((hc 1).div (contDiffAt_const.sub (hc 2)) hd).neg
+    exact (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.contDiffAt.comp w
+      (contDiffAt_pi.mpr fun i => by fin_cases i; exact h0; exact h1)
+
 
 set_option maxHeartbeats 800000 in
 /-- **Simultaneous Upper-Half Sphere Reparametrization (`reparamUpperHalf_5d`)**:
@@ -403,7 +425,7 @@ lemma extendedBeltChartUpperHalfPeeled_lt_one
         (⟨(2 : ℝ) • p.1.1, by
           rw [mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]; linarith⟩, p.2) := by
   classical
-  unfold extendedBeltChartUpperHalfPeeled; rw [dif_pos h1]
+  unfold extendedBeltChartUpperHalfPeeled; rw [dite_eq_left h1]
 
 lemma extendedBeltChartUpperHalfPeeled_gt_half
     {W_hi M₁ κ : Type*} {M_mid : Type}
@@ -458,7 +480,7 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
     (H : RegularUpper3Half5D W_hi M_mid M₁ κ) (S_active : Set κ)
     {b : κ} (hb : b ∉ S_active)
     (att_b : AnnularCInfFramedSphere M_mid ∅) (hatt_inj : Function.Injective att_b.framing)
-    (hatt_reg : att_b.IsRegular)
+    (_hatt_reg : att_b.IsRegular)
     {cT_b : ℝ} (hcT_pos : 0 < cT_b) (hcT4 : 4 * cT_b ≤ 1)
     (hTube_b : ∀ (θ : SphereS2) (w : Metric.closedBall (0 : Euc 2) 2),
       H.hiTube b (θ, w) = att_b.framing (θ, ⟨cT_b • w.1, by
@@ -485,11 +507,23 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
         change (1 / 2 : ℝ) • ((2 : ℝ) • p.1.1.1) = p.1.1.1; rw [smul_smul]; norm_num)) rfl)
       right_inv := fun q => Prod.ext (Subtype.ext (by
         change (2 : ℝ) • ((1 / 2 : ℝ) • q.1.1) = q.1.1; rw [smul_smul]; norm_num)) rfl
-      continuous_toFun :=
-        ((continuous_const.smul (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))).subtype_mk _).prodMk
+      continuous_toFun := by
+        have h : Continuous (fun p : U₁ => p.1.1.1) :=
+          continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)
+        exact ((continuous_const (y := (2 : ℝ))).smul h |>.subtype_mk _).prodMk
           (continuous_snd.comp continuous_subtype_val)
-      continuous_invFun :=
-        (((continuous_const (y := (1 / 2 : ℝ)).smul (continuous_subtype_val.comp continuous_fst)).subtype_mk _).prodMk continuous_snd).subtype_mk _ }
+      continuous_invFun := by
+        have h : Continuous (fun q : Metric.ball (0 : Euc 3) 2 × unitSphere 2 => q.1.1) :=
+          continuous_subtype_val.comp continuous_fst
+        have hnorm : ∀ (q : Metric.ball (0 : Euc 3) 2 × unitSphere 2), ‖(1 / 2 : ℝ) • q.1.1‖ < 1 := by
+          intro q
+          rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]
+          linarith [mem_ball_zero_iff.mp q.1.2]
+        let g : Metric.ball (0 : Euc 3) 2 × unitSphere 2 → Metric.ball (0 : Euc 3) 2 :=
+          fun q => ⟨(1 / 2 : ℝ) • q.1.1, mem_ball_zero_iff.mpr (lt_trans (hnorm q) (by norm_num))⟩
+        have hg : Continuous g :=
+          ((continuous_const (y := (1 / 2 : ℝ))).smul h).subtype_mk _
+        exact (hg.prodMk continuous_snd).subtype_mk (fun q => hnorm q) }
   have hf_U₁ : Topology.IsOpenEmbedding (f ∘ (Subtype.val : U₁ → _)) := by
     have heq : f ∘ (Subtype.val : U₁ → _) = (beltChartUpperHalfPeeled H S_active hb) ∘ scale2 := by
       funext p; exact extendedBeltChartUpperHalfPeeled_lt_one H S_active hb att_b hatt_inj hcT_pos hcT4 hTube_b hDisj_C p.1 p.2
@@ -499,7 +533,7 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
   have hU₂_open : IsOpen U₂ := isOpen_lt continuous_const (continuous_subtype_val.comp continuous_fst).norm
   -- Map `U₂` into `SphereS2 × ClosedD2` onto `SphereS2 × {v | cT_b < ‖v‖ < 4 * cT_b}` (open in `S² × D²(1)`!):
   let polar : U₂ → SphereS2 × ClosedD2 := fun p =>
-    have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [p.2]
+    have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 / 2 : ℝ) < ‖p.1.1.1‖ from p.2]
     have hp_lt2 : ‖p.1.1.1‖ < 2 := mem_ball_zero_iff.mp p.1.1.2
     (⟨‖p.1.1.1‖⁻¹ • p.1.1.1, by
       change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
@@ -513,13 +547,13 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
       (isOpen_lt (continuous_subtype_val.comp continuous_snd).norm continuous_const)
   let ePolar : U₂ ≃ₜ AnnD2 :=
     { toFun := fun p => ⟨polar p, by
-        have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [p.2]
+        have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 / 2 : ℝ) < ‖p.1.1.1‖ from p.2]
         have hp_lt2 : ‖p.1.1.1‖ < 2 := mem_ball_zero_iff.mp p.1.1.2
         have hnv : ‖(polar p).2.1‖ = 2 * cT_b * ‖p.1.1.1‖ := by
           change ‖(2 * cT_b * ‖p.1.1.1‖) • p.1.2.1‖ = _
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]
         change cT_b < ‖(polar p).2.1‖ ∧ ‖(polar p).2.1‖ < 4 * cT_b
-        rw [hnv]; constructor <;> nlinarith [p.2]⟩
+        rw [hnv]; constructor <;> nlinarith [show (1 / 2 : ℝ) < ‖p.1.1.1‖ from p.2]⟩
       invFun := fun q =>
         have hq_pos : 0 < ‖q.1.2.1‖ := by linarith [q.2.1]
         let r : ℝ := ‖q.1.2.1‖ / (2 * cT_b)
@@ -538,7 +572,7 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr_pos, mem_sphere_zero_iff_norm.mp q.1.1.2, mul_one]
           exact hr_gt⟩
       left_inv := fun p => by
-        have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [p.2]
+        have hp_pos : 0 < ‖p.1.1.1‖ := by linarith [show (1 / 2 : ℝ) < ‖p.1.1.1‖ from p.2]
         have hnv : ‖(polar p).2.1‖ = 2 * cT_b * ‖p.1.1.1‖ := by
           change ‖(2 * cT_b * ‖p.1.1.1‖) • p.1.2.1‖ = _
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), mem_sphere_zero_iff_norm.mp p.1.2.2, mul_one]
@@ -563,7 +597,7 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
             dsimp only [r]; field_simp [hcT_pos.ne', hq_pos.ne']
           rw [h1, one_smul]
       continuous_toFun := by
-        have hnorm_ne : ∀ p : U₂, ‖p.1.1.1‖ ≠ 0 := fun p => by linarith [p.2]
+        have hnorm_ne : ∀ p : U₂, ‖p.1.1.1‖ ≠ 0 := fun p => by linarith [show (1 / 2 : ℝ) < ‖p.1.1.1‖ from p.2]
         have h1 : Continuous (fun p : U₂ => (‖p.1.1.1‖⁻¹ • p.1.1.1)) :=
           ((continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).norm.inv₀ hnorm_ne).smul
             (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
@@ -586,18 +620,20 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
       att_b.framing (p.1, ⟨(2 * cT_b) • p.2.1, by
         rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]
         nlinarith [mem_closedBall_zero_iff.mp p.2.2]⟩)
-    have hf_ext_cont : Continuous f_ext :=
-      att_b.framing.continuous.comp (continuous_fst.prodMk
-        ((continuous_const.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _))
+    have hf_ext_cont : Continuous f_ext := by
+      have h : Continuous (fun p : unitSphere 3 × Metric.closedBall (0 : Euc 2) 2 => p.2.1) :=
+        continuous_subtype_val.comp continuous_snd
+      exact att_b.framing.continuous.comp (continuous_fst.prodMk
+        (((continuous_const (y := (2 * cT_b : ℝ))).smul h).subtype_mk _))
     have hf_ext_inj : Function.Injective f_ext := fun p₁ p₂ hEq => by
       have h := hatt_inj hEq
-      have h1 : p₁.1 = p₂.1 := congrArg Prod.fst h
+      have h1 := congrArg (fun q : SphereS2 × ClosedD2 => q.1) h
       have h2 : (2 * cT_b) • p₁.2.1 = (2 * cT_b) • p₂.2.1 := congrArg (fun z : SphereS2 × ClosedD2 => z.2.1) h
       exact Prod.ext h1 (Subtype.ext (smul_right_injective (Euc 2) (by positivity) h2))
     have hO4 : IsOpen (f_ext '' {q | ‖q.2.1‖ < 2}) := isOpen_hiTube_interior_4d f_ext hf_ext_cont hf_ext_inj
     have hK1_cl : IsClosed (att_b.framing '' {q : SphereS2 × ClosedD2 | ‖q.2.1‖ ≤ cT_b}) := by
-      haveI : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
-      haveI : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
+      have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
+      have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
       have hcomp : IsCompact ({q : SphereS2 × ClosedD2 | ‖q.2.1‖ ≤ cT_b} : Set (SphereS2 × ClosedD2)) :=
         (isClosed_le (continuous_subtype_val.comp continuous_snd).norm continuous_const).isCompact
       exact (hcomp.image att_b.framing.continuous).isClosed
@@ -614,7 +650,8 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
           have hpos : (0 : ℝ) < 2 * cT_b := by positivity
           rw [inv_mul_lt_iff₀ hpos]; linarith
         · change att_b.framing (θ, ⟨(2 * cT_b) • ((2 * cT_b)⁻¹ • v.1), _⟩) = att_b.framing (θ, v)
-          congr 1; apply Prod.ext rfl; apply Subtype.ext
+          congr 1; apply Prod.ext; · rfl
+          apply Subtype.ext
           change (2 * cT_b) • ((2 * cT_b)⁻¹ • v.1) = v.1
           rw [smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
         · rintro ⟨⟨θ', v'⟩, hv'_le, hEq⟩
@@ -642,16 +679,17 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
       set r := (H.hi.attach3 k).symm ⟨att_b.framing q.1, hC⟩
       have hrEq : (H.hi.attach3 k r).1 = att_b.framing q.1 :=
         congrArg Subtype.val ((H.hi.attach3 k).apply_symm_apply ⟨att_b.framing q.1, hC⟩)
-      rw [H.hiAtt_eq_hiTube k r, hTube_b] at hrEq
+      rw [H.hiAtt_eq_hiTube k r] at hrEq
+      erw [hTube_b] at hrEq
       have hv_eq := congrArg (fun z : SphereS2 × ClosedD2 => ‖z.2.1‖) (hatt_inj hrEq)
       have hnorm_r : ‖cT_b • (modelH3ToDiskCap (H.hi_r₀_pos k) ⟨r.1, r.2.1⟩).2.1‖ ≤ cT_b := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos hcT_pos]
         nlinarith [mem_closedBall_zero_iff.mp (modelH3ToDiskCap (H.hi_r₀_pos k) ⟨r.1, r.2.1⟩).2.2]
-      dsimp only at hv_eq; linarith [q.2.1]
+      dsimp only at hv_eq; linarith [show cT_b < ‖q.1.2.1‖ from q.2.1]
     · exact Set.disjoint_left.mp (hDisj_C k hk hkb) ⟨q.1, rfl⟩ hC
   have hatt_emb : Topology.IsEmbedding att_b.framing := by
-    haveI : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
-    haveI : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
+    have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
+    have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
     let eF : (SphereS2 × ClosedD2) ≃ₜ Set.range att_b.framing :=
       Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofInjective att_b.framing hatt_inj)
         (att_b.framing.continuous.subtype_mk _)
@@ -686,13 +724,9 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
     rw [continuous_iff_continuousAt]
     intro p
     by_cases h1 : ‖p.1.1‖ < 1
-    · have hev : f =ᶠ[𝓝 p] fun q => if hq : q ∈ U₁ then (f ∘ (Subtype.val : U₁ → _)) ⟨q, hq⟩ else f p :=
-        Filter.eventually_of_mem (hU₁_open.mem_nhds h1) fun q hq => by rw [dif_pos hq]; rfl
-      have hcont_at : ContinuousAt (f ∘ (Subtype.val : U₁ → _)) ⟨p, h1⟩ := hf_U₁.continuous.continuousAt
-      exact (hf_U₁.continuous.continuousOn_iff_continuous_restrict.mpr hf_U₁.continuous |>.continuousAt
-        (hU₁_open.mem_nhds h1))
+    · exact (continuousOn_iff_continuous_domRestrict.mpr hf_U₁.continuous).continuousAt (hU₁_open.mem_nhds h1)
     · have h2 : (1 / 2 : ℝ) < ‖p.1.1‖ := by linarith [not_lt.mp h1]
-      exact (continuousOn_iff_continuous_restrict.mpr hf_U₂.continuous).continuousAt (hU₂_open.mem_nhds h2)
+      exact (continuousOn_iff_continuous_domRestrict.mpr hf_U₂.continuous).continuousAt (hU₂_open.mem_nhds h2)
   have hf_open : IsOpenMap f := by
     intro W hW
     have hW_eq : W = (W ∩ U₁) ∪ (W ∩ U₂) := by
@@ -700,7 +734,7 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
       · intro hp
         by_cases h1 : ‖p.1.1‖ < 1
         · exact Or.inl ⟨hp, h1⟩
-        · exact Or.inr ⟨hp, by linarith [not_lt.mp h1]⟩
+        · exact Or.inr ⟨hp, show (1 / 2 : ℝ) < ‖p.1.1‖ by linarith [not_lt.mp h1]⟩
       · rintro (⟨hp, _⟩ | ⟨hp, _⟩) <;> exact hp
     rw [hW_eq, Set.image_union]
     have h1 : IsOpen (f '' (W ∩ U₁)) := by
@@ -725,13 +759,14 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
       · exact congrArg Subtype.val (hf_U₁.injective (show (f ∘ Subtype.val) ⟨p₁, h1⟩ = (f ∘ Subtype.val) ⟨p₂, h2⟩ from hEq))
       · by_cases h1' : (1 / 2 : ℝ) < ‖p₁.1.1‖
         · exact congrArg Subtype.val (hf_U₂.injective (show (f ∘ Subtype.val) ⟨p₁, h1'⟩ =
-            (f ∘ Subtype.val) ⟨p₂, by linarith [not_lt.mp h2]⟩ from hEq))
+            (f ∘ Subtype.val) ⟨p₂, show (1 / 2 : ℝ) < ‖p₂.1.1‖ by linarith [not_lt.mp h2]⟩ from hEq))
         · -- `‖p₁‖ ≤ 1/2` and `‖p₂‖ ≥ 1`: `f p₁` is `collarZero (topSliceUpperHalf H b (2•p₁, u₁))` with `‖2•p₁‖ ≤ 1`,
           -- while `f p₂` is `botEmb (att_b.framing (θ₂, v₂))` with `‖v₂‖ = 2 * cT_b * ‖p₂‖ ≥ 2 * cT_b > cT_b`!
           exfalso
           have hp₁_le : ‖p₁.1.1‖ ≤ 1 / 2 := not_lt.mp h1'
           have hp₂_ge : 1 ≤ ‖p₂.1.1‖ := not_lt.mp h2
           have hEq_val : (f p₁).1 = (f p₂).1 := congrArg Subtype.val hEq
+          dsimp only [f] at hEq_val
           rw [extendedBeltChartUpperHalfPeeled_lt_one H S_active hb att_b hatt_inj hcT_pos hcT4 hTube_b hDisj_C p₁ h1,
             extendedBeltChartUpperHalfPeeled_gt_half H S_active hb att_b hatt_inj hcT_pos hcT4 hTube_b hDisj_C p₂ (by linarith)] at hEq_val
           let x1 : Metric.closedBall (0 : Euc 3) 2 := ⟨(2 : ℝ) • p₁.1.1, by
@@ -750,7 +785,8 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
               H.hiBelt3 b ⟨qH3.1, hB⟩ := rfl
           rw [hBelt_eq, H.hiBelt3_collar b ⟨qH3.1, hB⟩] at hEq_val
           obtain ⟨hA, hmEq⟩ := H.hi_inter_bot_H3 b _ ⟨qH3.1, hB.1⟩ hEq_val.symm
-          rw [H.hiAtt_eq_hiTube b ⟨qH3.1, hA⟩, hTube_b] at hmEq
+          rw [H.hiAtt_eq_hiTube b ⟨qH3.1, hA⟩] at hmEq
+          erw [hTube_b] at hmEq
           have hv_eq := congrArg (fun z : SphereS2 × ClosedD2 => ‖z.2.1‖) (hatt_inj hmEq)
           have hnorm_v2 : ‖(2 * cT_b * ‖p₂.1.1‖) • p₂.2.1‖ = 2 * cT_b * ‖p₂.1.1‖ := by
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), mem_sphere_zero_iff_norm.mp p₂.2.2, mul_one]
@@ -760,12 +796,13 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
           dsimp only at hv_eq; rw [hnorm_v2] at hv_eq; nlinarith
     · by_cases h2 : ‖p₂.1.1‖ < 1
       · by_cases h2' : (1 / 2 : ℝ) < ‖p₂.1.1‖
-        · exact congrArg Subtype.val (hf_U₂.injective (show (f ∘ Subtype.val) ⟨p₁, by linarith [not_lt.mp h1]⟩ =
+        · exact congrArg Subtype.val (hf_U₂.injective (show (f ∘ Subtype.val) ⟨p₁, show (1 / 2 : ℝ) < ‖p₁.1.1‖ by linarith [not_lt.mp h1]⟩ =
             (f ∘ Subtype.val) ⟨p₂, h2'⟩ from hEq))
         · exfalso
           have hp₂_le : ‖p₂.1.1‖ ≤ 1 / 2 := not_lt.mp h2'
           have hp₁_ge : 1 ≤ ‖p₁.1.1‖ := not_lt.mp h1
           have hEq_val : (f p₂).1 = (f p₁).1 := (congrArg Subtype.val hEq).symm
+          dsimp only [f] at hEq_val
           rw [extendedBeltChartUpperHalfPeeled_lt_one H S_active hb att_b hatt_inj hcT_pos hcT4 hTube_b hDisj_C p₂ h2,
             extendedBeltChartUpperHalfPeeled_gt_half H S_active hb att_b hatt_inj hcT_pos hcT4 hTube_b hDisj_C p₁ (by linarith)] at hEq_val
           let x2 : Metric.closedBall (0 : Euc 3) 2 := ⟨(2 : ℝ) • p₂.1.1, by
@@ -783,7 +820,8 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
               H.hiBelt3 b ⟨qH3.1, hB⟩ := rfl
           rw [hBelt_eq, H.hiBelt3_collar b ⟨qH3.1, hB⟩] at hEq_val
           obtain ⟨hA, hmEq⟩ := H.hi_inter_bot_H3 b _ ⟨qH3.1, hB.1⟩ hEq_val.symm
-          rw [H.hiAtt_eq_hiTube b ⟨qH3.1, hA⟩, hTube_b] at hmEq
+          rw [H.hiAtt_eq_hiTube b ⟨qH3.1, hA⟩] at hmEq
+          erw [hTube_b] at hmEq
           have hv_eq := congrArg (fun z : SphereS2 × ClosedD2 => ‖z.2.1‖) (hatt_inj hmEq)
           have hnorm_v1 : ‖(2 * cT_b * ‖p₁.1.1‖) • p₁.2.1‖ = 2 * cT_b * ‖p₁.1.1‖ := by
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), mem_sphere_zero_iff_norm.mp p₁.2.2, mul_one]
@@ -791,15 +829,15 @@ lemma isOpenEmbedding_extendedBeltChartUpperHalfPeeled
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos hcT_pos]
             nlinarith [mem_closedBall_zero_iff.mp (modelH3ToDiskCap (H.hi_r₀_pos b) ⟨qH3.1, hA.1⟩).2.2]
           dsimp only at hv_eq; rw [hnorm_v1] at hv_eq; nlinarith
-      · exact congrArg Subtype.val (hf_U₂.injective (show (f ∘ Subtype.val) ⟨p₁, by linarith [not_lt.mp h1]⟩ =
-          (f ∘ Subtype.val) ⟨p₂, by linarith [not_lt.mp h2]⟩ from hEq))
+      · exact congrArg Subtype.val (hf_U₂.injective (show (f ∘ Subtype.val) ⟨p₁, show (1 / 2 : ℝ) < ‖p₁.1.1‖ by linarith [not_lt.mp h1]⟩ =
+          (f ∘ Subtype.val) ⟨p₂, show (1 / 2 : ℝ) < ‖p₂.1.1‖ by linarith [not_lt.mp h2]⟩ from hEq))
   exact Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hf_cont hf_inj hf_open
 
 /-- **Lift Any Compactly Supported `AmbientIsotopy 4 U` on an Open Embedding `φ : V → X` (`extendIsotopyOfOpenEmbEuc4`)**:
 Purely topological extension of an `AmbientIsotopy 4 U` (`U ⊆ V`, `IsOpen V`, `Topology.IsOpenEmbedding φ`)
 to a `GlobalIsotopy X` fixing `(φ '' (Subtype.val ⁻¹' U))ᶜ` pointwise for all `t ∈ [0, 1]`! -/
 def extendIsotopyOfOpenEmbEuc4 {X : Type*} [TopologicalSpace X] [T2Space X]
-    {V U : Set Euc4} (hV : IsOpen V) (hUV : U ⊆ V)
+    {V U : Set Euc4} (_hV : IsOpen V) (hUV : U ⊆ V)
     (φ : V → X) (hφ : Topology.IsOpenEmbedding φ)
     (A : AmbientIsotopy 4 U) : GlobalIsotopy X := by
   classical
@@ -1090,7 +1128,9 @@ def OrientationPreservingS2Diffeo.symm (φ : OrientationPreservingS2Diffeo) :
           (sphereLocalCoord4D w₀) (hparam_cd w₀).contDiffAt
       have hval : φ.extFun (sphereLocalParam4D w₀ (sphereLocalCoord4D w₀)) = w.1 := by
         rw [sphereLocalParam4D_apply_coord, φ.extFun_eq, hw₀]
-      exact (hval ▸ hinv_cd w).comp (sphereLocalCoord4D w₀) h1
+      have h2 : ContDiffAt ℝ ∞ (sphereLocalInv4D w)
+          (φ.extFun (sphereLocalParam4D w₀ (sphereLocalCoord4D w₀))) := by rw [hval]; exact hinv_cd w
+      exact h2.comp (sphereLocalCoord4D w₀) h1
     have hg_cd : ContDiffAt ℝ ∞ g (sphereLocalCoord4D w) := by
       have h1 : ContDiffAt ℝ ∞ (fun u => φ.extInv (sphereLocalParam4D w u)) (sphereLocalCoord4D w) :=
         (φ.contDiffOn_extInv.contDiffAt (isOpen_ne.mem_nhds (by
@@ -1098,7 +1138,9 @@ def OrientationPreservingS2Diffeo.symm (φ : OrientationPreservingS2Diffeo) :
           (sphereLocalCoord4D w) (hparam_cd w).contDiffAt
       have hval : φ.extInv (sphereLocalParam4D w (sphereLocalCoord4D w)) = w₀.1 := by
         rw [sphereLocalParam4D_apply_coord, φ.extInv_eq]
-      exact (hval ▸ hinv_cd w₀).comp (sphereLocalCoord4D w) h1
+      have h2 : ContDiffAt ℝ ∞ (sphereLocalInv4D w₀)
+          (φ.extInv (sphereLocalParam4D w (sphereLocalCoord4D w))) := by rw [hval]; exact hinv_cd w₀
+      exact h2.comp (sphereLocalCoord4D w) h1
     -- Near `sphereLocalCoord4D w`, `f (g u) = u`!
     have hfg_ev : (f ∘ g) =ᶠ[𝓝 (sphereLocalCoord4D w)] id := by
       let H_w₀ : Set (Euc 3) := {x | if 0 ≤ w₀.1 2 then -1 / 2 < x 2 else x 2 < 1 / 2}
@@ -1227,7 +1269,7 @@ theorem exists_orientPreservingS2_push_finite_south {F : Set SphereS2} (hF : F.F
       change mobiusZFun a northPoleS2.1 = northPoleS2.1
       rw [mobiusZFun_of_norm_eq_one_p2 (mem_sphere_zero_iff_norm.mp northPoleS2.2)]
       ext i; fin_cases i <;> simp [northPoleS2]
-      field_simp [show (1 : ℝ) + a ≠ 0 by dsimp only [a]; linarith]
+      exact (show (1 : ℝ) + a ≠ 0 by dsimp only [a]; linarith)
     dsimp only [φ, OrientationPreservingS2Diffeo.comp, OrientationPreservingS2Diffeo.symm]
     change φ_rot.toHomeo.symm ((mobiusZS2 a ha).toHomeo northPoleS2) = θ₀
     rw [hmobN, ← hrot, φ_rot.toHomeo.symm_apply_apply]
@@ -1436,7 +1478,7 @@ theorem exists_global_annular_pushoff_persistence_4d
                 (sphereLocalCoord4D x) (sphereLocalCoord4D y) ≠ 0) ∧
             annularSphereAlgInter orient (T b) gV hfinV = annularSphereAlgInter orient (T b) G (hfin b) := by
   classical
-  haveI : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
+  have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0 : Euc 3) 1)
   obtain ⟨ρ_reg, hρreg_pos, hρreg_spec⟩ := G.exists_small_shiftFrame_isRegularStep2 hG_reg
   have hρT_ex : ∀ b : Fin m, ∃ ρ > 0,
       ∀ (v : Euc 2) (_hv : ‖v‖ < ρ) (r : ℝ) (hr : 0 < r) (hb : ‖v‖ + r ≤ 1),
@@ -1525,13 +1567,15 @@ theorem exists_global_annular_pushoff_persistence_4d
               manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (G.shiftFrameStep2 v r hr hb) y)
                 (annularSphereLocalCoreMap4D (T b) q.1) (sphereLocalCoord4D y) (hemisphereInv_p2 q.1 x) :=
             manifoldTransverseSign4D_swap_p2 orient (by
-              rw [hcore_T x hx_W, annularSphereLocalCoreMap4D_apply_coord]; exact hxy)
+              rw [hcore_T x hx_W, annularSphereLocalCoreMap4D_apply_coord]; exact hxy.symm)
           have hswap2 : manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (G.shiftFrameStep2 v r hr hb) y)
               (annularSphereLocalCoreMap4D (T b) x) (sphereLocalCoord4D y) (sphereLocalCoord4D x) =
               manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) x)
                 (annularSphereLocalCoreMap4D (G.shiftFrameStep2 v r hr hb) y) (sphereLocalCoord4D x) (sphereLocalCoord4D y) :=
             manifoldTransverseSign4D_swap_p2 orient (by
-              rw [annularSphereLocalCoreMap4D_apply_coord, annularSphereLocalCoreMap4D_apply_coord]; exact hxy.symm)
+              rw [annularSphereLocalCoreMap4D_apply_coord, annularSphereLocalCoreMap4D_apply_coord]; exact hxy)
+          change manifoldTransverseSign4D orient (annularSphereLocalCoreMap4D (T b) q.1)
+            (annularSphereLocalCoreMap4D (G.shiftFrameStep2 v r hr hb) y) (hemisphereInv_p2 q.1 x) (sphereLocalCoord4D y) = _ at h1
           rw [hswap1, manifoldTransverseSign4D_annular_invariant_right orient (T b) (hHinv_l x hx_W.1), hswap2] at h1
           exact h1
       · exact ⟨Metric.ball q.1 (d_sep / 2), Metric.ball q.2 (d_sep / 2), 1,
@@ -1552,7 +1596,7 @@ theorem exists_global_annular_pushoff_persistence_4d
           refine dist_pos.mpr fun hEq => ?_
           exact hp_min (mem_iUnion₂.mpr ⟨p_min, (hfin b).mem_toFinset.mpr hEq, hWx_m p_min, hWy_m p_min⟩)
         set η := dist ((T b).core p_min.1) (G.core p_min.2)
-        haveI : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
+        have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : Euc 2) 1)
         rcases Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous G.framing.continuous)
           η hη_pos with ⟨δ, hδ_pos, hδ_spec⟩
         refine ⟨min δ 1, lt_min hδ_pos one_pos, fun v hv p hp hv1 hEq => ?_⟩
@@ -1619,7 +1663,7 @@ theorem exists_global_annular_pushoff_persistence_4d
           have hqmem := (Classical.choose_spec (hcover_hit p.1 p.2)).2
           apply Subtype.ext
           exact (htoP_uniq ⟨q, (hfin b).mem_toFinset.mp hqS⟩ p.1 ⟨hqmem.1, hqmem.2, p.2⟩).symm }
-    haveI : Finite ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2} := (hfin b).to_subtype
+    have : Finite ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2} := (hfin b).to_subtype
     have hfinV : {p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2}.Finite :=
       Set.finite_coe_iff.mp (Finite.of_equiv _ eBij)
     have hsgn_eq : ∀ q : ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2},
@@ -1642,8 +1686,8 @@ theorem exists_global_annular_pushoff_persistence_4d
       rw [hqp] at h1
       rw [h1]; exact htr b q.1.1 q.1.2 q.2
     · unfold annularSphereAlgInter
-      letI : Fintype ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2} := hfinV.fintype
-      letI : Fintype ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2} := (hfin b).fintype
+      let : Fintype ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = gV.core p.2} := hfinV.fintype
+      let : Fintype ↥{p : SphereS2 × SphereS2 | (T b).core p.1 = G.core p.2} := (hfin b).fintype
       rw [← Equiv.sum_comp eBij]
       exact Finset.sum_congr rfl fun q _ => hsgn_eq q
   choose ρT hρT_pos hρT_spec using hρT_ex
@@ -1720,6 +1764,7 @@ theorem exists_extendedBeltSmoothChart
             nlinarith [norm_nonneg (WithLp.toLp 2 ![Real.cos (x 3), Real.sin (x 3)] : Euc 2)]
           rw [hu1, mul_one]; nlinarith⟩
         e.symm x = att_b.framing (θ, v) := by
+  classical
   let toY : Euc4 → Euc 3 := fun x => WithLp.toLp 2 ![x 0, x 1, x 2]
   have htoY_cd : ContDiff ℝ ∞ toY :=
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.contDiff.comp
@@ -1757,8 +1802,14 @@ theorem exists_extendedBeltSmoothChart
          ⟨(2 * cT_b * ‖toY x‖) • toU x, by
           have hYp := hY_pos hx
           rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
-            htoU_norm x, mul_one]; nlinarith [hY_ltR hx]⟩) := fun x hx =>
-    att_b.extMap_eq _ _
+            htoU_norm x, mul_one]; nlinarith [hY_ltR hx]⟩) := fun x hx => by
+    let θ : SphereS2 := ⟨‖toY x‖⁻¹ • toY x, by
+      change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
+        abs_inv, abs_of_pos (hY_pos hx), inv_mul_cancel₀ (hY_pos hx).ne']⟩
+    let v : ClosedD2 := ⟨(2 * cT_b * ‖toY x‖) • toU x, by
+      rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos (mul_pos (by positivity) (hY_pos hx)),
+        htoU_norm x, mul_one]; nlinarith [hY_ltR hx]⟩
+    exact att_b.extMap_eq θ v
   have hE_sm : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ E (beltAnnDomOf R) := by
     intro x hx
     have hYne : toY x ≠ 0 := by intro h0; have := hY_pos hx; rw [h0, norm_zero] at this; linarith
@@ -1773,6 +1824,7 @@ theorem exists_extendedBeltSmoothChart
       intro h0
       have h1 : ‖‖toY x‖⁻¹ • toY x‖ = 1 := by
         rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (hY_pos hx), inv_mul_cancel₀ (hY_pos hx).ne']
+      change ‖toY x‖⁻¹ • toY x = 0 at h0
       rw [h0, norm_zero] at h1; exact zero_ne_one h1
     exact ((att_b.contMDiffOn_extMap.contMDiffAt (isOpen_annularSphereDomain.mem_nhds hdom_mem)).comp x
       (hθ_cd.prodMk hv_cd).contMDiffAt).contMDiffWithinAt
@@ -1784,15 +1836,15 @@ theorem exists_extendedBeltSmoothChart
       congrArg (fun z : SphereS2 × ClosedD2 => z.2.1) h
     have hnorm_eq : ‖toY x₁‖ = ‖toY x₂‖ := by
       have h1 := congrArg norm hv_eq
-      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (by positivity),
-        abs_of_pos (by positivity), htoU_norm x₁, htoU_norm x₂, mul_one, mul_one] at h1
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (mul_pos (by positivity) (hY_pos hx₁)),
+        abs_of_pos (mul_pos (by positivity) (hY_pos hx₂)), htoU_norm x₁, htoU_norm x₂, mul_one, mul_one] at h1
       nlinarith
     have hY_eq : toY x₁ = toY x₂ := by
       rw [hnorm_eq] at hθ_eq
       exact smul_right_injective (Euc 3) (inv_ne_zero (hY_pos hx₂).ne') hθ_eq
     have hU_eq : toU x₁ = toU x₂ := by
       rw [hnorm_eq] at hv_eq
-      exact smul_right_injective (Euc 2) (by positivity) hv_eq
+      exact smul_right_injective (Euc 2) (mul_pos (by positivity) (hY_pos hx₂)).ne' hv_eq
     have hsin : Real.sin (x₁ 3) = Real.sin (x₂ 3) := congrArg (fun u : Euc 2 => u 1) hU_eq
     have h3 : x₁ 3 = x₂ 3 := by
       have h1 := Real.arcsin_sin (abs_lt.mp hx₁.2.2).1.le (abs_lt.mp hx₁.2.2).2.le
@@ -1810,7 +1862,7 @@ theorem exists_extendedBeltSmoothChart
         abs_inv, abs_of_pos (hY_pos hx), inv_mul_cancel₀ (hY_pos hx).ne']⟩
     let v₀ : Euc 2 := (2 * cT_b * ‖toY x‖) • toU x
     have hv₀_norm : ‖v₀‖ = 2 * cT_b * ‖toY x‖ := by
-      dsimp only [v₀]; rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity), htoU_norm x, mul_one]
+      dsimp only [v₀]; rw [norm_smul, Real.norm_eq_abs, abs_of_pos (mul_pos (by positivity) (hY_pos hx)), htoU_norm x, mul_one]
     have hv₀_lt : ‖v₀‖ < ρ_reg := by rw [hv₀_norm]; nlinarith [hY_ltR hx]
     have hv₀_lt1 : ‖v₀‖ < 1 := by rw [hv₀_norm]; nlinarith [hY_ltR hx]
     let r₀ : ℝ := (1 - ‖v₀‖) / 2
@@ -1828,7 +1880,7 @@ theorem exists_extendedBeltSmoothChart
       WithLp.toLp 2 ![(rY • w) 0, (rY • w) 1, (rY • w) 2, Real.arcsin (v 1 / ‖v‖)]
     have hΨ_pt : Ψ_pol x = z₀ := by
       simp only [Ψ_pol, z₀, v₀, sub_self, smul_zero]
-      congr 1; exact Prod.ext (sphereLocalInv4D_self θ) rfl
+      exact congrArg (fun a => euc2ProdToEuc4 (a, 0)) (sphereLocalInv4D_self θ)
     have hYne : toY x ≠ 0 := by intro h0; have := hY_pos hx; rw [h0, norm_zero] at this; linarith
     have hnorm_cd : ContDiffAt ℝ ∞ (fun y : Euc4 => ‖toY y‖) x :=
       (contDiffAt_norm ℝ hYne).comp x htoY_cd.contDiffAt
@@ -1837,17 +1889,18 @@ theorem exists_extendedBeltSmoothChart
     have hv_cd : ContDiffAt ℝ ∞ (fun y : Euc4 => (2 * cT_b * ‖toY y‖) • toU y) x :=
       (contDiffAt_const.mul hnorm_cd).smul htoU_cd.contDiffAt
     have hΨ_cd : ContDiffAt ℝ ∞ Ψ_pol x := by
-      have h1 : ContDiffAt ℝ ∞ (fun y => sphereLocalInv4D θ (‖toY y‖⁻¹ • toY y)) x :=
-        (contDiffAt_sphereLocalInv4D_of_mem (θ := θ) (x := θ.1) (by split_ifs <;> linarith)).comp x hθ_cd
+      have houter : ContDiffAt ℝ ∞ (sphereLocalInv4D θ) (‖toY x‖⁻¹ • toY x) :=
+        contDiffAt_neckSlideSphereLocalInv4D (θ₀ := θ) (w := ‖toY x‖⁻¹ • toY x)
+          (by change (if 0 ≤ θ.1 2 then -1 < θ.1 2 else θ.1 2 < 1); split_ifs <;> linarith)
+      have h1 : ContDiffAt ℝ ∞ (fun y => sphereLocalInv4D θ (‖toY y‖⁻¹ • toY y)) x := by
+        change ContDiffAt ℝ ∞ (sphereLocalInv4D θ ∘ fun y => ‖toY y‖⁻¹ • toY y) x
+        exact ContDiffAt.comp (g := sphereLocalInv4D θ) (f := fun y => ‖toY y‖⁻¹ • toY y) x houter hθ_cd
       have h2 : ContDiffAt ℝ ∞ (fun y => r₀⁻¹ • ((2 * cT_b * ‖toY y‖) • toU y - v₀)) x :=
         (hv_cd.sub contDiffAt_const).const_smul r₀⁻¹
       exact euc4ProdCLEStep2.symm.contDiff.contDiffAt.comp x (h1.prodMk h2)
     have hv₀_ne : v₀ ≠ 0 := by intro h0; rw [h0, norm_zero] at hv₀_norm; nlinarith [hY_pos hx]
     have hΨinv_cd : ContDiffAt ℝ ∞ Ψ_inv z₀ := by
-      have hparam_cd : ContDiff ℝ ∞ (sphereLocalParam4D θ) := by
-        unfold sphereLocalParam4D; split_ifs
-        · exact contDiff_sphereS2HemispherePlus
-        · exact contDiff_sphereS2HemisphereMinus.comp reflectX1Euc2_a5d.contDiff
+      have hparam_cd : ContDiff ℝ ∞ (sphereLocalParam4D θ) := contDiff_sphereLocalParam4D θ
       have hw_cd : ContDiff ℝ ∞ (fun z : Euc4 => sphereLocalParam4D θ (euc4ToEuc2Prod z).1) :=
         hparam_cd.comp (contDiff_fst.comp euc4ProdCLEStep2.contDiff)
       have hvz_cd : ContDiff ℝ ∞ (fun z : Euc4 => v₀ + r₀ • (euc4ToEuc2Prod z).2) :=
@@ -1864,7 +1917,7 @@ theorem exists_extendedBeltSmoothChart
       have hsin_lt : |v₀ 1 / ‖v₀‖| < 1 := by
         have hv1 : v₀ 1 / ‖v₀‖ = Real.sin (x 3) := by
           change ((2 * cT_b * ‖toY x‖) * Real.sin (x 3)) / ‖v₀‖ = Real.sin (x 3)
-          rw [hv₀_norm]; field_simp [show 2 * cT_b * ‖toY x‖ ≠ 0 by positivity]
+          rw [hv₀_norm]; field_simp [(mul_pos (by positivity : 0 < 2 * cT_b) (hY_pos hx)).ne']
         rw [hv1]
         have hcos : 0 < Real.cos (x 3) := Real.cos_pos_of_mem_Ioo (abs_lt.mp hx.2.2)
         have hsq : Real.sin (x 3) ^ 2 < 1 := by nlinarith [Real.sin_sq_add_cos_sq (x 3)]
@@ -1875,10 +1928,16 @@ theorem exists_extendedBeltSmoothChart
             (v₀ + r₀ • (euc4ToEuc2Prod z).2) 1 / ‖v₀ + r₀ • (euc4ToEuc2Prod z).2‖) z₀ :=
           ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.contDiffAt.comp z₀ hvz_cd.contDiffAt).div
             hnv_cd (by rw [hvz_at]; exact norm_ne_zero_iff.mpr hv₀_ne)
-        have harc := Real.contDiffAt_arcsin (x := v₀ 1 / ‖v₀‖)
+        have harc : ContDiffAt ℝ ∞ Real.arcsin (v₀ 1 / ‖v₀‖) := Real.contDiffAt_arcsin
           (by intro h; rw [h, abs_neg, abs_one] at hsin_lt; linarith)
           (by intro h; rw [h, abs_one] at hsin_lt; linarith)
-        exact (by simpa [hvz_at] using harc).comp z₀ harg_cd
+        have harc' : ContDiffAt ℝ ∞ Real.arcsin
+            ((v₀ + r₀ • (euc4ToEuc2Prod z₀).2) 1 / ‖v₀ + r₀ • (euc4ToEuc2Prod z₀).2‖) := by
+          rw [hvz_at]; exact harc
+        change ContDiffAt ℝ ∞ (Real.arcsin ∘ fun z : Euc4 =>
+          (v₀ + r₀ • (euc4ToEuc2Prod z).2) 1 / ‖v₀ + r₀ • (euc4ToEuc2Prod z).2‖) z₀
+        exact ContDiffAt.comp (g := Real.arcsin) (f := fun z : Euc4 =>
+          (v₀ + r₀ • (euc4ToEuc2Prod z).2) 1 / ‖v₀ + r₀ • (euc4ToEuc2Prod z).2‖) z₀ harc' harg_cd
       refine (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.contDiffAt.comp z₀
         (contDiffAt_pi.mpr fun i => ?_)
       fin_cases i
@@ -1892,7 +1951,7 @@ theorem exists_extendedBeltSmoothChart
       dsimp only [H_θ]; split_ifs
       · exact isOpen_Ioi.preimage (PiLp.continuous_apply 2 _ 2)
       · exact isOpen_Iio.preimage (PiLp.continuous_apply 2 _ 2)
-    have hθ_H : θ.1 ∈ H_θ := by dsimp only [H_θ]; split_ifs <;> linarith
+    have hθ_H : θ.1 ∈ H_θ := by change (if 0 ≤ θ.1 2 then -1 / 2 < θ.1 2 else θ.1 2 < 1 / 2); split_ifs <;> linarith
     have hev_H : ∀ᶠ y in 𝓝 x, ‖toY y‖⁻¹ • toY y ∈ H_θ :=
       hθ_cd.continuousAt.eventually (hHθ_open.mem_nhds hθ_H)
     have hΨ_left : (Ψ_inv ∘ Ψ_pol) =ᶠ[𝓝 x] id := by
@@ -1902,7 +1961,7 @@ theorem exists_extendedBeltSmoothChart
         change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
           abs_inv, abs_of_pos hpy, inv_mul_cancel₀ hpy.ne']
       have hparam : sphereLocalParam4D θ (sphereLocalInv4D θ (‖toY y‖⁻¹ • toY y)) = ‖toY y‖⁻¹ • toY y :=
-        sphereLocalParam4D_sphereLocalInv4D θ hθy_sph (by dsimp only [H_θ] at hyH; split_ifs at hyH ⊢ <;> linarith)
+        sphereLocalParam4D_sphereLocalInv4D θ hθy_sph (by change (if 0 ≤ θ.1 2 then -1 / 2 < (‖toY y‖⁻¹ • toY y) 2 else (‖toY y‖⁻¹ • toY y) 2 < 1 / 2) at hyH; split_ifs at hyH ⊢ <;> linarith)
       have hv_back : v₀ + r₀ • (r₀⁻¹ • ((2 * cT_b * ‖toY y‖) • toU y - v₀)) = (2 * cT_b * ‖toY y‖) • toU y := by
         rw [smul_smul, mul_inv_cancel₀ hr₀.ne', one_smul, add_sub_cancel]
       have hnv_back : ‖(2 * cT_b * ‖toY y‖) • toU y‖ = 2 * cT_b * ‖toY y‖ := by
@@ -1938,7 +1997,7 @@ theorem exists_extendedBeltSmoothChart
         change _ ∈ Metric.sphere _ _; rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
           abs_inv, abs_of_pos hpy, inv_mul_cancel₀ hpy.ne']
       have hparam : sphereLocalParam4D θ (sphereLocalInv4D θ (‖toY y‖⁻¹ • toY y)) = ‖toY y‖⁻¹ • toY y :=
-        sphereLocalParam4D_sphereLocalInv4D θ hθy_sph (by dsimp only [H_θ] at hyH; split_ifs at hyH ⊢ <;> linarith)
+        sphereLocalParam4D_sphereLocalInv4D θ hθy_sph (by change (if 0 ≤ θ.1 2 then -1 / 2 < (‖toY y‖⁻¹ • toY y) 2 else (‖toY y‖⁻¹ • toY y) 2 < 1 / 2) at hyH; split_ifs at hyH ⊢ <;> linarith)
       have hv_back : v₀ + r₀ • (r₀⁻¹ • ((2 * cT_b * ‖toY y‖) • toU y - v₀)) = (2 * cT_b * ‖toY y‖) • toU y := by
         rw [smul_smul, mul_inv_cancel₀ hr₀.ne', one_smul, add_sub_cancel]
       change E y = att_b.extMap (sphereLocalParam4D θ (euc4ToEuc2Prod (Ψ_pol y)).1,
@@ -1955,7 +2014,7 @@ theorem exists_extendedBeltSmoothChart
         rw [hΨ_pt, hEx_core]
         exact (contDiffAt_chart_annularLocalFramedMap4D (att_b.shiftFrameStep2 v₀ r₀ hr₀ hball) θ).differentiableAt (by simp)
       have hcomp := fderiv_comp x hdiff1 (hΨ_cd.differentiableAt (by simp))
-      rw [hΨ_pt, hEx_core] at hcomp; exact hcomp
+      rw [hΨ_pt, hEx_core] at hcomp; rw [hEx_core]; exact hcomp
     rw [hfd_eq]
     exact hbij_shift.comp hΨ_bij
   -- Now construct `e : OpenPartialHomeomorph M Euc4` via IFT at each `x ∈ beltAnnDom` + `mem_maximalAtlas_of_contMDiffOn`!
@@ -2150,7 +2209,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
   have hv0_ne : v0 ≠ 0 := fun h0 => by
     have := hf_inj (h0.trans (map_zero L).symm)
     have h1 : e0 0 = (0 : Euc 2) 0 := congrArg (fun z : Euc 2 => z 0) this
-    simp [e0, EuclideanSpace.single, Pi.single_apply] at h1
+    simp [e0, EuclideanSpace.single] at h1
   have hv0_pos : 0 < ‖v0‖ := norm_pos_iff.mpr hv0_ne
   let w0 : Euc4 := ‖v0‖⁻¹ • v0
   have hw0 : ‖w0‖ = 1 := by
@@ -2164,7 +2223,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     have hL : L e1 = L ((α * ‖v0‖⁻¹) • e0) := by rw [map_smul]; exact hv1_eq
     have heq := hf_inj hL
     have h1 : e1 1 = ((α * ‖v0‖⁻¹) • e0) 1 := congrArg (fun z : Euc 2 => z 1) heq
-    simp [e0, e1, EuclideanSpace.single, Pi.single_apply] at h1
+    simp [e0, e1, EuclideanSpace.single] at h1
   have hv1'_pos : 0 < ‖v1'‖ := norm_pos_iff.mpr hv1'_ne
   let w1 : Euc4 := ‖v1'‖⁻¹ • v1'
   have hw1 : ‖w1‖ = 1 := by
@@ -2196,7 +2255,6 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     exact (proj01.hasFDerivAt.comp 0 hfd_F).fderiv
   have hπ_bij : Function.Bijective (fderiv ℝ π 0) := by
     have hinj : Function.Injective (fderiv ℝ π 0) := by
-      rw [LinearMap.coe_injective.eq_iff] at *
       intro a b hEq
       have hdiff : fderiv ℝ π 0 (a - b) = 0 := by rw [map_sub, hEq, sub_self]
       set d := a - b
@@ -2204,11 +2262,19 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
         ext i; fin_cases i <;> simp [e0, e1, PiLp.add_apply, PiLp.smul_apply]
       have hQv0 : Q v0 = ‖v0‖ • EuclideanSpace.single (0 : Fin 4) 1 := by
         have hv0_w : v0 = ‖v0‖ • w0 := by dsimp only [w0]; rw [smul_smul, mul_inv_cancel₀ hv0_pos.ne', one_smul]
-        rw [hv0_w, map_smul, hQw0]
+        conv_lhs => rw [hv0_w]
+        rw [map_smul, hQw0]
       have hQv1 : Q v1 = α • EuclideanSpace.single (0 : Fin 4) 1 + ‖v1'‖ • EuclideanSpace.single (1 : Fin 4) 1 := by
         have hv1_w : v1 = α • w0 + ‖v1'‖ • w1 := by
-          dsimp only [w1, v1']; rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul, add_sub_cancel]
-        rw [hv1_w, map_add, map_smul, map_smul, hQw0, hQw1]
+          have he : ‖v1'‖ • w1 = v1' := by
+            change (‖v1'‖ : ℝ) • (‖v1'‖⁻¹ • v1') = v1'
+            rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul]
+          rw [he]
+          change v1 = α • w0 + (v1 - α • w0)
+          abel
+        calc
+          Q v1 = Q (α • w0 + ‖v1'‖ • w1) := congrArg Q hv1_w
+          _ = _ := by simp only [map_add, map_smul, hQw0, hQw1]
       have hLd : Q (L d) = (d 0 * ‖v0‖ + d 1 * α) • EuclideanSpace.single (0 : Fin 4) 1 +
           (d 1 * ‖v1'‖) • EuclideanSpace.single (1 : Fin 4) 1 := by
         conv_lhs => rw [hd_dec]
@@ -2222,7 +2288,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
         have := congrArg (fun z : Euc 2 => z 1) hdiff
         rw [hπ_fd0] at this; simpa [proj01] using this
       rw [hLd] at h0 h1
-      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, smul_eq_mul,
+      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_apply, smul_eq_mul,
         ↓reduceIte, mul_one, show (0 : Fin 4) ≠ 1 by decide, show (1 : Fin 4) ≠ 0 by decide,
         mul_zero, add_zero, zero_add] at h0 h1
       have hd1 : d 1 = 0 := (mul_eq_zero.mp h1).resolve_right hv1'_pos.ne'
@@ -2253,7 +2319,10 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
   let h : Euc 2 → Euc 2 := ph.symm
   have hh0 : h 0 = 0 := by
     have : ph 0 = 0 := hπ0
-    change ph.symm 0 = 0; rw [← this, ph.left_inv (by rw [hph_src]; exact h0_Vsrc)]
+    change ph.symm 0 = 0
+    calc
+      ph.symm 0 = ph.symm (ph 0) := congrArg ph.symm this.symm
+      _ = 0 := ph.left_inv (by rw [hph_src]; exact h0_Vsrc)
   have hh_cd : ContDiffOn ℝ ∞ h ph.target := fun u hu => by
     have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu
     have hw_cd : ContDiffAt ℝ ∞ ph (h u) := hπ_cd.contDiffAt (Metric.isOpen_ball.mem_nhds hw.2.1)
@@ -2288,7 +2357,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     proj23.contDiff.comp_contDiffOn (hF_cd.comp hh_cd fun u hu => by
       have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu
       exact hw.2.1)
-  have hg0 : g_raw 0 = 0 := by simp [g_raw, F, hh0, hf0]
+  have hg0 : g_raw 0 = 0 := by change proj23 (Q (f (h 0) - c)) = 0; rw [hh0, hf0, sub_self, map_zero, map_zero]
   have hF_fd0 : ∀ z : Euc 2, proj23 (fderiv ℝ F 0 z) = 0 := fun z => by
     have hfd_f : HasFDerivAt f L 0 :=
       ((hf_cd.contDiffAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt (by simp)).hasFDerivAt
@@ -2298,11 +2367,19 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     have hz_dec : z = z 0 • e0 + z 1 • e1 := by ext i; fin_cases i <;> simp [e0, e1, PiLp.add_apply, PiLp.smul_apply]
     have hQv0 : Q v0 = ‖v0‖ • EuclideanSpace.single (0 : Fin 4) 1 := by
       have hv0_w : v0 = ‖v0‖ • w0 := by dsimp only [w0]; rw [smul_smul, mul_inv_cancel₀ hv0_pos.ne', one_smul]
-      rw [hv0_w, map_smul, hQw0]
+      conv_lhs => rw [hv0_w]
+      rw [map_smul, hQw0]
     have hQv1 : Q v1 = α • EuclideanSpace.single (0 : Fin 4) 1 + ‖v1'‖ • EuclideanSpace.single (1 : Fin 4) 1 := by
       have hv1_w : v1 = α • w0 + ‖v1'‖ • w1 := by
-        dsimp only [w1, v1']; rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul, add_sub_cancel]
-      rw [hv1_w, map_add, map_smul, map_smul, hQw0, hQw1]
+        have he : ‖v1'‖ • w1 = v1' := by
+          change (‖v1'‖ : ℝ) • (‖v1'‖⁻¹ • v1') = v1'
+          rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul]
+        rw [he]
+        change v1 = α • w0 + (v1 - α • w0)
+        abel
+      calc
+        Q v1 = Q (α • w0 + ‖v1'‖ • w1) := congrArg Q hv1_w
+        _ = _ := by simp only [map_add, map_smul, hQw0, hQw1]
     have hLz : Q (L z) = (z 0 * ‖v0‖ + z 1 * α) • EuclideanSpace.single (0 : Fin 4) 1 +
         (z 1 * ‖v1'‖) • EuclideanSpace.single (1 : Fin 4) 1 := by
       conv_lhs => rw [hz_dec]
@@ -2311,10 +2388,13 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
       rw [hQv0, hQv1, smul_add, smul_smul, smul_smul, smul_smul, ← add_assoc, ← add_smul]
     change proj23 (Q (L z)) = 0
     rw [hLz]
-    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
+    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   have hg_fd0 : fderiv ℝ g_raw 0 = 0 := by
-    have h1 := fderiv_comp (0 : Euc 2)
-      ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt (by rw [hh0]; exact Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt
+    have hg_diff : DifferentiableAt ℝ (proj23 ∘ F) (h 0) := by
+      rw [hh0]
+      exact ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt
+        (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt (by simp)
+    have h1 := fderiv_comp (0 : Euc 2) hg_diff
       ((hh_cd.contDiffAt (ph.open_target.mem_nhds h0_tgt)).differentiableAt (by simp))
     have h2 : fderiv ℝ (proj23 ∘ F) 0 = proj23.comp (fderiv ℝ F 0) :=
       (proj23.hasFDerivAt.comp 0
@@ -2349,10 +2429,10 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     linarith
   -- Multiply `g_raw` by a smooth bump `χ_g` supported inside `ball 0 r_fl` (`= 1` on `‖u‖ ≤ r_fl / 2`)!
   let χ_g : Euc 2 → ℝ := fun u =>
-    1 - bumpSmooth ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))
+    1 - Real.smoothTransition ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))
   have hdenom_pos : 0 < (3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2 := by nlinarith
   have hχg_cd : ContDiff ℝ ∞ χ_g :=
-    contDiff_const.sub ((contDiff_bumpSmooth.comp
+    contDiff_const.sub ((Real.smoothTransition.contDiff.comp
       (((contDiff_norm_sq ℝ).sub contDiff_const).div_const _)))
   let g_glob : Euc 2 → Euc 2 := fun u => if ‖u‖ < r_fl then χ_g u • g_raw u else 0
   have hg_glob_cd : ContDiff ℝ ∞ g_glob := by
@@ -2360,7 +2440,7 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
     by_cases hu : ‖u‖ < 7 * r_fl / 8
     · have hev : g_glob =ᶠ[𝓝 u] fun y => χ_g y • g_raw y := by
         filter_upwards [Metric.isOpen_ball.mem_nhds (show u ∈ Metric.ball 0 r_fl by simpa using lt_of_lt_of_le hu (by linarith))] with y hy
-        dsimp only [g_glob]; rw [if_pos (by simpa using hy)]
+        dsimp only [g_glob]; rw [ite_eq_left (by simpa using hy)]
       have hu_tgt : u ∈ ph.target := hrt_sub (by simpa using lt_trans (lt_of_lt_of_le hu (by linarith)) hrfl_lt_rt)
       exact (hχg_cd.contDiffAt.smul (hg_cd.contDiffAt (ph.open_target.mem_nhds hu_tgt))).congr_of_eventuallyEq hev
     · push Not at hu
@@ -2369,15 +2449,15 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
         dsimp only [g_glob]; split_ifs with hlt
         · have hge1 : 1 ≤ (‖y‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2) :=
             (one_le_div hdenom_pos).mpr (by nlinarith [norm_nonneg y])
-          have hχ0 : χ_g y = 0 := by dsimp only [χ_g]; rw [bumpSmooth_eq_one hge1, sub_self]
+          have hχ0 : χ_g y = 0 := by dsimp only [χ_g]; rw [Real.smoothTransition.one_of_one_le hge1, sub_self]
           rw [hχ0, zero_smul]
         · rfl
       exact contDiffAt_const.congr_of_eventuallyEq hev
   have hg_glob_eq : ∀ u : Euc 2, ‖u‖ ≤ r_fl / 2 → g_glob u = g_raw u := fun u hu => by
     have hle0 : (‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2) ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (by nlinarith [norm_nonneg u]) hdenom_pos.le
-    dsimp only [g_glob]; rw [if_pos (by linarith)]
-    have hχ1 : χ_g u = 1 := by dsimp only [χ_g]; rw [bumpSmooth_eq_zero hle0, sub_zero]
+    dsimp only [g_glob]; rw [ite_eq_left (by linarith)]
+    have hχ1 : χ_g u = 1 := by dsimp only [χ_g]; rw [Real.smoothTransition.zero_of_nonpos hle0, sub_zero]
     rw [hχ1, one_smul]
   have hg_glob_bd : ∀ u : Euc 2, ‖u‖ ≤ r_fl / 2 → |g_glob u 0| ≤ r_fl / 4 ∧ |g_glob u 1| ≤ r_fl / 4 := fun u hu => by
     rw [hg_glob_eq u hu]
@@ -2394,8 +2474,10 @@ theorem exists_local_surface_straighten_4d {U : Set Euc4} (c : Euc4) {r_max : �
       g_glob hg_glob_cd hg_glob_bd
   let Φ_fl : SmoothAmbientIsotopy4D U := Φ_fl0.translate c (by
     rintro _ ⟨x, hx, rfl⟩
-    apply hball; rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_right]
-    exact (Metric.mem_ball.mp hx).le.trans_eq (by rw [dist_zero_right]))
+    apply hball
+    change dist (x + c) c ≤ r_max
+    rw [dist_eq_norm, add_sub_cancel_right]
+    exact (mem_ball_zero_iff.mp hx).le)
   let Φ : SmoothAmbientIsotopy4D U := Φ_rot.comp Φ_fl
   let r₀ : ℝ := r_fl / 4
   have hr₀_pos : 0 < r₀ := by positivity
@@ -2475,12 +2557,12 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
   have hv0_ne : v0 ≠ 0 := fun h0 => by
     have := hf_inj (h0.trans (map_zero L).symm)
     have h1 : e0 0 = (0 : Euc 2) 0 := congrArg (fun z : Euc 2 => z 0) this
-    simp [e0, EuclideanSpace.single, Pi.single_apply] at h1
+    simp [e0, EuclideanSpace.single] at h1
   have hv0_pos : 0 < ‖v0‖ := norm_pos_iff.mpr hv0_ne
   let w0 : Euc4 := ‖v0‖⁻¹ • v0
   have hw0 : ‖w0‖ = 1 := by
     dsimp only [w0]; rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hv0_pos, inv_mul_cancel₀ hv0_pos.ne']
-  have hw02 : w0 2 = 0 := by dsimp only [w0, v0]; simp [PiLp.smul_apply, hf_horz e0]
+  have hw02 : w0 2 = 0 := by change ((‖v0‖⁻¹ : ℝ) • L e0) 2 = 0; rw [PiLp.smul_apply, hf_horz e0, smul_zero]
   let α : ℝ := ⟪v1, w0⟫_ℝ
   let v1' : Euc4 := v1 - α • w0
   have hv1'_ne : v1' ≠ 0 := fun h0 => by
@@ -2490,12 +2572,12 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
     have hL : L e1 = L ((α * ‖v0‖⁻¹) • e0) := by rw [map_smul]; exact hv1_eq
     have heq := hf_inj hL
     have h1 : e1 1 = ((α * ‖v0‖⁻¹) • e0) 1 := congrArg (fun z : Euc 2 => z 1) heq
-    simp [e0, e1, EuclideanSpace.single, Pi.single_apply] at h1
+    simp [e0, e1, EuclideanSpace.single] at h1
   have hv1'_pos : 0 < ‖v1'‖ := norm_pos_iff.mpr hv1'_ne
   let w1 : Euc4 := ‖v1'‖⁻¹ • v1'
   have hw1 : ‖w1‖ = 1 := by
     dsimp only [w1]; rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hv1'_pos, inv_mul_cancel₀ hv1'_pos.ne']
-  have hw12 : w1 2 = 0 := by dsimp only [w1, v1', v1]; simp [PiLp.smul_apply, PiLp.sub_apply, hf_horz e1, hw02]
+  have hw12 : w1 2 = 0 := by change ((‖v1'‖⁻¹ : ℝ) • (L e1 - α • w0)) 2 = 0; rw [PiLp.smul_apply, PiLp.sub_apply, hf_horz e1, PiLp.smul_apply, hw02, smul_zero, sub_zero, smul_zero]
   have horth : ⟪w0, w1⟫_ℝ = 0 := by
     dsimp only [w1, v1']
     rw [inner_smul_right, inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq, hw0, one_pow, mul_one,
@@ -2527,11 +2609,19 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       have hd_dec : d = d 0 • e0 + d 1 • e1 := by ext i; fin_cases i <;> simp [e0, e1, PiLp.add_apply, PiLp.smul_apply]
       have hQv0 : Q v0 = ‖v0‖ • EuclideanSpace.single (0 : Fin 4) 1 := by
         have hv0_w : v0 = ‖v0‖ • w0 := by dsimp only [w0]; rw [smul_smul, mul_inv_cancel₀ hv0_pos.ne', one_smul]
-        rw [hv0_w, map_smul, hQw0]
+        conv_lhs => rw [hv0_w]
+        rw [map_smul, hQw0]
       have hQv1 : Q v1 = α • EuclideanSpace.single (0 : Fin 4) 1 + ‖v1'‖ • EuclideanSpace.single (1 : Fin 4) 1 := by
         have hv1_w : v1 = α • w0 + ‖v1'‖ • w1 := by
-          dsimp only [w1, v1']; rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul, add_sub_cancel]
-        rw [hv1_w, map_add, map_smul, map_smul, hQw0, hQw1]
+          have he : ‖v1'‖ • w1 = v1' := by
+            change (‖v1'‖ : ℝ) • (‖v1'‖⁻¹ • v1') = v1'
+            rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul]
+          rw [he]
+          change v1 = α • w0 + (v1 - α • w0)
+          abel
+        calc
+          Q v1 = Q (α • w0 + ‖v1'‖ • w1) := congrArg Q hv1_w
+          _ = _ := by simp only [map_add, map_smul, hQw0, hQw1]
       have hLd : Q (L d) = (d 0 * ‖v0‖ + d 1 * α) • EuclideanSpace.single (0 : Fin 4) 1 +
           (d 1 * ‖v1'‖) • EuclideanSpace.single (1 : Fin 4) 1 := by
         conv_lhs => rw [hd_dec]
@@ -2543,7 +2633,7 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       have h1 : (Q (L d)) 1 = 0 := by
         have := congrArg (fun z : Euc 2 => z 1) hdiff; rw [hπ_fd0] at this; simpa [proj01] using this
       rw [hLd] at h0 h1
-      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply, smul_eq_mul,
+      simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_apply, smul_eq_mul,
         ↓reduceIte, mul_one, show (0 : Fin 4) ≠ 1 by decide, show (1 : Fin 4) ≠ 0 by decide,
         mul_zero, add_zero, zero_add] at h0 h1
       have hd1 : d 1 = 0 := (mul_eq_zero.mp h1).resolve_right hv1'_pos.ne'
@@ -2571,7 +2661,10 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
     have : ph 0 = 0 := hπ0; rw [← this]; exact ph.map_source (by rw [hph_src]; exact h0_Vsrc)
   let h : Euc 2 → Euc 2 := ph.symm
   have hh0 : h 0 = 0 := by
-    have : ph 0 = 0 := hπ0; change ph.symm 0 = 0; rw [← this, ph.left_inv (by rw [hph_src]; exact h0_Vsrc)]
+    have : ph 0 = 0 := hπ0; change ph.symm 0 = 0
+    calc
+      ph.symm 0 = ph.symm (ph 0) := congrArg ph.symm this.symm
+      _ = 0 := ph.left_inv (by rw [hph_src]; exact h0_Vsrc)
   have hh_cd : ContDiffOn ℝ ∞ h ph.target := fun u hu => by
     have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu
     have hw_cd : ContDiffAt ℝ ∞ ph (h u) := hπ_cd.contDiffAt (Metric.isOpen_ball.mem_nhds hw.2.1)
@@ -2602,8 +2695,9 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
   let g_raw : Euc 2 → Euc 2 := fun u => proj23 (F (h u))
   have hg_cd : ContDiffOn ℝ ∞ g_raw ph.target :=
     proj23.contDiff.comp_contDiffOn (hF_cd.comp hh_cd fun u hu => by
-      have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu; exact hw.2.1)
-  have hg0 : g_raw 0 = 0 := by simp [g_raw, F, hh0, hf0]
+      have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu
+      exact hw.2.1)
+  have hg0 : g_raw 0 = 0 := by change proj23 (Q (f (h 0) - c)) = 0; rw [hh0, hf0, sub_self, map_zero, map_zero]
   have hg_nonneg : ∀ u ∈ ph.target, 0 ≤ g_raw u 0 := fun u hu => by
     have hw : h u ∈ V_src := by rw [← hph_src]; exact ph.map_target hu
     change (Q (f (h u) - c)) 2 ≥ 0
@@ -2618,11 +2712,19 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
     have hz_dec : z = z 0 • e0 + z 1 • e1 := by ext i; fin_cases i <;> simp [e0, e1, PiLp.add_apply, PiLp.smul_apply]
     have hQv0 : Q v0 = ‖v0‖ • EuclideanSpace.single (0 : Fin 4) 1 := by
       have hv0_w : v0 = ‖v0‖ • w0 := by dsimp only [w0]; rw [smul_smul, mul_inv_cancel₀ hv0_pos.ne', one_smul]
-      rw [hv0_w, map_smul, hQw0]
+      conv_lhs => rw [hv0_w]
+      rw [map_smul, hQw0]
     have hQv1 : Q v1 = α • EuclideanSpace.single (0 : Fin 4) 1 + ‖v1'‖ • EuclideanSpace.single (1 : Fin 4) 1 := by
       have hv1_w : v1 = α • w0 + ‖v1'‖ • w1 := by
-        dsimp only [w1, v1']; rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul, add_sub_cancel]
-      rw [hv1_w, map_add, map_smul, map_smul, hQw0, hQw1]
+        have he : ‖v1'‖ • w1 = v1' := by
+          change (‖v1'‖ : ℝ) • (‖v1'‖⁻¹ • v1') = v1'
+          rw [smul_smul, mul_inv_cancel₀ hv1'_pos.ne', one_smul]
+        rw [he]
+        change v1 = α • w0 + (v1 - α • w0)
+        abel
+      calc
+        Q v1 = Q (α • w0 + ‖v1'‖ • w1) := congrArg Q hv1_w
+        _ = _ := by simp only [map_add, map_smul, hQw0, hQw1]
     have hLz : Q (L z) = (z 0 * ‖v0‖ + z 1 * α) • EuclideanSpace.single (0 : Fin 4) 1 +
         (z 1 * ‖v1'‖) • EuclideanSpace.single (1 : Fin 4) 1 := by
       conv_lhs => rw [hz_dec]
@@ -2630,10 +2732,13 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       change z 0 • Q v0 + z 1 • Q v1 = _
       rw [hQv0, hQv1, smul_add, smul_smul, smul_smul, smul_smul, ← add_assoc, ← add_smul]
     change proj23 (Q (L z)) = 0; rw [hLz]
-    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, Pi.single_apply]
+    ext i; fin_cases i <;> simp [proj23, PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single]
   have hg_fd0 : fderiv ℝ g_raw 0 = 0 := by
-    have h1 := fderiv_comp (0 : Euc 2)
-      ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt (by rw [hh0]; exact Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt
+    have hg_diff : DifferentiableAt ℝ (proj23 ∘ F) (h 0) := by
+      rw [hh0]
+      exact ((proj23.contDiff.comp_contDiffOn hF_cd).contDiffAt
+        (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hrf))).differentiableAt (by simp)
+    have h1 := fderiv_comp (0 : Euc 2) hg_diff
       ((hh_cd.contDiffAt (ph.open_target.mem_nhds h0_tgt)).differentiableAt (by simp))
     have h2 : fderiv ℝ (proj23 ∘ F) 0 = proj23.comp (fderiv ℝ F 0) :=
       (proj23.hasFDerivAt.comp 0
@@ -2671,17 +2776,17 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
   have hrfl_lt_δv : r_fl < δ_v := by
     have : r_fl ≤ δ_v / 2 := (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))); linarith
   let χ_g : Euc 2 → ℝ := fun u =>
-    1 - bumpSmooth ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))
+    1 - Real.smoothTransition ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))
   have hdenom_pos : 0 < (3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2 := by nlinarith
   have hχg_cd : ContDiff ℝ ∞ χ_g :=
-    contDiff_const.sub (contDiff_bumpSmooth.comp (((contDiff_norm_sq ℝ).sub contDiff_const).div_const _))
+    contDiff_const.sub (Real.smoothTransition.contDiff.comp (((contDiff_norm_sq ℝ).sub contDiff_const).div_const _))
   let g_glob : Euc 2 → Euc 2 := fun u => if ‖u‖ < r_fl then χ_g u • g_raw u else 0
   have hg_glob_cd : ContDiff ℝ ∞ g_glob := by
     rw [contDiff_iff_contDiffAt]; intro u
     by_cases hu : ‖u‖ < 7 * r_fl / 8
     · have hev : g_glob =ᶠ[𝓝 u] fun y => χ_g y • g_raw y := by
         filter_upwards [Metric.isOpen_ball.mem_nhds (show u ∈ Metric.ball 0 r_fl by simpa using lt_of_lt_of_le hu (by linarith))] with y hy
-        dsimp only [g_glob]; rw [if_pos (by simpa using hy)]
+        dsimp only [g_glob]; rw [ite_eq_left (by simpa using hy)]
       have hu_tgt : u ∈ ph.target := hrt_sub (by simpa using lt_trans (lt_of_lt_of_le hu (by linarith)) hrfl_lt_rt)
       exact (hχg_cd.contDiffAt.smul (hg_cd.contDiffAt (ph.open_target.mem_nhds hu_tgt))).congr_of_eventuallyEq hev
     · push Not at hu
@@ -2690,15 +2795,15 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
         dsimp only [g_glob]; split_ifs with hlt
         · have hge1 : 1 ≤ (‖y‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2) :=
             (one_le_div hdenom_pos).mpr (by nlinarith [norm_nonneg y])
-          have hχ0 : χ_g y = 0 := by dsimp only [χ_g]; rw [bumpSmooth_eq_one hge1, sub_self]
+          have hχ0 : χ_g y = 0 := by dsimp only [χ_g]; rw [Real.smoothTransition.one_of_one_le hge1, sub_self]
           rw [hχ0, zero_smul]
         · rfl
       exact contDiffAt_const.congr_of_eventuallyEq hev
   have hg_glob_eq : ∀ u : Euc 2, ‖u‖ ≤ r_fl / 2 → g_glob u = g_raw u := fun u hu => by
     have hle0 : (‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2) ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (by nlinarith [norm_nonneg u]) hdenom_pos.le
-    dsimp only [g_glob]; rw [if_pos (by linarith)]
-    have hχ1 : χ_g u = 1 := by dsimp only [χ_g]; rw [bumpSmooth_eq_zero hle0, sub_zero]
+    dsimp only [g_glob]; rw [ite_eq_left (by linarith)]
+    have hχ1 : χ_g u = 1 := by dsimp only [χ_g]; rw [Real.smoothTransition.zero_of_nonpos hle0, sub_zero]
     rw [hχ1, one_smul]
   have hg_glob_bd : ∀ u : Euc 2, ‖u‖ ≤ r_fl / 2 → |g_glob u 0| ≤ r_fl / 4 ∧ |g_glob u 1| ≤ r_fl / 4 := fun u hu => by
     rw [hg_glob_eq u hu]
@@ -2714,8 +2819,10 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
       g_glob hg_glob_cd hg_glob_bd
   let Φ_fl : SmoothAmbientIsotopy4D U := Φ_fl0.translate c (by
     rintro _ ⟨x, hx, rfl⟩
-    apply hball; rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_right]
-    exact (Metric.mem_ball.mp hx).le.trans_eq (by rw [dist_zero_right]))
+    apply hball
+    change dist (x + c) c ≤ r_max
+    rw [dist_eq_norm, add_sub_cancel_right]
+    exact (mem_ball_zero_iff.mp hx).le)
   let Φ : SmoothAmbientIsotopy4D U := Φ_rot.comp Φ_fl
   let r₀ : ℝ := r_fl / 4
   have hr₀_pos : 0 < r₀ := by positivity
@@ -2787,14 +2894,14 @@ theorem exists_local_surface_straighten_fix_x2_4d {U : Set Euc4} (c : Euc4) {r_m
         dsimp only [g_glob]; split_ifs
         · simp only [PiLp.smul_apply, smul_eq_mul]
           have hχ_nn : 0 ≤ χ_g u := by
-            dsimp only [χ_g]; linarith [bumpSmooth_le_one ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))]
+            dsimp only [χ_g]; linarith [Real.smoothTransition.le_one ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))]
           exact mul_nonneg hχ_nn hg_raw_nn
         · simp
       have hg_glob_le : g_glob u 0 ≤ y 2 := by
         rw [hy2_eq]; dsimp only [g_glob]; split_ifs
         · simp only [PiLp.smul_apply, smul_eq_mul]
           have hχ_le : χ_g u ≤ 1 := by
-            dsimp only [χ_g]; linarith [bumpSmooth_nonneg ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))]
+            dsimp only [χ_g]; linarith [Real.smoothTransition.nonneg ((‖u‖ ^ 2 - (r_fl / 2) ^ 2) / ((3 * r_fl / 4) ^ 2 - (r_fl / 2) ^ 2))]
           nlinarith
         · simpa using hg_raw_nn
       have hy_ge : 0 ≤ (Φ_fl0.toAmbient.homeo 1 y) 2 := hfl0_x2 y hg_glob_nn hg_glob_le
@@ -2835,12 +2942,12 @@ lemma det_const_sign_on_ball_2d {R : ℝ} (hR : 0 < R) {τ : Euc 2 → Euc 2}
   have hφ1 : φ 1 = LinearMap.det (fderiv ℝ τ u).toLinearMap := by simp [φ]
   constructor
   · intro h1; by_contra h0
-    have h0' : φ 0 < 0 := lt_of_le_of_ne (not_lt.mp h0) (by rw [hφ0]; exact hτ_det 0 (Metric.mem_ball_self hR))
+    have h0' : φ 0 < 0 := lt_of_le_of_ne (by rw [hφ0]; exact not_lt.mp h0) (by rw [hφ0]; exact hτ_det 0 (Metric.mem_ball_self hR))
     have hmem : (0 : ℝ) ∈ Set.Icc (φ 0) (φ 1) := ⟨h0'.le, by rw [hφ1]; exact h1.le⟩
     obtain ⟨t, ht, htz⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hφ_cont hmem
     exact hφ_ne t ht htz
   · intro h0; by_contra h1
-    have h1' : φ 1 < 0 := lt_of_le_of_ne (not_lt.mp h1) (by rw [hφ1]; exact hτ_det u hu)
+    have h1' : φ 1 < 0 := lt_of_le_of_ne (by rw [hφ1]; exact not_lt.mp h1) (by rw [hφ1]; exact hτ_det u hu)
     have hmem : (0 : ℝ) ∈ Set.Icc (φ 1) (φ 0) := ⟨h1'.le, by rw [hφ0]; exact h0.le⟩
     obtain ⟨t, ht, htz⟩ := intermediate_value_Icc' (zero_le_one : (0 : ℝ) ≤ 1) hφ_cont hmem
     exact hφ_ne t ht htz
@@ -2855,8 +2962,13 @@ lemma capRayMap_norm_lt_of_z_le_zero {u : Euc 2}
   let ω₂ : ℝ := -Real.sqrt (1 - s)
   let R : ℝ := beltRayRadius (3 / 2) ω₂
   have hR_pos : 0 < R := by
-    dsimp only [R, beltRayRadius, ω₂]
-    nlinarith [Real.sqrt_nonneg (1 - s), Real.sqrt_nonneg (((47 / 32 : ℝ) * (-Real.sqrt (1 - s))) ^ 2 + ((3 / 2) ^ 2 - (47 / 32) ^ 2))]
+    have hs0 : 0 ≤ s := by dsimp only [s]; positivity
+    have hω : |ω₂| ≤ 1 := by
+      dsimp only [ω₂]
+      rw [abs_neg, abs_of_nonneg (Real.sqrt_nonneg _)]
+      exact (Real.sqrt_le_iff).2 ⟨by norm_num, by linarith⟩
+    exact lt_of_lt_of_le (by norm_num : 0 < (3 / 2 : ℝ) - 47 / 32)
+      (beltRayRadius_bounds (by norm_num : (47 / 32 : ℝ) < 3 / 2) hω).1
   have hR_sq : (47 / 32 : ℝ) ^ 2 + 2 * (47 / 32) * ω₂ * R + R ^ 2 = (3 / 2) ^ 2 := by
     dsimp only [R, beltRayRadius]
     have hrad : 0 ≤ ((47 / 32 : ℝ) * ω₂) ^ 2 + ((3 / 2) ^ 2 - (47 / 32) ^ 2) := by
@@ -2871,7 +2983,7 @@ lemma capRayMap_norm_lt_of_z_le_zero {u : Euc 2}
     rwa [mul_pow, Real.sq_sqrt h1s.le] at h2
   have hR_le : R ^ 2 * s ≤ (3 / 2 : ℝ) ^ 2 := by
     have hcap_s := capRayMap_mem_sphere hu
-    change ‖capRayMap u‖ = 1 at hcap_s
+    rw [mem_sphere_zero_iff_norm] at hcap_s
     have hsq : capRayMap u 0 ^ 2 + capRayMap u 1 ^ 2 + capRayMap u 2 ^ 2 = 1 := by
       have := congrArg (fun t : ℝ => t ^ 2) hcap_s
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] at this
@@ -2879,7 +2991,12 @@ lemma capRayMap_norm_lt_of_z_le_zero {u : Euc 2}
     have h01 : capRayMap u 0 ^ 2 + capRayMap u 1 ^ 2 = (4 / 9 : ℝ) * R ^ 2 * s := by
       dsimp only [capRayMap, s, R, ω₂]; simp; ring
     nlinarith [sq_nonneg (capRayMap u 2)]
-  have hs_lt : s < 9 / 16 := by nlinarith [sq_pos_of_pos hR_pos]
+  have hs_lt : s < 9 / 16 := by
+    by_contra hs
+    push Not at hs
+    have h := mul_nonneg (sub_nonneg.mpr hRω_sq) (show 0 ≤ s by linarith)
+    have h' := mul_nonneg (sub_nonneg.mpr hR_le) h1s.le
+    nlinarith
   dsimp only [s] at hs_lt; nlinarith
 
 /-- For every `u ∈ Metric.ball 0 (3 / 256)`, `capRayMap u 2 < 1 / 2`! -/
@@ -2946,8 +3063,8 @@ lemma capRayMap_coord_smooth_and_bijective :
     · exact contDiffAt_const.mul (contDiffAt_const.add (hR_cd.mul hω₂_cd))
   have hσ_cd : ContDiffOn ℝ ∞ σ (Metric.ball 0 (3 / 256)) := fun u hu => by
     have hinv_cd : ContDiffAt ℝ ∞ (sphereLocalInv4D sp) (capRayMap u) :=
-      contDiffAt_sphereLocalInv4D_of_mem (θ := sp) (x := capRayMap u) (by
-        rw [if_neg (by rw [hsp2]; norm_num)]; exact capRayMap_z_lt_half hu)
+      contDiffAt_neckSlideSphereLocalInv4D (θ₀ := sp) (w := capRayMap u) (by
+        rw [ite_eq_right (by rw [hsp2]; norm_num)]; linarith [capRayMap_z_lt_half hu])
     exact (hinv_cd.comp u (hcap_cd.contDiffAt (Metric.isOpen_ball.mem_nhds hu))).contDiffWithinAt
   refine ⟨hσ_cd, fun u hu => ?_⟩
   -- Use `Φ_exp ∘ Φ_dent` (a global `C^∞` diffeomorphism!) to see `fderiv ℝ (P ∘ σ) u` is injective!
@@ -2990,9 +3107,7 @@ lemma capRayMap_coord_smooth_and_bijective :
     rw [h1, h2]
     exact ((Φ_exp.bijective_fderiv_one _).1.comp (Φ_dent.bijective_fderiv_one _).1).comp hι2_inj
   have hP_cd : ContDiff ℝ ∞ P := by
-    have hparam : ContDiff ℝ ∞ (sphereLocalParam4D sp) := by
-      unfold sphereLocalParam4D; rw [if_neg (by rw [hsp2]; norm_num)]
-      exact contDiff_sphereS2HemisphereMinus.comp reflectX1Euc2_a5d.contDiff
+    have hparam : ContDiff ℝ ∞ (sphereLocalParam4D sp) := contDiff_sphereLocalParam4D sp
     exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.contDiff.comp
       (contDiff_pi.mpr fun i => by
         fin_cases i
@@ -3010,14 +3125,16 @@ lemma capRayMap_coord_smooth_and_bijective :
     have hv_7 : v 0 ^ 2 + v 1 ^ 2 ≤ (7 / 512 : ℝ) ^ 2 := by nlinarith
     have hparam : sphereLocalParam4D sp (σ v) = capRayMap v :=
       sphereLocalParam4D_sphereLocalInv4D sp (capRayMap_mem_sphere hv_7)
-        (by rw [if_neg (by rw [hsp2]; norm_num)]; exact capRayMap_z_lt_half hv)
+        (by rw [ite_eq_right (by rw [hsp2]; norm_num)]; linarith [capRayMap_z_lt_half hv])
     let s : ℝ := (64 * v 0) ^ 2 + (64 * v 1) ^ 2
     have h1s : 0 ≤ 1 - s := by dsimp only [s]; nlinarith
     let ω : Euc 3 := WithLp.toLp 2 ![64 * v 0, 64 * v 1, -Real.sqrt (1 - s)]
     have hω : ‖ω‖ = 1 := by
       have hsq : ‖ω‖ ^ 2 = 1 := by
         rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-        simp [ω, Real.norm_eq_abs, sq_abs, Real.sq_sqrt h1s, s]; ring
+        simp only [ω, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          Matrix.head_cons, Matrix.tail_cons, Real.norm_eq_abs, sq_abs, neg_sq, Real.sq_sqrt h1s]
+        dsimp only [s]; ring
       nlinarith [norm_nonneg ω]
     have hdent_v : dentProfile (v 0) (v 1) = 47 / 32 + (1 / 64 : ℝ) * (-Real.sqrt (1 - s)) := by
       rw [dentProfile_on_cap hv_7]
@@ -3025,12 +3142,12 @@ lemma capRayMap_coord_smooth_and_bijective :
         dsimp only [s]; ring
       rw [hsub, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]; ring
     have hdent_pt : Φ_dent.toAmbient.homeo 1 (ι2 v) =
-        WithLp.toLp 2 ![(WithLp.toLp 2 ![0, 0, 47 / 32] + (1 / 64 : ℝ) • ω) 0,
-                        (WithLp.toLp 2 ![0, 0, 47 / 32] + (1 / 64 : ℝ) • ω) 1,
-                        (WithLp.toLp 2 ![0, 0, 47 / 32] + (1 / 64 : ℝ) • ω) 2, 0] := by
+        WithLp.toLp 2 ![((WithLp.toLp 2 ![0, 0, 47 / 32] : Euc 3) + (1 / 64 : ℝ) • ω) 0,
+                        ((WithLp.toLp 2 ![0, 0, 47 / 32] : Euc 3) + (1 / 64 : ℝ) • ω) 1,
+                        ((WithLp.toLp 2 ![0, 0, 47 / 32] : Euc 3) + (1 / 64 : ℝ) • ω) 2, 0] := by
       change Φ_dent.toAmbient.homeo 1 (WithLp.toLp 2 ![v 0, v 1, 13 / 8, 0]) = _
       rw [hdent_flat (v 0) (v 1), hdent_v]
-      ext i; fin_cases i <;> simp [ω, PiLp.add_apply, PiLp.smul_apply] <;> ring
+      ext i; fin_cases i <;> simp [ω]
     change Φ_exp.toAmbient.homeo 1 (Φ_dent.toAmbient.homeo 1 (ι2 v)) = P (σ v)
     rw [hdent_pt, hexp_sph ω hω 0 (by simp; positivity)]
     dsimp only [P]; rw [hparam]
@@ -3062,22 +3179,22 @@ def liftIsotopyToPeeledSlice
   let U_bot : Set M_mid := (⋃ k ∈ S_activeᶜ, H.hi.C k)ᶜ
   have hUbot_open : IsOpen U_bot := by
     have hlf : LocallyFinite (fun k : κ => if k ∉ S_active then H.hi.C k else ∅) :=
-      H.hi.locallyFinite_C.subset fun k => by split_ifs <;> [exact Subset.rfl; exact empty_subset _]
+      H.hi.locallyFinite_C.subset fun k => by split_ifs <;> first | exact Subset.rfl | exact empty_subset _
     have hcl : IsClosed (⋃ k ∈ S_activeᶜ, H.hi.C k) := by
       have heq : (⋃ k ∈ S_activeᶜ, H.hi.C k) = ⋃ k, if k ∉ S_active then H.hi.C k else ∅ := by
         ext m; simp
       rw [heq]
-      exact hlf.isClosed_iUnion fun k => by split_ifs <;> [exact H.hi.isClosed_C k; exact isClosed_empty]
+      exact hlf.isClosed_iUnion fun k => by split_ifs <;> first | exact H.hi.isClosed_C k | exact isClosed_empty
     exact hcl.isOpen_compl
   let V_X : Set X := {x : X | x.1 ∉ ⋃ k ∈ S_activeᶜ, H.hi.H3 k}
   have hVX_open : IsOpen V_X := by
     have hlf : LocallyFinite (fun k : κ => if k ∉ S_active then H.hi.H3 k else ∅) :=
-      H.hi.locallyFinite_H3.subset fun k => by split_ifs <;> [exact Subset.rfl; exact empty_subset _]
+      H.hi.locallyFinite_H3.subset fun k => by split_ifs <;> first | exact Subset.rfl | exact empty_subset _
     have hcl : IsClosed (⋃ k ∈ S_activeᶜ, H.hi.H3 k) := by
       have heq : (⋃ k ∈ S_activeᶜ, H.hi.H3 k) = ⋃ k, if k ∉ S_active then H.hi.H3 k else ∅ := by
         ext w; simp
       rw [heq]
-      exact hlf.isClosed_iUnion fun k => by split_ifs <;> [exact H.hi.isClosed_H3 k; exact isClosed_empty]
+      exact hlf.isClosed_iUnion fun k => by split_ifs <;> first | exact H.hi.isClosed_H3 k | exact isClosed_empty
     exact (hcl.preimage continuous_subtype_val).isOpen_compl
   have hKG_sub : K_G ⊆ U_bot := Set.disjoint_left.mp hKG_disj
   have hG_pres : ∀ t (m : M_mid), m ∈ U_bot → G.homeo t m ∈ U_bot := fun t m hm hbad => by
@@ -3104,12 +3221,14 @@ def liftIsotopyToPeeledSlice
   let eBot := botEmbPeeledDomHomeo H S_active
   have hVX_dom : ∀ (x : X), x ∈ V_X →
       x ∈ (Subtype.val ⁻¹' ((fun m₁ => (H.hi.collarHiHomeo.symm (m₁, 0)).1) ''
-        ⋃ b : S_activeᶜ, H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ := fun x hx hmem => by
+        ⋃ b : ↥(S_activeᶜ : Set κ), H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ := fun x hx hmem => by
     rcases hmem with ⟨m₁, hU, hmEq⟩
     rcases mem_iUnion.mp hU with ⟨⟨k, hk⟩, q, _, rfl⟩
-    exact hx (mem_iUnion₂.mpr ⟨k, hk, hmEq ▸ (H.hiBelt3_collar k q ▸ ((H.hi.h3Chart k).symm ⟨q.1, q.2.1⟩).2)⟩)
+    exact hx (mem_iUnion₂.mpr ⟨k, hk, by
+      rw [← hmEq]; change (H.hi.collarHiHomeo.symm (H.hiBelt3 k q, 0)).1 ∈ H.hi.H3 k
+      rw [H.hiBelt3_collar]; exact ((H.hi.h3Chart k).symm _).2⟩)
   have hUbot_dom : ∀ m ∈ U_bot,
-      m ∈ (⋃ b : S_activeᶜ, (fun q => (H.hi.attach3 b.1 q).1) '' {q | q.1 ∉ ModelBelt3})ᶜ :=
+      m ∈ (⋃ b : ↥(S_activeᶜ : Set κ), (fun q => (H.hi.attach3 b.1 q).1) '' {q | q.1 ∉ ModelBelt3})ᶜ :=
     fun m hm hmem => by
       rcases mem_iUnion.mp hmem with ⟨⟨k, hk⟩, q, _, hqEq⟩
       exact hm (mem_iUnion₂.mpr ⟨k, hk, hqEq ▸ (H.hi.attach3 k q).2⟩)
@@ -3132,8 +3251,9 @@ def liftIsotopyToPeeledSlice
         apply Subtype.ext
         have h1 : (⟨⟨H.hi.botEmb m.1, hbot_mem_X m.1 m.2⟩, hVX_dom _ (hbot_mem_VX m.1 m.2)⟩ :
             ((Subtype.val ⁻¹' ((fun m₁ => (H.hi.collarHiHomeo.symm (m₁, 0)).1) ''
-              ⋃ b : S_activeᶜ, H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ : Set X)) =
+              ⋃ b : ↥(S_activeᶜ : Set κ), H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ : Set X)) =
             eBot ⟨m.1, hUbot_dom m.1 m.2⟩ := Subtype.ext (Subtype.ext rfl)
+        dsimp only
         rw [h1, eBot.symm_apply_apply]
       right_inv := fun x => by
         apply Subtype.ext; apply Subtype.ext
@@ -3189,10 +3309,12 @@ def liftIsotopyToPeeledSlice
             (eUV.symm.continuous.comp continuous_snd)))).subtype_mk _))
       have hopen : IsOpen ((Set.univ : Set unitInterval) ×ˢ V_X) := isOpen_univ.prod hVX_open
       have hca : ContinuousOn fwd ((Set.univ : Set unitInterval) ×ˢ V_X) := by
-        rw [continuousOn_iff_continuous_restrict]
-        have heq : ((Set.univ : Set unitInterval) ×ˢ V_X).restrict fwd =
+        rw [continuousOn_iff_continuous_domRestrict]
+        have heq : ((Set.univ : Set unitInterval) ×ˢ V_X).domRestrict fwd =
             fV ∘ fun p : ↥((Set.univ : Set unitInterval) ×ˢ V_X) => (p.1.1, ⟨p.1.2, p.2.2⟩) := by
-          ext ⟨⟨t', x'⟩, _, hx'⟩; dsimp only [Function.comp, Set.restrict_apply, fwd, fV]; rw [dite_eq_left hx']
+          funext q
+          dsimp only [Function.comp, Set.domRestrict, fwd, fV]
+          rw [dite_eq_left q.2.2]
         rw [heq]
         exact hfV_cont.comp ((continuous_fst.comp continuous_subtype_val).prodMk
           ((continuous_snd.comp continuous_subtype_val).subtype_mk _))
@@ -3215,10 +3337,12 @@ def liftIsotopyToPeeledSlice
             (eUV.symm.continuous.comp continuous_snd)))).subtype_mk _))
       have hopen : IsOpen ((Set.univ : Set unitInterval) ×ˢ V_X) := isOpen_univ.prod hVX_open
       have hca : ContinuousOn bwd ((Set.univ : Set unitInterval) ×ˢ V_X) := by
-        rw [continuousOn_iff_continuous_restrict]
-        have heq : ((Set.univ : Set unitInterval) ×ˢ V_X).restrict bwd =
+        rw [continuousOn_iff_continuous_domRestrict]
+        have heq : ((Set.univ : Set unitInterval) ×ˢ V_X).domRestrict bwd =
             fV ∘ fun p : ↥((Set.univ : Set unitInterval) ×ˢ V_X) => (p.1.1, ⟨p.1.2, p.2.2⟩) := by
-          ext ⟨⟨t', x'⟩, _, hx'⟩; dsimp only [Function.comp, Set.restrict_apply, bwd, fV]; rw [dite_eq_left hx']
+          funext q
+          dsimp only [Function.comp, Set.domRestrict, bwd, fV]
+          rw [dite_eq_left q.2.2]
         rw [heq]
         exact hfV_cont.comp ((continuous_fst.comp continuous_subtype_val).prodMk
           ((continuous_snd.comp continuous_subtype_val).subtype_mk _))
@@ -3230,42 +3354,64 @@ def liftIsotopyToPeeledSlice
         filter_upwards [(isOpen_univ.prod hKX_cl.isOpen_compl).mem_nhds ⟨trivial, hxK⟩] with p hp
         exact hbwd_out p.1 p.2 hp.2
       exact continuous_snd.continuousAt.congr_of_eventuallyEq hev
+  let gU : unitInterval → U_bot ≃ₜ U_bot := fun t =>
+    { toFun := fun x => ⟨G.homeo t x.1, hG_pres t _ x.2⟩
+      invFun := fun x => ⟨(G.homeo t).symm x.1, hGinv_pres t _ x.2⟩
+      left_inv := fun x => Subtype.ext ((G.homeo t).symm_apply_apply x.1)
+      right_inv := fun x => Subtype.ext ((G.homeo t).apply_symm_apply x.1)
+      continuous_toFun := ((G.homeo t).continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_invFun := ((G.homeo t).symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+  let gV : unitInterval → V_X ≃ₜ V_X := fun t => (eUV.symm.trans (gU t)).trans eUV
+  have hfV : ∀ t (x : V_X), fwd (t, x.1) = (gV t x).1 := fun t x => by
+    dsimp only [fwd]
+    rw [dite_eq_left x.2]
+    rfl
+  have hbV : ∀ t (x : V_X), bwd (t, x.1) = ((gV t).symm x).1 := fun t x => by
+    dsimp only [bwd]
+    rw [dite_eq_left x.2]
+    rfl
+  have hleft : ∀ t x, bwd (t, fwd (t, x)) = x := fun t x => by
+    by_cases hx : x ∈ V_X
+    · let v : V_X := ⟨x, hx⟩
+      change bwd (t, fwd (t, v.1)) = v.1
+      rw [hfV t v, hbV t (gV t v), (gV t).symm_apply_apply]
+    · have hf : fwd (t, x) = x := by dsimp only [fwd]; rw [dite_eq_right hx]
+      have hb : bwd (t, x) = x := by dsimp only [bwd]; rw [dite_eq_right hx]
+      rw [hf, hb]
+  have hright : ∀ t x, fwd (t, bwd (t, x)) = x := fun t x => by
+    by_cases hx : x ∈ V_X
+    · let v : V_X := ⟨x, hx⟩
+      change fwd (t, bwd (t, v.1)) = v.1
+      rw [hbV t v, hfV t ((gV t).symm v), (gV t).apply_symm_apply]
+    · have hf : fwd (t, x) = x := by dsimp only [fwd]; rw [dite_eq_right hx]
+      have hb : bwd (t, x) = x := by dsimp only [bwd]; rw [dite_eq_right hx]
+      rw [hb, hf]
+  have hzero : ∀ x, fwd (0, x) = x := fun x => by
+    by_cases hx : x ∈ V_X
+    · let v : V_X := ⟨x, hx⟩
+      change fwd (0, v.1) = v.1
+      rw [hfV]
+      have h0 : gU 0 (eUV.symm v) = eUV.symm v := by
+        apply Subtype.ext
+        change G.homeo 0 (eUV.symm v).1 = (eUV.symm v).1
+        rw [G.homeo_zero]; rfl
+      change (eUV (gU 0 (eUV.symm v))).1 = v.1
+      rw [h0, eUV.apply_symm_apply]
+    · dsimp only [fwd]; rw [dite_eq_right hx]
   exact
-    { fwd := fwd
-      bwd := bwd
+    { homeo := fun t =>
+        { toFun := fun x => fwd (t, x)
+          invFun := fun x => bwd (t, x)
+          left_inv := hleft t
+          right_inv := hright t
+          continuous_toFun := hfwd_cont.comp (continuous_const.prodMk continuous_id)
+          continuous_invFun := hbwd_cont.comp (continuous_const.prodMk continuous_id) }
+      homeo_zero := Homeomorph.ext hzero
       continuous_fwd := hfwd_cont
-      continuous_bwd := hbwd_cont
-      left_inv := fun t x => by
-        dsimp only [fwd, bwd]; split_ifs with hxV h1
-        · have heq : (⟨(eUV ⟨G.homeo t (eUV.symm ⟨x, hxV⟩).1, _⟩).1, h1⟩ : V_X) =
-              eUV ⟨G.homeo t (eUV.symm ⟨x, hxV⟩).1, hG_pres t _ (eUV.symm ⟨x, hxV⟩).2⟩ := Subtype.ext rfl
-          rw [heq, eUV.symm_apply_apply]
-          have h2 : (⟨(G.homeo t).symm (G.homeo t (eUV.symm ⟨x, hxV⟩).1),
-              hGinv_pres t _ (hG_pres t _ (eUV.symm ⟨x, hxV⟩).2)⟩ : U_bot) = eUV.symm ⟨x, hxV⟩ :=
-            Subtype.ext ((G.homeo t).symm_apply_apply _)
-          rw [h2, eUV.apply_symm_apply]
-        · exact False.elim (h1 (eUV ⟨G.homeo t (eUV.symm ⟨x, hxV⟩).1, hG_pres t _ (eUV.symm ⟨x, hxV⟩).2⟩).2)
-        · exact False.elim (hxV h1)
-        · rfl
-      right_inv := fun t x => by
-        dsimp only [fwd, bwd]; split_ifs with hxV h1
-        · have heq : (⟨(eUV ⟨(G.homeo t).symm (eUV.symm ⟨x, hxV⟩).1, _⟩).1, h1⟩ : V_X) =
-              eUV ⟨(G.homeo t).symm (eUV.symm ⟨x, hxV⟩).1, hGinv_pres t _ (eUV.symm ⟨x, hxV⟩).2⟩ := Subtype.ext rfl
-          rw [heq, eUV.symm_apply_apply]
-          have h2 : (⟨G.homeo t ((G.homeo t).symm (eUV.symm ⟨x, hxV⟩).1),
-              hG_pres t _ (hGinv_pres t _ (eUV.symm ⟨x, hxV⟩).2)⟩ : U_bot) = eUV.symm ⟨x, hxV⟩ :=
-            Subtype.ext ((G.homeo t).apply_symm_apply _)
-          rw [h2, eUV.apply_symm_apply]
-        · exact False.elim (h1 (eUV ⟨(G.homeo t).symm (eUV.symm ⟨x, hxV⟩).1, hGinv_pres t _ (eUV.symm ⟨x, hxV⟩).2⟩).2)
-        · exact False.elim (hxV h1)
-        · rfl
-      at_zero := fun x => by
-        dsimp only [fwd]; split_ifs with hxV
-        · have h0 : (⟨G.homeo 0 (eUV.symm ⟨x, hxV⟩).1, hG_pres 0 _ (eUV.symm ⟨x, hxV⟩).2⟩ : U_bot) =
-              eUV.symm ⟨x, hxV⟩ := Subtype.ext (G.at_zero _)
-          rw [h0, eUV.apply_symm_apply]
-        · rfl }
+      continuous_bwd := hbwd_cont }
 
+
+set_option maxHeartbeats 1500000 in
 lemma liftIsotopyToPeeledSlice_apply_bot
     {W_hi M_mid M₁ κ : Type*}
     [TopologicalSpace W_hi] [T2Space W_hi]
@@ -3286,23 +3432,27 @@ lemma liftIsotopyToPeeledSlice_apply_bot
       (congrArg Subtype.val ((H.hi.h3Chart k).symm_apply_apply ⟨H.hi.botEmb m, hH3⟩)).symm
     obtain ⟨_, hmEq⟩ := H.hi_inter_bot_H3 k m _ hEq
     exact hmU (mem_iUnion₂.mpr ⟨k, hk, hmEq ▸ (H.hi.attach3 k _).2⟩)
-  unfold liftIsotopyToPeeledSlice GlobalIsotopy.homeo
-  dsimp only
-  rw [dite_eq_left hnotH3]
+  unfold liftIsotopyToPeeledSlice
+  simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
+  rw [dite_eq_left (show (⟨H.hi.botEmb m, hmX⟩ : UpperHalfPeeledSlice H S_active) ∈
+    {x : UpperHalfPeeledSlice H S_active | x.1 ∉ ⋃ k ∈ S_activeᶜ, H.hi.H3 k} from hnotH3)]
   have hsym : ((botEmbPeeledDomHomeo H S_active).symm ⟨⟨H.hi.botEmb m, hmX⟩, by
       intro hmem; rcases hmem with ⟨m₁, hU, hmEq⟩
       rcases mem_iUnion.mp hU with ⟨⟨k, hk⟩, q, _, rfl⟩
-      exact hnotH3 (mem_iUnion₂.mpr ⟨k, hk, hmEq ▸ (H.hiBelt3_collar k q ▸ ((H.hi.h3Chart k).symm ⟨q.1, q.2.1⟩).2)⟩)⟩).1 = m := by
+      exact hnotH3 (mem_iUnion₂.mpr ⟨k, hk, by
+        change (H.hi.collarHiHomeo.symm (H.hiBelt3 k q, 0)).1 = H.hi.botEmb m at hmEq
+        rw [← hmEq, H.hiBelt3_collar]; exact ((H.hi.h3Chart k).symm _).2⟩)⟩).1 = m := by
     have h1 : (⟨⟨H.hi.botEmb m, hmX⟩, _⟩ :
         ((Subtype.val ⁻¹' ((fun m₁ => (H.hi.collarHiHomeo.symm (m₁, 0)).1) ''
-          ⋃ b : S_activeᶜ, H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ : Set (UpperHalfPeeledSlice H S_active))) =
+          ⋃ b : ↥(S_activeᶜ : Set κ), H.hiBelt3 b.1 '' {q | q.1 ∉ ModelAttach3}))ᶜ : Set (UpperHalfPeeledSlice H S_active))) =
         botEmbPeeledDomHomeo H S_active ⟨m, fun hmem => by
           rcases mem_iUnion.mp hmem with ⟨⟨k, hk⟩, q, _, hqEq⟩
           exact hmU (mem_iUnion₂.mpr ⟨k, hk, hqEq ▸ (H.hi.attach3 k q).2⟩)⟩ := Subtype.ext (Subtype.ext rfl)
     rw [h1, (botEmbPeeledDomHomeo H S_active).symm_apply_apply]
   change H.hi.botEmb (G.homeo t _) = H.hi.botEmb (G.homeo t m)
-  rw [hsym]
+  exact congrArg (fun z : M_mid => H.hi.botEmb (G.homeo t z)) hsym
 
+set_option maxHeartbeats 1500000 in
 lemma liftIsotopyToPeeledSlice_apply_outside
     {W_hi M_mid M₁ κ : Type*}
     [TopologicalSpace W_hi] [T2Space W_hi]
@@ -3315,8 +3465,9 @@ lemma liftIsotopyToPeeledSlice_apply_outside
     (t : unitInterval) (x : UpperHalfPeeledSlice H S_active) (hx : x.1 ∉ H.hi.botEmb '' K_G) :
     (liftIsotopyToPeeledSlice H S_active G K_G hKG_cpt hKG_fix hKG_disj).homeo t x = x := by
   classical
-  unfold liftIsotopyToPeeledSlice GlobalIsotopy.homeo
-  dsimp only; split_ifs with hV
+  unfold liftIsotopyToPeeledSlice
+  simp only [Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk]
+  split_ifs with hV
   · set m := ((botEmbPeeledDomHomeo H S_active).symm ⟨x, _⟩).1
     have hbm : H.hi.botEmb m = x.1 :=
       congrArg (fun z => z.1.1) ((botEmbPeeledDomHomeo H S_active).apply_symm_apply ⟨x, _⟩)
@@ -3325,6 +3476,7 @@ lemma liftIsotopyToPeeledSlice_apply_outside
     rw [hKG_fix t m hm_notK, hbm]
   · rfl
 
+set_option maxHeartbeats 1500000 in
 /-- **Pushforward of a Regular `AnnularCInfFramedSphere` by a Local `C^∞` Diffeomorphism `F` on Open `W`**:
 Given `A` with `A.framing '' (S² × closedBall 0 (2 * ρ)) ⊆ W` (`0 < ρ ≤ 1/2`) and `F : M → M` that is
 `ContMDiffOn ∞`, injective, and a local diffeomorphism on open `W`, builds a new regular
@@ -3339,8 +3491,8 @@ def pushForwardAnnularSphere4D
     (hF_imm : ∀ p ∈ W,
       Function.Bijective (fderiv ℝ (chartAt Euc4 (F p) ∘ F ∘ (chartAt Euc4 p).symm) (chartAt Euc4 p p)))
     {ρ : ℝ} (hρ_pos : 0 < ρ) (hρ_le : 2 * ρ ≤ 1)
-    (hA_W : ∀ (θ : SphereS2) (v : Euc 2), ‖v‖ ≤ 2 * ρ →
-      A.framing (θ, ⟨v, mem_closedBall_zero_iff.mpr (by linarith)⟩) ∈ W) :
+    (hA_W : ∀ (θ : SphereS2) (v : Euc 2) (hv : ‖v‖ ≤ 2 * ρ),
+      A.framing (θ, ⟨v, mem_closedBall_zero_iff.mpr (hv.trans hρ_le)⟩) ∈ W) :
     { A' : AnnularCInfFramedSphere M ∅ //
       (∀ (θ : SphereS2) (v : ClosedD2),
         A'.framing (θ, v) = F (A.framing (θ, ⟨ρ • v.1, mem_closedBall_zero_iff.mpr (by
@@ -3348,28 +3500,30 @@ def pushForwardAnnularSphere4D
           nlinarith [mem_closedBall_zero_iff.mp v.2])⟩))) ∧
       Function.Injective A'.framing ∧
       A'.IsRegular } := by
-  -- Smooth radial clamp `clampV v := (ρ * (1 - bumpSmooth ((‖v‖² - 1) / 3))) • v`:
+  -- Smooth radial clamp `clampV v := (ρ * (1 - Real.smoothTransition ((‖v‖² - 1) / 3))) • v`:
   -- equals `ρ • v` on `‖v‖ ≤ 1` and ALWAYS has `‖clampV v‖ ≤ 2 * ρ`!
-  let χV : Euc 2 → ℝ := fun v => 1 - bumpSmooth ((‖v‖ ^ 2 - 1) / 3)
+  let χV : Euc 2 → ℝ := fun v => 1 - Real.smoothTransition ((‖v‖ ^ 2 - 1) / 3)
   have hχV_cd : ContDiff ℝ ∞ χV :=
-    contDiff_const.sub (contDiff_bumpSmooth.comp (((contDiff_norm_sq ℝ).sub contDiff_const).div_const 3))
+    contDiff_const.sub (Real.smoothTransition.contDiff.comp (((contDiff_norm_sq ℝ).sub contDiff_const).div_const 3))
   let clampV : Euc 2 → Euc 2 := fun v => (ρ * χV v) • v
   have hclampV_cd : ContDiff ℝ ∞ clampV :=
     (contDiff_const.mul hχV_cd).smul contDiff_id
   have hclampV_le : ∀ v : Euc 2, ‖clampV v‖ ≤ 2 * ρ := fun v => by
     dsimp only [clampV, χV]
     by_cases hv : ‖v‖ ≤ 2
-    · have h0 := bumpSmooth_nonneg ((‖v‖ ^ 2 - 1) / 3)
-      have h1 := bumpSmooth_le_one ((‖v‖ ^ 2 - 1) / 3)
+    · have h0 := Real.smoothTransition.nonneg ((‖v‖ ^ 2 - 1) / 3)
+      have h1 := Real.smoothTransition.le_one ((‖v‖ ^ 2 - 1) / 3)
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hρ_pos.le (by linarith))]
-      nlinarith [norm_nonneg v]
+      have hle : ρ * (1 - Real.smoothTransition ((‖v‖ ^ 2 - 1) / 3)) ≤ ρ :=
+        mul_le_of_le_one_right hρ_pos.le (by linarith)
+      exact (mul_le_mul_of_nonneg_right hle (norm_nonneg v)).trans (by nlinarith)
     · push Not at hv
       have hge1 : 1 ≤ (‖v‖ ^ 2 - 1) / 3 := by nlinarith
-      rw [bumpSmooth_eq_one hge1, sub_self, mul_zero, zero_smul, norm_zero]; positivity
+      rw [Real.smoothTransition.one_of_one_le hge1, sub_self, mul_zero, zero_smul, norm_zero]; positivity
   have hclampV_eq : ∀ v : Euc 2, ‖v‖ ≤ 1 → clampV v = ρ • v := fun v hv => by
     dsimp only [clampV, χV]
     have hle0 : (‖v‖ ^ 2 - 1) / 3 ≤ 0 := by nlinarith [norm_nonneg v]
-    rw [bumpSmooth_eq_zero hle0, sub_zero, mul_one]
+    rw [Real.smoothTransition.zero_of_nonpos hle0, sub_zero, mul_one]
   let extM : Euc 3 × Euc 2 → M := fun p => F (A.extMap (‖p.1‖⁻¹ • p.1, clampV p.2))
   have hext_in_W : ∀ p ∈ annularSphereDomain, A.extMap (‖p.1‖⁻¹ • p.1, clampV p.2) ∈ W := fun p hp => by
     have hp1 : 0 < ‖p.1‖ := norm_pos_iff.mpr hp.1
@@ -3391,6 +3545,7 @@ def pushForwardAnnularSphere4D
       intro h0
       have h1 : ‖‖p.1‖⁻¹ • p.1‖ = 1 := by
         rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hp1, inv_mul_cancel₀ hp1.ne']
+      change ‖p.1‖⁻¹ • p.1 = 0 at h0
       rw [h0, norm_zero] at h1; exact zero_ne_one h1
     have hA_at : ContMDiffAt (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞
         (fun q : Euc 3 × Euc 2 => A.extMap (‖q.1‖⁻¹ • q.1, clampV q.2)) p :=
@@ -3403,8 +3558,10 @@ def pushForwardAnnularSphere4D
       nlinarith [mem_closedBall_zero_iff.mp p.2.2])⟩))
   have hfr_cont : Continuous frFun := by
     refine hF_sm.continuousOn.comp_continuous ?_ fun p => ?_
-    · exact A.framing.continuous.comp (continuous_fst.prodMk
-        ((continuous_const.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _))
+    · have h : Continuous (fun p : SphereS2 × ClosedD2 => p.2.1) :=
+        continuous_subtype_val.comp continuous_snd
+      exact A.framing.continuous.comp (continuous_fst.prodMk
+        (((continuous_const (y := ρ)).smul h).subtype_mk _))
     · exact hA_W p.1 (ρ • p.2.1) (by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos hρ_pos]
         nlinarith [mem_closedBall_zero_iff.mp p.2.2])
@@ -3415,17 +3572,22 @@ def pushForwardAnnularSphere4D
       hEq
     have h2 := hA_inj h1
     have hv : ρ • p₁.2.1 = ρ • p₂.2.1 := congrArg (fun z : SphereS2 × ClosedD2 => z.2.1) h2
-    exact Prod.ext (congrArg Prod.fst h2) (Subtype.ext (smul_right_injective (Euc 2) hρ_pos.ne' hv))
+    have hfst := congrArg (fun q : SphereS2 × ClosedD2 => q.1) h2
+    exact Prod.ext hfst (Subtype.ext (smul_right_injective (Euc 2) hρ_pos.ne' hv))
   let A' : AnnularCInfFramedSphere M ∅ :=
     { framing := ⟨frFun, hfr_cont⟩
       disjoint_K := Set.disjoint_empty _
+      locally_injective := fun _ => ⟨Set.univ, Filter.univ_mem, hfr_inj.injOn⟩
       extMap := extM
       contMDiffOn_extMap := hext_sm
       extMap_eq := fun θ v => by
         dsimp only [extM, frFun]
         have hθ1 : ‖θ.1‖ = 1 := mem_sphere_zero_iff_norm.mp θ.2
         rw [hθ1, inv_one, one_smul, hclampV_eq v.1 (mem_closedBall_zero_iff.mp v.2)]
-        exact congrArg F (A.extMap_eq θ _) }
+        let w : ClosedD2 := ⟨ρ • v.1, by
+          rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hρ_pos]
+          nlinarith [mem_closedBall_zero_iff.mp v.2]⟩
+        exact congrArg F (A.extMap_eq θ w) }
   have hA'_reg : A'.IsRegular := fun θ => by
     let p₀ : M := A.core θ
     have hp₀_W : p₀ ∈ W := hA_W θ 0 (by rw [norm_zero]; positivity)
@@ -3437,22 +3599,24 @@ def pushForwardAnnularSphere4D
     have hsc_bij : Function.Bijective sc := by
       have hinj : Function.Injective sc := fun a b hEq => by
         have h1 := euc4ProdCLEStep2.symm.injective hEq
-        have hfst : (euc4ToEuc2Prod a).1 = (euc4ToEuc2Prod b).1 := congrArg Prod.fst h1
-        have hsnd : ρ • (euc4ToEuc2Prod a).2 = ρ • (euc4ToEuc2Prod b).2 := congrArg Prod.snd h1
+        change ((euc4ToEuc2Prod a).1, ρ • (euc4ToEuc2Prod a).2) = ((euc4ToEuc2Prod b).1, ρ • (euc4ToEuc2Prod b).2) at h1
+        have hfst := congrArg (fun q : Euc 2 × Euc 2 => q.1) h1
+        have hsnd := congrArg (fun q : Euc 2 × Euc 2 => q.2) h1
         exact euc4ProdCLEStep2.injective (Prod.ext hfst (smul_right_injective (Euc 2) hρ_pos.ne' hsnd))
       exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
     let Φ_A : Euc4 → M := annularLocalFramedMap4D A θ
     let Φ_A' : Euc4 → M := annularLocalFramedMap4D A' θ
     have hΦA_pt : Φ_A z₀ = p₀ := by
       change A.extMap (sphereLocalParam4D θ (euc4ToEuc2Prod z₀).1, (euc4ToEuc2Prod z₀).2) = A.core θ
-      simp [z₀, euc4ToEuc2Prod_euc2ProdToEuc4, sphereLocalParam4D_coord, A.extMap_eq]
+      dsimp only [z₀]; rw [euc4ToEuc2Prod_euc2ProdToEuc4, sphereLocalParam4D_apply_coord]
+      exact A.extMap_eq θ ⟨0, mem_closedBall_self zero_le_one⟩
     have hΦA'_eq : (chartAt Euc4 (A'.core θ) ∘ Φ_A') =ᶠ[𝓝 z₀]
         (chartAt Euc4 (F p₀) ∘ F ∘ (chartAt Euc4 p₀).symm) ∘ (chartAt Euc4 p₀ ∘ Φ_A) ∘ sc := by
       have hsc_z0 : sc z₀ = z₀ := by
         dsimp only [sc, z₀]; simp [euc4ToEuc2Prod_euc2ProdToEuc4, euc4ProdCLEStep2]
       have hsrc : ∀ᶠ z in 𝓝 z₀, Φ_A (sc z) ∈ (chartAt Euc4 p₀).source :=
-        (((contMDiffAt_annularLocalFramedMap4D A θ).continuousAt.comp sc.continuous.continuousAt).eventually
-          (by rw [hsc_z0, hΦA_pt]; exact (chartAt Euc4 p₀).open_source.mem_nhds (mem_chart_source Euc4 p₀)))
+        ((((contMDiff_annularLocalFramedMap4D A θ).contMDiffAt).continuousAt.comp sc.continuous.continuousAt).eventually
+          (by change _ ∈ 𝓝 (Φ_A (sc z₀)); rw [hsc_z0, hΦA_pt]; exact (chartAt Euc4 p₀).open_source.mem_nhds (mem_chart_source Euc4 p₀)))
       have hsmall : ∀ᶠ z in 𝓝 z₀, ‖(euc4ToEuc2Prod z).2‖ ≤ 1 := by
         have hcont : Continuous (fun z : Euc4 => ‖(euc4ToEuc2Prod z).2‖) :=
           (continuous_snd.comp euc4ProdCLEStep2.continuous).norm
@@ -3461,7 +3625,7 @@ def pushForwardAnnularSphere4D
         exact hz.le
       filter_upwards [hsrc, hsmall] with z hz_src hz_sm
       have hcore_eq : A'.core θ = F p₀ := by
-        change F (A.framing (θ, ⟨ρ • 0, _⟩)) = F (A.framing (θ, 0))
+        change F (A.framing (θ, ⟨ρ • 0, _⟩)) = F (A.framing (θ, ⟨0, mem_closedBall_self zero_le_one⟩))
         congr 2; exact Prod.ext rfl (Subtype.ext (by simp))
       have hnorm_p : ‖sphereLocalParam4D θ (euc4ToEuc2Prod z).1‖ = 1 :=
         mem_sphere_zero_iff_norm.mp (sphereLocalParam4D_mem_sphere θ _)
@@ -3469,6 +3633,10 @@ def pushForwardAnnularSphere4D
       change chartAt Euc4 (A'.core θ) (F (A.extMap (‖sphereLocalParam4D θ (euc4ToEuc2Prod z).1‖⁻¹ •
         sphereLocalParam4D θ (euc4ToEuc2Prod z).1, clampV (euc4ToEuc2Prod z).2))) = _
       rw [hcore_eq, hnorm_p, inv_one, one_smul, hclampV_eq _ hz_sm]
+      have hsc_val : Φ_A (sc z) = A.extMap (sphereLocalParam4D θ (euc4ToEuc2Prod z).1, ρ • (euc4ToEuc2Prod z).2) := by
+        change A.extMap (sphereLocalParam4D θ (euc4ToEuc2Prod (sc z)).1, (euc4ToEuc2Prod (sc z)).2) = _
+        rw [hsc_eq, euc4ToEuc2Prod_euc2ProdToEuc4]
+      rw [← hsc_val]
       change chartAt Euc4 (F p₀) (F (Φ_A (sc z))) =
         chartAt Euc4 (F p₀) (F ((chartAt Euc4 p₀).symm (chartAt Euc4 p₀ (Φ_A (sc z)))))
       rw [(chartAt Euc4 p₀).left_inv hz_src]
@@ -3485,8 +3653,12 @@ def pushForwardAnnularSphere4D
       have h3 : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (F p₀)) (F p₀) :=
         (contMDiffOn_of_mem_maximalAtlas hch2).contMDiffAt
           ((chartAt Euc4 (F p₀)).open_source.mem_nhds (mem_chart_source Euc4 (F p₀)))
-      have hcomp := h3.comp (chartAt Euc4 p₀ p₀) ((by rwa [(chartAt Euc4 p₀).left_inv (mem_chart_source Euc4 p₀)] :
-        ContMDiffAt _ _ ∞ F ((chartAt Euc4 p₀).symm (chartAt Euc4 p₀ p₀))).comp _ h1)
+      have hp := (chartAt Euc4 p₀).left_inv (mem_chart_source Euc4 p₀)
+      have h2' : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ F
+          ((chartAt Euc4 p₀).symm (chartAt Euc4 p₀ p₀)) := by rw [hp]; exact h2
+      have h3' : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (chartAt Euc4 (F p₀))
+          ((F ∘ (chartAt Euc4 p₀).symm) (chartAt Euc4 p₀ p₀)) := by simp only [Function.comp_apply, hp]; exact h3
+      have hcomp := h3'.comp (chartAt Euc4 p₀ p₀) (h2'.comp _ h1)
       exact (contMDiffAt_iff_contDiffAt.mp hcomp).differentiableAt (by simp)
     have hΦA_diff : DifferentiableAt ℝ (chartAt Euc4 p₀ ∘ Φ_A) z₀ :=
       (contDiffAt_chart_annularLocalFramedMap4D A θ).differentiableAt (by simp)
@@ -3494,10 +3666,12 @@ def pushForwardAnnularSphere4D
         (fderiv ℝ (chartAt Euc4 (F p₀) ∘ F ∘ (chartAt Euc4 p₀).symm) (chartAt Euc4 p₀ p₀)).comp
           ((fderiv ℝ (chartAt Euc4 p₀ ∘ Φ_A) z₀).comp sc) := by
       rw [hΦA'_eq.fderiv_eq]
-      have h1 := fderiv_comp z₀ (by rw [hsc_z0, hΦA_pt]; exact hFch_diff)
-        (by rw [hsc_z0]; exact hΦA_diff.comp z₀ sc.differentiableAt)
-      have h2 := fderiv_comp z₀ (by rw [hsc_z0]; exact hΦA_diff) sc.differentiableAt
-      rw [hsc_z0, hΦA_pt, sc.fderiv] at h1 h2
+      have hd : DifferentiableAt ℝ (chartAt Euc4 p₀ ∘ Φ_A) (sc z₀) := by rw [hsc_z0]; exact hΦA_diff
+      have hf : DifferentiableAt ℝ (chartAt Euc4 (F p₀) ∘ F ∘ (chartAt Euc4 p₀).symm)
+          (((chartAt Euc4 p₀ ∘ Φ_A) ∘ sc) z₀) := by simp only [Function.comp_apply, hsc_z0, hΦA_pt]; exact hFch_diff
+      have h1 := fderiv_comp z₀ hf (hd.comp z₀ sc.differentiableAt)
+      have h2 := fderiv_comp z₀ hd sc.differentiableAt
+      simp only [Function.comp_apply, hsc_z0, hΦA_pt, sc.fderiv] at h1 h2
       rw [h1, h2]
     rw [hfd]
     exact (hF_imm p₀ hp₀_W).comp ((hA_reg θ).comp hsc_bij)
@@ -3541,15 +3715,27 @@ lemma isSmooth2DTrace_manifoldIsotopy_annularCore
     rintro _ ⟨_, ⟨θ, rfl⟩, rfl⟩
     rcases sphereS2_subset_hemisphere_cover θ with ⟨u, hu, hux⟩ | ⟨u, hu, hux⟩
     · left; refine ⟨u, hu, ?_⟩
-      change Ψ.toGlobal.homeo 1 (G.extMap (sphereS2HemispherePlus u, 0)) = Ψ.toGlobal.homeo 1 (G.framing (θ, 0))
-      rw [hux, G.extMap_eq θ 0]
+      change Ψ.toGlobal.homeo 1 (G.extMap (sphereS2HemispherePlus u, 0)) = Ψ.toGlobal.homeo 1 (G.framing (θ, ⟨0, mem_closedBall_self zero_le_one⟩))
+      rw [hux, G.extMap_eq θ ⟨0, mem_closedBall_self zero_le_one⟩]
     · right; refine ⟨u, hu, ?_⟩
-      change Ψ.toGlobal.homeo 1 (G.extMap (sphereS2HemisphereMinus u, 0)) = Ψ.toGlobal.homeo 1 (G.framing (θ, 0))
-      rw [hux, G.extMap_eq θ 0]
+      change Ψ.toGlobal.homeo 1 (G.extMap (sphereS2HemisphereMinus u, 0)) = Ψ.toGlobal.homeo 1 (G.framing (θ, ⟨0, mem_closedBall_self zero_le_one⟩))
+      rw [hux, G.extMap_eq θ ⟨0, mem_closedBall_self zero_le_one⟩]
   exact isSmooth2DTrace_mono hsub
     ((isSmooth2DTrace_of_contMDiff_euc2 hFp _).union (isSmooth2DTrace_of_contMDiff_euc2 hFm _))
 
 
 end Part2BSingleAnnularHandleSlide
+
+#print axioms reparamUpperHalf_5d
+#print axioms isOpenEmbedding_extendedBeltChartUpperHalfPeeled
+#print axioms exists_global_annular_pushoff_persistence_4d
+#print axioms exists_extendedBeltSmoothChart
+#print axioms exists_local_surface_straighten_4d
+#print axioms exists_local_surface_straighten_fix_x2_4d
+#print axioms capRayMap_coord_smooth_and_bijective
+#print axioms liftIsotopyToPeeledSlice
+#print axioms liftIsotopyToPeeledSlice_apply_bot
+#print axioms liftIsotopyToPeeledSlice_apply_outside
+#print axioms pushForwardAnnularSphere4D
 
 end Poincare4DModern.Outer

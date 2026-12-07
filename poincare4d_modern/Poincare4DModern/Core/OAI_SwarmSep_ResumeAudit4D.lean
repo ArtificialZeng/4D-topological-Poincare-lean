@@ -1,0 +1,71 @@
+import Poincare4DModern.Core.OAI_SwarmSep_Audit4D
+import Poincare4DModern.Core.OAI_SwarmSep_FiniteBodySurgery4D
+import Poincare4DModern.Core.OAI_SwarmSep_Round14D
+import Poincare4DModern.Core.OAI_SwarmSep_Round04D
+import Poincare4DModern.Core.OAI_SwarmSep_NormalExit4D
+import Poincare4DModern.Core.OAI_SwarmSep_PartitionThin4D
+import Poincare4DModern.Core.OAI_SwarmSep_FactoryClearance4D
+
+/-! Exact transitive axiom audit after the resumed body-relative surgery and round scheduling work. -/
+
+#print axioms Poincare4DModern.Core.sepEnlargedNhd_axioms
+#print axioms Poincare4DModern.Core.V3BalancedCoreCaps_v2.exists_separatedFrames
+#print axioms Poincare4DModern.Core.disc_parallelOffset_signs_tripleFree
+#print axioms Poincare4DModern.Core.glueCapsIntoPuncturedBase4D_exact
+#print axioms Poincare4DModern.Core.torusBendCap4D_exact
+#print axioms Poincare4DModern.Core.contractPuncturedTorusA_balanced
+#print axioms Poincare4DModern.Core.asymmetricContractSurfaceStageA_balanced
+#print axioms Poincare4DModern.Core.asymmetricContractSurfaceStageB_balanced
+#print axioms Poincare4DModern.Core.sepFiniteTripleFreeCaps
+#print axioms Poincare4DModern.Core.sepFiniteV3_jointPreparation
+#print axioms Poincare4DModern.Core.sepFinite_batchedCorePush
+#print axioms Poincare4DModern.Core.sepFinite_parallelBalancedContractA
+#print axioms Poincare4DModern.Core.sepLocallyFinite_disjointOpen
+#print axioms Poincare4DModern.Core.sepOddCarrier_roundOneOpen
+#print axioms Poincare4DModern.Core.sepEnlargedNhd_finite_neighbors
+#print axioms Poincare4DModern.Core.sepCoreBoundary_pair_of_core_pair
+#print axioms Poincare4DModern.Core.sepCore_pair_of_shell_neighbors
+#print axioms Poincare4DModern.Core.sepBalancedCaps_of_local_surgery
+#print axioms Poincare4DModern.Core.SmoothCap4D.sep_thinProperIntoOpen
+#print axioms Poincare4DModern.Core.isOpen_sepSurgeryOpen
+#print axioms Poincare4DModern.Core.sepBalancedCaps_of_coreSurgery
+#print axioms Poincare4DModern.Core.sepHeight2_branch_subset_body
+#print axioms Poincare4DModern.Core.sepHeight2_boundary_zeroSheet_mem_body
+#print axioms Poincare4DModern.Core.sepHeight2_no_protected_arc_endpoint
+#print axioms Poincare4DModern.Core.sepHeight2_native_radialExit_in_body
+#print axioms Poincare4DModern.Core.sepHeight2_rootTorus_subset_body
+#print axioms Poincare4DModern.Core.sepHeight2_factoryGuide_boundary_in_body
+#print axioms Poincare4DModern.Core.sepHeight2_no_bodyFree_factoryTube
+#print axioms Poincare4DModern.Core.sepHeight2_factory_actualGuides
+#print axioms Poincare4DModern.Core.sepHeight2_no_retained_factorySeam
+#print axioms Poincare4DModern.Core.sepV3_no_protected_arc_endpoint
+#print axioms Poincare4DModern.Core.sepV3_prepared_openBase_in_surgeryOpen
+#print axioms Poincare4DModern.Core.sepHeightOne_openCaps_disjoint_body
+#print axioms Poincare4DModern.Core.sepCap_range_subset_open_union_boundary
+#print axioms Poincare4DModern.Core.sepHeightOne_caps_subset_open_union_body
+#print axioms Poincare4DModern.Core.sepHeight2_no_exterior_contraction_room
+#print axioms Poincare4DModern.Core.sepHeight2_no_relativePushPremises
+#print axioms Poincare4DModern.Core.sepHeight2_no_fullFrame_in_bodyFreeOpen
+#print axioms Poincare4DModern.Core.sepTruncatedFrame_compact
+#print axioms Poincare4DModern.Core.sepFamily_compactInteriorPackets
+#print axioms Poincare4DModern.Core.sepV3_compactInteriorPackets
+#print axioms Poincare4DModern.Core.sepOdd_roundOneOpen_of_clearInteriorPackets
+#print axioms Poincare4DModern.Core.sepOddBand_inter_succ_eq_even
+#print axioms Poincare4DModern.Core.sepV3_originalOddNhd_disjoint
+#print axioms Poincare4DModern.Core.sepEvenRoundLabels_finite
+#print axioms Poincare4DModern.Core.sepEvenRoundLabels_disjoint_of_notMem
+#print axioms Poincare4DModern.Core.sepOdd_cross_clear_of_evenWindows
+#print axioms Poincare4DModern.Core.sepOdd_roundOneOpen_after_evenOnly
+#print axioms Poincare4DModern.Core.sepEvenOutput_isClosed
+#print axioms Poincare4DModern.Core.sepHeight2_normalBoundary_mem_body
+#print axioms Poincare4DModern.Core.sepHeight2_nativeNormalExit_hits_body
+#print axioms Poincare4DModern.Core.sepHeight2_no_nativeNormalExit_in_exterior
+#print axioms Poincare4DModern.Core.sepV3_no_nativeNormalExit_in_surgeryOpen
+#print axioms Poincare4DModern.Core.sepHeight2_protectedParams_infinite
+#print axioms Poincare4DModern.Core.sepFamily_thinAcrossPartition
+#print axioms Poincare4DModern.Core.sepV3_thinEvenOdd_of_coreClear
+#print axioms Poincare4DModern.Core.sepHeight2_childA_caps_subset_original
+#print axioms Poincare4DModern.Core.sepHeight2_childA_openCaps_disjoint_originalBody
+#print axioms Poincare4DModern.Core.sepV3_rootTorus_disjoint_dual
+#print axioms Poincare4DModern.Core.sepV3_factory_caps_and_guides_clear
+#print axioms Poincare4DModern.Core.sepV3_factory_openCaps_in_surgeryOpen

@@ -1,0 +1,366 @@
+private lemma nvV3Param_cd (x : SphereS2) : ContDiff ℝ ∞ (sphereLocalParam4D x) := by
+  unfold sphereLocalParam4D
+  split_ifs
+  · exact contDiff_sphereS2HemispherePlus
+  · apply contDiff_sphereS2HemisphereMinus.comp
+    apply (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp
+    apply contDiff_pi.mpr
+    intro i
+    fin_cases i
+    · exact (EuclideanSpace.proj (𝕜 := ℝ) (0:Fin 2)).contDiff
+    · exact (EuclideanSpace.proj (𝕜 := ℝ) (1:Fin 2)).contDiff.neg
+
+/-- The concrete flattened meridian sphere has a bijective framed
+chart derivative on the entire closed normal disk. The auxiliary
+normal-field derivative controls the first three coordinates and
+the missing fourth coordinate is the independent normal fiber. -/
+theorem nvV3Sphere_reg (ε : ℝ) (hε : 0<ε)
+    (hAux : ∀ (w : SphereS2) (s : ℝ), |s|≤ε →
+      Function.Bijective (fderiv ℝ nvV3Aux (w.1,s)))
+    (x : SphereS2) (v : ClosedD2) :
+    Function.Bijective (fderiv ℝ
+      (chartAt Euc4 ((nvV3Sphere ε hε hAux).framing (x,v)) ∘
+        sphereLocalFramedMap4D (nvV3Sphere ε hε hAux) x)
+      (euc2ProdToEuc4 (sphereLocalCoord4D x,v.1))) := by
+  let ψ := sphereLocalParam4D x
+  let z₀ := euc2ProdToEuc4 (sphereLocalCoord4D x,v.1)
+  let q : Euc4 → Euc3 × ℝ := fun z => (ψ (euc4FstCLM z), ε*(euc4SndCLM z) 0)
+  let pre : Euc4 → Euc3 × ℝ := fun z => nvV3PreFrame ε (ψ (euc4FstCLM z),euc4SndCLM z)
+  have hψ : ContDiff ℝ ∞ ψ := nvV3Param_cd x
+  have hq : ContDiff ℝ ∞ q := (hψ.comp euc4FstCLM.contDiff).prodMk
+    (contDiff_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (0:Fin 2)).contDiff.comp euc4SndCLM.contDiff))
+  have hp : ContDiff ℝ ∞ pre :=
+    (nvV3PreFrame_cd ε).comp ((hψ.comp euc4FstCLM.contDiff).prodMk euc4SndCLM.contDiff)
+  have hSphere (u : Euc2) : ψ u ∈ SphereS2 := by
+    change sphereLocalParam4D x u ∈ SphereS2
+    unfold sphereLocalParam4D
+    split_ifs
+    · exact sphereS2HemispherePlus_mem_sphere u
+    · exact sphereS2HemisphereMinus_mem_sphere _
+  have hComp : nvV3Aux ∘ q = fun z => ((pre z).1,(1:ℝ)) := by
+    funext z
+    apply Prod.ext
+    · rfl
+    · change ‖ψ (euc4FstCLM z)‖^2 = 1
+      rw [mem_sphere_zero_iff_norm.mp (hSphere _),one_pow]
+  have hq₀ : q z₀ = (x.1,ε*v.1 0) := by
+    change (ψ (euc4ToEuc2Prod z₀).1,ε*(euc4ToEuc2Prod z₀).2 0) = _
+    rw [euc4ToEuc2Prod_euc2ProdToEuc4,sphereLocalParam4D_sphereLocalCoord4D]
+  have hv : |ε*v.1 0|≤ε := by
+    rw [abs_mul,abs_of_pos hε]
+    exact mul_le_of_le_one_right hε.le ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v.1 0).trans
+      (mem_closedBall_zero_iff.mp v.2))
+  have hAuxBij : Function.Bijective (fderiv ℝ nvV3Aux (q z₀)) := hq₀ ▸ hAux x _ hv
+  let Lp := fderiv ℝ pre z₀
+  let Lq := fderiv ℝ q z₀
+  have hpD : HasFDerivAt pre Lp z₀ := (hp.differentiable (by simp) z₀).hasFDerivAt
+  have hqD : HasFDerivAt q Lq z₀ := (hq.differentiable (by simp) z₀).hasFDerivAt
+  have hEqD : (fderiv ℝ nvV3Aux (q z₀)).comp Lq =
+      ((ContinuousLinearMap.fst ℝ Euc3 ℝ).comp Lp).prod (0 : Euc4 →L[ℝ] ℝ) := by
+    have h := ((nvV3Aux_cd.differentiable (by simp) _).hasFDerivAt.comp z₀ hqD)
+    rw [hComp] at h
+    exact h.unique (((ContinuousLinearMap.fst ℝ Euc3 ℝ).hasFDerivAt.comp z₀ hpD).prodMk
+      (hasFDerivAt_const (1:ℝ) z₀))
+  let Lψ := fderiv ℝ ψ (euc4FstCLM z₀)
+  have hψD : HasFDerivAt (fun z : Euc4 => ψ (euc4FstCLM z)) (Lψ.comp euc4FstCLM) z₀ :=
+    (hψ.differentiable (by simp) _).hasFDerivAt.comp z₀ euc4FstCLM.hasFDerivAt
+  let L0 := ε • ((EuclideanSpace.proj (𝕜:=ℝ) (0:Fin 2)).comp euc4SndCLM)
+  let L1 := ε • ((EuclideanSpace.proj (𝕜:=ℝ) (1:Fin 2)).comp euc4SndCLM)
+  have h0 : HasFDerivAt (fun z : Euc4 => ε*(euc4SndCLM z) 0) L0 z₀ :=
+    (((EuclideanSpace.proj (𝕜:=ℝ) (0:Fin 2)).hasFDerivAt.comp z₀ euc4SndCLM.hasFDerivAt).const_mul ε)
+  have h1 : HasFDerivAt (fun z : Euc4 => ε*(euc4SndCLM z) 1) L1 z₀ :=
+    (((EuclideanSpace.proj (𝕜:=ℝ) (1:Fin 2)).hasFDerivAt.comp z₀ euc4SndCLM.hasFDerivAt).const_mul ε)
+  have hQDeriv : Lq = (Lψ.comp euc4FstCLM).prod L0 :=
+    hqD.unique (hψD.prodMk h0)
+  have hPreLast : (ContinuousLinearMap.snd ℝ Euc3 ℝ).comp Lp = L1 :=
+    ((ContinuousLinearMap.snd ℝ Euc3 ℝ).hasFDerivAt.comp z₀ hpD).unique h1
+  have hPreInj : Function.Injective Lp := by
+    change Function.Injective Lp.toLinearMap
+    rw [← LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
+    intro w hw
+    have hwp : Lp w=0 := hw
+    have hqzero : Lq w=0 := by
+      apply hAuxBij.1
+      have h := congrArg (fun (T : Euc4 →L[ℝ] Euc3 × ℝ) => T w) hEqD
+      simpa [hwp] using h
+    have hfst : Lψ (euc4FstCLM w)=0 := by
+      rw [hQDeriv] at hqzero
+      have h := congrArg Prod.fst hqzero
+      simpa using h
+    have hF0 : euc4FstCLM w=0 :=
+      (injective_fderiv_sphereLocalParam4D x _) (hfst.trans (map_zero _).symm)
+    have hs0 : ε*(euc4SndCLM w) 0=0 := by
+      rw [hQDeriv] at hqzero
+      have h := congrArg Prod.snd hqzero
+      simpa [L0] using h
+    have hs1 : ε*(euc4SndCLM w) 1=0 := by
+      have h := congrArg (fun L : Euc4 →L[ℝ] ℝ => L w) hPreLast
+      simpa [hwp,L1] using h.symm
+    have hS0 : euc4SndCLM w=0 := by
+      ext i; fin_cases i
+      · exact (mul_eq_zero.mp hs0).resolve_left hε.ne'
+      · exact (mul_eq_zero.mp hs1).resolve_left hε.ne'
+    have hw0 : (euc4ToEuc2Prod w) = (0,0) := Prod.ext hF0 hS0
+    have heq := congrArg euc2ProdToEuc4 hw0
+    rw [euc2ProdToEuc4_euc4ToEuc2Prod] at heq
+    exact heq
+  have hPreBij : Function.Bijective Lp := ⟨hPreInj,
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (by simp [Module.finrank_prod,finrank_euclideanSpace_fin])).mp hPreInj⟩
+  have hFinal : Function.Bijective (fderiv ℝ (nvV3Flatten ∘ pre) z₀) := by
+    rw [fderiv_comp z₀ (nvV3Flatten_cd.differentiable (by simp) _) (hp.differentiable (by simp) _)]
+    exact (nvV3Flatten_bij_deriv _).comp hPreBij
+  simpa [chartAt_self_eq,sphereLocalFramedMap4D,nvV3Sphere,nvV3SphereExt,pre,ψ,z₀] using hFinal
+
+/-- Project the full closed disk to a northern latitude cap on S². -/
+def nvV3GraphPatch : C(ClosedD2,SphereS2) := by
+  let F : ClosedD2 → Euc3 := fun u =>
+    WithLp.toLp 2 ![u.1 0/2,u.1 1/2,Real.sqrt (1-‖u.1‖^2/4)]
+  have hF (u : ClosedD2) : F u ∈ SphereS2 := by
+    rw [mem_sphere_zero_iff_norm]
+    have hn : ‖u.1‖≤1 := mem_closedBall_zero_iff.mp u.2
+    have hR : 0≤1-‖u.1‖^2/4 := by nlinarith [norm_nonneg u.1]
+    have hsq : ‖F u‖^2=1 := by
+      rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three]
+      simp only [F,WithLp.ofLp_toLp,Matrix.cons_val_zero,Matrix.cons_val_one,
+        Matrix.cons_val_two,Real.norm_eq_abs,sq_abs,Real.sq_sqrt hR]
+      have h := EuclideanSpace.norm_sq_eq u.1
+      rw [Fin.sum_univ_two] at h
+      simp only [Real.norm_eq_abs,sq_abs] at h
+      linarith only [h]
+    exact (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp (by simpa using hsq)
+  refine ⟨fun u => ⟨F u,hF u⟩,Continuous.subtype_mk ?_ _⟩
+  apply (EuclideanSpace.equiv (Fin 3) ℝ).symm.continuous.comp
+  apply continuous_pi
+  intro i
+  fin_cases i
+  · exact ((EuclideanSpace.proj (𝕜:=ℝ) (0:Fin 2)).continuous.comp continuous_subtype_val).div_const _
+  · exact ((EuclideanSpace.proj (𝕜:=ℝ) (1:Fin 2)).continuous.comp continuous_subtype_val).div_const _
+  · exact (continuous_const.sub ((continuous_norm.comp continuous_subtype_val).pow 2 |>.div_const 4)).sqrt
+
+theorem nvV3GraphPatch_embedding : IsEmbedding nvV3GraphPatch := by
+  have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  apply (nvV3GraphPatch.continuous.isClosedEmbedding ?_).isEmbedding
+  intro u v h
+  apply Subtype.ext
+  ext i
+  fin_cases i
+  · have h0 := congrArg (fun w : SphereS2 => w.1 0) h
+    change u.1 0/2=v.1 0/2 at h0
+    linarith
+  · have h1 := congrArg (fun w : SphereS2 => w.1 1) h
+    change u.1 1/2=v.1 1/2 at h1
+    linarith
+
+private theorem nvV3GraphPatch_latitude (u : ClosedD2) :
+    (1/2:ℝ)≤(nvV3GraphPatch u).1 2 := by
+  change 1/2≤Real.sqrt (1-‖u.1‖^2/4)
+  rw [Real.le_sqrt (by norm_num)]
+  nlinarith [mem_closedBall_zero_iff.mp u.2,norm_nonneg u.1]
+
+private def nvV3Center : Euc2 := WithLp.toLp 2 ![(1/3:ℝ),0]
+
+theorem nvV3Sphere_exact_patch (ε : ℝ) (hε : 0<ε)
+    (hAux : ∀ (w : SphereS2) (s : ℝ), |s|≤ε →
+      Function.Bijective (fderiv ℝ nvV3Aux (w.1,s))) (u v : ClosedD2) :
+    (nvV3Sphere ε hε hAux).framing (nvV3GraphPatch u,v) =
+      euc2ProdToEuc4 (nvV3Center+(4*ε)•v.1,u.1) := by
+  let w := nvV3GraphPatch u
+  have hw : (1/2:ℝ)≤w.1 2 := nvV3GraphPatch_latitude u
+  have hN := nvV3Normal_eq_axis w.1 hw
+  have hH := nvV3Height_eq_pos_latitude w hw
+  have hH' : nvV3Height (w.1-(ε*v.1 0)•nvV3Normal w.1)=w.1 2 := by
+    rw [hN, nvV3Height_depend _ w.1 (by simp [nvV3Axis]) (by simp [nvV3Axis]),hH]
+  have h0 : w.1 0 = u.1 0/2 := rfl
+  have h1 : w.1 1 = u.1 1/2 := rfl
+  change nvV3Flatten (nvV3PreFrame ε (w.1,v.1)) = _
+  unfold nvV3Flatten nvV3PreFrame
+  rw [hH',hN]
+  ext i; fin_cases i <;>
+    simp [nvV3Axis,nvV3Center,euc2ProdToEuc4,h0,h1] <;> ring
+
+private theorem nvV3GraphPatch_contains (w : SphereS2) (ht : (1/2:ℝ)≤w.1 2)
+    (hR : w.1 0^2+w.1 1^2≤1/4) : w ∈ range nvV3GraphPatch := by
+  let z : Euc2 := WithLp.toLp 2 ![2*w.1 0,2*w.1 1]
+  have hsq : ‖z‖^2=4*(w.1 0^2+w.1 1^2) := by
+    rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two]
+    simp [z,Real.norm_eq_abs,sq_abs]; ring
+  have hz : ‖z‖≤1 := by nlinarith [norm_nonneg z]
+  let u : ClosedD2 := ⟨z,mem_closedBall_zero_iff.mpr hz⟩
+  refine ⟨u,Subtype.ext ?_⟩
+  have hw_sq : w.1 0^2+w.1 1^2+w.1 2^2=1 := by
+    have h := congrArg (fun t : ℝ => t^2) (mem_sphere_zero_iff_norm.mp w.2)
+    rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three] at h
+    simpa [Real.norm_eq_abs,sq_abs] using h
+  ext i
+  fin_cases i
+  · change (2*w.1 0)/2=w.1 0; ring
+  · change (2*w.1 1)/2=w.1 1; ring
+  · change Real.sqrt (1-‖z‖^2/4)=w.1 2
+    have h : 1-‖z‖^2/4=w.1 2^2 := by linarith
+    rw [h,Real.sqrt_sq (by linarith)]
+
+/-- The entire closing part of the sphere avoids the thickened cylinder
+whose base coordinates have radius at most two and normal coordinates
+radius at most one. The top cap is the only place it meets that cylinder;
+the bound remains true for the whole closed normal frame, not only the
+core sphere. -/
+theorem nvV3Sphere_offpatch (ε : ℝ) (hε : 0<ε) (hεle : ε≤1/64)
+    (hAux : ∀ (w : SphereS2) (s : ℝ), |s|≤ε →
+      Function.Bijective (fderiv ℝ nvV3Aux (w.1,s)))
+    (w : SphereS2) (v : ClosedD2) (hw : w ∉ range nvV3GraphPatch) :
+    let z := (nvV3Sphere ε hε hAux).framing (w,v)
+    (2:ℝ)<z 0 ∨ (1:ℝ)<‖(euc4ToEuc2Prod z).2‖ := by
+  let q := w.1-(ε*v.1 0)•nvV3Normal w.1
+  let z := nvV3Flatten (q,ε*v.1 1)
+  have hv : |ε*v.1 0|≤1/64 := by
+    rw [abs_mul,abs_of_pos hε]
+    exact (mul_le_of_le_one_right hε.le ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v.1 0).trans
+      (mem_closedBall_zero_iff.mp v.2))).trans hεle
+  have hwSq : w.1 0^2+w.1 1^2+w.1 2^2=1 := by
+    have h := congrArg (fun t : ℝ => t^2) (mem_sphere_zero_iff_norm.mp w.2)
+    rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three] at h
+    simpa [Real.norm_eq_abs,sq_abs] using h
+  have hNorm : ‖(euc4ToEuc2Prod z).2‖^2=4*(q 0^2+q 1^2) := by
+    rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two]
+    simp [z,nvV3Flatten,euc4ToEuc2Prod,Real.norm_eq_abs,sq_abs]; ring
+  change 2<z 0 ∨ 1<‖(euc4ToEuc2Prod z).2‖
+  by_cases ht : (1/2:ℝ)≤w.1 2
+  · right
+    have hR : 1/4 < w.1 0^2+w.1 1^2 :=
+      lt_of_not_ge fun h => hw (nvV3GraphPatch_contains w ht h)
+    have h0 : q 0=w.1 0 := by simp [q,nvV3Normal_eq_axis _ ht,nvV3Axis]
+    have h1 : q 1=w.1 1 := by simp [q,nvV3Normal_eq_axis _ ht,nvV3Axis]
+    rw [h0,h1] at hNorm
+    nlinarith [norm_nonneg (euc4ToEuc2Prod z).2]
+  · by_cases hmid : -(1/2:ℝ)≤w.1 2
+    · right
+      let s := 1-(ε*v.1 0)*(1-nvV3Cut (w.1 2))
+      have h0 : q 0=s*w.1 0 := by
+        simp [q,s,nvV3Normal,nvV3Axis]; ring
+      have h1 : q 1=s*w.1 1 := by
+        simp [q,s,nvV3Normal,nvV3Axis]; ring
+      have hCut0 : 0≤nvV3Cut (w.1 2) := Real.smoothTransition.nonneg _
+      have hCut1 : nvV3Cut (w.1 2)≤1 := Real.smoothTransition.le_one _
+      have hs : 63/64≤s := by
+        have h := mul_le_mul_of_nonneg_right (abs_le.mp hv).2 (show 0≤1-nvV3Cut (w.1 2) by linarith)
+        dsimp [s]; nlinarith
+      have hR : 3/4≤w.1 0^2+w.1 1^2 := by
+        have hT : |w.1 2|≤1/2 := abs_le.mpr ⟨hmid,le_of_lt (lt_of_not_ge ht)⟩
+        have hs := pow_le_pow_left₀ (abs_nonneg (w.1 2)) hT 2
+        rw [sq_abs] at hs
+        linarith
+      have hSqS : (63/64:ℝ)^2≤s^2 := pow_le_pow_left₀ (by norm_num) hs 2
+      rw [h0,h1] at hNorm
+      have hlow := mul_le_mul hSqS hR (by norm_num) (sq_nonneg s)
+      have hsq : ‖(euc4ToEuc2Prod z).2‖^2=4*s^2*(w.1 0^2+w.1 1^2) := by
+        calc _ = 4*((s*w.1 0)^2+(s*w.1 1)^2) := hNorm
+             _ = _ := by ring
+      nlinarith [norm_nonneg (euc4ToEuc2Prod z).2]
+    · left
+      have ht' : w.1 2 < -(1/2:ℝ) := lt_of_not_ge hmid
+      have hN := nvV3Normal_eq_radial w.1 (by linarith)
+      have h2 : q 2=(1-ε*v.1 0)*w.1 2 := by simp [q,hN]; ring
+      have hfac : 63/64≤1-ε*v.1 0 := by linarith [(abs_le.mp hv).2]
+      have hqlt : q 2 ≤ -(63/128:ℝ) := by
+        rw [h2]
+        have h := mul_le_mul_of_nonneg_left (le_of_lt ht') (show 0≤1-ε*v.1 0 by linarith)
+        linarith
+      have hh : 0≤nvV3Height q := Real.sqrt_nonneg _
+      change 2 < 1/3+4*(nvV3Height q-q 2)
+      linarith
+
+private theorem nvV3GraphPatch_center :
+    nvV3GraphPatch ⟨0,mem_closedBall_self zero_le_one⟩ = v3MeridianPole := by
+  apply Subtype.ext
+  ext i
+  fin_cases i <;> simp [nvV3GraphPatch,v3MeridianPole,sphereS2HemispherePlus,stereoDenom]
+
+/-- Uniformly choose the thickening sufficiently small that the whole
+sphere stays in the positive base chart and its normal coordinates have
+norm below three. This will fit the explicit Euclidean model's punctured
+base-inversion chart and preserve the positive-positive torus quadrant. -/
+private theorem nvV3_uniform_support :
+    ∃ ε : ℝ, 0<ε ∧ ∀ (w : SphereS2) (s t : ℝ), |s|≤ε → |t|≤ε →
+      let z := nvV3Flatten (w.1-s•nvV3Normal w.1,t)
+      (1/4:ℝ)<z 0 ∧ ‖(euc4ToEuc2Prod z).2‖<3 := by
+  let ψ : (Euc3 × ℝ) × ℝ → Euc4 :=
+    fun p => nvV3Flatten (p.1.1-p.1.2•nvV3Normal p.1.1,p.2)
+  have hψ : Continuous ψ := nvV3Flatten_cd.continuous.comp
+    ((continuous_fst.comp continuous_fst).sub ((continuous_snd.comp continuous_fst).smul
+      (nvV3Normal_cd.continuous.comp (continuous_fst.comp continuous_fst)))).prodMk continuous_snd
+  let U : Set ((Euc3 × ℝ) × ℝ) := ψ ⁻¹' {z | (1/4:ℝ)<z 0 ∧ ‖(euc4ToEuc2Prod z).2‖<3}
+  have hU : IsOpen U := ((isOpen_lt continuous_const
+    (EuclideanSpace.proj (𝕜 := ℝ) (0:Fin 4)).continuous).inter
+    (isOpen_lt euc4SndCLM.continuous.norm continuous_const)).preimage hψ
+  let A : Set ((Euc3 × ℝ) × ℝ) := range (fun w : SphereS2 => ((w.1,(0:ℝ)),(0:ℝ)))
+  have : CompactSpace SphereS2 := isCompact_iff_compactSpace.mp (isCompact_sphere (0:Euc3) 1)
+  have hA : IsCompact A := isCompact_range ((continuous_subtype_val.prodMk continuous_const).prodMk continuous_const)
+  have hAU : A⊆U := by
+    rintro _ ⟨w,rfl⟩
+    have hH := nvV3Height_ge_latitude w
+    have h1 : (1/4:ℝ)<1/3+4*(nvV3Height w.1-w.1 2) := by linarith
+    have hwSq : w.1 0^2+w.1 1^2+w.1 2^2=1 := by
+      have h := congrArg (fun t : ℝ => t^2) (mem_sphere_zero_iff_norm.mp w.2)
+      rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_three] at h
+      simpa [Real.norm_eq_abs,sq_abs] using h
+    let z := nvV3Flatten (w.1,0)
+    have hn : ‖(euc4ToEuc2Prod z).2‖^2=4*(w.1 0^2+w.1 1^2) := by
+      rw [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two]
+      simp [z,nvV3Flatten,euc4ToEuc2Prod,Real.norm_eq_abs,sq_abs]; ring
+    have h2 : ‖(euc4ToEuc2Prod z).2‖<3 :=
+      by nlinarith [norm_nonneg (euc4ToEuc2Prod z).2,sq_nonneg (w.1 2)]
+    change ψ ((w.1,0),0) ∈ {z | (1/4:ℝ)<z 0 ∧ ‖(euc4ToEuc2Prod z).2‖<3}
+    simpa [ψ,z] using And.intro h1 h2
+  obtain ⟨d,hd,hsub⟩ := hA.exists_thickening_subset_open hU hAU
+  refine ⟨d/2,half_pos hd,?_⟩
+  intro w s t hs ht
+  have hmem : ((w.1,s),t) ∈ Metric.thickening d A := by
+    refine Metric.mem_thickening_iff.mpr ⟨((w.1,0),0),⟨w,rfl⟩,?_⟩
+    rw [Prod.dist_eq,Prod.dist_eq,Real.dist_eq,Real.dist_eq,dist_self,sub_zero,sub_zero,max_eq_right (abs_nonneg _),max_lt_iff]
+    constructor <;> linarith
+  exact hsub hmem
+
+/-- Concrete non-vacuity of the local V3 geometric product-meridian
+requirement. This is a regular smooth framed sphere in the actual
+Euclidean coordinates, with a complete planar product patch and
+geometrically clear closing part. The non-vacuity of the full OG/G_W
+family is a further theorem, using the model-stage chart. -/
+theorem v3_meridian_euclidean_nonvacuous :
+    ∃ (D : CInfFramedSphere Euc4 ∅) (ρ : ℝ) (patch : C(ClosedD2,SphereS2)),
+      0<ρ ∧ ρ≤1/16 ∧ IsEmbedding patch ∧
+      patch ⟨0,mem_closedBall_self zero_le_one⟩ = v3MeridianPole ∧
+      (∀ w : SphereS2, ∀ v : ClosedD2,
+        Function.Bijective (fderiv ℝ
+          (chartAt Euc4 (D.framing (w,v)) ∘ sphereLocalFramedMap4D D w)
+          (euc2ProdToEuc4 (sphereLocalCoord4D w,v.1)))) ∧
+      (∀ u v : ClosedD2, D.framing (patch u,v) =
+        euc2ProdToEuc4 (nvV3Center+ρ•v.1,u.1)) ∧
+      (∀ w v, w ∉ range patch →
+        let z := D.framing (w,v)
+        (2:ℝ)<z 0 ∨ 1<‖(euc4ToEuc2Prod z).2‖) ∧
+      (∀ w v, let z := D.framing (w,v)
+        (1/4:ℝ)<z 0 ∧ ‖(euc4ToEuc2Prod z).2‖<3 ∧ |z 1|≤1/16) := by
+  obtain ⟨ε₁,hε₁,hε₁le,hAux⟩ := nvV3_aux_uniform_regular_nonvacuous
+  obtain ⟨ε₂,hε₂,hSupp⟩ := nvV3_uniform_support
+  let ε := min ε₁ ε₂
+  have hε : 0<ε := lt_min hε₁ hε₂
+  have hεle : ε≤1/64 := (min_le_left _ _).trans hε₁le
+  have hAux' (w : SphereS2) (s : ℝ) (hs : |s|≤ε) :
+      Function.Bijective (fderiv ℝ nvV3Aux (w.1,s)) :=
+    hAux w s (hs.trans (min_le_left _ _))
+  let D := nvV3Sphere ε hε hAux'
+  refine ⟨D,4*ε,nvV3GraphPatch,by positivity,by linarith,
+    nvV3GraphPatch_embedding,nvV3GraphPatch_center,nvV3Sphere_reg ε hε hAux',
+    nvV3Sphere_exact_patch ε hε hAux',nvV3Sphere_offpatch ε hε hεle hAux',?_⟩
+  intro w v
+  have hv (i : Fin 2) : |ε*v.1 i|≤ε := by
+    rw [abs_mul,abs_of_pos hε]
+    exact mul_le_of_le_one_right hε.le ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v.1 i).trans
+      (mem_closedBall_zero_iff.mp v.2))
+  have h := hSupp w (ε*v.1 0) (ε*v.1 1)
+    ((hv 0).trans (min_le_right _ _)) ((hv 1).trans (min_le_right _ _))
+  refine ⟨h.1,h.2,?_⟩
+  change |4*(ε*v.1 1)|≤1/16
+  rw [abs_mul,abs_of_pos (by norm_num : (0:ℝ)<4)]
+  linarith [hv 1]

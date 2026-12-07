@@ -1,0 +1,39 @@
+## W2-P1B status: **REDUCED — machine-checked**
+
+The revised pillar interface has been compiled and adopted by the lead:
+
+```lean
+theorem twoScaleGenuineSmoothCInfDETStatement_of_v2 :
+    hP1A_v2 → hP1B_v2 → TwoScaleGenuineSmoothCInfDETStatement
+```
+
+It incorporates the N3 radius correction and removes the separate `S_W` requirements.
+
+### Verified results
+
+- Repaired and compiled `OAIBridge.EuclideanCompat` and `OAIBridge.LocalTowerDiskFilling`.
+- Proved the passage from admissible OAI towers through inward-controlled thin handles and annular adapters to fully prescribed flat framed Whitney discs.
+- Proved the subsequent controlled DET assembly, including disjointness, local finiteness and obstacle avoidance.
+- Machine-checked two additional obstructions involving the original attaching seam and compact OAI corner collars.
+
+### Acceptance
+
+[P1B.lean](Poincare4DModern/Accept/P1B.lean) compiles with one explicit residual:
+
+```lean
+theorem Poincare4DModern.Accept.p1b_closed
+    (hTower : Poincare4DModern.Core.P1BLocalTowerRealization) :
+    Poincare4DModern.Core.hP1B_v2
+```
+
+[DET.lean](Poincare4DModern/Accept/DET.lean) also compiles, combining this residual with P1A's three residual hypotheses.
+
+Both acceptance theorems depend on exactly:
+
+```text
+[propext, Classical.choice, Quot.sound]
+```
+
+**The remaining mathematical obligation** is the controlled construction of separated admissible OAI tower charts and compatible annular adapters from the height-2 grope data. Unconditional closure has not been established.
+
+The [REPORT.md](coord_lead/W2/P1B/REPORT.md) contains the full statements, residual conditions, build commands, axiom audits and proposed Lake integration. All four frozen file hashes remain unchanged.

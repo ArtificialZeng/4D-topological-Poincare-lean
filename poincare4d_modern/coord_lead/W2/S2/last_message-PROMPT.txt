@@ -1,0 +1,37 @@
+## W2-S2 status: **REDUCED — not CLOSED**
+
+The acceptance file [S2.lean](Poincare4DModern/Accept/S2.lean) compiles with the following explicit residual hypothesis:
+
+```lean
+theorem Poincare4DModern.Accept.step2_closed
+    (hGeom : Poincare4DModern.Outer.Step2RealizeControlledBlockProduct5D) :
+    Poincare4DModern.Outer.BKKPR20Step2Obligation5D
+```
+
+The final single-target build succeeded. Its exact axiom output is:
+
+```text
+'Poincare4DModern.Accept.step2_closed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+```
+
+### Important discovery
+
+The previously unbuilt Part3 contains a **mathemathematically false intermediate lemma**, `dent_beltExpand_exact_geometry_4d`. Its support cutoff of \(99/64\) forces a point of radius \(13/8\) to remain fixed, while another conclusion requires moving it to radius \(3/2\).
+
+I have compiled both:
+
+- `no_dent_beltExpand_radius_claim_4d` — a machine-checked contradiction.
+- `exists_dent_beltExpand_cap_radius_seven_fourths_4d` — a corrected cap-motion theorem with support cutoff \(7/4\).
+
+This does not refute the frozen Step 2 obligation.
+
+### Completed work
+
+Seven new supporting modules compile, covering initial transverse preparation, controlled matrix reduction, final same-cobordism assembly, coordinate pushes, slide locality, orientation sign changes, and conditional parallel block pasting.
+
+The remaining residual is the controlled geometric realization of the prescribed block matrix product on the actual slid cobordism. Full single-neck geometry and uniform slab-control preservation remain unproved. Consequently, the two original unbuilt modules are not claimed repaired in full.
+
+All four frozen-file hashes match.
+
+The complete dependency ledger, residual definition, theorem statements, axiom outputs, and build results are recorded in **[REPORT.md](coord_lead/W2/S2/REPORT.md)**.

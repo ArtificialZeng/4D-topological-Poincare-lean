@@ -1,0 +1,14 @@
+import Poincare4DModern.Outer.BKKPR20_Step2_A5_Step2V2OfSingleSlide5D
+import Poincare4DModern.Outer.BKKPR20_Step2_A5_SingleSlideUpper5D
+
+set_option autoImplicit false
+
+namespace Poincare4DModern.Accept
+
+theorem a5c_closed : Poincare4DModern.Outer.BKKPR20Step2Obligation5D_v2 :=
+  Poincare4DModern.Outer.bkkpr20Step2Obligation5D_v2_of_singleSlide_A5
+    Poincare4DModern.Outer.exists_single_annular_handle_slide_upperHalf_A5_5d
+
+#print axioms a5c_closed
+
+end Poincare4DModern.Accept

@@ -1435,6 +1435,9 @@ theorem exists_single_annular_handle_slide_upperHalf_5d
       (cT' : κ → ℝ)
       (hcT' : ∀ k ∈ insert a (insert b K_other), 0 < cT' k ∧ 2 * cT' k ≤ 1),
       H'.hi.botEmb = H.hi.botEmb ∧
+      H'.hi_r₀ = H.hi_r₀ ∧
+      (∀ k : κ, k ∉ insert a (insert b K_other) →
+        H'.hiBelt3 k = H.hiBelt3 k) ∧
       (∀ k : κ, k ∉ insert a (insert b K_other) →
         H'.hiTube k = H.hiTube k ∧ H'.hi.H3 k = H.hi.H3 k ∧
         ∀ q : ModelH3, ((H'.hi.h3Chart k).symm q).1 = ((H.hi.h3Chart k).symm q).1) ∧
@@ -2131,9 +2134,10 @@ theorem exists_single_annular_handle_slide_upperHalf_5d
     · rw [(slideUpperHalf_5d_H3_not_mem H_3 {a} hs₀0 hs₀_hi T_new hT_cont hT_inj hT_disj hT_lf hT_inact
         Ψ_tot.symm hΦ_tubes hka).1, hcol4 0, ← hcol3 0] at hmem
       exact hnot_H3_3_ne k hk hka hmem
-  -- Final return tuple!
-  refine ⟨H', att_a', cT', hcT', rfl, ?_, ?_, hH_col_out_step, hatt_a'_inj, hatt_a'_reg, ?_, ?_, ?_, ?_⟩
-  · -- Inactive handles `k ∉ S_blk` 100% untouched!
+  -- Inactive handle charts are unchanged, including their top marking outside the block.
+  have hinact : ∀ k : κ, k ∉ S_blk →
+      H'.hiTube k = H.hiTube k ∧ H'.hi.H3 k = H.hi.H3 k ∧
+      ∀ q : ModelH3, ((H'.hi.h3Chart k).symm q).1 = ((H.hi.h3Chart k).symm q).1 := by
     intro k hk
     have hka : k ≠ a := fun h => hk (h ▸ ha_S)
     have hkb : k ≠ b := fun h => hk (h ▸ hb_S)
@@ -2151,6 +2155,32 @@ theorem exists_single_annular_handle_slide_upperHalf_5d
     funext q; change H_4.hiTube k (φ_inv k q.1, q.2) = H.hiTube k q
     rw [hφ4]; dsimp only [Homeomorph.refl_apply]
     rw [slideUpperHalf_5d_hiTube, hT_inact k hka, hH3_tube_inact k hk]
+  have hBelt_inact : ∀ k : κ, k ∉ S_blk → H'.hiBelt3 k = H.hiBelt3 k := by
+    intro k hk
+    funext q
+    let m₁ := H.hiBelt3 k q
+    have hmem : (H.hi.collarHiHomeo.symm (m₁, 0)).1 ∈ H.hi.H3 k := by
+      change (H.hi.collarHiHomeo.symm (H.hiBelt3 k q, 0)).1 ∈ H.hi.H3 k
+      rw [H.hiBelt3_collar]
+      exact ((H.hi.h3Chart k).symm _).2
+    have hout : ∀ j ∈ S_blk, (H.hi.collarHiHomeo.symm (m₁, 0)).1 ∉ H.hi.H3 j := by
+      intro j hj hm
+      exact Set.disjoint_left.mp (H.hi.disjoint_H3 (fun h : k = j => hk (h.symm ▸ hj))) hmem hm
+    have hbot_out : ∀ m ∈ U_blk, H.hi.botEmb m ≠ (H.hi.collarHiHomeo.symm (m₁, 0)).1 := by
+      intro m hm hEq
+      rw [show (H.hi.collarHiHomeo.symm (m₁, 0)).1 = ((H.hi.h3Chart k).symm ⟨q.1, q.2.1⟩).1 from
+        H.hiBelt3_collar k q] at hEq
+      obtain ⟨hA, hAeq⟩ := H.hi_inter_bot_H3 k m _ hEq
+      rw [hAeq, H.hiAtt_eq_hiTube] at hm
+      exact Set.disjoint_left.mp (hU_disj k hk) hm ⟨_, rfl⟩
+    have hcol := (hH_col_out_step m₁ hout hbot_out).1 0
+    have hEq : (H'.hi.collarHiHomeo.symm (H'.hiBelt3 k q, 0)).1 =
+        (H'.hi.collarHiHomeo.symm (m₁, 0)).1 := by
+      rw [H'.hiBelt3_collar, (hinact k hk).2.2, hcol]
+      exact (H.hiBelt3_collar k q).symm
+    exact congrArg Prod.fst (H'.hi.collarHiHomeo.symm.injective (Subtype.ext hEq))
+  refine ⟨H', att_a', cT', hcT', rfl, rfl, hBelt_inact, hinact, ?_, hH_col_out_step,
+    hatt_a'_inj, hatt_a'_reg, ?_, ?_, ?_, ?_⟩
   · -- Collar above `s₀` 100% untouched!
     intro m₁ s hs
     have hs12 : (1 / 2 : ℝ) ≤ s.1 := le_trans hs₀_lo hs
