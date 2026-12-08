@@ -1037,7 +1037,7 @@ theorem cdx25p1_torusAscent_model
     (hd : 0 < d) (hd_le : d ≤ 1 / 16)
     (hσ : 0 < σ) (hσ_le : σ ≤ 1)
     (hσ_cos : (9 / 128 : ℝ) * σ ^ 2 * (1 + d) < d)
-    (hδ_band : 0 < δ_band)
+    (_hδ_band : 0 < δ_band)
     (hδ_α : (1 + d) * ε_t1 * ((1 / 8 : ℝ) * σ) ≤ δ_band)
     (hδ_ψ : (1 / 8 : ℝ) * σ ≤ δ_band)
     (hτ_bd : |τ_star| + δ_band < 1 / 2) (hφ_bd : |φ_star| + δ_band < 1 / 2)
@@ -1602,7 +1602,10 @@ theorem cdx25p1_torusAscent_model
     have hev0 : (tgReflY2D (!sgn) ev_q) 0 = -(1 + d) * Real.cos ((1 / 8 : ℝ) * σ * q.1.2.1 1) := by
       dsimp only [ev_q]; cases sgn <;> simp [tgReflY2D, rotAngle2D_torusAntiE0, mul_assoc] <;> ring
     have hev1 : (tgReflY2D (!sgn) ev_q) 1 = s_α * (1 + d) * Real.sin ((1 / 8 : ℝ) * σ * q.1.2.1 1) := by
-      dsimp only [ev_q, s_α]; cases sgn <;> simp [tgReflY2D, rotAngle2D_torusAntiE0, mul_assoc] <;> ring
+      dsimp only [ev_q, s_α]
+      cases sgn
+      · simp [tgReflY2D, rotAngle2D_torusAntiE0, mul_assoc]; ring
+      · simp [tgReflY2D, rotAngle2D_torusAntiE0, mul_assoc]
     have hΦ₀_eq : Φ₀ (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) =
         s2bShellPinched false τ_star φ_star s_star ε_s ε_t0 ε_t1 sgn
           (torusThickMap (rotAngle2D ((1 / 8 : ℝ) * (σ • q.1.2.1) 0) torusAntiE0) q.1.1.1 ev_q) := by

@@ -95,26 +95,35 @@ private lemma sub25BInj_parSubCap_injOn_outer_aux
       {z : Euc4 | 1 / 2 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧ ‖(euc4ToEuc2Prod z).1‖ ≤ 1 ∧
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1} := by
   intro z₁ hz₁ z₂ hz₂ hEq
-  have hStep : ∀ (z : Euc4), 1 / 2 ≤ ‖(euc4ToEuc2Prod z).1‖ → ‖(euc4ToEuc2Prod z).1‖ ≤ 1 →
-      ‖(euc4ToEuc2Prod z).2‖ ≤ 1 →
-      ∃ u' w' : ClosedD2,
-        u'.1 = swarmPuncDiskDiffeo2D.toEquiv (euc4ToEuc2Prod z).1 ∧
-        w'.1 = WithLp.toLp 2 ![ρ * (euc4ToEuc2Prod z).2 0,
-          offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z).2 1] ∧
-        1 / 2 ≤ ‖(u' : Euc2)‖ ∧ ‖(w' : Euc2)‖ ≤ δ_inj ∧
-        C'.disc.extMap z = C.disc.framing (u', w') := by
-    intro z hlo hhi hv
-    let p : StandardHandle :=
-      (⟨(euc4ToEuc2Prod z).1, mem_closedBall_zero_iff.mpr hhi⟩,
-       ⟨(euc4ToEuc2Prod z).2, mem_closedBall_zero_iff.mpr hv⟩)
-    obtain ⟨u', w', hu, hw, hn, hwn, hF⟩ := hMem p
-    refine ⟨u', w', hu, hw, by rw [hn]; exact hlo, hwn.trans hBound, ?_⟩
-    have hpz : handleToEuc4 p = z := by
-      dsimp only [p, handleToEuc4]; exact euc2ProdToEuc4_euc4ToEuc2Prod z
-    exact (congrArg C'.disc.extMap hpz.symm).trans ((C'.disc.extMap_eq p).trans hF)
-  obtain ⟨u₁', w₁', hu₁, hw₁, hn₁, hwn₁, hE₁⟩ := hStep z₁ hz₁.1 hz₁.2.1 hz₁.2.2
-  obtain ⟨u₂', w₂', hu₂, hw₂, hn₂, hwn₂, hE₂⟩ := hStep z₂ hz₂.1 hz₂.2.1 hz₂.2.2
-  have hpeq := hInj ⟨hn₁, hwn₁⟩ ⟨hn₂, hwn₂⟩ (hE₁.symm.trans (hEq.trans hE₂))
+  let p₁ : StandardHandle :=
+    (⟨(euc4ToEuc2Prod z₁).1, mem_closedBall_zero_iff.mpr hz₁.2.1⟩,
+     ⟨(euc4ToEuc2Prod z₁).2, mem_closedBall_zero_iff.mpr hz₁.2.2⟩)
+  let p₂ : StandardHandle :=
+    (⟨(euc4ToEuc2Prod z₂).1, mem_closedBall_zero_iff.mpr hz₂.2.1⟩,
+     ⟨(euc4ToEuc2Prod z₂).2, mem_closedBall_zero_iff.mpr hz₂.2.2⟩)
+  obtain ⟨u₁', w₁', hu₁, hw₁, hn₁, hwn₁, hF₁⟩ := hMem p₁
+  obtain ⟨u₂', w₂', hu₂, hw₂, hn₂, hwn₂, hF₂⟩ := hMem p₂
+  have hp₁1 : (p₁.1 : Euc2) = (euc4ToEuc2Prod z₁).1 := rfl
+  have hp₂1 : (p₂.1 : Euc2) = (euc4ToEuc2Prod z₂).1 := rfl
+  have hp₁2 : (p₁.2 : Euc2) = (euc4ToEuc2Prod z₁).2 := rfl
+  have hp₂2 : (p₂.2 : Euc2) = (euc4ToEuc2Prod z₂).2 := rfl
+  rw [hp₁1] at hu₁ hn₁
+  rw [hp₂1] at hu₂ hn₂
+  rw [hp₁2] at hw₁
+  rw [hp₂2] at hw₂
+  have hlo₁ : 1 / 2 ≤ ‖(u₁' : Euc2)‖ := by rw [hn₁]; exact hz₁.1
+  have hlo₂ : 1 / 2 ≤ ‖(u₂' : Euc2)‖ := by rw [hn₂]; exact hz₂.1
+  have hpz₁ : handleToEuc4 p₁ = z₁ := by
+    dsimp only [p₁, handleToEuc4]; exact euc2ProdToEuc4_euc4ToEuc2Prod z₁
+  have hpz₂ : handleToEuc4 p₂ = z₂ := by
+    dsimp only [p₂, handleToEuc4]; exact euc2ProdToEuc4_euc4ToEuc2Prod z₂
+  have hE₁ : C'.disc.extMap z₁ = C.disc.framing (u₁', w₁') :=
+    (congrArg C'.disc.extMap hpz₁.symm).trans ((C'.disc.extMap_eq p₁).trans hF₁)
+  have hE₂ : C'.disc.extMap z₂ = C.disc.framing (u₂', w₂') :=
+    (congrArg C'.disc.extMap hpz₂.symm).trans ((C'.disc.extMap_eq p₂).trans hF₂)
+  have hpeq : (u₁', w₁') = (u₂', w₂') :=
+    @hInj (u₁', w₁') ⟨hlo₁, hwn₁.trans hBound⟩ (u₂', w₂') ⟨hlo₂, hwn₂.trans hBound⟩
+      (hE₁.symm.trans (hEq.trans hE₂))
   have h1 : (euc4ToEuc2Prod z₁).1 = (euc4ToEuc2Prod z₂).1 :=
     swarmPuncDiskDiffeo2D.toEquiv.injective
       (hu₁.symm.trans ((congrArg (fun q : StandardHandle => (q.1 : Euc2)) hpeq).trans hu₂))
@@ -127,12 +136,12 @@ private lemma sub25BInj_parSubCap_injOn_outer_aux
   have h2 : (euc4ToEuc2Prod z₁).2 = (euc4ToEuc2Prod z₂).2 := by
     have h0 : ρ * (euc4ToEuc2Prod z₁).2 0 = ρ * (euc4ToEuc2Prod z₂).2 0 := by
       have h := congrArg (fun v : Euc2 => v 0) hw_eq
-      simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero] at h
+      simp only [Matrix.cons_val_zero] at h
       exact h
     have h1' : offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₁).2 1 =
         offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₂).2 1 := by
       have h := congrArg (fun v : Euc2 => v 1) hw_eq
-      simp only [WithLp.ofLp_toLp, Matrix.cons_val_one, Matrix.cons_val_zero] at h
+      simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h
       exact h
     have hsgn : (if sgn then -ρ else ρ) ≠ 0 := by cases sgn <;> simp [hρ0.ne']
     ext i; fin_cases i

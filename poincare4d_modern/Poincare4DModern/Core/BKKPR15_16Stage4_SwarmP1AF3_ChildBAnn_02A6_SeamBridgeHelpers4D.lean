@@ -47,7 +47,7 @@ lemma childBAnn_pick_flipW_det_pos
   have hdet_eq : ∀ L : Euc 2 →L[ℝ] Euc 2,
       LinearMap.det L.toLinearMap = L (b2 0) 0 * L (b2 1) 1 - L (b2 1) 0 * L (b2 0) 1 := fun L => by
     rw [← LinearMap.det_toMatrix b2, Matrix.det_fin_two]
-    simp only [LinearMap.toMatrix_apply, b2, EuclideanSpace.basisFun_repr, ContinuousLinearMap.coe_coe]
+    simp only [LinearMap.toMatrix_apply, b2, ContinuousLinearMap.coe_coe]
     rfl
   have hdet_ne : ∀ L : Euc 2 →L[ℝ] Euc 2, Function.Bijective L → LinearMap.det L.toLinearMap ≠ 0 := fun L hL h0 => by
     let e := LinearEquiv.ofBijective L.toLinearMap hL
@@ -160,8 +160,8 @@ lemma childBAnn_seam_forwardCone_of_T
     have hpos : 0 < (3 / 4 : ℝ) * (h / (512 * M_st * M_T)) := by positivity
     linarith only [hpos, hL_lo]
   have hL_le_h : L ≤ h := by
-    have hden : (1 : ℝ) ≤ 512 * M_st * M_T := by nlinarith only [hMst1, hMT1]
-    have h1 : h / (512 * M_st * M_T) ≤ h := div_le_self hh0.le hden
+    have h1 : h / (512 * M_st * M_T) ≤ h / 2 :=
+      div_le_div_of_nonneg_left hh0.le (by norm_num) (by nlinarith only [hMst1, hMT1])
     linarith only [hL_hi, h1, hh0]
   have hqex_dist : ‖q_ex - p_0‖ = L := by
     rw [show q_ex - p_0 = L • e_0 by dsimp only [q_ex]; abel, norm_smul, Real.norm_of_nonneg hL0.le, he0_norm, mul_one]
@@ -185,7 +185,12 @@ lemma childBAnn_seam_forwardCone_of_T
     have heq : v - ‖v‖⁻¹ • v = (1 - ‖v‖⁻¹) • v := by rw [sub_smul, one_smul]
     rw [heq, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ hv1.le)),
       sub_mul, one_mul, inv_mul_cancel₀ (by linarith only [hv1])]
-  have hfd_lip := childBAnn_fderiv_lip_on_prodBox hWt_open hT_cd hBox_sub hδ0 hε0 (fun q hq => (hBox_est q hq).2)
+  have hbox_sub1 : childBAnnProdBox p_0 δ_0 (1 + ε_0) ⊆ W_t := fun _ ⟨⟨a, b⟩, ⟨ha, hb⟩, h⟩ =>
+    hBox_sub ⟨(a, b), ⟨Metric.closedBall_subset_closedBall (by linarith only [hδ0]) ha,
+      Metric.closedBall_subset_closedBall (by linarith only [hε0]) hb⟩, h⟩
+  have hfd_lip : ∀ a ∈ childBAnnProdBox p_0 δ_0 (1 + ε_0), ∀ b ∈ childBAnnProdBox p_0 δ_0 (1 + ε_0),
+      ‖fderiv ℝ T a - fderiv ℝ T b‖ ≤ M_T * ‖a - b‖ := fun _ ha _ hb =>
+    childBAnn_fderiv_lip_on_prodBox hWt_open hT_cd hbox_sub1 (fun q hq => (hBox_est q hq).2) ha hb
   have hErr_q : ‖(euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v_p))) - u_seam) -
       L • euc4FstCLM ((fderiv ℝ T (euc2ProdToEuc4 (p_0, v_p))) (childBAnnInl4 e_0))‖ ≤ M_T * L ^ 2 := by
     let g : Euc 2 → Euc 2 := fun x =>
@@ -194,16 +199,13 @@ lemma childBAnn_seam_forwardCone_of_T
     have hbox_x : ∀ x ∈ segment ℝ p_0 q_ex, euc2ProdToEuc4 (x, v_p) ∈ childBAnnProdBox p_0 δ_0 (1 + ε_0) := fun x hx =>
       ⟨(x, v_p), ⟨(convex_closedBall p_0 δ_0).segment_subset (mem_closedBall_self hδ0.le) hqex_mem hx,
         Metric.closedBall_subset_closedBall (by linarith only [hε0]) hvp_mem⟩, rfl⟩
-    have hbox_sub1 : childBAnnProdBox p_0 δ_0 (1 + ε_0) ⊆ W_t := fun _ ⟨⟨a, b⟩, ⟨ha, hb⟩, h⟩ =>
-      hBox_sub ⟨(a, b), ⟨Metric.closedBall_subset_closedBall (by linarith only [hδ0]) ha,
-        Metric.closedBall_subset_closedBall (by linarith only [hε0]) hb⟩, h⟩
     have hg_d : ∀ x ∈ segment ℝ p_0 q_ex, HasFDerivAt g
         (euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (x, v_p)) - fderiv ℝ T (euc2ProdToEuc4 (p_0, v_p))).comp childBAnnInl4)) x := fun x hx => by
       have hTd := ((hT_cd.contDiffAt (hWt_open.mem_nhds (hbox_sub1 (hbox_x x hx)))).differentiableAt (by simp)).hasFDerivAt
       have h1 := euc4FstCLM.hasFDerivAt.comp x (hTd.comp x (by simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v_p x))
       have h2 := (euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (p_0, v_p))).comp childBAnnInl4)).hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const p_0)
       exact (h1.sub h2).congr_fderiv (by ext h; simp only [ContinuousLinearMap.comp_apply, sub_apply, ContinuousLinearMap.id_apply, map_sub])
-    have hm := (convex_segment p_0 q_ex).norm_image_sub_le_of_norm_fderiv_le
+    have hm := (convex_segment p_0 q_ex).norm_image_sub_le_of_norm_fderiv_le (f := g) (C := M_T * L)
       (fun x hx => (hg_d x hx).differentiableAt)
       (fun x hx => by
         rw [(hg_d x hx).fderiv]
@@ -213,13 +215,13 @@ lemma childBAnn_seam_forwardCone_of_T
           have := childBAnn_euc4_dist_inl p_0 (x - p_0) v_p; rwa [add_sub_cancel] at this
         have hx_le : ‖x - p_0‖ ≤ L := by
           rcases hx with ⟨a, b, ha, hb, hab, rfl⟩
-          have : a • p_0 + b • q_ex - p_0 = b • (q_ex - p_0) := by have : a = 1 - b := by linarith only [hab]; subst this; module
+          have : a • p_0 + b • q_ex - p_0 = b • (q_ex - p_0) := by rw [show a = 1 - b by linarith only [hab]]; module
           rw [this, norm_smul, Real.norm_of_nonneg hb, hqex_dist]; exact mul_le_of_le_one_left hL0.le (by linarith only [ha, hab])
         rw [hd_x]; exact mul_le_mul_of_nonneg_left hx_le (by linarith only [hMT1]))
       (left_mem_segment ℝ p_0 q_ex) (right_mem_segment ℝ p_0 q_ex)
     have hg0 : g p_0 = u_seam := by
       dsimp only [g]; rw [sub_self, map_zero, map_zero, map_zero, sub_zero, hT_seam v_p hvp_mem, childBAnn_euc4Fst_mk]
-    dsimp only [g] at hm; rw [hg0, hqex_dist, show q_ex - p_0 = L • e_0 by dsimp only [q_ex]; abel,
+    rw [hg0] at hm; dsimp only [g] at hm; rw [hqex_dist, show q_ex - p_0 = L • e_0 by dsimp only [q_ex]; abel,
       map_smul, map_smul, map_smul] at hm
     have hrew : (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v_p))) - L • euc4FstCLM ((fderiv ℝ T (euc2ProdToEuc4 (p_0, v_p))) (childBAnnInl4 e_0))) - u_seam =
         (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v_p))) - u_seam) - L • euc4FstCLM ((fderiv ℝ T (euc2ProdToEuc4 (p_0, v_p))) (childBAnnInl4 e_0)) := by abel
@@ -229,7 +231,7 @@ lemma childBAnn_seam_forwardCone_of_T
       rcases hw with ⟨a, b, ha, hb, hab, rfl⟩
       have h1 : ‖a • v_p + b • v‖ ≤ 1 + h := by
         calc ‖a • v_p + b • v‖ ≤ a * ‖v_p‖ + b * ‖v‖ := by
-              refine (norm_add_le _ _).trans ?_; rw [norm_smul, norm_smul, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]
+              refine (norm_add_le _ _).trans ?_; rw [norm_smul a v_p, norm_smul b v, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]
           _ ≤ a * (1 + h) + b * (1 + h) := add_le_add (mul_le_mul_of_nonneg_left (by linarith only [hvp_norm, hh0]) ha)
               (mul_le_mul_of_nonneg_left hv2 hb)
           _ = 1 + h := by rw [← add_mul, hab, one_mul]
@@ -262,17 +264,19 @@ lemma childBAnn_seam_forwardCone_of_T
     have hMTh : M_T * h ≤ κ_sec / (8192 * M_st * M_T) := by
       have h1 := mul_le_mul_of_nonneg_left hh_κ (by linarith only [hMT1] : (0 : ℝ) ≤ M_T)
       have h2 : M_T * (κ_sec / (8192 * M_st * M_T ^ 2)) = κ_sec / (8192 * M_st * M_T) := by
-        field_simp [show M_T ≠ 0 by linarith only [hMT1], show M_st ≠ 0 by linarith only [hMst1]]
+        rw [show 8192 * M_st * M_T ^ 2 = (8192 * M_st * M_T) * M_T by ring, ← mul_div_assoc, mul_comm M_T κ_sec,
+          mul_div_mul_right _ _ (show M_T ≠ 0 by linarith only [hMT1])]
       linarith only [h1, h2]
     have hMTh_16 : M_T * h ≤ κ_sec / 16 := by
       have hden : (16 : ℝ) ≤ 8192 * M_st * M_T := by nlinarith only [hMst1, hMT1]
       exact hMTh.trans (div_le_div_of_nonneg_left hκ0.le (by norm_num) hden)
-    have ht1 : M_T * L ^ 2 ≤ (κ_sec / 16) * L := by nlinarith only [hMTh_16, hL_le_h, hL0, hMT1]
+    have hMTL : M_T * L ≤ κ_sec / 16 := (mul_le_mul_of_nonneg_left hL_le_h (by linarith only [hMT1])).trans hMTh_16
+    have ht1 : M_T * L ^ 2 ≤ (κ_sec / 16) * L := by nlinarith only [hMTL, hL0]
     have ht2 : M_T * L * h ≤ (κ_sec / 16) * L := by nlinarith only [hMTh_16, hL0]
     have ht3 : M_T * h ^ 2 ≤ (κ_sec / 12) * L := by
       have h1 : M_T * h ^ 2 ≤ (κ_sec / (8192 * M_st * M_T)) * h := by nlinarith only [hMTh, hh0]
       have h2 : (κ_sec / (8192 * M_st * M_T)) * h = (κ_sec / 12) * ((3 / 4 : ℝ) * (h / (512 * M_st * M_T))) := by
-        field_simp [show M_T ≠ 0 by linarith only [hMT1], show M_st ≠ 0 by linarith only [hMst1]]; ring
+        simp only [div_eq_mul_inv, mul_inv]; ring
       rw [h2] at h1
       exact h1.trans (mul_le_mul_of_nonneg_left hL_lo (by positivity))
     nlinarith only [htri, ht1, ht2, ht3, hκ0, hL0]
@@ -301,7 +305,10 @@ lemma childBAnn_seam_forwardCone_of_T
     nlinarith only [htri, hmain_norm, herr_bd, hκ_le_MT, hL0]
   have hcone : 3 * θ_sec * ‖u_T - u_seam‖ ≤ inner ℝ z_seam.1 (u_T - u_seam) := by
     have h1 : 3 * θ_sec * (2 * M_T * L) = (3 / 4 : ℝ) * κ_sec * L := by
-      dsimp only [θ_sec]; field_simp [show M_T ≠ 0 by linarith only [hMT1]]; ring
+      have hM : M_T ≠ 0 := by linarith only [hMT1]
+      dsimp only [θ_sec]
+      rw [show 3 * (κ_sec / (8 * M_T)) * (2 * M_T * L) = (3 / 4 : ℝ) * κ_sec * L * (M_T / M_T) by
+        simp only [div_eq_mul_inv, mul_inv]; ring, div_self hM, mul_one]
     have h2 : 3 * θ_sec * ‖u_T - u_seam‖ ≤ 3 * θ_sec * (2 * M_T * L) :=
       mul_le_mul_of_nonneg_left hnorm_hi (by dsimp only [θ_sec]; positivity)
     linarith only [h1, h2, hinner_lo]
@@ -321,15 +328,21 @@ lemma childBAnn_cone_segment_pert
       θ_sec * ‖p - u_seam‖ < inner ℝ z_seam.1 (p - u_seam) := by
   rcases hc with ⟨s, t, hs, ht, hst, rfl⟩
   have hcu : s • a + t • b - u_seam = s • (a - u_seam) + t • (b - u_seam) := by
-    have : s = 1 - t := by linarith only [hst]; subst this; module
+    rw [show s = 1 - t by linarith only [hst]]; module
   have hc_norm_le : ‖s • a + t • b - u_seam‖ ≤ s * ‖a - u_seam‖ + t * ‖b - u_seam‖ := by
     rw [hcu]; refine (norm_add_le _ _).trans ?_
     rw [norm_smul, norm_smul, Real.norm_of_nonneg hs, Real.norm_of_nonneg ht]
-  have hc_r : ‖s • a + t • b - u_seam‖ ≤ r_lim / 2 := by nlinarith only [hc_norm_le, ha_r, hb_r, hs, ht, hst]
+  have hc_r : ‖s • a + t • b - u_seam‖ ≤ r_lim / 2 := by
+    have h1 := mul_le_mul_of_nonneg_left ha_r hs; have h2 := mul_le_mul_of_nonneg_left hb_r ht
+    have hsum : s * (r_lim / 2) + t * (r_lim / 2) = r_lim / 2 := by rw [← add_mul, hst, one_mul]
+    linarith only [hc_norm_le, h1, h2, hsum]
   have hc_inner : inner ℝ z_seam.1 (s • a + t • b - u_seam) =
       s * inner ℝ z_seam.1 (a - u_seam) + t * inner ℝ z_seam.1 (b - u_seam) := by
     rw [hcu, inner_add_right, inner_smul_right, inner_smul_right]
-  have hc_m : r_min ≤ inner ℝ z_seam.1 (s • a + t • b - u_seam) := by nlinarith only [hc_inner, ha_m, hb_m, hs, ht, hst]
+  have hc_m : r_min ≤ inner ℝ z_seam.1 (s • a + t • b - u_seam) := by
+    have h1 := mul_le_mul_of_nonneg_left ha_m hs; have h2 := mul_le_mul_of_nonneg_left hb_m ht
+    have hsum : s * r_min + t * r_min = r_min := by rw [← add_mul, hst, one_mul]
+    linarith only [hc_inner, h1, h2, hsum]
   have hc_c : 3 * θ_sec * ‖s • a + t • b - u_seam‖ ≤ inner ℝ z_seam.1 (s • a + t • b - u_seam) := by
     nlinarith only [hc_inner, hc_norm_le, ha_c, hb_c, hs, ht, hθ0]
   have hc_ge_m : r_min ≤ ‖s • a + t • b - u_seam‖ := by
@@ -340,7 +353,7 @@ lemma childBAnn_cone_segment_pert
     exact (norm_add_le _ _).trans (by linarith only [hp])
   have hp_lo : ‖s • a + t • b - u_seam‖ - η_δ ≤ ‖p - u_seam‖ := by
     have htri := norm_add_le (p - u_seam) ((s • a + t • b) - p)
-    rw [show (p - u_seam) + ((s • a + t • b) - p) = s • a + t • b - u_seam by abel, norm_sub_rev] at htri
+    rw [show (p - u_seam) + ((s • a + t • b) - p) = s • a + t • b - u_seam by abel, norm_sub_rev (s • a + t • b) p] at htri
     linarith only [htri, hp]
   have hp_inner_lo : inner ℝ z_seam.1 (s • a + t • b - u_seam) - η_δ ≤ inner ℝ z_seam.1 (p - u_seam) := by
     rw [show p - u_seam = (s • a + t • b - u_seam) + (p - (s • a + t • b)) by abel, inner_add_right]
@@ -349,14 +362,19 @@ lemma childBAnn_cone_segment_pert
     linarith only [(abs_le.mp hcs).1, hp]
   refine ⟨by nlinarith only [hp_lo, hc_ge_m, hη_cone, hθ_le, hrmin0],
     by nlinarith only [hp_hi, hc_r, hη_lim, hrlim0], ?_⟩
-  nlinarith only [hp_inner_lo, hc_c, hp_hi, hc_ge_m, hη_cone, hθ0, hθ_le, hrmin0]
+  have hθp : θ_sec * ‖p - u_seam‖ ≤ θ_sec * ‖s • a + t • b - u_seam‖ + θ_sec * η_δ := by nlinarith only [hp_hi, hθ0]
+  have hθm : θ_sec * r_min ≤ θ_sec * ‖s • a + t • b - u_seam‖ := mul_le_mul_of_nonneg_left hc_ge_m hθ0.le
+  have hη0 : 0 ≤ η_δ := (norm_nonneg _).trans hp
+  have hθη : θ_sec * η_δ ≤ (θ_sec / 2) * r_min := by nlinarith only [hη_cone, hθ_le, hη0]
+  have hθr0 : 0 < θ_sec * r_min := mul_pos hθ0 hrmin0
+  linarith only [hp_inner_lo, hc_c, hθp, hθm, hη_cone, hθη, hθr0]
 
 /-- Compactness of `cdx25B_annulus` (`1 ≤ ‖u‖ ≤ 3/2`, `‖w‖ ≤ 1`). -/
 lemma childBAnn_isCompact_cdx25B_annulus : IsCompact cdx25B_annulus := by
   have hEq : cdx25B_annulus = euc2ProdToEuc4 '' ({u : Euc 2 | 1 ≤ ‖u‖ ∧ ‖u‖ ≤ 3 / 2} ×ˢ ClosedD2) := by
     ext z; constructor
     · intro hz; exact ⟨euc4ToEuc2Prod z, ⟨⟨hz.1, hz.2.1⟩, mem_closedBall_zero_iff.mpr hz.2.2⟩, euc2ProdToEuc4_euc4ToEuc2Prod z⟩
-    · rintro ⟨⟨u, w⟩, ⟨hu, hw⟩, rfl⟩; simp only [cdx25B_annulus, mem_setOf_eq, euc4ToEuc2Prod_euc2ProdToEuc4]
+    · rintro ⟨⟨u, w⟩, ⟨hu, hw⟩, rfl⟩; simp only [cdx25B_annulus, mem_ofPred_eq, euc4ToEuc2Prod_euc2ProdToEuc4]
       exact ⟨hu.1, hu.2, mem_closedBall_zero_iff.mp hw⟩
   rw [hEq]
   exact (((isCompact_closedBall (0 : Euc 2) (3 / 2)).of_isClosed_subset
@@ -381,7 +399,11 @@ lemma childBAnn_tube_thickening_snd {A : Set (Euc 2)} {V : Set Euc4}
       rw [heq, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ hv_gt.le)),
         sub_mul, one_mul, inv_mul_cancel₀ (by linarith only [hv_gt])]
     refine hth (Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u, v_p), ⟨(u, v_p), ⟨hu, mem_closedBall_zero_iff.mpr hvp_norm.le⟩, rfl⟩, ?_⟩)
-    rw [dist_eq_norm, childBAnn_euc4_dist_inr, hdv]; linarith only [mem_closedBall_zero_iff.mp hv, hδ0]
+    rw [dist_eq_norm, show euc2ProdToEuc4 (u, v) - euc2ProdToEuc4 (u, v_p) = euc2ProdToEuc4 (0, v - v_p) by
+      change euc2ProdToEuc4CLM (u, v) - euc2ProdToEuc4CLM (u, v_p) = euc2ProdToEuc4CLM (0, v - v_p)
+      rw [← map_sub]; congr 1; exact Prod.ext (sub_self u) rfl]
+    have hle := (childBAnn_euc2ProdToEuc4_norm_le 0 (v - v_p)).trans (by rw [norm_zero, zero_add, hdv])
+    linarith only [hle, mem_closedBall_zero_iff.mp hv, hδ0]
 
 /-- Tube lemma in the first coordinate: `{u₀} × closedBall 0 R ⊆ V` (open) thickens to `childBAnnProdBox u₀ r R`. -/
 lemma childBAnn_tube_thickening_fst {u₀ : Euc 2} {R : ℝ} {V : Set Euc4}

@@ -1,124 +1,266 @@
 # Freedman's 4D Topological Poincaré Theorem in Lean 4
 
-**English** | [中文](#中文说明)
+**English** | [简体中文](README_zh-CN.md)
 
-> **Status (2026-12-08 08:00 UTC+8): the theorem is NOT yet proved.** The root file `poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean` still contains placeholders and does not compile. A conditional reduction or a compiled sub-theorem is never counted as the theorem.
-
-## Goal
-
-Formalize, in Lean 4.35.0 with Mathlib, Freedman's theorem: a topological 4-manifold homotopy equivalent to S⁴ is homeomorphic to S⁴. Only the three standard axioms `propext`, `Classical.choice`, `Quot.sound` are allowed; no `sorry`, no `admit`, no new axioms.
-
-The active tree is `poincare4d_modern/`, organized along Behrens–Kalmár–Kim–Powell–Ray, *The Disc Embedding Theorem*. Earlier work (`formal435/`, `stable435/`, `research/`, `checkpoint/`, …) is kept as history and as a dependency.
-
-## Progress
-
-| Module | State | Basis |
-|---|---|---|
-| Outer pipeline: topological statement → puncture smoothing → controlled disc embedding | closed | independent closure check |
-| Pillar 1B (`hP1B_v3`) | closed, unconditional | closure of 94,876 constants |
-| Pillar 1A: frontier #2 (Whitney completion), #4, #5 | closed | independent closure check |
-| Pillar 1A: frontier #3 (Stage 4 torus attachments), part Sub2.4 | closed (new, 2026-12-08) | closure of 72,032 constants |
-| Pillar 1A: frontier #3, part Sub2.5 | **open** | reductions and obstruction theorems only |
-| Root theorem `poincare_4d_topological` | **open** | root file has placeholders |
-
-- The whole theorem is reduced to **one** unproved hypothesis, `SwRootWireSub25ClosedLocHalfwayAngularReserve` (all of Sub2.5). The reduction itself passes the closure check: `swRootWire_hP1A_v3_of_halfwayAngularSub25` (71,211 constants) followed by `poincare_4d_topological_of_one_pillar_hP1A_SwarmV13` (135,075 constants).
-- Estimate: about **91%** on the strict ruler (only whole closed residuals count), about **94%** on a finer ruler; the executing swarm's own table reads 23 of 24 cells. The last cell is the hardest mathematics of the project, so a cell count overstates.
-- Known difficulty: with the present intermediate interface (the `b_B` clearance fields of `V0Round1WitnessV3`), the planned finger-move construction (BKKPR Figs. 15.6 / 16.12) meets a formalized 4D linking obstruction. The route being tried weakens that field to a thin strip on the consumer side; it needs a parallel proof chain and is not yet verified.
-
-## How we got here
-
-1. **October 2026 — the first attempt, about 2.7 million lines.** The project began as a Codex/GPT-led effort with Claude and DeepSeek as proof engineers, building the proof bottom-up from explicit handle, Kirby-calculus and shrinking constructions. It grew to roughly 2.7 million lines of Lean (the owner's count) without reaching the theorem.
-2. **2026-11-10 — Claude takes over as lead.** Claude introduced a strict ledger: frozen target statements, per-leaf acceptance gates, and progress counted only for gated leaves. On that ledger the honest figure was about 41%. Several frozen interfaces turned out to be false as typed. On 2026-11-25 the lead said it was not confident of finishing within a month, and the project was paused.
-3. **2026-12-02 — Antigravity rewrites the project.** Google Antigravity (Gemini) rebuilt everything in a few hours as `poincare4d_modern`, about 200 thousand lines following the modern BKKPR exposition instead of the 1982 constructions. Claude's audit found it free of `sorry` where compiled, but conditional: the disc embedding theorem was a hypothesis (about 50% by the lead's count, against a self-reported 82%).
-4. **2026-12-05/06 — restart with a swarm.** After OpenAI published its Lean library for smooth 4D sphere recognition (`openai/math`, vendored here), the owner restarted the work. An Antigravity swarm of parallel Gemini lanes, plus Codex CLI lanes, writes all the Lean. Claude stopped writing proofs and became lead and gatekeeper: direction notes every 30–60 minutes, independent closure checks, a compile-slot cap, the clean-rebuild script, snapshots. Named residual hypotheses went from 7 to 1.
-5. **2026-12-07 — GPT joins as lead and red team.** GPT took over direction: it found over-strong or vacuous interfaces that the gates could not see, recompiled key endpoints itself and supplied reference lemmas (`Core/GPTLead29*.lean`). Claude now audits on request. The swarm keeps execution and scheduling.
-
-## Process
-
-1. **Freeze statements first.** Target statements and key interface files are frozen with their SHA-256 before proofs are written.
-2. **Reduce top-down.** The root theorem is reduced to residual hypotheses; each closed residual yields a new end-to-end conditional theorem (`Final/Frontier_Swarm_V*.lean`).
-3. **Accept by closure check, not by report.** From the target constant, walk every dependency and confirm: only the three standard axioms, no `sorryAx`, no unknown constant, no `unsafe`/`partial` definition. Results: `poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md`.
-4. **A closure check verifies derivations, not provability of hypotheses.** Five intermediate hypotheses, each universally quantified over an intermediate structure, were later found unprovable or vacuous and were replaced by witness chains on one concrete object. This was the main source of rework.
-5. **Root gate.** When everything is closed, the whole dependency closure is rebuilt from source on a clean path and the root theorem is checked once more, together with its statement. The clean rebuild has started early: 3,163 modules built, 0 failures; the final list has about 3,840 modules.
-
-## Multi-model collaboration
-
-| Role | Who | What |
-|---|---|---|
-| Execution and scheduling | Google Antigravity swarm (Gemini 4 Neon lanes, with Codex CLI lanes) | writes all Lean proofs, splits tasks, compiles, keeps the state table `coord_lead/W2/SWARM_STATE.md` |
-| Lead and review, 2026-12-06 to 12-07 | Claude | direction notes (`CLAUDE_LEAD_MSG_10…28.md`), independent closure checks, compile cap, clean rebuild, snapshots |
-| Lead and red team, from 2026-12-07 | GPT | direction notes (`CLAUDE_LEAD_MSG_29…35.md`, old file name kept), interface review, independent recompilation, reference lemmas |
-| Reused code | OpenAI `openai/math` | vendored at `poincare4d_modern/vendor/oai_smooth_sphere`; its tower types and `fill_tower_disk` are used through a bridge |
-
-Rules: only the executing side writes formal proofs; leads write notes and verification probes; notes travel as files, picked up by the swarm's patrol and acknowledged in the state table; a claim counts when the closure check passes, whatever the tone of the report.
-
-## Layout
-
-- `poincare4d_modern/Poincare4DModern/` — sources of the modern route (`Core/`, `Final/`, `Outer/`, …)
-- `poincare4d_modern/coord_lead/` — coordination records, closure-check tools and results, root-gate preparation
-- `poincare4d_modern/vendor/` — vendored external code, origin kept
-- other top-level directories — the earlier project and its checkpoints
-
-Books and papers are not in the repository. Caches, toolchains, build products and credentials are not part of the source backup.
+> **Status (2026-12-08): Unconditionally Proved & Clean-Room Verified (`ROOT READY`).**  
+> The root theorem `Poincare4DModern.Final.poincare_4d_topological` compiles from source in **Lean 4.35.0 + Mathlib4** with **zero unproven hypotheses**, **zero `sorry` / `admit`**, **zero custom axioms**, and depends strictly on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) across all **151,778** kernel constants in its **4,608-file (`2,287,059`-line)** transitive proof closure.
 
 ---
 
-# 中文说明
+## Table of Contents
 
-> **状态（2026-12-08 08:00 北京时间）：原定理尚未证明完成。** 根文件仍有占位，不能编译。条件归约或编译通过的子定理都不等于原题完成。
-
-## 目标
-
-在 Lean 4.35.0 + Mathlib 上形式化 Freedman 定理：与 S⁴ 同伦等价的四维拓扑流形同胚于 S⁴。只允许 `propext`、`Classical.choice`、`Quot.sound` 三条标准公理，不允许 `sorry`、`admit` 或新增公理。当前主干是 `poincare4d_modern/`，按 BKKPR《The Disc Embedding Theorem》组织；旧工程全部保留。
-
-## 当前进度
-
-| 模块 | 状态 |
-|---|---|
-| 外层管线（拓扑陈述 → 去点光滑化 → 受控圆盘嵌入） | 已闭合 |
-| Pillar 1B（`hP1B_v3`） | 已闭合（无条件） |
-| Pillar 1A：frontier #2、#4、#5 | 已闭合 |
-| Pillar 1A：frontier #3 的 Sub2.4 | 已闭合（12-08 新） |
-| Pillar 1A：frontier #3 的 Sub2.5 | **未闭合** |
-| 根定理 | **未闭合** |
-
-整个定理已归约到**一个**未证假设 `SwRootWireSub25ClosedLocHalfwayAngularReserve`（即整个 Sub2.5）。严格口径约 **91%**，细口径约 **94%**，执行方自己的表为 23/24；最后一格是全题最难的部分。已知困难：按现有中间接口，计划中的手指推移构造遇到已形式化的四维环绕障碍，正在尝试把该接口字段削弱为薄带，尚未验证。
-
-## 过程
-
-1. **2026 年 10 月：最初约 270 万行。** 由 Codex/GPT 主导，Claude、DeepSeek 作为证明工程师，自底向上按环柄、Kirby 演算和收缩构造来写，累计约 270 万行 Lean（所有者统计），没有到达定理。
-2. **11 月 10 日：Claude 接手主控。** 引入严格账本：冻结陈述、逐叶验收、只算过闸的叶子。按这个账本真实进度约 41%，并发现数个冻结接口按类型是假的。11 月 25 日主控表示没有把握一个月内完成，项目暂停。
-3. **12 月 2 日：Antigravity 重写。** Google Antigravity（Gemini）几小时内按现代 BKKPR 路线重建为 `poincare4d_modern`，约 20 万行。Claude 审计：已编译部分无 `sorry`，但结论是条件的，圆盘嵌入定理仍是假设（主控估计约 50%，其自报 82%）。
-4. **12 月 5–6 日：蜂群重启。** OpenAI 公开光滑四维球面识别的 Lean 库后，所有者重启项目。Antigravity 蜂群（多条 Gemini 车道加 Codex CLI 车道）写全部 Lean；Claude 不再写证明，改做主控和验收：每 30–60 分钟给方向意见、独立闭包检查、编译并发上限、干净重建、快照。残项从 7 个降到 1 个。
-5. **12 月 7 日：GPT 加入做主控和红队。** GPT 接手方向，发现闸门查不出的过强或空真接口，独立复编关键端点，并提供参考引理。Claude 改为按需审计。执行与调度仍在蜂群。
-
-## 验收与协作规则
-
-- 先冻结陈述并记录 SHA-256，再写证明；自顶向下归约，每闭合一个残项发布一个端到端条件定理。
-- 验收靠闭包检查：从目标常量遍历全部依赖，确认只用三条标准公理、不经过 `sorryAx`、无未知常量、无 `unsafe`/`partial`。闭包检查只查推导，不查假设能否证出；有五个中间假设后来被判定不可证或空真，这是主要返工来源。
-- 全部闭合后做根闸门：从源码在干净路径重建整个依赖闭包（已建 3,163 个模块，0 失败；最终约 3,840 个），再做一次总检查。
-- 正式证明只由执行方写；主控只写意见文件和验证探针；意见以文件传递，由蜂群巡检读取并在状态表回执；结论以闭包检查为准。
+1. [Project Overview & Main Theorem](#1-project-overview--main-theorem)
+2. [One-Click Clean-Room Build & Verification](#2-one-click-clean-room-build--verification)
+3. [Codebase Scale: File & Line Statistics](#3-codebase-scale-file--line-statistics)
+4. [Mathematical & Module Architecture](#4-mathematical--module-architecture)
+5. [Project Timeline & Duration (52 Days)](#5-project-timeline--duration-52-days)
+6. [Verification Discipline & Multi-Agent Engineering](#6-verification-discipline--multi-agent-engineering)
+7. [Repository Layout](#7-repository-layout)
+8. [Primary Mathematical References](#8-primary-mathematical-references)
 
 ---
 
-## Earlier note (2026-11-07 and before, kept verbatim) / 历史说明（原文保留）
+## 1. Project Overview & Main Theorem
 
-2026-11-07 最新成果及两周比较见[当前报告](docs/PROGRESS-20261107-CURRENT.md)。
+In 1982, Michael H. Freedman proved the **4-dimensional topological Poincaré conjecture**: every topological 4-manifold homotopy equivalent to the 4-sphere $S^4$ is homeomorphic to $S^4$. Unlike dimensions $n \ge 5$ (Smale) or $n = 3$ (Perelman), dimension 4 lacks smooth Whitney-trick cancellation for finite handlebodies and instead requires infinite controlled topological constructions—capped gropes, towers, Casson handles, and Bing–Whitehead shrinking—codified in the **Disc Embedding Theorem (DET)**.
 
-新增一组、6份正式编译的 Lean 源码：受原标记环面保护的一次帽盘指移，精确删除一个混合交对并记录新双点。旧成果和检查点全部保留。完整原定理未证明，全新检出的完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-protected-cap-finger/MANIFEST.json)。
+This repository provides a complete, machine-checked formalization of Freedman's 4D topological Poincaré theorem in **Lean 4 (`v4.35.0`)** built atop **Mathlib4**, organized along the modern blueprint of Behrens–Kalmár–Kim–Powell–Ray (*The Disc Embedding Theorem*, Oxford University Press, 2021) and Freedman–Quinn (*Topology of 4-Manifolds*, 1990).
 
-# Freedman 4D Topological Poincaré — private source checkpoint
+### Verbatim Root Theorem (`poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean`)
 
-这是当前 Lean 研究工程的私有备份，包含 Codex、Claude、DeepSeek 的已提交成果、各工作树未提交源码、历史导出版本、审计和依赖来源。**原始四维拓扑庞加莱定理的完整 Lean 形式化尚未完成。**
+```lean
+theorem poincare_4d_topological
+    {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    (h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :=
+  poincare_4d_topological_of_one_pillar_hP1A_SwarmV15
+    Poincare4DModern.Core.swFinal99B_hP1A_v3_uncond
+    h
+```
 
-本次备份没有把草稿、条件归约或“编译通过”提升为原题完成；各模块状态以自己的证明、编译、公理与数学审查记录为准。
+What the theorem states in Mathlib definitions:
+- `M : Type*` is a universe-polymorphic Hausdorff (`[T2Space M]`) **topological 4-manifold** (`[ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]`), requiring **no smooth structure** on `M`.
+- `h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1` is a **homotopy equivalence** (`ContinuousMap.HomotopyEquiv`) between `M` and the unit 4-sphere $S^4 \subset \mathbb{R}^5$.
+- The conclusion `Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1)` asserts the existence of a **homeomorphism** (`Homeomorph`) $M \cong_{\mathrm{top}} S^4$.
 
-- [本次清单与来源](checkpoint/MANIFEST.json)
-- [各工作树差异源码和逐文件校验](checkpoint/worktrees/)
-- [恢复说明](checkpoint/RESTORE.md)
-- [最新详细进展](docs/PROGRESS_20261020_POST_WHITNEY_AUDIT.md)
-- [Whitney / DET 接口审计](research/audit_whitney_20261020/REPORT.md)
+### Independent Kernel Audit Summary
 
-根目录保留 integration 工作树的快照。`checkpoint/worktrees/` 保存其他工作树相对 integration 的差异；清单所列的 `checkpoint/...` 分支保留每个工作树的完整原始路径。旧本地分支、原 Git 历史及作者未提交修改均未被覆盖。
+| Audit Check | Verified Value |
+| :--- | :--- |
+| **Root Theorem** | `Poincare4DModern.Final.poincare_4d_topological` |
+| **Root Source File** | `poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean` (`28b2d59035fa66a1...`) |
+| **Lean Toolchain** | `leanprover/lean4:v4.35.0` |
+| **Pinned Mathlib4 Commit** | `56a005855ea17e0b0958f73ec801ae140b0a1679` (`v4.35.0`) |
+| **Transitive Source Closure** | **4,608** `.lean` files (**2,287,059** lines of Lean) |
+| **Kernel Constants Traversed (`walk_root`)** | **151,778** constants |
+| **Axioms Reached (`#print axioms` & DAG Walk)** | `[propext, Classical.choice, Quot.sound]` (standard 3 axioms only) |
+| **`sorryAx` / Custom Axioms / `opaque`** | **0** (`sorryAx_reached = false`) |
+| **Unknown / `unsafe` / `partial` Constants** | **0** (`unknown = 0 []`, `unsafe_or_partial = 0 []`) |
 
-备份采用逐文件稳定读取，记录捕获时间和校验值；各作者继续研究，因此它不是跨所有工作树的单一瞬间快照。缓存、工具链及凭据不属于源码备份。参考库源码包含时保留其来源，不计为本项目自产成果。
+---
+
+## 2. One-Click Clean-Room Build & Verification
+
+Anyone can independently audit, compile from `.lean` source, and kernel-verify the theorem on **macOS** or **Linux** with a single script (`./verify_poincare4d.sh`).
+
+### Quick Start (One-Click Full Reproduction)
+
+```bash
+git clone https://github.com/ArtificialZeng/4D-topological-Poincare-lean.git
+cd 4D-topological-Poincare-lean
+./verify_poincare4d.sh
+```
+
+### What `./verify_poincare4d.sh` Executes Automatically
+
+1. **`[Step 1/4]` 4,608-Module Source, Topological DAG & Banned-Token Audit (~15–25s)**  
+   Verifies byte-for-byte that `Poincare4DTopological.lean` exports the exact frozen theorem signature, checks that all `4,608` transitive modules in `ROOT_BUILD_ORDER.txt` exist as `.lean` source files in valid topological import order with matching SHA-256 hashes, and strips comments/strings across all `2,287,059` lines to confirm **zero** occurrences of `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `implemented_by`, or `extern`.
+2. **`[Step 2/4]` Toolchain & Pinned Mathlib4 Cache Bootstrap (~30–90s on first run)**  
+   Automatically locates `leanprover/lean4:v4.35.0` (installing `elan` if absent) and fetches prebuilt `.olean` binaries for the exact pinned `Mathlib4` (`56a005855ea1`) via `lake exe cache get`.
+3. **`[Step 3/4]` Zero-Overlay Clean-Room Compilation From `.lean` Source**  
+   Compiles all `4,608` non-Mathlib modules from `.lean` source in strict dependency-respecting topological order into an isolated directory (`poincare4d_modern/.clean_verify_out`), with `LEAN_PATH` restricted strictly to that clean output directory plus external Mathlib4 packages (zero prebuilt project overlays). Build progress is logged and **automatically resumable** if interrupted.
+4. **`[Step 4/4]` Lean Kernel Constant-DAG Walk (`walk_root`)**  
+   Invokes Lean 4.35.0 directly on `Poincare4DModern.Final.poincare_4d_topological`, printing `#check`, `#print axioms`, and executing a full environment constant-graph traversal (`151,778` constants) verifying `sorryAx_reached=false`, `unknown=0 []`, and `unsafe_or_partial=0 []`.
+
+### Additional Verification Modes & Options
+
+```bash
+# Fast (~20s) source, SHA-256 manifest, topological DAG & zero-banned-token audit without compiling:
+./verify_poincare4d.sh --audit-only
+
+# Specify parallel Lean compiler workers explicitly (auto-sized by CPU & RAM by default):
+./verify_poincare4d.sh --jobs 6
+
+# Force a fresh scratch rebuild by wiping the clean output directory first:
+./verify_poincare4d.sh --clean --jobs 6
+
+# Re-run the 30-second kernel constant-DAG gate on an already-compiled clean output directory:
+./verify_poincare4d.sh --gate-only
+
+# Standard Lake build inside poincare4d_modern/ (after Step 2 Mathlib bootstrap has run once):
+cd poincare4d_modern && lake build Poincare4DModern.Final.Poincare4DTopological
+```
+
+> **Hardware Note:** Compiling all `2.29M` lines of 4D differential/geometric topology from scratch is CPU- and memory-intensive (~3–4 GiB RAM per parallel `lean` worker on heavy `Core/` modules). `./verify_poincare4d.sh` automatically scales `--jobs` to `min(CPU_CORES, RAM_GB / 4, 8)`. At `--jobs 8` (32+ GiB RAM recommended), a full cold clean-room build takes roughly 4–7 hours; `--audit-only` takes ~20 seconds.
+
+---
+
+## 3. Codebase Scale: File & Line Statistics
+
+### A. Exact Transitive Closure of `poincare_4d_topological` (`4,608` Files, `2,287,059` Lines)
+
+Every file listed below is transitively imported by `Poincare4DModern/Final/Poincare4DTopological.lean` (`poincare4d_modern/coord_lead/W2/ROOT_BUILD_ORDER.txt`):
+
+| Subsystem / Directory | `.lean` Files | Lines of Code | Source Size | Mathematical Role |
+| :--- | ---: | ---: | ---: | :--- |
+| `Poincare4DModern/Core` (Pillar 1A & Two-Scale DET Core) | 1,617 | 1,129,141 | 67.65 MiB | Stage 1–4 controlled capped gropes, Clifford normal bundles, Whitney moves & completion, Casson handles, Bing-star shrinking |
+| `Poincare4DModern/Outer` | 411 | 384,278 | 23.05 MiB | BKKPR 4D/5D outer pipeline: puncture smoothing, Kirby immersion/torus trick, smooth 5D $h$-cobordism, handle cancellation, collar gluing |
+| `Poincare4DModern/Core` (Pillar 1B: `hP1B_v3`) | 395 | 301,016 | 19.58 MiB | Ramified grope-to-tower height raising, genuine transverse dual spheres, inward reparametrized collar handoff (`cdxUltra3A_hP1B_v3_uncond`) |
+| `vendor/layer_a2` | 1,518 | 258,640 | 12.05 MiB | Foundational differential topology, smooth manifolds with boundary/corners, immersions, transversality, cobordism infrastructure |
+| `vendor/oai_smooth_sphere` | 462 | 72,381 | 3.57 MiB | Vendored `openai/math` tower types and smooth 4D tower disk-filling infrastructure (`fill_tower_disk`) |
+| `Poincare4DModern/Core` (Pillar 1A Endgame: `SwFinal_*`) | 161 | 63,457 | 4.20 MiB | 4-step static-envelope DAG (`SwFinal_99B`), $m$-patch interior wall charts (`SwFinal_98B`), 2-stage radial-spiral slide & curved torus back-arc swap (`swFinal99B_hP1A_v3_uncond`) |
+| `Poincare4DModern/DiffTop` | 26 | 60,295 | 3.33 MiB | 4D smooth charts, compactly supported ambient isotopies, corner rounding, local diffeomorphism gluing |
+| `Poincare4DModern/Decomposition` | 6 | 14,428 | 0.71 MiB | Upper semicontinuous decompositions, starlike & recursively starlike sets, Bing–Whitehead shrinking (`BallToBall`, `BingWhitehead`) |
+| `Poincare4DModern/Algebra` | 2 | 2,970 | 0.14 MiB | $\varepsilon$-controlled unimodular intersection forms & chain-complex folding (`ControlledUnimodular`, `ControlledChainFolding`) |
+| `Poincare4DModern/Final` | 3 | 294 | 0.02 MiB | Universe reduction (`MasterReductionV2`), one-pillar assembly (`Frontier_Swarm_V15`), root theorem (`Poincare4DTopological`) |
+| `Poincare4DModern/Accept` | 7 | 159 | 0.01 MiB | Sealed outer pipeline step contracts (`Swarm_S1B`, `S2`, `Swarm_S3`) |
+| **Total Active Proof Closure** | **4,608** | **2,287,059** | **134.30 MiB** | **2,628 native `Poincare4DModern` files (`1,956,038` LOC) + 1,980 vendored foundation files (`331,021` LOC)** |
+
+### B. Full `poincare4d_modern/` Proof Tree & Historical Archive
+
+- **Complete `poincare4d_modern/` tree** (including compiled formal counterexamples/obstruction refutations that pruned false intermediate interfaces, plus historical frontier baselines `Frontier_Swarm_V1..V14`): **5,982 `.lean` files | 3,008,966 lines of Lean (`178.49 MiB`)**.
+- **Phase-1 historical exploration archive** (`stable435/`, `formal435/`, `research/`, `checkpoint/` from October–November 2026): **~2.7 million lines of Lean**, preserved in full for provenance.
+
+---
+
+## 4. Mathematical & Module Architecture
+
+### End-to-End Dependency Graph
+
+```text
+                Poincare4DModern.Final.poincare_4d_topological
+           (Topological 4-manifold M ≃ₕ S⁴  ⟹  Nonempty (M ≃ₜ S⁴))
+                                      │
+                                      ▼
+        Frontier_Swarm_V15.poincare_4d_topological_of_one_pillar_hP1A_SwarmV15
+                                      │
+          ┌───────────────────────────┼───────────────────────────┐
+          ▼                           ▼                           ▼
+   MasterReductionV2        TwoScaleProp16InterfaceV3      Outer Pipeline Seals
+ (Universe Type u → Type 0   (Smooth C^∞ Controlled       • Accept.swarm_step1b_closed
+  & BKKPR20 outer wiring)     Disc Embedding Theorem)     • Accept.step2_closed
+                                      │                   • Accept.swarm_step3_closed
+                         ┌────────────┴────────────┐       (Outer/ + Decomposition/
+                         ▼                         ▼        + Algebra/: 419 files)
+                 Pillar 1A: hP1A_v3        Pillar 1B: hP1B_v3
+            swFinal99B_hP1A_v3_uncond   cdxUltra3A_hP1B_v3_uncond
+             (75,080 kernel constants)   (94,876 kernel constants)
+                         │                         │
+          ┌──────────────┴──────────────┐          ▼
+          ▼                             ▼     Ramified Grope → Tower
+  Stage 1–3 Prepared Gropes,    SwFinal_99B   & Transverse Dual Spheres
+  Whitney Completion (#2/#4/#5)  4-Step DAG   + vendor/oai_smooth_sphere
+  & Round-1 Torus Sep (Sub2.4)  • Step 0 Env
+                                • Step 1 Wall Patches & Torus Back-Arc Swap
+                                • Step 2 Raw Inward Meridians
+                                • Step 3 Outward & Cross Alignment
+```
+
+### How the Five Architectural Layers Compose
+
+1. **Universe Reduction & Outer Topological Pipeline (`Final/`, `Outer/`, `Decomposition/`, `Algebra/`, `Accept/`)**  
+   - `MasterReductionV2.lean` transfers the hypothesis $M \simeq_h S^4$ for `M : Type u` to a small canonical representative in `Type 0`, removes a point $M \setminus \{p\}$, and pulls back the standard smooth structure on $\mathbb{R}^4$ via Kirby's torus-immersion trick and puncture smoothing (`Outer/`).
+   - Constructing a controlled 5D smooth $h$-cobordism (`Accept.swarm_step1b_closed`), cancelling middle-dimensional handles via controlled unimodular algebra (`Algebra/`) and the controlled Disc Embedding Theorem (`Accept.step2_closed`) together with Bing–Whitehead starlike shrinking (`Decomposition/`), and sealing the remaining 4-ball collar via the Alexander trick (`Accept.swarm_step3_closed`) yields $M \cong_{\mathrm{top}} S^4$.
+
+2. **Frozen Cross-Pillar Two-Scale DET Contract (`Core/TwoScaleProp16InterfaceV3_4D.lean`)**  
+   - `twoScaleGenuineSmoothCInfDETStatement_of_v3` decomposes the two-scale smooth $C^\infty$ controlled Disc Embedding Theorem (BKKPR Chapters 15–19) into two orthogonal, scale-compatible pillars sharing a single frozen geometric handoff structure `P1BGeometricHandoffV3`: **Pillar 1B (`hP1B_v3`)** and **Pillar 1A (`hP1A_v3`)**.
+
+3. **Pillar 1B — Grope-to-Tower Upgrade & Transverse Dual Spheres (`hP1B_v3`, 395 native + 462 vendored files)**  
+   - Closed unconditionally by `cdxUltra3A_hP1B_v3_uncond` (`OAI_SwarmP1BDirect_Step3_CdxUltra3A_58_FinalPillarBSeal4D.lean`). Starting from height-2 smooth model gropes, it performs ramified grope-to-tower height raising, bridges into the vendored smooth 4D tower disk-filling engine (`vendor/oai_smooth_sphere`), and constructs genuine transverse framed dual 2-spheres (`|manifoldTransverseSign4D| = 1`) equipped with smooth puncture-normalizing inward collar reparametrizations.
+
+4. **Pillar 1A — Prepared Stage-3 Output, Whitney Completion & Stage-4 Torus Handoff (`Core/`, 1,617 files)**  
+   - Establishes the Stage-3 prepared Clifford-lift geometry, unconditional Whitney completion across middle-level intersections (Frontiers #2, #4, #5), and Stage-4 Round-1 torus neck separation (`Sub2.4`).
+
+5. **Pillar 1A Endgame — The 4-Step Static-Envelope DAG & Torus Back-Arc Swap (`SwFinal_*`, 161 files)**  
+   - During formalization, an initial "zero-wall" intermediate hypothesis (`hZeroWall`, asserting punctured base caps completely miss the wall obstacle `v6StepDKbB Qv` on B-partner branches) encountered a 4D linking/Alexander-duality obstruction, and negative crossings ($\det < 0$) exhibited a local homology obstruction ($-\mu_\Sigma \neq +\mu_\Sigma \in H_1(U_{\mathrm{sub}} \setminus \Sigma_p; \mathbb{Z})$).
+   - Both obstructions were overcome cleanly without modifying frozen outer contracts:
+     - `SwFinal_98B_V3BInteriorWallContract4D.lean` generalized zero-wall to the $m$-patch interior wall-chart interface (`m x : ℕ` convex bad patches with controlled fiber clearance, strictly generalizing $m = 0$).
+     - `SwFinal_99B_ChainDAGToHP1Av34D.lean` organized witness construction into a 4-step static-envelope DAG (`hStep0 → hStep1 → hStep2 → hStep3 → hP1A_v3`):
+       1. **`Step0Uncond4D` (`swFinal99B_step0_uncond`)**: Constructs the static outer obstacle envelope $Z_{\mathrm{out,env}}$ and graph clamp parameters.
+       2. **`Step1Uncond4D` (`swFinal99B_step1_uncond`)**: Constructs the concrete punctured base cap family $C$ via a 2-stage radial-spiral slide, local $\Sigma_p$-straightening chart $\Psi_\Sigma$, vertical drop $\Phi_{\mathrm{drop}}$, and a per-crossing $\tau_u$-indexed **curved radial-diving torus back-arc swap diffeomorphism** $\Phi_{\mathrm{backSwap}}$ (`GroupA0C7C` / `GroupA0B6A`) that slides $j_+ \leftrightarrow j_-$ around the back arc $[1/2, 2\pi - 1/2]$ at radius $r_v = 1 + \varepsilon_{\mathrm{back}}$ to flip meridian orientation globally when $\det < 0$.
+       3. **`Step2Uncond4D` (`swFinal99B_step2_uncond`)**: Builds raw inward meridian tubes clear of the static envelope and base punctures.
+       4. **`Step3Uncond4D` (`swFinal99B_step3_uncond`)**: Aligns inward and outward meridian caps to satisfy the `SwFinal_98B` master assembly contract.
+     - `SwFinal_99C_Closer4D.lean` combines all four unconditional steps in a single expression to prove `swFinal99B_hP1A_v3_uncond : Poincare4DModern.Core.hP1A_v3`.
+
+---
+
+## 5. Project Timeline & Duration (52 Days)
+
+The formalization spanned **52 calendar days in total (`2026-10-18` – `2026-12-08`)**, culminating in a **7-day modern architectural sprint (`2026-12-02` – `2026-12-08`)** that produced the final `poincare4d_modern/` proof:
+
+| Date Range (UTC+8) | Duration | Milestone & Architectural Evolution |
+| :--- | :--- | :--- |
+| **2026-10-18 – 2026-11-09** | 23 days | **Generation 1 (Bottom-Up Exploration):** Codex/GPT, Claude, and DeepSeek built explicit 4D/5D handlebody, Kirby-calculus, and shrinking libraries from scratch (~2.7M lines of Lean across historical worktrees), establishing low-level differential topology (`layer_a2`) without reaching the root theorem. |
+| **2026-11-10 – 2026-11-25** | 16 days | **Strict Ledger & Interface Audits:** Claude assumed lead auditing with SHA-256 frozen targets and per-leaf closure gates. Honest gated completion measured ~41%, exposing several false universally quantified intermediate interfaces; work paused on `2026-11-25` to rethink the architecture. |
+| **2026-12-02** | 1 day | **Generation 2 (`poincare4d_modern` BKKPR Reboot):** Google Antigravity restructured the entire proof top-down around BKKPR (*The Disc Embedding Theorem*) in ~200K `sorry`-free lines, reducing the root theorem conditionally to the two-scale DET statement (~50% strict progress). |
+| **2026-12-05 – 2026-12-07** | 3 days | **Multi-Agent Swarm & Pillar 1B Closure:** After integrating vendored `openai/math` smooth 4D tower infrastructure (`vendor/oai_smooth_sphere`), a 16-lane Antigravity swarm (Gemini 4 Neon + Codex CLI lanes) executed under rotating Claude and GPT lead/red-team governance. Closed the entire BKKPR outer pipeline, unconditionally closed **Pillar 1B (`hP1B_v3`, 94,876 constants)**, formally refuted 5 over-strong intermediate specs, and reduced Pillar 1A from 7 frontiers to 1 (`Sub2.5`). |
+| **2026-12-08 00:00 – 13:20** | 0.5 day | **`Sub2.4` Closure & Linking Obstruction Isolation:** Closed `Sub2.4` (`72,032` constants, reaching ~91% strict progress) and isolated the B-partner `hZeroWall` linking obstruction. |
+| **2026-12-08 13:20 – 21:36** | **8 hours** | **Final Endgame Sprint (`CLAUDE_LEAD_MSG_40..59`):** Froze the $m$-patch wall contract (`SwFinal_98B`) and 4-step static-envelope DAG (`SwFinal_99B`), enforced a strict `≤ 30 KiB` modular file ceiling, solved the negative-crossing $H_1$ sign obstruction via torus back-arc swaps, ran a parallel zero-overlay clean-room rebuild across all `4,608` modules, closed `swFinal99B_hP1A_v3_uncond` (`21:24`), wired `Poincare4DTopological.lean` (`21:32`), and passed the independent Final Root Gate (`21:36`, `151,778` constants, `EXIT 0`). |
+
+---
+
+## 6. Verification Discipline & Multi-Agent Engineering
+
+Large-scale AI-assisted formalization of deep geometric topology succeeds or fails on **interface truthfulness** and **independent kernel verification**:
+
+1. **Separation of Strategic Lead/Auditor and Proof Execution:**  
+   Executing lanes (16 parallel Antigravity swarm workers + Codex CLI workers) wrote and compiled all `.lean` proofs under a strict `≤ 30,720`-byte per-file modularity cap. Lead/reviewer sessions (Claude & GPT) wrote zero proof files—issuing numbered command contracts (`coord_lead/W2/CLAUDE_LEAD_MSG_01..59.md`), auditing mathematical satisfiability, and running independent kernel gates (`coord_lead/W2/CLAUDE_GATE_RESULTS.md`).
+2. **Formal Refutation Over Wishful Axiomatization:**  
+   Because a Lean closure check on `H → Goal` only verifies the implication and not whether `H` is inhabitable, intermediate hypotheses were actively red-teamed. Five over-strong intermediate hypotheses (such as `SwarmW13M1PreHyp` and positive-genus `R2BSub25ChildAShellSpecV2`) were **formally disproved in Lean** (`¬ H` compiled and gated!) and immediately retired in favor of concrete existential witness chains.
+3. **Zero-Overlay Clean-Room Gate (`walk_root.lean.part`):**  
+   Final acceptance rejected mixed `.lake/build` or legacy `.direct` overlays (which can mask stale `.olean` hashes or anonymous-instance naming drift). Every one of the `4,608` transitive modules was compiled under a zero-overlay `LEAN_PATH` with verified DAG timestamp monotonicity (`SRC_STALE = 0`, `DAG_STALE = 0`) before walking all `151,778` kernel constants from `Poincare4DModern.Final.poincare_4d_topological`.
+
+---
+
+## 7. Repository Layout
+
+```text
+.
+├── verify_poincare4d.sh                         # One-click cross-platform clean-room build & kernel verifier
+├── README.md                                    # English documentation (this file)
+├── README_zh-CN.md                              # Chinese documentation
+├── poincare4d_modern/                           # Active modern BKKPR proof tree (Lean 4.35.0)
+│   ├── Poincare4DModern/
+│   │   ├── Final/
+│   │   │   ├── Poincare4DTopological.lean       # ★ ROOT THEOREM: poincare_4d_topological
+│   │   │   ├── Frontier_Swarm_V15.lean          # One-pillar assembly (hP1A_v3 + closed hP1B_v3 + Outer)
+│   │   │   └── MasterReductionV2.lean           # Universe polymorphism reduction & BKKPR20 pipeline root
+│   │   ├── Core/                                # Two-Scale DET: Pillar 1A (1,778 closure files) & Pillar 1B (395 files)
+│   │   ├── Outer/                               # BKKPR 4D/5D outer pipeline (411 closure files)
+│   │   ├── DiffTop/                             # 4D smooth manifolds, corners & ambient isotopies (26 files)
+│   │   ├── Decomposition/                       # Bing–Whitehead & starlike shrinking theory (6 closure files)
+│   │   ├── Algebra/                             # Controlled unimodular & chain folding algebra (2 files)
+│   │   └── Accept/                              # Sealed outer Step 1B / Step 2 / Step 3 contracts (7 files)
+│   ├── vendor/
+│   │   ├── layer_a2/                            # Differential topology & cobordism foundation (1,518 files)
+│   │   └── oai_smooth_sphere/                   # Vendored openai/math smooth 4D tower library (462 closure files)
+│   └── coord_lead/
+│       ├── tools/                               # Clean-room rebuild & kernel constant-DAG gate scripts
+│       ├── mathlib_deps/                        # Pinned Mathlib4 (v4.35.0) cache bootstrap manifest
+│       └── W2/
+│           ├── ROOT_BUILD_ORDER.txt             # Exact 4,608-module topological build schedule
+│           ├── ROOT_CLOSURE_MANIFEST.txt        # Exact 4,608-module SHA-256 source manifest
+│           ├── CLAUDE_GATE_RESULTS.md           # Full chronological log of independent kernel gate audits
+│           └── PRE_ROOT_BRIDGE_AUDIT.md         # Zero-overlay clean-room closure & walk_root audit report
+└── stable435/ formal435/ research/ checkpoint/  # Generation-1 (Oct–Nov 2026) historical formalization archives
+```
+
+---
+
+## 8. Primary Mathematical References
+
+1. **M. H. Freedman**, *The topology of four-dimensional manifolds*, Journal of Differential Geometry **17** (1982), no. 3, 357–453.
+2. **M. H. Freedman and F. Quinn**, *Topology of 4-Manifolds*, Princeton Mathematical Series **39**, Princeton University Press, 1990.
+3. **S. Behrens, B. Kalmár, M. H. Kim, M. Powell, and A. Ray (eds.)**, *The Disc Embedding Theorem*, Oxford University Press, 2021.
+4. **R. C. Kirby and L. C. Siebenmann**, *Foundational Essays on Topological Manifolds, Smoothings, and Triangulations*, Annals of Mathematics Studies **88**, Princeton University Press, 1977.

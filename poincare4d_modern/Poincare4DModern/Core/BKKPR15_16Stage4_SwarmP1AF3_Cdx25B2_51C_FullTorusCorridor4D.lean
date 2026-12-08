@@ -107,7 +107,7 @@ theorem cdx25B2_torus_full_corridor_euc4
     rw [Set.disjoint_left]
     rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
     obtain ⟨α, ψ, v, hα1, hα2, hψ, _, hv_hi, hv_lt, hF, _⟩ := hTl_bd z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
-    have hi := cdx25B2_merChart_eval_inv (by linarith) hα2 (by linarith) (by linarith)
+    have hi := cdx25B2_merChart_eval_inv (α := α) (ψ := ψ) (v := v) (by linarith) hα2 (by linarith) (by linarith)
     have hlt : ‖torusThickInvV (T_low.F z₁)‖ < r_3 := by
       rw [hF, hi.2.2.2.2.2.1]; exact hv_lt hz₁
     have hge : r_3 ≤ ‖torusThickInvV (T_high.F z₂)‖ := (hTh_bd z₂ hz₂).2.1
@@ -178,10 +178,10 @@ theorem cdx25B2_torus_full_corridor_euc4
     rintro w hw hEx
     rcases hTopen hw with (⟨z₁, hz₁, rfl⟩ | hV) | hTh
     · obtain ⟨α, ψ, v, hα1, hα2, hψ, _, hv2, _, hF, _⟩ := hTl_bd z₁ hz₁
-      have hi := cdx25B2_merChart_eval_inv (by linarith) hα2 (by linarith) (by linarith)
+      have hi := cdx25B2_merChart_eval_inv (α := α) (ψ := ψ) (v := v) (by linarith) hα2 (by linarith) (by linarith)
       exact hRad_disj _ (by rw [hF, hi.2.2.2.2.2.1]; linarith) hEx
     · obtain ⟨α, ψ, v, hα1, hα2, hψ1, hψ2, hr1, hr2, rfl⟩ := cdx25B2_torusOpenBox_elim hV
-      have hi := cdx25B2_merChart_eval_inv (by dsimp [α_3] at hα1; linarith [Q₂.hα1_le])
+      have hi := cdx25B2_merChart_eval_inv (α := α) (ψ := ψ) (v := v) (by dsimp [α_3] at hα1; linarith [Q₂.hα1_le])
         (by dsimp [α_3] at hα2; linarith [Q₂.hα1_pos, Real.pi_gt_three])
         (abs_lt.mpr ⟨by linarith, by linarith⟩) (by linarith)
       exact hRad_disj _ (by rw [hi.2.2.2.2.2.1]; linarith) hEx
@@ -239,8 +239,9 @@ private lemma cdx25B2_fixedShellObsNoOwnBase_closed_and_clear
     IsClosed (cdx25B2_fixedShellObsNoOwnBase sep k j) ∧
     Disjoint ((S1.t k).torusMap j '' modelPuncturedTorus4D)
       (cdx25B2_fixedShellObsNoOwnBase sep k j) := by
-  have : CompactSpace outerCollarAnnulus := isCompact_iff_compactSpace.mp
+  have hAnnulus : IsCompact (outerCollarAnnulus : Set StandardHandle) :=
     (isClosed_le continuous_const (continuous_subtype_val.comp continuous_fst).norm).isCompact
+  letI : CompactSpace outerCollarAnnulus := isCompact_iff_compactSpace.mp hAnnulus
   have hCl : IsClosed (cdx25B2_fixedShellObsNoOwnBase sep k j) := by
     have h1 := v0Stage4Obs_noCapBdy_isClosed Qv hLift
     have h2 := ((s2b_stage1_thickening_lf S1).comp_injective Subtype.val_injective).isClosed_iUnion
@@ -389,7 +390,7 @@ theorem cdx25B2_seamFoot_clear_margin
   have hUr1_open : IsOpen U_r1 := hUfoot_open.preimage (s31cMerTubeChart4D_contDiff false).continuous
   have hUr1_disc : euc2ProdToEuc4 '' ({p₀} ×ˢ Metric.closedBall (0 : Euc 2) 1) ⊆ U_r1 := by
     rintro _ ⟨⟨q, v⟩, ⟨hq, hv⟩, rfl⟩
-    have hq' : q = p₀ := hq; subst hq'
+    rw [show q = p₀ from hq]
     apply hFoot_sub
     have hpt := (cdx25B2_torusPt_mem_seamFoot (α := s31cMerTubeSeamAlpha) (ψ := 0) (v := v)
       hS2.le le_rfl (by norm_num) (mem_closedBall_zero_iff.mp hv)).1
@@ -506,7 +507,7 @@ theorem cdx25B2_seamFoot_clear_closed
   have hUr1_open : IsOpen U_r1 := hUZ_open.preimage (s31cMerTubeChart4D_contDiff false).continuous
   have hUr1_disc : euc2ProdToEuc4 '' ({p₀} ×ˢ Metric.closedBall (0 : Euc 2) 1) ⊆ U_r1 := by
     rintro _ ⟨⟨q, v⟩, ⟨hq, hv⟩, rfl⟩
-    have hq' : q = p₀ := hq; subst hq'
+    rw [show q = p₀ from hq]
     apply hMod_UZ
     have hpt := (cdx25B2_torusPt_mem_seamFoot (α := s31cMerTubeSeamAlpha) (ψ := 0) (v := v)
       hS2.le le_rfl (by norm_num) (mem_closedBall_zero_iff.mp hv)).1.1

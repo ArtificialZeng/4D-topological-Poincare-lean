@@ -101,7 +101,7 @@ theorem swMidJ_box4_margin
   let Z_othTor : Set M := ⋃ m : {m : Fin (S1.C t.1).g // m ≠ t.2.1},
     (S1.t t.1).torusMap m.1 '' modelPuncturedTorus4D
   have hZoth_cl : IsClosed Z_othTor := isClosed_iUnion_of_finite fun m =>
-    (s2b_isCompact_modelPuncturedTorus4D.image_of_continuousOn
+    (s32c_isCompact_modelPuncturedTorus4D.image_of_continuousOn
       (((S1.t t.1).htor_cd m.1).continuousOn.mono ((S1.t t.1).htor_dom m.1))).isClosed
   let Z_all : Set M := (cdx25B2_seamFixedObs J.D.B t.1 Sph ∪ Z_othTor) ∪ A.F '' cdx25B_annulus
   have hZall_cl : IsClosed Z_all :=

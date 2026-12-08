@@ -35,7 +35,7 @@ section CoveredLiftAndSeparation
 def caseASep08B_Wcov : Type :=
   {w : ℝ × ℝ × Euc 2 // w.2.1 ^ 2 + ‖w.2.2‖ ^ 2 ≤ 1}
 
-instance : TopologicalSpace caseASep08B_Wcov := inferInstanceAs (TopologicalSpace {w : ℝ × ℝ × Euc 2 // _})
+instance : TopologicalSpace caseASep08B_Wcov := inferInstanceAs (TopologicalSpace (Subtype _))
 
 /-- Covering projection `ℝ × B³ → Euc4`. -/
 def caseASep08B_projW (w : caseASep08B_Wcov) : Euc4 :=
@@ -177,9 +177,11 @@ lemma caseASep08B_embed_hWall (w : caseASep08B_Wcov) (hw : caseASep08B_projW w �
     rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [Real.norm_eq_abs, sq_abs]
   have hsum_sq : ‖(caseASep08B_embed w).1‖ ^ 2 + ‖(caseASep08B_embed w).2‖ ^ 2 < 1 := by
     have ha : ‖(caseASep08B_embed w).1‖ ^ 2 = ((t + x₁) / (2 * D)) ^ 2 + (w.1.2.2 0 / D) ^ 2 := by
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [caseASep08B_embed, Real.norm_eq_abs, sq_abs, x₁, t, D]
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+      simp only [caseASep08B_embed, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]; rfl
     have hb : ‖(caseASep08B_embed w).2‖ ^ 2 = ((t - x₁) / (2 * D)) ^ 2 + (w.1.2.2 1 / D) ^ 2 := by
-      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [caseASep08B_embed, Real.norm_eq_abs, sq_abs, x₁, t, D]
+      rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+      simp only [caseASep08B_embed, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]; rfl
     rw [ha, hb]
     have hident : ((t + x₁) / (2 * D)) ^ 2 + (w.1.2.2 0 / D) ^ 2 +
         (((t - x₁) / (2 * D)) ^ 2 + (w.1.2.2 1 / D) ^ 2) =
@@ -231,7 +233,7 @@ private lemma caseASep08B_lift_disc_raw (γ : C(ClosedD2, Euc4))
     intro u
     by_cases hu : ‖(u : Euc 2)‖ < 1
     · have h := hOpen u (mem_ball_zero_iff.mpr hu)
-      change ¬ (1 ≤ _) at h; linarith
+      simp only [caseASep08B_Zopen, Set.mem_ofPred_eq, not_le] at h; exact h.le
     · let seq : ℕ → ClosedD2 := fun n =>
         ⟨(((n + 1 : ℝ) / (n + 2)) • u.1), mem_closedBall_zero_iff.mpr (by
           rw [norm_smul, Real.norm_of_nonneg (by positivity)]
@@ -248,7 +250,7 @@ private lemma caseASep08B_lift_disc_raw (γ : C(ClosedD2, Euc4))
         rw [h1]
         have h0 : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) :=
           ((tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).comp (tendsto_add_atTop_nat 2)).congr fun n => by
-            push_cast; rfl
+            simp only [Function.comp_apply, Nat.cast_add, Nat.cast_ofNat]
         simpa using tendsto_const_nhds.sub h0
       have hseq_lim : Tendsto seq atTop (𝓝 u) :=
         tendsto_subtype_rng.mpr (by simpa using hscale.smul_const u.1)
@@ -258,7 +260,9 @@ private lemma caseASep08B_lift_disc_raw (γ : C(ClosedD2, Euc4))
           ((euc4SndCLM.continuous.comp γ.continuous).norm.pow 2)
       exact le_of_tendsto (hφ_cont.continuousAt.tendsto.comp hseq_lim)
         (Filter.Eventually.of_forall fun n => by
-          have h := hOpen (seq n) (hseq_lt n); change ¬ (1 ≤ φ (seq n)) at h; linarith)
+          have h := hOpen (seq n) (hseq_lt n)
+          simp only [caseASep08B_Zopen, Set.mem_ofPred_eq, not_le] at h
+          exact h.le)
   let clamp : ℝ × ℝ → ClosedD2 := fun p =>
     let v : Euc 2 := WithLp.toLp 2 ![p.1, p.2]
     ⟨(max 1 ‖v‖)⁻¹ • v, mem_closedBall_zero_iff.mpr (by
@@ -316,12 +320,13 @@ private lemma caseASep08B_lift_disc_raw (γ : C(ClosedD2, Euc4))
   have hexp := hα_exp (toRect u) (hu_rect u)
   have hF_u : F (toRect u) = ⟨(γ u) 0, (γ u) 1⟩ := by simp [F, toRect, hclamp_eq u]
   have hnorm_u : ‖F (toRect u)‖ = ‖euc4FstCLM (γ u)‖ := by rw [hF_norm, hclamp_eq u]
+  rw [hnorm_u, hF_u] at hexp
   have hnorm_pos : 0 < ‖euc4FstCLM (γ u)‖ := by
     have := hSolid u; nlinarith [sq_nonneg ‖euc4SndCLM (γ u)‖]
   have hre := congrArg Complex.re hexp
   have him := congrArg Complex.im hexp
   simp only [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Complex.div_ofReal_re,
-    Complex.div_ofReal_im, hF_u, hnorm_u] at hre him
+    Complex.div_ofReal_im] at hre him
   have hpi_mul : Real.pi * (α (toRect u) / Real.pi) = α (toRect u) := mul_div_cancel₀ _ Real.pi_ne_zero
   ext i; fin_cases i
   · change (2 + (‖euc4FstCLM (γ u)‖ - 2)) * Real.cos (Real.pi * (α (toRect u) / Real.pi)) = (γ u) 0
@@ -404,8 +409,10 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
       refine ⟨f₁, fun u => ?_, fun u hu => ?_⟩
       · have hcs := (caseASep08B_cos_sin_eq_iff (a := (f₀ u).1.1 - 2 * k₀) (b := (f₀ u).1.1)).mpr
           ⟨-k₀, by push_cast; ring⟩
-        rw [← hf₀ u]; ext i; fin_cases i <;>
-          simp [caseASep08B_projW, caseASep08B_proj, f₁, hcs.1, hcs.2]
+        rw [← hf₀ u]
+        change caseASep08B_proj ((f₀ u).1.1 - 2 * k₀) (f₀ u).1.2.1 ((f₀ u).1.2.2 0) ((f₀ u).1.2.2 1) =
+          caseASep08B_proj (f₀ u).1.1 (f₀ u).1.2.1 ((f₀ u).1.2.2 0) ((f₀ u).1.2.2 1)
+        simp only [caseASep08B_proj, hcs.1, hcs.2]
       · let z : ℂ := ⟨u.1 0, u.1 1⟩
         have hz_norm : ‖z‖ = 1 := by
           have hsq : ‖z‖ ^ 2 = 1 := by
@@ -416,9 +423,9 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
         have hcirc_u : circ (Complex.arg z) = u := by
           apply Subtype.ext; ext i; fin_cases i
           · change Real.cos (Complex.arg z) = u.1 0
-            rw [Complex.cos_arg (by intro h0; rw [h0, norm_zero] at hz_norm; norm_num at hz_norm), hz_norm, div_one]; rfl
+            rw [Complex.cos_arg (by intro h0; rw [h0, norm_zero] at hz_norm; norm_num at hz_norm), hz_norm, div_one]
           · change Real.sin (Complex.arg z) = u.1 1
-            rw [Complex.sin_arg, hz_norm, div_one]; rfl
+            rw [Complex.sin_arg, hz_norm, div_one]
         have hφ_eq := caseASep08B_const_of_continuous_int_valued hφ_cont
           (fun t => hdiff_int (circ t) (hcirc_norm t)) (Complex.arg z)
         have hs_eq : (f₁ u).1.1 = s0 u := by
@@ -428,7 +435,9 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
           have hcs := (caseASep08B_cos_sin_eq_iff (a := (f₀ u).1.1 - 2 * k₀) (b := (f₀ u).1.1)).mpr
             ⟨-k₀, by push_cast; ring⟩
           calc caseASep08B_projW (f₁ u) = caseASep08B_projW (f₀ u) := by
-                ext i; fin_cases i <;> simp [caseASep08B_projW, caseASep08B_proj, f₁, hcs.1, hcs.2]
+                change caseASep08B_proj ((f₀ u).1.1 - 2 * k₀) (f₀ u).1.2.1 ((f₀ u).1.2.2 0) ((f₀ u).1.2.2 1) =
+                  caseASep08B_proj (f₀ u).1.1 (f₀ u).1.2.1 ((f₀ u).1.2.2 0) ((f₀ u).1.2.2 1)
+                simp only [caseASep08B_proj, hcs.1, hcs.2]
             _ = C₁.disc.core u := hf₀ u
             _ = caseASep08B_proj (s0 u) (u.1 0) (u.1 1) 0 := hbdy_eq u hu
         have hx := caseASep08B_Wcov_x1_bounds (f₁ u)
@@ -443,11 +452,10 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
           have := congrArg (fun x : Euc4 => x 3) hEq; simpa [caseASep08B_projW, caseASep08B_proj] using this
         have hden : 1 + u.1 0 / 3 ≠ 0 := by linarith
         have ht_eq : (f₁ u).1.1 / (1 + (f₁ u).1.2.1 / 3) = u.1 0 := by
-          rw [hs_eq, hx1_eq]; dsimp [s0]; field_simp [hden]; ring
+          rw [hs_eq, hx1_eq, div_eq_iff hden]; dsimp [s0]; ring
         unfold caseASep08B_embed; dsimp only
         rw [ht_eq, hx1_eq, hy0_eq, hy1_eq, sub_self, max_self, add_zero, Real.sqrt_one]
-        refine Prod.ext (by ext i; fin_cases i <;> [· simp; ring; · simp])
-          (by ext i; fin_cases i <;> simp)
+        refine Prod.ext (by ext i; fin_cases i <;> simp) (by ext i; fin_cases i <;> simp)
     hLift2 := fun C₂ h2 => by
       obtain ⟨f₀, hf₀⟩ := caseASep08B_lift_disc_raw C₂.disc.core h2
       let s1 : ClosedD2 → ℝ := fun v => v.1 0 - v.1 0 ^ 2 / 3
@@ -505,8 +513,10 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
       refine ⟨f₂, fun v => ?_, fun v hv => ?_⟩
       · have hcs := (caseASep08B_cos_sin_eq_iff (a := (f₀ v).1.1 - 2 * k₀) (b := (f₀ v).1.1)).mpr
           ⟨-k₀, by push_cast; ring⟩
-        rw [← hf₀ v]; ext i; fin_cases i <;>
-          simp [caseASep08B_projW, caseASep08B_proj, f₂, hcs.1, hcs.2]
+        rw [← hf₀ v]
+        change caseASep08B_proj ((f₀ v).1.1 - 2 * k₀) (f₀ v).1.2.1 ((f₀ v).1.2.2 0) ((f₀ v).1.2.2 1) =
+          caseASep08B_proj (f₀ v).1.1 (f₀ v).1.2.1 ((f₀ v).1.2.2 0) ((f₀ v).1.2.2 1)
+        simp only [caseASep08B_proj, hcs.1, hcs.2]
       · let z : ℂ := ⟨v.1 0, v.1 1⟩
         have hz_norm : ‖z‖ = 1 := by
           have hsq : ‖z‖ ^ 2 = 1 := by
@@ -517,9 +527,9 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
         have hcirc_v : circ (Complex.arg z) = v := by
           apply Subtype.ext; ext i; fin_cases i
           · change Real.cos (Complex.arg z) = v.1 0
-            rw [Complex.cos_arg (by intro h0; rw [h0, norm_zero] at hz_norm; norm_num at hz_norm), hz_norm, div_one]; rfl
+            rw [Complex.cos_arg (by intro h0; rw [h0, norm_zero] at hz_norm; norm_num at hz_norm), hz_norm, div_one]
           · change Real.sin (Complex.arg z) = v.1 1
-            rw [Complex.sin_arg, hz_norm, div_one]; rfl
+            rw [Complex.sin_arg, hz_norm, div_one]
         have hφ_eq := caseASep08B_const_of_continuous_int_valued hφ_cont
           (fun t => hdiff_int (circ t) (hcirc_norm t)) (Complex.arg z)
         have hs_eq : (f₂ v).1.1 = s1 v := by
@@ -529,7 +539,9 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
           have hcs := (caseASep08B_cos_sin_eq_iff (a := (f₀ v).1.1 - 2 * k₀) (b := (f₀ v).1.1)).mpr
             ⟨-k₀, by push_cast; ring⟩
           calc caseASep08B_projW (f₂ v) = caseASep08B_projW (f₀ v) := by
-                ext i; fin_cases i <;> simp [caseASep08B_projW, caseASep08B_proj, f₂, hcs.1, hcs.2]
+                change caseASep08B_proj ((f₀ v).1.1 - 2 * k₀) (f₀ v).1.2.1 ((f₀ v).1.2.2 0) ((f₀ v).1.2.2 1) =
+                  caseASep08B_proj (f₀ v).1.1 (f₀ v).1.2.1 ((f₀ v).1.2.2 0) ((f₀ v).1.2.2 1)
+                simp only [caseASep08B_proj, hcs.1, hcs.2]
             _ = C₂.disc.core v := hf₀ v
             _ = caseASep08B_proj (s1 v) (-v.1 0) 0 (v.1 1) := hbdy_eq v hv
         have hx := caseASep08B_Wcov_x1_bounds (f₂ v)
@@ -544,11 +556,10 @@ theorem caseASep_euc4_even_inter_separates_covered_from_uncovered :
           have := congrArg (fun x : Euc4 => x 3) hEq; simpa [caseASep08B_projW, caseASep08B_proj] using this
         have hden : 1 + (-v.1 0) / 3 ≠ 0 := by linarith
         have ht_eq : (f₂ v).1.1 / (1 + (f₂ v).1.2.1 / 3) = v.1 0 := by
-          rw [hs_eq, hx1_eq]; dsimp [s1]; field_simp [hden]; ring
+          rw [hs_eq, hx1_eq, div_eq_iff hden]; dsimp [s1]; ring
         unfold caseASep08B_embed; dsimp only
         rw [ht_eq, hx1_eq, hy0_eq, hy1_eq, neg_sq, sub_self, max_self, add_zero, Real.sqrt_one]
-        refine Prod.ext (by ext i; fin_cases i <;> simp)
-          (by ext i; fin_cases i <;> [· simp; ring; · simp])
+        refine Prod.ext (by ext i; fin_cases i <;> simp) (by ext i; fin_cases i <;> simp)
     hWall := caseASep08B_embed_hWall }⟩⟩
 
 end CoveredLiftAndSeparation

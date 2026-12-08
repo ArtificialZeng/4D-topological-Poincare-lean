@@ -98,7 +98,7 @@ theorem childBWire_seamTransition_phaseC_regular
     {p_0 q_ex : Euc 2} {δ_0 ε_0 c_A M_T M_st r_end r_mid_1 δ_tor : ℝ}
     (hT_cd : ContDiffOn ℝ ∞ T W_t)
     (hBox_sub : childBAnnProdBox p_0 (2 * δ_0) (1 + 2 * ε_0) ⊆ W_t)
-    (hδ0 : 0 < δ_0) (hε0 : 0 < ε_0) (hcA : 0 < c_A) (hMT1 : 1 ≤ M_T)
+    (_hδ0 : 0 < δ_0) (_hε0 : 0 < ε_0) (hcA : 0 < c_A) (hMT1 : 1 ≤ M_T)
     (hMst1 : 1 ≤ M_st) (hMst : ∀ t : ℝ, |deriv Real.smoothTransition t| ≤ M_st)
     (hqex : q_ex ∈ Metric.closedBall p_0 (δ_0 / 2))
     (hδtor0 : 0 < δ_tor) (hδtor_le : δ_tor ≤ δ_0 / 4)
@@ -309,7 +309,7 @@ theorem childBWire_seamTransition_phaseC_regular
         (mem_closedBall_zero_iff.mpr le_rfl)
       simp only [add_zero, sub_self, map_zero, sub_zero] at hm
       simpa only [sq, mul_assoc] using hm
-  -- Partial derivative estimates for `ξ ↦ Ψ_C(ξ, v)` and `v ↦ Ψ_C(ξ, v)`:
+  -- Component derivative estimates for `ξ ↦ Ψ_C(ξ, v)` and `v ↦ Ψ_C(ξ, v)`:
   have hDξ1_bd : ∀ {ξ v : Euc 2}, ‖ξ‖ ≤ δ_tor → ‖v‖ ≤ r_mid_1 →
       ‖fderiv ℝ (fun x : Euc 2 => euc4FstCLM (Ψ_C (euc2ProdToEuc4 (x, v))) - A_T v x) ξ‖ ≤ c_A / 4 := by
     intro ξ v hξ hv
@@ -428,10 +428,17 @@ theorem childBWire_seamTransition_phaseC_regular
               euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) - A_T v ξ‖ := childBAnn_opNorm_smulRight_le _ _
         _ ≤ (2 * M_st / Δ_C) * (M_T * δ_tor ^ 2) := mul_le_mul (hχ_fd2 v) hR1 (norm_nonneg _) (by positivity)
         _ = (2 * M_st / Δ_C) * δ_tor * (M_T * δ_tor) := by ring
-    have h6 : ‖dT0 + dAT + (χ_C v • (dTx - dT0 - dAT) + (fderiv ℝ χ_C v).smulRight _)‖ ≤
-        ‖dT0‖ + ‖dAT‖ + (‖χ_C v • (dTx - dT0 - dAT)‖ + ‖(fderiv ℝ χ_C v).smulRight _‖) :=
+    have h6 : ‖dT0 + dAT + (χ_C v • (dTx - dT0 - dAT) + (fderiv ℝ χ_C v).smulRight
+        (euc4FstCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+          euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) - A_T v ξ))‖ ≤
+        ‖dT0‖ + ‖dAT‖ + (‖χ_C v • (dTx - dT0 - dAT)‖ + ‖(fderiv ℝ χ_C v).smulRight
+          (euc4FstCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+            euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) - A_T v ξ)‖) :=
       (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) (norm_add_le _ _))
-    linarith only [h6, h1, h2, h4, h5, hSmall_δ3]
+    have hdist : (3 + 2 * M_st / Δ_C * δ_tor) * (M_T * δ_tor) =
+        M_T * δ_tor + 2 * (M_T * δ_tor) + (2 * M_st / Δ_C) * δ_tor * (M_T * δ_tor) := by ring
+    have hhalf : c_A / (32 * M_T) + c_A / (32 * M_T) = c_A / (16 * M_T) := by ring
+    linarith only [h6, h1, h2, h4, h5, hSmall_δ3, hdist, hhalf]
   have hDv2_bd : ∀ {ξ v : Euc 2}, ‖ξ‖ ≤ δ_tor → ‖v‖ ≤ r_mid_1 →
       ‖fderiv ℝ (fun w : Euc 2 => euc4SndCLM (Ψ_C (euc2ProdToEuc4 (ξ, w))) - w) v‖ ≤ 1 / 2 := by
     intro ξ v hξ hv
@@ -485,8 +492,21 @@ theorem childBWire_seamTransition_phaseC_regular
       (childBAnn_opNorm_smulRight_le _ _).trans
         ((mul_le_mul (hχ_fd2 v) ((hR2_bd hξ hv).trans (mul_le_mul_of_nonneg_left hξ hMT0.le))
           (norm_nonneg _) (by positivity)).trans hSmall_δ2)
-    have h4 := (norm_add_le _ _).trans (add_le_add le_rfl (norm_add_le _ _))
-    linarith only [h4, h1, h2, h3]
+    calc ‖(dT0 - ContinuousLinearMap.id ℝ (Euc 2)) +
+          (χ_C v • (dTx - dT0) +
+            (fderiv ℝ χ_C v).smulRight (euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+              euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v)))))‖
+        ≤ ‖dT0 - ContinuousLinearMap.id ℝ (Euc 2)‖ +
+          ‖χ_C v • (dTx - dT0) +
+            (fderiv ℝ χ_C v).smulRight (euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+              euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))))‖ := norm_add_le _ _
+      _ ≤ ‖dT0 - ContinuousLinearMap.id ℝ (Euc 2)‖ +
+          (‖χ_C v • (dTx - dT0)‖ +
+            ‖(fderiv ℝ χ_C v).smulRight (euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+              euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))))‖) :=
+          add_le_add le_rfl (norm_add_le _ _)
+      _ ≤ 1 / 8 + (1 / 16 + 1 / 8) := by linarith only [h1, h2, h3]
+      _ ≤ 1 / 2 := by norm_num
   -- Pointwise `fderiv` bijectivity on `childBAnnProdBox 0 δ_tor r_mid_1`:
   have hBij_box : ∀ z ∈ childBAnnProdBox (0 : Euc 2) δ_tor r_mid_1, Function.Bijective (fderiv ℝ Ψ_C z) := by
     rintro _ ⟨⟨ξ, v⟩, ⟨hξ, hv⟩, rfl⟩

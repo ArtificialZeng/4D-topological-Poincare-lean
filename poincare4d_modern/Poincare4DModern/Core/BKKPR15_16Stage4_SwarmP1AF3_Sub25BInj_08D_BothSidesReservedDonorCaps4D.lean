@@ -68,7 +68,7 @@ theorem sub25BInj_exists_reservedDonor_topCaps_bothSides_v3
     let Z_S1 := ⋃ k : Qv.Q.S.κ, (S1.T k).stage.toThickened.thickening
     ∃ α_top : Qv.Q.S.κ → ℝ, (∀ l, 0 < α_top l ∧ α_top l ≤ 1 / 200) ∧
       ∀ (l : Qv.Q.S.κ) (sgn : Bool) {α ρ : ℝ}
-        (hα0 : 0 < α) (hα_lt : α < α_top l) (hρ0 : 0 < ρ) (hρ8 : ρ ≤ α / 8)
+        (_hα0 : 0 < α) (_hα_lt : α < α_top l) (hρ0 : 0 < ρ) (_hρ8 : ρ ≤ α / 8)
         {hα16 : |α| ≤ 1 / 16} {hρ32 : ρ ≤ 1 / 32}
         (T : SwarmV5.SwarmLiftedParallelTorus Qv l sgn α ρ hα16 hρ0 hρ32)
         (_hT_disj_S1 : Disjoint (T.torusMap '' modelPuncturedTorus4D) Z_S1)
@@ -298,7 +298,7 @@ theorem sub25BInj_adaptive_actual_selected_hit_transfers_with_v3_topCaps
       (∀ p, Disjoint (D p) (v0AllCapBdy Qv) ∧
         HasControlDiameter r (stage4PieceRadius_A3 (stage4TwoRoundEta_v4 η_fill)) (D p)) ∧
       (∀ (p : S2BPuncIdx Sel) (side : Bool),
-        ∃ C_ext : SmoothCap4D (sub25BInj_thinDonorBoundary (T p) (by norm_num) (by norm_num) side),
+        ∃ C_ext : SmoothCap4D (sub25BInj_thinDonorBoundary (T p) (d := 1 / 2) (by norm_num) (by norm_num) side),
           HasControlDiameter r (extra05_r1CapRadius η_fill) (Set.range C_ext.disc.framing) ∧
           (∀ m : Qv.Q.S.κ,
             Disjoint (C_ext.disc.core '' {u : ClosedD2 | ‖(u : Euc2)‖ < 1 / 2})
@@ -332,7 +332,7 @@ theorem sub25BInj_adaptive_actual_selected_hit_transfers_with_v3_topCaps
     have h2 := (hα_top (cdxAstra25_partnerBase Sel p)).1
     linarith
   exact hBuild (cdxAstra25_partnerBase Sel p) false (hnum p).1 hlt (hw p) (hnum p).2.2.2 (T p)
-    (disjoint_iUnion_right.mpr (hStage p)) (by norm_num) (by norm_num) side
+    (disjoint_iUnion_right.mpr (hStage p)) (d := 1 / 2) (by norm_num) (by norm_num) side
 
 end BothSidesReservedTopCaps
 

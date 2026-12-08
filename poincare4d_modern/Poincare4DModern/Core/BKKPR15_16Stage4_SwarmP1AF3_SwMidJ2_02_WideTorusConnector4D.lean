@@ -1004,8 +1004,10 @@ theorem swMidJ2_torus_connector4D
       obtain ⟨hb, _, hhi⟩ := childBWire_descentOpenBox_subset hzV
       exact ⟨hBand_mono le_rfl hTop_lt_sh hb, hhi⟩
     · rcases hTop_open z hzTop with hlt | hpol
-      · exact Or.inl ⟨hBand_mono (by linarith) le_rfl
-          (hTop_ann z (Set.image_mono (fun _ h => ⟨h.1, h.2.1.le, h.2.2⟩) hzTop)).1, hlt⟩
+      · have hzTop_ann : z ∈ A_top.F '' cdx25B_annulus := by
+          rcases hzTop with ⟨x, hx, rfl⟩
+          exact ⟨x, ⟨hx.1, hx.2.1.le, hx.2.2⟩, rfl⟩
+        exact Or.inl ⟨hBand_mono (by linarith) le_rfl (hTop_ann z hzTop_ann).1, hlt⟩
       · exact Or.inr (Or.inr (Or.inr (Or.inr (by rw [hRbot_eq] at hpol; exact hpol))))
 
 /-- **Complete Wide-Twisted Stage-1 Torus Middle Connector (`swMidJ2_wide_torus_connector4D`)**:
@@ -1086,9 +1088,13 @@ theorem swMidJ2_wide_torus_connector4D
         1 + ε_s - ε_t0 * R * Real.cos θ₁ := by
       rw [norm_smul, Real.norm_of_nonneg (by linarith), hiso, mul_one]
     rw [s31cMerTubeChart4D_apply]
-    have hinv := (swMidJ2_torusMap_openDom_and_norm
-      (τ - childBWireSgnVal sgn * ε_t1 * R * Real.sin θ₁) (φ + θ₀) (by rw [hv_norm]; exact hrad_lt2)).2
-    rw [hinv, hv_norm]; exact hrad_ge
+    change 1 + μ / 2 ≤ ‖torusThickInvV (torusThickMap
+      (rotAngle2D (τ - childBWireSgnVal sgn * ε_t1 * R * Real.sin θ₁) torusAntiE0)
+      (rotAngle2D (φ + θ₀) torusBaseE0)
+      ((1 + ε_s - ε_t0 * R * Real.cos θ₁) • s31cCircleIso false s 1 u))‖
+    rw [(swMidJ2_torusMap_openDom_and_norm
+      (τ - childBWireSgnVal sgn * ε_t1 * R * Real.sin θ₁) (φ + θ₀) (by rw [hv_norm]; exact hrad_lt2)).2, hv_norm]
+    exact hrad_ge
   obtain ⟨δ_w_lim, hδlim0, hδmax, hδdesc, hδe, hRaw⟩ :=
     swMidJ2_torus_connector4D hp sgn hμ0 hμ_le hτm0 hτm64 hτ_lo hτ_hi hφ_hi hd0 hd16
       hσ0 hσ1 hδdesc0 hδdesc_le hAng hPhi hCos he0 he_hi hα_lo hα_hi hr_lo hr_hi hδwmax0
@@ -1131,10 +1137,14 @@ theorem swMidJ2_wide_torus_connector4D
     rw [hvec, s31cMerTubeChart4D_apply]
     have hrn : ‖r_end • q.1.1.1‖ = r_end := by
       rw [norm_smul, Real.norm_of_nonneg (by linarith), mem_sphere_zero_iff_norm.mp q.2, mul_one]
-    exact cdxUltra25_radialTaperTwist_eq_id _ hlo0 hlohi
-      (by rw [(swMidJ2_torusMap_openDom_and_norm
-            (α_exit + δ_w * (childBWireSgnVal sgn * q.1.2.1 1)) (0 + δ_w * q.1.2.1 0)
-            (by rw [hrn]; linarith : ‖r_end • q.1.1.1‖ < 2)).2, hrn]; linarith)
+    refine cdxUltra25_radialTaperTwist_eq_id _ hlo0 hlohi ?_
+    change ‖torusThickInvV (torusThickMap
+      (rotAngle2D (α_exit + δ_w * (childBWireSgnVal sgn * q.1.2.1 1)) torusAntiE0)
+      (rotAngle2D (0 + δ_w * q.1.2.1 0) torusBaseE0) (r_end • q.1.1.1))‖ ≤ 1 + μ / 4
+    rw [(swMidJ2_torusMap_openDom_and_norm
+      (α_exit + δ_w * (childBWireSgnVal sgn * q.1.2.1 1)) (0 + δ_w * q.1.2.1 0)
+      (by rw [hrn]; linarith : ‖r_end • q.1.1.1‖ < 2)).2, hrn]
+    linarith
   · intro q
     change tw (T.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1))) = _
     rw [hTout q]

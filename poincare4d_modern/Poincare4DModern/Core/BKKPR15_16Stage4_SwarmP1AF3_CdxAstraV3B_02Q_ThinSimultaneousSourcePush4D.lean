@@ -35,21 +35,21 @@ theorem cdxAstraV3B_source_push_of_core_annuli
       (isClosed_le ((continuous_subtype_val.sub continuous_const).norm) continuous_const)).isCompact
   choose q hq hq1 hguard using (fun i => swarmW13_disc_tube_avoid_closed_on_closedD2
     C.disc (hac i) (hClosed i) (fun w hw => hAnn i w hw.1 hw.2))
-  obtain ⟨T,scaleF,_,hλ,hλout,hλin,htext,hcore,hfr,hfrout,hbij⟩ :=
+  obtain ⟨T,scaleF,_,hScale,hScaleOut,hScaleIn,htext,hcore,hfr,hfrout,hbij⟩ :=
     swarmW13_thin_disc_in_balls C.disc C.bij_fderiv c (fun i => 2 * a i) (fun i => q i / 2)
-      (fun i => by positivity) hInt hSep (fun i => by positivity) (fun i => by linarith [hq1 i])
+      (fun i => mul_pos (by norm_num) (ha i)) hInt hSep (fun i => half_pos (hq i)) (fun i => by linarith [hq1 i])
   have ht (i : Fin n) : ball (c i) (a i) ⊆ ball (c i) (2 * a i) :=
     ball_subset_ball (by linarith [ha i])
   have hTann (i : Fin n) (u w : Euc 2) (h₁ : a i / 2 < ‖u - c i‖) (h₂ : ‖u - c i‖ < a i)
       (hw : ‖w‖ < 3 / 2) : T.extMap (euc2ProdToEuc4 (u,w)) ∉ S i := by
     have hu : u ∈ ClosedD2 := ball_subset_closedBall (hInt i (ht i (mem_ball.mpr (by simpa only [dist_eq_norm] using h₂))))
     have hqw : ‖(q i/2) • w‖ ≤ q i := by
-      rw [norm_smul,Real.norm_of_nonneg (by positivity)]
-      nlinarith [hq i]
+      rw [norm_smul,Real.norm_of_nonneg (half_pos (hq i)).le]
+      nlinarith only [mul_pos (hq i) (sub_pos.mpr hw), hq i]
     let p : StandardHandle := (⟨u,hu⟩,⟨(q i/2) • w,mem_closedBall_zero_iff.mpr (hqw.trans (hq1 i))⟩)
     have hfst : euc4FstCLM (euc2ProdToEuc4 (u,w)) = u := by ext k; fin_cases k <;> rfl
     have hsnd : euc4SndCLM (euc2ProdToEuc4 (u,w)) = w := by ext k; fin_cases k <;> rfl
-    rw [htext,hfst,hsnd,hλin i u (by linarith)]
+    rw [htext,hfst,hsnd,hScaleIn i u (by linarith)]
     change C.disc.extMap (handleToEuc4 p) ∉ S i
     rw [C.disc.extMap_eq]
     exact disjoint_left.mp (hguard i) ⟨p,⟨⟨h₁.le,h₂.le⟩,hqw⟩,rfl⟩
@@ -62,8 +62,8 @@ theorem cdxAstraV3B_source_push_of_core_annuli
     let u := (p.1 : Euc 2)
     let v := (p.2 : Euc 2)
     have hv : ‖scaleF u • v‖ ≤ 1 := by
-      rw [norm_smul,Real.norm_of_nonneg (hλ u).1.le]
-      exact mul_le_one₀ (hλ u).2 (norm_nonneg _) (mem_closedBall_zero_iff.mp p.2.2)
+      rw [norm_smul,Real.norm_of_nonneg (hScale u).1.le]
+      exact (mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp p.2.2) (hScale u).1.le).trans (by simpa using (hScale u).2)
     let p' : StandardHandle := (p.1,⟨scaleF u • v,mem_closedBall_zero_iff.mpr hv⟩)
     have heq : T.framing p = C.disc.framing p' := by
       have h₁ : euc4FstCLM (handleToEuc4 p) = u := by ext k; fin_cases k <;> rfl
@@ -83,9 +83,9 @@ theorem cdxAstraV3B_source_push_of_core_annuli
       rw [← hback] at hb
       exact hTopen p hp hb
     · have out (i : Fin n) : a i ≤ ‖(p.1 : Euc 2) - c i‖ := le_of_not_gt (fun hi => hh ⟨i,hi⟩)
-      exact hTopen p hp ((hDo p out) ▸ hb)
+      exact hTopen p hp (by rwa [hDo p out] at hb)
   refine ⟨⟨D,hDreg,hDopen⟩, fun i x hx => (hCi i x hx).trans (by rw [hcore]),
-    fun x hx => (hCo x hx).trans (congrFun hcore x), ?_, hImg.trans (union_subset_union_left _ hfr)⟩
+    fun x hx => (hCo x hx).trans (by rw [hcore]), ?_, hImg.trans (union_subset_union_left _ hfr)⟩
   intro p hp
   exact (hDo p fun i => by linarith [hp i, ha i]).trans (hfrout p hp)
 

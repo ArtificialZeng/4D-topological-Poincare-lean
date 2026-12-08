@@ -80,7 +80,7 @@ theorem cdxAstra25_selected_donors_off_marks_below (Sel : Extra05EPunctureSelect
   have hp : p ∈ J (lab p) := (partnerBase_finite Sel _).mem_toFinset.mpr rfl
   have hbound : b (lab p) ≤ d (lab p) (mark p) := by
     dsimp only [b]
-    rw [dif_pos ⟨p,hp⟩]
+    rw [dite_eq_left ⟨p,hp⟩]
     exact Finset.inf'_le _ hp
   have h := hoff (lab p) (mark p) false (R.offset p) (R.width p) (R.offset_pos p) (R.offset_le p)
     (R.width_pos p) (R.width_le p) ((hR p).trans_le ((min_le_right _ _).trans hbound))

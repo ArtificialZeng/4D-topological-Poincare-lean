@@ -1,3 +1,4 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAnn_02A1_SeamBlendAndTaylor4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_34_DualSphereClosure4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_40_NativeSeamBox4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_45_FarTorusBodyClear4D
@@ -281,7 +282,7 @@ theorem swSeamAlt_reserveClear_baseExit_of_sphere
     (Disjoint.union_left (Disjoint.union_left (h₁.mono_left subset_union_left) h₂)
       (h₁.mono_left subset_union_right)).mono_left hAsub
   let Lo := (S1.B.base t.1).F (S1.ρ t.1) '' (U_nat ∩ {p | R_out ≤ ‖(euc4ToEuc2Prod p).2‖})
-  have hHiLo : Hi ⊆ Lo := Set.image_mono fun _ hp => ⟨hp.1, le_of_lt hp.2⟩
+  have hHiLo : Hi ⊆ Lo := Set.image_mono fun _ hp => ⟨hp.1, show R_out ≤ _ from le_of_lt hp.2⟩
   have hAraw_open : A_raw.F '' cdx25B_openAnnulus ⊆ Hi :=
     hAopen.trans (union_subset (union_subset hC_above' inter_subset_right) hE_above')
   have hAraw_closed : A_raw.F '' cdx25B_annulus ⊆ Lo :=
@@ -343,6 +344,8 @@ theorem swSeamAlt_reserveClear_narrowExit
           (torusThickMap (rotAngle2D ((1 / 8 : ℝ) * (σ • (q.1.2 : Euc 2)) 0) torusAntiE0)
             q.1.1.1 ((1 + d) • rotAngle2D ((1 / 8 : ℝ) * (σ • (q.1.2 : Euc 2)) 1) torusAntiE0))) ∧
       Disjoint (E.F '' cdx25B_annulus) Z_exit_avoid ∧
+      E.F '' cdx25B_annulus ⊆
+        (cdxUltra25_widePlanTEnd W.old p (GN.glued p).sgnV1 ∘ cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ∧
       Disjoint (E.F '' cdx25B_openAnnulus) (cdxUltra25_directChildCarrierObs B x) ∧
       Disjoint (E.F '' cdx25B_annulus)
         (stage3WhitneyObstacle P Qv.Q.S.F' ∪
@@ -401,10 +404,13 @@ theorem swSeamAlt_reserveClear_narrowExit
       rw [norm_smul, Real.norm_of_nonneg hσ0.le]
       exact (mul_le_of_le_one_left (norm_nonneg _) hσ1).trans (mem_closedBall_zero_iff.mp q.1.2.2))⟩), q.2⟩
     rw [hInnerE]; change E_raw.F (handleToEuc4 q'.1) = _; change (F ∘ cdxUltra25_meridianExitAnnulusModel d) (handleToEuc4 q'.1) = _
-    rw [hIn q']; rfl
+    rw [hIn q']; apply congrArg F
+    unfold cdxUltra25_wideExitRawFramed; dsimp only [q']
+    rw [show ((1 : unitInterval) : ℝ) * d = d by change (1 : ℝ) * d = d; ring]
   refine ⟨d, σ, E, hd, hd16, hσ0, hσ1, ?_, by linarith, ?_,
     fun q => (hOuterE q).trans (hOut q), hInnerEq,
     hDisjZ.mono_left hFullE,
+    hFullE,
     (hOpen0.mono_left hSubOpen).mono_left hOpenE,
     (hExact0.mono_left hSub).mono_left hFullE,
     (hSph0.mono_left hSub).mono_left hFullE,
@@ -596,11 +602,12 @@ theorem swSeamAlt_arc4_clear_margin
       ext i; fin_cases i <;> simp [euc2ProdToEuc4, euc4SndCLM, euc4ToEuc2Prod, mkEuc2, h3]
     change (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false q) ∉ S1.B.swarmRetainedBase S1.ρ t.1
     rw [hq_eq, s31cMerTubeChart4D_apply]
+    simp only [s31cMerTubeTorusPt, Bool.false_eq_true, ↓reduceIte]
     let Θ : BoundaryS1 := ⟨rotAngle2D (q 0) torusAntiE0,
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
     let Φ : BoundaryS1 := ⟨rotAngle2D 0 torusBaseE0,
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusBaseE0])⟩
-    exact cdx24_torus_strictQ_disj_retainedBase Qv hLift S1 t.1 t.2.1
+    exact cdx24_torus_strictQ_disj_retainedBase Qv hLift S1 t.1 t.2.1 (θ := Θ) (φ := Φ)
       (hFar_strictQ (q 0) h1 h2) ⟨euc4SndCLM q, mem_closedBall_zero_iff.mpr h4⟩
   obtain ⟨r₂, hr2_0, hr2_sub⟩ :=
     (hK_cpt (s31cMerTubeSeamAlpha - δ_z4)).exists_thickening_subset_open hUfar_open hKfar_sub
@@ -627,7 +634,7 @@ theorem swSeamAlt_arc4_clear_margin
       nlinarith [hsq, sq_abs (α - α₀), sq_abs ψ, abs_nonneg (α - α₀), abs_nonneg ψ,
         norm_nonneg ((WithLp.toLp 2 ![α, ψ] : Euc 2) - WithLp.toLp 2 ![α₀, 0])]
     linarith [hsub, hu_le, hdv]
-  have h1 := hr1_sub (Metric.thickening_subset_of_subset (show 4 * e_arc ≤ r₁ by have := min_le_left (r₁ / 8) (r₂ / 8); linarith) _
+  have h1 := hr1_sub (Metric.thickening_mono (show 4 * e_arc ≤ r₁ by have := min_le_left (r₁ / 8) (r₂ / 8); linarith) _
     (hdist_pt s31cMerTubeSeamAlpha (min α s31cMerTubeSeamAlpha)
       (le_min hα2 (by unfold s31cMerTubeSeamAlpha; linarith [Real.pi_gt_three, s31cMerTubeSeamAngle_bounds.2]))
       (min_le_right _ _)
@@ -636,7 +643,7 @@ theorem swSeamAlt_arc4_clear_margin
         · rw [min_eq_left h]; linarith
         · rw [min_eq_right (le_of_not_ge h)]; linarith⟩)))
   refine ⟨h1.1, h1.2.1, h1.2.2, fun hα_far => ?_⟩
-  have h2 := hr2_sub (Metric.thickening_subset_of_subset (show 4 * e_arc ≤ r₂ by have := min_le_right (r₁ / 8) (r₂ / 8); linarith) _
+  have h2 := hr2_sub (Metric.thickening_mono (show 4 * e_arc ≤ r₂ by have := min_le_right (r₁ / 8) (r₂ / 8); linarith) _
     (hdist_pt (s31cMerTubeSeamAlpha - δ_z4) α hα2 hα_far (by rw [sub_self, abs_zero]; exact hδ0.le)))
   exact h2.2
 

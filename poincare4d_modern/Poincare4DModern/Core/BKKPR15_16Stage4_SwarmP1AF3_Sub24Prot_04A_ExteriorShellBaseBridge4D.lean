@@ -82,21 +82,24 @@ private lemma sub24Prot_revAnnMap_invol {z : Euc4}
   have hpos : 0 < 5 / 2 - ‖(euc4ToEuc2Prod z).1‖ := by linarith
   have hn := sub24Prot_revAnnMap_norm h1 h2
   have hs := sub24Prot_revAnnMap_snd z
-  rw [← euc2ProdToEuc4_euc4ToEuc2Prod (sub24Prot_revAnnMap (sub24Prot_revAnnMap z)),
-    ← euc2ProdToEuc4_euc4ToEuc2Prod z]
-  congr 1; apply Prod.ext
-  · change (((5 / 2 - ‖(euc4ToEuc2Prod (sub24Prot_revAnnMap z)).1‖) *
-      ‖(euc4ToEuc2Prod (sub24Prot_revAnnMap z)).1‖⁻¹) •
-      (euc4ToEuc2Prod (sub24Prot_revAnnMap z)).1) = (euc4ToEuc2Prod z).1
-    rw [hn]
-    change (((5 / 2 - (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)) * (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)⁻¹) •
-      (((5 / 2 - ‖(euc4ToEuc2Prod z).1‖) * ‖(euc4ToEuc2Prod z).1‖⁻¹) • (euc4ToEuc2Prod z).1)) = _
-    rw [smul_smul]
-    have hc : (5 / 2 - (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)) * (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)⁻¹ *
-        ((5 / 2 - ‖(euc4ToEuc2Prod z).1‖) * ‖(euc4ToEuc2Prod z).1‖⁻¹) = 1 := by
-      field_simp [hu0.ne', hpos.ne']; ring
-    rw [hc, one_smul]
-  · rw [sub24Prot_revAnnMap_snd, hs]
+  have hfst : ∀ x : Euc4, (euc4ToEuc2Prod (sub24Prot_revAnnMap x)).1 =
+      ((5 / 2 - ‖(euc4ToEuc2Prod x).1‖) * ‖(euc4ToEuc2Prod x).1‖⁻¹) • (euc4ToEuc2Prod x).1 := fun x => by
+    dsimp only [sub24Prot_revAnnMap]; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+  have h_eq : euc4ToEuc2Prod (sub24Prot_revAnnMap (sub24Prot_revAnnMap z)) = euc4ToEuc2Prod z := by
+    apply Prod.ext
+    · rw [hfst, hn, hfst, smul_smul]
+      have hc : (5 / 2 - (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)) * (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)⁻¹ *
+          ((5 / 2 - ‖(euc4ToEuc2Prod z).1‖) * ‖(euc4ToEuc2Prod z).1‖⁻¹) = 1 := by
+        have h1' : (5 / 2 - (5 / 2 - ‖(euc4ToEuc2Prod z).1‖)) = ‖(euc4ToEuc2Prod z).1‖ := by ring
+        rw [h1', mul_assoc, ← mul_assoc _ (5 / 2 - ‖(euc4ToEuc2Prod z).1‖),
+          inv_mul_cancel₀ hpos.ne', one_mul, mul_inv_cancel₀ hu0.ne']
+      rw [hc, one_smul]
+    · rw [sub24Prot_revAnnMap_snd, hs]
+  calc sub24Prot_revAnnMap (sub24Prot_revAnnMap z)
+      = euc2ProdToEuc4 (euc4ToEuc2Prod (sub24Prot_revAnnMap (sub24Prot_revAnnMap z))) :=
+        (euc2ProdToEuc4_euc4ToEuc2Prod _).symm
+    _ = euc2ProdToEuc4 (euc4ToEuc2Prod z) := congrArg euc2ProdToEuc4 h_eq
+    _ = z := euc2ProdToEuc4_euc4ToEuc2Prod z
 
 private lemma sub24Prot_revAnnMap_contDiffOn :
     ContDiffOn ℝ ∞ sub24Prot_revAnnMap
@@ -130,8 +133,7 @@ theorem sub24Prot_04A_reverse_annulus (A : Cdx25B2RegularAnnulus M) :
       (isOpen_lt euc4FstCLM.continuous.norm continuous_const)
   have hMaps : MapsTo sub24Prot_revAnnMap U_r U_r := fun z hz => by
     have hn := sub24Prot_revAnnMap_norm hz.1 hz.2
-    exact ⟨by change (1 / 2 : ℝ) < ‖(euc4ToEuc2Prod (sub24Prot_revAnnMap z)).1‖; linarith [hn, hz.2],
-      by change ‖(euc4ToEuc2Prod (sub24Prot_revAnnMap z)).1‖ < (2 : ℝ); linarith [hn, hz.1]⟩
+    exact ⟨by linarith [hn, hz.2], by linarith [hn, hz.1]⟩
   have hBij : ∀ z ∈ U_r, Function.Bijective (fderiv ℝ sub24Prot_revAnnMap z) := fun z hz => by
     have hcd1 : ContDiffAt ℝ ∞ sub24Prot_revAnnMap z :=
       sub24Prot_revAnnMap_contDiffOn.contDiffAt (hUr_open.mem_nhds hz)
@@ -153,7 +155,7 @@ theorem sub24Prot_04A_reverse_annulus (A : Cdx25B2RegularAnnulus M) :
   have hAnn_U : cdx25B_annulus ⊆ U_r := fun z hz => ⟨by linarith [hz.1], by linarith [hz.2.1]⟩
   have hMapsAnn : MapsTo sub24Prot_revAnnMap cdx25B_annulus cdx25B_annulus := fun z hz => by
     have hn := sub24Prot_revAnnMap_norm (hAnn_U hz).1 (hAnn_U hz).2
-    refine ⟨by change (1 : ℝ) ≤ _; linarith [hz.2.1],
+    refine ⟨by linarith [hz.2.1],
       by change _ ≤ (3 / 2 : ℝ); linarith [hz.1], ?_⟩
     rw [sub24Prot_revAnnMap_snd]; exact hz.2.2
   obtain ⟨hW_open, hW_cd, hW_bij⟩ :=
@@ -200,7 +202,7 @@ theorem sub24Prot_04A_reverse_annulus (A : Cdx25B2RegularAnnulus M) :
       exact ⟨sub24Prot_revAnnMap z, ⟨hMapsAnn hza, by linarith [hz.2.1]⟩, rfl⟩
     · rintro ⟨z, ⟨hza, hzgt⟩, rfl⟩
       have hn := sub24Prot_revAnnMap_norm (hAnn_U hza).1 (hAnn_U hza).2
-      refine ⟨sub24Prot_revAnnMap z, ⟨by change (1 : ℝ) ≤ _; linarith [hza.2.1],
+      refine ⟨sub24Prot_revAnnMap z, ⟨by linarith [hza.2.1],
         by change _ < (3 / 2 : ℝ); linarith, by rw [sub24Prot_revAnnMap_snd]; exact hza.2.2⟩, ?_⟩
       change A.F (sub24Prot_revAnnMap (sub24Prot_revAnnMap z)) = A.F z
       rw [sub24Prot_revAnnMap_invol (hAnn_U hza).1 (hAnn_U hza).2]
@@ -1351,10 +1353,10 @@ theorem sub24Prot_04A_exterior_seam_to_pole_factory
     · exact hZm (Or.inl (Or.inl (Or.inr hM1)))
     · exact hZm (Or.inl (Or.inr hZ))
 
+omit [SecondCountableTopology M] in
 /-- **Automatic 4D Multi-Tube Pairwise Disjointness (`sub24Prot_04A_disjoint_of_radial_bands`)**:
 Any two exterior tubes mapped through the same injective domain `V_B` with disjoint normal radial
 bands `R_hi₁ < R_lo₂` are automatically pairwise disjoint in `M`, even if their 2D base arcs cross. -/
-omit [SecondCountableTopology M] in
 lemma sub24Prot_04A_disjoint_of_radial_bands
     {Φ_B : Euc4 → M} {V_B : Set Euc4} (hInj : Set.InjOn Φ_B V_B)
     {A₁ A₂ : Cdx25B2RegularAnnulus M} {R_lo₁ R_hi₁ R_lo₂ R_hi₂ : ℝ} (hSep : R_hi₁ < R_lo₂)

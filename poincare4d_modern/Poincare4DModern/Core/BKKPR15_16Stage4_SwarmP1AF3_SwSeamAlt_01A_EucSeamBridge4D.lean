@@ -67,7 +67,7 @@ lemma swSeamAltConeCollarHull_convex (a : Euc 2) (z : BoundaryS1) (t_src r_col :
     have ha : (s + t) • a = a := by rw [hst, one_smul]
     calc (s • x + t • y) - (a + ((s * l₁ + t * l₂) * t_src) • z.1)
         = (s • x + t • y) - ((s + t) • a + ((s * (l₁ * t_src)) + (t * (l₂ * t_src))) • z.1) := by
-            rw [ha]; congr 2; ring
+            rw [ha, show (s * l₁ + t * l₂) * t_src = s * (l₁ * t_src) + t * (l₂ * t_src) by ring]
       _ = s • (x - (a + (l₁ * t_src) • z.1)) + t • (y - (a + (l₂ * t_src) • z.1)) := by
             simp only [add_smul, smul_sub, smul_add, smul_smul]; abel
   rw [hsub]
@@ -355,13 +355,13 @@ theorem swSeamAlt_starContract_regular
       rw [hlin]
       exact (δ_tor • ((A_T (s • v)).comp L_end)).hasFDerivAt.const_add _
     have hfst_inr2 : HasFDerivAt (fun w : Euc 2 => euc4FstCLM (ΦF (euc2ProdToEuc4 (euc4FstCLM z, w))))
-        ((euc4FstCLM.comp (fderiv ℝ ΦF z)).comp childBAnnInr4) (euc4SndCLM z) := by
+        (euc4FstCLM.comp ((fderiv ℝ ΦF z).comp childBAnnInr4)) (euc4SndCLM z) := by
       have hz_eq : euc2ProdToEuc4 (euc4FstCLM z, euc4SndCLM z) = z := euc2ProdToEuc4_euc4ToEuc2Prod z
       have hΦ_d' : HasFDerivAt ΦF (fderiv ℝ ΦF z) (euc2ProdToEuc4 (euc4FstCLM z, euc4SndCLM z)) := by
         rwa [hz_eq]
-      exact (euc4FstCLM.hasFDerivAt.comp (euc4SndCLM z)
-        (hΦ_d'.comp (euc4SndCLM z) (childBAnn_hasFDerivAt_prod_inr (euc4FstCLM z) (euc4SndCLM z)))).congr_fderiv
-        (by ext v; simp)
+      have h1 := euc4FstCLM.hasFDerivAt.comp (euc4SndCLM z)
+        (hΦ_d'.comp (euc4SndCLM z) (childBAnn_hasFDerivAt_prod_inr (euc4FstCLM z) (euc4SndCLM z)))
+      simpa only [Function.comp_def] using h1
     have huniq := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L (euc4SndCLM h)) (hfst_inr2.unique hfst_inr)
     simp only [ContinuousLinearMap.comp_apply, smul_apply] at huniq
     rw [← hh_eq, hh, map_zero] at huniq

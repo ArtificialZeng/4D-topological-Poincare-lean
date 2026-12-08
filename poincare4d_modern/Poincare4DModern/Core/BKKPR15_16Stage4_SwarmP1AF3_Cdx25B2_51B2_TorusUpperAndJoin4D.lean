@@ -134,16 +134,16 @@ theorem cdx25B2_torus_upper_legs_euc4
     obtain ⟨α₁, ψ₁, v₁, hα1lo, hα1hi, hψ1, _, hr1hi, hr1open, hF1, _⟩ :=
       hTm_bd z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨α₂, ψ₂, v₂, hα2, hψ2, hr2lo, hr2hi, _, hF2⟩ := hGf_bd z₂ hz₂
-    have hi1 := cdx25B2_merChart_eval_inv (by linarith) (by linarith) (by linarith) (by linarith)
-    have hi2 := cdx25B2_merChart_eval_inv
+    have hi1 := cdx25B2_merChart_eval_inv (α := α₁) (ψ := ψ₁) (v := v₁) (by linarith) (by linarith) (by linarith) (by linarith)
+    have hi2 := cdx25B2_merChart_eval_inv (α := α₂) (ψ := ψ₂) (v := v₂)
       (by dsimp [R₁, Δ] at hα2; linarith [(abs_le.mp hα2).1])
       (by dsimp [R₁, Δ] at hα2; linarith [(abs_le.mp hα2).2])
       (by have hm : max δ_v ((1 / 8 : ℝ) * σ') ≤ τm / 64 := max_le hδv_le (by linarith)
           have := abs_add_le (ψ₂ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith)
       (by dsimp [b'] at hcosR1_lt; linarith [hp.hεs_le])
     have hrad1 : cdx25B2_torusRad (T_mid.F z₁) < r_bot := by rw [hF1, hi1.2.2.2.2.2.2]; exact hr1open hz₁
-    have hrad2 : r_bot ≤ cdx25B2_torusRad (G_flat.F z₂) := by rw [hF2, hi2.2.2.2.2.2.2]; exact hr2lo
-    rw [hEq] at hrad1; linarith
+    have hrad2 : r_bot ≤ cdx25B2_torusRad (G_flat.F z₂) := by rw [hF2, hi2.2.2.2.2.2]; exact hr2lo
+    rw [← hEq] at hrad1; linarith
   have hRoomD : ∀ q : attachingRegion, G_flat.F (handleToEuc4 q.1) ∈ V_d := fun q => by
     rw [hGf_in q]
     have hw0 : |q.1.2.1 0| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le q.1.2.1 0).trans (mem_closedBall_zero_iff.mp q.1.2.2)
@@ -183,7 +183,7 @@ theorem cdx25B2_torus_upper_legs_euc4
     have hoPol := hcPol.isOpen_inter_preimage isOpen_torusThickOpenDom (isOpen_Ioi (a := (1 + d' + Δ / 2) ^ 2))
     have hEq : V_e = V_e_box ∩ (torusThickOpenDom ∩ (fun y => cdx25B2_exitPolarSq τ_star ε_s ε_t0 ε_t1
         (cdx25B2_torusAlpha y) (cdx25B2_torusRad y)) ⁻¹' Ioi ((1 + d' + Δ / 2) ^ 2)) := by
-      ext y; simp [V_e, V_e_box, cdx25B2_torusOpenBox, mem_Ioi]; tauto
+      ext y; simp only [V_e, V_e_box, cdx25B2_torusOpenBox, mem_inter_iff, mem_preimage, mem_Ioi, mem_setOf_eq]; tauto
     rw [hEq]; exact (cdx25B2_torusOpenBox_isOpen _ _ _ _ _ _).inter hoPol
   have hSeamE : ∀ q : attachingRegion,
       U₁.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = G_pol.F (handleToEuc4 q.1) :=
@@ -201,31 +201,31 @@ theorem cdx25B2_torus_upper_legs_euc4
     rw [Set.disjoint_left]
     rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
     obtain ⟨α₂, ψ₂, v₂, hα2, hψ2, _, hr2hi, hpol2, _, _, hF2⟩ := hGp_bd z₂ hz₂
-    have hi2 := cdx25B2_merChart_eval_inv
+    have hi2 := cdx25B2_merChart_eval_inv (α := α₂) (ψ := ψ₂) (v := v₂)
       (by dsimp [R₁, Δ] at hα2; linarith [(abs_le.mp hα2).1])
       (by dsimp [R₁, Δ] at hα2; linarith [(abs_le.mp hα2).2])
       (by have := abs_add_le (ψ₂ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith)
       (by linarith [hcosD_le, hp.hεs_le, show b' < 5 / 4 by dsimp [b']; nlinarith [hp.hεs_le]])
     have hP2 : cdx25B2_exitPolarSq τ_star ε_s ε_t0 ε_t1 (cdx25B2_torusAlpha (G_pol.F z₂))
         (cdx25B2_torusRad (G_pol.F z₂)) ≤ R₁ ^ 2 := by
-      rw [hF2, hi2.2.2.2.1, hi2.2.2.2.2.2]; exact hpol2
+      rw [hF2, hi2.2.2.2.1, hi2.2.2.2.2.2.2]; exact hpol2
     rcases hU1_open ⟨z₁, hz₁, rfl⟩ with (⟨w₁, hw₁, hE1⟩ | hV) | ⟨w₂, hw₂, hE2⟩
     · obtain ⟨α₁, ψ₁, v₁, hα1lo, hα1hi, hψ1, _, hr1hi, _, hF1, _⟩ := hTm_bd w₁ hw₁
-      have hi1 := cdx25B2_merChart_eval_inv (by linarith) (by linarith) (by linarith) (by linarith)
+      have hi1 := cdx25B2_merChart_eval_inv (α := α₁) (ψ := ψ₁) (v := v₁) (by linarith) (by linarith) (by linarith) (by linarith)
       have hP1 := hPol_of_r_le α₁ ‖v₁‖ (by nlinarith)
-      rw [← hi1.2.2.2.1, ← hi1.2.2.2.2.2, ← hF1, ← hE1, hEq] at hP1; linarith
+      rw [← hi1.2.2.2.1, ← hi1.2.2.2.2.2.2, ← hF1, hE1, ← hEq] at hP1; linarith
     · have hP1 := hPol_of_r_le (cdx25B2_torusAlpha (U₁.F z₁)) (cdx25B2_torusRad (U₁.F z₁)) hV.2.2.2.2.2.2.2.2.le
-      rw [hEq] at hP1; linarith
+      rw [← hEq] at hP1; linarith
     · obtain ⟨α₁, ψ₁, v₁, hα1, hψ1, _, hr1hi, hpol1, hF1⟩ :=
         hGf_bd w₂ ⟨hw₂.1, hw₂.2.1.le, hw₂.2.2⟩
-      have hi1 := cdx25B2_merChart_eval_inv
+      have hi1 := cdx25B2_merChart_eval_inv (α := α₁) (ψ := ψ₁) (v := v₁)
         (by dsimp [R₁, Δ] at hα1; linarith [(abs_le.mp hα1).1])
         (by dsimp [R₁, Δ] at hα1; linarith [(abs_le.mp hα1).2])
         (by have hm : max δ_v ((1 / 8 : ℝ) * σ') ≤ τm / 64 := max_le hδv_le (by linarith)
             have := abs_add_le (ψ₁ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith)
         (by linarith [hcosR1_lt, show b' < 5 / 4 by dsimp [b']; nlinarith [hp.hεs_le]])
       have hP1 := hpol1 hw₂
-      rw [← hi1.2.2.2.1, ← hi1.2.2.2.2.2, ← hF1, ← hE2, hEq] at hP1; linarith
+      rw [← hi1.2.2.2.1, ← hi1.2.2.2.2.2.2, ← hF1, hE2, ← hEq] at hP1; linarith
   have hRoomE : ∀ q : attachingRegion, G_pol.F (handleToEuc4 q.1) ∈ V_e := fun q => by
     rw [hGp_in q]
     have hw0 : |q.1.2.1 0| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le q.1.2.1 0).trans (mem_closedBall_zero_iff.mp q.1.2.2)
@@ -264,10 +264,13 @@ theorem cdx25B2_torus_upper_legs_euc4
       (by rw [hrn]; dsimp [R₁, Δ] at hcosR1_lt ⊢; nlinarith)
     refine ⟨hbox, ?_⟩
     have hi := cdx25B2_merChart_eval_inv
+      (α := τ_star + c_sgn * ε_t1 * R₁ * Real.sin θ)
+      (ψ := φ_star + ((1 / 8 : ℝ) * σ') * q.1.2.1 0)
+      (v := (1 + ε_s - ε_t0 * R₁ * Real.cos θ) • rotAngle2D s_star (s2bPinch2D q.1.1.1))
       (by linarith [(abs_lt.mp hα_abs).1]) (by linarith [(abs_lt.mp hα_abs).2])
       (by have := abs_add_le φ_star (((1 / 8 : ℝ) * σ') * q.1.2.1 0); linarith)
       (by rw [hrn]; dsimp [b'] at hcosR1_lt ⊢; nlinarith [hp.hεs_le])
-    rw [hi.2.2.2.1, hi.2.2.2.2.2.2, hrn]
+    rw [hi.2.2.2.1, hi.2.2.2.2.2.2.2, hrn]
     have hpol_eq : cdx25B2_exitPolarSq τ_star ε_s ε_t0 ε_t1
         (τ_star + c_sgn * ε_t1 * R₁ * Real.sin θ) (1 + ε_s - ε_t0 * R₁ * Real.cos θ) = R₁ ^ 2 := by
       unfold cdx25B2_exitPolarSq
@@ -309,24 +312,12 @@ theorem cdx25B2_torus_upper_legs_euc4
           by dsimp [r_bot, R₁, Δ] at hrbot_gt hr1; nlinarith, by linarith [hp.hεs_le], hP, hF,
           Or.inr (Or.inr ⟨abs_le.mpr ⟨by linarith, by linarith⟩, abs_le.mpr ⟨by linarith, by linarith⟩,
             by dsimp [r_bot, R₁, Δ] at hrbot_gt hr1; nlinarith, by dsimp [r_bot, b', R₁, Δ] at hr2 ⊢; nlinarith⟩)⟩
-      · obtain ⟨α, ψ, v, hα, hψ, hr1, hr2, _, hF⟩ := hGf_bd z₂ hz₂
+      · obtain ⟨α, ψ, v, hα, hψ, hr1, hr2, hpo, hF⟩ := hGf_bd z₂ hz₂
         have hm : max δ_v ((1 / 8 : ℝ) * σ') ≤ τm / 64 := max_le hδv_le (by linarith)
         -- `G_flat` has `exitPolarSq ≥ R₁² > (1 + d')²` everywhere (since on `openAnnulus` it's `> R₁²` and at `‖u‖ = 3/2` it's `= R₁²`)!
         have hP : (1 + d') ^ 2 < cdx25B2_exitPolarSq τ_star ε_s ε_t0 ε_t1 α ‖v‖ := by
           by_cases ho2 : z₂ ∈ cdx25B_openAnnulus
-          · exact (by dsimp [R₁, Δ]; nlinarith : (1 + d') ^ 2 < R₁ ^ 2).trans ((hGf_bd z₂ hz₂).2.2.2.2.2.2.1 ho2 |> fun _ => by
-              obtain ⟨α', ψ', v', hα', hψ', _, hr2', hpo', hF'⟩ := hGf_bd z₂ hz₂
-              have hEq := cdx25B2_merChart_eq_coords
-                (by dsimp [R₁, Δ] at hα; linarith [(abs_le.mp hα).1])
-                (by dsimp [R₁, Δ] at hα; linarith [(abs_le.mp hα).2])
-                (by have := abs_add_le (ψ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith)
-                (by linarith [hcosR1_lt, show b' < 5 / 4 by dsimp [b']; nlinarith [hp.hεs_le]])
-                (by dsimp [R₁, Δ] at hα'; linarith [(abs_le.mp hα').1])
-                (by dsimp [R₁, Δ] at hα'; linarith [(abs_le.mp hα').2])
-                (by have := abs_add_le (ψ' - φ_star) φ_star; rw [sub_add_cancel] at this; linarith)
-                (by linarith [hcosR1_lt, show b' < 5 / 4 by dsimp [b']; nlinarith [hp.hεs_le]])
-                (hF.symm.trans hF')
-              rw [hEq.1, hEq.2.2]; exact hpo' ho2)
+          · exact (by dsimp [R₁, Δ]; nlinarith : (1 + d') ^ 2 < R₁ ^ 2).trans (hpo ho2)
           · have hu32 : ‖(euc4ToEuc2Prod z₂).1‖ = 3 / 2 := le_antisymm hz₂.2.1 (le_of_not_gt fun hlt => ho2 ⟨hz₂.1, hlt, hz₂.2.2⟩)
             let q : attachingRegion := ⟨(⟨(3 / 2 : ℝ)⁻¹ • (euc4ToEuc2Prod z₂).1, mem_closedBall_zero_iff.mpr (by
               rw [norm_smul, Real.norm_of_nonneg (by norm_num), hu32]; norm_num)⟩,
@@ -388,7 +379,7 @@ theorem cdx25B2_torus_upper_legs_euc4
       · obtain ⟨α, ψ, v, a1, a2, a3, a4, a5, a6, hF, hreg⟩ := hU1_eval _ h1
         exact ⟨α, ψ, v, a1, a2, a3, a4, a5, hF, fun _ => a6, hreg⟩
       · obtain ⟨α, ψ, v, ha1, ha2, hp1, hp2, hr1, hr2, hF⟩ := cdx25B2_torusOpenBox_elim hV.1
-        have hi := cdx25B2_merChart_eval_inv (by linarith) (by linarith)
+        have hi := cdx25B2_merChart_eval_inv (α := α) (ψ := ψ) (v := v) (by linarith) (by linarith)
           (abs_lt.mpr ⟨by linarith [(abs_le.mp hφ_le).1], by linarith [(abs_le.mp hφ_le).2]⟩)
           (by linarith [show b' < 5 / 4 by dsimp [b']; nlinarith [hp.hεs_le]])
         have hP : (1 + d') ^ 2 < cdx25B2_exitPolarSq τ_star ε_s ε_t0 ε_t1 α ‖v‖ := by
@@ -441,7 +432,8 @@ theorem cdx25B2_torus_upper_legs_euc4
     have hhw0 : |q.1.2.1 0| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le q.1.2.1 0).trans (mem_closedBall_zero_iff.mp q.1.2.2)
     have hrn : ‖r_3 • q.1.1.1‖ = r_3 := by
       rw [norm_smul, Real.norm_of_nonneg (by linarith), mem_sphere_zero_iff_norm.mp q.2, mul_one]
-    have hi := cdx25B2_merChart_eval_inv
+    have hi := cdx25B2_merChart_eval_inv (α := α_3 + c_sgn * δ_h * q.1.2.1 1)
+      (ψ := δ_h * q.1.2.1 0) (v := r_3 • q.1.1.1)
       (by dsimp [α_3]; have hab : |c_sgn * δ_h * q.1.2.1 1| ≤ δ_h := by
             rw [abs_mul, abs_mul, cdx25B2_shellSgn_abs sgn, one_mul, abs_of_pos hδh0]; exact mul_le_of_le_one_right hδh0.le hhw1
           linarith [(abs_le.mp hab).1, Q₂.hα1_le, hLq2_le.trans (min_le_right _ _), hδh_le.trans (min_le_left _ _)])
@@ -467,8 +459,13 @@ theorem cdx25B2_torus_upper_legs_euc4
         ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ i).trans_eq hv_n).trans_lt (by linarith)
       have hI := torusThickInv_leftInverse_open (by rw [norm_rotAngle2D, norm_torusAntiE0])
         (mem_sphere_zero_iff_norm.mp q.2) (hvc 0) (hvc 1)
+      have hy0_dom : y0 ∈ swarmParTorusOpenDom := ⟨hI.2.2.2,
+        by change |(torusThickInvV y0) 0| < 5 / 4; rw [hI.2.2.1]
+           exact ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 0).trans_eq hv_n).trans_lt (by linarith),
+        by change |(torusThickInvV y0) 1| < 5 / 4; rw [hI.2.2.1]
+           exact ((Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 1).trans_eq hv_n).trans_lt (by linarith)⟩
       have hB := cdx25B2_shellPinched_radial_and_polar_bounds hp sgn (by linarith : 0 < 1 + d') (by linarith)
-        (by nlinarith [hp.hεt1_le]) (by nlinarith [hp.hεt1_le]) hI.2.2.2 (by rw [hI.2.2.1, hv_n])
+        (by nlinarith [hp.hεt1_le]) (by nlinarith [hp.hεt1_le]) hy0_dom (by rw [hI.2.2.1, hv_n])
       dsimp [r_bot, R₁, Δ] at hrbot_gt; nlinarith [hB.1]
     rw [← hGp_out q, ← hTr_out q]
     exact (cdxUltra25_radialTaperTwist_eq_wide _ (by linarith) (by linarith) hrad_ge).trans
@@ -484,13 +481,11 @@ theorem cdx25B2_torus_upper_legs_euc4
     · refine Or.inl ?_
       change Tw (T_raw.F z) ∈ _
       rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hF, hi.2.2.2.2.2.1]; exact b5), hF]
-      exact ⟨euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v), ⟨b1, b2, b3, by simpa [euc4SndCLM_euc2ProdToEuc4] using b4,
-        by simpa [euc4SndCLM_euc2ProdToEuc4] using b5⟩, rfl⟩
+      exact cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, b1, b2, b3, b4, b5, by rw [s31cMerTubeChart4D_apply]; rfl⟩
     · refine Or.inr (Or.inl ?_)
       change Tw (T_raw.F z) ∈ _
       rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hF, hi.2.2.2.2.2.1]; exact b5), hF]
-      exact ⟨euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v), ⟨b1, b2, b3, by simpa [euc4SndCLM_euc2ProdToEuc4] using b4,
-        by simpa [euc4SndCLM_euc2ProdToEuc4] using b5⟩, rfl⟩
+      exact cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, b1, b2, b3, b4, b5, by rw [s31cMerTubeChart4D_apply]; rfl⟩
     · refine Or.inr (Or.inr ⟨T_raw.F z, ⟨α, ψ, v, b1, b2, b3, b4, ?_⟩, rfl⟩)
       rw [hF]; simp [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt]
   · rw [Set.disjoint_left]

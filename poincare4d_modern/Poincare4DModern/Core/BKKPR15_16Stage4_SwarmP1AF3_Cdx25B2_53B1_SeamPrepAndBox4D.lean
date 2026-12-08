@@ -253,7 +253,7 @@ theorem cdx25B2_build_perPuncture_prep
   let Est : Cdx25B2SeamEstimateData T_seam W_seam p₀ a := {
     δ₀ := δ₀, ε₀ := ε₀, c_A := c_A, M_T := M_T, M_st := M_st,
     hδ := hδ0, hε := hε0, hεle := hεle, hc := hcA, hM := hMT, hS := hMst,
-    hSt := hStDeriv, hBox := hBoxW, hEst := hEstW, hTaylor := hTaylorW }
+    hSbound := hStDeriv, hBox := hBoxW, hBlock := hEstW, hTaylor := hTaylorW }
   have hSeamDeriv : ∀ v : Euc 2, ‖v‖ ≤ 1 →
       inner ℝ (s31cSeamBlockU T_seam (euc2ProdToEuc4 (p₀, v)) (WithLp.toLp 2 ![0, 1])) z_s.1 = 0 ∧
       0 < inner ℝ (s31cSeamBlockU T_seam (euc2ProdToEuc4 (p₀, v)) (WithLp.toLp 2 ![1, 0])) z_s.1 :=
@@ -419,7 +419,7 @@ theorem cdx25B2_build_perPuncture_prep
     hUnat_cd.continuousOn.isOpen_inter_preimage hUnat_open (hZcor_cl.union hZoth_cl).isOpen_compl
   have hDisc_Vbox : euc2ProdToEuc4 '' ({a} ×ˢ Metric.closedBall (0 : Euc 2) 1) ⊆ V_box := by
     rintro _ ⟨⟨u, v⟩, ⟨hu, hv⟩, rfl⟩
-    have hu' : u = a := hu; subst hu'
+    rw [show u = a from hu]
     have hv1 : ‖v‖ ≤ 1 := mem_closedBall_zero_iff.mp hv
     have hRetPt := cdx25B_native_seam_retProduct (S1 := S1) t.1 t.2.1 z_s hv1
     refine ⟨hRet1_Unat hRetPt, ?_⟩
@@ -473,7 +473,8 @@ theorem cdx25B2_build_perPuncture_prep
     Sph_big := Sph_big, U_nat := U_nat, hUnat_open := hUnat_open, hUnat_sub := hUnat_sub,
     hUnat_cd := hUnat_cd, hUnat_bij := hUnat_bij, hUnat_inj := hUnat_inj,
     W_seam := W_seam, T_seam := T_seam, hW_open := hW_open, hT_cd := hT_cd, hT_inj := hT_inj,
-    hCompat := hCompat, Est := Est, κ_sec := κ_sec, hκ0 := hκ0, hκ_ge := hκ_ge, hTay := hTay,
+    hCompat := hCompat, Est := Est, κ_sec := κ_sec, hκ0 := hκ0, hκ_ge := hκ_ge,
+    hTay := fun q hq v hv => ⟨(hTay q hq v hv).1, (hTay q hq v hv).2.2⟩,
     hδsec_Est := hδsec_Est, hδsec_small := hδsec_small,
     d_box := d_box, hdbox0 := hdbox0,
     hBox_sub_Unat := hBox_sub_1.trans hdb1_U,

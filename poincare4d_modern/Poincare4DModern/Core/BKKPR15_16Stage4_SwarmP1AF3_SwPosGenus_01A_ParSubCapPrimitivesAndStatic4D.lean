@@ -112,32 +112,54 @@ private lemma swPosGenus_injOn_outer_of_framing_mem
   let p₂ : StandardHandle :=
     (⟨(euc4ToEuc2Prod z₂).1, mem_closedBall_zero_iff.mpr hz₂.2.1⟩,
      ⟨(euc4ToEuc2Prod z₂).2, mem_closedBall_zero_iff.mpr hz₂.2.2⟩)
-  have hp₁ : handleToEuc4 p₁ = z₁ := euc2ProdToEuc4_euc4ToEuc2Prod z₁
-  have hp₂ : handleToEuc4 p₂ = z₂ := euc2ProdToEuc4_euc4ToEuc2Prod z₂
-  have hEq' : C_sub.disc.framing p₁ = C_sub.disc.framing p₂ := by
-    rw [← C_sub.disc.extMap_eq p₁, ← C_sub.disc.extMap_eq p₂, hp₁, hp₂]
-    exact hEq
   obtain ⟨u₁', w₁', hu₁, hw₁, hn₁, hwn₁, hF₁⟩ := hMem p₁
   obtain ⟨u₂', w₂', hu₂, hw₂, hn₂, hwn₂, hF₂⟩ := hMem p₂
-  have hEqC : C.disc.framing (u₁', w₁') = C.disc.framing (u₂', w₂') :=
-    hF₁.symm.trans (hEq'.trans hF₂)
-  have hpeq := hInj
-    ⟨by change 1 / 2 ≤ ‖(u₁' : Euc2)‖; rw [hn₁]; exact hz₁.1, hwn₁.trans hBound⟩
-    ⟨by change 1 / 2 ≤ ‖(u₂' : Euc2)‖; rw [hn₂]; exact hz₂.1, hwn₂.trans hBound⟩ hEqC
-  have h1 : p₁.1 = p₂.1 := Subtype.ext <| swarmPuncDiskDiffeo2D.toEquiv.injective <| by
-    rw [← hu₁, ← hu₂]; exact congrArg (fun q : StandardHandle => q.1.1) hpeq
-  have hw_eq : w₁'.1 = w₂'.1 := congrArg (fun q : StandardHandle => q.2.1) hpeq
-  rw [hw₁, hw₂] at hw_eq
-  have h2 : p₁.2 = p₂.2 := Subtype.ext <| by
+  have hp₁1 : (p₁.1 : Euc2) = (euc4ToEuc2Prod z₁).1 := rfl
+  have hp₂1 : (p₂.1 : Euc2) = (euc4ToEuc2Prod z₂).1 := rfl
+  have hp₁2 : (p₁.2 : Euc2) = (euc4ToEuc2Prod z₁).2 := rfl
+  have hp₂2 : (p₂.2 : Euc2) = (euc4ToEuc2Prod z₂).2 := rfl
+  rw [hp₁1] at hu₁ hn₁
+  rw [hp₂1] at hu₂ hn₂
+  rw [hp₁2] at hw₁
+  rw [hp₂2] at hw₂
+  have hlo₁ : 1 / 2 ≤ ‖(u₁' : Euc2)‖ := by rw [hn₁]; exact hz₁.1
+  have hlo₂ : 1 / 2 ≤ ‖(u₂' : Euc2)‖ := by rw [hn₂]; exact hz₂.1
+  have hpz₁ : handleToEuc4 p₁ = z₁ := by
+    dsimp only [p₁, handleToEuc4]; exact euc2ProdToEuc4_euc4ToEuc2Prod z₁
+  have hpz₂ : handleToEuc4 p₂ = z₂ := by
+    dsimp only [p₂, handleToEuc4]; exact euc2ProdToEuc4_euc4ToEuc2Prod z₂
+  have hE₁ : C_sub.disc.extMap z₁ = C.disc.framing (u₁', w₁') :=
+    (congrArg C_sub.disc.extMap hpz₁.symm).trans ((C_sub.disc.extMap_eq p₁).trans hF₁)
+  have hE₂ : C_sub.disc.extMap z₂ = C.disc.framing (u₂', w₂') :=
+    (congrArg C_sub.disc.extMap hpz₂.symm).trans ((C_sub.disc.extMap_eq p₂).trans hF₂)
+  have hpeq : (u₁', w₁') = (u₂', w₂') :=
+    @hInj (u₁', w₁') ⟨hlo₁, hwn₁.trans hBound⟩ (u₂', w₂') ⟨hlo₂, hwn₂.trans hBound⟩
+      (hE₁.symm.trans (hEq.trans hE₂))
+  have h1 : (euc4ToEuc2Prod z₁).1 = (euc4ToEuc2Prod z₂).1 :=
+    swarmPuncDiskDiffeo2D.toEquiv.injective
+      (hu₁.symm.trans ((congrArg (fun q : StandardHandle => (q.1 : Euc2)) hpeq).trans hu₂))
+  have hw_eq :
+      (WithLp.toLp 2 ![ρ * (euc4ToEuc2Prod z₁).2 0,
+        offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₁).2 1] : Euc2) =
+      WithLp.toLp 2 ![ρ * (euc4ToEuc2Prod z₂).2 0,
+        offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₂).2 1] :=
+    hw₁.symm.trans ((congrArg (fun q : StandardHandle => (q.2 : Euc2)) hpeq).trans hw₂)
+  have h2 : (euc4ToEuc2Prod z₁).2 = (euc4ToEuc2Prod z₂).2 := by
+    have h0 : ρ * (euc4ToEuc2Prod z₁).2 0 = ρ * (euc4ToEuc2Prod z₂).2 0 := by
+      have h := congrArg (fun v : Euc2 => v 0) hw_eq
+      simp only [Matrix.cons_val_zero] at h
+      exact h
+    have h1' : offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₁).2 1 =
+        offset + (if sgn then -ρ else ρ) * (euc4ToEuc2Prod z₂).2 1 := by
+      have h := congrArg (fun v : Euc2 => v 1) hw_eq
+      simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h
+      exact h
+    have hsgn : (if sgn then -ρ else ρ) ≠ 0 := by cases sgn <;> simp [hρ0.ne']
     ext i; fin_cases i
-    · have h0 := congrArg (fun v : Euc2 => v 0) hw_eq
-      simp only [Matrix.cons_val_zero, WithLp.ofLp_toLp] at h0
-      exact mul_left_cancel₀ hρ0.ne' h0
-    · have h1' := congrArg (fun v : Euc2 => v 1) hw_eq
-      simp only [Matrix.cons_val_one, Matrix.cons_val_zero, WithLp.ofLp_toLp] at h1'
-      have hsgn : (if sgn then -ρ else ρ) ≠ 0 := by cases sgn <;> simp [hρ0.ne']
-      exact mul_left_cancel₀ hsgn (add_left_cancel h1')
-  rw [← hp₁, ← hp₂, Prod.ext h1 h2]
+    · exact mul_left_cancel₀ hρ0.ne' h0
+    · exact mul_left_cancel₀ hsgn (add_left_cancel h1')
+  exact (euc2ProdToEuc4_euc4ToEuc2Prod z₁).symm.trans
+    ((congrArg euc2ProdToEuc4 (Prod.ext h1 h2)).trans (euc2ProdToEuc4_euc4ToEuc2Prod z₂))
 
 lemma swPosGenus_parSubCap_injOn_outer
     {K₁ : Set M} {b₁ : FramedDiskBoundary M K₁} (C : SmoothCap4D b₁)

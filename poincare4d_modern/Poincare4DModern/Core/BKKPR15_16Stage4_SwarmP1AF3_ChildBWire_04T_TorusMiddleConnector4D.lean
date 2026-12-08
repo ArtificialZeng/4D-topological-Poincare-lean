@@ -51,7 +51,7 @@ lemma childBWireSeamFrameCLM_norm (sgn : Bool) (w : Euc 2) :
   have hsq : ‖childBWireSeamFrameCLM sgn w‖ ^ 2 = ‖w‖ ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Fin.sum_univ_two]
     simp only [childBWireSeamFrameCLM_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Real.norm_eq_abs, sq_abs]
+      Real.norm_eq_abs, sq_abs]
     have hs := childBWireSgnVal_sq sgn
     linear_combination (w 1 ^ 2) * hs
   nlinarith only [hsq, norm_nonneg (childBWireSeamFrameCLM sgn w), norm_nonneg w]
@@ -61,14 +61,13 @@ lemma childBWireSeamFrameCLM_bijective (sgn : Bool) :
   refine ⟨fun x y h => ?_, fun y => ⟨WithLp.toLp 2 ![y 1, childBWireSgnVal sgn * y 0], ?_⟩⟩
   · have h0 := congrArg (fun v : Euc 2 => v 0) h
     have h1 := congrArg (fun v : Euc 2 => v 1) h
-    simp only [childBWireSeamFrameCLM_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons] at h0 h1
+    simp only [childBWireSeamFrameCLM_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
     ext i; fin_cases i
     · exact h1
     · exact mul_left_cancel₀ (childBWireSgnVal_ne_zero sgn) h0
   · ext i; fin_cases i
     · change childBWireSgnVal sgn * (childBWireSgnVal sgn * y 0) = y 0
-      rw [← mul_assoc]; have hs := childBWireSgnVal_sq sgn; nlinarith only [hs]
+      rw [← mul_assoc, ← sq, childBWireSgnVal_sq sgn, one_mul]
     · rfl
 
 /-- **Complete Stage-1 Torus Descent-to-Seam Connector (`childBWire_torus_descent_to_seam_connector4D`)**:
@@ -134,14 +133,15 @@ theorem childBWire_torus_descent_to_seam_connector4D
   have hεt0_le : ε_t0 ≤ ε_s / 16 := by linarith [hp.hεt0_le, hp.hεt1_le]
   have hgap : 1 + μ / 2 < 1 + ε_s - ε_t0 * R_bot := by
     have hprod : ε_t0 * R_bot ≤ ε_s / 8 := by
-      have : ε_t0 * R_bot ≤ (ε_s / 16) * 2 := by gcongr
+      have : ε_t0 * R_bot ≤ (ε_s / 16) * 2 :=
+        mul_le_mul hεt0_le hRbot_le (by dsimp only [R_bot]; linarith) (by linarith [hp.hεs0])
       linarith
     linarith [hp.hεs0]
   let r_flat : ℝ := (1 + μ / 2 + (1 + ε_s - ε_t0 * R_bot)) / 2
   have hrflat_lo : 1 + μ / 2 < r_flat := by dsimp only [r_flat]; linarith
   have hrflat_hi : r_flat < 1 + ε_s - ε_t0 * R_bot := by dsimp only [r_flat]; linarith
   have hrflat_32 : r_flat ≤ 1 + 1 / 32 := by
-    have hnn : 0 ≤ ε_t0 * R_bot := by dsimp only [R_bot]; positivity
+    have hnn : 0 ≤ ε_t0 * R_bot := mul_nonneg hp.hεt0_pos.le (by dsimp only [R_bot]; linarith)
     dsimp only [r_flat]; linarith [hp.hεs_le, hμ_le]
   -- 1. Staircase + quarter-turn (`04A2`):
   obtain ⟨α_exit, r_end, δ_w, A_st, hαlo, hαhi, hrlo, hrhi, hδw0, hδwmax, hδw_desc, hδwe, hδwLp,
@@ -199,7 +199,8 @@ theorem childBWire_torus_descent_to_seam_connector4D
           (WithLp.toLp 2 ![α_exit, 0] + δ_w • childBWireSeamFrameCLM sgn q.1.2.1, r_end • q.1.1.1)) := by
     intro q
     rw [hTin q, hSt_in q]
-    congr 2; ext i; fin_cases i
+    refine congrArg (s31cMerTubeChart4D false) (congrArg euc2ProdToEuc4 (Prod.ext ?_ rfl))
+    ext i; fin_cases i
     · change α_exit + childBWireSgnVal sgn * δ_w * q.1.2.1 1 = α_exit + δ_w * (childBWireSgnVal sgn * q.1.2.1 1)
       ring
     · change δ_w * q.1.2.1 0 = 0 + δ_w * q.1.2.1 0; ring
@@ -224,7 +225,9 @@ theorem childBWire_torus_descent_to_seam_connector4D
         have hv_i (i : Fin 2) : |v i| < 2 :=
           (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v i).trans_lt hvn
         have hI := torusThickInv_leftInverse_open
-          (by rw [norm_rotAngle2D, norm_torusAntiE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) (hv_i 0) (hv_i 1)
+          (show ‖rotAngle2D α torusAntiE0‖ = 1 by rw [norm_rotAngle2D, norm_torusAntiE0])
+          (show ‖rotAngle2D ψ torusBaseE0‖ = 1 by rw [norm_rotAngle2D, norm_torusBaseE0])
+          (hv_i 0) (hv_i 1)
         rw [hI.2.2.1]; exact hvb.trans_lt hrflat_lt_top
       · exact Or.inr (Or.inl h2)
       · exact Or.inr (Or.inr (Or.inl h3))
@@ -233,7 +236,10 @@ theorem childBWire_torus_descent_to_seam_connector4D
       obtain ⟨hb, _, hhi⟩ := childBWire_descentOpenBox_subset hzV
       exact ⟨hBand_mono le_rfl hTop_lt_sh hb, hhi⟩
     · rcases hTop_open z hzTop with hlt | hpol
-      · exact Or.inl ⟨hBand_mono (by linarith) le_rfl (hTop_ann z (Set.image_mono (fun _ h => ⟨h.1, h.2.1.le, h.2.2⟩) hzTop)).1, hlt⟩
+      · have hzTop_ann : z ∈ A_top.F '' cdx25B_annulus := by
+          rcases hzTop with ⟨w, hw, rfl⟩
+          exact ⟨w, ⟨hw.1, hw.2.1.le, hw.2.2⟩, rfl⟩
+        exact Or.inl ⟨hBand_mono (by linarith) le_rfl (hTop_ann z hzTop_ann).1, hlt⟩
       · exact Or.inr (Or.inr (Or.inr (Or.inr (by rwa [hRbot_eq] at hpol))))
 
 end TorusMiddleConnector

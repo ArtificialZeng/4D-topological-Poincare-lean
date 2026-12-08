@@ -72,7 +72,7 @@ lemma sub24Prot_rotAngle2D_antiE0_eq (s : ℝ) :
     rotAngle2D s torusAntiE0 = rotAngle2D (if 0 ≤ s then s - Real.pi else s + Real.pi) torusBaseE0 := by
   ext i; fin_cases i <;> split_ifs <;>
     simp [rotAngle2D, torusAntiE0, torusBaseE0, Real.cos_sub_pi, Real.sin_sub_pi,
-      Real.cos_add_pi, Real.sin_add_pi] <;> ring
+      Real.cos_add_pi, Real.sin_add_pi]
 
 lemma sub24Prot_rotAngle2D_add_e0 (a b : ℝ) :
     rotAngle2D b (rotAngle2D a torusBaseE0) = rotAngle2D (a + b) torusBaseE0 := by
@@ -82,13 +82,15 @@ lemma sub24Prot_rotAngle2D_add_e0 (a b : ℝ) :
 private lemma sub24Prot_rotAngle2D_e0_injOn :
     Set.InjOn (fun t : ℝ => rotAngle2D t torusBaseE0) {t : ℝ | |t| < Real.pi} := by
   intro a ha b hb hEq
+  dsimp only at hEq
   rw [sub24Prot_rotAngle2D_e0_eq, sub24Prot_rotAngle2D_e0_eq] at hEq
   have hcos : Real.cos a = Real.cos b := by simpa using congrArg (fun x : Euc 2 => x 0) hEq
   have hsin : Real.sin a = Real.sin b := by simpa using congrArg (fun x : Euc 2 => x 1) hEq
   have hsub : Real.cos (a - b) = 1 := by
     rw [Real.cos_sub, hcos, hsin, ← sq, ← sq, Real.cos_sq_add_sin_sq]
   have hab : |a - b| < 2 * Real.pi := by
-    have ha' := abs_lt.mp ha; have hb' := abs_lt.mp hb
+    have ha' := abs_lt.mp (show |a| < Real.pi from ha)
+    have hb' := abs_lt.mp (show |b| < Real.pi from hb)
     exact abs_lt.mpr ⟨by linarith, by linarith⟩
   have hzero : a - b = 0 := by
     rw [Real.cos_eq_one_iff] at hsub
@@ -98,7 +100,7 @@ private lemma sub24Prot_rotAngle2D_e0_injOn :
       rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)] at hab
       nlinarith [Real.pi_pos]
     have hk0 : k = 0 := by
-      have h1 : |k| < 1 := by exact_mod_cast hkl
+      have h1 := abs_lt.mp (by exact_mod_cast hkl : |k| < 1)
       omega
     subst hk0; simpa using hk.symm
   linarith
@@ -222,8 +224,12 @@ theorem sub24Prot_04B1_torAngleChart_regular :
     have h2v1 : |(euc4ToEuc2Prod w₂).2 1| < 2 :=
       (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (euc4ToEuc2Prod w₂).2 1).trans_lt hw₂.2.2
     have hinv1 := torusThickInv_leftInverse_open
+      (θ := rotAngle2D ((euc4ToEuc2Prod w₁).1 0) torusBaseE0)
+      (φ := rotAngle2D ((euc4ToEuc2Prod w₁).1 1) torusBaseE0)
       (by rw [norm_rotAngle2D, norm_torusBaseE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) h1v0 h1v1
     have hinv2 := torusThickInv_leftInverse_open
+      (θ := rotAngle2D ((euc4ToEuc2Prod w₂).1 0) torusBaseE0)
+      (φ := rotAngle2D ((euc4ToEuc2Prod w₂).1 1) torusBaseE0)
       (by rw [norm_rotAngle2D, norm_torusBaseE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) h2v0 h2v1
     change torusThickMap _ _ _ = torusThickMap _ _ _ at hEq
     have hθ : rotAngle2D ((euc4ToEuc2Prod w₁).1 0) torusBaseE0 =
@@ -444,11 +450,13 @@ theorem sub24Prot_04B1_stage1_torus_exterior_room
           have hv0 : |v 0| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 0).trans_lt (by linarith)
           have hv1' : |v 1| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 1).trans_lt (by linarith)
           have h2 := torusThickInv_leftInverse_open
+            (θ := rotAngle2D (a 0) torusBaseE0) (φ := rotAngle2D (a 1) torusBaseE0)
             (by rw [norm_rotAngle2D, norm_torusBaseE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) hv0 hv1'
           have hchart_eq : sub24Prot_torAngleChart (euc2ProdToEuc4 (a, v)) =
               torusThickMap (rotAngle2D (a 0) torusBaseE0) (rotAngle2D (a 1) torusBaseE0) v := by
             simp [sub24Prot_torAngleChart, euc4ToEuc2Prod_euc2ProdToEuc4]
           have hveq : vw.1 = v := by
+            change torusThickMap θ.1 φ.1 vw.1 = sub24Prot_torAngleChart (euc2ProdToEuc4 (a, v)) at heq_w
             rw [← h1.2.2, heq_w, hchart_eq]; exact h2.2.2.1
           have hvw1 : ‖vw.1‖ ≤ 1 := mem_closedBall_zero_iff.mp vw.2
           rw [hveq] at hvw1; linarith

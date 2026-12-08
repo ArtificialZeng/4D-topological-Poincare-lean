@@ -1,5 +1,6 @@
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBWire_03_CloseDualSpherePieceV2_4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBWire_04A0_Torus3DHelpers4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAnn_02A1_SeamBlendAndTaylor4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_49A_JointReservedPlanAndGN4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_40_NativeSeamBox4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_43_SeamModelParameters4D
@@ -58,12 +59,8 @@ private lemma childBWire_prodBox_mono {p₀ : Euc 2} {δ₁ δ₂ R₁ R₂ : �
     Metric.closedBall_subset_closedBall hR hv⟩, rfl⟩
 
 private lemma childBWire_prodBox_convex (p₀ : Euc 2) (δ R : ℝ) :
-    Convex ℝ (childBAnnProdBox p₀ δ R) := by
-  unfold childBAnnProdBox
-  have h : (fun p : Euc 2 × Euc 2 => euc2ProdToEuc4 p) = (euc2ProdToEuc4CLM.toLinearMap : Euc 2 × Euc 2 → Euc4) := rfl
-  rw [h]
-  exact ((convex_closedBall p₀ δ).prod (convex_closedBall (0 : Euc 2) R)).linear_image
-    euc2ProdToEuc4CLM.toLinearMap
+    Convex ℝ (childBAnnProdBox p₀ δ R) :=
+  childBAnnProdBox_convex p₀ δ R
 
 private lemma childBWire_euc2_basis_decomp (d : Euc 2) :
     d = d 0 • WithLp.toLp 2 ![(1 : ℝ), 0] + d 1 • WithLp.toLp 2 ![(0 : ℝ), 1] := by
@@ -131,7 +128,7 @@ theorem childBWire_seam_inward_kappa
     · have hv1 : 1 < ‖v‖ := not_le.mp h
       have hvpos : 0 < ‖v‖ := by linarith
       have heq : v - ‖v‖⁻¹ • v = ((‖v‖ - 1) / ‖v‖) • v := by
-        rw [sub_smul, div_eq_mul_inv, mul_inv_cancel₀ hvpos.ne', one_smul, one_mul]
+        rw [sub_div, div_self hvpos.ne', sub_smul, one_smul, one_div]
       rw [heq, norm_smul, Real.norm_of_nonneg (div_nonneg (by linarith) hvpos.le),
         div_mul_cancel₀ _ hvpos.ne', max_eq_right (by linarith)]
   have hv₀_mem : v₀ ∈ Metric.closedBall (0 : Euc 2) (1 + Est.ε₀) :=
@@ -306,15 +303,15 @@ lemma childBWire_torusBox_subset_lowDescentFoot {α_hi : ℝ}
   have hsin_ge : Real.sin s31cMerTubeSeamAngle ≤ Real.sin α := by
     have hα_ge_half : Real.pi / 2 ≤ α := by linarith only [h2, Real.pi_lt_four]
     have hseam_ge_half : Real.pi / 2 ≤ s31cMerTubeSeamAlpha := by
-      unfold s31cMerTubeSeamAlpha; linarith only [s31cMerTubeSeamAngle_bounds.2]
+      unfold s31cMerTubeSeamAlpha; linarith only [s31cMerTubeSeamAngle_bounds.2, Real.pi_pos]
     have h1 : Real.sin (Real.pi - s31cMerTubeSeamAlpha) ≤ Real.sin (Real.pi - α) :=
       Real.strictMonoOn_sin.monotoneOn
         ⟨by unfold s31cMerTubeSeamAlpha; linarith [s31cMerTubeSeamAngle_bounds.1, Real.pi_pos],
          by linarith only [hseam_ge_half]⟩
         ⟨by linarith only [hα_lt_pi, Real.pi_pos], by linarith only [hα_ge_half]⟩
         (by linarith only [hα, hα_hi])
-    rw [Real.sin_pi_sub, Real.sin_pi_sub,
-      show Real.pi - s31cMerTubeSeamAlpha = s31cMerTubeSeamAngle by unfold s31cMerTubeSeamAlpha; ring] at h1
+    rw [show Real.pi - s31cMerTubeSeamAlpha = s31cMerTubeSeamAngle by unfold s31cMerTubeSeamAlpha; ring,
+      Real.sin_pi_sub] at h1
     exact h1
   have hcos_ψ : 0 ≤ Real.cos ψ :=
     (Real.cos_pos_of_mem_Ioo ⟨by linarith [(abs_le.mp hψ).1, hpi3],
@@ -326,7 +323,7 @@ lemma childBWire_torusBox_subset_lowDescentFoot {α_hi : ℝ}
     rw [hInv.2.1]; simpa [Φ, rotAngle2D_torusBaseE0] using hcos_ψ
 
 lemma childBWire_farFoot_clear_retainedBase (k : Qv.Q.S.κ) (j : Fin (S1.C k).g)
-    {η₀ : ℝ} (hη0 : 0 < η₀) (hη_lt : η₀ < s31cMerTubeSeamAlpha - 2) :
+    {η₀ : ℝ} (hη0 : 0 < η₀) (_hη_lt : η₀ < s31cMerTubeSeamAlpha - 2) :
     Disjoint ((S1.t k).torusMap j '' cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha - η₀) (1 / 8) 0 1)
       (S1.B.swarmRetainedBase S1.ρ k) := by
   rw [Set.disjoint_left]
@@ -350,8 +347,9 @@ lemma childBWire_farFoot_clear_retainedBase (k : Qv.Q.S.κ) (j : Fin (S1.C k).g)
     mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
   let Φ : BoundaryS1 := ⟨rotAngle2D ψ torusBaseE0,
     mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusBaseE0])⟩
-  exact s32c_stage1_torus_gt_sixteenth_not_mem_base Qv hLift S1 k j hgt
-    ⟨v, mem_closedBall_zero_iff.mpr hv2⟩ hzret
+  let vD : ClosedD2 := ⟨v, mem_closedBall_zero_iff.mpr hv2⟩
+  change (S1.t k).torusMap j (torusThickMap Θ.1 Φ.1 vD.1) ∈ S1.B.swarmRetainedBase S1.ρ k at hzret
+  exact s32c_stage1_torus_gt_sixteenth_not_mem_base Qv hLift S1 k j (θ := Θ) (φ := Φ) hgt vD hzret
 
 private lemma childBWire_join_radial_exit_avoiding
     (B : CdxUltra25WideBodyData GN)
@@ -464,7 +462,8 @@ private lemma childBWire_join_radial_exit_avoiding
       (Sph.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2}) :=
     hCSphere.union_left (hESphere.mono_right (Set.image_subset_range _ _))
   let Lo := (S1.B.base k).F (S1.ρ k) '' (U_nat ∩ {p | R_out ≤ ‖(euc4ToEuc2Prod p).2‖})
-  have hHiLo : Hi ⊆ Lo := Set.image_mono fun p hp => ⟨hp.1, le_of_lt hp.2⟩
+  have hHiLo : Hi ⊆ Lo := Set.image_mono fun p hp =>
+    ⟨hp.1, le_of_lt (show R_out < ‖(euc4ToEuc2Prod p).2‖ from hp.2)⟩
   have hAopen : A.F '' cdx25B_openAnnulus ⊆ Hi :=
     hOpenSub.trans (union_subset (union_subset hC_above inter_subset_right) hE_above)
   have hAclosed : A.F '' cdx25B_annulus ⊆ Lo :=
@@ -529,7 +528,7 @@ theorem childBWire_budgeted_seam_ready_avoiding
               (min (Est.c_A / (2 * Est.M_T))
                 ((min (3 / 5 : ℝ) (κ_min / (12 * Est.M_T)) / 2) * Est.c_A / (10 * Est.M_T)))) ∧
           ‖euc4SndCLM p_t‖ < 3 / 2 ∧
-          s31cMerTubeChart4D false p_t ∈ (S1.t t.1).torusOpenDom t.2.1 ∧
+          s31cMerTubeChart4D false p_t ∈ V.V_inj t ∧
           F p_b = F (Ttr p_t)) ∧
       IsOpen Wtr ∧ s31cSeamDisc4D ⊆ Wtr ∧
       ContDiffOn ℝ ∞ Ttr Wtr ∧ (∀ p ∈ Wtr, Function.Bijective (fderiv ℝ Ttr p)) ∧ InjOn Ttr Wtr ∧
@@ -643,12 +642,12 @@ theorem childBWire_budgeted_seam_ready_avoiding
     (min (Est.c_A / (2 * Est.M_T)) (θ_sec * Est.c_A / (10 * Est.M_T))))
   have hδcone0 : 0 < δ_cone :=
     lt_min (half_pos Est.hδ) (lt_min (half_pos s31cMerTubeSeamAngle_bounds.1)
-      (lt_min (div_pos Est.hcA (by positivity)) (div_pos (mul_pos hθsec0 Est.hcA) (by positivity))))
+      (lt_min (div_pos Est.hc (by positivity)) (div_pos (mul_pos hθsec0 Est.hc) (by positivity))))
   let W_cone : Set Euc4 :=
-    Wtr ∩ (s31cMerTubeChart4D false ⁻¹' (S1.t t.1).torusOpenDom t.2.1) ∩
+    Wtr ∩ (s31cMerTubeChart4D false ⁻¹' V.V_inj t) ∩
       {p : Euc4 | ‖euc4FstCLM p - p₀‖ < δ_cone} ∩ {p : Euc4 | ‖euc4SndCLM p‖ < 3 / 2}
   have hWcone_open : IsOpen W_cone :=
-    ((hW.inter (((S1.t t.1).htor_open t.2.1).preimage (s31cMerTubeChart4D_contDiff false).continuous)).inter
+    ((hW.inter ((V.hVinj_open t).preimage (s31cMerTubeChart4D_contDiff false).continuous)).inter
       (isOpen_lt (euc4FstCLM.continuous.sub continuous_const).norm continuous_const)).inter
       (isOpen_lt euc4SndCLM.continuous.norm continuous_const)
   have hWcone_sub : W_cone ⊆ Wtr := fun _ hp => hp.1.1.1
@@ -692,22 +691,23 @@ theorem childBWire_budgeted_seam_ready_avoiding
     have hpt_W : p_t ∈ Wtr := hWsub ⟨(p₀, v), ⟨rfl, hv⟩, rfl⟩
     have hChart_mod : s31cMerTubeChart4D false p_t ∈ modelPuncturedTorus4D := by
       have hbox_mem : s31cMerTubeChart4D false p_t ∈ cdx25B2_torusBox4D 2 s31cMerTubeSeamAlpha (1 / 8) 0 1 :=
-        ⟨s31cMerTubeSeamAlpha, 0, v, childBWire_seamAlpha_gt_two.le, le_rfl, by norm_num, norm_nonneg v, hv1, by
-          dsimp only [p_t, p₀]; rw [s31cMerTubeChart4D_apply]; rfl⟩
+        cdx25B2_torusBox4D_mem_iff.mpr
+          ⟨s31cMerTubeSeamAlpha, 0, v, childBWire_seamAlpha_gt_two.le, le_rfl, by norm_num, norm_nonneg v, hv1, by
+            dsimp only [p_t, p₀]; rw [s31cMerTubeChart4D_apply]; rfl⟩
       exact (childBWire_torusBox_subset_lowDescentFoot childBWire_seamAlpha_gt_two.le le_rfl hbox_mem).1
     have hpt_cone : p_t ∈ W_cone :=
-      ⟨⟨⟨hpt_W, (S1.t t.1).htor_dom t.2.1 hChart_mod⟩, by
+      ⟨⟨⟨hpt_W, V.hMod_Vinj t hChart_mod⟩, by
         change ‖euc4FstCLM (euc2ProdToEuc4 (p₀, v)) - p₀‖ < δ_cone
         rw [childBAnn_euc4Fst_mk, sub_self, norm_zero]; exact hδcone0⟩, by
         change ‖euc4SndCLM (euc2ProdToEuc4 (p₀, v))‖ < 3 / 2
         rw [childBAnn_euc4Snd_mk]; linarith only [hv1]⟩
-    have hFav_eq : F (euc2ProdToEuc4 (a, v)) = F (Ttr p_t) := by rw [hSeam v hv1]
+    have hFav_eq : F (euc2ProdToEuc4 (a, v)) = F (Ttr p_t) := by rw [← hSeam v hv1]
     rintro (((hc | hf) | hfor) | haway)
     · exact Set.disjoint_left.mp (hZcor_ret t.1) hc hMemRet
     · exact Set.disjoint_left.mp hKfar_ret hf hMemRet
     · obtain ⟨i, hi⟩ := mem_iUnion.mp hfor
       have hOwn : F (euc2ProdToEuc4 (a, v)) ∈ (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D := by
-        rw [hFav_eq, (hCompat p_t hpt_W).2]; exact ⟨_, hChart_mod, rfl⟩
+        rw [hFav_eq]; dsimp only [F]; rw [(hCompat p_t hpt_W).2]; exact ⟨_, hChart_mod, rfl⟩
       exact Set.disjoint_left.mp ((S1.t t.1).htor_pw (Ne.symm i.2)) hOwn hi
     · exact haway.2 ⟨Ttr p_t, ⟨p_t, hpt_cone, rfl⟩, hFav_eq.symm⟩
   obtain ⟨d_box1, hdbox1, hBox1⟩ := cdx25B2_prod_box_subset_open a hVbox_open hDisc_Vbox
@@ -730,7 +730,7 @@ theorem childBWire_budgeted_seam_ready_avoiding
   have hBoxAway : ∀ p_b ∈ childBAnnProdBox a d_box (1 + d_box),
       F p_b ∈ (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D →
       ∃ p_t ∈ Wtr, ‖euc4FstCLM p_t - p₀‖ < δ_cone ∧ ‖euc4SndCLM p_t‖ < 3 / 2 ∧
-        s31cMerTubeChart4D false p_t ∈ (S1.t t.1).torusOpenDom t.2.1 ∧ F p_b = F (Ttr p_t) := by
+        s31cMerTubeChart4D false p_t ∈ V.V_inj t ∧ F p_b = F (Ttr p_t) := by
     intro p_b hpb hmem
     have hnot : F p_b ∉ K_away_M := fun ha => (hBox1 (hBox_sub1 hpb)).2 (Or.inr ha)
     have hOM : F p_b ∈ O_M := by by_contra hno; exact hnot ⟨hmem, hno⟩
@@ -832,10 +832,10 @@ variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
 private lemma childBWire_box4_fixed_margin
     (B : CdxUltra25WideBodyData GN)
     (hFull : SwarmP1AStage3ExtraFull (stage4TwoRoundEta_v4 η_fill) P Qv hLift)
+    {probe : Sub24ForeignBaseProbe Qv hLift}
     {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ}
     (hClear : V0Stage1ClearV3 ε
       (outCaps.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv) S1)
-    {probe : Sub24ForeignBaseProbe Qv hLift}
     (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq)
     (j : Fin (B.branch x).g)
     (Sph : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ y, (B.branch y).bodyEnv)
@@ -859,7 +859,7 @@ private lemma childBWire_box4_fixed_margin
       A.F '' cdx25B_annulus
     ∃ e_foot : ℝ, 0 < e_foot ∧
       (∀ z ∈ cdx25B2_torusBox4D 2 s31cMerTubeSeamAlpha (1 / 8) 1 (1 + 2 * e_foot),
-        z ∈ (S1.t t.1).torusOpenDom t.2.1 ∧
+        z ∈ V.V_inj t ∧
         (S1.t t.1).torusMap t.2.1 z ∈ Room ∧
         (S1.t t.1).torusMap t.2.1 z ∉ Z_noBase) ∧
       (∀ z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha - η₀) (1 / 8) 1 (1 + 2 * e_foot),
@@ -877,14 +877,12 @@ private lemma childBWire_box4_fixed_margin
       isClosed_iUnion_of_finite fun i =>
         (s2b_isCompact_modelPuncturedTorus4D.image_of_continuousOn
           (((S1.t t.1).htor_cd i.1).continuousOn.mono ((S1.t t.1).htor_dom i.1))).isClosed
-    have h4 := s2b_localFillGropeUnion_isClosed S1
+    have h4 := s2bLocalFillGropeUnion_isClosed S1
     have h5a : IsClosed ((Qv.Q.S.outerCollar t.1).collarMap '' outerCollarClosedHalf) :=
-      ((isClosed_le continuous_const
-        (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).norm).isCompact.image
-        (Qv.Q.S.outerCollar t.1).collarMap.continuous).isClosed
+      (isCompact_outerCollarClosedHalf.image (Qv.Q.S.outerCollar t.1).isEmbedding.continuous).isClosed
     have h5b : IsClosed (⋃ l : {l : Qv.Q.S.κ // l ≠ t.1}, Set.range (Qv.Q.S.outerCollar l.1).collarMap) :=
       (Qv.Q.S.outerCollar_lf.comp_injective Subtype.val_injective).isClosed_iUnion fun l =>
-        (isCompact_range (Qv.Q.S.outerCollar l.1).collarMap.continuous).isClosed
+        (isCompact_range (Qv.Q.S.outerCollar l.1).isEmbedding.continuous).isClosed
     have h5 := h5a.union h5b
     have h6 := Qv.Q.S.isClosed_obstacleW
     have h7 : IsClosed (⋃ m : Qv.Q.S.κ, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) := by
@@ -916,7 +914,8 @@ private lemma childBWire_box4_fixed_margin
         ((S1.t t.1).htor_pw (Ne.symm i.2)).mono_left
           (Set.image_mono (hFoot_sub_low.trans inter_subset_left))
     have h4 : Disjoint _ (s2bLocalFillGropeUnion S1) :=
-      (s2b_stage1_disj_localFill S1 t.1).mono_left hFoot_sub_stage
+      (s2b_stage1ParTorus_clear_localFillGrope S1 t.2.2).mono_left
+        (Set.image_mono (hFoot_sub_low.trans inter_subset_left))
     have h5 : Disjoint _ ((Qv.Q.S.outerCollar t.1).collarMap '' outerCollarClosedHalf ∪
         ⋃ l : {l : Qv.Q.S.κ // l ≠ t.1}, Set.range (Qv.Q.S.outerCollar l.1).collarMap) :=
       ((S1.torus_own_collar t.1 t.2.1).mono_left
@@ -925,22 +924,24 @@ private lemma childBWire_box4_fixed_margin
           (S1.torus_foreign_collar t.1 l.1 (Ne.symm l.2) t.2.1).mono_left
             (Set.image_mono (hFoot_sub_low.trans inter_subset_left)))
     have h6 : Disjoint _ (stage3WhitneyObstacle P Qv.Q.S.F') :=
-      ((S1.stage1_clear_obs t.1).symm).mono_left hFoot_sub_stage
+      ((S1.T t.1).stage.toThickened.disjoint_K).mono_left hFoot_sub_stage
     have h7 : Disjoint _ (⋃ m : Qv.Q.S.κ, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) :=
       disjoint_iUnion_right.mpr fun m =>
-        (s2b_stage1_disj_exactDualCore Qv hLift S1 sep t.1 m).mono_left hFoot_sub_stage
+        ((sep.hM1_clear_stage1Tor m t.1 t.2.1).mono_right subset_union_right).mono_left
+          (Set.image_mono (hFoot_sub_low.trans inter_subset_left))
     have h8 : Disjoint _ (Set.range Sph.D_sph.disc.framing) :=
       (Sph.hFraming_disj_stage1 t.1).symm.mono_left hFoot_sub_stage
-    have h9 : Disjoint _ (A.F '' cdx25B_annulus) := by
+    have h9 : Disjoint ((S1.t t.1).torusMap t.2.1 '' cdx25B2_torusBox4D 2 s31cMerTubeSeamAlpha (1 / 8) 0 1)
+        (A.F '' cdx25B_annulus) := by
       have hStageSub : (S1.T t.1).stage.toThickened.thickening ⊆ cdxUltra25_directChildCarrierObs B x :=
         fun _ h => Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨t.1, h⟩))))
       exact (hACar.symm.mono_left hStageSub).mono_left hFoot_sub_stage
     exact (((((((h1.union_right h2).union_right h3).union_right h4).union_right h5).union_right h6).union_right h7).union_right h8).union_right h9
-  let U1 : Set Euc4 := (S1.t t.1).torusOpenDom t.2.1 ∩ (S1.t t.1).torusMap t.2.1 ⁻¹' (Room ∩ Z_noBaseᶜ)
-  have hU1 : IsOpen U1 := ((S1.t t.1).htor_cd t.2.1).continuousOn.isOpen_inter_preimage
-    ((S1.t t.1).htor_open t.2.1) (hRoom.inter hZ_cl.isOpen_compl)
+  let U1 : Set Euc4 := V.V_inj t ∩ (S1.t t.1).torusMap t.2.1 ⁻¹' (Room ∩ Z_noBaseᶜ)
+  have hU1 : IsOpen U1 := (((S1.t t.1).htor_cd t.2.1).continuousOn.mono (V.hVinj_dom t)).isOpen_inter_preimage
+    (V.hVinj_open t) (hRoom.inter hZ_cl.isOpen_compl)
   have hSub1 : cdx25B2_torusBox4D 2 s31cMerTubeSeamAlpha (1 / 8) 0 1 ⊆ U1 := fun z hz =>
-    ⟨(S1.t t.1).htor_dom t.2.1 (hFoot_sub_low hz).1,
+    ⟨V.hMod_Vinj t (hFoot_sub_low hz).1,
      hRoomSub (hFoot_sub_stage ⟨z, hz, rfl⟩),
      fun h => Set.disjoint_left.mp hDisj_Z ⟨z, hz, rfl⟩ h⟩
   obtain ⟨e1, he1, hThick1⟩ :=
@@ -948,7 +949,7 @@ private lemma childBWire_box4_fixed_margin
   let U2 : Set Euc4 := (S1.t t.1).torusOpenDom t.2.1 ∩
     (S1.t t.1).torusMap t.2.1 ⁻¹' (S1.B.swarmRetainedBase S1.ρ t.1)ᶜ
   have hU2 : IsOpen U2 := ((S1.t t.1).htor_cd t.2.1).continuousOn.isOpen_inter_preimage
-    ((S1.t t.1).htor_open t.2.1) (S1.B.swarmRetainedBase_isCompact S1.ρ t.1).isClosed.isOpen_compl
+    ((S1.t t.1).htor_open t.2.1) (s2b_isCompact_swarmRetainedBase S1 t.1).isClosed.isOpen_compl
   have hSub2 : cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha - η₀) (1 / 8) 0 1 ⊆ U2 := fun z hz =>
     ⟨(S1.t t.1).htor_dom t.2.1
       ((childBWire_torusBox_subset_lowDescentFoot (by linarith only [hη_ang]) (by linarith only [hη0])) hz).1,
@@ -958,7 +959,7 @@ private lemma childBWire_box4_fixed_margin
   let e_foot : ℝ := min (min e1 e2) (1 / 8) / 4
   have he_foot : 0 < e_foot := by
     have : 0 < min (min e1 e2) (1 / 8) := lt_min (lt_min he1 he2) (by norm_num)
-    linarith only [this]
+    dsimp only [e_foot]; linarith only [this]
   have hproj : ∀ {α_hi : ℝ} {z : Euc4},
       z ∈ cdx25B2_torusBox4D 2 α_hi (1 / 8) 1 (1 + 2 * e_foot) →
       ∃ z₀ ∈ cdx25B2_torusBox4D 2 α_hi (1 / 8) 0 1, dist z z₀ ≤ 2 * e_foot := by
@@ -968,10 +969,9 @@ private lemma childBWire_box4_fixed_margin
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
     let Φ : BoundaryS1 := ⟨rotAngle2D ψ torusBaseE0,
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusBaseE0])⟩
-    obtain ⟨v₀, hv₀_le, hDist⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ)
-      (show 0 ≤ 2 * e_foot by linarith only [he_foot]) hv2
+    obtain ⟨v₀, hv₀_le, hDist⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ) he_foot.le hv2
     refine ⟨torusThickMap Θ.1 Φ.1 v₀, cdx25B2_torusBox4D_mem_iff.mpr
-      ⟨α, ψ, v₀, h2, hα, hψ, norm_nonneg v₀, hv₀_le, rfl⟩, hDist⟩
+      ⟨α, ψ, v₀, h2, hα, hψ, norm_nonneg v₀, hv₀_le, rfl⟩, hDist.trans (by linarith only [he_foot])⟩
   refine ⟨e_foot, he_foot, ?_, ?_⟩
   · intro z hz
     obtain ⟨z₀, hz₀, hdist⟩ := hproj hz
@@ -1088,7 +1088,7 @@ theorem childBWire_box4_clear_all_obs
         0 < δ_w → δ_w ≤ e_seam / (32 * Est.M_T) → δ_w ≤ L_push / 8 →
         let Box4 := cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
           δ_w (1 + e_seam / 2) r_end
-        Box4 ⊆ (S1.t t.1).torusOpenDom t.2.1 ∧
+        Box4 ⊆ V.V_inj t ∧
         (S1.t t.1).torusMap t.2.1 '' Box4 ⊆ Room ∧
         Disjoint ((S1.t t.1).torusMap t.2.1 '' Box4) (cdxUltra25_directChildCarrierObs B x) ∧
         Disjoint ((S1.t t.1).torusMap t.2.1 '' Box4)
@@ -1113,9 +1113,9 @@ theorem childBWire_box4_clear_all_obs
       (s2b_isCompact_modelPuncturedTorus4D.image_of_continuousOn
         (((S1.t t.1).htor_cd i.1).continuousOn.mono ((S1.t t.1).htor_dom i.1))).isClosed
   let U_sm : Set Euc4 := (s31cMerTubeChart4D false) ⁻¹'
-    ((S1.t t.1).torusOpenDom t.2.1 ∩ (S1.t t.1).torusMap t.2.1 ⁻¹' Z_forTorᶜ)
+    (V.V_inj t ∩ (S1.t t.1).torusMap t.2.1 ⁻¹' Z_forTorᶜ)
   have hUsm_open : IsOpen U_sm :=
-    (((S1.t t.1).htor_cd t.2.1).continuousOn.isOpen_inter_preimage ((S1.t t.1).htor_open t.2.1)
+    ((((S1.t t.1).htor_cd t.2.1).continuousOn.mono (V.hVinj_dom t)).isOpen_inter_preimage (V.hVinj_open t)
       hZfor_cl.isOpen_compl).preimage (s31cMerTubeChart4D_contDiff false).continuous
   have hSeam_Usm : euc2ProdToEuc4 '' ({p₀} ×ˢ Metric.closedBall (0 : Euc 2) 1) ⊆ U_sm := by
     rintro _ ⟨⟨u, v⟩, ⟨hu, hv⟩, rfl⟩
@@ -1129,7 +1129,7 @@ theorem childBWire_box4_clear_all_obs
       refine ⟨((Θ, Φ), ⟨v, hv⟩), ⟨?_, trivial⟩, rfl⟩
       change (1 / 16 : ℝ) ≤ ‖rotAngle2D s31cMerTubeSeamAlpha torusAntiE0 - torusBaseE0‖ ^ 2 + ‖Φ.1 - torusBaseE0‖ ^ 2
       rw [s31cMerTubeSeamAlpha_dist_sq]; nlinarith only [sq_nonneg ‖Φ.1 - torusBaseE0‖]
-    refine ⟨(S1.t t.1).htor_dom t.2.1 hMem, ?_⟩
+    refine ⟨V.hMod_Vinj t hMem, ?_⟩
     intro hfor; obtain ⟨i, hi⟩ := mem_iUnion.mp hfor
     exact Set.disjoint_left.mp ((S1.t t.1).htor_pw (Ne.symm i.2)) ⟨_, hMem, rfl⟩ hi
   obtain ⟨d_sm, hdsm, hBox_sm⟩ := cdx25B2_prod_box_subset_open p₀ hUsm_open hSeam_Usm
@@ -1193,13 +1193,13 @@ theorem childBWire_box4_clear_all_obs
       have hsq : ‖q - p₀‖ ^ 2 = (α - s31cMerTubeSeamAlpha) ^ 2 + ψ ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
         simp only [q, p₀, PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.head_cons, sub_zero, Real.norm_eq_abs, sq_abs]
+          sub_zero, Real.norm_eq_abs, sq_abs]
       have hψsq : ψ ^ 2 ≤ δ_w ^ 2 := by nlinarith only [sq_abs ψ, hψ, abs_nonneg ψ, hδw0]
       nlinarith only [hsq, hψsq, sq_abs (α - s31cMerTubeSeamAlpha), abs_nonneg (α - s31cMerTubeSeamAlpha), hδw0, norm_nonneg (q - p₀)]
     have hq_mem : q ∈ Metric.closedBall p₀ Est.δ₀ :=
-      mem_closedBall.mpr (by rw [dist_eq_norm]; linarith only [hq_norm, hα, hη_δ, hδw_e, he_δ0])
+      mem_closedBall.mpr (by rw [dist_eq_norm]; linarith only [hq_norm, hα, hη_δ, hδw_e, he_δ0, Est.hδ])
     have hv_mem : v ∈ Metric.closedBall (0 : Euc 2) (1 + Est.ε₀) :=
-      mem_closedBall_zero_iff.mpr (by linarith only [hv2, hr_hi, he_ε0])
+      mem_closedBall_zero_iff.mpr (by linarith only [hv2, hr_hi, he_ε0, Est.hε])
     have hWmem : euc2ProdToEuc4 (q, v) ∈ Wtr :=
       Est.hBox (childBWire_prodBox_mono ⟨(q, v), ⟨hq_mem, hv_mem⟩, rfl⟩
         (by linarith [Est.hδ]) (by linarith [Est.hε]))
@@ -1210,7 +1210,7 @@ theorem childBWire_box4_clear_all_obs
       |ψ| ≤ δ_w → 1 + e_seam / 2 ≤ ‖v‖ → ‖v‖ ≤ r_end →
       let z_pt := torusThickMap (rotAngle2D α torusAntiE0) (rotAngle2D ψ torusBaseE0) v
       let q : Euc 2 := WithLp.toLp 2 ![α, ψ]
-      z_pt ∈ (S1.t t.1).torusOpenDom t.2.1 ∧
+      z_pt ∈ V.V_inj t ∧
       (S1.t t.1).torusMap t.2.1 z_pt = F (Ttr (euc2ProdToEuc4 (q, v))) ∧
       Ttr (euc2ProdToEuc4 (q, v)) ∈ childBAnnProdBox a d_box (1 + d_box) ∧
       Ttr (euc2ProdToEuc4 (q, v)) ∈ U ∧
@@ -1220,21 +1220,21 @@ theorem childBWire_box4_clear_all_obs
     intro α ψ v hα1 hα2 hψ hv1 hv2 z_pt q
     have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ (5 / 4 : ℝ) * L_push + δ_w :=
       abs_le.mpr ⟨by linarith only [hα1, hLp0, hδw0], by linarith only [hα2]⟩
-    have hα_η : |α - s31cMerTubeSeamAlpha| ≤ η₀ := by linarith only [hα_abs, hL_e, hδw_e, he_η]
+    have hα_η : |α - s31cMerTubeSeamAlpha| ≤ η₀ := by linarith only [hα_abs, hL_e, hδw_e, he_η, hη0]
     obtain ⟨hq_mem, hv_mem, hWmem, hTU, hEqF, hq_norm⟩ := hNear_seam hα_η hψ hv1 hv2
-    have hq_small : ‖q - p₀‖ ≤ e_seam / (12 * Est.M_T) := by
-      have h1 : (5 / 4 : ℝ) * L_push + 2 * δ_w ≤ (13 / 4 : ℝ) * (e_seam / (32 * Est.M_T)) := by
-        linarith only [hLp_le, hδw_le]
-      have h2 : (13 / 4 : ℝ) * (e_seam / (32 * Est.M_T)) ≤ e_seam / (12 * Est.M_T) := by
-        rw [le_div_iff₀ (show 0 < 12 * Est.M_T by positivity)]
-        have : e_seam / (32 * Est.M_T) * (12 * Est.M_T) = (12 / 32 : ℝ) * e_seam := by field_simp [hMT0.ne']; ring
-        nlinarith only [this, he0]
+    have hq_small : ‖q - p₀‖ ≤ e_seam / (16 * Est.M_T) := by
+      have h1 : (5 / 4 : ℝ) * L_push + 2 * δ_w ≤ (3 / 2 : ℝ) * (e_seam / (32 * Est.M_T)) := by
+        linarith only [hδw_Lp, hLp_le]
+      have h2 : (3 / 2 : ℝ) * (e_seam / (32 * Est.M_T)) ≤ e_seam / (16 * Est.M_T) := by
+        have hpos : 0 < e_seam / (32 * Est.M_T) := by positivity
+        have heq : e_seam / (16 * Est.M_T) = 2 * (e_seam / (32 * Est.M_T)) := by ring
+        linarith only [hpos, heq]
       linarith only [hq_norm, hα_abs, h1, h2]
     have hq_dsm : ‖q - p₀‖ ≤ d_sm := by
-      have : e_seam / (12 * Est.M_T) ≤ e_seam := by
+      have : e_seam / (16 * Est.M_T) ≤ e_seam := by
         rw [div_le_iff₀ (by positivity)]; nlinarith only [hMT1, he0]
-      linarith only [hq_small, this, he_dsm]
-    have hv_dsm : ‖v‖ ≤ 1 + d_sm := by linarith only [hv2, hr_hi, he_dsm]
+      linarith only [hq_small, this, he_dsm, hdsm]
+    have hv_dsm : ‖v‖ ≤ 1 + d_sm := by linarith only [hv2, hr_hi, he_dsm, hdsm]
     have hUsm_mem : euc2ProdToEuc4 (q, v) ∈ U_sm :=
       hBox_sm ⟨(q, v), ⟨mem_closedBall.mpr (by rw [dist_eq_norm]; exact hq_dsm), mem_closedBall_zero_iff.mpr hv_dsm⟩, rfl⟩
     have hChart_eq : s31cMerTubeChart4D false (euc2ProdToEuc4 (q, v)) = z_pt := by
@@ -1242,16 +1242,18 @@ theorem childBWire_box4_clear_all_obs
     have hTay := Est.hTaylor q hq_mem v hv_mem
     have hmax_le : max 0 (‖v‖ - 1) ≤ 2 * e_seam := max_le (by linarith only [he0]) (by linarith only [hv2, hr_hi])
     have hErr : 2 * Est.M_T * (‖q - p₀‖ + (max 0 (‖v‖ - 1)) ^ 2) ≤ e_seam / 4 := by
-      have h1 : 2 * Est.M_T * ‖q - p₀‖ ≤ e_seam / 6 := by
-        have h' := (le_div_iff₀ (show 0 < 12 * Est.M_T by positivity)).mp hq_small
+      have h1 : 2 * Est.M_T * ‖q - p₀‖ ≤ e_seam / 8 := by
+        have h' := (le_div_iff₀ (show 0 < 16 * Est.M_T by positivity)).mp hq_small
         nlinarith only [h']
       have h2 : 2 * Est.M_T * (max 0 (‖v‖ - 1)) ^ 2 ≤ e_seam / 16 := by
         have hsq : (max 0 (‖v‖ - 1)) ^ 2 ≤ 4 * e_seam ^ 2 := by
           nlinarith only [hmax_le, le_max_left (0 : ℝ) (‖v‖ - 1), he0]
         nlinarith only [hsq, hMT_e, he0, hMT0]
-      linarith only [h1, h2]
+      have hdist : 2 * Est.M_T * (‖q - p₀‖ + (max 0 (‖v‖ - 1)) ^ 2) =
+          2 * Est.M_T * ‖q - p₀‖ + 2 * Est.M_T * (max 0 (‖v‖ - 1)) ^ 2 := by ring
+      linarith only [h1, h2, hdist, he0]
     have hFst_le : ‖euc4FstCLM (Ttr (euc2ProdToEuc4 (q, v))) - a‖ ≤ d_box :=
-      hTay.2.2.1.trans (hErr.trans (by linarith only [he_dbox]))
+      hTay.2.2.1.trans (hErr.trans (by linarith only [he_dbox, hdbox]))
     have hSnd_lo : 1 < ‖euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v)))‖ := by
       have htri := norm_sub_norm_le v (euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v))))
       rw [norm_sub_rev] at htri
@@ -1259,18 +1261,18 @@ theorem childBWire_box4_clear_all_obs
     have hSnd_hi : ‖euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v)))‖ ≤ 1 + 3 * e_seam := by
       have htri := norm_add_le (euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v))) - v) v
       rw [sub_add_cancel] at htri
-      linarith only [htri, hTay.2.2.2, hErr, hv2, hr_hi]
+      linarith only [htri, hTay.2.2.2, hErr, hv2, hr_hi, he0]
     have hInBox : Ttr (euc2ProdToEuc4 (q, v)) ∈ childBAnnProdBox a d_box (1 + d_box) := by
       refine ⟨euc4ToEuc2Prod (Ttr (euc2ProdToEuc4 (q, v))), ⟨?_, ?_⟩, euc2ProdToEuc4_euc4ToEuc2Prod _⟩
       · exact mem_closedBall.mpr (by rw [dist_eq_norm]; exact hFst_le)
-      · exact mem_closedBall_zero_iff.mpr (by change ‖euc4SndCLM _‖ ≤ _; linarith only [hSnd_hi, he_dbox])
-    exact ⟨by rwa [← hChart_eq], by rwa [← hChart_eq], hInBox, hTU, hSnd_lo,
-      by linarith only [hSnd_hi, he_Rout], by rw [← hChart_eq]; exact hUsm_mem.2⟩
+      · exact mem_closedBall_zero_iff.mpr (by change ‖euc4SndCLM _‖ ≤ _; linarith only [hSnd_hi, he_dbox, hdbox])
+    exact ⟨hChart_eq ▸ hUsm_mem.1, by rwa [← hChart_eq], hInBox, hTU, hSnd_lo,
+      by linarith only [hSnd_hi, he_Rout, hRout], by rw [← hChart_eq]; exact hUsm_mem.2⟩
   -- Helper: own `torusMap t.2.1 '' modelPuncturedTorus4D` is cleared by `1 < ‖v‖ < 2` and `htor_inj`:
-  have hClear_ownTor : ∀ z ∈ Box4, z ∈ (S1.t t.1).torusOpenDom t.2.1 →
+  have hClear_ownTor : ∀ z ∈ Box4, z ∈ V.V_inj t →
       (S1.t t.1).torusMap t.2.1 z ∉ (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D := by
     intro z hz hzdom ⟨w, hw, hEq⟩
-    have hzw := (S1.t t.1).htor_inj t.2.1 ((S1.t t.1).htor_dom t.2.1 hw) hzdom hEq
+    have hzw := V.hVinj_inj t (V.hMod_Vinj t hw) hzdom hEq
     rw [hzw] at hw
     obtain ⟨α, ψ, v, _, _, _, hv1, hv2, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp hz
     rcases hw with ⟨⟨⟨θ₀, φ₀⟩, w₀⟩, _, hEq'⟩
@@ -1301,7 +1303,7 @@ theorem childBWire_box4_clear_all_obs
     · -- Case C: `2 ≤ α ≤ α_seam - η₀` → compact foot margin `hFoot2`!
       exact hFoot2 _ (cdx25B2_torusBox4D_mem_iff.mpr
         ⟨α, ψ, v, h2, hC1, hψ.trans hδw_8, by linarith only [hv1, he0], by linarith only [hv2, hr_hi, he_foot'], rfl⟩) hRetMem
-    · push_neg at hC1
+    · push Not at hC1
       by_cases hC2 : α ≤ s31cMerTubeSeamAlpha - e_seam / (8 * Est.M_T)
       · -- Case B: `α_seam - η₀ < α ≤ α_seam - e_seam / (8 * M_T)` → `‖Ttr_1 - u_j‖ < δ_j`!
         let s_α : ℝ := s31cMerTubeSeamAlpha - α
@@ -1309,7 +1311,7 @@ theorem childBWire_box4_clear_all_obs
         have hsα_hi : s_α ≤ η₀ := by dsimp [s_α]; linarith only [hC1]
         have hsα_pos : 0 < s_α := lt_of_lt_of_le (div_pos he0 (by positivity)) hsα_lo
         have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ η₀ :=
-          abs_le.mpr ⟨by linarith only [hC1], by linarith only [hC2, div_pos he0 (show 0 < 8 * Est.M_T by positivity)]⟩
+          abs_le.mpr ⟨by linarith only [hC1], by linarith only [hC2, div_pos he0 (show 0 < 8 * Est.M_T by positivity), hη0]⟩
         obtain ⟨hq_mem, hv_mem, _, hTU, hEqF, hq_norm⟩ := hNear_seam hα_abs hψ hv1 hv2
         let q : Euc 2 := WithLp.toLp 2 ![α, ψ]
         have hChart_eq : s31cMerTubeChart4D false (euc2ProdToEuc4 (q, v)) =
@@ -1320,28 +1322,37 @@ theorem childBWire_box4_clear_all_obs
         have hEqT : Ttr (euc2ProdToEuc4 (q, v)) = euc2ProdToEuc4 (u', v') := hUinj hTU hU' hEq'.symm
         have hu'_eq : u' = euc4FstCLM (Ttr (euc2ProdToEuc4 (q, v))) := by
           rw [hEqT]; exact (childBAnn_euc4Fst_mk u' v').symm
-        have hδw_sα : δ_w ≤ s_α / 4 := by linarith only [hδw_le, hsα_lo]
+        have hδw_sα : δ_w ≤ s_α / 4 := by
+          have hdiv : e_seam / (32 * Est.M_T) = (e_seam / (8 * Est.M_T)) / 4 := by ring
+          linarith only [hδw_le, hsα_lo, hdiv]
         have hq_sα : ‖q - p₀‖ ≤ (5 / 4 : ℝ) * s_α := by
           have h1 : |α - s31cMerTubeSeamAlpha| = s_α := by
-            rw [abs_of_nonpos (by dsimp [s_α]; linarith only [hsα_pos])]; dsimp [s_α]; ring
+            have heq : α - s31cMerTubeSeamAlpha = -s_α := by dsimp [s_α]; ring
+            rw [heq, abs_neg, abs_of_pos hsα_pos]
           linarith only [hq_norm, h1, hδw_sα]
         have hmax_le : max 0 (‖v‖ - 1) ≤ 2 * e_seam := max_le (by linarith only [he0]) (by linarith only [hv2, hr_hi])
         have hInn := hKappa_le q v hq_mem hv_mem (by change α ≤ _; dsimp [s_α] at hsα_pos; linarith only [hsα_pos])
         have hInn_neg : inner ℝ (euc4FstCLM (Ttr (euc2ProdToEuc4 (q, v))) - a) z.1 ≤ -(κ_min / 2) * s_α := by
-          have ht1 : Est.M_T * ‖q - p₀‖ ^ 2 ≤ (5 / 32 : ℝ) * κ_min * s_α := by
+          have ht1 : Est.M_T * ‖q - p₀‖ ^ 2 ≤ (5 / 32 : ℝ) * (κ_min * s_α) := by
             have h1 : Est.M_T * s_α ≤ κ_min / 16 := by
               have h' := (le_div_iff₀ (show 0 < 16 * Est.M_T by positivity)).mp (hsα_hi.trans hη_κ1)
               nlinarith only [h']
             have h2 : ‖q - p₀‖ ^ 2 ≤ (25 / 16 : ℝ) * s_α ^ 2 := by nlinarith only [hq_sα, norm_nonneg (q - p₀), hsα_pos]
             nlinarith only [h1, h2, hMT0, hsα_pos]
-          have ht2 : Est.M_T * max 0 (‖v‖ - 1) * ‖q - p₀‖ ≤ (κ_min / 64) * s_α := by
+          have ht2 : Est.M_T * max 0 (‖v‖ - 1) * ‖q - p₀‖ ≤ (1 / 64 : ℝ) * (κ_min * s_α) := by
             have h1 : Est.M_T * (2 * e_seam) ≤ κ_min / 512 := by
-              have h2 : Est.M_T * e_seam ≤ Est.M_T ^ 2 * e_seam := by nlinarith only [hMT1, he0]
-              linarith only [h2, hMT2_e]
+              have hMT_sq : Est.M_T ≤ Est.M_T ^ 2 := by nlinarith only [hMT1]
+              have h2 : Est.M_T * e_seam ≤ Est.M_T ^ 2 * e_seam := mul_le_mul_of_nonneg_right hMT_sq he0.le
+              nlinarith only [h2, hMT2_e]
             have h2 : max 0 (‖v‖ - 1) * ‖q - p₀‖ ≤ (2 * e_seam) * ((5 / 4 : ℝ) * s_α) :=
               mul_le_mul hmax_le hq_sα (norm_nonneg _) (by linarith only [he0])
-            nlinarith only [h1, h2, hMT0, hsα_pos]
-          have ht3 : 2 * Est.M_T * (max 0 (‖v‖ - 1)) ^ 2 ≤ (κ_min / 16) * s_α := by
+            calc Est.M_T * max 0 (‖v‖ - 1) * ‖q - p₀‖
+                = Est.M_T * (max 0 (‖v‖ - 1) * ‖q - p₀‖) := by ring
+              _ ≤ Est.M_T * ((2 * e_seam) * ((5 / 4 : ℝ) * s_α)) := mul_le_mul_of_nonneg_left h2 hMT0.le
+              _ = (Est.M_T * (2 * e_seam)) * ((5 / 4 : ℝ) * s_α) := by ring
+              _ ≤ (κ_min / 512) * ((5 / 4 : ℝ) * s_α) := mul_le_mul_of_nonneg_right h1 (by positivity)
+              _ ≤ (1 / 64 : ℝ) * (κ_min * s_α) := by nlinarith only [hκ0, hsα_pos]
+          have ht3 : 2 * Est.M_T * (max 0 (‖v‖ - 1)) ^ 2 ≤ (1 / 16 : ℝ) * (κ_min * s_α) := by
             have hsq : (max 0 (‖v‖ - 1)) ^ 2 ≤ 4 * e_seam ^ 2 := by
               nlinarith only [hmax_le, le_max_left (0 : ℝ) (‖v‖ - 1), he0]
             have h1 : 8 * Est.M_T * e_seam ^ 2 ≤ (κ_min / 16) * (e_seam / (8 * Est.M_T)) := by
@@ -1350,7 +1361,14 @@ theorem childBWire_box4_clear_all_obs
             nlinarith only [hsq, h1, hMT0, hsα_lo, hκ0]
           have hq0 : q 0 - s31cMerTubeSeamAlpha = -s_α := by change α - _ = _; dsimp [s_α]; ring
           rw [hq0] at hInn
-          nlinarith only [hInn, ht1, ht2, ht3]
+          have hκs : κ_min * (-s_α) = -(κ_min * s_α) := by ring
+          have hgoal : -(κ_min / 2) * s_α = -(1 / 2 : ℝ) * (κ_min * s_α) := by ring
+          rw [hκs] at hInn
+          rw [hgoal]
+          have hsplit : Est.M_T * (‖q - p₀‖ + max 0 (‖v‖ - 1)) * ‖q - p₀‖ =
+              Est.M_T * ‖q - p₀‖ ^ 2 + Est.M_T * max 0 (‖v‖ - 1) * ‖q - p₀‖ := by ring
+          have hκs_pos : 0 < κ_min * s_α := mul_pos hκ0 hsα_pos
+          linarith only [hInn, ht1, ht2, ht3, hsplit, hκs_pos]
         have hFst_bd : ‖euc4FstCLM (Ttr (euc2ProdToEuc4 (q, v))) - a‖ ≤ 3 * Est.M_T * s_α := by
           have hT := (Est.hTaylor q hq_mem v hv_mem).2.2.1
           have hsq : (max 0 (‖v‖ - 1)) ^ 2 ≤ s_α / 4 := by
@@ -1375,17 +1393,23 @@ theorem childBWire_box4_clear_all_obs
               have h' := (le_div_iff₀ (show 0 < 32 * Est.M_T ^ 2 by positivity)).mp (hsα_hi.trans hη_κ2)
               nlinarith only [h']
             nlinarith only [h1, h2, hsα_pos]
-          nlinarith only [hInn_neg, hsq_bd, hδj0, hκ0, hsα_pos]
+          have hmul := mul_le_mul_of_nonneg_left hInn_neg (by linarith only [hδj0] : (0 : ℝ) ≤ 2 * (S1.δ t.1).1 t.2.1)
+          have hpos : 0 < (S1.δ t.1).1 t.2.1 * κ_min * s_α := by positivity
+          linarith only [hsq_bd, hmul, hpos]
         have hge := hu'_ret t.2.1
         nlinarith only [hNorm_lt, hge, hδj0]
       · -- Case A: `α_seam - e_seam / (8 * M_T) < α ≤ α_seam + (5/4)*L_push + δ_w` → `‖Ttr_2‖ > 1`!
-        push_neg at hC2
-        have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ e_seam / (8 * Est.M_T) :=
-          abs_le.mpr ⟨by linarith only [hC2], by linarith only [hα, hLp_le, hδw_le]⟩
+        push Not at hC2
+        have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ e_seam / (8 * Est.M_T) := by
+          have hdiv : (5 / 4 : ℝ) * (e_seam / (32 * Est.M_T)) + e_seam / (32 * Est.M_T) ≤ e_seam / (8 * Est.M_T) := by
+            have hpos : 0 < e_seam / (32 * Est.M_T) := by positivity
+            have heq : e_seam / (8 * Est.M_T) = 4 * (e_seam / (32 * Est.M_T)) := by ring
+            linarith only [hpos, heq]
+          exact abs_le.mpr ⟨by linarith only [hC2], by linarith only [hα, hLp_le, hδw_le, hdiv]⟩
         have hα_η : |α - s31cMerTubeSeamAlpha| ≤ η₀ := by
           have : e_seam / (8 * Est.M_T) ≤ e_seam := by
             rw [div_le_iff₀ (by positivity)]; nlinarith only [hMT1, he0]
-          linarith only [hα_abs, this, he_η]
+          linarith only [hα_abs, this, he_η, hη0]
         obtain ⟨hq_mem, hv_mem, _, hTU, hEqF, hq_norm⟩ := hNear_seam hα_η hψ hv1 hv2
         let q : Euc 2 := WithLp.toLp 2 ![α, ψ]
         have hChart_eq : s31cMerTubeChart4D false (euc2ProdToEuc4 (q, v)) =
@@ -1412,12 +1436,14 @@ theorem childBWire_box4_clear_all_obs
             have hsq : (max 0 (‖v‖ - 1)) ^ 2 ≤ 4 * e_seam ^ 2 := by
               nlinarith only [hmax_le, le_max_left (0 : ℝ) (‖v‖ - 1), he0]
             nlinarith only [hsq, hMT_e, he0, hMT0]
-          linarith only [h1, h2]
-        have htri := norm_sub_norm_le v (euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v))))
-        rw [norm_sub_rev, ← hv'_eq] at htri
+          have hdist : 2 * Est.M_T * (‖q - p₀‖ + (max 0 (‖v‖ - 1)) ^ 2) =
+              2 * Est.M_T * ‖q - p₀‖ + 2 * Est.M_T * (max 0 (‖v‖ - 1)) ^ 2 := by ring
+          linarith only [h1, h2, hdist, he0]
+        have htri : ‖v‖ - ‖v'‖ ≤ ‖euc4SndCLM (Ttr (euc2ProdToEuc4 (q, v))) - v‖ := by
+          rw [hv'_eq, norm_sub_rev]; exact norm_sub_norm_le v _
         linarith only [htri, hTay, hErr, hv1, hv'_le]
   -- Now combine Half 1 (`2 ≤ α ≤ α_seam`) and Half 2 (`α_seam ≤ α ≤ α_seam + (5/4)*L_push + δ_w`) for all 6 conclusions!
-  have hDom : Box4 ⊆ (S1.t t.1).torusOpenDom t.2.1 := by
+  have hDom : Box4 ⊆ V.V_inj t := by
     intro z hz
     obtain ⟨α, ψ, v, h2, hα, hψ, hv1, hv2, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp hz
     by_cases hle : α ≤ s31cMerTubeSeamAlpha
@@ -1461,20 +1487,19 @@ theorem childBWire_box4_clear_all_obs
         exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inl hLoc))))
       · rw [h2'.2.1] at hCol
         rcases hCol with hOwnCol | hForCol
-        · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl (Set.image_subset_range _ _ hOwnCol))))))
+        · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl hOwnCol)))))
         · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inr hForCol)))))
       · rw [h2'.2.1] at hKobs
         exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hKobs)))))))
       · rw [h2'.2.1] at hEx
         obtain ⟨m, hm⟩ := mem_iUnion.mp hEx
-        by_cases hmt : m = t.1
-        · subst m
-          rw [cdx25B2_exactDualCore_eq (sep := sep)] at hm
-          rcases hm with hns | hmb
-          · exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inr hns))))
-          · exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨t.1, Or.inr
-              (cdx25B2_exactDualCore_eq (sep := sep) (m := t.1) ▸ Or.inr hmb)⟩))))))
-        · exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, Or.inr hm⟩))))))
+        rw [cdx25B2_exactDualCore_eq (sep := sep)] at hm
+        rcases hm with hns | hmb
+        · by_cases hmt : m = t.1
+          · subst m
+            exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inr hns))))
+          · exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨m, hmt⟩, hns⟩))))))
+        · exact hFx_clear (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, Or.inr hmb⟩)))))))
       · rw [h2'.2.1] at hSph
         exact hFx_clear (Or.inr hSph)
       · rw [h2'.2.1] at hA
@@ -1555,7 +1580,16 @@ theorem childBWire_actual_thinned_exit_for_connector
     {k : Qv.Q.S.κ}
     (Sph : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ y, (B.branch y).bodyEnv) k)
     {Z_extra : Set M} (hZ_cl : IsClosed Z_extra)
-    (hZ_disj : Disjoint (Set.range ((B.branch x).bB j).map) Z_extra) :
+    (hZ_disj : Disjoint (Set.range ((B.branch x).bB j).map) Z_extra)
+    (hWideV_full : cdxUltra25_widePinchedA
+      (W.old.τ_star ⟨x, (B.branch x).puncEquiv j⟩)
+      (W.old.φ_star ⟨x, (B.branch x).puncEquiv j⟩)
+      (W.old.s_star ⟨x, (B.branch x).puncEquiv j⟩)
+      (W.old.ε_s ⟨x, (B.branch x).puncEquiv j⟩)
+      (W.old.ε_t0 ⟨x, (B.branch x).puncEquiv j⟩)
+      (W.old.ε_t1 ⟨x, (B.branch x).puncEquiv j⟩)
+      (GN.glued ⟨x, (B.branch x).puncEquiv j⟩).sgnV1 '' swarmFullThickTorus4D ⊆
+      V.V_inj (s2bParBranchTorusIdx (Sel.partner x ((B.branch x).puncEquiv j)).1)) :
     let p : S2BPuncIdx Sel := ⟨x, (B.branch x).puncEquiv j⟩
     ∃ (d σ : ℝ) (E : Cdx25B2RegularAnnulus M),
       0 < d ∧ d ≤ 1 / 16 ∧ 0 < σ ∧ σ ≤ 1 ∧
@@ -1571,6 +1605,10 @@ theorem childBWire_actual_thinned_exit_for_connector
       E.F '' cdx25B_annulus ⊆
         (cdxUltra25_widePlanTEnd W.old p (GN.glued p).sgnV1 ∘
           cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ∧
+      (cdxUltra25_widePinchedA (W.old.τ_star p) (W.old.φ_star p) (W.old.s_star p)
+        (W.old.ε_s p) (W.old.ε_t0 p) (W.old.ε_t1 p) (GN.glued p).sgnV1 ∘
+        cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ⊆
+        V.V_inj (s2bParBranchTorusIdx (Sel.partner p.1 p.2).1) ∧
       Disjoint (E.F '' cdx25B_openAnnulus) (cdxUltra25_directChildCarrierObs B x) ∧
       Disjoint (E.F '' cdx25B_annulus)
         (stage3WhitneyObstacle P Qv.Q.S.F' ∪
@@ -1579,7 +1617,10 @@ theorem childBWire_actual_thinned_exit_for_connector
       Disjoint (E.F '' cdx25B_annulus) Z_extra ∧
       HasControlDiameter r (stage4TwoRoundEta_v4 η_fill) (E.F '' cdx25B_annulus) := by
   intro p
+  let t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
   let F := cdxUltra25_widePlanTEnd W.old p (GN.glued p).sgnV1
+  let F_mod := cdxUltra25_widePinchedA (W.old.τ_star p) (W.old.φ_star p) (W.old.s_star p)
+    (W.old.ε_s p) (W.old.ε_t0 p) (W.old.ε_t1 p) (GN.glued p).sgnV1
   obtain ⟨d0, hd0, hd0', hOpen0, hClear0, hSphere0, hSmall0⟩ :=
     cdx25B_wide_exit_clear_sphere B x j Sph
   have hSeam (q : attachingRegion) : F (torusBasisBMap q) = ((B.branch x).bB j).map q := by
@@ -1591,10 +1632,24 @@ theorem childBWire_actual_thinned_exit_for_connector
     rintro _ ⟨q, rfl⟩; exact ⟨q, (hSeam q).symm⟩
   obtain ⟨eZ, heZ, _, hAvoidZ⟩ := cdxUltra25_wide_framed_exit_shrink_closed F
     (W.regular p (GN.glued p).sgnV1).1.continuousOn Z_extra hZ_cl hClearZ
-  let d : ℝ := min d0 eZ
-  have hd : 0 < d := lt_min hd0 heZ
-  have hd' : d ≤ 1 / 16 := (min_le_left _ _).trans hd0'
-  obtain ⟨hMono, hMonoOpen⟩ := cdx25B_exit_image_mono hd0 hd0' hd (min_le_left _ _)
+  have hClearV : Disjoint (Set.range (F_mod ∘ torusBasisBMap)) (V.V_inj t)ᶜ := by
+    rw [Set.disjoint_left]
+    rintro _ ⟨q, rfl⟩ hnot
+    exact hnot (hWideV_full ⟨torusBasisBMap q,
+      ⟨rotAngle2D ((1 / 8 : ℝ) * (q.1.2 : Euc 2) 0) torusAntiE0, q.1.1.1,
+        rotAngle2D ((1 / 8 : ℝ) * (q.1.2 : Euc 2) 1) torusAntiE0,
+        by rw [norm_rotAngle2D, norm_torusAntiE0], mem_sphere_zero_iff_norm.mp q.2,
+        le_of_eq (by rw [norm_rotAngle2D, norm_torusAntiE0]), rfl⟩, rfl⟩)
+  obtain ⟨eV, heV, _, hAvoidV⟩ := cdxUltra25_wide_framed_exit_shrink_closed F_mod
+    (cdxUltra25_widePinchedA_smooth (W.old.hp_params p) (GN.glued p).sgnV1).continuousOn
+    (V.V_inj t)ᶜ (V.hVinj_open t).isClosed_compl hClearV
+  let d : ℝ := min (min d0 eZ) eV
+  have hd : 0 < d := lt_min (lt_min hd0 heZ) heV
+  have hd_d0 : d ≤ d0 := (min_le_left _ _).trans (min_le_left _ _)
+  have hd_eZ : d ≤ eZ := (min_le_left _ _).trans (min_le_right _ _)
+  have hd_eV : d ≤ eV := min_le_right _ _
+  have hd' : d ≤ 1 / 16 := hd_d0.trans hd0'
+  obtain ⟨hMono, hMonoOpen⟩ := cdx25B_exit_image_mono hd0 hd0' hd hd_d0
   have hSubD : (F ∘ cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ⊆
       (F ∘ cdxUltra25_meridianExitAnnulusModel d0) '' cdx25B_annulus := by
     rintro _ ⟨z, hz, rfl⟩
@@ -1613,9 +1668,17 @@ theorem childBWire_actual_thinned_exit_for_connector
     rw [Set.disjoint_left]
     rintro _ ⟨z, hz, rfl⟩ h
     obtain ⟨u, _, hu⟩ := cdx25B_exit_annulus_param hd hd' z hz
-    obtain ⟨v, _, hv⟩ := cdxUltra25_direct_exit_rescale heZ hd (min_le_right _ _) u
+    obtain ⟨v, _, hv⟩ := cdxUltra25_direct_exit_rescale heZ hd hd_eZ u
     apply hAvoidZ v
     change F (cdxUltra25_meridianExitAnnulusModel d z) ∈ Z_extra at h
+    rwa [← hv, ← hu]
+  have hModV : (F_mod ∘ cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ⊆ V.V_inj t := by
+    rintro _ ⟨z, hz, rfl⟩
+    obtain ⟨u, _, hu⟩ := cdx25B_exit_annulus_param hd hd' z hz
+    obtain ⟨v, _, hv⟩ := cdxUltra25_direct_exit_rescale heV hd hd_eV u
+    by_contra hnot
+    apply hAvoidV v
+    change F_mod (cdxUltra25_meridianExitAnnulusModel d z) ∉ V.V_inj t at hnot
     rwa [← hv, ← hu]
   obtain ⟨hU, hSub, hcd, hbij, hinj, hOut, hIn, _, _, _, _⟩ :=
     cdxUltra25_actual_wide_meridianExitAnnulus GN B x j hd hd'
@@ -1655,7 +1718,7 @@ theorem childBWire_actual_thinned_exit_for_connector
     simp [cdxUltra25_wideExitRawFramed, q']
     rfl
   exact ⟨d, σ, E, hd, hd', hσ0, hσ_1, hAng, hPhi, hCos,
-    fun q => (hOuter q).trans (hOut q), hInnerEq, hFull,
+    fun q => (hOuter q).trans (hOut q), hInnerEq, hFull, hModV,
     hOpen.mono_left hOpenSub, hClear.mono_left hFull, hSphere.mono_left hFull,
     hExtra.mono_left hFull, hSmall.mono hFull⟩
 

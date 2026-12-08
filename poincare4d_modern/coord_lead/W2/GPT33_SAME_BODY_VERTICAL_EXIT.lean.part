@@ -1,0 +1,66 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_03_CloseV15Slot3_4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBWire_03_CloseDualSpherePieceV2_4D
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 4096
+
+noncomputable section
+
+namespace Poincare4DModern.Core
+
+open Set Metric Topology Function Filter
+open Poincare4DModern.DiffTop
+open scoped Manifold ContDiff Classical
+
+variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
+  [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+  {r : M → HalfLine} {K : Set M} {ι : Type}
+
+theorem gpt33_sameBody_childA_and_verticalExit
+    {η_fill : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    (Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P)
+    (hLift : SwarmCliffordModelLiftEq_v5 Qv)
+    (hFull : SwarmP1AStage3ExtraFull (stage4TwoRoundEta_v4 η_fill) P Qv hLift)
+    (outCaps : Sub24OutwardCaps Qv hLift)
+    (probe : Sub24ForeignBaseProbe Qv hLift)
+    {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ}
+    (hε : ∀ i, 0 < ε i ∧ ε i ≤ 1 / 4)
+    (hεA : ∀ l, ε ⟨l, extra05_capAIdx Qv l⟩ ≤ outCaps.toF3S2.deltaInjA l / 2)
+    (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift)
+    (hClear : V0Stage1ClearV3_ClosedLoc ε
+      (outCaps.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv) S1)
+    (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1)
+    (G : Extra05EGenericCapFamily (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq))
+      (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
+    (Sel : Extra05EPunctureSelection G)
+    (hCaseA : ∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false) :
+    ∃ D : CdxUltra25SelectedWideBodyData Sel,
+      Nonempty (R2BSub25ChildAShellSpecV3 D.Body) ∧ Nonempty (Extra05ESub25ChildAData D.Body) ∧
+      ∀ (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) (j : Fin (D.B.branch x).g),
+        let t := s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1
+        ∃ (Sph' : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ y, (D.B.branch y).bodyEnv) t.1)
+          (a_exit : Euc 2) (δ_out R_out : ℝ) (A : Cdx25B2RegularAnnulus M),
+          0 < δ_out ∧ 1 < R_out ∧
+          (∀ q : attachingRegion, A.F (handleToEuc4 q.1) = Sph'.b_punc.map q) ∧
+          (∀ q : attachingRegion,
+            A.F (euc2ProdToEuc4 ((3/2:ℝ) • q.1.1.1, q.1.2.1)) =
+              (S1.B.base t.1).F (S1.ρ t.1)
+                (euc2ProdToEuc4 (a_exit + δ_out • q.1.2.1, R_out • q.1.1.1))) ∧
+          Disjoint (A.F '' cdx25B_annulus) (cdxUltra25_directChildCarrierObs D.B x) ∧
+          Disjoint (A.F '' cdx25B_annulus)
+            (stage3WhitneyObstacle P Qv.Q.S.F' ∪
+              ⋃ m, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) ∧
+          Disjoint (A.F '' cdx25B_annulus)
+            (Sph'.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2}) ∧
+          HasControlDiameter r (cdx25B_directIncomingRadius η_fill) (A.F '' cdx25B_annulus) := by
+  obtain ⟨D, hSpec, hChildA⟩ :=
+    childALead_03_exists_selectedWide_caseA_body_and_childA Qv hLift hFull outCaps probe
+      hε hεA S1 hClear sep G Sel hCaseA
+  refine ⟨D, hSpec, hChildA, ?_⟩
+  intro x j
+  let z : BoundaryS1 := ⟨torusBaseE0, mem_sphere_zero_iff_norm.mpr norm_torusBaseE0⟩
+  exact childBWire_wide_vertical_base_exit_uncond D.B hFull probe hClear.1 x j z (T := 1) one_pos
+
+#print axioms gpt33_sameBody_childA_and_verticalExit
+end Poincare4DModern.Core

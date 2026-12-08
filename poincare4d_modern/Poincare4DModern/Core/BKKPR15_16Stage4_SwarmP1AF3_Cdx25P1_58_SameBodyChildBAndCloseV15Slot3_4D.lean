@@ -21,11 +21,11 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_64A_Relative
 Closes **Slot #3 (`V0D04JointCaseAR2BV3AndChildB`)** of `Frontier_Swarm_V15` unconditionally
 (under literal `V0Stage1ClearV3_ClosedLoc` and frozen `Inv2 = V0CanonicalInv2V3`) by assembling the
 8-piece smooth regular annulus chain `(A_flip, C_2A, C_2BC, Turn1, GlideMid, Turn4, Ascent, E)`
-from `Cdx25P1_54..57` on the single jointly-reserved selected wide Case-A body `J.D` built in
+from `Cdx25P1_54..57` on the single jointly-reserved selected wide Case-A body `D` built in
 `Cdx25P1_57_MeridianCorridorReserve4D`, and feeding `Cdx25B_91.cdx25B_wide_coreEntry_of_regular_exit`:
 
-1. `cdx25p1_pointwise_wideCoreEntry_of_jointBody`: constructs `CdxUltra25WideCoreEntryCap J.D.B x ((J.D.B.branch x).bB j)`
-   for every `(x, j)` on the SINGLE fixed jointly-reserved `J.D` (chosen globally outside `∀ x j`).
+1. `cdx25p1_pointwise_wideCoreEntry_of_jointBody`: constructs `CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bB j)`
+   for every `(x, j)` on the SINGLE fixed jointly-reserved `D` (chosen globally outside `∀ x j`).
 2. `cdx25p1_v0d04_jointCaseAR2BV3AndChildB_uncond : V0D04JointCaseAR2BV3AndChildB`:
    unconditionally closes V15 Slot #3 (zero extra hypotheses, zero `∀ Body` over-quantification).
 3. `cdx25p1_positive_genus_sameBody_childA_and_childB`:
@@ -37,7 +37,7 @@ All declarations depend strictly on `[propext, Classical.choice, Quot.sound]`.
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 5000000
 set_option maxRecDepth 4096
 
 noncomputable section
@@ -188,21 +188,37 @@ lemma cdx25p1_torusThickMap_radial_dist {θ φ u : Euc 2}
   nlinarith [norm_nonneg (euc2ProdToEuc4 ((((1 / 4 : ℝ) * (r_val - 1) * u 0) • θ),
     (((1 / 4 : ℝ) * (r_val - 1) * u 1) • φ))), hsq, hr]
 
+/-- Helper: membership of a `s31cMerTubeChart4D false` point in `cdx25p1_meridianBox4D`. -/
+private lemma cdx25p1_merTube_mem_meridianBox4D {α_lo α_hi ψ_rad r_lo r_hi α ψ r_v : ℝ} {u : Euc 2}
+    (hα1 : α_lo ≤ α) (hα2 : α ≤ α_hi) (hψ : |ψ| ≤ ψ_rad)
+    (hr0 : 0 ≤ r_v) (hr1 : r_lo ≤ r_v) (hr2 : r_v ≤ r_hi) (hu : ‖u‖ = 1) :
+    s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], r_v • u)) ∈
+      cdx25p1_meridianBox4D α_lo α_hi ψ_rad r_lo r_hi := by
+  refine ⟨α, ψ, r_v • u, hα1, hα2, hψ, ?_, ?_, ?_⟩
+  · rwa [norm_smul, Real.norm_of_nonneg hr0, hu, mul_one]
+  · rwa [norm_smul, Real.norm_of_nonneg hr0, hu, mul_one]
+  · rw [s31cMerTubeChart4D_apply]; rfl
+
 /-- Any thickening `Metric.thickening r_th` of the unit meridian foot `cdx25p1_meridianBox4D α_lo α_hi ψ_rad 1 1`
 automatically contains `cdx25p1_meridianBox4D α_lo α_hi ψ_rad 1 (1 + 2 * e)` for all `0 < e < r_th`. -/
 lemma cdx25p1_meridianBox_thickening_sub {α_lo α_hi ψ_rad r_th e : ℝ} {U : Set Euc4}
     (hSub : Metric.thickening r_th (cdx25p1_meridianBox4D α_lo α_hi ψ_rad 1 1) ⊆ U)
-    (he0 : 0 < e) (he_lt : e < r_th) :
+    (_he0 : 0 < e) (he_lt : e < r_th) :
     cdx25p1_meridianBox4D α_lo α_hi ψ_rad 1 (1 + 2 * e) ⊆ U := by
-  rintro _ ⟨⟨⟨⟨α, ψ⟩, r_val⟩, u⟩, ⟨⟨⟨hα, hψ⟩, hr⟩, hu⟩, rfl⟩
+  rintro _ ⟨α, ψ, v, hα1, hα2, hψ, hr1, hr2, rfl⟩
   apply hSub
-  have hu1 : ‖u‖ = 1 := mem_sphere_zero_iff_norm.mp hu
+  have hv_pos : 0 < ‖v‖ := by linarith
+  let u : Euc 2 := ‖v‖⁻¹ • v
+  have hu1 : ‖u‖ = 1 := by
+    dsimp only [u]; rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hv_pos.le), inv_mul_cancel₀ hv_pos.ne']
+  have hv_eq : ‖v‖ • u = v := by
+    dsimp only [u]; rw [smul_smul, mul_inv_cancel₀ hv_pos.ne', one_smul]
   refine Metric.mem_thickening_iff.mpr
-    ⟨torusThickMap (rotAngle2D α torusAntiE0) (rotAngle2D ψ torusBaseE0) ((1 : ℝ) • u),
-      ⟨(((α, ψ), 1), u), ⟨⟨⟨hα, hψ⟩, ⟨le_rfl, le_rfl⟩⟩, hu⟩, rfl⟩, ?_⟩
-  rw [one_smul, dist_eq_norm, cdx25p1_torusThickMap_radial_dist
-    (by rw [norm_rotAngle2D, norm_torusAntiE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) hu1 hr.1]
-  linarith [hr.2]
+    ⟨torusThickMap (rotAngle2D α torusAntiE0) (rotAngle2D ψ torusBaseE0) u,
+      ⟨α, ψ, u, hα1, hα2, hψ, hu1.ge, hu1.le, rfl⟩, ?_⟩
+  rw [← hv_eq, dist_eq_norm, cdx25p1_torusThickMap_radial_dist
+    (by rw [norm_rotAngle2D, norm_torusAntiE0]) (by rw [norm_rotAngle2D, norm_torusBaseE0]) hu1 hr1]
+  linarith [hr2]
 
 /-- Every unit meridian foot with `1/5 ≤ α_lo`, `α_hi ≤ s31cMerTubeSeamAlpha`, and `ψ_rad ≤ 1/8`
 lies inside `cdxUltra25_lowDescentFoot (1 / 5)`. -/
@@ -210,15 +226,13 @@ lemma cdx25p1_meridianBox_foot_sub_lowDescentFoot {α_lo α_hi ψ_rad : ℝ}
     (hlo : 1 / 5 ≤ α_lo) (hhi : α_hi ≤ s31cMerTubeSeamAlpha) (hψr : ψ_rad ≤ 1 / 8) :
     cdx25p1_meridianBox4D α_lo α_hi ψ_rad 1 1 ⊆ cdxUltra25_lowDescentFoot (1 / 5) := by
   have hbds := cdx25p1_seamAngle_bounds
-  rintro _ ⟨⟨⟨⟨α, ψ⟩, r_val⟩, u⟩, ⟨⟨⟨hα, hψ⟩, hr⟩, hu⟩, rfl⟩
-  have hr1 : r_val = 1 := le_antisymm hr.2 hr.1
-  subst hr1; rw [one_smul]
-  have hu1 : ‖u‖ = 1 := mem_sphere_zero_iff_norm.mp hu
+  rintro _ ⟨α, ψ, u, hα1, hα2, hψ, hr1, hr2, rfl⟩
+  have hu1 : ‖u‖ = 1 := le_antisymm hr2 hr1
   have hθ_n : ‖rotAngle2D α torusAntiE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusAntiE0]
   have hφ_n : ‖rotAngle2D ψ torusBaseE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusBaseE0]
   have hInv := torusThickInv_leftInverse hθ_n hφ_n hu1.le
   have hα_Icc : α ∈ Set.Icc (1 / 5 : ℝ) (Real.pi - 1 / 5) :=
-    ⟨by linarith [hα.1], by linarith [hα.2, hbds.2.2.2]⟩
+    ⟨by linarith [hα1], by linarith [hα2, hbds.2.2.2]⟩
   have hsin_ge : Real.sin (1 / 5) ≤ Real.sin α := by
     by_cases hmid : α ≤ Real.pi / 2
     · exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_gt_three]) hmid hα_Icc.1
@@ -228,7 +242,7 @@ lemma cdx25p1_meridianBox_foot_sub_lowDescentFoot {α_lo α_hi ψ_rad : ℝ}
     exact Real.strictAntiOn_cos.antitoneOn
       ⟨by linarith [hα_Icc.1], by linarith [hα_Icc.2]⟩
       ⟨by linarith [hbds.2.2.1], by linarith [hbds.2.2.2]⟩
-      (hα.2.trans hhi)
+      (hα2.trans hhi)
   have hcos_α0 : Real.cos s31cMerTubeSeamAlpha = -(31 / 32 : ℝ) := by
     dsimp only [s31cMerTubeSeamAlpha]
     rw [Real.cos_pi_sub, Real.cos_arccos (by norm_num) (by norm_num)]
@@ -247,8 +261,9 @@ lemma cdx25p1_meridianBox_foot_sub_lowDescentFoot {α_lo α_hi ψ_rad : ℝ}
       ‖rotAngle2D ψ torusBaseE0 - torusBaseE0‖ ^ 2
     rw [hdist_θ]
     nlinarith [hcos_ge, hcos_α0, sq_nonneg ‖rotAngle2D ψ torusBaseE0 - torusBaseE0‖]
+  have hψ_bnd := abs_le.mp (hψ.trans hψr)
   have hψ_cos : 0 ≤ Real.cos ψ :=
-    Real.cos_nonneg_of_mem_Icc ⟨by linarith [hψ.1, Real.pi_gt_three], by linarith [hψ.2, Real.pi_gt_three]⟩
+    Real.cos_nonneg_of_mem_Icc ⟨by linarith [hψ_bnd.1, Real.pi_gt_three], by linarith [hψ_bnd.2, Real.pi_gt_three]⟩
   refine ⟨hmem_mod, ?_, ?_⟩
   · rw [hInv.1]; simp [rotAngle2D_torusAntiE0]; linarith
   · rw [hInv.2.1]; simp [rotAngle2D_torusBaseE0]; exact hψ_cos
@@ -266,17 +281,15 @@ lemma cdx25p1_meridianBox_foot_far_not_retBase
       (S1.B.swarmRetainedBase S1.ρ k) := by
   have hbds := cdx25p1_seamAngle_bounds
   rw [Set.disjoint_left]
-  rintro _ ⟨_, ⟨⟨⟨⟨α, ψ⟩, r_val⟩, u⟩, ⟨⟨⟨hα, _⟩, hr⟩, hu⟩, rfl⟩, rfl⟩ hRet
-  have hr1 : r_val = 1 := le_antisymm hr.2 hr.1
-  subst hr1; rw [one_smul] at hRet
-  have hu1 : ‖u‖ = 1 := mem_sphere_zero_iff_norm.mp hu
+  rintro _ ⟨_, ⟨α, ψ, u, hα1, hα2, _, hr1, hr2, rfl⟩, rfl⟩ hRet
+  have hu1 : ‖u‖ = 1 := le_antisymm hr2 hr1
   have hθ_n : ‖rotAngle2D α torusAntiE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusAntiE0]
   have hφ_n : ‖rotAngle2D ψ torusBaseE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusBaseE0]
   have hcos_gt : Real.cos s31cMerTubeSeamAlpha < Real.cos α :=
     Real.strictAntiOn_cos
-      ⟨by linarith [hα.1], by linarith [hα.2, hhi, hbds.2.2.2]⟩
+      ⟨by linarith [hα1], by linarith [hα2, hhi, hbds.2.2.2]⟩
       ⟨by linarith [hbds.2.2.1], by linarith [hbds.2.2.2]⟩
-      (lt_of_le_of_lt hα.2 hhi)
+      (lt_of_le_of_lt hα2 hhi)
   have hcos_α0 : Real.cos s31cMerTubeSeamAlpha = -(31 / 32 : ℝ) := by
     dsimp only [s31cMerTubeSeamAlpha]
     rw [Real.cos_pi_sub, Real.cos_arccos (by norm_num) (by norm_num)]
@@ -1257,76 +1270,76 @@ lemma cdx25p1_exists_lowFoot_margin
   exact (hSub hz).2 hZ
 
 /-- Constructs the thinned wide exit annulus `(d, σ, E)` clearing `Sph_body` and `A'`,
-landing inside `J.D.V.V_inj t` before `torusMap`, and matching the Turn-4 / Ascent parameters. -/
+landing inside `D.V.V_inj t` before `torusMap`, and matching the Turn-4 / Ascent parameters. -/
 lemma cdx25p1_wide_exit_thinned_in_Vinj
-    {hCaseA : ∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false}
-    (J : Cdx25p1JointMeridianReservedBodyData Qv hLift S1 sep G Sel hCaseA)
+    (D : CdxUltra25SelectedWideBodyData Sel)
+    (J : Cdx25p1JointMeridianReservedBodyProps Qv hLift S1 sep G Sel D)
     (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq)
-    (j : Fin (J.D.B.branch x).g)
-    (Sph_body : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ w, (J.D.B.branch w).bodyEnv)
-      (s2bParBranchTorusIdx (Sel.partner x ((J.D.B.branch x).puncEquiv j)).1).1)
+    (j : Fin (D.B.branch x).g)
+    (Sph_body : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ w, (D.B.branch w).bodyEnv)
+      (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1).1)
     (A' : Cdx25B2RegularAnnulus M)
-    (hA'Car : Disjoint (A'.F '' cdx25B_annulus) (cdxUltra25_directChildCarrierObs J.D.B x))
+    (hA'Car : Disjoint (A'.F '' cdx25B_annulus) (cdxUltra25_directChildCarrierObs D.B x))
     {δ_4_max : ℝ} (hδ4max0 : 0 < δ_4_max) :
-    let p : S2BPuncIdx Sel := ⟨x, (J.D.B.branch x).puncEquiv j⟩
+    let p : S2BPuncIdx Sel := ⟨x, (D.B.branch x).puncEquiv j⟩
     let y := (Sel.partner p.1 p.2).1
     let t := s2bParBranchTorusIdx y
-    let μ := J.D.W.old.ε_min_tor t
+    let μ := D.W.old.ε_min_tor t
     let τ_m := sub25ChildAGlue_tauMin Sel y
-    let sgn := (J.D.GN.glued p).sgnV1
-    let F_wide := cdxUltra25_widePlanTEnd J.D.W.old p sgn
+    let sgn := (D.GN.glued p).sgnV1
+    let F_wide := cdxUltra25_widePlanTEnd D.W.old p sgn
     let K_exit_max := (F_wide ∘ cdxUltra25_meridianExitAnnulusModel (1 / 16)) '' cdx25B_annulus
     ∃ (d σ : ℝ) (E : Cdx25B2RegularAnnulus M),
       0 < d ∧ d ≤ 1 / 16 ∧ 0 < σ ∧ σ ≤ 1 ∧
       (9 / 128 : ℝ) * σ ^ 2 * (1 + d) < d ∧
-      (1 + d) * J.D.W.old.ε_t1 p * ((1 / 8 : ℝ) * σ) ≤ min δ_4_max (min (τ_m / 64) (μ / 64)) ∧
+      (1 + d) * D.W.old.ε_t1 p * ((1 / 8 : ℝ) * σ) ≤ min δ_4_max (min (τ_m / 64) (μ / 64)) ∧
       (1 / 8 : ℝ) * σ ≤ min (1 / 32) (τ_m / 64) ∧
       E.F '' cdx25B_annulus ⊆ K_exit_max ∧
       (∀ w ∈ E.F '' cdx25B_annulus, ∃ z' ∈ cdx25B_annulus,
-        cdxUltra25_widePinchedA (J.D.W.old.τ_star p) (J.D.W.old.φ_star p) (J.D.W.old.s_star p)
-          (J.D.W.old.ε_s p) (J.D.W.old.ε_t0 p) (J.D.W.old.ε_t1 p) sgn
-          (cdxUltra25_meridianExitAnnulusModel d z') ∈ J.D.V.V_inj t ∧
+        cdxUltra25_widePinchedA (D.W.old.τ_star p) (D.W.old.φ_star p) (D.W.old.s_star p)
+          (D.W.old.ε_s p) (D.W.old.ε_t0 p) (D.W.old.ε_t1 p) sgn
+          (cdxUltra25_meridianExitAnnulusModel d z') ∈ D.V.V_inj t ∧
         w = (S1.t t.1).torusMap t.2.1
-          (cdxUltra25_widePinchedA (J.D.W.old.τ_star p) (J.D.W.old.φ_star p) (J.D.W.old.s_star p)
-            (J.D.W.old.ε_s p) (J.D.W.old.ε_t0 p) (J.D.W.old.ε_t1 p) sgn
+          (cdxUltra25_widePinchedA (D.W.old.τ_star p) (D.W.old.φ_star p) (D.W.old.s_star p)
+            (D.W.old.ε_s p) (D.W.old.ε_t0 p) (D.W.old.ε_t1 p) sgn
             (cdxUltra25_meridianExitAnnulusModel d z'))) ∧
       (∀ q : attachingRegion,
-        E.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = ((J.D.B.branch x).bB j).map q) ∧
+        E.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = ((D.B.branch x).bB j).map q) ∧
       (∀ q : attachingRegion,
         E.F (handleToEuc4 q.1) =
           F_wide (torusThickMap (rotAngle2D ((1 / 8 : ℝ) * (σ • q.1.2.1) 0) torusAntiE0)
             q.1.1.1 ((1 + d) • rotAngle2D ((1 / 8 : ℝ) * (σ • q.1.2.1) 1) torusAntiE0))) ∧
       Disjoint (E.F '' cdx25B_annulus) (A'.F '' cdx25B_annulus) ∧
-      Disjoint (E.F '' cdx25B_openAnnulus) (cdxUltra25_directChildCarrierObs J.D.B x) ∧
+      Disjoint (E.F '' cdx25B_openAnnulus) (cdxUltra25_directChildCarrierObs D.B x) ∧
       Disjoint (E.F '' cdx25B_annulus)
         (stage3WhitneyObstacle P Qv.Q.S.F' ∪ ⋃ m, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) ∧
       Disjoint (E.F '' cdx25B_annulus) (Set.range Sph_body.D_sph.disc.framing) ∧
       HasControlDiameter r (stage4TwoRoundEta_v4 η_fill) (E.F '' cdx25B_annulus) := by
   intro p y t μ τ_m sgn F_wide K_exit_max
   obtain ⟨d_0, hd0, hd0_le, hOpen0, hExact0, hSph0, hSmall0⟩ :=
-    cdx25B_wide_exit_clear_sphere J.D.B x j Sph_body
-  have hSeam (q : attachingRegion) : F_wide (torusBasisBMap q) = ((J.D.B.branch x).bB j).map q := by
-    rw [(J.D.B.branch x).hbB_eq j q]
-    exact ((J.D.GN.glued p).hbasisB_eq (J.D.B.branch x).hρx0
-      (((J.D.B.branch x).hρx_le j).trans (J.D.GN.hρcap_le_max p)) q).symm
-  have hSeam_in_car : Set.range (F_wide ∘ torusBasisBMap) ⊆ cdxUltra25_directChildCarrierObs J.D.B x := by
+    cdx25B_wide_exit_clear_sphere D.B x j Sph_body
+  have hSeam (q : attachingRegion) : F_wide (torusBasisBMap q) = ((D.B.branch x).bB j).map q := by
+    rw [(D.B.branch x).hbB_eq j q]
+    exact ((D.GN.glued p).hbasisB_eq (D.B.branch x).hρx0
+      (((D.B.branch x).hρx_le j).trans (D.GN.hρcap_le_max p)) q).symm
+  have hSeam_in_car : Set.range (F_wide ∘ torusBasisBMap) ⊆ cdxUltra25_directChildCarrierObs D.B x := by
     rintro _ ⟨q, rfl⟩
     change F_wide (torusBasisBMap q) ∈ _
     rw [hSeam]
-    exact cdx25B_wide_seam_in_body J.D.B x j ⟨q, rfl⟩
+    exact cdx25B_wide_seam_in_body D.B x j ⟨q, rfl⟩
   obtain ⟨d_1, hd1, _, hAvoidA'⟩ := cdxUltra25_wide_framed_exit_shrink_closed F_wide
-    (J.D.W.regular p sgn).1.continuousOn (A'.F '' cdx25B_annulus)
+    (D.W.regular p sgn).1.continuousOn (A'.F '' cdx25B_annulus)
     (cdx25B_regular_annulus_compact A').isClosed (hA'Car.symm.mono_left hSeam_in_car)
-  let PhiW : Euc4 → Euc4 := cdxUltra25_widePinchedA (J.D.W.old.τ_star p) (J.D.W.old.φ_star p)
-    (J.D.W.old.s_star p) (J.D.W.old.ε_s p) (J.D.W.old.ε_t0 p) (J.D.W.old.ε_t1 p) sgn
-  have hBdy_Vinj : Disjoint (Set.range (PhiW ∘ torusBasisBMap)) (J.D.V.V_inj t)ᶜ := by
+  let PhiW : Euc4 → Euc4 := cdxUltra25_widePinchedA (D.W.old.τ_star p) (D.W.old.φ_star p)
+    (D.W.old.s_star p) (D.W.old.ε_s p) (D.W.old.ε_t0 p) (D.W.old.ε_t1 p) sgn
+  have hBdy_Vinj : Disjoint (Set.range (PhiW ∘ torusBasisBMap)) (D.V.V_inj t)ᶜ := by
     rw [Set.disjoint_left]
     rintro _ ⟨q, rfl⟩ hnot
     exact hnot (J.hWideV p sgn ⟨torusBasisBMap q,
       modelPuncturedTorus4D_subset_swarmFullThickTorus4D (s2bCollarOutPt_mem_model true q), rfl⟩)
   obtain ⟨d_2, hd2, _, hAvoidV⟩ := cdxUltra25_wide_framed_exit_shrink_closed PhiW
-    (cdxUltra25_widePinchedA_smooth (J.D.W.old.hp_params p) sgn).continuousOn
-    (J.D.V.V_inj t)ᶜ (J.D.V.hVinj_open t).isClosed_compl hBdy_Vinj
+    (cdxUltra25_widePinchedA_smooth (D.W.old.hp_params p) sgn).continuousOn
+    (D.V.V_inj t)ᶜ (D.V.hVinj_open t).isClosed_compl hBdy_Vinj
   let d : ℝ := min d_0 (min d_1 d_2)
   have hd : 0 < d := lt_min hd0 (lt_min hd1 hd2)
   have hd_le0 : d ≤ d_0 := min_le_left _ _
@@ -1352,26 +1365,26 @@ lemma cdx25p1_wide_exit_thinned_in_Vinj
     apply hAvoidA' v
     change F_wide (cdxUltra25_meridianExitAnnulusModel d z) ∈ _ at hA
     rwa [← hv, ← hu]
-  have hInVinj : ∀ z ∈ cdx25B_annulus, PhiW (cdxUltra25_meridianExitAnnulusModel d z) ∈ J.D.V.V_inj t := by
+  have hInVinj : ∀ z ∈ cdx25B_annulus, PhiW (cdxUltra25_meridianExitAnnulusModel d z) ∈ D.V.V_inj t := by
     intro z hz
     by_contra hnot
     obtain ⟨u, _, hu⟩ := cdx25B_exit_annulus_param hd hd_le z hz
     obtain ⟨v, _, hv⟩ := cdxUltra25_direct_exit_rescale hd2 hd hd_le2 u
     apply hAvoidV v
-    change PhiW (cdxUltra25_wideExitRawFramed d_2 v) ∉ J.D.V.V_inj t
+    change PhiW (cdxUltra25_wideExitRawFramed d_2 v) ∉ D.V.V_inj t
     rwa [← hv, ← hu]
   -- Pick `σ ∈ (0, 1]` satisfying all cosine/band/Turn4 constraints:
-  have hμ0 : 0 < μ := J.D.W.old.hεmin_pos t
+  have hμ0 : 0 < μ := D.W.old.hεmin_pos t
   have hτm0 : 0 < τ_m := (sub25ChildAGlue_tauMin_bounds Sel y).1
-  have hεt1_pos : 0 < J.D.W.old.ε_t1 p := (J.D.W.old.hp_params p).hεt1_pos
+  have hεt1_pos : 0 < D.W.old.ε_t1 p := (D.W.old.hp_params p).hεt1_pos
   let B_4 : ℝ := min δ_4_max (min (τ_m / 64) (μ / 64))
   have hB40 : 0 < B_4 := lt_min hδ4max0 (lt_min (by positivity) (by positivity))
-  let σ : ℝ := min 1 (min (d / 2) (min (8 * B_4 / ((1 + d) * J.D.W.old.ε_t1 p)) (8 * min (1 / 32) (τ_m / 64))))
+  let σ : ℝ := min 1 (min (d / 2) (min (8 * B_4 / ((1 + d) * D.W.old.ε_t1 p)) (8 * min (1 / 32) (τ_m / 64))))
   have hσ0 : 0 < σ := lt_min zero_lt_one (lt_min (half_pos hd)
     (lt_min (div_pos (by positivity) (by positivity)) (mul_pos (by norm_num) (lt_min (by norm_num) (by positivity)))))
   have hσ1 : σ ≤ 1 := min_le_left _ _
   have hσ_d : σ ≤ d / 2 := (min_le_right _ _).trans (min_le_left _ _)
-  have hσ_B4 : σ ≤ 8 * B_4 / ((1 + d) * J.D.W.old.ε_t1 p) :=
+  have hσ_B4 : σ ≤ 8 * B_4 / ((1 + d) * D.W.old.ε_t1 p) :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hσ_ψ : σ ≤ 8 * min (1 / 32) (τ_m / 64) :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
@@ -1379,11 +1392,11 @@ lemma cdx25p1_wide_exit_thinned_in_Vinj
     have hsq : σ ^ 2 ≤ d ^ 2 / 4 := by nlinarith [hσ0, hσ_d]
     have h1d : 1 + d ≤ 17 / 16 := by linarith
     nlinarith [hd, hd_le, hsq, h1d]
-  have hσ_δ4 : (1 + d) * J.D.W.old.ε_t1 p * ((1 / 8 : ℝ) * σ) ≤ B_4 := by
-    have h1 := (le_div_iff₀ (show (0 : ℝ) < (1 + d) * J.D.W.old.ε_t1 p by positivity)).mp hσ_B4
+  have hσ_δ4 : (1 + d) * D.W.old.ε_t1 p * ((1 / 8 : ℝ) * σ) ≤ B_4 := by
+    have h1 := (le_div_iff₀ (show (0 : ℝ) < (1 + d) * D.W.old.ε_t1 p by positivity)).mp hσ_B4
     linarith
   obtain ⟨hU, hSub, hcd, hbij, hinj, hOut, hIn, _, _, _, _⟩ :=
-    cdxUltra25_actual_wide_meridianExitAnnulus J.D.GN J.D.B x j hd hd_le
+    cdxUltra25_actual_wide_meridianExitAnnulus D.GN D.B x j hd hd_le
   let E_raw : Cdx25B2RegularAnnulus M := {
     U := cdxUltra25_meridianExitAnnulusDom
     F := F_wide ∘ cdxUltra25_meridianExitAnnulusModel d
@@ -1410,38 +1423,38 @@ lemma cdx25p1_wide_exit_thinned_in_Vinj
   exact ⟨z', hz', hInVinj z' hz', rfl⟩
 
 /-- **Pointwise Core-Entry Cap on the Jointly-Reserved Wide Body (`cdx25p1_pointwise_wideCoreEntry_of_jointBody`)**:
-On the SINGLE jointly-reserved selected wide Case-A body `J.D` from `Cdx25P1_57`, constructs the
+On the SINGLE jointly-reserved selected wide Case-A body `D` from `Cdx25P1_57`, constructs the
 8-piece smooth regular annulus chain `(A_flip, C_2A, C_2BC, Turn1, GlideMid, Turn4, Ascent, E)`
 for every `(x, j)` and feeds `Cdx25B_91.cdx25B_wide_coreEntry_of_regular_exit` to produce
-`CdxUltra25WideCoreEntryCap J.D.B x ((J.D.B.branch x).bB j)`. -/
+`CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bB j)`. -/
 theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     (hFull : SwarmP1AStage3ExtraFull (stage4TwoRoundEta_v4 η_fill) P Qv hLift)
     (probe : Sub24ForeignBaseProbe Qv hLift)
     {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ}
     (hClear : V0Stage1ClearV3_ClosedLoc ε
       (outCaps.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv) S1)
-    {hCaseA : ∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false}
-    (J : Cdx25p1JointMeridianReservedBodyData Qv hLift S1 sep G Sel hCaseA)
+    (D : CdxUltra25SelectedWideBodyData Sel)
+    (J : Cdx25p1JointMeridianReservedBodyProps Qv hLift S1 sep G Sel D)
     (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq)
-    (j : Fin (J.D.B.branch x).g) :
-    CdxUltra25WideCoreEntryCap J.D.B x ((J.D.B.branch x).bB j) := by
-  let p : S2BPuncIdx Sel := ⟨x, (J.D.B.branch x).puncEquiv j⟩
+    (j : Fin (D.B.branch x).g) :
+    CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bB j) := by
+  let p : S2BPuncIdx Sel := ⟨x, (D.B.branch x).puncEquiv j⟩
   let y := (Sel.partner p.1 p.2).1
   let t := s2bParBranchTorusIdx y
-  let μ : ℝ := J.D.W.old.ε_min_tor t
+  let μ : ℝ := D.W.old.ε_min_tor t
   let τ_m : ℝ := sub25ChildAGlue_tauMin Sel y
-  let τ_star : ℝ := J.D.W.old.τ_star p
-  let φ_star : ℝ := J.D.W.old.φ_star p
-  let s_star : ℝ := J.D.W.old.s_star p
-  let ε_s : ℝ := J.D.W.old.ε_s p
-  let ε_t0 : ℝ := J.D.W.old.ε_t0 p
-  let ε_t1 : ℝ := J.D.W.old.ε_t1 p
-  let sgn : Bool := (J.D.GN.glued p).sgnV1
+  let τ_star : ℝ := D.W.old.τ_star p
+  let φ_star : ℝ := D.W.old.φ_star p
+  let s_star : ℝ := D.W.old.s_star p
+  let ε_s : ℝ := D.W.old.ε_s p
+  let ε_t0 : ℝ := D.W.old.ε_t0 p
+  let ε_t1 : ℝ := D.W.old.ε_t1 p
+  let sgn : Bool := (D.GN.glued p).sgnV1
   let s_α : ℝ := if sgn then 1 else -1
   have hs_α : s_α = 1 ∨ s_α = -1 := by cases sgn <;> simp [s_α]
-  have hp : S2BShellParams τ_star φ_star s_star ε_s ε_t0 ε_t1 := J.D.W.old.hp_params p
-  have hμ0 : 0 < μ := J.D.W.old.hεmin_pos t
-  have hμ_le : μ ≤ ε_s - ε_t0 := J.D.W.old.hεmin_le p
+  have hp : S2BShellParams τ_star φ_star s_star ε_s ε_t0 ε_t1 := D.W.old.hp_params p
+  have hμ0 : 0 < μ := D.W.old.hεmin_pos t
+  have hμ_le : μ ≤ ε_s - ε_t0 := D.W.old.hεmin_le p
   have hτm_bd : 0 < τ_m ∧ τ_m ≤ 1 / 64 := sub25ChildAGlue_tauMin_bounds Sel y
   have hτm0 : 0 < τ_m := hτm_bd.1
   have hεt1_pos : 0 < ε_t1 := hp.hεt1_pos
@@ -1452,21 +1465,21 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hbds := cdx25p1_seamAngle_bounds
   let F_base : Euc4 → M := (S1.B.base t.1).F (S1.ρ t.1)
   let F_tor : Euc4 → M := (S1.t t.1).torusMap t.2.1
-  let F_wide : Euc4 → M := cdxUltra25_widePlanTEnd J.D.W.old p sgn
+  let F_wide : Euc4 → M := cdxUltra25_widePlanTEnd D.W.old p sgn
   let z_s : BoundaryS1 := ((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)
   let a : Euc 2 := (S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • z_s.1
   let p_0 : Euc 2 := WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0]
   -- Step 1: Compact pre-reserved meridian corridors `K_rest` and max wide-exit `K_exit_max`:
   let K_rise : Set M := F_tor '' cdx25p1_meridianBox4D (1 / 4) (5 / 2) (1 / 8) 1 (1 + μ / 4)
   let K_shelf : Set M := F_tor '' cdx25p1_meridianBox4D (τ_m / 2) (1 / 4) (1 / 8) (1 + μ / 8) (1 + μ / 4)
-  let K_des : Set M := cdxUltra25_selectedDescentReserve J.D.W p τ_m
+  let K_des : Set M := cdxUltra25_selectedDescentReserve D.W p τ_m
   let K_rest : Set M := K_rise ∪ K_shelf ∪ K_des
   have hKrest_cl : IsClosed K_rest := ((J.hKrise_cpt p).isClosed.union (J.hKshelf_cpt p).isClosed).union (J.hKdes_cpt p).isClosed
   have hKrest_fixed : Disjoint K_rest (cdxUltra25_fixedShellObs sep t.1 t.2.1) :=
     ((J.hKrise_fixed p).union_left (J.hKshelf_fixed p)).union_left (J.hKdes_fixed p)
   have hKrest_rd := cdx25p1_disj_retBase_and_dualCore_of_fixedShellObs hKrest_fixed
   let K_exit_max : Set M := (F_wide ∘ cdxUltra25_meridianExitAnnulusModel (1 / 16)) '' cdx25B_annulus
-  have hKexit_props := cdxUltra25_actual_wide_meridianExitAnnulus J.D.GN J.D.B x j (by norm_num) le_rfl
+  have hKexit_props := cdxUltra25_actual_wide_meridianExitAnnulus D.GN D.B x j (by norm_num) le_rfl
   have hKexit_cl : IsClosed K_exit_max :=
     (cdx25B_annulus_compact.image_of_continuousOn (hKexit_props.2.2.1.continuousOn.mono hKexit_props.2.1)).isClosed
   have hKexit_ret : Disjoint K_exit_max (S1.B.swarmRetainedBase S1.ρ t.1) :=
@@ -1482,7 +1495,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     hdbox, hdbox_rh, hdbox_ε, hBox_Unat, hBox_Room, hBox_disj,
     hsrc0, hsrc_box, hδout, hRout1, hRout_box, hRout_ε, hFace_ball,
     hA'in, hA'out, hA'open, hA'closed, hA'Room, hA'Car, hA'Exact, hA'SphOpen, hA'Krest, hSphKrest⟩ :=
-    cdx25p1_wide_budgeted_base_avoid_extra J.D.B hFull probe hClear.1 x j
+    cdx25p1_wide_budgeted_base_avoid_extra D.B hFull probe hClear.1 x j
       hKrest_cl hKrest_rd.2 hKrest_rd.1 hKexit_cl hKexit_ret
   -- Step 3: Turn 4 parameters `(α_2, δ_4_max)` and thinned wide exit `(d, σ, E)`:
   let r_shelf : ℝ := 1 + (3 / 16 : ℝ) * μ
@@ -1504,13 +1517,13 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
       (by linarith [(abs_le.mp hφ_tight).1, (abs_le.mp hφ_tight).2])
   -- Step 4: Low-foot margin `e_tor`, seam-disc `V_inj` margin `r_vinj`, and linear seam budget `(ell, e_cap)`:
   obtain ⟨e_tor, hetor0, hFlow_Vinj, hFlow_disj⟩ :=
-    cdx25p1_exists_lowFoot_margin J.D.B hFull probe hClear.1 x t Sph_body A' hA'Car
-  have hSeamV_open : IsOpen ((s31cMerTubeChart4D false) ⁻¹' J.D.V.V_inj t) :=
-    (J.D.V.hVinj_open t).preimage (s31cMerTubeChart4D_contDiff false).continuous
-  have hSeamV_disc : euc2ProdToEuc4 '' ({p_0} ×ˢ ClosedD2) ⊆ (s31cMerTubeChart4D false) ⁻¹' J.D.V.V_inj t := by
+    cdx25p1_exists_lowFoot_margin D.B hFull probe hClear.1 x t Sph_body A' hA'Car
+  have hSeamV_open : IsOpen ((s31cMerTubeChart4D false) ⁻¹' D.V.V_inj t) :=
+    (D.V.hVinj_open t).preimage (s31cMerTubeChart4D_contDiff false).continuous
+  have hSeamV_disc : euc2ProdToEuc4 '' ({p_0} ×ˢ ClosedD2) ⊆ (s31cMerTubeChart4D false) ⁻¹' D.V.V_inj t := by
     rintro _ ⟨⟨u, v⟩, ⟨hu, hv⟩, rfl⟩
     have hu' : u = p_0 := hu; subst hu'
-    apply J.D.V.hMod_Vinj t
+    apply D.V.hMod_Vinj t
     rw [s31cMerTubeChart4D_apply]
     refine ⟨s31cMerTubeSeamPt false, ⟨v, hv⟩, ?_, ?_⟩
     · simp [s31cMerTubeSeamPt, s31cMerTubeTorusPt, rotAngle2D_zero, s31cMerTubeSeamAlpha_dist_sq]
@@ -1550,7 +1563,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   -- Step 4b: Thinned wide exit `(d, σ, E)` with `δ_4 ≤ min δ_4_max (e / 16)`:
   obtain ⟨d, σ, E, hd, hd_le, hσ0, hσ1, hσ_cos, hσ_δ4_min, hσ_ψ_min,
     hE_sub_max, hE_Vinj, hE_out, hE_in, hE_disj_A', hE_open_car, hE_exact, hE_sph, hE_small⟩ :=
-    cdx25p1_wide_exit_thinned_in_Vinj J x j Sph_body A' hA'Car (δ_4_max := min δ_4_max (e / 16))
+    cdx25p1_wide_exit_thinned_in_Vinj D J x j Sph_body A' hA'Car (δ_4_max := min δ_4_max (e / 16))
       (lt_min hδ4max0 (show (0 : ℝ) < e / 16 by positivity))
   let δ_4 : ℝ := (1 + d) * ε_t1 * ((1 / 8 : ℝ) * σ)
   let δ_ψ : ℝ := (1 / 8 : ℝ) * σ
@@ -1648,11 +1661,11 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     cdx25p1_torusAscent_model hp hμ0 hμ_le hd hd_le hσ0 hσ1 hσ_cos (by positivity : (0 : ℝ) < τ_m / 64)
       hδ4_τm hδψ_τm (by linarith [hτ_tight, hτm_bd.2]) (by linarith [hφ_tight, hτm_bd.2]) sgn
   -- Local helper: points in the seam zone (`α_0 ≤ α ≤ α_0 + 5*ell*e/4`, `|ψ| ≤ δ_tor`, `1 < r ≤ 1 + 3*e/2`)
-  -- lie in BOTH `J.D.V.V_inj t` AND map under `F_tor` into `F_base '' childBAnnProdBox a d_box (1 + d_box)`!
+  -- lie in BOTH `D.V.V_inj t` AND map under `F_tor` into `F_base '' childBAnnProdBox a d_box (1 + d_box)`!
   have hSeamZone_props : ∀ (α ψ r_v : ℝ) (u : Euc 2), ‖u‖ = 1 →
       s31cMerTubeSeamAlpha ≤ α → α ≤ s31cMerTubeSeamAlpha + ell * e + δ_tor →
       |ψ| ≤ δ_tor → 1 < r_v → r_v ≤ r_end →
-      s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], r_v • u)) ∈ J.D.V.V_inj t ∧
+      s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], r_v • u)) ∈ D.V.V_inj t ∧
       F_tor (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], r_v • u))) ∈
         F_base '' childBAnnProdBox a d_box (1 + d_box) := by
     intro α ψ r_v u hu hαlo hαhi hψle hrlo hrhi
@@ -1672,7 +1685,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
       rw [Metric.mem_closedBall, dist_eq_norm]; nlinarith [hq_norm, hell8, he_vinj, he0]
     have hv_vinj : v ∈ Metric.closedBall (0 : Euc 2) (1 + r_vinj) := by
       rw [mem_closedBall_zero_iff, hv_norm]; dsimp only [r_end] at hrhi; linarith [he_vinj]
-    have hInVinj : s31cMerTubeChart4D false (euc2ProdToEuc4 (q, v)) ∈ J.D.V.V_inj t :=
+    have hInVinj : s31cMerTubeChart4D false (euc2ProdToEuc4 (q, v)) ∈ D.V.V_inj t :=
       hSeamV_box ⟨(q, v), ⟨hq_vinj, hv_vinj⟩, rfl⟩
     have hq_δ0 : q ∈ Metric.closedBall p_0 δ_0 := by
       rw [Metric.mem_closedBall, dist_eq_norm]; nlinarith [hq_norm, hell8, he_δ0, he0]
@@ -1700,13 +1713,13 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     exact ⟨T (euc2ProdToEuc4 (q, v)),
       ⟨(euc4FstCLM (T (euc2ProdToEuc4 (q, v))), euc4SndCLM (T (euc2ProdToEuc4 (q, v)))),
         ⟨hTfst, hTsnd⟩, euc2ProdToEuc4_euc4ToEuc2Prod _⟩, rfl⟩
-  -- Verify `Φ_t1, Φ_gm, Φ_t4, Φ_as` land inside `J.D.V.V_inj t` and lift them to `Cdx25B2RegularAnnulus M`:
-  have hΦt1_Vinj : Φ_t1 '' cdx25B_annulus ⊆ J.D.V.V_inj t := by
+  -- Verify `Φ_t1, Φ_gm, Φ_t4, Φ_as` land inside `D.V.V_inj t` and lift them to `Cdx25B2RegularAnnulus M`:
+  have hΦt1_Vinj : Φ_t1 '' cdx25B_annulus ⊆ D.V.V_inj t := by
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨α, ψ, r_v, u, hu, hEq, hα1, hα2, hψ, hr1, hr2, _, _⟩ := hΦt1_bds z hz
     rw [hEq]
     exact (hSeamZone_props α ψ r_v u hu (hα1_gt_α0.le.trans hα1) hα2 hψ (by linarith [hrbot_lo', hδtor_e16]) hr2).1
-  have hΦgm_Vinj : Φ_gm '' cdx25B_annulus ⊆ J.D.V.V_inj t := by
+  have hΦgm_Vinj : Φ_gm '' cdx25B_annulus ⊆ D.V.V_inj t := by
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨α, ψ, r_v, u, hu, hEq, hαlo, hαhi, _, _, hψ_all, hr_lo, hr_hi, hHi_rise, hLo_rise⟩ := hΦgm_bds z hz
     rw [hEq]
@@ -1717,66 +1730,62 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     · by_cases h2 : (5 / 2 : ℝ) ≤ α
       · have hhr := hHi_rise h2
         apply hFlow_Vinj
-        refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨h2, le_of_not_ge h1⟩, abs_le.mp (hhr.1.trans (hδtor_32.trans (by norm_num)))⟩,
-          ⟨by linarith [hrbot_lo', hmax_dr], by linarith [hhr.2, hrbot_hi', hδtor_e16, he_tor]⟩⟩,
-          mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-        rw [s31cMerTubeChart4D_apply]; rfl
+        exact cdx25p1_merTube_mem_meridianBox4D h2 (le_of_not_ge h1) (hhr.1.trans (hδtor_32.trans (by norm_num)))
+          (by linarith [hrbot_lo', hmax_dr]) (by linarith [hrbot_lo', hmax_dr])
+          (by linarith [hhr.2, hrbot_hi', hδtor_e16, he_tor]) hu
       · by_cases h3 : (1 / 4 : ℝ) ≤ α
         · apply J.hKrise_sub_Vinj p
-          refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨h3, le_of_not_ge h2⟩,
-            abs_le.mp (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))⟩,
-            ⟨by linarith [hrbot_lo', hmax_dr], by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]⟩⟩,
-            mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-          rw [s31cMerTubeChart4D_apply]; rfl
+          exact cdx25p1_merTube_mem_meridianBox4D h3 (le_of_not_ge h2)
+            (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))
+            (by linarith [hrbot_lo', hmax_dr]) (by linarith [hrbot_lo', hmax_dr])
+            (by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]) hu
         · have hlr := hLo_rise (le_of_not_ge h3)
           apply J.hKshelf_sub_Vinj p
-          refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨hα2_gt_half.le.trans hαlo, le_of_not_ge h3⟩,
-            abs_le.mp (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))⟩,
-            ⟨by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ],
-             by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]⟩⟩,
-            mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-          rw [s31cMerTubeChart4D_apply]; rfl
-  have hΦt4_Vinj : Φ_t4 '' cdx25B_annulus ⊆ J.D.V.V_inj t := by
+          exact cdx25p1_merTube_mem_meridianBox4D (hα2_gt_half.le.trans hαlo) (le_of_not_ge h3)
+            (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))
+            (by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ])
+            (by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ])
+            (by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]) hu
+  have hΦt4_Vinj : Φ_t4 '' cdx25B_annulus ⊆ D.V.V_inj t := by
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨α, ψ, r_v, u, hu, hEq, hαlo, hαhi, hψ, hrlo, hrhi, _, _⟩ := hΦt4_bds z hz
     rw [hEq]
     apply J.hKshelf_sub_Vinj p
     have hψ_abs : |ψ| ≤ 1 / 8 := by
       have := abs_add_le (ψ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith [hψ, hδψ_32, hφ_tight]
-    refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨by linarith [hαlo, hδ4_τm, hτ_lower], hαhi.trans hα2_lt_q.le⟩,
-      abs_le.mp hψ_abs⟩, ⟨by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ], hrhi⟩⟩,
-      mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-    rw [s31cMerTubeChart4D_apply]; rfl
-  have hΦas_Vinj : Φ_as '' cdx25B_annulus ⊆ J.D.V.V_inj t := by
+    exact cdx25p1_merTube_mem_meridianBox4D (by linarith [hαlo, hδ4_τm, hτ_lower]) (hαhi.trans hα2_lt_q.le)
+      hψ_abs (by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ])
+      (by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ]) hrhi hu
+  have hΦas_Vinj : Φ_as '' cdx25B_annulus ⊆ D.V.V_inj t := by
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨z_pre, hzpre, hEq, _, _, _⟩ := hΦas_bds z hz
     rw [hEq]
     exact J.hKdes_sub_Vinj p ⟨z_pre, hzpre, rfl⟩
-  have hFtor_cd : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ F_tor (J.D.V.V_inj t) :=
-    ((S1.t t.1).htor_cd t.2.1).mono (J.D.V.hVinj_dom t)
-  have hFtor_bij : ∀ z ∈ J.D.V.V_inj t, Function.Bijective (fderiv ℝ (chartAt Euc4 (F_tor z) ∘ F_tor) z) :=
-    fun z hz => (S1.t t.1).htor_bij t.2.1 z (J.D.V.hVinj_dom t hz)
-  let Turn1 := cdx25p1_lift_torus_annulus (J.D.V.hVinj_open t) hFtor_cd hFtor_bij (J.D.V.hVinj_inj t)
+  have hFtor_cd : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ F_tor (D.V.V_inj t) :=
+    ((S1.t t.1).htor_cd t.2.1).mono (D.V.hVinj_dom t)
+  have hFtor_bij : ∀ z ∈ D.V.V_inj t, Function.Bijective (fderiv ℝ (chartAt Euc4 (F_tor z) ∘ F_tor) z) :=
+    fun z hz => (S1.t t.1).htor_bij t.2.1 z (D.V.hVinj_dom t hz)
+  let Turn1 := cdx25p1_lift_torus_annulus (D.V.hVinj_open t) hFtor_cd hFtor_bij (D.V.hVinj_inj t)
     hUt1_open hUt1_sub hΦt1_cd hΦt1_bij hΦt1_inj hΦt1_Vinj
-  let GlideMid := cdx25p1_lift_torus_annulus (J.D.V.hVinj_open t) hFtor_cd hFtor_bij (J.D.V.hVinj_inj t)
+  let GlideMid := cdx25p1_lift_torus_annulus (D.V.hVinj_open t) hFtor_cd hFtor_bij (D.V.hVinj_inj t)
     hUgm_open hUgm_sub hΦgm_cd hΦgm_bij hΦgm_inj hΦgm_Vinj
-  let Turn4 := cdx25p1_lift_torus_annulus (J.D.V.hVinj_open t) hFtor_cd hFtor_bij (J.D.V.hVinj_inj t)
+  let Turn4 := cdx25p1_lift_torus_annulus (D.V.hVinj_open t) hFtor_cd hFtor_bij (D.V.hVinj_inj t)
     hUt4_open hUt4_sub hΦt4_cd hΦt4_bij hΦt4_inj hΦt4_Vinj
-  let Ascent := cdx25p1_lift_torus_annulus (J.D.V.hVinj_open t) hFtor_cd hFtor_bij (J.D.V.hVinj_inj t)
+  let Ascent := cdx25p1_lift_torus_annulus (D.V.hVinj_open t) hFtor_cd hFtor_bij (D.V.hVinj_inj t)
     hUas_open hUas_sub hΦas_cd hΦas_bij hΦas_inj hΦas_Vinj
   -- Step 6: Common control room `Room_all` and shared closed obstacle `Z_obs`:
-  let Room_all : Set M := (Room_0 ∪ (Qv.Q.cornerChart t.1).chart.imgBall) ∪ J.D.V.U_tor t
+  let Room_all : Set M := (Room_0 ∪ (Qv.Q.cornerChart t.1).chart.imgBall) ∪ D.V.U_tor t
   have hRoom_all_open : IsOpen Room_all :=
-    (hRoom0.union (Qv.Q.cornerChart t.1).chart.isOpen_imgBall).union (J.D.V.hUtor_open t)
+    (hRoom0.union (Qv.Q.cornerChart t.1).chart.isOpen_imgBall).union (D.V.hUtor_open t)
   have hRoom_all_small : HasControlDiameter r (cdx25B_directIncomingRadius η_fill) Room_all := by
-    have hMeet_tor : ((Room_0 ∪ (Qv.Q.cornerChart t.1).chart.imgBall) ∩ J.D.V.U_tor t).Nonempty := by
+    have hMeet_tor : ((Room_0 ∪ (Qv.Q.cornerChart t.1).chart.imgBall) ∩ D.V.U_tor t).Nonempty := by
       let q0 := torusBasisAMap extra05E_baseAttPt
       have hq0_mod : q0 ∈ modelPuncturedTorus4D := extra05E_torusBasisAMap_baseAtt_mem
-      refine ⟨F_tor q0, Or.inl (hRoom0_sub ?_), J.D.V.hUtor_sub t ⟨q0, hq0_mod, rfl⟩⟩
+      refine ⟨F_tor q0, Or.inl (hRoom0_sub ?_), D.V.hUtor_sub t ⟨q0, hq0_mod, rfl⟩⟩
       rw [S1.stage1_thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨t.2.1, ⟨q0, hq0_mod, rfl⟩⟩)
     exact cdx25p1_controlDiam_three_rooms η_fill hRoom0_small (s31c_sub25_cball_props Qv sep t.1).1
-      (J.D.V.hUtor_small t) hRoom0_meet hMeet_tor
-  let Z_car : Set M := cdxUltra25_directChildCarrierObs J.D.B x
+      (D.V.hUtor_small t) hRoom0_meet hMeet_tor
+  let Z_car : Set M := cdxUltra25_directChildCarrierObs D.B x
   let Z_exact : Set M := stage3WhitneyObstacle P Qv.Q.S.F' ∪
     ⋃ m, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)
   let Z_obs : Set M := Z_car ∪ Z_exact
@@ -1789,7 +1798,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     exact (SwarmV5.swarm_torus_exactNeckAndSlab_union_closed_and_clear Qv hLift).1.union
       (((extra05E_sep_MB1_lf sep).subset fun m => (sep.M_B1 m).disc.range_core_subset).isClosed_iUnion
         fun m => (isCompact_range (sep.M_B1 m).disc.core.continuous).isClosed)
-  have hZobs_cl : IsClosed Z_obs := (cdxUltra25_directChildCarrierObs_isClosed J.D.B x).union hZexact_cl
+  have hZobs_cl : IsClosed Z_obs := (cdxUltra25_directChildCarrierObs_isClosed D.B x).union hZexact_cl
   have hZsph_cl : IsClosed Z_sph_cl := (isCompact_range Sph_body.D_sph.disc.framing.continuous).isClosed
   -- Room containment for all 7 incoming pieces:
   have hAf_room : A_flip.F '' cdx25B_annulus ⊆ Room_all :=
@@ -1799,15 +1808,15 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hC2BC_room : C_2BC.F '' cdx25B_annulus ⊆ Room_all :=
     (hC2BC_box.trans hBox_Room).trans (subset_union_left.trans subset_union_left)
   have hT1_room : Turn1.F '' cdx25B_annulus ⊆ Room_all := by
-    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (J.D.V.hVinj_Utor t ⟨Φ_t1 z, hΦt1_Vinj ⟨z, hz, rfl⟩, rfl⟩)
+    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (D.V.hVinj_Utor t ⟨Φ_t1 z, hΦt1_Vinj ⟨z, hz, rfl⟩, rfl⟩)
   have hGM_room : GlideMid.F '' cdx25B_annulus ⊆ Room_all := by
-    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (J.D.V.hVinj_Utor t ⟨Φ_gm z, hΦgm_Vinj ⟨z, hz, rfl⟩, rfl⟩)
+    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (D.V.hVinj_Utor t ⟨Φ_gm z, hΦgm_Vinj ⟨z, hz, rfl⟩, rfl⟩)
   have hT4_room : Turn4.F '' cdx25B_annulus ⊆ Room_all := by
-    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (J.D.V.hVinj_Utor t ⟨Φ_t4 z, hΦt4_Vinj ⟨z, hz, rfl⟩, rfl⟩)
+    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (D.V.hVinj_Utor t ⟨Φ_t4 z, hΦt4_Vinj ⟨z, hz, rfl⟩, rfl⟩)
   have hAs_room : Ascent.F '' cdx25B_annulus ⊆ Room_all := by
-    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (J.D.V.hVinj_Utor t ⟨Φ_as z, hΦas_Vinj ⟨z, hz, rfl⟩, rfl⟩)
+    rintro _ ⟨z, hz, rfl⟩; exact Or.inr (D.V.hVinj_Utor t ⟨Φ_as z, hΦas_Vinj ⟨z, hz, rfl⟩, rfl⟩)
   -- Obstacle & sphere clearances for all 7 incoming pieces:
-  have hBox_seamObs : Disjoint (F_base '' childBAnnProdBox a d_box (1 + d_box)) (cdx25B2_seamFixedObs J.D.B t.1 Sph_body) :=
+  have hBox_seamObs : Disjoint (F_base '' childBAnnProdBox a d_box (1 + d_box)) (cdx25B2_seamFixedObs D.B t.1 Sph_body) :=
     hBox_disj.mono_right (subset_union_left.trans (subset_union_left.trans (subset_union_left.trans subset_union_left)))
   have hBox_Krest : Disjoint (F_base '' childBAnnProdBox a d_box (1 + d_box)) K_rest :=
     hBox_disj.mono_right (subset_union_right.trans (subset_union_left.trans (subset_union_left.trans subset_union_left)))
@@ -1822,10 +1831,10 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hAf_obs : Disjoint (A_flip.F '' cdx25B_annulus) Z_obs :=
     hAflip_ann.symm ▸ Disjoint.union_right hA'Car hA'Exact
   have hAf_sphOpen : Disjoint (A_flip.F '' cdx25B_annulus) Z_sph_open := hAflip_ann.symm ▸ hA'SphOpen
-  have hC2A_all := cdx25p1_carrier_and_exact_of_seamBox J.D.B x t.1 t.2.1 Sph_body
+  have hC2A_all := cdx25p1_carrier_and_exact_of_seamBox D.B x t.1 t.2.1 Sph_body
     (hBox_seamObs.mono_left hC2A_box) (hBox_Ksib.mono_left hC2A_box)
     (h2ABC_ret.mono_left subset_union_left) (h2ABC_tor.mono_left subset_union_left)
-  have hC2BC_all := cdx25p1_carrier_and_exact_of_seamBox J.D.B x t.1 t.2.1 Sph_body
+  have hC2BC_all := cdx25p1_carrier_and_exact_of_seamBox D.B x t.1 t.2.1 Sph_body
     (hBox_seamObs.mono_left hC2BC_box) (hBox_Ksib.mono_left hC2BC_box)
     (h2ABC_ret.mono_left subset_union_right) (h2ABC_tor.mono_left subset_union_right)
   have hT1_box : Turn1.F '' cdx25B_annulus ⊆ F_base '' childBAnnProdBox a d_box (1 + d_box) := by
@@ -1842,13 +1851,13 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
       (by rw [hvn]; exact hr2)).2.2.2 hR
   have hT1_tor : Disjoint (Turn1.F '' cdx25B_annulus) (F_tor '' modelPuncturedTorus4D) := by
     rw [Set.disjoint_left]; rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, hEq⟩
-    have h1 := J.D.V.hVinj_inj t (hΦt1_Vinj ⟨z, hz, rfl⟩) (J.D.V.hMod_Vinj t hw) hEq.symm
+    have h1 := D.V.hVinj_inj t (hΦt1_Vinj ⟨z, hz, rfl⟩) (D.V.hMod_Vinj t hw) hEq.symm
     obtain ⟨α, ψ, r_v, u, hu, hΦeq, _, _, _, hr1, _, _, _⟩ := hΦt1_bds z hz
     rw [hΦeq] at h1; rw [← h1] at hw
     have hvn : ‖r_v • u‖ = r_v := by rw [norm_smul, Real.norm_of_nonneg (by linarith [hrbot_lo', hδtor_e16]), hu, mul_one]
     exact cdx25p1_merTube_not_mem_modelPuncturedTorus_of_norm_gt_one false α ψ (r_v • u)
       (by rw [hvn]; linarith [hrbot_lo', hδtor_e16]) hw
-  have hT1_all := cdx25p1_carrier_and_exact_of_seamBox J.D.B x t.1 t.2.1 Sph_body
+  have hT1_all := cdx25p1_carrier_and_exact_of_seamBox D.B x t.1 t.2.1 Sph_body
     (hBox_seamObs.mono_left hT1_box) (hBox_Ksib.mono_left hT1_box) hT1_ret hT1_tor
   have hT4_sub_Kshelf : Turn4.F '' cdx25B_annulus ⊆ K_shelf := by
     rintro _ ⟨z, hz, rfl⟩
@@ -1856,11 +1865,10 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     change F_tor (Φ_t4 z) ∈ _; rw [hEq]
     have hψ_abs : |ψ| ≤ 1 / 8 := by
       have := abs_add_le (ψ - φ_star) φ_star; rw [sub_add_cancel] at this; linarith [hψ, hδψ_32, hφ_tight]
-    refine ⟨_, ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨by linarith [hαlo, hδ4_τm, hτ_lower], hαhi.trans hα2_lt_q.le⟩,
-      abs_le.mp hψ_abs⟩, ⟨by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ], hrhi⟩⟩,
-      mem_sphere_zero_iff_norm.mpr hu⟩, rfl⟩, ?_⟩
-    rw [s31cMerTubeChart4D_apply]; rfl
-  have hT4_obs_pair := cdx25p1_carrier_and_exact_of_fixedShellObs J.D.B x t.1 t.2.1
+    exact ⟨_, cdx25p1_merTube_mem_meridianBox4D (by linarith [hαlo, hδ4_τm, hτ_lower]) (hαhi.trans hα2_lt_q.le)
+      hψ_abs (by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ])
+      (by dsimp only [r_shelf] at hrlo; linarith [hrlo, hδ4_μ]) hrhi hu, rfl⟩
+  have hT4_obs_pair := cdx25p1_carrier_and_exact_of_fixedShellObs D.B x t.1 t.2.1
     ((J.hKshelf_body p).mono_left hT4_sub_Kshelf)
     ((J.hKshelf_stage1 p).mono_left hT4_sub_Kshelf)
     ((J.hKshelf_fixed p).mono_left hT4_sub_Kshelf)
@@ -1870,12 +1878,12 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨z_pre, hzpre, hEq, _, _, _⟩ := hΦas_bds z hz
     exact ⟨_, ⟨z_pre, hzpre, rfl⟩, congrArg F_tor hEq.symm⟩
-  have hAs_body : Disjoint (Ascent.F '' cdx25B_annulus) (⋃ w, (J.D.B.branch w).bodyEnv) := by
+  have hAs_body : Disjoint (Ascent.F '' cdx25B_annulus) (⋃ w, (D.B.branch w).bodyEnv) := by
     rw [Set.disjoint_left]; rintro _ ⟨z, hz, rfl⟩ hB
     obtain ⟨z_pre, hzpre, hEq, hlt, _, _⟩ := hΦas_bds z hz
     change F_tor (Φ_as z) ∈ _ at hB; rw [hEq] at hB
     exact J.hKdes_strict_body p z_pre hzpre hlt hB
-  have hAs_obs_pair := cdx25p1_carrier_and_exact_of_fixedShellObs J.D.B x t.1 t.2.1
+  have hAs_obs_pair := cdx25p1_carrier_and_exact_of_fixedShellObs D.B x t.1 t.2.1
     hAs_body ((J.hKdes_stage1 p).mono_left hAs_sub_Kdes) ((J.hKdes_fixed p).mono_left hAs_sub_Kdes)
   have hAs_sph : Disjoint (Ascent.F '' cdx25B_annulus) Z_sph_cl :=
     hSphKrest.symm.mono_left (hAs_sub_Kdes.trans subset_union_right)
@@ -1885,12 +1893,12 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     rw [Set.disjoint_left]
     rintro _ ⟨z, hz, rfl⟩ hBad
     obtain ⟨α, ψ, r_v, u, hu, hEq, hαlo, hαhi, _, _, hψ_all, hr_lo, hr_hi, hHi_rise, hLo_rise⟩ := hΦgm_bds z hz
-    have hVmem : Φ_gm z ∈ J.D.V.V_inj t := hΦgm_Vinj ⟨z, hz, rfl⟩
+    have hVmem : Φ_gm z ∈ D.V.V_inj t := hΦgm_Vinj ⟨z, hz, rfl⟩
     have hr_gt1 : 1 < r_v := by linarith [hrbot_lo', hmax_dr]
     have hvn : ‖r_v • u‖ = r_v := by rw [norm_smul, Real.norm_of_nonneg (by linarith), hu, mul_one]
     have hNotTor : F_tor (Φ_gm z) ∉ F_tor '' modelPuncturedTorus4D := by
       rintro ⟨w, hw, hwe⟩
-      have h1 := J.D.V.hVinj_inj t hVmem (J.D.V.hMod_Vinj t hw) hwe.symm
+      have h1 := D.V.hVinj_inj t hVmem (D.V.hMod_Vinj t hw) hwe.symm
       rw [hEq] at h1; rw [← h1] at hw
       exact cdx25p1_merTube_not_mem_modelPuncturedTorus_of_norm_gt_one false α ψ (r_v • u) (by rw [hvn]; exact hr_gt1) hw
     by_cases h1 : s31cMerTubeSeamAlpha ≤ α
@@ -1900,7 +1908,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
       have hr_lt_end : r_v < r_end := by dsimp only [r_end]; linarith [hhr.2, hrbot_hi', hδtor_e16]
       have hZ0 := hZone0 α ψ (r_v • u) h1 hα_hi_ex hhr.1 (by rw [hvn]; linarith [hrbot_lo', hmax_dr]) (by rw [hvn]; exact hr_lt_end.le)
       have hInBox := (hSeamZone_props α ψ r_v u hu h1 hα_hi_ex hhr.1 hr_gt1 hr_lt_end.le).2
-      have hPt_all := cdx25p1_carrier_and_exact_of_seamBox J.D.B x t.1 t.2.1 Sph_body (S := {F_tor (Φ_gm z)})
+      have hPt_all := cdx25p1_carrier_and_exact_of_seamBox D.B x t.1 t.2.1 Sph_body (S := {F_tor (Φ_gm z)})
         (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp hBox_seamObs (hEq.symm ▸ hInBox) h)
         (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp hBox_Ksib (hEq.symm ▸ hInBox) h)
         (Set.disjoint_singleton_left.mpr (hEq.symm ▸ hZ0.2.2.2))
@@ -1929,10 +1937,10 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
             · rfl
           rw [hw_eq, hC2BC_out q_w] at hwe
           have hEndV : s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![s31cMerTubeSeamAlpha + ell * e, 0] +
-              δ_tor • cdx25p1_seamLend s_α q_w.1.2.1, r_end • q_w.1.1.1)) ∈ J.D.V.V_inj t := by
+              δ_tor • cdx25p1_seamLend s_α q_w.1.2.1, r_end • q_w.1.1.1)) ∈ D.V.V_inj t := by
             rw [← hΦt1_in q_w]
             exact hΦt1_Vinj ⟨handleToEuc4 q_w.1, by simpa [handleToEuc4] using cdx25B2_param_mem (by norm_num : (1:ℝ) ≤ 1) (by norm_num) q_w, rfl⟩
-          have hEqV := J.D.V.hVinj_inj t hEndV hVmem hwe
+          have hEqV := D.V.hVinj_inj t hEndV hVmem hwe
           rw [hEq] at hEqV
           have hnorm_l := congrArg (fun x => ‖torusThickInvV x‖) hEqV
           have h1' := (cdx25p1_merTube_inv_coords (α := (WithLp.toLp 2 ![s31cMerTubeSeamAlpha + ell * e, 0] +
@@ -1952,10 +1960,8 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
         have hhr := hHi_rise h2
         have hMemLow : Φ_gm z ∈ cdx25p1_meridianBox4D (5 / 2) s31cMerTubeSeamAlpha (1 / 8) 1 (1 + 2 * e_tor) := by
           rw [hEq]
-          refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨h2, le_of_not_ge h1⟩, abs_le.mp (hhr.1.trans (hδtor_32.trans (by norm_num)))⟩,
-            ⟨hr_gt1.le, by linarith [hhr.2, hrbot_hi', hδtor_e16, he_tor]⟩⟩,
-            mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-          rw [s31cMerTubeChart4D_apply]; rfl
+          exact cdx25p1_merTube_mem_meridianBox4D h2 (le_of_not_ge h1) (hhr.1.trans (hδtor_32.trans (by norm_num)))
+            (by linarith [hr_gt1]) hr_gt1.le (by linarith [hhr.2, hrbot_hi', hδtor_e16, he_tor]) hu
         have hNotLow : F_tor (Φ_gm z) ∉ _ := Set.disjoint_left.mp hFlow_disj ⟨Φ_gm z, hMemLow, rfl⟩
         have hNotRetAnd2ABC : F_tor (Φ_gm z) ∉ S1.B.swarmRetainedBase S1.ρ t.1 ∧
             F_tor (Φ_gm z) ∉ C_2A.F '' cdx25B_annulus ∧ F_tor (Φ_gm z) ∉ C_2BC.F '' cdx25B_annulus := by
@@ -1966,10 +1972,8 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
           · have hMemFar : F_tor (Φ_gm z) ∈ F_tor '' cdx25p1_meridianBox4D (5 / 2) α_cut (1 / 8) 1 (1 + 2 * e_far) := by
               refine ⟨Φ_gm z, ?_, rfl⟩
               rw [hEq]
-              refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨h2, le_of_not_ge hcut⟩, abs_le.mp (hhr.1.trans (hδtor_32.trans (by norm_num)))⟩,
-                ⟨hr_gt1.le, by linarith [hhr.2, hrbot_hi', hδtor_e16, he_far]⟩⟩,
-                mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-              rw [s31cMerTubeChart4D_apply]; rfl
+              exact cdx25p1_merTube_mem_meridianBox4D h2 (le_of_not_ge hcut) (hhr.1.trans (hδtor_32.trans (by norm_num)))
+                (by linarith [hr_gt1]) hr_gt1.le (by linarith [hhr.2, hrbot_hi', hδtor_e16, he_far]) hu
             exact ⟨Set.disjoint_left.mp hKfar_ret hMemFar,
               fun h => Set.disjoint_left.mp hBox_Kfar (hC2A_box h) hMemFar,
               fun h => Set.disjoint_left.mp hBox_Kfar (hC2BC_box h) hMemFar⟩
@@ -2014,17 +2018,16 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
           by_cases h3 : (1 / 4 : ℝ) ≤ α
           · have hMemBox : Φ_gm z ∈ cdx25p1_meridianBox4D (1 / 4) (5 / 2) (1 / 8) 1 (1 + μ / 4) := by
               rw [hEq]
-              refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨h3, le_of_not_ge h2⟩,
-                abs_le.mp (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))⟩,
-                ⟨hr_gt1.le, by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]⟩⟩,
-                mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-              rw [s31cMerTubeChart4D_apply]; rfl
+              exact cdx25p1_merTube_mem_meridianBox4D h3 (le_of_not_ge h2)
+                (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))
+                (by linarith [hr_gt1]) hr_gt1.le
+                (by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]) hu
             have hKr : F_tor (Φ_gm z) ∈ K_rise := ⟨Φ_gm z, hMemBox, rfl⟩
             have hNorm_gt1 : 1 < ‖torusThickInvV (Φ_gm z)‖ := by
               rw [hEq, (cdx25p1_merTube_inv_coords (α := α) (ψ := ψ) hu (by linarith)
                 (by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ, hp.hεs_le, hp.hεt0_pos])).2.2.2]
               exact hr_gt1
-            have hPair := cdx25p1_carrier_and_exact_of_fixedShellObs J.D.B x t.1 t.2.1 (S := {F_tor (Φ_gm z)})
+            have hPair := cdx25p1_carrier_and_exact_of_fixedShellObs D.B x t.1 t.2.1 (S := {F_tor (Φ_gm z)})
               (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp (J.hKrise_body p) hKr h)
               (Set.disjoint_singleton_left.mpr (J.hKrise_stage1_gt1 p (Φ_gm z) hMemBox hNorm_gt1))
               (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp (J.hKrise_fixed p) hKr h)
@@ -2033,13 +2036,12 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
             have hKs : F_tor (Φ_gm z) ∈ K_shelf := by
               refine ⟨Φ_gm z, ?_, rfl⟩
               rw [hEq]
-              refine ⟨(((α, ψ), r_v), u), ⟨⟨⟨⟨hα2_gt_half.le.trans hαlo, le_of_not_ge h3⟩,
-                abs_le.mp (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))⟩,
-                ⟨by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ],
-                 by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]⟩⟩,
-                mem_sphere_zero_iff_norm.mpr hu⟩, ?_⟩
-              rw [s31cMerTubeChart4D_apply]; rfl
-            have hPair := cdx25p1_carrier_and_exact_of_fixedShellObs J.D.B x t.1 t.2.1 (S := {F_tor (Φ_gm z)})
+              exact cdx25p1_merTube_mem_meridianBox4D (hα2_gt_half.le.trans hαlo) (le_of_not_ge h3)
+                (hψ_all.trans (by have : max δ_tor δ_ψ ≤ 1 / 32 := max_le hδtor_32 hδψ_32; linarith [hφ_tight]))
+                (by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ])
+                (by dsimp only [r_shelf] at hlr; linarith [hlr.2, hδ4_μ])
+                (by dsimp only [r_shelf] at hr_hi; linarith [hr_hi, hmax_dr, he_μ]) hu
+            have hPair := cdx25p1_carrier_and_exact_of_fixedShellObs D.B x t.1 t.2.1 (S := {F_tor (Φ_gm z)})
               (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp (J.hKshelf_body p) hKs h)
               (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp (J.hKshelf_stage1 p) hKs h)
               (Set.disjoint_singleton_left.mpr fun h => Set.disjoint_left.mp (J.hKshelf_fixed p) hKs h)
@@ -2102,7 +2104,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
     have hV1 := hΦt1_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩
     have hV2 := hΦgm_Vinj ⟨z₂, hz₂, rfl⟩
-    have hEqV := J.D.V.hVinj_inj t hV1 hV2 hEq.symm
+    have hEqV := D.V.hVinj_inj t hV1 hV2 hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, hα1lo, hα1hi, _, hr1lo, hr1hi, _, hα1gt⟩ := hΦt1_bds z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨α₂, ψ₂, r₂, u₂, hu₂, hE2, hα2lo, hα2hi, _, _, _, hr2lo, hr2hi, _, _⟩ := hΦgm_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2113,7 +2115,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     linarith [hα1gt hz₁.2.1]
   have hDisj_T1_T4 : Disjoint (Turn1.F '' cdx25B_annulus) (Turn4.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
-    have hEqV := J.D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) (hΦt4_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
+    have hEqV := D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) (hΦt4_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, hα1lo, hα1hi, _, hr1lo, hr1hi, _, _⟩ := hΦt1_bds z₁ hz₁
     obtain ⟨α₂, ψ₂, r₂, u₂, hu₂, hE2, hα2lo, hα2hi, _, hr2lo, hr2hi, _, _⟩ := hΦt4_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2124,7 +2126,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     linarith [hα1lo, hα1_gt_α0, hbds.2.2.1, hα2hi, hα2_lt_q]
   have hDisj_T1_As : Disjoint (Turn1.F '' cdx25B_annulus) (Ascent.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
-    have hEqV := J.D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
+    have hEqV := D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, hr1lo, hr1hi, _, _⟩ := hΦt1_bds z₁ hz₁
     obtain ⟨z_pre, hzpre, hE2, _, _, _⟩ := hΦas_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2135,7 +2137,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hDisj_T1_E : Disjoint (Turn1.F '' cdx25B_annulus) (E.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ hE
     obtain ⟨z', hz', hV', hEq⟩ := hE_Vinj _ hE
-    have hEqV := J.D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
+    have hEqV := D.V.hVinj_inj t (hΦt1_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, hr1lo, hr1hi, _, _⟩ := hΦt1_bds z₁ hz₁
     obtain ⟨y_pre, _, hE2, hy_gt, _, _⟩ := cdx25p1_wideExit_ellipse_bound hp hμ0 hμ_le hd hd_le sgn hz'
     rw [hE1, hE2] at hEqV
@@ -2146,7 +2148,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   -- (e) `GlideMid` vs `Turn4` (`open`), `Ascent`, `E`:
   have hDisj_GM_T4 : Disjoint (GlideMid.F '' cdx25B_openAnnulus) (Turn4.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
-    have hEqV := J.D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) (hΦt4_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
+    have hEqV := D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) (hΦt4_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, hα1lo, hα1hi, _, hα1gt, _, hr1lo, hr1hi, _, _⟩ := hΦgm_bds z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨α₂, ψ₂, r₂, u₂, hu₂, hE2, hα2lo, hα2hi, _, hr2lo, hr2hi, _, _⟩ := hΦt4_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2158,7 +2160,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
     linarith [hα1gt hz₁.2.1, hα2hi]
   have hDisj_GM_As : Disjoint (GlideMid.F '' cdx25B_annulus) (Ascent.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
-    have hEqV := J.D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, hz₁, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
+    have hEqV := D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, hz₁, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, _, _, hr1lo, hr1hi, _, _⟩ := hΦgm_bds z₁ hz₁
     obtain ⟨z_pre, hzpre, hE2, _, _, _⟩ := hΦas_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2170,7 +2172,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hDisj_GM_E : Disjoint (GlideMid.F '' cdx25B_annulus) (E.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ hE
     obtain ⟨z', hz', hV', hEq⟩ := hE_Vinj _ hE
-    have hEqV := J.D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
+    have hEqV := D.V.hVinj_inj t (hΦgm_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, _, _, hr1lo, hr1hi, _, _⟩ := hΦgm_bds z₁ hz₁
     obtain ⟨y_pre, _, hE2, hy_gt, _, _⟩ := cdx25p1_wideExit_ellipse_bound hp hμ0 hμ_le hd hd_le sgn hz'
     rw [hE1, hE2] at hEqV
@@ -2182,7 +2184,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   -- (f) `Turn4` vs `Ascent` (`open`), `E`:
   have hDisj_T4_As : Disjoint (Turn4.F '' cdx25B_openAnnulus) (Ascent.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
-    have hEqV := J.D.V.hVinj_inj t (hΦt4_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
+    have hEqV := D.V.hVinj_inj t (hΦt4_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) (hΦas_Vinj ⟨z₂, hz₂, rfl⟩) hEq.symm
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, hr1lo, hr1hi, _, hr1lt⟩ := hΦt4_bds z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨z_pre, hzpre, hE2, _, _, _⟩ := hΦas_bds z₂ hz₂
     rw [hE1, hE2] at hEqV
@@ -2194,7 +2196,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hDisj_T4_E : Disjoint (Turn4.F '' cdx25B_annulus) (E.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ hE
     obtain ⟨z', hz', hV', hEq⟩ := hE_Vinj _ hE
-    have hEqV := J.D.V.hVinj_inj t (hΦt4_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
+    have hEqV := D.V.hVinj_inj t (hΦt4_Vinj ⟨z₁, hz₁, rfl⟩) hV' hEq
     obtain ⟨α₁, ψ₁, r₁, u₁, hu₁, hE1, _, _, _, hr1lo, hr1hi, _, _⟩ := hΦt4_bds z₁ hz₁
     obtain ⟨y_pre, _, hE2, hy_gt, _, _⟩ := cdx25p1_wideExit_ellipse_bound hp hμ0 hμ_le hd hd_le sgn hz'
     rw [hE1, hE2] at hEqV
@@ -2207,7 +2209,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
   have hDisj_As_E : Disjoint (Ascent.F '' cdx25B_openAnnulus) (E.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]; rintro _ ⟨z₁, hz₁, rfl⟩ hE
     obtain ⟨z', hz', hV', hEq⟩ := hE_Vinj _ hE
-    have hEqV := J.D.V.hVinj_inj t (hΦas_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) hV' hEq
+    have hEqV := D.V.hVinj_inj t (hΦas_Vinj ⟨z₁, ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩, rfl⟩) hV' hEq
     obtain ⟨z_pre, _, hE1, _, _, hEll⟩ := hΦas_bds z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨α, hαbd, hαth, hgt⟩ := hEll hz₁.2.1
     rw [hE1] at hEqV
@@ -2238,7 +2240,7 @@ theorem cdx25p1_pointwise_wideCoreEntry_of_jointBody
       hDisj_GM_T4 hDisj_GM_As hDisj_GM_E
       hDisj_T4_As hDisj_T4_E hDisj_As_E
   -- Step 9: Feed `(Sph_body, flipW, A_inc, E)` into `Cdx25B_91.cdx25B_wide_coreEntry_of_regular_exit`!
-  refine cdx25B_wide_coreEntry_of_regular_exit J.D.B x j Sph_body flipW A_inc E
+  refine cdx25B_wide_coreEntry_of_regular_exit D.B x j Sph_body flipW A_inc E
     (fun q => ?_) (fun q => ?_) hE_out hAinc_open_E
     (hAinc_obs.mono_right subset_union_left) hE_open_car
     (hAinc_obs.mono_right subset_union_right) hE_exact
@@ -2280,8 +2282,8 @@ theorem cdx25p1_exists_sameBody_specV3_and_allChildB
       Nonempty (R2BSub25ChildAShellSpecV3 D.Body) ∧
       ∀ x (j : Fin (D.B.branch x).g),
         CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bB j) := by
-  obtain ⟨J⟩ := cdx25p1_exists_jointMeridianReservedBody Qv hLift hFull outCaps probe S1 hClear sep G Sel hCaseA
-  exact ⟨J.D, J.hSpecV3, fun x j => cdx25p1_pointwise_wideCoreEntry_of_jointBody hFull probe hClear J x j⟩
+  obtain ⟨D, J⟩ := cdx25p1_exists_jointMeridianReservedBody Qv hLift hFull outCaps probe S1 hClear sep G Sel hCaseA
+  exact ⟨D, J.hSpecV3, fun x j => cdx25p1_pointwise_wideCoreEntry_of_jointBody hFull probe hClear D J x j⟩
 
 /-- **UNCONDITIONAL CLOSURE OF V15 SLOT #3 (`V0D04JointCaseAR2BV3AndChildB`)**:
 Discharges the 3rd slot of `Frontier_Swarm_V15` (`V0_03D_04_V15WitnessChainBridge4D` /

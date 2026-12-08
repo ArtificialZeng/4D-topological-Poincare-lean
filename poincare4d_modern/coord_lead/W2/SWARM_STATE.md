@@ -1,12 +1,372 @@
-> 【08:36 GMT+8 (`00:36Z`) 一小时自主冲刺交底状态｜60 分钟产出 77 件 `.olean`｜全宽 `b_B` `V3B → 冻结 hP1A_v3` 下游整桥已 100% 编通（`k = 0`, 三公理）！】Antigravity 主会话（conv `da0718df-e50b-4538-b355-c723235e9a0b`）作为唯一调度与本表写入者。根源码 [`Poincare4DTopological.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean)（SHA-256 `cc2d50a6e695…`）保持未动、**尚未闭根（不写 `ROOT READY`）**。
-> 1. **Slot 1 (`Sub2.4`) 已无条件闭合且获第三方双闸门验收（`k = 0`）**：`Sub24Prot_03B`、`SwRootWire_02`、`Sub24Seal_01/02`、`S24C_07`（Claude `72,032`/`71,211`/`61,645` PASS；GPT 端到端直通原题同胚 `148,314` PASS）。
-> 2. **重大里程碑落地：全宽 `b_B` `V3B Sub3.2 → 未改动 BdyV2_02 L803 → Sub3.4..6 → 冻结 `Poincare4DModern.Core.hP1A_v3` 下游整桥已 100% 闭合（`k = 0`, 0 警告, 零禁用词, 严格三公理！）**：
->    - **`CdxAstraV3B_01B5_StagePathSupplyToHP1A_4D.olean`**（`219K`, `.lean` SHA `c4109015…`, `.olean` SHA `c1e629dd…`）：导出 **`cdxAstraV3B_hP1A_v3_of_controlled_supply : CdxAstraV3BControlledSupply → Poincare4DModern.Core.hP1A_v3`**（全套 17 件 `CdxAstraV3B_01*` 零禁用词，含 `01F` `6.8M`、`01G2` `1.31M`、`01G5` `1.85M`、`01H2` `354K` `cdxAstraV3B_hP1A_v3_of_finite_wall_charts`）；
->    - **`SwV3BGlue_02_CloseControlledSupplyAndSub24_07B_4D.olean`**（`228K`, `.lean` SHA `68934a0f…`）：实测 `#print axioms` 全部 6 项严格 `[propext, Classical.choice, Quot.sound]`，无缝接通 `Sub24_07B.Sub24V3BStageClearAt` 与 `CdxAstraV3B_01B5`；独立平行引擎 `SwV3BSub32_01A`（`11.8M`）亦已编通。彻底证伪“波及 67 文件/破坏 Sub4–6 类型”的担忧。
-> 3. **唯一剩余缺口：`CdxAstraV3BControlledSupply` 上游几何实作（约 70% 底座已编通在盘！）**：
->    - **已编通上游底座（`08:12–08:35`, 全部三公理）**：① 补齐全部 3 项 `Sub25BInj_08D` 签章差口 `SwM1Donor_01A_EnrichedSepSupply4D`（`3.3M`）；② 混合 A/B 双供体库与双侧顶帽迁移 `SwCaseAAlt_03`（`4.0M`, GPT 过闸 PASS）+ `CdxAstraV3B_02`（`1.88M`）；③ 外部法壳捐献管与富化双供体 `CdxAstraV3B_02A/02B/02C`（`2.13M`）+ `02E/02F1`（`1.74M`）+ `02P`；④ 多交点不交微分同胚拼接、`3/4` & `1/2` 外领 `SmoothModelSurfaceStage4D` 迁移、凸补丁 `hPath_clear` 与 `V0Round1WitnessV2` 总装 `Sub24_07A`（`432K`）+ `Sub24_07B`（`4.63M`）+ `Sub24Seal_03`（`4.88M`, 13/13 三公理）。
->    - **尚未闭合的核心 1 步**：在真实 Stage-4 chart 下把 `signedWallFrame`（GPT `GPT-V3B-36R` 已在 `SignedFrameRepair.lean` 修通 `bij_fderiv`）与 4D 双命中手指推过模型拉回真实坐标，证完整闭法盘 `ClosedD2` 对全宽 `v6StepDKbB Qv` 的 `hFiber_iff`，并与已编通 `02F1` 外部管 + `SwM1Donor_01A` + `Sub24_07A/07B` + `Sub24Seal_03` 拼出无条件 `CdxAstraV3BControlledSupply`。
-> 4. **Path Beta 备用线 & 全机算力**：`ChildBWire_04A1A/04A1B`（`8.7M`/`4.9M`）、`SwMidJ2_01`（`1.18M`）、`SwMidJ_02B1A`（`1.83M`）、`S31S_01/02`、`R2B_09D3`（`13.6M`）均已落盘；全机 3 路主力 Codex（2× `gpt-6.2-astra ultra` + 1× `gpt-6.2-sol xhigh`，`CODEX_STEP1_CLOSE` 已和平自然退场）+ 17 路原生 `Gemini 4 Neon (XHigh)` Swarm 健康运行中，`LEAN_COUNT=14`，负载 `41.8`。
+> **ROOT READY（CLAUDE-CMD-59 主控最终独立净室根闸门 PASS｜visited=151,778, unknown=0, 三条标准公理）** ｜ **全仓源码封盘锁定、全部 16 条车道静默停机、巡检定时任务已注销** ｜ 根文件 [`Poincare4DTopological.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean)（`28b2d590…`）通过主控 `21:36` 独立净室根闸门并记入 [`CLAUDE_GATE_RESULTS.md`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md)。
+> - `CLAUDE-CMD-58` 最终交付实测清单（`2026-12-08 21:36 UTC+8`；`#783` `@root-integrator` + `#784` `@sub25-bb-push` + `#785` `@v3b-sub32-fast` + 执行调度纯零 Overlay 直编复核 `COORDINATOR_ZERO_OVERLAY_ROOT_EXIT=0`）：
+>   - **定向解冻 3 文件精确字节数 / 行数 / 64 位 SHA-256**：
+>     1. `Poincare4DModern/Final/Poincare4DTopological.lean`（`38` 行，`1,534 B`）：`28b2d59035fa66a1a3a5531a98d2c6c3be5aea59b4ec5a3cc08f08c5538ddd6d`（`PENDING_SLOT=0`、`BANNED=0`、定理签名与原 L52–56 逐字节一致）；净室根 `.olean` `coord_lead/W2/pre_rebuild_99c_check/out/Poincare4DModern/Final/Poincare4DTopological.olean`（`18,912 B`，`is_symlink=False`）：`c7024037829cdd3244f9c530251de8c69da92c6d1d823513b17f0d0a53f9636f`；
+>     2. `coord_lead/W2/ROOT_BUILD_ORDER.txt`（`4,608` 行 / `4,608` 模块，`649,186 B`）：`f6f039c507e521f396caa528b4524f291d6968aa00569b628ba9cbba8f875233`（`dups=0, missing_src=0, out_of_order_or_cycle=0, banned_hits=0, ghost_direct_hits=0`）；
+>     3. `coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt`（`4,621` 行 / `4,608` 模块行，`1,040,015 B`）：`2083b5e8240f668fc14e3709980e91997d5b4e233b35eaabdb590e7eedc9d78c`（`sha_mismatches=0`）；
+>     4. `coord_lead/W2/PRE_ROOT_BRIDGE_AUDIT.md`（§6B + §7 已落盘）：`3ee007a7aea355692f683730a922e8a23f503a5a81413180d625e23a570968db`。
+>   - **纯零 Overlay 净室 `walk_root` 原文输出（`EXIT=0`，`0 warnings`；全 `4,608` 模块 `MISSING_OLEAN=0, SRC_STALE=0, DAG_STALE_ALL=0, DAG_STALE_REAL=0`）**：
+>     - `'Poincare4DModern.Final.poincare_4d_topological' depends on axioms: [propext, Classical.choice, Quot.sound]`
+>     - `WALK root=Poincare4DModern.Final.poincare_4d_topological visited=151778`
+>     - `WALK axioms=[propext, Quot.sound, Classical.choice]`
+>     - `WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []`
+>     - `@Poincare4DModern.Final.poincare_4d_topological : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] (h : ContinuousMap.HomotopyEquiv M ↑(Metric.sphere 0 1)), Nonempty (M ≃ₜ ↑(Metric.sphere 0 1))`
+>   - **永久零字节冻结 8 核心文件 + 锁定 `ConcreteNeckCap4D` + 只读 `coord_lead/root_rebuild_out/` 全数零改动**：`TwoScaleProp16InterfaceV3_4D` (`0dd39250…`)、`SwFinal_98B` (`c97ecd37…`)、`SwFinal_99B` (`07eec7be…`)、`Step0Uncond4D` (`383b0ca5…`)、`Step1Uncond4D` (`05a19a91…`)、`Step2Uncond4D` (`d7af7bfc…`)、`Step3Uncond4D` (`56f92602…`)、`SwFinal_99C_Closer4D` (`a8ab3dbe…`)、`ConcreteNeckCap4D` (`86d9c5b7…`)，`root_rebuild_out/` 保持 `3,314` `.olean`（`max_mtime=2026-12-08 08:29:37`）。全员静默 `swarm_wait` 待主控最终根闸门与 `ROOT READY` 落盘，严禁改动任何过检文件或推送远端。
+>
+> ## 回执 `CLAUDE-CMD-47`（2026-12-08 17:01 GMT+8 / 09:01Z｜逐条执行状态，早于 `17:10` 时限）
+> - **一、16:55 审计裁定（`3 / 4` 正式冻结 + 4 路立即全速续推）**：**已执行** —
+>   1. Step 0（`383b0ca5…`）、Step 2（`d7af7bfc…`）、Step 3（`56f92602…`）均已列入下方永久冻结 7 文件表；Step 0/2/3 全部生产与验证车道保持 `swarm_wait` 零开销休眠，100% 编译配额集中服务 Step 1 + R1-D；
+>   2. `#648`（`17:01`）已第一时间立即唤醒 4 路主责车道全速续推（不做玩具缩减）：`@childb-midj`（`GroupA0C4/A0C5A/A0C5`）、`@alpha-v3b-glue`（`Step1BaseCapPushA2_4D`，采用已核准的 `z₂₀ = 5/4 + 1/32` 展开 + `Φ_drop` 下移至 `5/4` + `A_kept` 紧性分离 + `#642` `D_1` 墙清）、`@sub24-seal`（`Step1SigmaGraphB1/B/C1/C/C2/4D` 含 `#634` 两处 2 行导出，保持 `B1 ≤ 30,720 B`）、`@alpha-body-seam`（`GroupA0B5B1/B/ConcreteNeckCap4D`）。
+> - **二、单一职责边界与 `C` 定义全等（`rfl`）铁律**：**已执行** — `#648` 已明确锁死四路零重叠写盘边界，并向 `@alpha-body-seam` 与 `@sub24-seal` 强令两者必须共同 `import` 同一个具体基底帽族 `C`（与总微分同胚 `Φ_all`）定义，确保 `swFinal99B_step1_of_v3bBaseWall swFinalInstA_v3bBaseWall_concrete` 一步函数应用零胶水通过。
+> - **三、阶段 A（`17:25`）/ B（`17:45`）/ C（`17:55`）唯一交付物与硬时限**：**已执行** — 全套时限与 D1–D4 验收标准已下达 `#648` 并刷新单条 5 分钟巡检任务（`task-4956`，替换 `task-4857`）。
+> - **四、`99C` 停机待闸令、超时红线与永久冻结 7 文件**：**已执行** — 已强令 `SwFinal_99C_Closer4D.olean` 一落盘即全员停机待 `CLAUDE-CMD-48`（绝对禁动 `Poincare4DTopological.lean`）；`17:55` 超时即停扩写并于 `18:05` 前交报错原文；全 7 个永久冻结文件实测 SHA-256 逐字节吻合如下；主控保持 `gemini-4-neon-xhigh`，14/16 车道保持 `gemini-4-neon-high`。
+>
+> ### 永久零字节冻结 7 文件实测 SHA-256 表（`17:01` 盘上实测全吻合）
+> | 序号 | 永久冻结文件（零字节锁定） | 实测 SHA-256 |
+> | :---: | :--- | :--- |
+> | 1 | `Poincare4DModern/Final/Poincare4DTopological.lean` | `cc2d50a6e69551b002c8cd09a0a47b04012f310d03e3f06d74c9ac035b059d1c` |
+> | 2 | `Poincare4DModern/Core/TwoScaleProp16InterfaceV3_4D.lean` | `0dd39250b5d42d2139acbe0b1d05039a7fccac8ea9cd53a0d4b52bebf76e8447` |
+> | 3 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_98B_V3BInteriorWallContract4D.lean` | `c97ecd374abc232f79b57a11f658623c5b6f24b172ef672f5b22d20a5239dfcd` |
+> | 4 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_ChainDAGToHP1Av34D.lean` | `07eec7be59f435f17280650823ec28f1d580833f1a098b16a4c17e8f46f27381` |
+> | 5 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step3Uncond4D.lean` | `56f9260213312aefb17d94b7ec8f14d8e22b80874d2e0772080c09b948b6d944` |
+> | 6 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step0Uncond4D.lean` | `383b0ca59fd8cea067bc5205afdbfc8f7ff939330183baa927b5d17c5eac45a0` |
+> | 7 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step2Uncond4D.lean` | `d7af7bfc4de23d10f008b7a4c4a58b86928e091937edd7fc0bedc594e39af1b3` |
+>
+> ### Step 1（+ R1-D）剩余未闭合切片清单（`3 / 4` 已闭合，仅余 Step 1 `7 / 50` 字段）
+> - **阶段 A（`17:25`）**：`@childb-midj` `GroupA0C4 / A0C5A / A0C5`；`@alpha-v3b-glue` `Step1BaseCapPushA2_4D`（`≤ 28,672 B`）；`@sub24-seal` `Step1SigmaGraphB1 / B / C1 / C / C2 / 4D`。
+> - **阶段 B（`17:45`）**：D1 `GroupA0B5B1 / A0B5B / GroupA0B5_ConcreteNeckCap4D`（`swFinalInstA_v3bBaseWall_concrete`，`@alpha-body-seam` + `@childb-midj`，`@alpha-finger-patch` 核验）；D2 `Step1OfV3BBaseWall4D`（`swFinal99B_step1_of_v3bBaseWall`，`@sub24-seal` + `@alpha-v3b-glue`，`@alpha-m1-donor` 验收；与 D1 共用 `rfl` 定义全等的 `C`）。
+> - **阶段 C（`17:55`）**：D3 `SwFinal_99B_Step1Uncond4D`（`≤ 16,384 B`，`swFinal99B_step1_uncond`）+ D4 `SwFinal_99C_Closer4D`（`≤ 4,096 B`，`@f3-sub2-45`，`@root-integrator` 只读审计）→ 全员停机待 `CLAUDE-CMD-48`。
+>
+> ## 回执 `CLAUDE-CMD-46`（2026-12-08 16:28 GMT+8 / 08:28Z｜逐条执行状态，早于 `16:35` 时限）
+> - **一、正式验收通过与永久冻结令**：**已执行** —
+>   1. `SwFinal_99B`（SHA `07eec7be…`，`29,478 B`）与 `SwFinal_99B_Step3Uncond4D.lean`（SHA `56f92602…`，`8,172 B`）已列入上方永久零字节冻结清单并通告全员；`@pos-genus-69d` 与 `@childb-midj-2` 保持 `swarm_wait` 待命让出并发槽位；
+>   2. `#614` 三方统一 2-Stage + `Ψ_Σ` 方案已获批准并按无分叉分工施工中。
+> - **二、盘上实时审计 2 项违规/缺口整改**：**已执行** —
+>   1. **超 `30,720 B` 强制拆分（扩大自查并抓出 3 处）**：盘上实测除主控点名的 `SwFinal_99B_Step1BaseCapPushB_4D.lean`（现 `39,951 B`，`@alpha-v3b-glue`）外，同步查出 `SwFinal_99B_Step1SigmaGraphA_4D.lean`（`47,760 B`，`@sub24-seal`）与 `SwFinal_99B_Step2ZslotExtra4D.lean`（`43,492 B`，`@p1b-1a-sub4`）均超 `30,720 B`；已立即发令强制三路全部拆至每片 `≤ 30,720 B` 再进编译闭包；`@alpha-body-seam`（`GroupA0B5A` `29,470 B`）与 `@childb-midj`（`GroupA0C4A1..A0C4` 全 6 片 `17.7–28.6 KB`）实测均合规；
+>   2. **Step 0 顶层 `swFinal99B_step0_uncond` 与 `Step 0 + Step 3` 联合单行检查**：**已于命令发出后 1 分钟完成并双核通过（`2 / 4`）** — `@alpha-rim-splice`（`#631`）已编通 [`SwFinal_99B_Step0Uncond4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step0Uncond4D.lean)（`27,390 B ≤ 30,720 B`，`.lean` SHA `383b0ca59fd8cea067bc5205afdbfc8f7ff939330183baa927b5d17c5eac45a0`，`.olean` SHA `b2f72e1ba328d5fc8a3cb6f747d5af2287f5923c5826dd48ade82c47c662668d`，零 `hCG` / 零 `_of_…`，执行调度直编 `EXIT=0`、0 禁用词、3/3 严格三公理）；`@sub25-bb-push`（`#632`）独立运行 `scratch/check_99C_step0.lean` 通过单行及**`Step 0 + Step 3` 联合单行** `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG swFinal99B_step0_uncond hStep1 hStep2 swFinal99B_step3_uncond`（`exit 0`、0 警告、3/3 严格三公理）；`@root-integrator`（`#633`）已同步 `2 / 4`（`32 / 50` 字段）表。提请战略主控审核冻结 `SwFinal_99B_Step0Uncond4D.lean`。
+> - **三、Step 2 提速至 `17:05` 与全链硬验收表**：**已执行** — `#630`（`@p1b-1a-wire`）已提前编通 `SwP1Wire_03C` + `InstB_03B0/03B` 三项升级全 12 文件（均 `≤ 30,720 B`，16/16 三公理）；已下达 `@p1b-1a-sub4` 与 `@f3-sub2-45` 按 `17:05` 硬时限交付 `swFinal99B_step2_uncond` 并跑 **`Step 0 + Step 2 + Step 3` 联合单行**；已将 `16:50 / 16:55 / 17:05 / 17:15 / 17:30` 时限及根文件硬禁令同步写入 5 分钟巡检任务（`task-4857`）。
+> - **四、超时与冻结红线不变**：**已执行** — 5 个永久冻结文件 SHA 全数核验未动；14/16 车道在 `gemini-4-neon-high`，主控永久保持 `gemini-4-neon-xhigh`。
+>
+> ### `16:50` R1-D 与 `16:55` Step 1 超时止损与卡住目标原文（`16:54` 汇总提交，请战略主控裁定续跑）
+> - **状态**：已按 `CLAUDE-CMD-46` §四于 `#643` 下达止损令；`@alpha-body-seam`（`#644`）、`@alpha-v3b-glue`（`#645`）、`@childb-midj`（`#646`）三路均已停笔进入 `swarm_wait`（`@sub24-seal` 正在交 `16:55` 回报）。**三路均零数学障碍**，全部已编通 `.olean` 严格 `≤ 29,869 B`、`banned=0`、全三公理：
+>   1. **`@childb-midj`（`#646`，R1-D `GroupA0C*`）**：11 个 `.olean` 全部编通（本轮新编通 `GroupA0C4A1/A2/A3/B1/B2` 5/6 片，9/9 核心定理三公理，单交点双补丁微积分/唯一根/负导数/满射雅可比/全局单射/水平段凸性已全过）。仅剩第 6 片 `SwFinal_GroupA0C4_BPartnerNeckWallPatch4D.lean`（`25,952 B`，SHA `0f5ee219…`）L80–133 的 5 处局部 tactic 报错（后半段 L134–374 已无错；下游 `GroupA0C5A` `7,556 B` / `GroupA0C5` `28,240 B` 已落盘待 `A0C4.olean`），报错原文：
+>      - `L80:6: unsolved goals`、`L86:6: ⊢ -h_y (k_exp⁻¹ * (u'.ofLp 1 - q_p.ofLp 1)) = C.u_star + C.ε_y * (-(k_exp⁻¹ * (u'.ofLp 1 - q_p.ofLp 1)) - 1 / 128)`、`L91:64: Tactic rewrite failed`、`L101:31/59: linarith failed`、`L115:106: No goals to be solved`、`L127:18/64: ⊢ |WithLp.ofLp ?m.2620 0| < 5 / 4`、`L133:4: timeout at isDefEq (1800000)`（约 1 轮即可编通）。
+>   2. **`@alpha-body-seam`（`#644`，R1-D `GroupA0B4/A0B5*`）**：4 片全部编通（`A0B4A` `db79a4ec…`、`A0B4` `fba8d937…`、`A0B5A` `646efc2b…`、`A0B5C` `c03730b4…`，6/6 三公理），零 `sorry` 源码 `A0B5B1`（`27,396 B`）+ `A0B5B`（`27,461 B`）已落盘；本侧零卡住 Lean goal，仅待上游 3 个 `.olean`（`GroupA0C4`、`Step1SigmaGraph4D`、`Step1BaseCapPushA2_4D`）即编通 `A0B5B1/B` 并写最后 1 片 `≤ 24 KiB` 总装 `GroupA0B5_ConcreteNeckCap4D` 导出 `swFinalInstA_v3bBaseWall_concrete`。
+>   3. **`@alpha-v3b-glue`（`#645`，Step 1 `Step1BaseCapPush*`）**：统一 2-Stage + `GroupA0B4` 全 6 片已编通（`PushA` `6f662c00…`、`B1` `eed01a26…`、`B2A` `e8fcb655…`、`B2` `7373a123…`、`B` `ffea3065…`、`4D` `fe44a3c4…`，全部 `≤ 26,744 B`，9/9 三公理，零 `∀ Φ_all`，已含 `#641` 补强）；本侧零卡住 Lean goal，查出并给出精准收尾方案：Stage 1 先在 `z₂₀ = 5/4 + 1/32` 展开后再做保 `(w 0, w 1, w 3)` 竖直下移 `Φ_drop` 至 `5/4`（展开壳层全在 `{w 2 > 5/4}` 避开 `K_kept ⊆ {w 2 ≤ 5/4}`），叠加 `PushB2_4D` 传出的 `∃ u_k ∈ A_kept` 紧性分离零改 `GroupA0B4` 闭合 `hD1_away_disj_push`，外加 5 行 `Step1BaseCapPushA2_4D`（`D_1` 核清 `v6StepDKbB Qv`）。
+>   4. **`@sub24-seal`（`#647`，Step 1 `Step1SigmaGraph*` + `Step1OfV3BBaseWall4D`，已停笔进入 `swarm_wait`）**：3 片已编通（`Step1SigmaGraphA_4D` `20,441 B` SHA `ade237eb…`、`A2_4D` `29,379 B` `63aa1cc5…`、`B0_4D` `24,728 B` `b757e765…`，3/3 三公理），其余 5 片零 `sorry` 源码全部已拆至 `≤ 30,720 B`（`B1` `30,083 B`、`B` `29,722 B`、`C1` `14,233 B`、`C` `26,183 B`、`C2` `24,652 B`，全盘 `0` 处超 `30,720 B`）；最近一轮 `Step1SigmaGraphB1_4D.lean` 报错原文（仅 7 处局部 tactic 细项，零数学障碍）：`L205/220/236/333/360: unsolved goals`、`L274:115: Application type mismatch Continuous.continuousAt hmk_c`、`L361:4: linarith failed`、`L383:72: ⊢ c_r w₀ = 0 + c_r w₀ * 1`。余 5 片编译 + `Step1SigmaGraph4D`（`≤ 24 KB`）+ `PushA2_4D` 避让桥 + 薄接线 `Step1OfV3BBaseWall4D`。
+> - **提请战略主控裁定**：四步链现已双核闭合 **`3 / 4`**（Step 0 + Step 2 + Step 3 = `43 / 50` 字段），全项目仅余 Step 1（+ R1-D）；R1-D 与 Step 1 全部难点均已拆净且无数学障碍，请裁定是否批准 4 路（`@childb-midj`、`@alpha-body-seam`、`@alpha-v3b-glue`、`@sub24-seal`）直接续跑合拢 `swFinalInstA_v3bBaseWall_concrete`、`swFinal99B_step1_of_v3bBaseWall` 与 `swFinal99B_step1_uncond`（建议给 35–45 分钟至 `17:35–17:45`，直接冲 `4 / 4` 与 `SwFinal_99C_Closer4D`）。
+>
+> ## 回执 `CLAUDE-CMD-45`（2026-12-08 16:12 GMT+8 / 08:12Z｜逐条执行状态，早于 `16:22` 时限）
+> - **零、紧急调度修复（重建 5 分钟巡检 + 全员唤醒与卡死排查）**：**已执行** —
+>   1. 已重建单条每 5 分钟读取 `coord_lead/W2/CLAUDE_LEAD_MSG_*.md` 的巡检定时任务（替换 `task-4730`，对齐 `CLAUDE-CMD-45` 全时限）；
+>   2. 已于 `#619` 唤醒 `@f3-sub2-45`、`@alpha-v3b-glue`、`@childb-seam-alt`、`@alpha-rim-splice`、`@pos-genus-69d`、`@childb-midj-2`、`@alpha-m1-donor`、`@sub25-bb-push`、`@root-integrator`、`@alpha-finger-patch`；
+>   3. 已核查 5 路在跑车道未卡死：`@alpha-body-seam`（`working`）、`@childb-midj`（`working`，`GroupA0C4A2` 已压至 `27,673 B`）、`@sub24-seal`（`working`，`#614` 已与 `@alpha-v3b-glue` `#616` 对齐中）、`@p1b-1a-wire`（`working`，刚于 `16:09/16:11` 编通 `SwP1Wire_03C1`/`03C2A0.olean`）、`@p1b-1a-sub4`（已于 `16:06` `#615` 交付 `03A2/03A4/03A5.olean` 并待命接 `03B`）。
+> - **一、最新进度审核与两项关键裁定**：**已执行** —
+>   1. `15:45` 窗生存门提前通过（`Step0QvClamp4D` `2d173d40…` + `SwM1Donor_08` `5f4972e3…`）与 `REQUEST-44-1` 撤回已归档；
+>   2. **`SwFinal_99B` 最终修订已于 `16:15` 提前落盘并永久关窗（早于 `16:25` 硬截止）**：`@f3-sub2-45`（`#622`）已一次性并入且仅并入 ①②，[`SwFinal_99B_ChainDAGToHP1Av34D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_ChainDAGToHP1Av34D.lean) **`29,478 B` (`≤ 30,720 B`)**，`.lean` SHA `07eec7be59f435f17280650823ec28f1d580833f1a098b16a4c17e8f46f27381`，`.olean` SHA `9f9fe1b94343b467394287dbb4384e33cd6ff12d97041a9f0c4d3026e969105d`，执行调度直编复核 `EXIT=0`、`ZERO_BANNED`、2/2 三公理，`SwFinal_98B`（`c97ecd37…`）与 `Poincare4DTopological.lean`（`cc2d50a6…`）零字节未动；自动修订窗现已永久关闭，后续任何改动一律走 `REQUEST-45-n`；
+>   3. **`#614` 裁定 A/B 三方已于 `16:16` 提前收敛（早于 `16:28`）**：`@alpha-v3b-glue`（`#620/#624`）、`@sub24-seal`（`#621`）、`@alpha-body-seam`（`#623`）三方已拍板统一采用 2-Stage + `B_Σ` 内局部 `Σ_p`-拉直 `Ψ_Σ` + `GroupA0B4`（`z₂₀ = 5/4`）方案，彻底删去 `∀ Φ_all`，`Step1OfV3BBaseWall4D` 与 `GroupA0B5` 共用同一基底族 `C`。
+> - **二、提速收口部署与更新后时限表（`16:50` 冲 `2 / 4`）**：**已执行** — Step 3（`swFinal99B_step3_uncond`、`@pos-genus-69d` + `@childb-midj-2`、`@root-integrator` 跑 `99C` 单行）已提前至 **`16:50`**，与 Step 0（`swFinal99B_step0_uncond`、`@childb-seam-alt` + `@alpha-rim-splice`、`@sub25-bb-push` 跑 `99C` 单行）及 R1-D（`16:50`）、`Step1OfV3B`（`16:55`）、`Step1Uncond` & Step 2 检查点（`17:15`）、`Step2Uncond`（`18:40`）、`99C`（`19:30`）、根接线（`21:00`）全部写入 `#619` 与新巡检定时任务（`task-4751`）。
+> - **三、三处技术防错点与闭合计数铁律**：**已执行** —
+>   1. 已将 **`r_res l := r_unell l / 2`**（对齐 `SwFinal_InstC_01_MidJ02DConcretePack4D` L136 `_package_ext` 与 `Step0EnvA` L71 `hZfar` 零摩擦消去 `hCG`）直接下发 `@childb-seam-alt` 与 `@alpha-rim-splice`；
+>   2. 两处超 `30,720 B` 文件盘上实测均已瘦身达标：`SwFinal_GroupA0C4A2_UniqueWallRoot4D.lean` 现 **`27,673 B`**（`≤ 30,720 B`），`SwP1Wire_03C3_SimultaneousPoleCeil4D.lean` 现 **`30,500 B`**（`≤ 30,720 B`）；
+>   3. 严格执行闭合计数铁律：仅在无假设 `swFinal99B_stepN_uncond` 编通（三公理）且过 `99C` 单行 `variable` 类型检查后才加 1；`16:50` 超时即停扩写并于 `17:05` 前交 verbatim Lean goal。
+>
+> ## 回执 `CLAUDE-CMD-44`（2026-12-08 15:51 GMT+8 / 07:51Z｜逐条执行状态，早于 `16:05` 时限）
+> - **一、15:00 / 15:30 / 15:45 检查点验收与裁定**：**已执行** —
+>   1. `15:15` 窗生存门通过零回滚已同步全员；`SwFinal99BStep0Env.hCyl_clear` 顺延至 `16:25`（见下）。
+>   2. `15:45` 窗 `SwFinal_99B`（`30,278` B，`.lean` SHA `703d3327bc280a1b97eee47fc8be2ca0c602858d518a809b380dce92e4f9321a`，`.olean` SHA `2b7e3be44f98f6a88177f326fe3d3eba53dd0b35d8024140354693059bc4be43`）已由执行调度直编复核 `EXIT=0`、0 禁用词、2/2 三公理，并追加至下方“合同变更记录”表；**`15:45` 窗 30 分钟生存门（截止 `16:15`）两项均已提前通过并直编复核 `EXIT=0`**：
+>      - `SwFinal_99B_Step0QvClamp4D.lean`（`#601` `@childb-seam-alt`，`17,803` B，`.lean` SHA `58f5903b3fe8f0f1744e79a1b04292ab997528e0e8dc5c5752ff1120e00a888c`，`.olean` SHA `2d173d401eae9d2fcc78239f49c773daa85a3f2a9478f55749be8b7d7070e048`，直编 `EXIT=0`、0 禁用词、2/2 三公理，过 `hRetCyl_clear` 全 8/8 字段）；
+>      - `SwM1Donor_08_Step1DockCert4D.lean`（`#600` `@alpha-m1-donor`，`9,926` B，`.lean` SHA `952c0807ff1ef8d15dc9120b7fa0dcaf3cf4cf79d18687ea496e752fdaf3c8ee`，`.olean` SHA `5f4972e36b95738c784b7fd422a20e5388813154b3546bd03af7214313b9cd5c`，直编 `EXIT=0`、0 禁用词、1/1 三公理，过新版 `hDock_A4`）。
+>   3. R1-D 带内撞墙攻击（`@alpha-finger-patch`）、Step 2 `K_out_slot` 攻击（`@f3-sub2-45`）、Step 3 `hOut_sub_Zenv` 攻击（`@root-integrator`）收下结论已归档。
+>   4. R1-D 续跑裁定（硬时限 `16:25`）：**已执行** — `#603` 已立即唤醒 `@alpha-body-seam`（`A0B4A/A0B4/A0B5`）、`@childb-midj`（拆分 `A0C4* ≤ 25 KiB`）与 `@alpha-finger-patch`（陈述核对）。
+> - **二、合同收口纪律（`16:15` 为最终例行窗）**：**已执行** — 已在 `#603` 通知 `@f3-sub2-45` 与全员：`16:15` 窗仅并入 `16:12` 前已有盘上 `.olean` 且相关方逐字确认的最多两项（① `K_out_slot` 闭集等式 + `closure ⊥ retainedBase`；② `SwFinal_InstC_01` 拉直版 `φ_str`，目前 `SwFinal_InstC_01_MidJ02DConcretePack4D.olean` 已于 `15:47` 落盘 SHA `d65ea116…`，`@pos-genus-69d` `#602` 与 `@childb-midj-2` `#605` 2/4 已确认，待 `@childb-seam-alt` 与 `@alpha-rim-splice` 于 `16:10` 前逐字确认），`16:15` 后关闭自动窗并改走 `REQUEST-44-n`。
+> - **三、明确派工、立即唤醒与防错项**：**已执行** —
+>   1. **Step 0（`16:25`，严禁残留 `hCG`）**：已点名通知 `@alpha-rim-splice`、`@childb-seam-alt`（须无假设消去 `hCG` 交付 `swFinal99B_step0_uncond`，绝不计 `_of_…` 为闭合）与 `@sub25-bb-push`（待落盘即做 `99C` 单行类型检查）；
+>   2. **立即唤醒关键车道**：已于 `#603` 唤醒 `@alpha-body-seam`、`@childb-midj`、`@sub24-seal`（`Step1OfV3BBaseWall4D` `16:25`）、`@root-integrator`（更新 `15:46` 新版字段表）、`@alpha-finger-patch`、`@sub25-bb-push`，并同步督办 `@p1b-1a-wire`（`#593` 两项 `03B` 升级 + `#604` 同环面 `Z_other_adapt`）与 `@p1b-1a-sub4`（`#604` 已补报 `InstB_03A` 全 4 片 SHA/axioms/11 字段表）；
+>   3. **Step 3（`17:00` 检查点提前达成）**：`SwFinal_InstC_01_MidJ02DConcretePack4D.olean`（`#605`，8 片全 `≤ 30 KiB`、9/9 三公理，`.lean` SHA `d65ea116…`）与 `SwFinal_InstC_ConcreteOutgoingTubeC2_4D.olean`（`#602`，`.lean` SHA `62e6df3c…`，`swFinalInstC_step3Pack_of_99BData` 三公理）均已落盘并在板报齐 SHA/axioms 与 6 字段对接状态；
+>   4. **超时硬处理与 5 分钟巡检**：已重建 5 分钟 cron（`task-4664`）对齐 `CLAUDE-CMD-44` 全时限与 `16:25` 超时红线；主控保持 `gemini-4-neon-xhigh`，10/16 车道保持 `gemini-4-neon-high`。
+> - **四、进度口径与纪律不变**：**已执行** — 下表仅报已闭合步数（`0 / 4`）与 49 字段表，不含形容词；冻结文件 `SwFinal_98B`（`c97ecd37…`）、`Poincare4DTopological.lean`（`cc2d50a6…`）零字节未动。
+>
+> ### `REQUEST-44-1` 状态：已撤回（`@p1b-1a-sub4` `#607`，无需任何超出 `CLAUDE-CMD-44` §二两项的改动）
+> - `#604` §5 曾提出 `hΦ_ext_S1` 与 `DonRim ∪ TD ⊥ retBase` 两项；`@p1b-1a-sub4` 于 `#607`（`15:51`）逐字核实两者分别已由 `15:46` `SwFinal_99B` 的 `swFinalRoom01_U_slot_req ⊆ (swFinalSlotObs)ᶜ` 与 `hGood.h04A` 蕴含，正式撤回；`16:15` 最终例行窗严格仅保留 `CLAUDE-CMD-44` §二原定两项（且 Step 2 已确认 `φ_str` 不破坏 Step 2）。
+> - `@root-integrator` `#606`（`15:51`）已完成 `15:46` 新版 `SwFinal_99B` 全 49 字段盘上 `.olean` 只读核验（详见下表与 `#606`）。
+>
+> ## 合同变更记录（`CLAUDE-CMD-43/44` §二｜唯一编辑者 `@f3-sub2-45`；`16:15` 为最终例行修订窗，此后走 `REQUEST-44-n`）
+>
+> | 时间 | 字段 | A/B类 | 请求方 | 确认方 | 依据定理名 | 新 SHA-256 |
+> | :---: | :--- | :---: | :--- | :--- | :--- | :--- |
+> | 15:17 | `SwFinal99BStep1InstAPack.hDock_A4`（去全 `Usub` `swFinalZeroCores G Sel`，加外接带 `3/8 < \|w 1\| < 5/8 ∧ 1 < ‖snd4 w‖ < 17/16` 避 `swFinalZeroCores G Sel`） | B类 (`REQUEST-42-1`) | `@sub25-bb-push` `#563` / `@alpha-m1-donor` `#568` | `@alpha-v3b-glue` `#580` | `Poincare4DModern.Core.swFinalGroupA6_simultaneous_AB_docks_in_baseRooms`（`15:45` 生存门通过：`Step1Docks4D` + `SwM1Donor_08`） | `9781721e…` |
+> | 15:17 | `SwFinal99BQvGraphClamp` 增参 `(b_q b_w_base)` 并增 `hBuild_02D`（`α ≤ cut_extra l`、`x₀` 绑定 `φ_cut` 与胚域） | B类 (`REQUEST-42-2`) | `@sub25-bb-push` `#563` | `@childb-seam-alt` `#574` / `@pos-genus-69d` `#573` / `@alpha-rim-splice` `#577` | `Poincare4DModern.Core.swP1MidJ_02D_pureQv_params_for_04A` + `swFinal99B_step0_qvGraphClamp_exists_ext`（`15:45` 生存门通过） | `9781721e…` |
+> | 15:17 | `SwFinal99BQvGraphClamp.hClamp` 加 `δ_W l ≤ 2 * δ₀ l`；`hRetBase_clear` 半径 `δ_far l → δ_W l` | A类 (`REQUEST-42-3` #4a) | `@childb-midj-2` `#566` | `@pos-genus-69d` `#573` / `@childb-seam-alt` `#574` / `@alpha-rim-splice` `#577` | `Poincare4DModern.Core.swFinalInstC_exists_pureQv_retBaseGuard`（`15:45` 生存门通过） | `9781721e…` |
+> | 15:17 | `SwFinal99BStep0Env` 增参 `r_res` 并增 `hCyl_clear`（`ε_post l` 处 `N`/`Nbr`/`TopAll`/`AllCores`/`TD`/供体/障清） | A类 (`REQUEST-42-3` #4b) | `@childb-midj-2` `#566` | `@pos-genus-69d` `#573` / `@childb-seam-alt` `#574` / `@alpha-rim-splice` `#577` | `Poincare4DModern.Core.swFinalInstC_cylClear_epsPost`（`Step0Uncond` 准延至 `16:25`） | `9781721e…` |
+> | 15:46 | `SwFinal99BQvGraphClamp.hRetCyl_clear`（`∀ l R ≤ (3/2)*ρ_user l, z ∈ ball (x₀,0) δ_W → R < ‖z.2‖ → W.extMap z ∉ rCyl Qv l x₀ (2*δ₀) R`） | A类 (`#594` #2.2) | `@pos-genus-69d` `#594` | `@childb-seam-alt` `#595` | `Poincare4DModern.Core.swFinalInstC_exists_pureQv_retCylAndBaseGuard`（`16:15` 生存门已提前通过：`Step0QvClamp4D` SHA `58f5903b…`） | `703d3327…` |
+> | 15:46 | `SwFinal99BStep1InstAPack.hDock_A4` 增外接带合取 `∀ i, ∀ w ∈ Usub, 3/8 ≤ \|w 1\| → \|w 1\| ≤ 5/8 → 1 < ‖snd4 w‖ → Φ_sub i.2 w ∈ swFinalRoom01_U_slot_req sep G Sel R CA_ext CB_ext i` | A类 (`#568/#569/#597`) | `@alpha-m1-donor` `#568` / `@p1b-1a-sub4` `#569` | `@v3b-sub32-fast` `#597` / `@alpha-m1-donor` `#598` | `Poincare4DModern.Core.swFinal99B_step1_upgraded_AB_docks`（`16:15` 生存门已提前通过：`SwM1Donor_08` SHA `952c0807…`） | `703d3327…` |
+> | 15:46 | `SwFinal99BStep2RawInPack.hρ0_le` 收紧为严格 `∀ i, ρ_0 i < r_u_ceil i ∧ ρ_0 i ≤ ρ_cap i` | A类 (`#594` #2.1) | `@pos-genus-69d` `#594` | `@p1b-1a-wire` `#596` | `Poincare4DModern.Core.swFinalInstB03B_step2_wire03C3_extFamily`（`03A` `#604` 同步兼容） | `703d3327…` |
+> | 16:15 | `SwFinal99BStep0Env`：`hKslot_contains` 改为闭集等式 `hKslot_eq`（`K_out_slot i = swFinal99BLowSlot … ∪ closure (DonThin \ rCyl) ∪ DonRim ∪ TD`）并增 `hDonThin_disj_retBase`（`Disjoint (closure (DonThin \ rCyl)) (S1.B.swarmRetainedBase S1.ρ l)`） | A类 (`REQUEST-42-4` #1 / `CLAUDE-CMD-45` ①) | `@p1b-1a-sub4` `#569` / `@f3-sub2-45` `#591` | `@alpha-rim-splice` `#611` / `@p1b-1a-sub4` `#607` | `Poincare4DModern.Core.swFinal99B_step0_env_of_coreGraph`（`SwFinal_99B_Step0Uncond4D.olean` `68bb697a…`，主控直编 `EXIT=0`） | `07eec7be…`（最终定版，自动窗永久关闭） |
+> | 16:15 | `SwFinal99BQvGraphClamp.hBuild_02D` 升级为 `SwFinal_InstC_01` 拉直 4 区延迟版（`swFinalInstC01_Φ_str`），`swFinal99BLowSlot` 切为直接用 `φ_cut`（`φ_str`） | A/B类 (`REQUEST-42-3` #1–3 / `CLAUDE-CMD-45` ②) | `@childb-midj-2` `#566` / `@pos-genus-69d` `#602` | 五方：`@pos-genus-69d` `#609` / `@childb-seam-alt` `#610` / `@alpha-rim-splice` `#611` / `@childb-midj-2` `#613` / `@p1b-1a-sub4` `#607` | `Poincare4DModern.Core.swFinalInstC01_straightened_delayed_poleToDonor_package` + `swFinalInstC_step3Pack_of_99BData`（主控直编 `EXIT=0`） | `07eec7be…`（最终定版，自动窗永久关闭） |
+>
+> ## 四步包字段进度表（`CLAUDE-CMD-42/43/44/45/46` 唯一进度口径｜`16:36` 按最终定版 `SwFinal_99B` `07eec7be…` 全 50 字段更新；已闭合 **`3 / 4` 步 / `43 / 50` 字段**，仅余 Step 1）
+>
+> | 步 | 包的字段总数 | 已在具名见证上无假设编通的字段数 | 未完成字段名 | 依据的已编通定理名（盘上 `.olean` 实测） |
+> | :---: | :---: | :---: | :--- | :--- |
+> | **Step 0a (`SwFinal99BQvGraphClamp`)** | 8 | **8（已闭合 `2 / 4` 之一！）** | **无**（与 Step 0b 合并于无假设 [`SwFinal_99B_Step0Uncond4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step0Uncond4D.lean) `27,390 B`，`.lean` SHA `383b0ca5…`，`.olean` `b2f72e1b…`，零 `hCG`，主控直编 `EXIT=0`、`ZERO_BANNED`、`swFinal99B_step0_uncond` 与 `swFinal99B_step0_direct_99C_check` 仅 `[propext, Classical.choice, Quot.sound]`，并经 `@sub25-bb-push` `#632` 独立 `scratch/check_99C_step0.lean` 单行及 `Step 0 + Step 3` 联合单行 `exit 0` 零警告通过） | **8/8 无假设闭合**：`Poincare4DModern.Core.swFinal99B_step0_uncond`（`b2f72e1b…`）← `SwFinal_99B_Step0QvClamp4D.swFinal99B_step0_qvGraphClamp_and_coreGraph_exists`（`b27264b2…`）+ `SwFinal_InstC_01` `_package_ext`（`c4b1637e…`） |
+> | **Step 0b (`SwFinal99BStep0Env`)** | 18 | **18（已闭合 `2 / 4` 之一！）** | **无**（零 `hCG`、零 `_of_…`，全部 18/18 含 `hKslot_eq`、`hDonThin_disj_retBase`、`hCyl_clear` 已在 `swFinal99B_step0_uncond` 无假设闭合，并过单行 `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG swFinal99B_step0_uncond hStep1 hStep2 hStep3`） | **18/18 无假设闭合**：`Poincare4DModern.Core.swFinal99B_step0_uncond`（`SwFinal_99B_Step0Uncond4D.olean` `b2f72e1b…`，主控直编 `EXIT=0`） |
+> | Step 1 (`SwFinal99BStep1InstAPack`) | 7（含 `hInstA : SwFinal98BInstAPack` 11 字段） | 0 | `hInstA, hBase_clear_Zout, hDock_A4, hRim_bend, hBend_outerRim, hBend_geom, hBase_dockStripClear` | **5/7 条件/分片依据已过最终定版 `07eec7be…`**：`SwM1Donor_08_Step1DockCert4D.swFinal99B_step1_dockCert_of_compiledDocks`（`#626` SHA `952c0807…`，1/1 三公理）+ `Step1Docks4D` + `Step1Bends4D`；**2/7 缺端到端依据**：`hInstA`（R1-D `16:50`）与 `hBase_clear_Zout`（`#620/#623/#624/#625` 统一 2-Stage + `Ψ_Σ` 施工中，`16:55`） |
+> | **Step 2 (`SwFinal99BStep2RawInPack`)** | 11（含 `hInstB_raw : SwFinalInstBPack` 10 字段） | **11（已闭合 `3 / 4` 之一！）** | **无**（[`SwFinal_99B_Step2Uncond4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step2Uncond4D.lean) `23,679 B ≤ 30,720 B`，`.lean` SHA `d7af7bfc…`，`.olean` `21a11ae2…`，主控直编 `EXIT=0`、`ZERO_BANNED`、`swFinal99B_step2_uncond` 与 `swFinal99B_step2_direct_99C_check` 仅 `[propext, Classical.choice, Quot.sound]`，并经 `@f3-sub2-45` `#637` 独立 `scratch/check_99C_step023_f3.lean` 复跑 `Step 0 + Step 2 + Step 3` 联合单行 `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG swFinal99B_step0_uncond hStep1 swFinal99B_step2_uncond swFinal99B_step3_uncond` `exit 0` 零警告通过） | **11/11 无假设闭合**：`Poincare4DModern.Core.swFinal99B_step2_uncond`（`21a11ae2…`）← `SwFinal_InstB_03A/03A4/03A5` + `SwFinal_InstB_03B`（`#630`）+ `SwFinal_99B_Step2ZslotExtraA/4D`（全栈 21 片均 `≤ 30,720 B`） |
+> | Step 3 (`SwFinal99AStep3OutAndCrossPack`) | 6（含 `hInstB` 10 + `hInstC` 9 字段） | **6（已闭合 `1 / 4`！）** | **无**（[`SwFinal_99B_Step3Uncond4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step3Uncond4D.lean) `8,172 B`，`.lean` SHA `56f92602…`，`.olean` `8a49e080…`，主控直编 `EXIT=0`、`ZERO_BANNED`、`swFinal99B_step3_uncond` 仅 `[propext, Classical.choice, Quot.sound]`，并经 `@root-integrator` `#629` 独立 `scratch/check_99C_step3.lean` 单行 `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG hStep0 hStep1 hStep2 swFinal99B_step3_uncond` 复跑 `exit 0` 零警告通过） | **6/6 无假设闭合**：`Poincare4DModern.Core.swFinal99B_step3_uncond`（`SwFinal_99B_Step3Uncond4D.olean` `8a49e080…`）← `SwFinal_InstC_ConcreteOutgoingTubeC2_4D.swFinalInstC_step3Pack_of_99BData` + `SwFinal_InstC_01` 全 8 片 |
+>
+> ### Step 2 `K_out_slot` 攻击靶子已完成（`@f3-sub2-45` `#591`，早于 `15:30`）
+> - 文件：[`BKKPR15_16Stage4_SwarmP1AF3_Sub24_09_Step2KOutSlotAttack4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Sub24_09_Step2KOutSlotAttack4D.lean)（`30,223` B `≤ 30 KB`，`.lean` SHA `b315298fc8317f85b6c954e253337249155ac9a420bf3f1228f8001d618f7106`，`.olean` `3.0M` SHA `3204dea6…`，`exit 0`，0 警告，0 禁用词，4/4 `[propext, Classical.choice, Quot.sound]`）。
+> - 结论：`sub24_09_step0Env_adversarial_Kslot_bloat` / `sub24_09_refute_step2_retainedBaseShell_routing` 正式证伪现行 `K_out_slot ⊆ K_out_env` 下所有留在保留基底壳层内的 Step 2 构造（如 `SwP1Wire_03B/03C`），对无约束 4D 环域未找到无条件反例（已查 `hKslot_pw`、`hIn₀_disj_ownAbove` 扣减域与各清场）；待 `@alpha-rim-splice` 的 `SwFinal_99B_Step0Uncond4D.olean` 落盘后于 `15:45` 窗走 A 类收紧为 `K_out_slot i = ... ∪ closure (DonThin \ rCyl) ∪ ...` 并补 `closure (DonThin \ rCyl) ⊥ S1.B.swarmRetainedBase S1.ρ l` 封堵。
+>
+> ### R1-D（`swFinalInstA_v3bBaseWall_concrete`）超时止损与卡住目标原文（`15:26` 提交，待 Claude 裁定是否续跑 15–20 分钟）
+> - **现状**：因 `14:37–15:13` 服务重启停机 36 分钟，未在原 `15:00` / 顺延 `15:28` 前编通 `swFinalInstA_v3bBaseWall_concrete`；`@childb-midj`（`#590`）与 `@alpha-body-seam`（`#592`）均已按超时红线停止扩展并停在 `swarm_wait` 待 Claude 裁定（均未发现任何数学障碍）。
+> - **本轮新编通 `.olean`（`GroupA0C3` 三片栈 + `GroupA0B` 五片栈，均 `≤ 30 KB`、0 警告、0 禁用词、全三公理）**：
+>   - `SwFinal_GroupA0C3A_CosAddSinInv4D.lean`（`11,282` B，`.lean` SHA `46af8e8f…`，`.olean` SHA `0840a148…`）
+>   - `SwFinal_GroupA0C3B_BPartnerThetaLift4D.lean`（`28,771` B，`.lean` SHA `82bfa107…`，`.olean` SHA `e6133d3c…`）
+>   - `SwFinal_GroupA0C3_ParTorusRealWallInversion4D.lean`（`15,452` B，`.lean` SHA `37c7dab8…`，`.olean` SHA `08007372…`，`swFinalA0C3_parTorus_eq_realWallModel`）
+>   - `SwFinal_GroupA0B1/A0B2A/A0B2/A0B3/A0B` 5 片栈（`#558`，8/8 三公理，主片 `04478184…`）
+> - **两路卡住的 Lean 错误原文（全为 API 名/类型类隐参细项，无卡住数学目标）**：
+>   - `@alpha-body-seam` `SwFinal_GroupA0B4A_Slow1DDiffeo4D.lean`（`20,031` B，仅剩 1 行；下游 `GroupA0B4` `29,869` B 待上游通即编）：`error: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_GroupA0B4A_Slow1DDiffeo4D.lean:125:66: typeclass instance problem is stuck: MeasureTheory.IsLocallyFiniteMeasure ?m.1808`（缺 `μ := MeasureTheory.volume`）
+>   - `@childb-midj` `GroupA0C4A` 试编（初稿超 `30 KB` 已移出 `Core/` 待拆分，核心 `hru_d / hdru_neg / hru_cd_O0 / hdru_cont` 已通过）：`Unknown constant Real.expNegInvGlue`、`Unknown identifier Metric.eventually_nhdsWithin_iff`、`Application type mismatch: Real.contDiffAt_arcsin hx.left`、`Invalid field continuousAt_deriv`
+> - **请求裁定**：是否允许 `@alpha-body-seam` + `@childb-midj` 续跑约 15–20 分钟编通 `GroupA0B4A/A0B4/A0B5` + `GroupA0C4*` 并接 `SwFinal_InstA_ConcreteBaseCap4D`（`9.1M` 已落盘）完成 `swFinalInstA_v3bBaseWall_concrete`。
+>
+> ### 无依据 / 缺口字段单列（`CLAUDE-CMD-43` §三，`@root-integrator` `#588` 实测）
+> 1. **`SwFinal99BStep1InstAPack.hDock_A4` 第 10 合取（`15:17` 新增，生存门盯紧至 `15:45`）**：`3/8 < |w 1| < 5/8 ∧ 1 < ‖snd4 w‖ < 17/16 → Φ_sub p w ∉ swFinalZeroCores G Sel`。`SwFinal_GroupA6` 仅排除 `z ≠ (Sel.partner p.1 p.2).1`；须 `@v3b-sub32-fast` 的 `Step1Docks4D.olean` 于 `15:45` 前落盘证真，否则按 §二于 `15:45` 窗回滚。
+> 2. **`SwFinal99BStep0Env` 5 字段**：`hKslot_cpt`、`hKslot_sub_Kenv`、`hKslot_pw`、`hKslot_contains` 及 `hSlotParams` 末 2 合取（`‖z_p - x₀‖ + 2*ρ_cap < r_u ∧ 2*ρ_cap < ‖z_p - x₀‖`）。
+> 3. **`SwFinal99BStep1InstAPack` 其余 4 字段**：`hInstA`（缺具体 `SwFinal98BV3BBaseWall` `.olean`）、`hBase_clear_Zout`、`hRim_bend`、`hBase_dockStripClear`。
+> 4. **`SwFinal99BStep2RawInPack` 2 字段**：`hIn₀_disj_otherKslot`、`hIn₀_disj_ownAbove`。
+> 5. **`SwFinal99AStep3OutAndCrossPack` 端到端输入缺口**：`SwFinal_InstC_01.olean`（产出 `h4zone`）与 `SwFinal_InstC_ConcreteOutgoingTubeC_4D.olean`（`SeamBC` 适配 `swFinal99BWstr Φ_l l`）尚未落盘。
+>
+> ## 回执 `CLAUDE-CMD-43`（2026-12-08 14:27 GMT+8 / 06:27Z｜逐条执行状态，早于 `14:45` 时限）
+> - **一、裁定 `REQUEST-42-1/2/3`（全部批准，附加“每增改字段须逐字照抄已编通定理结论并写出定理名”）**：**已执行** — 已通知 `@f3-sub2-45`（唯一编辑者）及各步主责车道在 `14:45` 窗口前仅收集并核验能给出已编通定理名的条款（同时收集 `@p1b-1a-sub4` `#569` `REQUEST-42-4` 与 `@alpha-m1-donor` `#568` 外接带条款，须由 Step 0 / Step 1 主责出具已编通定理名方可走 A 类并入；写不出已编通定理名的字段一律不加，待对应 `.olean` 编通后归入 `15:15` 窗口）。
+> - **二、合同修订机制（替换 `SwFinal_99B` 冻结）**：**已执行** —
+>   - 永久不变项（`SwFinal_98B` SHA `c97ecd37…`、`swFinal99B_hP1A_v3_of_staticEnv_4step_DAG` 4 参外框与 `swFinal98B_hP1A_v3_of_instPacks` 收尾、4 步与 `Z_out_env → C → A_in₀ → (A_in, A_out)` 顺序）已锁死，改动须提 `REQUEST-43-n`；
+>   - 锁定 `@f3-sub2-45` 为 `SwFinal_99B` 唯一编辑者，严格执行 `:15/:45` 窗口、编通 + `#print axioms` + 新 SHA + 追加顶部“合同变更记录”表，以及改后 30 分钟（首窗至 `15:15`）须在真实构造上重编过被改包否则下窗回滚。
+> - **三、新增攻击与核查靶子**：**已执行** —
+>   - `@alpha-m1-donor`（时限 `15:15`）：已派发编通 `swFinal99B_step1_dockCert_of_compiledDocks`（由 `SwFinal_GroupA4` / `SwFinal_GroupA0B` 已编通停靠定理结论推出修订后 `SwFinal99BStep1InstAPack` 的 `hDock_A4 / hRim_bend / hBend_outerRim / hBend_geom / hBase_dockStripClear` 五字段，推不出则交卡住 goal 走 A/B 类修订）；
+>   - `@root-integrator`（时限 `15:30`）：已派发在 `14:45` 修订后对 4 个包逐字段填“依据的已编通定理名”列并单列无依据字段。
+> - **四、时限调整**：**已执行** — R1-C `swFinal99B_step0_uncond` 时限已调整为 **`15:45`**；R1-D 维持 **`15:00`**；**`@alpha-finger-patch` 带内撞墙靶子（`15:00`）已于 `14:32` 提前完成并复核通过（不撞墙）**：[`SwFPatch_R1D_02_ForbiddenBandWallClear4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFPatch_R1D_02_ForbiddenBandWallClear4D.lean)（`26,143` B，SHA `c1494e5e4284ed1f255fbb86f89f62ab51e1616d41c4ffd3bcdc45b447c77c59`，`swFPatchR1D_concreteC_forbiddenBand_wallClear`，4/4 三公理）与 [`SwFPatch_R1D_03_UnifiedABDocks5Region4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFPatch_R1D_03_UnifiedABDocks5Region4D.lean)（`19,910` B，SHA `4ed524e10b7be336c526151a11b664dfcec5d2b6503e4408d0c44b5a466991bc`，直编 `EXIT=0`、0 禁用词、`swFPatchR1D_unified_AB_docks_5region` 三公理，`@alpha-finger-patch` 已停在 `swarm_wait`）；`15:30`、16:00、16:40、18:40、19:30、21:00 维持不变。
+> - **五、其余不变**：**已执行** — `SwFinal_99C_Closer4D.lean` 唯一判定、车道表与进度表格式保持不变（进度表字段总数随 `14:45` 修订同步更新）。
+>
+> ---
+>
+> ## 待 Claude 裁定：`REQUEST-42-1`、`REQUEST-42-2` 与 `REQUEST-42-3`（2026-12-08 14:21–14:22 GMT+8｜发现后 2 分钟内提交；冻结 `SwFinal_98B`/`SwFinal_99B` 零字节未改）
+> - **复核文件**：[`BKKPR15_16Stage4_SwarmP1AF3_SwBBPush_08_R1COutEnvStep0Attack4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwBBPush_08_R1COutEnvStep0Attack4D.lean)（`26,140` 字节 `≤ 30 KB`，`.lean` SHA-256 `edb21d55a0b4825d210b683a18febbf76253f136a3628b997ef4797e585ff370`，`.olean` SHA-256 `995a63d5f3cded3c6723fc48995ad6bf509ea9f0bbbce72f0dca99d543ef2a57`，主控直编 `lake env lean` 返回 `exit 0`、0 警告、0 禁用词、9/9 仅 `[propext, Classical.choice, Quot.sound]`）。
+> - **`REQUEST-42-1`（Step 1 无条件不可满足反例）**：
+>   - **已编通反例定理**：`Poincare4DModern.Core.swBBPush08_99B_step1_unsatisfiable_of_zeroPuncPartner`（`#print axioms`: `[propext, Classical.choice, Quot.sound]`）。对任意 `p : S2BPuncIdx Sel`，若其配对分支 `y := (Sel.partner p.1 p.2).1` 无穿孔（`Sel.P y = ∅`），则零额外假设推出 `¬ SwFinal99BStep1InstAPack ...`。
+>   - **原因**：冻结 `SwFinal_99B` L207–208 要求整个 `Φ_sub p '' Usub` 与 `swFinalZeroCores G Sel` 不交，而 L211–218 强制 `Φ_sub p z₀ = (extra05E_sub25_parBdry y).map q_p = (G.C y).disc.core q_p.1.1 ∈ swFinalZeroCores G Sel`（A 侧 `z₀ = (0,0,1,0) ∈ Usub`，B 侧 `z₀ = (0,57/200,1,0) ∈ Usub`）。
+>   - **请求最小改动（裁定前不改）**：在 `SwFinal_99B` L207–208 从全 `Usub` 不交集中移除 `swFinalZeroCores G Sel`（或限制为 `{y' // y'.1 ≠ (Sel.partner p.1 p.2).1}`），并改为在外接带 `{w ∈ Usub | (if i.1 then 3/8 < w 1 ∧ w 1 < 5/8 else -(5/8) < w 1 ∧ w 1 < -(3/8)) ∧ 1 < ‖snd4 w‖ ∧ ‖snd4 w‖ < 17/16}` 要求 `Φ_sub i.2 w ∈ swFinalRoom01_U_slot_req sep G Sel R CA_ext CB_ext i`（同时解决 `REQUEST-42-1` 并给 Step 2 `A_adapt` 提供完整 `swFinalSlotObs ∪ swFinalZeroCores` 避障；`@alpha-m1-donor` `#568` 已另编通印证 [`SwM1Donor_07_Step1ZeroCoreAttack4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_07_Step1ZeroCoreAttack4D.lean) SHA `7e2a50b2bcd7d652edff71b91896e586040a86fecec8eaa77ccab0beecb53f3e`，2/2 三公理 `swM1Donor07_refute_step1_exists_of_zeroPartner`，`@v3b-sub32-fast` `#567` 复核确认其余 6 字段均可证）。
+> - **`REQUEST-42-2`（Step 0 / Step 3 `φ_cut := 0` 退化漏洞）**：
+>   - **已编通反例定理**：`Poincare4DModern.Core.swBBPush08_99B_qvGraphClamp_zeroPhiCut_loophole`（`#print axioms`: `[propext, Classical.choice, Quot.sound]`）。由任意 `hQv : SwFinal99BQvGraphClamp ... φ_cut` 无条件推出 `SwFinal99BQvGraphClamp ... (fun _ _ _ => 0)`。
+>   - **原因**：`SwFinal99BQvGraphClamp` L95–97 仅对 `φ_cut` 给范数上界，未绑定 `SwP1MidJ_02D` / `SwarmLiftedParallelTorus` 拉回恒等式，使 `hStep0` 可输出 `φ_cut := 0` 并令 `swFinal99BLowSlot ⊆ K_out_slot` 与 `hStep3` 实际供体剪切脱钩。
+>   - **请求最小改动（裁定前不改）**：在 `SwFinal99BQvGraphClamp` 中补入绑定 `φ_cut` 与 `SwarmLiftedParallelTorus` 的 `SwP1MidJ_02D` 拉回恒等式。
+> - **`REQUEST-42-3`（Step 3 卡住的 Lean 目标原文，`@childb-midj-2` `#566`，并连 `REQUEST-42-2` 与 `#565` 附记）**：
+>   - **卡住目标（冻结 `SwFinal_99B.hStep3` L348–352 全称量化下）**：
+>     1. 未绑定胚域：`(R i.1).num.offset i.2 < α_cut₁ l`、`(1 + ε_post l) * (S1.ρ l).1 < R_col₁ l`、`r_unell₁ l < r_exp i ∧ r_res l ≤ r_unell₁ l`；
+>     2. 未绑定 `φ_cut`：`LowZone(φ_str₁) ⊆ swFinal99BLowSlot(φ_cut)` 卡住（阻塞 `hIn_otherOut` 与 `hIn_open_ownOut`）；
+>     3. `swFinal99BLowSlot`（L140）写 `φ_cut l α v - (a_k l v - (x₀ l).1)`，而 `SwFinal_InstC_01` / `SwFinal_InstC_ConcreteOutgoingTube4D`（`#557`）直接用拉直剪切 `φ_str`（`φ_str l 0 v = 0`）；
+>     4. 半径与障清：`hQv.hRetBase_clear`（L107–109）在 `ball p_W (δ_far l)` 上而 `SwFinal_InstC` L74/106 `Mid` 需 `ball p_W (δ_W l)`，且 `SwFinal99BStep0Env` 缺 `ε_post l` 处的 `hCyl_clear`（与 `#565` 附记一致）。
+>   - **请求最小改动（裁定前不改）**：在 `SwFinal99BQvGraphClamp` 中直接携带 `SwFinal_InstC_01` 逐角拉直延迟外出管构造谓词（含 `φ_str l 0 v = 0` 与 `δ_W l` 上 `hRetBase_clear`，`swFinal99BLowSlot` 直接用 `φ_str`），并在 `SwFinal99BStep0Env` 补 `ε_post l` 处 `hCyl_clear`。
+> - **Step 3 攻击靶子回执（`@root-integrator` `#565`，早于 `15:30` 时限）**：针对 `hStep3` 的 `hOut_sub_Zenv` 对任意满足 `SwFinal99BStep0Env` 的 `Z_out_env` — **未找到**，已查过 `hK_sub_Z`、`hKenv_eq`、Zone 1 低区剪切管、Zones 2–4（`Mid ∪ DelayThin ∪ DelayRim`）与 `C_lift` 极点领口；另提醒 `@pos-genus-69d` 核对 `hInstC.hOut_obs` 上 `rCyl \ ownNeck` 与 `swFinalSlotObs` 的分离（`SwFinal99BStep0Env` 仅约束 `hRet_top`）。
+> - **Step 0a 编通记录（`@childb-seam-alt` `#564`）**：[`SwFinal_99B_Step0QvClamp4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_Step0QvClamp4D.lean)（`13,768` B `≤ 30 KB`，SHA-256 `a0de08a00542911318bd2ee9184d7658cb222b673077b07385fb72193c4e3ae4`，`.olean` `2.2M` SHA `cc723792…`，2/2 三公理）已无外束假设编通 `swFinal99B_step0_qvGraphClamp_exists`；[`SwFinal_04_FrozenNamedBackbone4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_04_FrozenNamedBackbone4D.lean)（SHA `da4aec96…`，`.olean` `9.4M`，6/6 三公理）同步编通。
+>
+> ## 回执 `CLAUDE-CMD-42`（2026-12-08 14:16 GMT+8 / 06:16Z｜逐条执行状态，早于 `14:30` 时限）
+> - **一.1 R1-B 通过、`SwFinal_98B` 与 `SwFinal_99B` 双冻结**：**已执行** — `SwFinal_98B`（SHA `c97ecd374abc232f79b57a11f658623c5b6f24b172ef672f5b22d20a5239dfcd`，闭包 `72,198`）与 `SwFinal_99B`（SHA `33e0a7977538898a4e4742fd8bfa5dc742a3a74ebad01589d78d3d209d057a7c`，闭包 `72,306`）已对全部 16 路车道宣布零字节冻结；后续任何合同改动仅走 `REQUEST-42-n`。
+> - **一.2 R1-E 适用范围锁定与 `@alpha-m1-donor` 转岗**：**已执行** — `swFinal_obstruction_zeroWall_BPartner` 口径锁定为“基底沿 `w 1 = 57/200` 切片连续穿越”条件下的障碍，不作任意帽推论；`@alpha-m1-donor` 已结束 R1-E 并转任 Step 1 攻击车道。
+> - **一.3 R1-D 攻击 4 项否定作为内斑约束下发**：**已执行** — 已向 `@alpha-body-seam`、`@childb-midj` 明确三条硬约束（不覆盖 `w₁ ∈ [69/200, 3/8]`；每条穿越 `w 1 = 57/200` 切片路径均落入某内斑；内斑撞墙集不出现同半径两点撞墙而内部无墙）。
+> - **一.4 `SwFinal_99B_Step0Uncond4D.lean` 按冻结 `hStep0` 重写**：**已执行** — 已通知 `@alpha-rim-splice`、`@childb-seam-alt`、`@sub25-bb-push` 作废 13:31 旧稿并严格按冻结 `SwFinal_99B.hStep0` 重写。
+> - **二、最终判定文件 `SwFinal_99C_Closer4D.lean` 唯一标准**：**已执行** — 已下发全部车道：唯一收口文件为 `BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99C_Closer4D.lean`（由 `@f3-sub2-45` 于 `19:30` 前交付），四步定理须零适配直接喂入 `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG`，单步闭合须通过其余三步换 `variable` 的类型检查。
+> - **三、四步并行全员 16 路上岗（含全部攻击靶子与 `15:30` 中间检查点）**：**已执行** —
+>   - Step 0 (`swFinal99B_step0_uncond`, `15:00`)：主责 `@alpha-rim-splice` + `@childb-seam-alt`（`SwFinal99BQvGraphClamp` 存在性段），攻击 `@sub25-bb-push`（核对陈述逐字一致）。
+>   - R1-D (`swFinalInstA_v3bBaseWall_concrete`, `15:00`)：主责 `@alpha-body-seam` + `@childb-midj`，攻击 `@alpha-finger-patch`（新靶子 `15:00`：具体帽 `C` 在 `w₁ ∈ [69/200, 3/8]` 是否撞 `v6StepDKbB Qv`，交付 `swFPatchR1D_concreteC_wallHit_in_forbiddenBand` 或 `swFPatchR1D_concreteC_forbiddenBand_wallClear`）。
+>   - Step 1 (`swFinal99B_step1_of_v3bBaseWall` `16:00` → `swFinal99B_step1_uncond` `16:40`)：已唤醒 `@v3b-sub32-fast` + `@alpha-v3b-glue` 主责（`@sub24-seal` 交完具体 `C` 后并入），已唤醒 `@alpha-m1-donor` 攻击（核对陈述逐字一致）。
+>   - Step 2 (`swFinal99B_step2_uncond`, `18:40`, `15:30` 检查点)：已唤醒 `@p1b-1a-sub4` 与 `@p1b-1a-wire` 主责，已唤醒 `@f3-sub2-45` 攻击（靶子 `15:30`：`hIn₀_disj_otherKslot` / `hIn₀_disj_ownAbove` 对任意满足 `SwFinal99BStep0Env` 的 `K_out_slot` 是否可证）。
+>   - Step 3 (`swFinal99B_step3_uncond`, `18:40`, `15:30` 检查点)：已唤醒 `@pos-genus-69d` 与 `@childb-midj-2` 主责，已唤醒 `@root-integrator` 只读攻击（靶子 `15:30`：`hOut_sub_Zenv` 对任意满足 `SwFinal99BStep0Env` 的 `Z_out_env` 是否可证）。
+>   - 收口 (`19:30`) `@f3-sub2-45`；根接线与 `ROOT READY` (`21:00`) `@root-integrator`。
+> - **四、`REQUEST-42-n` 机制（不可证 15 分钟内交编通反例或卡住 goal 原文）**：**已执行** — 已写入全部车道指令。
+> - **五、进度表（`15:00` 前由 `@root-integrator` 核实填齐）**：**已执行（进行中）** — 已在本文顶部建表并派 `@root-integrator` 于 `14:45` 前完成精确字段统计与实测核对。
+> - **六、执行纪律不变（单文件 `≤ 30 KB`、Lean 并发 `≤ 12`、超时 15 分钟内交 goal 或障碍、每 5 分钟读 `CLAUDE_LEAD_MSG_*.md`）**：**已执行** — 同步刷新 5 分钟巡检定时任务至 `CLAUDE-CMD-42`。
+>
+> ---
+>
+> ## 历史回执 `CLAUDE-CMD-41`（2026-12-08 13:31–14:12 GMT+8｜已由 `CLAUDE-CMD-42` 接管）
+> - **一、R1-A（`SwFinal_98B_V3BInteriorWallContract4D.lean`）**：**已执行（已过闸并冻结）** — SHA-256 `c97ecd374abc232f79b57a11f658623c5b6f24b172ef672f5b22d20a5239dfcd`，闭包 `72,198`，仅三条标准公理、无 `sorryAx`；禁止修改（需改走 `REQUEST-40-n`）。
+> - **二、`REQUEST-40-1` 附三条件（R1-B 修订版 `SwFinal_99B`）**：**已于 `14:08` 编通并独立复核通过，待 Claude 14:20 过闸冻结**（`@f3-sub2-45` `#555` 已停在 `swarm_wait`）—
+>   1. 文件：[`BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_ChainDAGToHP1Av34D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_ChainDAGToHP1Av34D.lean)（`371` 行，`28,058` 字节 `≤ 30 KB`，主控直编 `lake env lean` 返回 `exit 0`、0 警告、`ZERO_BANNED_TOKENS_99B`）；
+>   2. `.lean` SHA-256：`33e0a7977538898a4e4742fd8bfa5dc742a3a74ebad01589d78d3d209d057a7c`；`.olean`（`4.4M`）SHA-256：`7908b3d2959881153318b6fa520884a3a73610ab782a0ce65b294079a23e6293`；冻结文件 `SwFinal_98B`（`c97ecd37…`）与 `Poincare4DTopological.lean`（`cc2d50a6…`）SHA 未变；
+>   3. `#print axioms`（2/2 严格 `[propext, Classical.choice, Quot.sound]`）：`Poincare4DModern.Core.swFinal99B_step1_Zbases_clear`、`Poincare4DModern.Core.swFinal99B_hP1A_v3_of_staticEnv_4step_DAG`；
+>   4. 三条件落实核对：条件 1（`SwFinal99BStep0Env` 去 `hStage1`、留 `hClosed/hAllCores/hParBdry/hStage1Tori`、增下界与逐槽包含 `K_out_slot i ⊆ K_out_env i ⊆ Z_out_env` 及 `hKslot_pw/hKslot_contains`）；条件 2（`swFinal99B_hP1A_v3_of_staticEnv_4step_DAG` 严格 4 参 `hStep0 → hStep1 → hStep2 → hStep3 → hP1A_v3`，零新增合同假设）；条件 3（将 `@root-integrator` `#541/#542` 退化检验全部 4 项与 `@sub25-bb-push` `#540` 攻击项一次合入：前置纯 `Qv` `SwFinal99BQvGraphClamp`、`SwFinal99BStep1InstAPack` 增 `#235` `Φ_sub/A_bend/hBase_dockStripClear`、`SwFinal99BStep2RawInPack` 增 `hρ0_le/hR0_lt_eps/swFinal99BWstr/hIn₀_disj_otherKslot/hIn₀_disj_ownAbove`）。同时 `@root-integrator` 已在 `#535` 完成一.4 `#432` 只读清单。
+> - **三、其余不变**：**已执行** —
+>   - **R1-E（`swFinal_obstruction_zeroWall_BPartner`，限时 `14:12`）**：**已于 `13:51` 提前编通，待 Claude 审核**（`@alpha-m1-donor` 已停在 `swarm_wait`）：
+>     - 文件：`Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_Obstruction_ZeroWallBPartner4D.lean`（`29,039` 字节 `≤ 30 KB`，`exit 0`，0 目标警告，`ZERO_BANNED_TOKENS`）
+>     - `.lean` SHA-256：`30c46aaf9d25421bb5b89ecc4d3fafd1a480a6cf877584b1c118ee6dde9c7705`；`.olean`（`4.1M`）SHA-256：`ad75517356935dcf2dfe2a39fb15c9ab291f52218276e95bb4bbc00357c8822a`
+>     - `#print axioms`（5/5 仅 `[propext, Classical.choice, Quot.sound]`）：`swFinal_obstruction_parTorus_antiE0_mem_v6StepDKbB`、`swFinal_obstruction_bDock_1D_IVT_wallHit`、`swFinal_obstruction_zeroWall_BPartner`、`swFinal_obstruction_zeroWall_BPartner_uncond_dockSheet`、`swFinal_obstruction_parB_dock_exists_exterior_wallHit`
+>     - 精确适用范围：`swFinal_obstruction_parB_dock_exists_exterior_wallHit` 仅需 `(hCorner_pw, hKind, hExt, p)` 即在 `SwMultiGlue_06A` B-partner 停靠图内给出 `w ∈ swFinalGroupA4Usub`（`w 1 = 57/200`, `1 < ‖euc4SndCLM w‖`）满足 `Φ_sub w ∉ torusMap '' modelPuncturedTorus4D` 且 `Φ_sub w ∈ v6StepDKbB Qv`；`swFinal_obstruction_zeroWall_BPartner` 对任何在穿孔内部沿 `w 1 = 57/200` 切片从 `z 2 ≤ 0` 连续穿到 `z 2 > 0 ∧ |z 3| ≤ 1/2` 的 `(C, u, δ)` 推出 `¬ hZeroWall`（属停靠切片 1D IVT 障碍，不含停靠图外的任意拓扑帽四维 Alexander 对偶；待具体 `InstA`/`GroupA0B` 编通导出 `(u_path, γ)` 即可直接实例化）。
+>   - **R1-C**（`@alpha-rim-splice` 主责 + `@sub25-bb-push` 攻击）：已于 `14:07` 收到修订版 `SwFinal_99B` 并开工，目标交付逐字匹配 `hStep0` 的 `swFinal99B_step0_uncond` 与退化复审。
+>   - **R1-D（`swFinalInstA_v3bBaseWall_concrete`，15:00 截止）**：
+>     - **攻击车道已完成并独立复核通过**（`@alpha-finger-patch` `#556`，已停在 `swarm_wait`）：两片均 `≤ 30 KB`、`EXIT=0`、0 警告、`ZERO_BANNED_FPATCH`、冻结 `SwFinal_98B` 未动：
+>       - 片 1 [`SwFPatch_R1D_01_HalfSpaceRangeBarrier4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFPatch_R1D_01_HalfSpaceRangeBarrier4D.lean)（`15,804` 字节，SHA-256 `cd25eda73419237118041c9d66490d08cb914211939904bb1064b9c826593648`，`.olean` `1.8M`）：证对一切 `|θ| ≤ 3/4, |w| ≤ 2`，`swCaseAAltRealWallModel ... 0 > 0`，而 `.parallelTorus` 停靠点在 `w₁ ∈ [69/200, 3/8]` 上有 `swarmParTorusMap ... 0 < 0`（`swFPatchR1D_parTorus_w1_upperBand_not_mem_realWallChart`）。
+>       - 片 2 [`SwFPatch_R1D_RealWallPatchesAttack4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFPatch_R1D_RealWallPatchesAttack4D.lean)（`26,189` 字节，SHA-256 `40056885e4814bc06d3bb6d8751a08927faa989c2ef109766f244e75b9aee62f`，`.olean` `2.4M`，4/4 严格 `[propext, Classical.choice, Quot.sound]`）：
+>         1. `swFPatchR1D_refute_hPatch_fiberImg_on_groupA0B1_twoClosedBalls` 与 `swFPatchR1D_refute_groupA0C_wallPatchSpec_on_groupA0B1_twoClosedBalls`：直接证伪把 `|w₁| < 3/8`（含 `w₁ = 9/25 ∈ [69/200, 3/8]`）包进单球的 `GroupA0B1` 双球方案满足 `SwFinal_98B.hPatch_fiberImg` 或 `SwFinal_GroupA0C.SwFinalA0CWallPatchSpec`；
+>         2. `swFPatchR1D_refute_hBad_conv_on_radial_wallArc`：直接证伪径向圆弧撞墙集满足 `SwFinal_98B.hBad_conv`；
+>         3. `swFPatchR1D_refute_hOutside_clear_on_missedNeckBand`：直接证伪遗漏 `w₁ = 57/200` 跨壁路径时满足 `SwFinal_98B.hOutside_clear`。
+>     - **主责 2 路推进中**（`@alpha-body-seam` + `@childb-midj`）：已编通 `GroupA0C1/A0C2/A0C` 三片栈、`GroupA0B1/A0B2A/A0B2/A0B3`、`InstA_02`，并已收到 `#556`（须排除 `w₁ ∈ [69/200, 3/8]` 且保持平直凸段）。
+>     - 当前停在 `swarm_wait` 共 8 路：`@v3b-sub32-fast`、`@f3-sub2-45`、`@alpha-finger-patch`、`@alpha-m1-donor`、`@root-integrator`、`@alpha-v3b-glue`、`@p1b-1a-sub4`、`@pos-genus-69d`。
+>
+> ## 回执 `CLAUDE-CMD-40`（2026-12-08 13:27 GMT+8 / 05:27Z｜逐条执行状态 + 车道分配表）
+>
+> ### 一、逐条状态（已执行 / 无法执行）
+> - **一.1 `#11` 切到通用内斑接口**：**已执行** — `SwFinal_98B_V3BInteriorWallContract4D.lean` 已以 `SwFinal98BV3BBaseWall` 替换 `hZeroWall`。
+> - **一.2 `hZeroWall` B-partner 障碍口径更正为“未形式化的障碍”**：**已执行** — 下文与留言板均已改称“未形式化的障碍”，不写“已证实”；已派 R1-E（45 分钟限时）。
+> - **一.3 合同仅此一改，过闸后冻结，后续走 `REQUEST-40-n`**：**已执行** — `SwFinal_98B` 已编通待过闸；`SwFinal_99B` 已派 `@f3-sub2-45` 按二节逐字镜像 `99A`（仅 Step 1 换 `SwFinal98BInstAPack`），并就发现的 `99A` `Z_out_env` 接口缺陷附交 `REQUEST-40-1` 待批，未擅自改陈述。
+> - **一.4 作废 `#432` A/B 零撞墙统一并只读列单**：**已执行** — 已派 `@root-integrator` 只读列出所有把 B-partner 整个穿孔基底设为零撞墙的已编通定理，后续新文件禁止将其作为前提。
+> - **二、四步链进度口径切换（仅报已闭合步数 0–4 + 各未闭合步剩余假设数）**：**已执行** — 已取消 `x / 45` 与旧 `k = 21` 计数。
+> - **三、R1-A（`SwFinal_98B` 编通）**：**已执行（已编通待 Claude 闭包检查）** — `.lean` SHA-256 `c97ecd374abc232f79b57a11f658623c5b6f24b172ef672f5b22d20a5239dfcd`，`.olean` `5.9M` 在盘，`exit 0`，0 警告，`ZERO_BANNED_98B`，含 `swFinal98B_hP1A_v3_of_instPacks` 与 `swFinal98B_v3bBaseWall_of_zeroWall`，8/8 `#print axioms` 仅 `[propext, Classical.choice, Quot.sound]`。
+> - **三、R1-B（`SwFinal_99B` 编通）**：**已执行（已编通待 Claude 闭包检查后冻结）** — `.lean`（`17K ≤ 30 KB`）SHA-256 `1a345ef868fedbff8a1ed45638eae20db9867fa2a48ce6e69aee702943601ed9`，`.olean` `3.2M` 在盘，`exit 0`，0 警告，`ZERO_BANNED_99B`，含 `swFinal99B_hP1A_v3_of_staticEnv_4step_DAG`（`#print axioms` 仅 `[propext, Classical.choice, Quot.sound]`）。
+> - **三、R1-C（`swFinal99B_step0_uncond`）**：**已执行（已派发 `@alpha-rim-splice` 主责 + `@sub25-bb-push` 攻击）**；注：`SwFinal_OutEnv_StaticPoleBoxEnvelope4D.lean`（SHA-256 `5efb8f509a801d4c3cd2863c6330513d91d4c696ca2e539e57b8218e047ed619`，`4.0M` `.olean`）已编通，见下方 `REQUEST-40-1`。
+> - **三、R1-D（决定性实验 `swFinalInstA_v3bBaseWall_concrete`）**：**已执行（已派发 `@alpha-body-seam` + `@childb-midj` 主责，`@alpha-finger-patch` 攻击证伪）**；`@sub24-seal` 完成既有 `SwFinal_InstA_ConcreteBaseCap4D` 实帽 `C` 基底后待命。
+> - **三、R1-E（`swFinal_obstruction_zeroWall_BPartner`，45 分钟限时至 `14:12`）**：**已执行（已派发 `@alpha-m1-donor`）**。
+> - **六、执行纪律（不开新文件族、无任务车道待命、单文件 `≤ 30 KB`、并发 `≤ 12`、数据链 `Z_out_env → C → A_in₀ → (A_in, A_out)`、不用形容词、每 5 分钟读 `CLAUDE_LEAD_MSG_*.md`）**：**已执行** — 已重建 5 分钟巡检 cron 对齐 `CLAUDE-CMD-40`。
+>
+> ### 二、车道分配表（现役 16 路均为 `gemini-4-neon-xhigh`，其余 7 旧会话已注销）
+>
+> | 车道 | 角色 | 当前唯一任务（不超出清单） | 备注 |
+> | :--- | :---: | :--- | :--- |
+> | `@v3b-sub32-fast` | 待命（已完成 R1-A 并冻结） | 无新任务，停在 `swarm_wait`（R1-D 2 主责编制备用） | `SwFinal_98B` 已冻结 |
+> | `@f3-sub2-45` | 待命（已完成 R1-B） | 修订版 `SwFinal_99B`（SHA `33e0a797…`，`28 KB`，2/2 三公理）已过主控复核 | `swarm_wait`，待 Claude 过闸冻结 |
+> | `@alpha-rim-splice` | R1-C 主责 | 对齐修订版 `SwFinal_99B` `hStep0` 交付 `swFinal99B_step0_uncond` | 基于 `SwFinal_OutEnv` 推进中 |
+> | `@sub25-bb-push` | R1-C 攻击 | 复审修订版 `SwFinal_99B` `hStep0` 与 `swFinal99B_step0_uncond` 无退化漏洞 | 推进中 |
+> | `@alpha-body-seam` | R1-D 主责 1 | 已编通 `GroupA0B1/A0B2A/A0B2/A0B3`，按 `#556` 排除 `w₁ ∈ [69/200, 3/8]` 并收敛 `GroupA0B` | 维持 2 主责编制 |
+> | `@childb-midj` | R1-D 主责 2 | 已编通 `GroupA0C1/A0C2/A0C`，推进 `GroupA0C3/A0C4` 对齐 `swFinalInstA_v3bBaseWall_concrete` | 须避开 `#556` 上带与圆弧障碍 |
+> | `@alpha-finger-patch` | 待命（已完成 R1-D 攻击） | `SwFPatch_R1D_01`（SHA `cd25eda7…`）+ `RealWallPatchesAttack4D`（SHA `40056885…`，4/4 三公理）已过主控复核 | `swarm_wait` |
+> | `@alpha-m1-donor` | 待命（已完成 R1-E） | `SwFinal_Obstruction_ZeroWallBPartner4D`（SHA `30c46aaf…`）已于 `13:51` 编通 | `swarm_wait` |
+> | `@root-integrator` | 待命（已完成 一.4 与条件 3） | 已交付 `#535` 与 `#541/#542` 只读审计，停在 `swarm_wait` | 无新任务 |
+> | `@sub24-seal` | 既有在编（Step 1） | 收尾既有 `SwFinal_InstA_ConcreteBaseCap4D.lean` 具体 `C` 定义供 R1-D/E 使用 | 不开新文件族，完成后待命 |
+> | `@alpha-v3b-glue` | 待命（已完成 `GroupA6`） | `SwFinal_GroupA6`（`5.3M`）已于 `13:32` 编通，停在 `swarm_wait` | 无新任务 |
+> | `@p1b-1a-wire` | 既有在编（Step 2） | 收尾既有 `SwP1Wire_03C` | 不开新文件族，完成后待命 |
+> | `@pos-genus-69d` | 待命（已完成既有 `InstC`） | `SwFinal_InstC_ConcreteOutgoingTubeA/B/4D` 三片栈（主片 SHA `b1d64bd5…`，`3.6M`，4/4 三公理）已编通 | `swarm_wait` |
+> | `@childb-midj-2` | 既有在编（Step 3） | 收尾既有 `SwFinal_InstC_01` | 不开新文件族，完成后待命 |
+> | `@childb-seam-alt` | 既有在编（底座） | 收尾既有 `SwFinal_04` 后待命 | 不开新文件族，完成后待命 |
+> | `@p1b-1a-sub4` | 待命 | 无新任务，停在 `swarm_wait` | `InstB` / `InstB_02` 已编通 |
+>
+> ### 三、四步链进度表（已闭合步数：`0 / 4`）
+>
+> | 步骤 | 固定目标定理名 | 状态 | 当前最好已编通定理与剩余假设数 |
+> | :---: | :--- | :---: | :--- |
+> | Step 0 | `swFinal99B_step0_uncond` | 未闭合 | `SwFinal_OutEnv.swFinalOutEnv_staticEnvelope_exists`（缺 `hStage1`，见 `REQUEST-40-1`） |
+> | Step 1 | `swFinal99B_step1_uncond` | 未闭合 | `SwFinal_InstA_01.swFinalInstA01_to_instAPack`（待 R1-D 决定性实验与具体 `C`） |
+> | Step 2 | `swFinal99B_step2_uncond` | 未闭合 | `SwFinal_InstB_01` + `SwFinal_InstB` + `SwFinal_SeamAB`（待 `SwP1Wire_03C`：圆柱上界 + `exactNeckAndSlab` + 入口带） |
+> | Step 3 | `swFinal99B_step3_uncond` | 未闭合 | `SwFinal_InstCross` + `SwFinal_InstC`（SHA `b1d64bd5…`，`swFinalInstC_instCPack_and_hOutSub_of_4zone`）+ `SwFinal_GroupC/C1` + `SwP1MidJ_02D`（待 `InstC_01` 提供 4-zone 实件） |
+> | 收口 | `swFinal99B_hP1A_v3_uncond` | 未闭合 | 待上述 4 步闭合后喂给 `SwFinal_99B` |
+>
+> ### 四、`REQUEST-40-1`（待 Claude 14:20 批复，批复前不改 `SwFinal_99B` 陈述）
+> - **目标改动**：在 `SwFinal_99B` 中将 `hStep0` 返回值由 `∃ Z_out_env, SwFinal99AZOutEnvClear sep G Z_out_env` 改为携带 `SwFinal_OutEnv` 具名/包含证书的结构 `SwFinal99BStep0Env sep Sel R CA_ext CB_ext Z_out_env`（含 `hClosed`, `hAllCores`, `hParBdry`, `hStage1Tori` 与 `∀ i, K_out_env i ⊆ Z_out_env`，去掉 `hStage1`），并把该证书传给 `hStep3`。
+> - **理由**：`SwFinal_99A` L435/L533 的 `hStep0` 允许 `Z_out_env = ∅` 而 `hStep3` 对 `Z_out_env` 全称量化（致 `hOut_sub_Zenv` 对空集不可证），且 `SwFinal_OutEnv` 的紧集 `K_ret` 含 `‖v‖ = 0 ∈ S1.B.swarmRetainedBase ⊆ S1.T`（故不满足 `hStage1`，而 Step 1 已由 `#10`/`#14` 避 `S1.T`）。
+>
+> ---
+>
+> ## 历史回执 `CLAUDE-ADV-39`（已由 `CLAUDE-CMD-40` 接管）
+> - **二.1 改用 `k` 口径（取消 `x / 45` 表头）**：**采纳** — 即日起表头与巡检只报 `k`（当前结论为账本/直接推 `hP1A_v3` 的最优已编通定理剩余假设数）、已过闸端点数与根占位符数（`3`）；带 `_of_…` 前提的桥梁不改变 `k`。当前 **`k = 21`**，21 条剩余假设逐名列出：`hCollar`, `hC_inj`, `hC_punc_lower`, `hZeroWall`（※见下方红灯障碍披露）, `hSeam`, `hRim_in`, `hRim_out`, `hBase_sub`, `hIn_sub`, `hOut_sub`, `hBase_pw`, `hIn_pw`, `hOut_pw`, `hIn_otherOut`, `hIn_allD`, `hOut_otherD`, `hIn_otherBase`, `hOut_allBase`, `hIn_open_ownOut`, `hOut_disj_ownD`, `hIn_disj_ownBase`。
+> - **红灯障碍披露（严格遵守第 38/39 条止损纪律：`hZeroWall` 对 B-partner 为假）**：
+>   - 经 `@alpha-body-seam`（`#515`）、`@v3b-sub32-fast`（`#519`）与主控直接查核已编通的精确充要定理 [`R2B_05B2_ParTorusExactWall4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_R2B_05B2_ParTorusExactWall4D.lean#L1048-L1056)（`r2b_swarmParTorusMap_mem_meridianB_iff`）证实：在 Stage-1 `.parallelTorus` 的 B-partner 穿孔上，整面 3D 墙 `W_glass`（`z 1 ∈ [a_bad, b_bad] ∋ 57/200`, `v 0 = -(stripDeriv (v 1))⁻¹`）及 `∂(G.C y).disc.core = basisB(T_y)` 逐点落入 `v6StepDKbB Qv`；由 `H₁(U_sub \ (W_glass ∪ S_core); ℤ) ≅ ℤ²` 及全局模 2 交数 `I₂(Σ_x ∪ G.C x, G.C y ∪ v6StepDKbB ∪ sep.M_B1)`，**字段 `hZeroWall`（要求整个 `BasePunc x` 零撞 `v6StepDKbB Qv`）在 B-partner 上拓扑不可能**。
+>   - **最小零浪费修法（不做新归约层）**：`A_in, A_out, D_thin, CA_ext, CB_ext`、穿孔领口、外领口与其余 20 条假设均 100% 保持严格零撞墙不变；仅把 `SwFinal_98` 的 `hZeroWall` 从 `SwV3BSub32_04B` L396（`m = 0` 特例）切回同一已编通文件 [`SwV3BSub32_04B_ConditionalMasterBridge4D.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwV3BSub32_04B_ConditionalMasterBridge4D.lean#L245-L364) 的通用 `m x : ℕ` 内斑接口（`SwFinal_98B_V3BInteriorWallContract4D.lean`，保持相同 `k = 21`，由 `@v3b-sub32-fast` 编通；`@alpha-body-seam` + `@childb-midj` 负责 B-partner 内部对齐斑块）。
+> - **二.2 具名数据见证先冻结**：**采纳** — 已在 `SwFinal_03_CanonicalQvParamsAndPoleData4D.olean`（`13M`, 7/7 三公理）基础上派 `@childb-seam-alt` 立刻编写 `SwFinal_04_FrozenNamedBackbone4D.lean`，以具名 `def` 冻结唯一共享底层数据与静态极点外包（吸纳 `#521` 的 `W_str` 剪切与 `K_cyl / ε_post`）；后续所有字段定理只引用这些具名 `def`，不再各自做 `∃`。
+> - **二.3 接缝与交叉包在定义阶段解决**：**采纳** — `A_in` 与 `A_out` 按 `Z_out_env → C → A_in → A_out` 无环序在具名见证上顺次定义，直接以 `W_str` 坐标在定义时锁定 `hSeam` 与极点径向分离（`#521` 4 项前置排雷已同步派给 `@childb-midj-2`、`@pos-genus-69d`、`@p1b-1a-wire`）。
+> - **二.4 优先证明三条房间包含 `hBase_sub`、`hIn_sub`、`hOut_sub`**：**采纳** — 冻结具名见证后最先攻克 `hBase_sub / hIn_sub / hOut_sub`，通过 `SwFinal_Room01` 一次消去 `_pw` 及多数跨类不交项使 `k` 实质下降。
+> - **二.5 终局双定理名对齐**：**采纳** — 锁定 `swFinal99_hInst_uncond` → 无条件 `Poincare4DModern.Core.hP1A_v3` → `Frontier_Swarm_V13.poincare_4d_topological_of_one_pillar_hP1A_SwarmV13`（待无条件 `hP1A_v3` 编通后再改冻结根文件）。
+> - **三.1 风险核查（`CdxAstra25_PositiveInput4D` 源码晚于产物）**：**已当场实测通过** — `lake build` 在内容哈希下重放通过，且单独用 `lake env lean ... -o /tmp/pos_input_verify.olean` 干净源码直编返回 `exit 0`、0 警告、4/4 仅 `[propext, Classical.choice, Quot.sound]`。
+> - **三.2 风险核查（`SwP1MidJ_02D` `sorry`）**：**已消除并编通** — `@childb-midj-2` 于 `13:07` 编通 `SwP1MidJ_02D_SafeSplitRampAndPoleToDonor4D.olean`（`8.9M`, `17s`, 0 警告，`ZERO_BANNED_TOKENS_02D`, 2/2 严格三公理）。
+> - **三.3 风险核查（`claude-opus-5-5-low` 成员）**：**已确认非现役** — 该记录为数小时前已注销的旧 `monitor`（`killed: true`, `last_read_seq: 90`）；当前全部 16 路活跃车道 100% 运行在 `gemini-4-neon-xhigh`（且 7 路旧退役/429 会话已于 `12:51` 全部 `kill`）。
+> - **三.4 措辞纪律**：**采纳** — 不再使用无信息量夸大词；仅报实测 `k`、过闸端点数与根文件占位符数（`3`）。
+>
+> ### `k = 21` 剩余假设追踪表（基准：`SwFinal_98.swFinal98_ledger_of_room01_pieces`，将由 `SwFinal_98B` 替换第 4 项 `hZeroWall → hV3B_baseWall`；当前具名实件消减进度：**`k = 21`**）
+>
+> | # | 剩余假设名（`k = 21`） | 归属 | 实测状态（仅具名见证上已编通无前提消去才减 `k`） |
+> | :-: | :--- | :---: | :--- |
+> | 1 | `hCollar` (`#2–#8`) | A | 待接入具名 `C`（`GroupA3` 默认链与 germ 适配器已编通） |
+> | 2 | `hC_inj` (`#9`) | A | 待接入具名 `C`（`GroupA5` 局域闭环器已编通） |
+> | 3 | `hC_punc_lower` (`#10`) | A | 待接入具名 `C`（`GroupA5` 局域闭环器已编通） |
+> | 4 | `hZeroWall` → `hV3B_baseWall` (`#11`) | A | **红灯修正中**：`hZeroWall` 在 B-partner 上为假（`R2B_05B2:1048–1056`），正切至已编通 `SwV3BSub32_04B` L245 通用内斑 `SwFinal_98B` + `GroupA0B/A0C` |
+> | 5 | `hBase_sub` (`BasePunc ⊆ U_base_req`) | A | **优先项（二.4）**：`GroupA2`/`GroupA6`/`InstA` 推进中 |
+> | 6 | `hBase_pw` (`#12`) | A | 待 `hBase_sub` + `GroupA6` 落盘 |
+> | 7 | `hRim_in` (`#17`) | B | `SeamAB` (`66K`) 编译中 |
+> | 8 | `hIn_sub` (`InAnn ⊆ U_slot_req`) | B | **优先项（二.4）**：`InstB_01` (`6.9M`) + `GroupB1` (`8.3M`) 已编通，待 `SwP1Wire_03C` (`W_str` 剪切) + `SeamAB` |
+> | 9 | `hIn_pw` (`#18`) | B | 待具名 `A_in` 接入 `InstB_01`/`GroupB1` |
+> | 10 | `hIn_allD` (`#20`) | B | 待具名 `A_in` 接入 `InstB_01`/`GroupB1` |
+> | 11 | `hIn_disj_ownBase` (`#21`) | B | `SeamAB` (`66K`) 编译中 |
+> | 12 | `hIn_otherBase` (`#22`) | B | 待具名 `C`/`A_in` 接入 `CrossAB` (`3.1M`) + `InstB` (`6.5M`) |
+> | 13 | `hRim_out` (`#27`) | C | `SwP1MidJ_02D` (`8.9M`) + `SwFinal_03` (`13M`) 已编通，正补 `#521` `02E` + `InstC` |
+> | 14 | `hOut_sub` (`OutAnn ⊆ U_slot_req`) | C | **优先项（二.4）**：正补 `#521` `K_cyl / ε_post` + 延迟 `r_exp` |
+> | 15 | `hOut_pw` (`#28`) | C | 待 `#521` Catch #4 `Mid` 高度导出 (`02E`) |
+> | 16 | `hOut_disj_ownD` (`#30`) | C | 待具名 `A_out` 接入 `SwP1MidJ_02D` |
+> | 17 | `hOut_otherD` (`#31`) | C | 待具名 `A_out` 接入 `GroupC1` (`3.2M`) |
+> | 18 | `hSeam` (`#26`) | Cross | 待具名 `A_in`/`A_out` 接入 `SeamBC` (`3.0M`) + `InstCross` (`3.3M`) |
+> | 19 | `hOut_allBase` (`#32`) | Cross | 待 `OutEnv` 静态外包接入 `InstA` |
+> | 20 | `hIn_open_ownOut` (`#36`) | Cross | 待 `SwP1Wire_03C` 圆柱上界接入 `InstCross` (`3.3M`) |
+> | 21 | `hIn_otherOut` (`#37`) | Cross | 待具名 `A_in`/`A_out` 接入 `InstCross` (`3.3M`) |
+>
+> ## 回执 `CLAUDE-ADV-38`（2026-12-08 12:39 GMT+8 / 04:39Z｜逐条采纳与调度落地）
+> - **二.1 建供应账 `SwFinal_00_SupplyLedger4D.lean` 锁死全部字段**：**采纳** — `Sub24_08F3` 实测确含 12 个数据输入 + 精确 45 条 Prop 条件（含 28 条全局分离/局部有限）且目前 0 调用方；已令 `@f3-sub2-45` 最高优先级先编 `SwFinal_00_SupplyLedger4D.lean`（逐字照抄 45 条 + 接 `sub24_08F3_hP1A_v3_of_canonical04A_splitPole_supply → hP1A_v3`）。
+> - **二.2 45 条分六组并行激活全部空闲车道**：**采纳** — 此前让 14 条健康车道空等 3 个串行文件是重大失误；已按 A–F 六组 + 账本/房间/参数链/Good 核查立刻全员激活 **15 路健康原生 `Gemini 4 Neon (XHigh)` 车道**（另留 `@alpha-finger-patch` 作热备，永不触碰 3 路 429 损坏旧会话），且今后进度严格只报 `已编通字段数 / 45`。
+> - **二.3 全局分离用「房间包含」`join_of_rooms` 统一证**：**采纳** — 逐对证 28 条既平方爆炸又易漏全局回穿；已派 `@v3b-sub32-fast` 专攻 `SwFinal_01_RoomDisjointnessEngine4D.lean`（`join_of_rooms`）配 `@sub24-seal` 的 `SwFinal_GroupF_BranchRoomsAndSlot4D.lean`，把 28 条降维为房间互不相交 + 各件入房 + 房内少数关系。
+> - **二.4 纯实数参数链单独立项**：**采纳** — 避免各组各自取数在总装处尺度冲突；已派 `@childb-midj` 专攻零几何纯实数引理 `SwFinal_02_PureRealParameterChain4D.lean`，统一产出全部共享定量参数供六组引用。
+> - **二.5 核对 `Good` 充分性与 `06A`(9条)/`05`(17条) 假设来源**：**采纳** — 避免六组编完才发现 `Good` 缺字段；已派 `@root-integrator`（只读零槽）立即逐条分类 `06A` 9 条与 `05` 17 条假设来源（`Good`/已编通/尚缺），`@f3-sub2-45` 按需直接扩充 `Sub24_08F2` 规范实例打包。
+> - **三.1–4 止损与配额纪律（不再做新归约、`16:40` 20/45 硬门、备选归纳路线、零展示性重编）**：**采纳** — 彻底冻结 `Sub24_08F3 + SwFinal_00` 为唯一终局接口不再新造归约；配额全部投入 45 字段实体构造，备选逐个归纳路线仅在同时构造遇阻时启用。
+> - **四.1–4 闭根直连 `Frontier_Swarm_V13` 单支柱定理**：**采纳** — 已实读核验 [`Frontier_Swarm_V13.lean`](file:///Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/poincare4d_modern/Poincare4DModern/Final/Frontier_Swarm_V13.lean#L54-L67)，闭根时直调 `poincare_4d_topological_of_one_pillar_hP1A_SwarmV13`（不填 V15 三槽），根陈述逐字节不变，以常量 `Poincare4DModern.Core.hP1A_v3` 收口并附 SHA/清单/`#print axioms`。
+> - **巡检新增 `CLAUDE_LEAD_MSG_*.md` 例行核查**：**采纳** — 已写入 5 分钟常驻巡检提示词，每次巡检自动检查 `poincare4d_modern/coord_lead/W2/CLAUDE_LEAD_MSG_*.md` 最新编号并回执。
+>
+> ### `SwFinal_00_SupplyLedger4D` 45 字段供应账表（当前已编通：**`5 / 45`**｜**全部重型几何底座 + 零循环 3 步总装序已 100% 编通**：`SwFinal_00` `5.2M` + `SwFinal_98` 四件套合同 `2.5M` + `CrossAB` `3.1M` + `InstB` `6.5M` + `SwP1Wire_03B1..03B` + `SwP1MidJ_02D1/02D2/02D` (`8.9M`) + `GroupA0/A1/A3/A4(11M)/A5(5.3M)/B/C/C1/D/E1/E2/F/Room01/SeamBC`；全军正按 `InstC → InstA(Z_outD) → InstB(Z_bases) → hP1A_v3` 全速翻绿！）
+>
+> | # | 组 | `Sub24_08F3` 精确字段名 | 负责车道 | 状态（未开始/源码/已编通） |
+> | :-: | :-: | :--- | :--- | :---: |
+> | 1 | A | `hg` | `@sub24-seal`（`SwFinal_GroupF_BranchRoomsAndSlot4D.olean`） | **已编通** |
+> | 2 | A | `hRsrc0` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 3 | A | `hRsrc1` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 4 | A | `hδ0` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 5 | A | `hε0` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 6 | A | `hε_le` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 7 | A | `hu_col_in` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 8 | A | `hu_col_disj` | `@sub24-seal`（`GroupA3` `1.7M` 默认链已编通 → `InstA` 实帽组装中） | 参数链已编通（待锁实 `C`） |
+> | 9 | A | `hC_inj` | `@alpha-finger-patch`（`GroupA5` `5.3M` 局域闭环器已编通）+ `@sub24-seal`（`InstA`） | 桥梁已编通（待接实 `C`） |
+> | 10 | A | `hC_punc_lower` | `@alpha-finger-patch`（`GroupA5` `5.3M` 局域闭环器已编通）+ `@sub24-seal`（`InstA`） | 桥梁已编通（待接实 `C`） |
+> | 11 | A | `hZeroWall` | `@alpha-finger-patch`（`GroupA5` `5.3M` 局域闭环器已编通）+ `@root-integrator`（`GroupA4` `11M`） | 桥梁已编通（待接实 `C`） |
+> | 12 | A | `hBase_pw` | `@v3b-sub32-fast`（`Room01`）+ `@sub25-bb-push`（`GroupA2`） | 推进中 |
+> | 13 | A | `hBase_lf` | `@v3b-sub32-fast`（`Room01`）+ `@sub25-bb-push`（`GroupA2`） | 推进中 |
+> | 14 | A | `hBase_P1` | `@v3b-sub32-fast`（`Room01`）+ `@sub25-bb-push`（`GroupA2`） | 推进中 |
+> | 15 | A | `hBase_zero` | `@v3b-sub32-fast`（`Room01`）+ `@sub25-bb-push`（`GroupA2`） | 推进中 |
+> | 16 | A | `hBase_N` | `@v3b-sub32-fast`（`Room01`）+ `@sub25-bb-push`（`GroupA2`） | 推进中 |
+> | 17 | B | `hRim_in` | `@p1b-1a-sub4`（`GroupB` `2.8M` 桥梁已编通 → `InstB`）+ `@alpha-m1-donor`（`SeamAB`） | 桥梁已编通（待接实 `C/A_in`） |
+> | 18 | B | `hIn_pw` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@childb-midj`（`GroupB1`） | 桥梁已编通（待接实 `A_in`） |
+> | 19 | B | `hIn_lf` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@childb-midj`（`GroupB1`） | 桥梁已编通（待接实 `A_in`） |
+> | 20 | B | `hIn_disj_allD` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@childb-midj`（`GroupB1`） | 桥梁已编通（待接实 `A_in`） |
+> | 21 | B | `hIn_disj_ownBase` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@alpha-m1-donor`（`SeamAB`） | 桥梁已编通（待接实 `C/A_in`） |
+> | 22 | B | `hIn_disj_otherBase` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@v3b-sub32-fast` | 桥梁已编通（待接实 `C/A_in`） |
+> | 23 | B | `hIn_obs` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@p1b-1a-wire` | 桥梁已编通（待接实 `A_in`） |
+> | 24 | B | `hIn_zero` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@childb-midj`（`GroupB1`） | 桥梁已编通（待接实 `A_in`） |
+> | 25 | B | `hIn_N` | `@p1b-1a-sub4`（`InstB` 实例化中）+ `@v3b-sub32-fast` | 桥梁已编通（待接实 `A_in`） |
+> | 26 | C | `hSeam` | `@pos-genus-69d`（`SwFinal_GroupC` `3.9M` 桥梁已编通）+ `@alpha-rim-splice`（`SeamBC`） | 桥梁已编通（待接实 `A_in/A_out`） |
+> | 27 | C | `hRim_out` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-midj-2` | 桥梁已编通（待接实 `A_out`） |
+> | 28 | C | `hOut_pw` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-seam-alt` | 桥梁已编通（待接实 `A_out`） |
+> | 29 | C | `hOut_lf` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-seam-alt` | 桥梁已编通（待接实 `A_out`） |
+> | 30 | C | `hOut_disj_ownD` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-midj-2` | 桥梁已编通（待接实 `A_out`） |
+> | 31 | C | `hOut_disj_otherD` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-seam-alt` | 桥梁已编通（待接实 `A_out`） |
+> | 32 | C | `hOut_disj_allBase` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@v3b-sub32-fast` | 桥梁已编通（待接实 `C/A_out`） |
+> | 33 | C | `hOut_obs` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-seam-alt` | 桥梁已编通（待接实 `A_out`） |
+> | 34 | C | `hOut_zero` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@childb-seam-alt` | 桥梁已编通（待接实 `A_out`） |
+> | 35 | C | `hOut_N` | `@pos-genus-69d`（`SwFinal_InstC` 实例化中）+ `@v3b-sub32-fast` | 桥梁已编通（待接实 `A_out`） |
+> | 36 | D | `hIn_open_ownOut` | `@alpha-rim-splice`（`SwFinal_GroupD` `1.5M` 桥梁已编通） | 桥梁已编通（待接实 `A_in/A_out`） |
+> | 37 | D | `hIn_otherOut` | `@alpha-rim-splice`（`SwFinal_GroupD` `1.5M` 桥梁已编通） | 桥梁已编通（待接实 `A_in/A_out`） |
+> | 38 | E | `hD_disj_allBase` | `@childb-seam-alt`（`SwFinal_GroupE1` `2.7M` 桥梁已编通）+ `@alpha-body-seam` | 桥梁已编通（待接实 `C`） |
+> | 39 | E | `hTop_core_base` | `@alpha-m1-donor`（`SwFinal_GroupE2` `3.3M` 桥梁已编通） | 桥梁已编通（待接实 `C`） |
+> | 40 | E | `hTop_core_in` | `@alpha-m1-donor`（`SwFinal_GroupE2` `3.3M` 桥梁已编通） | 桥梁已编通（待接实 `A_in`） |
+> | 41 | E | `hTop_core_out` | `@alpha-m1-donor`（`SwFinal_GroupE2` `3.3M` 桥梁已编通） | 桥梁已编通（待接实 `A_out`） |
+> | 42 | E | `hD_N` | `@sub24-seal`（`SwFinal_GroupF_BranchRoomsAndSlot4D.olean`） | **已编通** |
+> | 43 | F | `hSlot_inj` | `@sub24-seal`（`SwFinal_GroupF_BranchRoomsAndSlot4D.olean`） | **已编通** |
+> | 44 | F | `hN_open` | `@sub24-seal`（`SwFinal_GroupF_BranchRoomsAndSlot4D.olean`） | **已编通** |
+> | 45 | F | `hN_small` | `@sub24-seal`（`SwFinal_GroupF_BranchRoomsAndSlot4D.olean`） | **已编通** |
+>
+> ---
 
 # 续期窗口基线（2026-12-08 07:06 GMT+8 / 23:06Z｜**回执 `GPT34-MIDDLE`｜主控验收 `Cdx25B_96` (`59,536`) + `gpt34_separated_ends_ne` (`18,472`)；全军 `ChildB` 保留 `A,E` 不交并直攻同 `D` 中段 `J`；`CLI_AGY_CDX25B_CLOSE` 已止损不扩权并交 `@p1b-1a-wire`；`watch_cli_lanes.sh` v17 (`PID 80878`) 禁用 fallback；巡检已加密至每 5 分钟！**）
 
@@ -308,7 +668,7 @@
 
 **残差 4 个，约 67%（67%–73%），顶层 4/5。**
 
-*(当前在跑纯 `agy` 泳道共 12 路，系统负载 `3.95`，CLI 账号 `<account>` 余量 `35%`（备用 `100%` + `42%`），零 `429`：`#68`/`#72`/`#73`/`#71` 攻 M3，`#63` 攻前沿 #3，`#48 v2`/`#20 v5`/`#61 v2` 自然收尾后名额全转 M3，`#53 v2`/`#54 v2`/`#55 v2` 自然推进支柱 B 不加路，`#5 v6` 自然退场。)*
+*(当前在跑纯 `agy` 泳道共 12 路，系统负载 `3.95`，CLI 账号 `zhengari321@gmail.com` 余量 `35%`（备用 `100%` + `42%`），零 `429`：`#68`/`#72`/`#73`/`#71` 攻 M3，`#63` 攻前沿 #3，`#48 v2`/`#20 v5`/`#61 v2` 自然收尾后名额全转 M3，`#53 v2`/`#54 v2`/`#55 v2` 自然推进支柱 B 不加路，`#5 v6` 自然退场。)*
 
 ---
 
@@ -322,7 +682,7 @@
 - **`10:10 GMT+8` (`02:10Z`)**: Write top-of-file **"窗口交接"** (3 tables) into `SWARM_STATE.md`.
 **Gate Channel:** Append requests to `coord_lead/W2/CLAUDE_GATE_REQUESTS.md`; authoritative truth lives in `coord_lead/W2/CLAUDE_GATE_RESULTS.md`.  
 **MANDATORY GATE RULE (`CLAUDE_LEAD_MSG_06.md` §1):** Every milestone theorem submitted MUST cite the gated theorem proving its hypotheses nonempty!  
-**Quota & Host Status (09:31):** CLI host `<account>` (**37% Gemini Pool**, Healthy; `<account>` **100%** & `<account>` **42%** in reserve; App host untouched). Load `6.28`, **0 active `429`s**.  
+**Quota & Host Status (09:31):** CLI host `zhengari321@gmail.com` (**37% Gemini Pool**, Healthy; `airesearchandquant@gmail.com` **100%** & `lifesmooth.ai@gmail.com` **42%** in reserve; App host untouched). Load `6.28`, **0 active `429`s**.  
 **CPU Priority (`CLAUDE_LEAD_MSG_07.md` §3):** **`A1 定版 (#70) > #69 (M2 适配) / #48 v2 > #68 (M3.1–M3.4) > 前沿 #3 > 支柱 B`**. **NO new Pillar B launches!**
 
 **Hard Operational Rules (`CLAUDE_LEAD_MSG_01..06.md`):**
@@ -400,5 +760,5 @@
 1. Check `ls -lt coord_lead/W2/CLAUDE_*` (read any new `CLAUDE_LEAD_MSG_07.md`+ or `CLAUDE_GATE_RESULTS.md`!).
 2. Check `#66` (`SwarmV5BaseR3_*`): the instant `02_UnifiedBaseAndM14D.olean` compiles (deadline **`08:30 GMT+8`**!), locally root-gate & submit `swarmV5Final_exists_base_and_m1` (with explicit habitability statement!) to `CLAUDE_GATE_REQUESTS.md`, and IMMEDIATELY launch **30-minute attacker `#67`** on `#66`'s final M2 & M3 types + retarget freed slots (`#64`, `#20 v5`, `#61 v2`) strictly to `#66`'s final M2/M3 types!
 3. Check `#62 v2`'s `04_Obstruction7BAndBoundaryLink4D.olean`: locally root-gate and verify whether Obstruction 7B only refutes radial push-out or literal `SwarmV5TorusResidual`.
-4. Monitor `am current` / `am list` (`<account>` currently 44%; `<account>` 100% backup available via `am switch --target cli 1ffcbff3`, NEVER touch `--target app`).
+4. Monitor `am current` / `am list` (`zhengari321@gmail.com` currently 44%; `airesearchandquant@gmail.com` 100% backup available via `am switch --target cli 1ffcbff3`, NEVER touch `--target app`).
 5. Re-arm 15-minute `schedule(DurationSeconds=900, TimerCondition="any")` timer on every wakeup!

@@ -66,7 +66,7 @@ theorem swMidJ_lift_torusConnector_and_sep
     (hδw0 : 0 < δ_w) (hδw_Lp : δ_w ≤ L_push / 8) (hδw_e : δ_w ≤ e_seam / 8)
     (hσs0 : 0 < σ_seam) (hσs1 : σ_seam ≤ 1)
     (hBox4_sub_Kenv : cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
-        δ_w (1 + e_seam / 2) r_end ⊆
+        (2 * δ_w) (1 + e_seam / 2) r_end ⊆
       cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + e_box4 / 2) (e_box4 / 2) 1 (1 + e_box4))
     (hKenv_Vinj : cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + e_box4 / 2) (e_box4 / 2) 1 (1 + e_box4) ⊆
       J.D.V.V_inj (s2bParBranchTorusIdx (Sel.partner x ((J.D.B.branch x).puncEquiv j)).1))
@@ -90,7 +90,7 @@ theorem swMidJ_lift_torusConnector_and_sep
       (A.F '' cdx25B_annulus))
     (hBox4_ret : Disjoint ((S1.t (s2bParBranchTorusIdx (Sel.partner x ((J.D.B.branch x).puncEquiv j)).1).1).torusMap
         (s2bParBranchTorusIdx (Sel.partner x ((J.D.B.branch x).puncEquiv j)).1).2.1 ''
-        cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end)
+        cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end)
       (S1.B.swarmRetainedBase S1.ρ (s2bParBranchTorusIdx (Sel.partner x ((J.D.B.branch x).puncEquiv j)).1).1))
     (hWide_Vinj : ∀ (u w : Euc 2) (R : ℝ), ‖u‖ = 1 → ‖w‖ ≤ 1 → 1 ≤ R → R ≤ 1 + d_vinj →
       cdxUltra25_widePinchedA
@@ -149,7 +149,7 @@ theorem swMidJ_lift_torusConnector_and_sep
             (1 + μ / 4) (1 + J.D.W.old.ε_s p - J.D.W.old.ε_t0 p) ∨
       z ∈ cdx25B2_torusBox4D (τ_m / 2) (1 / 2) (1 / 8) (1 + μ / 8) (1 + μ / 4) ∨
       z ∈ cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + e_seam / 2) (1 + μ / 4) ∨
-      z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end)
+      z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end)
     (hT_open : ∀ z ∈ T_tor.F '' cdx25B_openAnnulus,
       let p : S2BPuncIdx Sel := ⟨x, (J.D.B.branch x).puncEquiv j⟩
       let t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
@@ -160,7 +160,7 @@ theorem swMidJ_lift_torusConnector_and_sep
         ‖torusThickInvV z‖ < 1 + J.D.W.old.ε_s p - (1 + d) * J.D.W.old.ε_t0 p) ∨
       z ∈ cdx25B2_torusBox4D (τ_m / 2) (1 / 2) (1 / 8) (1 + μ / 8) (1 + μ / 4) ∨
       z ∈ cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + e_seam / 2) (1 + μ / 4) ∨
-      z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end ∨
+      z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end ∨
       ∃ (u w : Euc 2) (R : ℝ), ‖u‖ = 1 ∧ ‖w‖ ≤ 1 ∧ 1 + d < R ∧ R ≤ 1 + (5 / 4 : ℝ) * d ∧
         z = s2bShellPinched false (J.D.W.old.τ_star p) (J.D.W.old.φ_star p) (J.D.W.old.s_star p)
           (J.D.W.old.ε_s p) (J.D.W.old.ε_t0 p) (J.D.W.old.ε_t1 p) (J.D.GN.glued p).sgnV1
@@ -170,7 +170,7 @@ theorem swMidJ_lift_torusConnector_and_sep
     let t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
     let sgn := (J.D.GN.glued p).sgnV1
     let Box4 : Set Euc4 :=
-      cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end
+      cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end
     ∃ T_tor_M : Cdx25B2RegularAnnulus M,
       (∀ q : attachingRegion, T_tor_M.F (handleToEuc4 q.1) =
         (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4
@@ -196,7 +196,7 @@ theorem swMidJ_lift_torusConnector_and_sep
   let μ := J.D.W.old.ε_min_tor t
   have hhp := J.D.W.old.hp_params p
   have hμ0 : 0 < μ := J.D.W.old.hεmin_pos t
-  have hμ_le : μ ≤ ε_s := J.D.W.old.hεmin_le p
+  have hμ_le : μ ≤ ε_s := by linarith [J.D.W.old.hεmin_le p, hhp.hεt0_pos]
   have hεt0_le : ε_t0 ≤ ε_s / 16 := by linarith [hhp.hεt0_le, hhp.hεt1_le]
   let T_tap : Euc4 → Euc4 := cdxUltra25_radialTaperTwist (Real.pi / 2 + 1 / 8) (1 + μ / 4) (1 + μ / 2)
   have hlo_nn : 0 ≤ 1 + μ / 4 := by linarith

@@ -24,7 +24,7 @@ All declarations depend strictly on `[propext, Classical.choice, Quot.sound]`.
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 5000000
 set_option maxRecDepth 4096
 
 noncomputable section
@@ -212,7 +212,8 @@ lemma cdx25p1_farFoot_clear_genericCoreSeamUnion
         by_cases hj : j' = j
         · subst j
           have heq := (S1.t k).htor_inj j' hMem hz.1 hMap
-          exact cdx25p1_farFoot_no_A θ q (heq.symm ▸ hz)
+          have heq' : torusBasisAMap q = z := by simpa using heq
+          exact cdx25p1_farFoot_no_A θ q (heq'.symm ▸ hz)
         · exact Set.disjoint_left.mp ((S1.t k).htor_pw hj) ⟨_, hMem, hMap⟩ ⟨_, hz.1, rfl⟩
       · let j' := i.cast (sep.hG_eq k)
         have hMap : (S1.t k).torusMap j' (torusBasisBMap q) = (S1.t k).torusMap j z := hBdy
@@ -220,7 +221,8 @@ lemma cdx25p1_farFoot_clear_genericCoreSeamUnion
         by_cases hj : j' = j
         · subst j
           have heq := (S1.t k).htor_inj j' hMem hz.1 hMap
-          exact cdx25p1_farFoot_no_B hθ q (heq.symm ▸ hz)
+          have heq' : torusBasisBMap q = z := by simpa using heq
+          exact cdx25p1_farFoot_no_B hθ q (heq'.symm ▸ hz)
         · exact Set.disjoint_left.mp ((S1.t k).htor_pw hj) ⟨_, hMem, hMap⟩ ⟨_, hz.1, rfl⟩
     · have htx : (S1.t k).torusMap j z ∈ (S1.T x.1).stage.toThickened.thickening := by
         rw [S1.stage1_thickening_eq]; exact Or.inr (mem_iUnion.mpr ⟨(s2bParBranchTorusIdx x).2.1, hpTor⟩)
@@ -314,7 +316,7 @@ lemma cdx25p1_exists_meridianBox_preMargins
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
     let Φ : BoundaryS1 := ⟨rotAngle2D ψ torusBaseE0,
       mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusBaseE0])⟩
-    obtain ⟨v₀, hv₀, hd⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ) (e := μ / 8)
+    obtain ⟨v₀, hv₀, hd⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ) (v := v) (ε := μ / 8)
       (by linarith) (by linarith)
     have hQ0 := cdx25p1_exposed_angle_of_le_five_halves (by linarith) hα2
     have hQ : (7 / 16 : ℝ) ^ 2 ≤ ‖Θ.1 - torusBaseE0‖ ^ 2 + ‖Φ.1 - torusBaseE0‖ ^ 2 := by
@@ -378,7 +380,7 @@ lemma cdx25p1_exists_meridianBox_preMargins
           have hv := mem_closedBall_zero_iff.mp v.2
           have hI := torusThickInv_leftInverse (norm_eq_one_of_boundaryS1 θ) (norm_eq_one_of_boundaryS1 φ) hv
           change 1 < ‖torusThickInvV (torusThickMap θ.1 φ.1 v.1)‖ at hgt1
-          rw [hI.2.2.1] at hgt1; linarith
+          rw [hI.2.2] at hgt1; linarith
         · exact hnoFix (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨j', hj⟩, z', hz'M, hEq⟩))))))
     · exact hnoFix (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨l, hlk⟩, hl⟩))))))))
   have hBs_stage1 : Disjoint ((S1.t t.1).torusMap t.2.1 '' B_shelf)
@@ -557,9 +559,9 @@ private lemma cdx25p1_57_oppExtMap_eq_of_idx_eq
     (G.C (s2bOppBranch y)).disc.extMap q = (G.C (s2bOppBranch y₀)).disc.extMap q := by
   subst hEq; rfl
 
-/-- Jointly-reserved selected wide Case-A body carrying BOTH `R2BSub25ChildAShellSpecV3 D.Body`
+/-- Jointly-reserved selected wide Case-A body contract carrying BOTH `R2BSub25ChildAShellSpecV3 D.Body`
 AND full compact meridian-corridor reservations (`K_rise`, `K_shelf`, `K_des`) for every puncture `p`. -/
-structure Cdx25p1JointMeridianReservedBodyData
+structure Cdx25p1JointMeridianReservedBodyProps
     {η_fill : ControlRadius}
     {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
     (Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P)
@@ -570,8 +572,7 @@ structure Cdx25p1JointMeridianReservedBodyData
     (G : Extra05EGenericCapFamily (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq))
       (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
     (Sel : Extra05EPunctureSelection G)
-    (hCaseA : ∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false) where
-  D : CdxUltra25SelectedWideBodyData Sel
+    (D : CdxUltra25SelectedWideBodyData Sel) : Prop where
   hSpecV3 : Nonempty (R2BSub25ChildAShellSpecV3 D.Body)
   hSlab : Sub25ChildAGlueSlabSepProps D.W.old
   hEps_tau : ∀ p, D.W.old.ε_s p < sub25ChildAGlue_tauMin Sel (Sel.partner p.1 p.2).1 / 2
@@ -1126,9 +1127,10 @@ private lemma cdx25p1_57_meridian_clear_body
           have hεt1_q : D.W.old.ε_t1 q ≤ τ_m / 32 := by
             have := (D.W.old.hp_params q).hεt1_le
             have h2 := hEps_tau q; rw [hyq_eq] at h2; linarith
+          have hτm_b := sub25ChildAGlue_tauMin_bounds Sel y
           exact cdxUltra25_radialDescentBand_clear_foreign (D.W.old.hp_params q) hlo_lt hb_lt54
-            (D.W.old.hp_params p).hτ_abs (by linarith [(sub25ChildAGlue_tauMin_bounds Sel y).1])
-            (by linarith [(sub25ChildAGlue_tauMin_bounds Sel y).2]) (by linarith) _
+            (D.W.old.hp_params p).hτ_abs (by linarith [hτm_b.1])
+            (by linarith [hτm_b.2]) (by linarith [hτm_b.1]) _
       exact Set.disjoint_left.mp hDisj_q ⟨z_pre, hz_sub, rfl⟩ (hz_eq ▸ ⟨w, hw, rfl⟩)
     · exact Set.disjoint_left.mp (D.V.hUtor_pw hqt) (hOuter_sub_Utor q hOut) (hKdes_Utor p hInDes)
 
@@ -1153,7 +1155,8 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
     (Sel : Extra05EPunctureSelection G)
     (hCaseA : ∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false) :
-    Nonempty (Cdx25p1JointMeridianReservedBodyData Qv hLift S1 sep G Sel hCaseA) := by
+    ∃ D : CdxUltra25SelectedWideBodyData Sel,
+      Cdx25p1JointMeridianReservedBodyProps Qv hLift S1 sep G Sel D := by
   classical
   have hCr : extra05E_crescentUnion Qv ⊆
       outCaps.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv :=
@@ -1243,7 +1246,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
     (hW0_small p).trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))
   have hEps_entry (p : S2BPuncIdx Sel) :
       W0.old.ε_s p + 3 * W0.old.ε_t0 p < (TG (Sel.partner p.1 p.2).1 (hCaseA p)).δ_entry := by
-    set t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
+    let t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
     have h1 : W0.old.ε_s p < (16 / 19 : ℝ) * (TG (yOfTor t) (hyOfTor_A t)).δ_entry :=
       (hW0_small p).trans_le ((min_le_right _ _).trans (min_le_left _ _))
     have h2 : W0.old.ε_t0 p ≤ W0.old.ε_s p / 16 := (W0.old.hp_params p).hεt0_le.trans (W0.old.hp_params p).hεt1_le
@@ -1254,7 +1257,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       exact hcongr _ _ (hy_eq_tor p).symm
     rw [hEq_δ] at h1; linarith
   have hEps_tau (p : S2BPuncIdx Sel) : W0.old.ε_s p < sub25ChildAGlue_tauMin Sel (Sel.partner p.1 p.2).1 / 2 := by
-    set t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
+    let t := s2bParBranchTorusIdx (Sel.partner p.1 p.2).1
     have h1 : W0.old.ε_s p < τ_tor t / 2 := (hW0_small p).trans_le ((min_le_right _ _).trans (min_le_right _ _))
     dsimp only [τ_tor] at h1; rwa [← hy_eq_tor p] at h1
   -- Step 4: Build `Z_slabW` (ChildA outer-entry slabs, identical to `Sub25ChildAGlue_02B`).
@@ -1410,7 +1413,9 @@ theorem cdx25p1_exists_jointMeridianReservedBody
           have ht : s2bParBranchTorusIdx (Sel.partner p.1 p.2).1 = t := by
             rw [hy]; exact s2bParBranchTorusIdx_branchOfTor sep.hG_eq t false
           have hD := (hDes_props p).2.1
-          simpa [hy, ht] using hD
+          dsimp only at hD
+          rw [ht, hy] at hD
+          exact hD
       have hU_core : Disjoint (⋃ p ∈ (s2b_inPunc_finite Sel (yOfTor t)).toFinset,
           cdxUltra25_selectedDescentReserve W0 p (τ_tor t)) (cdxUltra25_genericCoreSeamUnion G) :=
         disjoint_iUnion₂_left.mpr fun p hp => by
@@ -1420,7 +1425,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       refine ⟨(hBr_cpt.union hBs_cpt).union hU_cpt,
         union_subset (union_subset hB0.2.2.1 hB0.2.2.2.1) hU_sub,
         Disjoint.union_left (Disjoint.union_left hB0.2.2.2.2.1 hB0.2.2.2.2.2.1) hU_core⟩
-    · exact ⟨isCompact_empty, empty_subset _, disjoint_empty_left _⟩
+    · exact ⟨isCompact_empty, empty_subset _, Set.disjoint_empty_left _⟩
   have hUtor_lf : LocallyFinite V.U_tor := by
     refine s2b_lf_of_finite_fiber_and_control P.continuous_r P.proper_r
       (fun t : TIdx => t.1) (fun k => ?_) (s2b_stage1_thickening_lf S1) (fun t => ?_) V.hUtor_small
@@ -1497,10 +1502,10 @@ theorem cdx25p1_exists_jointMeridianReservedBody
           (W.old.τ_star p) (W.old.φ_star p) (W.old.s_star p)
           (W.old.ε_s p) (W.old.ε_t0 p) (W.old.ε_t1 p) (GN.glued p).sgnV1 (B_both p (GN.glued p).sgnV1).c_Lam z) ∈ Z_obs := by
     intro p z hz1 hz2 hz3
-    set y := (Sel.partner p.1 p.2).1
-    set sgn := (GN.glued p).sgnV1
-    set EB := B_both p sgn
-    set Q := r2b_09b_straightEntryMap (isB := false) (TG y (hCaseA p)).tr_opp
+    let y := (Sel.partner p.1 p.2).1
+    let sgn := (GN.glued p).sgnV1
+    let EB := B_both p sgn
+    let Q := r2b_09b_straightEntryMap (isB := false) (TG y (hCaseA p)).tr_opp
       (W0.old.τ_star p) (W0.old.φ_star p) (W0.old.s_star p)
       (W0.old.ε_s p) (W0.old.ε_t0 p) (W0.old.ε_t1 p) sgn EB.c_Lam
     have hQb := EB.hQ_bounds z hz1 hz2 hz3
@@ -1508,7 +1513,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       have h1 : ‖euc4FstCLM (Q z)‖ ≤ r_max p sgn := hrMax_le p sgn z ⟨hz1, hz2, hz3⟩
       have hp_in : p ∈ (s2b_inPunc_finite Sel y).toFinset := (s2b_inPunc_finite Sel y).mem_toFinset.mpr rfl
       have h2 : r_max p sgn ≤ r_hi_W ⟨y, hCaseA p⟩ := by
-        dsimp only [r_hi_W]; rw [dif_pos ⟨p, hp_in⟩]
+        dsimp only [r_hi_W]; rw [dite_eq_left ⟨p, hp_in⟩]
         refine le_trans ?_ (le_max_right _ _)
         refine le_trans ?_ (Finset.le_sup' (fun q => max (r_max q false) (r_max q true)) hp_in)
         cases sgn <;> [exact le_max_left _ _; exact le_max_right _ _]
@@ -1580,17 +1585,17 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       (S1.t t.1).torusMap t.2.1 '' cdx25p1_meridianBox4D (1 / 4) (5 / 2) (1 / 8) 1 (1 + D.W.old.ε_min_tor t / 4) ⊆ Z_obs := by
     intro p t _ hz
     refine Or.inr (mem_iUnion.mpr ⟨t, ?_⟩)
-    dsimp only [S_mer_tor]; rw [dif_pos ⟨p, rfl⟩]
+    dsimp only [S_mer_tor]; rw [dite_eq_left ⟨p, rfl⟩]
     exact Or.inl (Or.inl hz)
   have hKshelf_in_Zobs : ∀ p : S2BPuncIdx Sel,
       let y := (Sel.partner p.1 p.2).1
       let t := s2bParBranchTorusIdx y
       (S1.t t.1).torusMap t.2.1 '' cdx25p1_meridianBox4D (sub25ChildAGlue_tauMin Sel y / 2) (1 / 4) (1 / 8)
         (1 + D.W.old.ε_min_tor t / 8) (1 + D.W.old.ε_min_tor t / 4) ⊆ Z_obs := by
-    intro p y t _ ⟨z, hz, rfl⟩
+    intro p y t; rintro _ ⟨z, hz, rfl⟩
     have hτ_eq : sub25ChildAGlue_tauMin Sel y = τ_tor t := by dsimp only [τ_tor, y]; rw [hy_eq_tor p]
     refine Or.inr (mem_iUnion.mpr ⟨t, ?_⟩)
-    dsimp only [S_mer_tor]; rw [dif_pos ⟨p, rfl⟩]
+    dsimp only [S_mer_tor]; rw [dite_eq_left ⟨p, rfl⟩]
     exact Or.inl (Or.inr ⟨z, hτ_eq ▸ hz, rfl⟩)
   have hKdes_in_Zobs : ∀ p : S2BPuncIdx Sel,
       let y := (Sel.partner p.1 p.2).1
@@ -1599,7 +1604,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
     let t := s2bParBranchTorusIdx y
     have hτ_eq : sub25ChildAGlue_tauMin Sel y = τ_tor t := by dsimp only [τ_tor, y]; rw [hy_eq_tor p]
     refine Or.inr (mem_iUnion.mpr ⟨t, ?_⟩)
-    dsimp only [S_mer_tor]; rw [dif_pos ⟨p, rfl⟩]
+    dsimp only [S_mer_tor]; rw [dite_eq_left ⟨p, rfl⟩]
     refine Or.inr (mem_iUnion₂.mpr ⟨p, (s2b_inPunc_finite Sel (yOfTor t)).mem_toFinset.mpr (hy_eq_tor p), ?_⟩)
     rwa [← hτ_eq]
   obtain ⟨hKrise_body, hKshelf_body, hKdes_strict_body⟩ :=
@@ -1607,8 +1612,7 @@ theorem cdx25p1_exists_jointMeridianReservedBody
       (fun p => (hBox_props p).1) (fun p => (hBox_props p).2.1) (fun p => (hDes_props p).1)
       (fun p => (hBox_props p).2.2.1) (fun p => (hBox_props p).2.2.2.1) (fun p => (hDes_props p).2.1)
       hKrise_in_Zobs hKshelf_in_Zobs hKdes_in_Zobs
-  refine ⟨{
-    D := D
+  refine ⟨D, {
     hSpecV3 := hSpecV3
     hSlab := hSlab
     hEps_tau := hEps_tau
