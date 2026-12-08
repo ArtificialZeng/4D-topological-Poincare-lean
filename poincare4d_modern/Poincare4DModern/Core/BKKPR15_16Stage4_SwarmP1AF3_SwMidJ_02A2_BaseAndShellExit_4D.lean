@@ -374,7 +374,7 @@ theorem swMidJ_budgeted_seamReady_avoid_reserve
   let Z_othTor : Set M := ⋃ m : {m : Fin (S1.C t.1).g // m ≠ t.2.1}, (S1.t t.1).torusMap m.1 '' modelPuncturedTorus4D
   have hZothTor_cl : IsClosed Z_othTor :=
     isClosed_iUnion_of_finite fun m =>
-      (s2b_isCompact_modelPuncturedTorus4D.image_of_continuousOn
+      (s32c_isCompact_modelPuncturedTorus4D.image_of_continuousOn
         (((S1.t t.1).htor_cd m.1).continuousOn.mono ((S1.t t.1).htor_dom m.1))).isClosed
   have hKseam_ret : F_base '' K_seam_euc ⊆ S1.B.swarmRetainedBase S1.ρ t.1 := by
     rintro _ ⟨_, ⟨⟨_, v⟩, ⟨rfl, hv⟩, rfl⟩, rfl⟩
@@ -621,7 +621,7 @@ theorem swMidJ_narrowed_exit_clear_all
     rw [hInnerE]
     change (F_end ∘ cdxUltra25_meridianExitAnnulusModel d) (handleToEuc4 q'.1) = _
     rw [Function.comp_apply, hIn q']
-    rfl
+    simp only [cdxUltra25_wideExitRawFramed, one_mul, q']
   have hParam (pt : M) (hpt : pt ∈ E.F '' cdx25B_annulus) :
       ∃ (u w : Euc 2) (R : ℝ), ‖u‖ = 1 ∧ ‖w‖ ≤ 1 ∧ 1 ≤ R ∧ R ≤ 1 + d ∧
         pt = F_end (torusThickMap (rotAngle2D ((1 / 8 : ℝ) * w 0) torusAntiE0)

@@ -557,12 +557,12 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         have hi : i₁ = i₂ := congrArg Subtype.val (eq_of_heq (Sigma.mk.inj h).2); subst hi; exact hne rfl
       have hdisj := @parBodies_pw ⟨k₁, ⟨i₁, hp1⟩⟩ ⟨k₂, ⟨i₂, hp2⟩⟩ hne'
       rcases i₁ with a | a <;> rcases i₂ with b | b
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).1, (hParEq k₂ b hp2).1]; exact hdisj
+      · simp only [Sum.elim_inl]; rw [(hParEq k₁ a hp1).1, (hParEq k₂ b hp2).1]; exact hdisj
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).1, (hParEq k₂ b hp2).2]; exact hdisj
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).2, (hParEq k₂ b hp2).1]; exact hdisj
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).2, (hParEq k₂ b hp2).2]; exact hdisj
+      · simp only [Sum.elim_inr]; rw [(hParEq k₁ a hp1).2, (hParEq k₂ b hp2).2]; exact hdisj
     · rcases i₁ with a | a <;> rcases i₂ with b | b
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).1]
+      · simp only [Sum.elim_inl]; rw [(hParEq k₁ a hp1).1]
         exact (par_disj_localFill ⟨k₁, ⟨.inl a, hp1⟩⟩).mono subset_union_left
           (subset_union_left.trans (hLocProps k₂ b hp2).2.2.2.2.2.2.2.1)
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).1]
@@ -571,11 +571,11 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).2]
         exact (par_disj_localFill ⟨k₁, ⟨.inr a, hp1⟩⟩).mono subset_union_left
           (subset_union_left.trans (hLocProps k₂ b hp2).2.2.2.2.2.2.2.1)
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₁ a hp1).2]
+      · simp only [Sum.elim_inr]; rw [(hParEq k₁ a hp1).2]
         exact (par_disj_localFill ⟨k₁, ⟨.inr a, hp1⟩⟩).mono subset_union_left
           (subset_union_left.trans (hLocProps k₂ b hp2).2.2.2.2.2.2.2.2)
     · rcases i₁ with a | a <;> rcases i₂ with b | b
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₂ b hp2).1]
+      · simp only [Sum.elim_inl]; rw [(hParEq k₂ b hp2).1]
         exact (par_disj_localFill ⟨k₂, ⟨.inl b, hp2⟩⟩).symm.mono
           (subset_union_left.trans (hLocProps k₁ a hp1).2.2.2.2.2.2.2.1) subset_union_left
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₂ b hp2).2]
@@ -584,7 +584,7 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
       · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₂ b hp2).1]
         exact (par_disj_localFill ⟨k₂, ⟨.inl b, hp2⟩⟩).symm.mono
           (subset_union_left.trans (hLocProps k₁ a hp1).2.2.2.2.2.2.2.2) subset_union_left
-      · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k₂ b hp2).2]
+      · simp only [Sum.elim_inr]; rw [(hParEq k₂ b hp2).2]
         exact (par_disj_localFill ⟨k₂, ⟨.inr b, hp2⟩⟩).symm.mono
           (subset_union_left.trans (hLocProps k₁ a hp1).2.2.2.2.2.2.2.2) subset_union_left
     · by_cases hkj : (⟨k₁, j₁.cast (sep.hG_eq k₁)⟩ : Σ k, Fin (S1.C k).g) = ⟨k₂, j₂.cast (sep.hG_eq k₂)⟩
@@ -617,8 +617,8 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         let j := Sum.elim id id i
         by_cases hpar : S1.isParTorus k (j.cast (sep.hG_eq k))
         · rcases i with a | a
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).1]; exact parBody_disj_foreign_stage1 ⟨k, ⟨.inl a, hpar⟩⟩ l hkl
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parBody_disj_foreign_stage1 ⟨k, ⟨.inr a, hpar⟩⟩ l hkl
+          · simp only [Sum.elim_inl]; rw [(hParEq k a hpar).1]; exact parBody_disj_foreign_stage1 ⟨k, ⟨.inl a, hpar⟩⟩ l hkl
+          · simp only [Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parBody_disj_foreign_stage1 ⟨k, ⟨.inr a, hpar⟩⟩ l hkl
         · have hlf := S1.localFill_disj_foreign_stage1 k l hkl (j.cast (sep.hG_eq k))
           cases hk : S1.kind k (j.cast (sep.hG_eq k)) with
           | parallelTorus => exact False.elim (hpar (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
@@ -633,8 +633,8 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         · have hS1 : Disjoint (Sum.elim (fun j => (GA k j).openCapsCarrier) (fun j => (GB k j).openCapsCarrier) i)
               (S1.T l).stage.toThickened.thickening := by
             rcases i with a | a
-            · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).1]; exact parOpenCaps_disj_stage1 ⟨k, ⟨.inl a, hp1⟩⟩ l
-            · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).2]; exact parOpenCaps_disj_stage1 ⟨k, ⟨.inr a, hp1⟩⟩ l
+            · simp only [Sum.elim_inl]; rw [(hParEq k a hp1).1]; exact parOpenCaps_disj_stage1 ⟨k, ⟨.inl a, hp1⟩⟩ l
+            · simp only [Sum.elim_inr]; rw [(hParEq k a hp1).2]; exact parOpenCaps_disj_stage1 ⟨k, ⟨.inr a, hp1⟩⟩ l
           have hOther : ∀ (i₂ : Fin (S1.T l).stage.toThickened.genus ⊕ Fin (S1.T l).stage.toThickened.genus),
               Disjoint (Sum.elim (fun j => (GA k j).openCapsCarrier) (fun j => (GB k j).openCapsCarrier) i)
                 (Sum.elim (fun j => (GA l j).bodyCarrier) (fun j => (GB l j).bodyCarrier) i₂) := by
@@ -646,12 +646,12 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
                 rcases i with a | a; exact hOpenAvoidSelf (GA k a); exact hOpenAvoidSelf (GB k a)
               · have hdisj := parOpenCaps_disj_otherParBodies ⟨k, ⟨i, hp1⟩⟩ ⟨l, ⟨i₂, hp2⟩⟩ heq
                 rcases i with a | a <;> rcases i₂ with b | b
-                · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).1, (hParEq l b hp2).1]; exact hdisj
+                · simp only [Sum.elim_inl]; rw [(hParEq k a hp1).1, (hParEq l b hp2).1]; exact hdisj
                 · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).1, (hParEq l b hp2).2]; exact hdisj
                 · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).2, (hParEq l b hp2).1]; exact hdisj
-                · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).2, (hParEq l b hp2).2]; exact hdisj
+                · simp only [Sum.elim_inr]; rw [(hParEq k a hp1).2, (hParEq l b hp2).2]; exact hdisj
             · rcases i with a | a <;> rcases i₂ with b | b
-              · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).1]
+              · simp only [Sum.elim_inl]; rw [(hParEq k a hp1).1]
                 exact (par_disj_localFill ⟨k, ⟨.inl a, hp1⟩⟩).mono subset_union_right
                   (subset_union_left.trans (hLocProps l b hp2).2.2.2.2.2.2.2.1)
               · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).1]
@@ -660,7 +660,7 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
               · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).2]
                 exact (par_disj_localFill ⟨k, ⟨.inr a, hp1⟩⟩).mono subset_union_right
                   (subset_union_left.trans (hLocProps l b hp2).2.2.2.2.2.2.2.1)
-              · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hp1).2]
+              · simp only [Sum.elim_inr]; rw [(hParEq k a hp1).2]
                 exact (par_disj_localFill ⟨k, ⟨.inr a, hp1⟩⟩).mono subset_union_right
                   (subset_union_left.trans (hLocProps l b hp2).2.2.2.2.2.2.2.2)
           exact Disjoint.union_right (Disjoint.union_right hS1
@@ -686,7 +686,7 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
             intro i₂; let j₂ := Sum.elim id id i₂
             by_cases hp2 : S1.isParTorus l (j₂.cast (sep.hG_eq l))
             · rcases i with a | a <;> rcases i₂ with b | b
-              · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq l b hp2).1]
+              · simp only [Sum.elim_inl]; rw [(hParEq l b hp2).1]
                 exact (par_disj_localFill ⟨l, ⟨.inl b, hp2⟩⟩).symm.mono
                   ((SwarmV5.swarmGuide_height1_openCaps_subset_carrier _).trans (hLocProps k a hp1).2.2.2.2.2.2.2.1)
                   subset_union_left
@@ -698,7 +698,7 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
                 exact (par_disj_localFill ⟨l, ⟨.inl b, hp2⟩⟩).symm.mono
                   ((SwarmV5.swarmGuide_height1_openCaps_subset_carrier _).trans (hLocProps k a hp1).2.2.2.2.2.2.2.2)
                   subset_union_left
-              · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq l b hp2).2]
+              · simp only [Sum.elim_inr]; rw [(hParEq l b hp2).2]
                 exact (par_disj_localFill ⟨l, ⟨.inr b, hp2⟩⟩).symm.mono
                   ((SwarmV5.swarmGuide_height1_openCaps_subset_carrier _).trans (hLocProps k a hp1).2.2.2.2.2.2.2.2)
                   subset_union_left
@@ -733,8 +733,8 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         let j := Sum.elim id id i
         by_cases hpar : S1.isParTorus k (j.cast (sep.hG_eq k))
         · rcases i with a | a
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).1]; exact parOwnCollar ⟨k, ⟨.inl a, hpar⟩⟩
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parOwnCollar ⟨k, ⟨.inr a, hpar⟩⟩
+          · simp only [Sum.elim_inl]; rw [(hParEq k a hpar).1]; exact parOwnCollar ⟨k, ⟨.inl a, hpar⟩⟩
+          · simp only [Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parOwnCollar ⟨k, ⟨.inr a, hpar⟩⟩
         · cases hk : S1.kind k (j.cast (sep.hG_eq k)) with
           | parallelTorus => exact False.elim (hpar (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
           | localFill _ _ _ _ _ hown _ _ =>
@@ -745,8 +745,8 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         let j := Sum.elim id id i
         by_cases hpar : S1.isParTorus k (j.cast (sep.hG_eq k))
         · rcases i with a | a
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).1]; exact parForeignCollar ⟨k, ⟨.inl a, hpar⟩⟩ l hkl
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parForeignCollar ⟨k, ⟨.inr a, hpar⟩⟩ l hkl
+          · simp only [Sum.elim_inl]; rw [(hParEq k a hpar).1]; exact parForeignCollar ⟨k, ⟨.inl a, hpar⟩⟩ l hkl
+          · simp only [Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact parForeignCollar ⟨k, ⟨.inr a, hpar⟩⟩ l hkl
         · cases hk : S1.kind k (j.cast (sep.hG_eq k)) with
           | parallelTorus => exact False.elim (hpar (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
           | localFill _ _ _ _ _ _ hfor _ =>
@@ -757,8 +757,8 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
         let j := Sum.elim id id i
         by_cases hpar : S1.isParTorus k (j.cast (sep.hG_eq k))
         · rcases i with a | a
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).1]; exact hBranch_small ⟨k, ⟨.inl a, hpar⟩⟩
-          · simp only [Sum.elim_inl, Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact hBranch_small ⟨k, ⟨.inr a, hpar⟩⟩
+          · simp only [Sum.elim_inl]; rw [(hParEq k a hpar).1]; exact hBranch_small ⟨k, ⟨.inl a, hpar⟩⟩
+          · simp only [Sum.elim_inr]; rw [(hParEq k a hpar).2]; exact hBranch_small ⟨k, ⟨.inr a, hpar⟩⟩
         · cases hk : S1.kind k (j.cast (sep.hG_eq k)) with
           | parallelTorus => exact False.elim (hpar (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
           | localFill _ _ _ _ _ _ _ hsm =>
@@ -815,18 +815,26 @@ theorem sub24_07C_direct_v3b_stage2_and_witnessV2
     rcases t with ⟨l, j, branchIsB, capIsB, i⟩
     by_cases hpar : S1.isParTorus l (j.cast (sep.hG_eq l))
     · cases branchIsB <;> cases capIsB
-      · exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisA j) 1)
-          (h : G0 = G_par ⟨l, ⟨.inl j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) => by
-            subst h; exact hGoodA ⟨l, ⟨.inl j, hpar⟩⟩ i') (GA l j) (hParEq l j hpar).1 i
-      · exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisA j) 1)
-          (h : G0 = G_par ⟨l, ⟨.inl j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) => by
-            subst h; exact hGoodB ⟨l, ⟨.inl j, hpar⟩⟩ i') (GA l j) (hParEq l j hpar).1 i
-      · exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisB j) 1)
-          (h : G0 = G_par ⟨l, ⟨.inr j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) => by
-            subst h; exact hGoodA ⟨l, ⟨.inr j, hpar⟩⟩ i') (GB l j) (hParEq l j hpar).2 i
-      · exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisB j) 1)
-          (h : G0 = G_par ⟨l, ⟨.inr j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) => by
-            subst h; exact hGoodB ⟨l, ⟨.inr j, hpar⟩⟩ i') (GB l j) (hParEq l j hpar).2 i
+      · change CdxUltra25TopCapGood (sep := sep) ((GA l j).childA i)
+        exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisA j) 1)
+          (h : G0 = G_par ⟨l, ⟨.inl j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) =>
+            (by subst h; exact hGoodA ⟨l, ⟨.inl j, hpar⟩⟩ i' :
+              CdxUltra25TopCapGood (sep := sep) (G0.childA i'))) (GA l j) (hParEq l j hpar).1 i
+      · change CdxUltra25TopCapGood (sep := sep) ((GA l j).childB i)
+        exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisA j) 1)
+          (h : G0 = G_par ⟨l, ⟨.inl j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) =>
+            (by subst h; exact hGoodB ⟨l, ⟨.inl j, hpar⟩⟩ i' :
+              CdxUltra25TopCapGood (sep := sep) (G0.childB i'))) (GA l j) (hParEq l j hpar).1 i
+      · change CdxUltra25TopCapGood (sep := sep) ((GB l j).childA i)
+        exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisB j) 1)
+          (h : G0 = G_par ⟨l, ⟨.inr j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) =>
+            (by subst h; exact hGoodA ⟨l, ⟨.inr j, hpar⟩⟩ i' :
+              CdxUltra25TopCapGood (sep := sep) (G0.childA i'))) (GB l j) (hParEq l j hpar).2 i
+      · change CdxUltra25TopCapGood (sep := sep) ((GB l j).childB i)
+        exact (fun (G0 : SmoothModelGrope4D ((S1.T l).stage.toThickened.basisB j) 1)
+          (h : G0 = G_par ⟨l, ⟨.inr j, hpar⟩⟩) (i' : Fin G0.stage.toThickened.genus) =>
+            (by subst h; exact hGoodB ⟨l, ⟨.inr j, hpar⟩⟩ i' :
+              CdxUltra25TopCapGood (sep := sep) (G0.childB i'))) (GB l j) (hParEq l j hpar).2 i
     · have hFram_sub : Set.range (extra05_topCap S2_r1 ⟨l, j, branchIsB, capIsB, i⟩).disc.framing ⊆ locBall l j := by
         cases branchIsB <;> cases capIsB
         · exact ((extra05_height1_childFraming_sub (S2_r1.GA l j)).1 i).trans

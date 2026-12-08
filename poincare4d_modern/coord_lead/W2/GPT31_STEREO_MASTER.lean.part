@@ -1,0 +1,13 @@
+-- Use inside namespace Poincare4DModern.Core where the two original record declarations are visible.
+-- Checked with the original structure texts. The implication consumes a constructed master record.
+theorem gpt31_master_data_interconvert {ε R : ℝ} {γ : Euc 2 → Euc 3} :
+    Nonempty (S31SStereoPunctureData ε R γ) ↔ Nonempty (ChildBWireStereoPunctureData ε R γ) := by
+  constructor <;> rintro ⟨d⟩ <;> exact ⟨⟨d.σ, d.δ_σ, d.δ_col, d.γ_rad,
+      d.hδσ_pos, d.hδσ_le, d.hδcol_pos, d.hδcol_lt,
+      d.hγrad_cd, d.hγrad_1, d.hγrad_deriv_neg, d.hγrad_strictAnti,
+      d.hγrad_bounds, d.hγrad_ext_bounds, d.hσ_cd, d.hσ_sphere,
+      d.hσ_imm, d.hσ_inj, d.hσ_collar, d.hσ_range,
+      d.c_s, d.R_s, d.δ_s, d.φ_s,
+      d.hR_pos, d.hδ_pos, d.hBall_half, d.hBalls_disj,
+      d.hφ_cd, d.hφ_bij, d.hφ_inj, d.hφ_image,
+      d.hφ_image_open, d.hφ_le1, d.hCap_eq, d.hCap_mem_iff⟩⟩

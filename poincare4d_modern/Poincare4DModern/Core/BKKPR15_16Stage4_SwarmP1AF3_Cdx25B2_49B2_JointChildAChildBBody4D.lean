@@ -105,12 +105,12 @@ lemma cdx25B2_torusBox_gt1_clear_stage1
       rw [Set.disjoint_left]
       rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
       have hzEq : z₁ = z₂ := V.hVinj_inj t (hVinj hz₁) (V.hMod_Vinj t hz₂) hEq.symm
-      rcases hz₁ with ⟨α, ψ, v₁, _, _, _, hr₁, hr₁hi, rfl⟩
+      rcases cdx25B2_torusBox4D_mem_iff.mp hz₁ with ⟨α, ψ, v₁, _, _, _, hr₁, hr₁hi, rfl⟩
       rcases hz₂ with ⟨⟨⟨θ₂, φ₂⟩, v₂⟩, _, hEq2⟩
       have hv1 : ‖v₁‖ < 2 := hr₁hi.trans_lt hrhi
       have hv1c (i : Fin 2) : |v₁ i| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v₁ i).trans_lt hv1
-      have hinv1 := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0)
-        (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv1c 0) (hv1c 1)).2.2.1
+      have hinv1 := (torusThickInv_leftInverse_open (by rw [norm_rotAngle2D, norm_torusAntiE0])
+        (by rw [norm_rotAngle2D, norm_torusBaseE0]) (hv1c 0) (hv1c 1)).2.2.1
       have hinv2 := (torusThickInv_leftInverse (norm_eq_one_of_boundaryS1 θ₂)
         (norm_eq_one_of_boundaryS1 φ₂) (mem_closedBall_zero_iff.mp v₂.2)).2.2
       have hvEq : v₁ = v₂.1 := by

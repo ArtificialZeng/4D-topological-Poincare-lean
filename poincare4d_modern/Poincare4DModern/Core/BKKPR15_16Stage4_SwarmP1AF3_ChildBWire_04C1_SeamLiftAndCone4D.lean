@@ -139,54 +139,56 @@ If `F (u, v)` avoids `(torusMap '' modelPuncturedTorus4D) \ F '' (Ttr '' W_cone)
 lies in the positive forward cone `0 < ‖u - a‖`, `θ_sec * ‖u - a‖ ≤ inner ℝ (u - a) z.1`,
 then `F (u, v) ∉ (S1.t k).torusMap j '' modelPuncturedTorus4D`. -/
 theorem childBWire_forwardCone_clear_modelTorus
-    (k : Qv.Q.S.κ) (j : Fin (S1.C k).g)
+    {η_tor : ControlRadius}
+    (V : S2BParTorusVoronoiData η_tor Qv hLift S1)
+    (t : SwarmV5.SwarmStage1ParPunctureIdx S1)
     {U Wtr : Set Euc4} {Ttr : Euc4 → Euc4}
-    (hUinj : Set.InjOn ((S1.B.base k).F (S1.ρ k)) U)
+    (hUinj : Set.InjOn ((S1.B.base t.1).F (S1.ρ t.1)) U)
     (hW : IsOpen Wtr) (hTcd : ContDiffOn ℝ ∞ Ttr Wtr)
     (hCompat : ∀ p ∈ Wtr, Ttr p ∈ U ∧
-      (S1.B.base k).F (S1.ρ k) (Ttr p) = (S1.t k).torusMap j (s31cMerTubeChart4D false p))
+      (S1.B.base t.1).F (S1.ρ t.1) (Ttr p) = (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false p))
     (Est : Cdx25B2SeamEstimateData Ttr Wtr
       (WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0])
-      ((S1.C k).u j + (S1.δ k).1 j • (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1))
+      ((S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1))
     (hSeam : ∀ v : Euc 2, ‖v‖ ≤ 1 →
       Ttr (euc2ProdToEuc4 (WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0], v)) =
-        euc2ProdToEuc4 ((S1.C k).u j + (S1.δ k).1 j • (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1, v))
+        euc2ProdToEuc4 ((S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1, v))
     (hJac : ∀ v : Euc 2, ‖v‖ ≤ 1 →
       inner ℝ (euc4FstCLM ((fderiv ℝ Ttr (euc2ProdToEuc4 (WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0], v)))
         (childBAnnInl4 (WithLp.toLp 2 ![0, 1]))))
-        (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1 = 0 ∧
+        (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1 = 0 ∧
       0 < inner ℝ (euc4FstCLM ((fderiv ℝ Ttr (euc2ProdToEuc4 (WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0], v)))
         (childBAnnInl4 (WithLp.toLp 2 ![1, 0]))))
-        (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1)
+        (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1)
     {θ_sec : ℝ} (hθ0 : 0 < θ_sec)
     {u v : Euc 2} (huv_U : euc2ProdToEuc4 (u, v) ∈ U)
-    (hu_pos : 0 < ‖u - ((S1.C k).u j + (S1.δ k).1 j • (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1)‖)
-    (hCone : θ_sec * ‖u - ((S1.C k).u j + (S1.δ k).1 j • (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1)‖ ≤
-      inner ℝ (u - ((S1.C k).u j + (S1.δ k).1 j • (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1))
-        (((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)).1)
-    (hAway : (S1.B.base k).F (S1.ρ k) (euc2ProdToEuc4 (u, v)) ∈
-        (S1.t k).torusMap j '' modelPuncturedTorus4D →
+    (hu_pos : 0 < ‖u - ((S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1)‖)
+    (hCone : θ_sec * ‖u - ((S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1)‖ ≤
+      inner ℝ (u - ((S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1))
+        (((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)).1)
+    (hAway : (S1.B.base t.1).F (S1.ρ t.1) (euc2ProdToEuc4 (u, v)) ∈
+        (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D →
       ∃ p_t ∈ Wtr,
         ‖euc4FstCLM p_t - WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0]‖ <
           min (Est.δ₀ / 2) (min (s31cMerTubeSeamAngle / 2)
             (min (Est.c_A / (2 * Est.M_T)) (θ_sec * Est.c_A / (10 * Est.M_T)))) ∧
         ‖euc4SndCLM p_t‖ < 3 / 2 ∧
-        s31cMerTubeChart4D false p_t ∈ (S1.t k).torusOpenDom j ∧
-        (S1.B.base k).F (S1.ρ k) (euc2ProdToEuc4 (u, v)) = (S1.B.base k).F (S1.ρ k) (Ttr p_t)) :
-    (S1.B.base k).F (S1.ρ k) (euc2ProdToEuc4 (u, v)) ∉ (S1.t k).torusMap j '' modelPuncturedTorus4D := by
+        s31cMerTubeChart4D false p_t ∈ V.V_inj t ∧
+        (S1.B.base t.1).F (S1.ρ t.1) (euc2ProdToEuc4 (u, v)) = (S1.B.base t.1).F (S1.ρ t.1) (Ttr p_t)) :
+    (S1.B.base t.1).F (S1.ρ t.1) (euc2ProdToEuc4 (u, v)) ∉ (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D := by
   intro hMem
-  let z := ((S1.t k).seamParam j).symm (s31cMerTubeSeamPt false)
-  let a := (S1.C k).u j + (S1.δ k).1 j • z.1
+  let z := ((S1.t t.1).seamParam t.2.1).symm (s31cMerTubeSeamPt false)
+  let a := (S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • z.1
   let p₀ : Euc 2 := WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0]
   let δ_cone := min (Est.δ₀ / 2) (min (s31cMerTubeSeamAngle / 2)
     (min (Est.c_A / (2 * Est.M_T)) (θ_sec * Est.c_A / (10 * Est.M_T))))
   obtain ⟨p_t, hpW, hq_lt, hw_lt, hdom_pt, hEqF⟩ := hAway hMem
   obtain ⟨y, hy_mod, hEqY⟩ := hMem
   have hT_eq : euc2ProdToEuc4 (u, v) = Ttr p_t := hUinj huv_U (hCompat p_t hpW).1 hEqF
-  have hTor_eq : (S1.t k).torusMap j (s31cMerTubeChart4D false p_t) = (S1.t k).torusMap j y := by
+  have hTor_eq : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false p_t) = (S1.t t.1).torusMap t.2.1 y := by
     rw [← (hCompat p_t hpW).2, ← hEqF, hEqY]
   have hChart_mem : s31cMerTubeChart4D false p_t ∈ modelPuncturedTorus4D := by
-    rw [(S1.t k).htor_inj j hdom_pt ((S1.t k).htor_dom j hy_mod) hTor_eq]; exact hy_mod
+    rw [V.hVinj_inj t hdom_pt (V.hMod_Vinj t hy_mod) hTor_eq]; exact hy_mod
   let q : Euc 2 := euc4FstCLM p_t
   let w : Euc 2 := euc4SndCLM p_t
   have hpt_eq : p_t = euc2ProdToEuc4 (q, w) := (euc2ProdToEuc4_euc4ToEuc2Prod p_t).symm
@@ -233,7 +235,7 @@ theorem childBWire_forwardCone_clear_modelTorus
       fun c hc d hd => (childBAnnProdBox_convex p₀ Est.δ₀ (1 + Est.ε₀)).norm_image_sub_le_of_norm_fderiv_le
         (fun x hx => ((hTcd.fderiv_of_isOpen hW (m := ∞) (by simp)).contDiffAt
           (hW.mem_nhds (hbox_sub hx))).differentiableAt (by simp))
-        (fun x hx => (Est.hBoxEst x hx).2.2.2) hd hc
+        (fun x hx => (Est.hBlock x hx).2.2.2) hd hc
     have hm := (convex_segment p₀ q).norm_image_sub_le_of_norm_fderiv_le
       (fun x hx => (hgd x hx).differentiableAt)
       (fun x hx => by
@@ -257,7 +259,7 @@ theorem childBWire_forwardCone_clear_modelTorus
   -- Lower bound `‖u - a‖ ≥ (c_A / 2) * ‖q - p₀‖`:
   have hu_lo : (Est.c_A / 2) * ‖q - p₀‖ ≤ ‖u - a‖ := by
     have hL0_lo : Est.c_A * ‖q - p₀‖ ≤ ‖L0 (q - p₀)‖ :=
-      (Est.hBoxEst _ (hbox_seg p₀ (left_mem_segment ℝ p₀ q))).1 (q - p₀)
+      (Est.hBlock _ (hbox_seg p₀ (left_mem_segment ℝ p₀ q))).1 (q - p₀)
     have htri := norm_add_le (u - a) (L0 (q - p₀) - (u - a))
     rw [add_sub_cancel, norm_sub_rev] at htri
     have hM_lt : Est.M_T * ‖q - p₀‖ ≤ Est.c_A / 2 := by
@@ -282,7 +284,7 @@ theorem childBWire_forwardCone_clear_modelTorus
           rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp
         nlinarith only [hsq, norm_nonneg (WithLp.toLp 2 ![(1 : ℝ), 0] : Euc 2)]
       have hL0_op : ‖L0‖ ≤ Est.M_T :=
-        (childBAnn_opNorm_fst_inl _).trans (Est.hBoxEst _ (hbox_seg p₀ (left_mem_segment ℝ p₀ q))).2.2.1
+        (childBAnn_opNorm_fst_inl _).trans (Est.hBlock _ (hbox_seg p₀ (left_mem_segment ℝ p₀ q))).2.2.1
       have h2 := (L0.le_opNorm (WithLp.toLp 2 ![(1 : ℝ), 0])).trans
         ((mul_le_mul_of_nonneg_right hL0_op (norm_nonneg _)).trans (by rw [he0, mul_one]))
       exact (le_abs_self _).trans (h1.trans h2)
@@ -353,8 +355,7 @@ theorem childBWire_farBox4_clear_seamBox
     mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
   let Φ : BoundaryS1 := ⟨rotAngle2D ψ torusBaseE0,
     mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusBaseE0])⟩
-  obtain ⟨v₀, hv₀_le, hDist⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ)
-    (show 0 ≤ 2 * e_seam by linarith only [he0]) hv2
+  obtain ⟨v₀, hv₀_le, hDist⟩ := r2b_torusThickMap_dist_v_proj (θ := Θ) (φ := Φ) he0.le hv2
   have hmem := hThick (Metric.mem_thickening_iff.mpr
     ⟨torusThickMap Θ.1 Φ.1 v₀,
       cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v₀, h2, hα, hψ, norm_nonneg v₀, hv₀_le, rfl⟩,
@@ -488,8 +489,17 @@ theorem childBWire_lift_torusConnector_4D
     (hE_open : Disjoint (E_thinned.F '' cdx25B_openAnnulus) (cdxUltra25_directChildCarrierObs D.B x))
     (hBox4_dom : cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
         δ_w (1 + e_seam / 2) r_end ⊆
-      (S1.t (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1).1).torusOpenDom
-        (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1).2.1)
+      D.V.V_inj (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1))
+    (hModV : (cdxUltra25_widePinchedA
+        (D.W.old.τ_star ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.W.old.φ_star ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.W.old.s_star ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.W.old.ε_s ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.W.old.ε_t0 ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.W.old.ε_t1 ⟨x, (D.B.branch x).puncEquiv j⟩)
+        (D.GN.glued ⟨x, (D.B.branch x).puncEquiv j⟩).sgnV1 ∘
+        cdxUltra25_meridianExitAnnulusModel d) '' cdx25B_annulus ⊆
+      D.V.V_inj (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1))
     (hBox4_rm : (S1.t (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1).1).torusMap
         (s2bParBranchTorusIdx (Sel.partner x ((D.B.branch x).puncEquiv j)).1).2.1 ''
         cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
@@ -600,25 +610,25 @@ theorem childBWire_lift_torusConnector_4D
     intro α_lo α_hi ψ_lim r_lo r_hi z hr_le hz
     obtain ⟨hdom, hn⟩ := hBox_norm (hr_le.trans_lt (by linarith only [hμ16])) hz
     exact ⟨hdom, cdxUltra25_radialTaperTwist_eq_id _ hlo0 hlo_lt (hn.trans hr_le)⟩
-  -- Every point `z ∈ T_euc.F '' cdx25B_annulus` lies in `torusThickOpenDom` and `Φ z ∈ torusOpenDom`:
+  -- Every point `z ∈ T_euc.F '' cdx25B_annulus` lies in `torusThickOpenDom` and `Φ z ∈ D.V.V_inj t`:
   have hTeuc_dom : ∀ w ∈ cdx25B_annulus,
-      T_euc.F w ∈ torusThickOpenDom ∧ Φ (T_euc.F w) ∈ (S1.t t.1).torusOpenDom t.2.1 := fun w hw => by
+      T_euc.F w ∈ torusThickOpenDom ∧ Φ (T_euc.F w) ∈ D.V.V_inj t := fun w hw => by
     rcases hTeuc_ann _ ⟨w, hw, rfl⟩ with h1 | h2 | h3 | h4
-    · exact ⟨hBand_dom _ h1, D.V.hVinj_dom t (hLv_Vinj ⟨_, h1, rfl⟩)⟩
+    · exact ⟨hBand_dom _ h1, hLv_Vinj ⟨_, h1, rfl⟩⟩
     · obtain ⟨hdom, hid⟩ := hΦ_id_box le_rfl h2
-      exact ⟨hdom, by rw [hid]; exact D.V.hVinj_dom t (hLh_Vinj h2)⟩
+      exact ⟨hdom, by rw [hid]; exact hLh_Vinj h2⟩
     · obtain ⟨hdom, hid⟩ := hΦ_id_box le_rfl h3
       have h3' : T_euc.F w ∈ cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) 1 (1 + μ / 4) := by
         obtain ⟨α, ψ, v, ha1, ha2, hψ, hv1, hv2, heq⟩ := cdx25B2_torusBox4D_mem_iff.mp h3
         exact cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, ha1, ha2, hψ, by linarith only [hv1, he0], hv2, heq⟩
-      exact ⟨hdom, by rw [hid]; exact D.V.hVinj_dom t (hLf_Vinj h3')⟩
+      exact ⟨hdom, by rw [hid]; exact hLf_Vinj h3'⟩
     · obtain ⟨hdom, hid⟩ := hΦ_id_box (by linarith only [hr_hi, he_μ]) h4
       exact ⟨hdom, by rw [hid]; exact hBox4_dom h4⟩
-  let U_T : Set Euc4 := T_euc.U ∩ T_euc.F ⁻¹' (torusThickOpenDom ∩ Φ ⁻¹' (S1.t t.1).torusOpenDom t.2.1)
+  let U_T : Set Euc4 := T_euc.U ∩ T_euc.F ⁻¹' (torusThickOpenDom ∩ Φ ⁻¹' D.V.V_inj t)
   have hUT_open : IsOpen U_T := by
-    have hΦ_pre : IsOpen (torusThickOpenDom ∩ Φ ⁻¹' (S1.t t.1).torusOpenDom t.2.1) :=
+    have hΦ_pre : IsOpen (torusThickOpenDom ∩ Φ ⁻¹' D.V.V_inj t) :=
       (cdxUltra25_radialTaperTwist_smooth _ _ _).continuousOn.isOpen_inter_preimage
-        isOpen_torusThickOpenDom ((S1.t t.1).htor_open t.2.1)
+        isOpen_torusThickOpenDom (D.V.hVinj_open t)
     exact (contMDiffOn_iff_contDiffOn.mp T_euc.hcd).continuousOn.isOpen_inter_preimage T_euc.hU hΦ_pre
   have hUT_sub : cdx25B_annulus ⊆ U_T := fun w hw => ⟨T_euc.hSub hw, (hTeuc_dom w hw).1, (hTeuc_dom w hw).2⟩
   have hΦT_cd : ContDiffOn ℝ ∞ (Φ ∘ T_euc.F) U_T :=
@@ -636,19 +646,19 @@ theorem childBWire_lift_torusConnector_4D
     F := (S1.t t.1).torusMap t.2.1 ∘ Φ ∘ T_euc.F
     hU := hUT_open
     hSub := hUT_sub
-    hcd := ((S1.t t.1).htor_cd t.2.1).comp hΦT_cd.contMDiffOn fun _ hw => hw.2.2
+    hcd := ((S1.t t.1).htor_cd t.2.1).comp hΦT_cd.contMDiffOn fun _ hw => D.V.hVinj_dom t hw.2.2
     hbij := fun w hw => by
       have h1 : DifferentiableAt ℝ (chartAt Euc4 ((S1.t t.1).torusMap t.2.1 (Φ (T_euc.F w))) ∘
           (S1.t t.1).torusMap t.2.1) (Φ (T_euc.F w)) := by
         have hmd := (((S1.t t.1).htor_cd t.2.1).contMDiffAt
-          (((S1.t t.1).htor_open t.2.1).mem_nhds hw.2.2)).mdifferentiableAt (by simp)
+          (((S1.t t.1).htor_open t.2.1).mem_nhds (D.V.hVinj_dom t hw.2.2))).mdifferentiableAt (by simp)
         simpa [mfderiv, writtenInExtChartAt, extChartAt_model_space_eq_id] using hmd.2.differentiableAt
       have h2 := (hΦT_cd.contDiffAt (hUT_open.mem_nhds hw)).differentiableAt (by simp)
       change Function.Bijective (fderiv ℝ ((chartAt Euc4 _ ∘ (S1.t t.1).torusMap t.2.1) ∘ (Φ ∘ T_euc.F)) w)
       rw [fderiv_comp w h1 h2]
-      exact ((S1.t t.1).htor_bij t.2.1 (Φ (T_euc.F w)) hw.2.2).comp (hΦT_bij w hw)
+      exact ((S1.t t.1).htor_bij t.2.1 (Φ (T_euc.F w)) (D.V.hVinj_dom t hw.2.2)).comp (hΦT_bij w hw)
     hinj := fun w₁ hw₁ w₂ hw₂ hEq => by
-      have hΦeq := (S1.t t.1).htor_inj t.2.1 (hTeuc_dom w₁ hw₁).2 (hTeuc_dom w₂ hw₂).2 hEq
+      have hΦeq := D.V.hVinj_inj t (hTeuc_dom w₁ hw₁).2 (hTeuc_dom w₂ hw₂).2 hEq
       have hTeq := (cdxUltra25_radialTaperTwist_leftInverse _ _ _).injective hΦeq
       exact T_euc.hinj hw₁ hw₂ hTeq }
   -- 1. Inner boundary (`‖u‖ = 1`): `r_end ≤ 1 + μ/4`, so `Φ = id`!
@@ -877,12 +887,12 @@ theorem childBWire_lift_torusConnector_4D
     have hw2_norm : ‖torusThickInvV (cdxUltra25_meridianExitAnnulusModel d w₂)‖ ≤ 1 + d := by
       rw [hLreg.2.2.2.2 w₂ (cdxUltra25_annulus_sub_exitDom hw₂)]
       nlinarith only [hw₂.1, hd0]
-    have hE_dom : cdxUltra25_widePinchedA τ φ s ε_s ε_t0 ε_t1 sgn (cdxUltra25_meridianExitAnnulusModel d w₂) ∈
-        (S1.t t.1).torusOpenDom t.2.1 :=
-      (D.W.regular p sgn).2.1 ⟨_, hw2_dom, rfl⟩
+    have hE_Vinj : cdxUltra25_widePinchedA τ φ s ε_s ε_t0 ε_t1 sgn (cdxUltra25_meridianExitAnnulusModel d w₂) ∈
+        D.V.V_inj t :=
+      hModV ⟨w₂, hw₂, rfl⟩
     have hΦeq : Φ (T_euc.F w₁) =
         cdxUltra25_widePinchedA τ φ s ε_s ε_t0 ε_t1 sgn (cdxUltra25_meridianExitAnnulusModel d w₂) :=
-      (S1.t t.1).htor_inj t.2.1 (hTeuc_dom w₁ hw₁_ann).2 hE_dom hEqE.symm
+      D.V.hVinj_inj t (hTeuc_dom w₁ hw₁_ann).2 hE_Vinj hEqE.symm
     have hE_rad : 1 + ε_s - (1 + d) * ε_t0 ≤
         ‖torusThickInvV (s2bShellPinched false τ φ s ε_s ε_t0 ε_t1 sgn (cdxUltra25_meridianExitAnnulusModel d w₂))‖ :=
       hPinch_rad_ge hw2_dom hw2_norm
@@ -1617,11 +1627,20 @@ theorem childBWire_lift_seamBridge_4D
     · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inl hLoc))))
     · by_cases hxt : x.1 = t.1
       · rw [hxt] at hOwnC
-        exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl (Set.image_subset_range _ _ hOwnC))))))
+        exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl hOwnC)))))
       · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inr (mem_iUnion.mpr ⟨⟨x.1, hxt⟩, Set.image_subset_range _ _ hOwnC⟩))))))
     · obtain ⟨l, hl⟩ := mem_iUnion.mp hForC
       by_cases hlt : l.1 = t.1
-      · rw [hlt] at hl; exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl hl)))))
+      · rw [hlt] at hl
+        rcases s2b_outerCollar_subset_closedHalf_union_retBase Qv S1 t.1 hl with hHalf | ⟨_, ⟨p_r, hp_r, rfl⟩, hEqR⟩
+        · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inl hHalf)))))
+        · have hpU : handleToEuc4 p_r ∈ U :=
+            hUsub ⟨(p_r.1.1, p_r.2.1), ⟨⟨mem_closedBall_zero_iff.mp p_r.1.2, hp_r⟩,
+              mem_closedBall_zero_iff.mpr (by linarith [mem_closedBall_zero_iff.mp p_r.2.2, Sph.hε_pos])⟩, rfl⟩
+          have hEqP := hUinj hpU (hBoxSub hAll.1) hEqR
+          have hv_eq : p_r.2.1 = (euc4ToEuc2Prod (C_euc.F w)).2 := by
+            simpa only [handleToEuc4, childBAnn_euc4Snd_mk] using congrArg euc4SndCLM hEqP
+          linarith only [mem_closedBall_zero_iff.mp p_r.2.2, hv_eq ▸ hAll.2.1]
       · exact hFx_clear (Or.inl (Or.inl (Or.inr (Or.inr (Or.inr (mem_iUnion.mpr ⟨⟨l.1, hlt⟩, hl⟩))))))
   have hC_exact : Disjoint (C_seam.F '' cdx25B_annulus)
       (stage3WhitneyObstacle P Qv.Q.S.F' ∪ ⋃ m, SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) := by
@@ -1629,16 +1648,16 @@ theorem childBWire_lift_seamBridge_4D
     · exact Set.disjoint_left.mp hBoxClearFix ⟨C_euc.F w, (hCeuc_all w hw).1, rfl⟩
         (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hK)))))))
     · obtain ⟨m, hm⟩ := mem_iUnion.mp hEx
-      by_cases hmt : m = t.1
-      · subst m; rw [cdx25B2_exactDualCore_eq (sep := sep)] at hm
-        rcases hm with hns | hmb
-        · exact Set.disjoint_left.mp hBoxClearFix ⟨C_euc.F w, (hCeuc_all w hw).1, rfl⟩
+      rw [cdx25B2_exactDualCore_eq (sep := sep)] at hm
+      rcases hm with hns | hmb
+      · by_cases hmt : m = t.1
+        · subst m
+          exact Set.disjoint_left.mp hBoxClearFix ⟨C_euc.F w, (hCeuc_all w hw).1, rfl⟩
             (Or.inl (Or.inl (Or.inl (Or.inr hns))))
         · exact Set.disjoint_left.mp hBoxClearFix ⟨C_euc.F w, (hCeuc_all w hw).1, rfl⟩
-            (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨t.1, Or.inr
-              (cdx25B2_exactDualCore_eq (sep := sep) (m := t.1) ▸ Or.inr hmb)⟩))))))
+            (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨m, hmt⟩, hns⟩))))))
       · exact Set.disjoint_left.mp hBoxClearFix ⟨C_euc.F w, (hCeuc_all w hw).1, rfl⟩
-          (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, Or.inr hm⟩))))))
+          (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, Or.inr hmb⟩)))))))
   have hC_sph : Disjoint (C_seam.F '' cdx25B_annulus) (Set.range Sph.D_sph.disc.framing) :=
     (hBoxClearFix.mono_right subset_union_right).mono_left hC_box
   exact ⟨C_seam,

@@ -65,14 +65,14 @@ def SwMidJTorusConnectorProp : Prop :=
         z ∈ cdx25B2_torusBox4D (τ_m / 2) (1 / 2) (1 / 8) (1 + μ / 8) (1 + μ / 4) ∨
         z ∈ cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + e_seam / 2) (1 + μ / 4) ∨
         z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
-          δ_w (1 + e_seam / 2) r_end) ∧
+          (2 * δ_w) (1 + e_seam / 2) r_end) ∧
       (∀ z ∈ T.F '' cdx25B_openAnnulus,
         (z ∈ cdxUltra25_radialDescentBand τ φ δ_desc (1 + μ / 4) (1 + ε_s - ε_t0) ∧
           ‖torusThickInvV z‖ < 1 + ε_s - (1 + d) * ε_t0) ∨
         z ∈ cdx25B2_torusBox4D (τ_m / 2) (1 / 2) (1 / 8) (1 + μ / 8) (1 + μ / 4) ∨
         z ∈ cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + e_seam / 2) (1 + μ / 4) ∨
         z ∈ cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w)
-          δ_w (1 + e_seam / 2) r_end ∨
+          (2 * δ_w) (1 + e_seam / 2) r_end ∨
         ∃ (u w : Euc 2) (R : ℝ), ‖u‖ = 1 ∧ ‖w‖ ≤ 1 ∧ 1 + d < R ∧ R ≤ R_bot ∧
           z = s2bShellPinched false τ φ s ε_s ε_t0 ε_t1 sgn
             (torusThickMap (rotAngle2D ((σ / 8) * w 0) torusAntiE0) u
@@ -411,7 +411,7 @@ theorem swMidJ_lift_seamBridge_and_sep
     let a : Euc 2 := (S1.C t.1).u t.2.1 + (S1.δ t.1).1 t.2.1 • z_s.1
     let F_base : Euc4 → M := (S1.B.base t.1).F (S1.ρ t.1)
     let Box4 : Set Euc4 :=
-      cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end
+      cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end
     ∃ B_seam : Cdx25B2RegularAnnulus M,
       (∀ q : attachingRegion, B_seam.F (handleToEuc4 q.1) =
         F_base (euc2ProdToEuc4 (a_exit + δ_out • tgReflY2D flipW q.1.2.1, R_out • q.1.1.1))) ∧
@@ -697,8 +697,8 @@ theorem swMidJ_lift_seamBridge_and_sep
         rw [Metric.mem_closedBall, dist_eq_norm]
         have habs : |α_4 - s31cMerTubeSeamAlpha| ≤ δ_0 / 2 + δ_w :=
           abs_le.mpr ⟨by linarith [hfar, hδin_δ0, hδw0], by linarith [hα4_hi, hLp_δ0]⟩
-        have h2δw : 2 * δ_w ≤ δ_0 / 2 := by linarith [hδw_Lp, hLp_δ0]
-        linarith [hq4_le, habs, hψ4, h2δw]
+        have h3δw : 3 * δ_w ≤ δ_0 / 2 := by linarith [hδw_Lp, hLp_δ0]
+        linarith [hq4_le, habs, hψ4, h3δw]
       have hv4_ball : v_4 ∈ Metric.closedBall (0 : Euc 2) (1 + ε_0) :=
         mem_closedBall_zero_iff.mpr (by linarith [hv4_hi, hrend_hi, h2e_ε0])
       have hqv4_Wtr : euc2ProdToEuc4 (q_4, v_4) ∈ W_tr := hBox_Wtr ⟨(q_4, v_4),

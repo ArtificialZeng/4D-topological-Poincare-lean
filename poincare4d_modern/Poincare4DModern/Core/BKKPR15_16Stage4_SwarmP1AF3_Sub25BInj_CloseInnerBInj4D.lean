@@ -6,6 +6,8 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_04A_SmoothSli
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_04B_GlobalBBridge2Cycle4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_05_Fig16_12PushDownModel4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_06_PositiveGenusJointBody4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_07B_ControlledSelfBBTransfer4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_08D_BothSidesReservedDonorCaps4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_34_CaseAConditionalRound1Closure4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_37_LiteralBodySelectedLimit4D
 
@@ -59,6 +61,16 @@ Unifies Modules `01`, `02A`, `02B`, `03A`, `03B` and plugs directly into compile
    `sub25BInj_physical_mixed_hit_positive_genus_joint_body` realize reserved `ChildA` corridor +
    `ChildB` dual sphere, radial-tapered exit, regular departure, and narrow base turn on ONE concrete
    positive-genus `D : CdxUltra25SelectedWideBodyData Sel'`.
+9. **Controlled-Diameter Stage-1-Avoiding B–B Transfer (`Sub25BInj_07A` + `07B`)**:
+   `sub25BInj_controlled_distinct_hit_to_retained_pole` (`x ≠ y`, exact `extra05E_r1BodyRadius η_fill`,
+   all non-receiving Stage-1 shells avoided) and `sub25BInj_controlled_self_hit_to_retained_pole` +
+   `sub25BInj_self_hit_must_cross_own_stage1_frontier` (`x = y`, sharp topological distinction).
+10. **Both-Sides Frozen-V3 Stage-2 Top Caps on Thinned Reserved Donors (`Sub25BInj_08A..08D`)**:
+    `sub25BInj_exists_reservedDonor_topCaps_bothSides_v3` &
+    `sub25BInj_adaptive_actual_selected_hit_transfers_with_v3_topCaps` equip EVERY normal-thinned
+    reserved Prop. 16.2 donor `F p = (T p).torusMap ∘ torusNormalScale (1/2)` of `CdxUltra25B_85`
+    with BOTH literal frozen-V3 Stage-2 top caps (`CA_ext p, CB_ext p`) discharging all 9 frozen
+    `V0Round1WitnessV3` top-cap clauses + Stage-1 avoidance with zero radius loss.
 
 All declarations depend strictly on `[propext, Classical.choice, Quot.sound]`.
 -/
@@ -385,6 +397,136 @@ theorem sub25BInj_prop162_classification_and_fig1612_master
 
 end Prop162MasterSummary
 
+section ControlledTransferAndReservedTopCapsMaster
+
+variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
+  [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+  {r : M → HalfLine} {K : Set M} {ι : Type}
+  {η_fill : ControlRadius}
+  {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+  {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P}
+  {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+  {outCaps : Sub24OutwardCaps Qv hLift}
+  {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+
+/-- **Unified Master Export for `Sub25BInj_07A..08D`**:
+Packages in one theorem:
+1. Distinct-branch (`x ≠ y`) controlled-diameter Stage-1-avoiding transfer to retained pole (`07A`),
+2. Single-branch self-hit (`x = y`) controlled-diameter foreign-Stage-1-avoiding transfer to retained
+   pole + sharp own-Stage-1 frontier-crossing obstruction (`07B`),
+3. Direct `CdxUltra25B_85` integration attaching BOTH literal frozen-V3 Stage-2 top caps (`CA_ext p,
+   CB_ext p`, all 9 frozen `V0Round1WitnessV3` top-cap clauses + Stage-1 avoidance) to EVERY
+   normal-thinned reserved Prop. 16.2 donor `F p := (T p).torusMap ∘ torusNormalScale (1/2)` (`08A..08D`). -/
+theorem sub25BInj_prop162_controlledTransfer_and_reservedDonorTopCaps_master
+    (hFull : SwarmP1AStage3ExtraFull (stage4TwoRoundEta_v4 η_fill) P Qv hLift) :
+    (∀ (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1)
+      (G : Extra05EGenericCapFamily (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq))
+        (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
+      (Sel : Extra05EPunctureSelection G)
+      (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) (u : Sel.P x),
+      x ≠ (Sel.partner x u).1 →
+      ∀ (z : ClosedD2),
+        (∀ i, (S1.δ (Sel.partner x u).1.1).1 i ≤ ‖z.1 - (S1.C (Sel.partner x u).1.1).u i‖) →
+        (Qv.Q.S.whitney (Sel.partner x u).1.1).core z ≠ Qv.Q.q (Sel.partner x u).1.1 →
+        ∃ C'' : SmoothCap4D (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq) x),
+          HasControlDiameter r (extra05E_r1BodyRadius η_fill) (Set.range C''.disc.framing) ∧
+          (∀ k : Qv.Q.S.κ, k ≠ (Sel.partner x u).1.1 →
+            Disjoint (C''.disc.core '' {t : ClosedD2 | (t : Euc2) ∈ OpenD2})
+              (S1.T k).stage.toThickened.thickening) ∧
+          (Qv.Q.S.whitney (Sel.partner x u).1.1).core z ∈ Set.range C''.disc.core ∧
+          (∀ p : attachingRegion, C''.disc.framing p.1 = (G.C x).disc.framing p.1) ∧
+          Set.range C''.disc.core ∩ Set.range (G.C (Sel.partner x u).1).disc.core =
+            (Set.range (G.C x).disc.core ∩ Set.range (G.C (Sel.partner x u).1).disc.core) \
+              {(G.C x).disc.core u.1}) ∧
+    (∀ (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1)
+      (G : Extra05EGenericCapFamily (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq))
+        (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
+      (Sel : Extra05EPunctureSelection G)
+      (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) (u : Sel.P x),
+      x = (Sel.partner x u).1 →
+      ∀ (z : ClosedD2),
+        (∀ i, (S1.δ x.1).1 i ≤ ‖z.1 - (S1.C x.1).u i‖) →
+        (Qv.Q.S.whitney x.1).core z ≠ Qv.Q.q x.1 →
+        ∃ (W' : CInfFramedDisc (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq) x)) (a : ℝ),
+          0 < a ∧ ball u.1.1 a ⊆ OpenD2 ∧
+          HasControlDiameter r (extra05E_r1BodyRadius η_fill) (Set.range W'.framing) ∧
+          (∀ k : Qv.Q.S.κ, k ≠ x.1 →
+            Disjoint (Set.range W'.core) (S1.T k).stage.toThickened.thickening) ∧
+          Disjoint (W'.core '' {w : ClosedD2 | (w : Euc2) ∈ OpenD2 ∧ a ≤ ‖w.1 - u.1.1‖})
+            (S1.T x.1).stage.toThickened.thickening ∧
+          W'.core u.1 = (Qv.Q.S.whitney x.1).core z) ∧
+    (∀ (f : C(ClosedD2, M)) (S : Set M) (u w : ClosedD2),
+      (u : Euc2) ∈ OpenD2 → (w : Euc2) ∈ OpenD2 → f u ∈ S → f w ∉ S →
+      ∃ q : ClosedD2, (q : Euc2) ∈ OpenD2 ∧ f q ∈ frontier S) ∧
+    (∀ (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1)
+      {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ} {Z : Set M},
+      V0Stage1ClearV3_ClosedLoc ε (Z ∪ cdxUltra25B_angularReserveUnion Qv) S1 →
+      (∀ l : Qv.Q.S.κ,
+        Disjoint ((sep.M_A1 l).disc.core '' {u : ClosedD2 | ‖(u : Euc2)‖ < 1 / 2})
+          ((Qv.Q.cornerChart l).chart.scaledEmbed '' cdxUltra25B_angularReserveShell) ∧
+        Disjoint ((sep.M_B1 l).disc.core '' {u : ClosedD2 | ‖(u : Euc2)‖ < 1 / 2})
+          ((Qv.Q.cornerChart l).chart.scaledEmbed '' cdxUltra25B_angularReserveShell)) →
+      (∀ (l : Qv.Q.S.κ) (u v : ClosedD2), u ≠ v →
+        (sep.M_A1 l).disc.core u = (sep.M_A1 l).disc.core v →
+          ‖(u : Euc2)‖ < 1 / 2 ∧ ‖(v : Euc2)‖ < 1 / 2) →
+      (∀ (l : Qv.Q.S.κ) (u v : ClosedD2), u ≠ v →
+        (sep.M_A1 l).disc.core u = (sep.M_A1 l).disc.core v →
+          IsManifoldTransverseAt 4 (discCoreMap4D (sep.M_A1 l).disc)
+            (discCoreMap4D (sep.M_A1 l).disc) u.1 v.1) →
+      ∃ (G : Extra05EGenericCapFamily (s2bParBdry (S1 := S1) (hG_eq := sep.hG_eq))
+          (s2bInitCap sep) P.orient (s2bZopen Qv S1) (s2bZcore sep))
+        (Sel : Extra05EPunctureSelection G)
+        (α ρ : S2BPuncIdx Sel → ℝ)
+        (ha : ∀ p, |α p| ≤ 1 / 16) (hw : ∀ p, 0 < ρ p) (hw' : ∀ p, ρ p ≤ 1 / 32)
+        (T : ∀ p, SwarmV5.SwarmLiftedParallelTorus Qv (cdxAstra25_partnerBase Sel p)
+          false (α p) (ρ p) (ha p) (hw p) (hw' p)),
+        let D := fun p => ((T p).torusMap ∘ torusNormalScale (1 / 2)) '' modelPuncturedTorus4D
+        let Z_S1 := ⋃ k : Qv.Q.S.κ, (S1.T k).stage.toThickened.thickening
+        Pairwise (Disjoint on fun p => (T p).torusMap '' swarmFullThickTorus4D) ∧
+        LocallyFinite (fun p => (T p).torusMap '' swarmFullThickTorus4D) ∧
+        (∀ p, Disjoint (D p) (v0AllCapBdy Qv) ∧
+          HasControlDiameter r (stage4PieceRadius_A3 (stage4TwoRoundEta_v4 η_fill)) (D p)) ∧
+        (∀ (p : S2BPuncIdx Sel) (side : Bool),
+          ∃ C_ext : SmoothCap4D
+            (sub25BInj_thinDonorBoundary (T p) (d := 1 / 2) (by norm_num) (by norm_num) side),
+            HasControlDiameter r (extra05_r1CapRadius η_fill) (Set.range C_ext.disc.framing) ∧
+            (∀ m : Qv.Q.S.κ,
+              Disjoint (C_ext.disc.core '' {u : ClosedD2 | ‖(u : Euc2)‖ < 1 / 2})
+                (Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capAIdx Qv m)).map ∪
+                 Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capBIdx Qv m)).map)) ∧
+            (∀ m : Qv.Q.S.κ,
+              Disjoint (Set.range C_ext.disc.core) (SwarmV5.swarmRound2ModelExactNeckAndSlab Qv m)) ∧
+            (∀ (m : Qv.Q.S.κ) (u v : ClosedD2),
+              C_ext.disc.core u = (sep.M_B1 m).disc.core v → ‖(u : Euc2)‖ < 1 / 2 ∧ ‖(v : Euc2)‖ < 1 / 2) ∧
+            (∀ (m : Qv.Q.S.κ) (u v : ClosedD2),
+              C_ext.disc.core u = (sep.M_B1 m).disc.core v →
+                IsManifoldTransverseAt 4 (discCoreMap4D C_ext.disc) (discCoreMap4D (sep.M_B1 m).disc) u.1 v.1) ∧
+            (∀ m : Qv.Q.S.κ,
+              Nonempty (SwarmV5.SwarmFilledPairing r (extra05_r1CapRadius η_fill) (v0Stage4Obs Qv)
+                C_ext.disc.core (sep.M_B1 m).disc.core
+                {q : ClosedD2 × ClosedD2 | C_ext.disc.core q.1 = (sep.M_B1 m).disc.core q.2}
+                (fun q => manifoldTransverseSign4D P.orient
+                  (discCoreMap4D C_ext.disc) (discCoreMap4D (sep.M_B1 m).disc) q.1.1 q.2.1))) ∧
+            Disjoint (C_ext.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2}) (D p) ∧
+            Disjoint (C_ext.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2}) Z_S1 ∧
+            C_ext.disc.doublePoints.Finite)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro sep G Sel x u hxy z hr hoff
+    obtain ⟨C'', h1, h2, h3, h4, h5, _, _⟩ :=
+      sub25BInj_controlled_distinct_hit_to_retained_pole Sel x u hxy z hr hoff
+    exact ⟨C'', h1, h2, h3, h4, h5⟩
+  · intro sep G Sel x u hself z hr hoff
+    obtain ⟨W', a, h1, h2, h3, h4, h5, h6, _, _, _, _, _, _⟩ :=
+      sub25BInj_controlled_self_hit_to_retained_pole Sel x u hself z hr hoff
+    exact ⟨W', a, h1, h2, h3, h4, h5, h6⟩
+  · intro f S u w hu hw hfu hfw
+    exact sub25BInj_self_hit_must_cross_own_stage1_frontier f S hu hw hfu hfw
+  · intro sep _ _ hClear hRes hDP hTr
+    exact sub25BInj_adaptive_actual_selected_hit_transfers_with_v3_topCaps (sep := sep) hFull
+      hClear hRes hDP hTr
+
+end ControlledTransferAndReservedTopCapsMaster
+
 #print axioms sub25BInj_caseA_literal_body_limitClear_of_inner_B_cores
 #print axioms sub25BInj_caseA_literal_body_closedLoc_of_inner_B_cores
 #print axioms sub25BInj_fresh_caseA_literal_body_of_inner_MB1
@@ -392,5 +534,6 @@ end Prop162MasterSummary
 #print axioms sub25BInj_round1_of_cleanBBWhitney_closedLoc_children
 #print axioms sub25BInj_global_obstruction_dichotomy_summary
 #print axioms sub25BInj_prop162_classification_and_fig1612_master
+#print axioms sub25BInj_prop162_controlledTransfer_and_reservedDonorTopCaps_master
 
 end Poincare4DModern.Core

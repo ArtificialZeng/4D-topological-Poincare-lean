@@ -2,10 +2,10 @@
 Copyright (c) 2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_01A_SupportBandsAndDonorPairs4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_01A1_DisjointBallsAndBands4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_01A2_DonorPairReserve4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_01B_GuardedExitPathClear4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_FramedSelfRim4D
-import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BInj_07A_ControlledDistinctBBTransfer4D
 
 /-!
 # Frontier #3 Path Alpha — `SwMultiGlue_01`: Finite `Fin N` Disjoint-Support Multi-Crossing Induction & `V3B` Preservation
@@ -49,30 +49,37 @@ section MultiCrossingInduction
 
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 
-/-- Splices one regular localized framed-disc replacement `W_loc` into `W_cur` inside `ball u r`,
-given that `W_loc` and `W_cur` agree on `{r_in ≤ ‖fst z - u‖ < r}` (`r_in < r`) and
-`closedBall u r ⊆ ball 0 (1/2)`. Works identically for both ambient diffeos AND chart-local
-self-hit / 2-hit finger pushes. -/
-def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
-    (W_cur W_loc : CInfFramedDisc b)
+/-- Splices one regular source-local replacement map `extLoc : Euc4 → M` (defined/regular ONLY on
+`{‖fst z - u‖ < r}`) into `W_cur` inside `ball u r`, given annulus overlap `{r_in ≤ ‖fst z - u‖ < r}`
+and `closedBall u r ⊆ ball 0 (1/2)`. 100% source-local and self-hit safe (`#291`): never touches or
+constrains any retained sheet outside `ball u r`. -/
+def swMultiGlue_patch_one_ball_raw {K : Set M} {b : FramedDiskBoundary M K}
+    (W_cur : CInfFramedDisc b)
     (hCur_bij : ∀ p : StandardHandle, Bijective
       (fderiv ℝ (chartAt Euc4 (W_cur.extMap (handleToEuc4 p)) ∘ W_cur.extMap) (handleToEuc4 p)))
-    (hLoc_bij : ∀ p : StandardHandle, Bijective
-      (fderiv ℝ (chartAt Euc4 (W_loc.extMap (handleToEuc4 p)) ∘ W_loc.extMap) (handleToEuc4 p)))
     (u : Euc 2) {r_in r : ℝ} (hr_lt : r_in < r)
     (hBall_half : closedBall u r ⊆ ball (0 : Euc 2) (1 / 2))
+    (extLoc : Euc4 → M)
+    (hLoc_cd : ∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r →
+      ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ extLoc z)
+    (hLoc_inj : ∀ p : StandardHandle, ‖(p.1 : Euc 2) - u‖ < r →
+      ∃ V ∈ 𝓝 p, InjOn (fun q : StandardHandle => extLoc (handleToEuc4 q)) V)
+    (hLoc_K : Disjoint ((fun p : StandardHandle => extLoc (handleToEuc4 p)) ''
+      {p : StandardHandle | (p.1 : Euc 2) ∈ ball u r}) K)
+    (hLoc_bij : ∀ p : StandardHandle, ‖(p.1 : Euc 2) - u‖ < r → Bijective
+      (fderiv ℝ (chartAt Euc4 (extLoc (handleToEuc4 p)) ∘ extLoc) (handleToEuc4 p)))
     (hOverlap : ∀ z : Euc4, r_in ≤ ‖(euc4ToEuc2Prod z).1 - u‖ →
-      ‖(euc4ToEuc2Prod z).1 - u‖ < r → W_loc.extMap z = W_cur.extMap z) :
+      ‖(euc4ToEuc2Prod z).1 - u‖ < r → extLoc z = W_cur.extMap z) :
     { W_next : CInfFramedDisc b //
-      (∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r → W_next.extMap z = W_loc.extMap z) ∧
+      (∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r → W_next.extMap z = extLoc z) ∧
       (∀ z : Euc4, r_in ≤ ‖(euc4ToEuc2Prod z).1 - u‖ → W_next.extMap z = W_cur.extMap z) ∧
       (∀ p : StandardHandle, Bijective
         (fderiv ℝ (chartAt Euc4 (W_next.extMap (handleToEuc4 p)) ∘ W_next.extMap) (handleToEuc4 p))) } := by
   classical
   let extN : Euc4 → M := fun z =>
-    if ‖(euc4ToEuc2Prod z).1 - u‖ < r then W_loc.extMap z else W_cur.extMap z
-  have hIn : ∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r → extN z = W_loc.extMap z :=
-    fun z hz => if_pos hz
+    if ‖(euc4ToEuc2Prod z).1 - u‖ < r then extLoc z else W_cur.extMap z
+  have hIn : ∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r → extN z = extLoc z := fun z hz => by
+    dsimp only [extN]; split_ifs; rfl
   have hOut : ∀ z : Euc4, r_in ≤ ‖(euc4ToEuc2Prod z).1 - u‖ → extN z = W_cur.extMap z := fun z hz => by
     dsimp only [extN]
     split_ifs with hlt
@@ -82,13 +89,13 @@ def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
   let U_out : Set Euc4 := {z | r_in < ‖euc4FstCLM z - u‖}
   have hUin_open : IsOpen U_in := isOpen_lt (euc4FstCLM.continuous.sub continuous_const).norm continuous_const
   have hUout_open : IsOpen U_out := isOpen_lt continuous_const (euc4FstCLM.continuous.sub continuous_const).norm
-  have hEv_in : ∀ z ∈ U_in, extN =ᶠ[𝓝 z] W_loc.extMap := fun z hz =>
+  have hEv_in : ∀ z ∈ U_in, extN =ᶠ[𝓝 z] extLoc := fun z hz =>
     Filter.eventuallyEq_iff_exists_mem.mpr ⟨U_in, hUin_open.mem_nhds hz, fun w hw => hIn w hw⟩
   have hEv_out : ∀ z ∈ U_out, extN =ᶠ[𝓝 z] W_cur.extMap := fun z hz =>
     Filter.eventuallyEq_iff_exists_mem.mpr ⟨U_out, hUout_open.mem_nhds hz, fun w hw => hOut w (le_of_lt hw)⟩
   have hCD : ContMDiff (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ extN := fun z => by
     by_cases hz : ‖euc4FstCLM z - u‖ < r
-    · exact W_loc.contMDiff_extMap.contMDiffAt.congr_of_eventuallyEq (hEv_in z hz)
+    · exact (hLoc_cd z hz).congr_of_eventuallyEq (hEv_in z hz)
     · have hout : z ∈ U_out := by change r_in < ‖euc4FstCLM z - u‖; linarith
       exact W_cur.contMDiff_extMap.contMDiffAt.congr_of_eventuallyEq (hEv_out z hout)
   let framN : C(StandardHandle, M) := ⟨fun p => extN (handleToEuc4 p),
@@ -100,18 +107,16 @@ def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
     linarith [mem_sphere_zero_iff_norm.mp p.2]
   have hLocInj : ∀ p : StandardHandle, ∃ U ∈ 𝓝 p, InjOn framN U := fun p => by
     by_cases hp : ‖(p.1 : Euc 2) - u‖ < r
-    · obtain ⟨V, hV, hinj⟩ := W_loc.locally_injective p
+    · obtain ⟨V, hV, hinj⟩ := hLoc_inj p hp
       let Wset : Set StandardHandle := {q | ‖(q.1 : Euc 2) - u‖ < r}
       have hWopen : IsOpen Wset :=
         isOpen_lt ((continuous_subtype_val.comp continuous_fst).sub continuous_const).norm continuous_const
       refine ⟨V ∩ Wset, Filter.inter_mem hV (hWopen.mem_nhds hp), fun a ha b hb hab => ?_⟩
       apply hinj ha.1 hb.1
-      have ha' : framN a = W_loc.framing a := by
-        change extN (handleToEuc4 a) = _
-        rw [hIn _ (by simpa [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using ha.2), W_loc.extMap_eq]
-      have hb' : framN b = W_loc.framing b := by
-        change extN (handleToEuc4 b) = _
-        rw [hIn _ (by simpa [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using hb.2), W_loc.extMap_eq]
+      have ha' : framN a = extLoc (handleToEuc4 a) :=
+        hIn _ (by simpa [Wset, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using ha.2)
+      have hb' : framN b = extLoc (handleToEuc4 b) :=
+        hIn _ (by simpa [Wset, handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using hb.2)
       rwa [ha', hb'] at hab
     · have hp_out : r_in < ‖(p.1 : Euc 2) - u‖ := by linarith
       obtain ⟨V, hV, hinj⟩ := W_cur.locally_injective p
@@ -132,8 +137,11 @@ def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
     rintro _ ⟨p, rfl⟩ hxK
     change extN (handleToEuc4 p) ∈ K at hxK
     by_cases hp : ‖(euc4ToEuc2Prod (handleToEuc4 p)).1 - u‖ < r
-    · rw [hIn _ hp, W_loc.extMap_eq] at hxK
-      exact Set.disjoint_left.mp W_loc.disjoint_K ⟨p, rfl⟩ hxK
+    · rw [hIn _ hp] at hxK
+      have hpb : (p.1 : Euc 2) ∈ ball u r := by
+        rw [mem_ball_iff_norm]
+        simpa [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] using hp
+      exact Set.disjoint_left.mp hLoc_K ⟨p, hpb, rfl⟩ hxK
     · rw [hOut _ (by linarith), W_cur.extMap_eq] at hxK
       exact Set.disjoint_left.mp W_cur.disjoint_K ⟨p, rfl⟩ hxK
   have hBij : ∀ p : StandardHandle, Bijective
@@ -141,10 +149,11 @@ def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
     let z := handleToEuc4 p
     by_cases hz : ‖euc4FstCLM z - u‖ < r
     · have hev := hEv_in z hz
-      have hval : extN z = W_loc.extMap z := hev.self_of_nhds
-      have hcomp : (chartAt Euc4 (extN z) ∘ extN) =ᶠ[𝓝 z] (chartAt Euc4 (W_loc.extMap z) ∘ W_loc.extMap) := by
-        rw [hval]; exact hev.fun_comp (chartAt Euc4 (W_loc.extMap z))
-      rw [hcomp.fderiv_eq]; exact hLoc_bij p
+      have hval : extN z = extLoc z := hev.self_of_nhds
+      have hcomp : (chartAt Euc4 (extN z) ∘ extN) =ᶠ[𝓝 z] (chartAt Euc4 (extLoc z) ∘ extLoc) := by
+        rw [hval]; exact hev.fun_comp (chartAt Euc4 (extLoc z))
+      rw [hcomp.fderiv_eq]
+      exact hLoc_bij p (by simpa [z, handleToEuc4, euc4FstCLM, euc4ToEuc2Prod_euc2ProdToEuc4] using hz)
     · have hout : z ∈ U_out := by change r_in < ‖euc4FstCLM z - u‖; linarith
       have hev := hEv_out z hout
       have hval : extN z = W_cur.extMap z := hev.self_of_nhds
@@ -165,6 +174,31 @@ def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
       extMap_eq := fun _ => rfl }
   exact ⟨W_next, hIn, hOut, hBij⟩
 
+/-- Splices one regular localized framed-disc replacement `W_loc` into `W_cur` inside `ball u r`,
+given annulus overlap `{r_in ≤ ‖fst z - u‖ < r}` (`r_in < r`) and `closedBall u r ⊆ ball 0 (1/2)`. -/
+def swMultiGlue_patch_one_ball {K : Set M} {b : FramedDiskBoundary M K}
+    (W_cur W_loc : CInfFramedDisc b)
+    (hCur_bij : ∀ p : StandardHandle, Bijective
+      (fderiv ℝ (chartAt Euc4 (W_cur.extMap (handleToEuc4 p)) ∘ W_cur.extMap) (handleToEuc4 p)))
+    (hLoc_bij : ∀ p : StandardHandle, Bijective
+      (fderiv ℝ (chartAt Euc4 (W_loc.extMap (handleToEuc4 p)) ∘ W_loc.extMap) (handleToEuc4 p)))
+    (u : Euc 2) {r_in r : ℝ} (hr_lt : r_in < r)
+    (hBall_half : closedBall u r ⊆ ball (0 : Euc 2) (1 / 2))
+    (hOverlap : ∀ z : Euc4, r_in ≤ ‖(euc4ToEuc2Prod z).1 - u‖ →
+      ‖(euc4ToEuc2Prod z).1 - u‖ < r → W_loc.extMap z = W_cur.extMap z) :
+    { W_next : CInfFramedDisc b //
+      (∀ z : Euc4, ‖(euc4ToEuc2Prod z).1 - u‖ < r → W_next.extMap z = W_loc.extMap z) ∧
+      (∀ z : Euc4, r_in ≤ ‖(euc4ToEuc2Prod z).1 - u‖ → W_next.extMap z = W_cur.extMap z) ∧
+      (∀ p : StandardHandle, Bijective
+        (fderiv ℝ (chartAt Euc4 (W_next.extMap (handleToEuc4 p)) ∘ W_next.extMap) (handleToEuc4 p))) } :=
+  swMultiGlue_patch_one_ball_raw W_cur hCur_bij u hr_lt hBall_half W_loc.extMap
+    (fun _ _ => W_loc.contMDiff_extMap.contMDiffAt)
+    (fun p _ => by
+      obtain ⟨V, hV, hinj⟩ := W_loc.locally_injective p
+      exact ⟨V, hV, fun a ha b hb hab => hinj ha hb (by rwa [← W_loc.extMap_eq a, ← W_loc.extMap_eq b])⟩)
+    (W_loc.disjoint_K.mono_left (by rintro _ ⟨p, _, rfl⟩; exact ⟨p, (W_loc.extMap_eq p).symm⟩))
+    (fun p _ => hLoc_bij p) hOverlap
+
 /-- **Finite `Fin N` Disjoint-Support Multi-Crossing Induction (`swMultiGlue_fin_crossing_induction`)**:
 Iteratively composes `N` arbitrary localized regular framed-disc updates `W_step : Fin N → CInfFramedDisc b`
 supported inside pairwise-disjoint interior balls `closedBall (u i) (r i) ⊆ ball 0 (1/2)` (handling
@@ -183,7 +217,7 @@ theorem swMultiGlue_fin_crossing_induction {K : Set M} {b : FramedDiskBoundary M
     (hStep_bij : ∀ i (p : StandardHandle), Bijective
       (fderiv ℝ (chartAt Euc4 ((W_step i).extMap (handleToEuc4 p)) ∘ (W_step i).extMap) (handleToEuc4 p)))
     (hStep_eq : ∀ i (z : Euc4), r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖ →
-      (W_step i).extMap z = W₀.extMap z) :
+      ‖(euc4ToEuc2Prod z).1 - u i‖ < r i → (W_step i).extMap z = W₀.extMap z) :
     ∃ W_N : CInfFramedDisc b,
       (∀ p : StandardHandle, Bijective
         (fderiv ℝ (chartAt Euc4 (W_N.extMap (handleToEuc4 p)) ∘ W_N.extMap) (handleToEuc4 p))) ∧
@@ -223,7 +257,7 @@ theorem swMultiGlue_fin_crossing_induction {K : Set M} {b : FramedDiskBoundary M
     have hOverlap : ∀ z : Euc4, r_in ik ≤ ‖(euc4ToEuc2Prod z).1 - u ik‖ →
         ‖(euc4ToEuc2Prod z).1 - u ik‖ < r ik → (W_step ik).extMap z = W_k.extMap z := by
       intro z hz_ge hz_lt
-      rw [hStep_eq ik z hz_ge, hWk_out z]
+      rw [hStep_eq ik z hz_ge hz_lt, hWk_out z]
       intro j hj
       by_contra hlt; push Not at hlt
       have hne : j ≠ ik := fun h => by subst h; exact Nat.lt_irrefl _ hj
@@ -245,9 +279,77 @@ theorem swMultiGlue_fin_crossing_induction {K : Set M} {b : FramedDiskBoundary M
       · have hieq : i = ik := Fin.ext heq; subst hieq; exact hN_in z hz
     · rw [hN_out z (hz ik (Nat.lt_succ_self k)), hWk_out z (fun j hj => hz j (Nat.lt_succ_of_lt hj))]
 
-/-- 1-call specialization of `swMultiGlue_fin_crossing_induction` when each step `i : Fin N` is
-given by a localized ambient `SmoothDiffeo4D M` (`Ψ i`) fixing `W₀.extMap z` whenever
-`r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖`. -/
+private lemma swMultiGlue_diffeo_comp_bij {K : Set M} {b : FramedDiskBoundary M K}
+    (W : CInfFramedDisc b)
+    (hW_bij : ∀ p : StandardHandle, Bijective
+      (fderiv ℝ (chartAt Euc4 (W.extMap (handleToEuc4 p)) ∘ W.extMap) (handleToEuc4 p)))
+    (φ : SmoothDiffeo4D M) (p : StandardHandle) :
+    Bijective (fderiv ℝ (chartAt Euc4 (φ (W.extMap (handleToEuc4 p))) ∘ (φ ∘ W.extMap)) (handleToEuc4 p)) := by
+  let z := handleToEuc4 p; let x := W.extMap z; let y := φ x
+  let e₁ := chartAt Euc4 x; let e₂ := chartAt Euc4 y
+  have h1_cd : ContDiffAt ℝ ∞ (e₁ ∘ W.extMap) z :=
+    contMDiffAt_iff_contDiffAt.mp
+      (((contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e₁.open_source.mem_nhds (mem_chart_source Euc4 x))).comp z W.contMDiff_extMap.contMDiffAt)
+  have hφ_cd : ContDiffAt ℝ ∞ (e₂ ∘ φ ∘ e₁.symm) (e₁ x) := by
+    have h_symm : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ e₁.symm (e₁ x) :=
+      (contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e₁.open_target.mem_nhds (e₁.map_source (mem_chart_source Euc4 x)))
+    have h_e2 : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ e₂ (φ (e₁.symm (e₁ x))) := by
+      rw [e₁.left_inv (mem_chart_source Euc4 x)]
+      exact (contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e₂.open_source.mem_nhds (mem_chart_source Euc4 y))
+    exact contMDiffAt_iff_contDiffAt.mp ((h_e2.comp (e₁.symm (e₁ x)) φ.contMDiff_fwd.contMDiffAt).comp (e₁ x) h_symm)
+  have hφ_inv : ContDiffAt ℝ ∞ (e₁ ∘ φ.toHomeomorph.symm ∘ e₂.symm) (e₂ y) := by
+    have h_symm : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ e₂.symm (e₂ y) :=
+      (contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e₂.open_target.mem_nhds (e₂.map_source (mem_chart_source Euc4 y)))
+    have h_e1 : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ e₁ (φ.toHomeomorph.symm (e₂.symm (e₂ y))) := by
+      rw [e₂.left_inv (mem_chart_source Euc4 y), φ.toHomeomorph.symm_apply_apply]
+      exact (contMDiffOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)).contMDiffAt
+        (e₁.open_source.mem_nhds (mem_chart_source Euc4 x))
+    exact contMDiffAt_iff_contDiffAt.mp ((h_e1.comp (e₂.symm (e₂ y)) φ.contMDiff_bwd.contMDiffAt).comp (e₂ y) h_symm)
+  have hφ_bij : Bijective (fderiv ℝ (e₂ ∘ φ ∘ e₁.symm) (e₁ x)) := by
+    have hopen1 : IsOpen (e₁.target ∩ (φ ∘ e₁.symm) ⁻¹' e₂.source) :=
+      (φ.toHomeomorph.continuous.comp_continuousOn e₁.continuousOn_symm).isOpen_inter_preimage e₁.open_target e₂.open_source
+    have hopen2 : IsOpen (e₂.target ∩ (φ.toHomeomorph.symm ∘ e₂.symm) ⁻¹' e₁.source) :=
+      (φ.toHomeomorph.symm.continuous.comp_continuousOn e₂.continuousOn_symm).isOpen_inter_preimage e₂.open_target e₁.open_source
+    have hid1 : ((e₁ ∘ φ.toHomeomorph.symm ∘ e₂.symm) ∘ (e₂ ∘ φ ∘ e₁.symm)) =ᶠ[𝓝 (e₁ x)] id := by
+      filter_upwards [hopen1.mem_nhds ⟨e₁.map_source (mem_chart_source Euc4 x), by
+        change φ (e₁.symm (e₁ x)) ∈ e₂.source; rw [e₁.left_inv (mem_chart_source Euc4 x)]; exact mem_chart_source Euc4 y⟩] with w hw
+      have hw2 : φ (e₁.symm w) ∈ e₂.source := hw.2
+      simp only [Function.comp_apply, id_eq]; rw [e₂.left_inv hw2, φ.toHomeomorph.symm_apply_apply, e₁.right_inv hw.1]
+    have hid2 : ((e₂ ∘ φ ∘ e₁.symm) ∘ (e₁ ∘ φ.toHomeomorph.symm ∘ e₂.symm)) =ᶠ[𝓝 (e₂ y)] id := by
+      filter_upwards [hopen2.mem_nhds ⟨e₂.map_source (mem_chart_source Euc4 y), by
+        change φ.toHomeomorph.symm (e₂.symm (e₂ y)) ∈ e₁.source
+        rw [e₂.left_inv (mem_chart_source Euc4 y), φ.toHomeomorph.symm_apply_apply]; exact mem_chart_source Euc4 x⟩] with w hw
+      have hw2 : φ.toHomeomorph.symm (e₂.symm w) ∈ e₁.source := hw.2
+      simp only [Function.comp_apply, id_eq]; rw [e₁.left_inv hw2, φ.toHomeomorph.apply_symm_apply, e₂.right_inv hw.1]
+    have hpt1 : (e₂ ∘ φ ∘ e₁.symm) (e₁ x) = e₂ y := by simp only [Function.comp_apply]; rw [e₁.left_inv (mem_chart_source Euc4 x)]
+    have hpt2 : (e₁ ∘ φ.toHomeomorph.symm ∘ e₂.symm) (e₂ y) = e₁ x := by
+      simp only [Function.comp_apply]; rw [e₂.left_inv (mem_chart_source Euc4 y), φ.toHomeomorph.symm_apply_apply]
+    have hc1 := fderiv_comp (e₁ x) (hpt1.symm ▸ hφ_inv.differentiableAt (by simp)) (hφ_cd.differentiableAt (by simp))
+    rw [hid1.fderiv_eq, fderiv_id] at hc1
+    have hc2 := fderiv_comp (e₂ y) (hpt2.symm ▸ hφ_cd.differentiableAt (by simp)) (hφ_inv.differentiableAt (by simp))
+    rw [hid2.fderiv_eq, fderiv_id] at hc2
+    exact ⟨fun a b h => by
+        have ha := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L a) hc1
+        have hb := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L b) hc1
+        simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb; rw [ha, hb, h],
+      fun w => ⟨fderiv ℝ (e₁ ∘ φ.toHomeomorph.symm ∘ e₂.symm) (e₂ y) w, by
+        have hw := congrArg (fun L : Euc4 →L[ℝ] Euc4 => L w) hc2
+        simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, hpt2] at hw; exact hw.symm⟩⟩
+  have hev : (e₂ ∘ (φ ∘ W.extMap)) =ᶠ[𝓝 z] (e₂ ∘ φ ∘ e₁.symm) ∘ (e₁ ∘ W.extMap) := by
+    filter_upwards [(e₁.open_source.preimage W.contMDiff_extMap.continuous).mem_nhds (mem_chart_source Euc4 x)] with w hw
+    simp only [Function.comp_apply, e₁.left_inv hw]
+  change Bijective (fderiv ℝ (e₂ ∘ (φ ∘ W.extMap)) z)
+  rw [hev.fderiv_eq, fderiv_comp z (hφ_cd.differentiableAt (by simp)) (h1_cd.differentiableAt (by simp))]
+  exact hφ_bij.comp (hW_bij p)
+
+/-- **100% Source-Local, Self-Hit-Safe Diffeo Induction (`swMultiGlue_fin_crossing_induction_of_diffeos`)**:
+Each step `Ψ i : SmoothDiffeo4D M` acts ONLY over its own source disk `ball (u i) (r i)` with
+**annulus-only** overlap `r_in i ≤ ‖w - u i‖ < r i` and **local** `K`-clearance (`#291`), so
+retained self-hit partner sheets outside `ball (u i) (r i)` stay 100% fixed! -/
 theorem swMultiGlue_fin_crossing_induction_of_diffeos {K : Set M} {b : FramedDiskBoundary M K}
     (W₀ : CInfFramedDisc b)
     (hW₀_bij : ∀ p : StandardHandle, Bijective
@@ -257,8 +359,9 @@ theorem swMultiGlue_fin_crossing_induction_of_diffeos {K : Set M} {b : FramedDis
     (hBall_half : ∀ i, closedBall (u i) (r i) ⊆ ball (0 : Euc 2) (1 / 2))
     (hDisj : Pairwise fun i j => Disjoint (closedBall (u i) (r i)) (closedBall (u j) (r j)))
     (Ψ : Fin N → SmoothDiffeo4D M)
-    (hΨ_K : ∀ i, Disjoint (Ψ i '' Set.range W₀.framing) K)
-    (hΨ_out : ∀ i (z : Euc4), r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖ → Ψ i (W₀.extMap z) = W₀.extMap z) :
+    (hΨ_K : ∀ i, Disjoint (Ψ i '' (W₀.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ ball (u i) (r i)})) K)
+    (hΨ_ann : ∀ i (z : Euc4), r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖ →
+      ‖(euc4ToEuc2Prod z).1 - u i‖ < r i → Ψ i (W₀.extMap z) = W₀.extMap z) :
     ∃ W_N : CInfFramedDisc b,
       (∀ p : StandardHandle, Bijective
         (fderiv ℝ (chartAt Euc4 (W_N.extMap (handleToEuc4 p)) ∘ W_N.extMap) (handleToEuc4 p))) ∧
@@ -266,22 +369,23 @@ theorem swMultiGlue_fin_crossing_induction_of_diffeos {K : Set M} {b : FramedDis
       (∀ z : Euc4, (∀ i, r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖) → W_N.extMap z = W₀.extMap z) ∧
       (∀ z : Euc4, (1 / 2 : ℝ) ≤ ‖(euc4ToEuc2Prod z).1‖ → W_N.extMap z = W₀.extMap z) ∧
       (∀ p : StandardHandle, (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ → W_N.framing p = W₀.framing p) := by
-  have hb_fix : ∀ i (p : attachingRegion), Ψ i (b.map p) = b.map p := fun i p => by
-    rw [← W₀.agrees_boundary p, ← W₀.extMap_eq p.1]
-    apply hΨ_out i (handleToEuc4 p.1)
-    rw [handleToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4]
-    by_contra hlt; push Not at hlt
-    have hmem : (p.1.1 : Euc 2) ∈ closedBall (u i) (r i) :=
-      mem_closedBall_iff_norm.mpr (hlt.le.trans (hr_lt i).le)
-    linarith [mem_ball_zero_iff.mp (hBall_half i hmem), mem_sphere_zero_iff_norm.mp p.2]
-  let pushed (i : Fin N) :=
-    sub25BInj_cinfFramedDisc_mapDiffeoRel W₀ hW₀_bij (Ψ i) (hΨ_K i) (hb_fix i)
-  have hExt (i : Fin N) (z : Euc4) : (pushed i).1.extMap z = Ψ i (W₀.extMap z) := rfl
+  let step (i : Fin N) :=
+    swMultiGlue_patch_one_ball_raw W₀ hW₀_bij (u i) (hr_lt i) (hBall_half i)
+      (Ψ i ∘ W₀.extMap)
+      (fun _ _ => ((Ψ i).contMDiff_fwd.comp W₀.contMDiff_extMap).contMDiffAt)
+      (fun p _ => by
+        obtain ⟨V, hV, hinj⟩ := W₀.locally_injective p
+        exact ⟨V, hV, fun a ha b hb hab => hinj ha hb (by
+          rw [← W₀.extMap_eq a, ← W₀.extMap_eq b]; exact (Ψ i).injective hab)⟩)
+      ((hΨ_K i).mono_left (by
+        rintro _ ⟨p, hp, rfl⟩; exact ⟨W₀.framing p, ⟨p, hp, rfl⟩, by rw [← W₀.extMap_eq p]; rfl⟩))
+      (fun p _ => swMultiGlue_diffeo_comp_bij W₀ hW₀_bij (Ψ i) p)
+      (hΨ_ann i)
   obtain ⟨W_N, hbij, hin, hout, hhalf, hfr⟩ :=
     swMultiGlue_fin_crossing_induction W₀ hW₀_bij u r_in r hr_lt hBall_half hDisj
-      (fun i => (pushed i).1) (fun i => (pushed i).2.2.2.2.2)
-      (fun i z hz => (hExt i z).trans (hΨ_out i z hz))
-  exact ⟨W_N, hbij, fun i z hz => (hin i z hz).trans (hExt i z), hout, hhalf, hfr⟩
+      (fun i => (step i).1) (fun i => (step i).2.2.2)
+      (fun i z hz _ => (step i).2.2.1 z hz)
+  exact ⟨W_N, hbij, fun i z hz => (hin i z hz).trans ((step i).2.1 z hz), hout, hhalf, hfr⟩
 
 /-- **Global `hFiber_iff`, `hOuter_clear (1/2)`, `Z_fixed`-Clearance, Distinct+Self-Hit Crossing
 Deletion, & Regular Source-Rim Annuli** for the `Fin N` composite framed disc `W_N`. -/
@@ -322,6 +426,7 @@ theorem swMultiGlue_fin_crossing_invariants {K : Set M} {b : FramedDiskBoundary 
   have hZ : Disjoint (Set.range W_N.core) Z_fixed := by
     rw [Set.disjoint_left]
     rintro _ ⟨w, rfl⟩ hz
+    change W_N.framing (w, ⟨0, mem_closedBall_self zero_le_one⟩) ∈ Z_fixed at hz
     rw [← W_N.extMap_eq (w, ⟨0, mem_closedBall_self zero_le_one⟩)] at hz
     by_cases hmem : ∃ i, ‖w.1 - u i‖ < r_in i
     · obtain ⟨i, hi⟩ := hmem
@@ -423,7 +528,7 @@ theorem swMultiGlue_fin_crossing_v3b_package {K : Set M} {b : FramedDiskBoundary
     (hStep_bij : ∀ i (q : StandardHandle), Bijective
       (fderiv ℝ (chartAt Euc4 ((W_step i).extMap (handleToEuc4 q)) ∘ (W_step i).extMap) (handleToEuc4 q)))
     (hStep_eq : ∀ i (z : Euc4), r_in i ≤ ‖(euc4ToEuc2Prod z).1 - u i‖ →
-      (W_step i).extMap z = W₀.extMap z)
+      ‖(euc4ToEuc2Prod z).1 - u i‖ < r i → (W_step i).extMap z = W₀.extMap z)
     {Z_fixed K_bB : Set M}
     (hW₀_Z : Disjoint (Set.range W₀.core) Z_fixed)
     (hStep_Z : ∀ i, Disjoint (Set.range (W_step i).core) Z_fixed)
@@ -492,6 +597,7 @@ theorem swMultiGlue_fin_crossing_v3b_package {K : Set M} {b : FramedDiskBoundary
 
 end MultiCrossingInduction
 
+#print axioms swMultiGlue_patch_one_ball_raw
 #print axioms swMultiGlue_patch_one_ball
 #print axioms swMultiGlue_fin_crossing_induction
 #print axioms swMultiGlue_fin_crossing_induction_of_diffeos

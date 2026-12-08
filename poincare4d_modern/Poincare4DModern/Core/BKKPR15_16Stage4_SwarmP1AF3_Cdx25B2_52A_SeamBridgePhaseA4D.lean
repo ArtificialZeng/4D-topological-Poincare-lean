@@ -385,7 +385,7 @@ theorem cdx25B2_seamBridge_phaseA
   have hB_cd : ContDiffOn ℝ ∞ B_fun U_v0 := by
     have hscu : ContDiffOn ℝ ∞ (fun u : Euc 2 => sc ‖u‖) U_v0 := hsc_cd.comp_contDiffOn hnorm_cd
     have hLeft_cd : ContDiffOn ℝ ∞ (fun u : Euc 2 => sc ‖u‖ • (γ_GL (χ2 ‖u‖)).comp (tgReflY2D flipW)) U_v0 := by
-      have hγu := hγ_cd.comp_contDiffOn ((hst _ _).comp_contDiffOn hnorm_cd)
+      have hγu : ContDiffOn ℝ ∞ (fun u : Euc 2 => γ_GL (χ2 ‖u‖)) U_v0 := hγ_cd.comp_contDiffOn ((hst _ _).comp_contDiffOn hnorm_cd)
       exact hscu.smul (((ContinuousLinearMap.compL ℝ (Euc 2) (Euc 2) (Euc 2)).flip (tgReflY2D flipW)).contDiff.comp_contDiffOn hγu)
     have hRight_cd : ContDiffOn ℝ ∞ (fun u : Euc 2 => sc ‖u‖ • (A_T (χ3 ‖u‖ • v u)).comp L_end) U_v0 := by
       have hTfd : ContDiffOn ℝ ∞ (fderiv ℝ T) W_t := hT_cd.fderiv_of_isOpen hWt_open (m := ∞) (by simp)

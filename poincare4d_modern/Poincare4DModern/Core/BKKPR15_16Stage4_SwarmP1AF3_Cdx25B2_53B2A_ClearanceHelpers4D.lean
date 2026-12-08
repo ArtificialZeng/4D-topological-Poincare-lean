@@ -116,7 +116,7 @@ lemma cdx25B2_seamFixedObs_clear_direct_and_exact
     refine Disjoint.union_right ?_
       (hSeamFix.mono_right fun _ h => Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, Or.inr h⟩))))))
     by_cases hm : m = k
-    · subst hm; exact hSeamFix.mono_right fun _ h => Or.inl (Or.inl (Or.inl (Or.inr h)))
+    · subst m; exact hSeamFix.mono_right fun _ h => Or.inl (Or.inl (Or.inl (Or.inr h)))
     · exact hSeamFix.mono_right fun _ h =>
         Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨m, hm⟩, h⟩))))))
   exact hCar.union_right hK

@@ -1,4 +1,4 @@
-import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_85_AdaptiveActualTransferFamily4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02E_DisjointSelectedCrossingRooms4D
 
 /-! Exact two-plane charts for the source of every selected finger. A single
 construction treats real self intersections and intersections of distinct caps.
@@ -99,5 +99,56 @@ theorem cdxAstraV3B_actual_selected_clean_chart (Sel : Extra05EPunctureSelection
   · exact hsub x inter_subset_right (hA z hz ha)
   · exact hsub y inter_subset_right (hB z hz hb)
 
+/-- Choose the charts simultaneously around all selected double points. Their
+closed image balls form a locally finite, pairwise disjoint family, and the
+only core parameters over each image ball lie on the two designated sheets. -/
+theorem cdxAstraV3B_simultaneous_selected_clean_charts
+    (Sel : Extra05EPunctureSelection G) {r : M → HalfLine} (hr : Continuous r)
+    (δ : ControlRadius) (a b' : S2BPuncIdx Sel → ℝ)
+    (ha : ∀ p, 0 < a p) (hb : ∀ p, 0 < b' p)
+    (W : S2BPuncIdx Sel → Set M) (hW : ∀ p, IsOpen (W p))
+    (hWmem : ∀ p, (G.C p.1).disc.core p.2.1 ∈ W p) :
+    let A := fun p : S2BPuncIdx Sel =>
+      discCoreMap4D (G.C p.1).disc '' (ball p.2.1.1 (a p) ∩ OpenD2)
+    let B := fun p : S2BPuncIdx Sel =>
+      discCoreMap4D (G.C (Sel.partner p.1 p.2).1).disc ''
+        (ball (Sel.partner p.1 p.2).2.1 (b' p) ∩ OpenD2)
+    ∃ T : ∀ p : S2BPuncIdx Sel, SmoothTransverseChart r δ (W p)ᶜ (A p) (B p)
+          ((G.C p.1).disc.core p.2.1),
+      LocallyFinite (fun p => (T p).chart.imgBall) ∧
+      Pairwise (fun p q => Disjoint (T p).chart.imgBall (T q).chart.imgBall) ∧
+      (∀ p i (q : ClosedD2), (G.C i).disc.core q ∈ (T p).chart.imgBall →
+        (i = p.1 ∧ q.1 ∈ ball p.2.1.1 (a p)) ∨
+        (i = (Sel.partner p.1 p.2).1 ∧ q.1 ∈ ball (Sel.partner p.1 p.2).2.1 (b' p))) ∧
+      ∀ p z, z ∈ closedBall (0 : Euc4) 4 →
+        ((T p).chart.scaledEmbed z ∈ (⋃ i, range (G.C i).disc.core) ↔ z ∈ PlaneA ∪ PlaneB) ∧
+        (z ∈ PlaneA → (T p).chart.scaledEmbed z ∈ A p) ∧
+        (z ∈ PlaneB → (T p).chart.scaledEmbed z ∈ B p) := by
+  classical
+  intro A B
+  obtain ⟨V, hV, hcover, hlf⟩ := exists_locallyFinite_open_expansion _ G.lf
+  obtain ⟨U, hU, hmem, hsub, hpair, hsheets⟩ :=
+    cdxAstraV3B_disjoint_selected_crossing_rooms Sel a b' ha hb
+      (fun p => W p ∩ V p.1) (fun p => (hW p).inter (hV p.1))
+      (fun p => ⟨hWmem p, hcover p.1 ((G.C p.1).disc.range_core_subset ⟨_, rfl⟩)⟩)
+  have hroom (p : S2BPuncIdx Sel) := cdxAstraV3B_actual_selected_clean_chart
+    Sel p.1 p.2 hr δ (hU p).isClosed_compl (not_not.mpr (hmem p)) (a p) (b' p) (ha p) (hb p)
+  choose T hplanes hA hB using hroom
+  have hTU (p) : (T p).chart.imgBall ⊆ U p := fun z hz => by
+    by_contra h
+    exact Set.disjoint_left.mp (T p).chart.disjoint_K hz h
+  let T' (p : S2BPuncIdx Sel) := (T p).monoSheets
+    (compl_subset_compl.mpr ((hsub p).trans inter_subset_left)) (Subset.rfl) (Subset.rfl)
+  refine ⟨T', ?_, fun p q hpq => (hpair hpq).mono (hTU p) (hTU q),
+    fun p i q hq => hsheets p i q (hTU p hq),
+    fun p z hz => ⟨hplanes p z hz, hA p z hz, hB p z hz⟩⟩
+  intro z
+  obtain ⟨N, hN, hfin⟩ := hlf z
+  refine ⟨N, hN, (hfin.sigma (t := fun i => (univ : Set (Sel.P i)))
+    (fun _ _ => Set.toFinite _)).subset ?_⟩
+  rintro ⟨i, u⟩ ⟨w, hw, hwN⟩
+  exact ⟨⟨w, ((hsub ⟨i, u⟩) (hTU ⟨i, u⟩ hw)).2, hwN⟩, mem_univ _⟩
+
+#print axioms cdxAstraV3B_simultaneous_selected_clean_charts
 #print axioms cdxAstraV3B_actual_selected_clean_chart
 end Poincare4DModern.Core

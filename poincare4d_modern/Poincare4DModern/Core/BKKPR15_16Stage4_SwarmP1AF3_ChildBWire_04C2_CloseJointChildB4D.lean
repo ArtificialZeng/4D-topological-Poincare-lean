@@ -84,7 +84,7 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
   have hμ_le : μ ≤ D.W.old.ε_s p - D.W.old.ε_t0 p := D.W.old.hεmin_le p
   obtain ⟨hRopen, hRsub, hRsmall, hRP⟩ := hCor
   obtain ⟨hτm0, hτm64, hτ_lo, _, hLv_cpt, hLh_cpt, hLf_cpt, _, _, _,
-    _, _, _, _, _, _, _, _, _, hLv_st, hLh_st, hLf_ret, hLv_ex, hLh_ex, hLf_ex⟩ := hRP p
+    _, _, _, _, _, _, _, _, _, hLv_st, hLh_st, hLf_ret, hLv_ex, hLh_ex, hLf_ex, hWideV_full⟩ := hRP p
   have hZcor_cl : IsClosed Z_cor := (hLv_cpt.union hLh_cpt).isClosed.union hLf_cpt.isClosed
   have hZcor_dual (m : Qv.Q.S.κ) : Disjoint Z_cor (SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) :=
     ((hLv_ex m).union_left (hLh_ex m)).union_left (hLf_ex m)
@@ -112,7 +112,7 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
       euc2ProdToEuc4 (u, v) ∈ childBAnnProdBox a d_box (1 + d_box) →
       0 < ‖u - a‖ → θ_sec * ‖u - a‖ ≤ inner ℝ (u - a) z.1 →
       F (euc2ProdToEuc4 (u, v)) ∉ (S1.t t.1).torusMap t.2.1 '' modelPuncturedTorus4D := fun u v huv hu_pos hcone =>
-    childBWire_forwardCone_clear_modelTorus t.1 t.2.1 hUinj hW hTcd hCompat Est hTseam hTjac
+    childBWire_forwardCone_clear_modelTorus D.V t hUinj hW hTcd hCompat Est hTseam hTjac
       hθsec0 (hBoxSub huv) hu_pos hcone (hBoxAway _ huv)
   -- Step 2: Thinned wide exit `E_thinned` avoiding `Sph'`, `A_base`, AND `F '' childBAnnProdBox` (`04M`):
   let Z_extra_E : Set M := A_base.F '' cdx25B_annulus ∪ F '' childBAnnProdBox a d_box (1 + d_box)
@@ -131,9 +131,9 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
     exact (hBoxClearFix.symm.mono_left
       (hSeam_body.trans (fun _ h => Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h)))))))))
   obtain ⟨d, σ, E_thinned, hd0, hd16, hσ0, hσ1, hAng, hPhi, hCos,
-    hE_out, hE_in, hE_sub, hE_open, hE_exact, hE_sph, hE_extra, hE_small⟩ :=
+    hE_out, hE_in, hE_sub, hModV, hE_open, hE_exact, hE_sph, hE_extra, hE_small⟩ :=
     childBWire_actual_thinned_exit_for_connector D.B x j (show 0 < τm / 64 by positivity)
-      Sph' hZextra_cl hZextra_disj
+      Sph' hZextra_cl hZextra_disj (hWideV_full sgn)
   -- Step 3: `Box4` clearance margin `e_box4` (`04M`) and far-foot margin `e_far` (`04C1`):
   obtain ⟨e_box4, he_box4, hBox4_spec⟩ :=
     childBWire_box4_clear_all_obs D.B hFull probe hClear x j Sph' A_base Est
@@ -149,7 +149,7 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
   have hMst0' : 0 < M_st := by linarith only [hMst1]
   have hMst_bd : ∀ s : ℝ, |deriv Real.smoothTransition s| ≤ M_st := fun s => (hMst_bd0 s).trans (le_max_right _ _)
   let C_b : ℝ := min (1 / 8 : ℝ) (Est.c_A / (32 * Est.M_T))
-  have hCb0 : 0 < C_b := lt_min (by norm_num) (div_pos Est.hcA (by positivity))
+  have hCb0 : 0 < C_b := lt_min (by norm_num) (div_pos Est.hc (by positivity))
   let ell : ℝ := min (1 / 8 : ℝ) (1 / (128 * M_st * Est.M_T))
   have hell0 : 0 < ell := lt_min (by norm_num) (by positivity)
   have hell8 : ell ≤ 1 / 8 := min_le_left _ _
@@ -221,8 +221,8 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
         (min (e_seam / (2 * M_st)) (min (κ_min * L_push / 8) (src / 8) / (2 * Est.M_T)))))
   have hδwmax0 : 0 < δ_w_max :=
     lt_min (lt_min (by linarith [Est.hδ]) (by positivity))
-      (lt_min (lt_min (div_pos Est.hcA (by positivity)) (by positivity))
-        (lt_min (lt_min (by positivity) (div_pos Est.hcA (by positivity)))
+      (lt_min (lt_min (div_pos Est.hc (by positivity)) (by positivity))
+        (lt_min (lt_min (by positivity) (div_pos Est.hc (by positivity)))
           (lt_min (by positivity) (div_pos (lt_min (by positivity) (by positivity)) (by positivity)))))
   -- Step 5: Euclidean torus descent-to-seam connector `T_euc` (`04T`):
   obtain ⟨α_exit, r_end, δ_w, T_euc, hαlo, hαhi, hrlo, hrhi, hδw0, hδw_max, _, _, hδw_Lp,
@@ -271,7 +271,7 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
   let L_end := childBWireSeamFrameCLM sgn
   obtain ⟨flipW, hDet_pos⟩ := cdx25B2_seam_flip_orientation
     (euc4FstCLM.comp ((fderiv ℝ Ttr (euc2ProdToEuc4 (q_ex, 0))).comp childBAnnInl4))
-    L_end (Est.hBoxEst _ hqex0_box).2.1 (childBWireSeamFrameCLM_bijective sgn)
+    L_end (Est.hBlock _ hqex0_box).2.1 (childBWireSeamFrameCLM_bijective sgn)
   obtain ⟨A_base', hA'_ann, hA'_open, hA'_in, hA'_out⟩ := cdx25B2_regular_annulus_flip A_base flipW
   -- Step 7: Euclidean seam bridge `C_euc` (`04S2`):
   let r_mid_1 : ℝ := r_end + e_seam
@@ -340,9 +340,9 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
       nlinarith only [h']
     nlinarith only [hfac, hMTδ, hMT0, hδw0]
   obtain ⟨C_euc, hCeuc_in, hCeuc_out, hCeuc_zone⟩ :=
-    childBWire_seamBridge_regularAnnulus4D Ttr hW hTcd Est.hBox Est.hδ Est.hε Est.hcA hMT1
+    childBWire_seamBridge_regularAnnulus4D Ttr hW hTcd Est.hBox Est.hδ Est.hε Est.hc hMT1
       hMst1 hMst_bd hqex_half hδout0 hδw0 hδw_δ0 hrend1 hrm1_gt hrm_gt hrm_lt
-      (by linarith only [hRout_ε, Est.hε]) Est.hBoxEst
+      (by linarith only [hRout_ε, Est.hε]) Est.hBlock
       (fun v hv => let h := Est.hTaylor q_ex (Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hqex_half) v hv
         ⟨h.1, h.2.1, h.2.2.2⟩)
       hSmall_B1 hSmall_B2 hSmall_δ1 hSmall_δ2 hSmall_δ3 flipW L_end
@@ -363,7 +363,7 @@ theorem childBWire_wideCoreEntry_at_joint_reserved_body
   obtain ⟨T_tor, hT_in, hT_out, hT_sub, hT_rm, hT_car, hT_exact, hT_sph, hA_T, hT_sep_E⟩ :=
     childBWire_lift_torusConnector_4D D hCor x j Sph' A_base E_thinned hCompat T_euc
       hd0 hd16 hσ0 hσ1 hCos he0 he_μ hrlo hrhi hδw0 hSeamWtr hTeuc_in hTeuc_out hTeuc_ann hTeuc_open
-      hE_in hE_sub hE_open hBox4_dom hBox4_rm hBox4_car hBox4_exact hBox4_sph hBox4_A hSph_cor hA_cor
+      hE_in hE_sub hE_open hBox4_dom hModV hBox4_rm hBox4_car hBox4_exact hBox4_sph hBox4_A hSph_cor hA_cor
   -- Step 9: Lift `C_euc` → `C_seam` (`04C1`):
   have hA'_out_fmt : ∀ q : attachingRegion,
       A_base'.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) =

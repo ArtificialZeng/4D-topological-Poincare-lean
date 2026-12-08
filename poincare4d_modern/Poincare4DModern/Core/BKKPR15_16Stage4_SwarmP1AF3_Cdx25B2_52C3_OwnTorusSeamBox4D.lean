@@ -28,11 +28,10 @@ private lemma cdx25B2_angle_near_unit {α₀ η : ℝ} (hη0 : 0 < η) (hη : η
   let w := rotAngle2D (-α₀) θ
   have hw_norm : ‖w‖ = 1 := by dsimp [w]; rw [norm_rotAngle2D, hθ]
   have hw_dist : ‖w - e_base‖ < η := by
+    have hlin : ∀ u v : Euc 2, rotAngle2D (-α₀) (u - v) = rotAngle2D (-α₀) u - rotAngle2D (-α₀) v :=
+      fun u v => by ext i; fin_cases i <;> (simp [rotAngle2D]; ring)
     have hEq : w - e_base = rotAngle2D (-α₀) (θ - rotAngle2D α₀ e_base) := by
-      dsimp [w]
-      ext i; fin_cases i <;>
-        simp [rotAngle2D, Real.cos_neg, Real.sin_neg] <;> ring_nf <;>
-        nlinarith [Real.sin_sq_add_cos_sq α₀]
+      rw [hlin, ← rotAngle2D_add, neg_add_cancel, rotAngle2D_zero]
     rw [hEq, norm_rotAngle2D]; exact hdist
   let e_perp : Euc 2 := WithLp.toLp 2 ![-e_base 1, e_base 0]
   have he_sq : (e_base 0) ^ 2 + (e_base 1) ^ 2 = 1 := by
@@ -43,9 +42,9 @@ private lemma cdx25B2_angle_near_unit {α₀ η : ℝ} (hη0 : 0 < η) (hη : η
   let s : ℝ := inner ℝ w e_perp
   have hcs_sq : c ^ 2 + s ^ 2 = 1 := by
     have h1 : c = w 0 * e_base 0 + w 1 * e_base 1 := by
-      dsimp [c]; rw [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]; simp; ring
+      dsimp [c]; rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; simp; ring
     have h2 : s = w 0 * (-e_base 1) + w 1 * e_base 0 := by
-      dsimp [s, e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]; simp; ring
+      dsimp [s, e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; simp; ring
     have hw_sq : (w 0) ^ 2 + (w 1) ^ 2 = 1 := by
       have h := EuclideanSpace.norm_sq_eq w
       rw [Fin.sum_univ_two, hw_norm, one_pow] at h
@@ -58,7 +57,7 @@ private lemma cdx25B2_angle_near_unit {α₀ η : ℝ} (hη0 : 0 < η) (hη : η
     dsimp [c]; linarith
   have hs_lt : |s| < η := by
     have horth : inner ℝ e_base e_perp = 0 := by
-      dsimp [e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]; simp; ring
+      dsimp [e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; simp; ring
     have hs_eq : s = inner ℝ (w - e_base) e_perp := by
       dsimp [s]; rw [inner_sub_left, horth, sub_zero]
     have hep_norm : ‖e_perp‖ = 1 := by
@@ -94,16 +93,20 @@ private lemma cdx25B2_angle_near_unit {α₀ η : ℝ} (hη0 : 0 < η) (hη : η
   refine ⟨δ, hδ_abs, ?_⟩
   have hw_eq : w = rotAngle2D δ e_base := by
     have h1 : c = w 0 * e_base 0 + w 1 * e_base 1 := by
-      dsimp [c]; rw [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]; simp; ring
+      dsimp [c]; rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; simp; ring
     have h2 : s = w 0 * (-e_base 1) + w 1 * e_base 0 := by
-      dsimp [s, e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]; simp; ring
+      dsimp [s, e_perp]; rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]; simp; ring
     ext i; fin_cases i
     · change w 0 = Real.cos δ * e_base 0 - Real.sin δ * e_base 1
-      rw [hcosδ, hsinδ, h1, h2]; nlinarith [he_sq]
+      rw [hcosδ, hsinδ, h1, h2]
+      calc w 0 = w 0 * (e_base 0 ^ 2 + e_base 1 ^ 2) := by rw [he_sq, mul_one]
+        _ = _ := by ring
     · change w 1 = Real.sin δ * e_base 0 + Real.cos δ * e_base 1
-      rw [hcosδ, hsinδ, h1, h2]; nlinarith [he_sq]
+      rw [hcosδ, hsinδ, h1, h2]
+      calc w 1 = w 1 * (e_base 0 ^ 2 + e_base 1 ^ 2) := by rw [he_sq, mul_one]
+        _ = _ := by ring
   have hθ_eq : θ = rotAngle2D α₀ w := by
-    dsimp [w]; rw [← rotAngle2D_add]; simp
+    dsimp [w]; rw [← rotAngle2D_add, add_neg_cancel, rotAngle2D_zero]
   rw [hθ_eq, hw_eq, ← rotAngle2D_add]
 
 /-- Compactness separation of `F_base '' Box(a, d_tor)` from the portion of
@@ -154,12 +157,12 @@ theorem cdx25B2_own_torus_away_from_seam_box
   let K_away : Set Euc4 := modelPuncturedTorus4D \ U_near
   have hK_away_cpt : IsCompact K_away := v0_isCompact_modelPuncturedTorus4D.diff hU_near_open
   have hImg_closed : IsClosed (torusMap '' K_away) :=
-    (hK_away_cpt.image_of_continuousOn (hTor_cont.mono (diff_subset.trans hMod_sub))).isClosed
+    (hK_away_cpt.image_of_continuousOn (hTor_cont.mono (sdiff_subset.trans hMod_sub))).isClosed
   let V : Set Euc4 := U_nat ∩ F_base ⁻¹' (torusMap '' K_away)ᶜ
   have hV_open : IsOpen V := hF_cont.isOpen_inter_preimage hU_nat hImg_closed.isOpen_compl
   have hDisc_sub : euc2ProdToEuc4 '' ({a} ×ˢ Metric.closedBall (0 : Euc 2) 1) ⊆ V := by
     rintro _ ⟨⟨u, v⟩, ⟨hu, hv⟩, rfl⟩
-    have hu' : u = a := hu; subst hu'
+    rw [show u = a from hu]
     refine ⟨hDisc_nat ⟨(a, v), ⟨rfl, hv⟩, rfl⟩, ?_⟩
     rintro ⟨y, ⟨hy_mod, hy_not⟩, hEq⟩
     have hv1 : ‖v‖ ≤ 1 := mem_closedBall_zero_iff.mp hv
@@ -175,14 +178,14 @@ theorem cdx25B2_own_torus_away_from_seam_box
           have hcs := Real.sin_sq_add_cos_sq s31cMerTubeSeamAlpha
           nlinarith [h1.2.1]
         rw [hN, sub_self, norm_zero]; norm_num
-      · simp [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt, θ₀, φ₀, p₀]
+      · simp [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt, θ₀, φ₀, p₀, rotAngle2D_zero]
     have hy_eq : y = s31cMerTubeChart4D false (euc2ProdToEuc4 (p₀, v)) :=
       hTor_inj hy_mod hSeamPt (hEq.trans (hSeam_eq v hv1))
     apply hy_not
     have hInv := torusThickInv_leftInverse
       (show ‖θ₀‖ = 1 by dsimp [θ₀]; rw [norm_rotAngle2D, norm_torusAntiE0]) norm_torusBaseE0 hv1
     have hChart : s31cMerTubeChart4D false (euc2ProdToEuc4 (p₀, v)) = torusThickMap θ₀ φ₀ v := by
-      simp [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt, θ₀, φ₀, p₀]
+      simp [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt, θ₀, φ₀, p₀, rotAngle2D_zero]
     rw [hy_eq, hChart]
     exact ⟨modelPuncturedTorus4D_subset_openDom (hChart ▸ hSeamPt),
       by rw [hInv.1, sub_self, norm_zero]; exact hη0,
@@ -240,8 +243,6 @@ theorem cdx25B2_own_torus_away_from_seam_box
     linarith
   · simp only [s31cMerTubeChart4D_apply, s31cMerTubeTorusPt, Bool.false_eq_true, ↓reduceIte]
     rw [zero_add] at hφ_eq
-    change torusThickMap θ.1 φ.1 v'.1 = torusThickMap (rotAngle2D (s31cMerTubeSeamAlpha + δ) torusAntiE0)
-      (rotAngle2D ψ torusBaseE0) v'.1
     rw [hθ_eq, hφ_eq]
 
 /-- **Full Own-Torus Forward-Cone Clearance**: for any `c_cone > 0`, there is `d_own > 0` such that

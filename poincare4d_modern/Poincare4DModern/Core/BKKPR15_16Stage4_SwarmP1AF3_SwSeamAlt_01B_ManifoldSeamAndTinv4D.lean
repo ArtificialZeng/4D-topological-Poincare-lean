@@ -1,3 +1,4 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAnn_02A1_SeamBlendAndTaylor4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_78_CommonNativeSeamChart4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_43_SeamModelParameters4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_48_TorusCorridorReserve4D
@@ -87,7 +88,7 @@ lemma swSeamAlt_merTube_not_mem_modelPuncturedTorus_of_cone
       show (Real.cos u - 1) ^ 2 + Real.sin u ^ 2 = (Real.cos u ^ 2 + Real.sin u ^ 2) + 1 - 2 * Real.cos u by ring]
   have hrot : rotAngle2D α torusAntiE0 = rotAngle2D (-(Real.pi - α)) torusBaseE0 := by
     rw [rotAngle2D_torusAntiE0, rotAngle2D_torusBaseE0]
-    ext i; fin_cases i <;> simp [Real.cos_neg, Real.sin_neg, Real.cos_pi_sub, Real.sin_pi_sub]
+    ext i; fin_cases i <;> simp
   let θ := Real.pi - α; let θ₀ := s31cMerTubeSeamAngle
   have hθ_lt : θ < θ₀ := by dsimp only [θ, θ₀]; unfold s31cMerTubeSeamAlpha at hα_gt; linarith
   have hθ_lo : θ₀ / 2 ≤ θ := by dsimp only [θ, θ₀]; unfold s31cMerTubeSeamAlpha at hα_le; linarith
@@ -98,7 +99,7 @@ lemma swSeamAlt_merTube_not_mem_modelPuncturedTorus_of_cone
   have hcos_diff : Real.sin (θ₀ / 2) * (α - s31cMerTubeSeamAlpha) ≤ Real.cos θ - Real.cos θ₀ := by
     have hdiff_eq : θ₀ - θ = α - s31cMerTubeSeamAlpha := by dsimp only [θ, θ₀]; unfold s31cMerTubeSeamAlpha; ring
     have h1 : Real.cos θ₀ - Real.cos θ = (-Real.sin c) * (θ₀ - θ) :=
-      eq_mul_of_div_eq_right (sub_pos.mpr hθ_lt).ne' hslope.symm
+      (div_eq_iff (sub_pos.mpr hθ_lt).ne').mp hslope.symm
     rw [show Real.cos θ - Real.cos θ₀ = Real.sin c * (α - s31cMerTubeSeamAlpha) by rw [← hdiff_eq]; linarith]
     exact mul_le_mul_of_nonneg_right hsin_le (by linarith)
   have hcos_θ₀ : Real.cos θ₀ = 31 / 32 := Real.cos_arccos (by norm_num) (by norm_num)
@@ -138,6 +139,7 @@ lemma swSeamAlt_arc4_subset_lowDescentFoot :
   have hψ0 : ψ = 0 := abs_nonpos_iff.mp hψ
   subst hψ0
   have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hpi4 : Real.pi < 4 := Real.pi_lt_four
   have hbd := s31cMerTubeSeamAngle_bounds
   let Θ : BoundaryS1 := ⟨rotAngle2D α torusAntiE0,
     mem_sphere_zero_iff_norm.mpr (by rw [norm_rotAngle2D, norm_torusAntiE0])⟩
@@ -146,7 +148,7 @@ lemma swSeamAlt_arc4_subset_lowDescentFoot :
   have hnorm : ‖Θ.1 - torusBaseE0‖ ^ 2 = 2 - 2 * Real.cos (Real.pi - α) := by
     have hrot : rotAngle2D α torusAntiE0 = rotAngle2D (-(Real.pi - α)) torusBaseE0 := by
       rw [rotAngle2D_torusAntiE0, rotAngle2D_torusBaseE0]
-      ext i; fin_cases i <;> simp [Real.cos_neg, Real.sin_neg, Real.cos_pi_sub, Real.sin_pi_sub]
+      ext i; fin_cases i <;> simp
     dsimp only [Θ]; rw [hrot, rotAngle2D_torusBaseE0, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
     simp only [PiLp.sub_apply, torusBaseE0, Matrix.cons_val_zero, Matrix.cons_val_one,
       Real.norm_eq_abs, sq_abs, sub_zero, Real.cos_neg, Real.sin_neg, neg_sq]
@@ -181,7 +183,7 @@ lemma swSeamAlt_far4_strictQ {δ_cut α : ℝ} (hδ0 : 0 < δ_cut)
   have hnorm : ‖rotAngle2D α torusAntiE0 - torusBaseE0‖ ^ 2 = 2 - 2 * Real.cos (Real.pi - α) := by
     have hrot : rotAngle2D α torusAntiE0 = rotAngle2D (-(Real.pi - α)) torusBaseE0 := by
       rw [rotAngle2D_torusAntiE0, rotAngle2D_torusBaseE0]
-      ext i; fin_cases i <;> simp [Real.cos_neg, Real.sin_neg, Real.cos_pi_sub, Real.sin_pi_sub]
+      ext i; fin_cases i <;> simp
     rw [hrot, rotAngle2D_torusBaseE0, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
     simp only [PiLp.sub_apply, torusBaseE0, Matrix.cons_val_zero, Matrix.cons_val_one,
       Real.norm_eq_abs, sq_abs, sub_zero, Real.cos_neg, Real.sin_neg, neg_sq]
@@ -197,6 +199,118 @@ lemma swSeamAlt_far4_strictQ {δ_cut α : ℝ} (hδ0 : 0 < δ_cut)
 end MerTubeExclusion
 
 section SeamTransitionAndInv
+
+/-- Shared second-order MVT remainder estimate for the first 2D component of a seam map `F`
+that fixes `{p₀} × ClosedD2 → {a} × ClosedD2` on `childBAnnProdBox p₀ δ (1 + ε)`. -/
+private lemma swSeamAlt_fst_quadratic_taylor
+    {F : Euc4 → Euc4} {W : Set Euc4} (hW : IsOpen W) (hF_cd : ContDiffOn ℝ ∞ F W)
+    {p₀ a : Euc 2} (hF_seam : ∀ v ∈ ClosedD2, F (euc2ProdToEuc4 (p₀, v)) = euc2ProdToEuc4 (a, v))
+    {δ ε M_F : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (hM : 1 ≤ M_F)
+    (hBox_W : childBAnnProdBox p₀ δ (1 + ε) ⊆ W)
+    (hD2 : ∀ q ∈ childBAnnProdBox p₀ δ (1 + ε), ‖fderiv ℝ (fderiv ℝ F) q‖ ≤ M_F)
+    (hDv : ∀ u ∈ Metric.closedBall p₀ δ, ∀ w ∈ Metric.closedBall (0 : Euc 2) (1 + ε),
+      ‖euc4FstCLM.comp ((fderiv ℝ F (euc2ProdToEuc4 (u, w))).comp childBAnnInr4)‖ ≤
+        M_F * (‖u - p₀‖ + max 0 (‖w‖ - 1)))
+    {u v : Euc 2} (hu : u ∈ Metric.closedBall p₀ δ) (hv : v ∈ Metric.closedBall (0 : Euc 2) (1 + ε))
+    (hv1 : 1 < ‖v‖) :
+    let v_p : Euc 2 := ‖v‖⁻¹ • v
+    ‖(euc4FstCLM (F (euc2ProdToEuc4 (u, v))) - a) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀)))‖ ≤
+      M_F * ‖u - p₀‖ ^ 2 + M_F * (‖u - p₀‖ + (‖v‖ - 1)) * (‖v‖ - 1) := by
+  intro v_p
+  have hvp_mem : v_p ∈ ClosedD2 := by
+    rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by linarith)),
+      inv_mul_cancel₀ (by linarith)]
+  have hdv_p : ‖v - v_p‖ = ‖v‖ - 1 := by
+    have heq : v - ‖v‖⁻¹ • v = (1 - ‖v‖⁻¹) • v := by rw [sub_smul, one_smul]
+    rw [heq, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ hv1.le)),
+      sub_mul, one_mul, inv_mul_cancel₀ (by linarith)]
+  have hErr_u : ‖(euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))) - a) -
+      euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀)))‖ ≤
+      M_F * ‖u - p₀‖ ^ 2 := by
+    let g : Euc 2 → Euc 2 := fun x =>
+      euc4FstCLM (F (euc2ProdToEuc4 (x, v_p))) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (x - p₀)))
+    have hbox_x : ∀ x ∈ segment ℝ p₀ u, euc2ProdToEuc4 (x, v_p) ∈ childBAnnProdBox p₀ δ (1 + ε) := fun x hx =>
+      ⟨(x, v_p), ⟨(convex_closedBall p₀ δ).segment_subset (mem_closedBall_self hδ.le) hu hx,
+        Metric.closedBall_subset_closedBall (by linarith) hvp_mem⟩, rfl⟩
+    have hfd_lip : ∀ p1 ∈ childBAnnProdBox p₀ δ (1 + ε),
+        ∀ p2 ∈ childBAnnProdBox p₀ δ (1 + ε),
+          ‖fderiv ℝ F p1 - fderiv ℝ F p2‖ ≤ M_F * ‖p1 - p2‖ := fun p1 hp1 p2 hp2 =>
+      (childBAnnProdBox_convex p₀ δ (1 + ε)).norm_image_sub_le_of_norm_fderiv_le
+        (fun q hq => ((hF_cd.fderiv_of_isOpen hW (m := ∞) (by simp)).contDiffAt
+          (hW.mem_nhds (hBox_W hq))).differentiableAt (by simp))
+        hD2 hp2 hp1
+    have hg_d : ∀ x ∈ segment ℝ p₀ u, HasFDerivAt g
+        (euc4FstCLM.comp ((fderiv ℝ F (euc2ProdToEuc4 (x, v_p)) -
+          fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p))).comp childBAnnInl4)) x := fun x hx => by
+      have hFd := ((hF_cd.contDiffAt (hW.mem_nhds (hBox_W (hbox_x x hx)))).differentiableAt (by simp)).hasFDerivAt
+      have h1 := euc4FstCLM.hasFDerivAt.comp x
+        (hFd.comp x (by simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v_p x))
+      have h2 := (euc4FstCLM.comp ((fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p))).comp childBAnnInl4)).hasFDerivAt.comp
+        x ((hasFDerivAt_id x).sub_const p₀)
+      exact (h1.sub h2).congr_fderiv (by ext w; simp [sub_apply])
+    have hm := (convex_segment p₀ u).norm_image_sub_le_of_norm_fderiv_le (C := M_F * ‖u - p₀‖)
+      (fun x hx => (hg_d x hx).differentiableAt)
+      (fun x hx => by
+        rw [(hg_d x hx).fderiv]
+        refine (childBAnn_opNorm_fst_inl _).trans
+          ((hfd_lip _ (hbox_x x hx) _ (hbox_x p₀ (left_mem_segment ℝ p₀ u))).trans ?_)
+        have hd_x : ‖euc2ProdToEuc4 (x, v_p) - euc2ProdToEuc4 (p₀, v_p)‖ = ‖x - p₀‖ := by
+          have := childBAnn_euc4_dist_inl p₀ (x - p₀) v_p; rwa [add_sub_cancel] at this
+        have hx_le : ‖x - p₀‖ ≤ ‖u - p₀‖ := by
+          rcases hx with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
+          have hcomb : s1 • p₀ + s2 • u - p₀ = s2 • (u - p₀) := by
+            have hs1_eq : s1 = 1 - s2 := by linarith
+            rw [hs1_eq]; module
+          rw [hcomb, norm_smul, Real.norm_of_nonneg hs2]; exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
+        rw [hd_x]; exact mul_le_mul_of_nonneg_left hx_le (by linarith))
+      (left_mem_segment ℝ p₀ u) (right_mem_segment ℝ p₀ u)
+    have hg0 : g p₀ = a := by
+      dsimp only [g]; rw [sub_self, map_zero, map_zero, map_zero, sub_zero, hF_seam v_p hvp_mem, childBAnn_euc4Fst_mk]
+    rw [hg0] at hm; dsimp only [g] at hm
+    have hrew : (euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀)))) - a =
+        (euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))) - a) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀))) := by abel
+    rw [hrew] at hm; nlinarith only [hm]
+  have hErr_v : ‖euc4FstCLM (F (euc2ProdToEuc4 (u, v))) - euc4FstCLM (F (euc2ProdToEuc4 (u, v_p)))‖ ≤
+      M_F * (‖u - p₀‖ + (‖v‖ - 1)) * (‖v‖ - 1) := by
+    have hseg_w : ∀ w ∈ segment ℝ v_p v, ‖w‖ ≤ 1 + ε ∧ max 0 (‖w‖ - 1) ≤ ‖v‖ - 1 := fun w hw => by
+      rcases hw with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
+      have hsm1 : ‖s1 • v_p‖ = s1 * ‖v_p‖ := by rw [norm_smul, Real.norm_of_nonneg hs1]
+      have hsm2 : ‖s2 • v‖ = s2 * ‖v‖ := by rw [norm_smul, Real.norm_of_nonneg hs2]
+      have h1 : ‖s1 • v_p + s2 • v‖ ≤ ‖v‖ := by
+        calc ‖s1 • v_p + s2 • v‖ ≤ s1 * ‖v_p‖ + s2 * ‖v‖ := by linarith [norm_add_le (s1 • v_p) (s2 • v)]
+          _ ≤ s1 * ‖v‖ + s2 * ‖v‖ := add_le_add (mul_le_mul_of_nonneg_left (by linarith [mem_closedBall_zero_iff.mp hvp_mem]) hs1) le_rfl
+          _ = ‖v‖ := by rw [← add_mul, hs12, one_mul]
+      exact ⟨h1.trans (mem_closedBall_zero_iff.mp hv), max_le (by linarith) (by linarith)⟩
+    have hg_d : ∀ w ∈ segment ℝ v_p v, HasFDerivAt (fun x => euc4FstCLM (F (euc2ProdToEuc4 (u, x))))
+        (euc4FstCLM.comp ((fderiv ℝ F (euc2ProdToEuc4 (u, w))).comp childBAnnInr4)) w := fun w hw => by
+      have hmem : euc2ProdToEuc4 (u, w) ∈ W :=
+        hBox_W ⟨(u, w), ⟨hu, mem_closedBall_zero_iff.mpr (hseg_w w hw).1⟩, rfl⟩
+      exact euc4FstCLM.hasFDerivAt.comp w
+        ((((hF_cd.contDiffAt (hW.mem_nhds hmem)).differentiableAt (by simp)).hasFDerivAt).comp w
+          (childBAnn_hasFDerivAt_prod_inr u w))
+    have hm := (convex_segment v_p v).norm_image_sub_le_of_norm_fderiv_le
+      (fun w hw => (hg_d w hw).differentiableAt)
+      (fun w hw => by
+        rw [(hg_d w hw).fderiv]
+        exact (hDv u hu w (mem_closedBall_zero_iff.mpr (hseg_w w hw).1)).trans
+          (mul_le_mul_of_nonneg_left (add_le_add le_rfl (hseg_w w hw).2) (by linarith)))
+      (left_mem_segment ℝ v_p v) (right_mem_segment ℝ v_p v)
+    rwa [hdv_p] at hm
+  have htri := norm_add_le
+    (euc4FstCLM (F (euc2ProdToEuc4 (u, v))) - euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))))
+    ((euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))) - a) -
+      euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀))))
+  have hrew : (euc4FstCLM (F (euc2ProdToEuc4 (u, v))) - euc4FstCLM (F (euc2ProdToEuc4 (u, v_p)))) +
+      ((euc4FstCLM (F (euc2ProdToEuc4 (u, v_p))) - a) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀)))) =
+      (euc4FstCLM (F (euc2ProdToEuc4 (u, v))) - a) -
+        euc4FstCLM (fderiv ℝ F (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (u - p₀))) := by abel
+  rw [hrew] at htri
+  linarith
 
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
@@ -272,7 +386,7 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         0 < δ_w → δ_w ≤ (r_end - 1) / (64 * Est.M_T) →
         ∀ {α ψ : ℝ} {v : Euc 2},
           s31cMerTubeSeamAlpha - δ_z4 ≤ α → α ≤ s31cMerTubeSeamAlpha + δ_w →
-          |ψ| ≤ 2 * δ_w → 1 + (r_end - 1) / 2 ≤ ‖v‖ → ‖v‖ ≤ r_end →
+          |ψ| ≤ 2 * δ_w → 1 + (r_end - 1) / 5 ≤ ‖v‖ → ‖v‖ ≤ r_end →
           let q := euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)
           q ∈ W_tr ∧
           G_tor q ∉ S1.B.swarmRetainedBase S1.ρ k ∧
@@ -291,10 +405,10 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
     {q : Euc4 | ‖euc4SndCLM q‖ < 2}
   have hWtr_open : IsOpen W_tr := by
     have h1 : IsOpen {q : Euc4 | -(1 / 2 : ℝ) < (euc4FstCLM q) 0 ∧ (euc4FstCLM q) 0 < Real.pi} :=
-      (isOpen_lt continuous_const ((continuous_apply (0 : Fin 2)).comp euc4FstCLM.continuous)).inter
-        (isOpen_lt ((continuous_apply (0 : Fin 2)).comp euc4FstCLM.continuous) continuous_const)
+      (isOpen_lt continuous_const ((EuclideanSpace.proj (0 : Fin 2)).continuous.comp euc4FstCLM.continuous)).inter
+        (isOpen_lt ((EuclideanSpace.proj (0 : Fin 2)).continuous.comp euc4FstCLM.continuous) continuous_const)
     have h2 : IsOpen {q : Euc4 | |(euc4FstCLM q) 1| < 1 / 2} :=
-      isOpen_lt (continuous_abs.comp ((continuous_apply (1 : Fin 2)).comp euc4FstCLM.continuous)) continuous_const
+      isOpen_lt (continuous_abs.comp ((EuclideanSpace.proj (1 : Fin 2)).continuous.comp euc4FstCLM.continuous)) continuous_const
     have h3 : IsOpen {q : Euc4 | ‖euc4SndCLM q‖ < 2} :=
       isOpen_lt euc4SndCLM.continuous.norm continuous_const
     exact (((hW0_open.inter (hVinj_open.preimage (s31cMerTubeChart4D_contDiff false).continuous)).inter h1).inter h2).inter h3
@@ -306,11 +420,15 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
       rw [s31cMerTubeChart4D_apply]
       let qs := s31cMerTubeSeamPt false
       exact ⟨(qs.1, ⟨v, hv⟩), ⟨le_of_eq qs.2.symm, trivial⟩, rfl⟩
-    · rw [childBAnn_euc4Fst_mk]
+    · change -(1 / 2 : ℝ) < (euc4FstCLM (euc2ProdToEuc4 (p₀, v))) 0 ∧
+        (euc4FstCLM (euc2ProdToEuc4 (p₀, v))) 0 < Real.pi
+      rw [childBAnn_euc4Fst_mk]
       change -(1 / 2 : ℝ) < s31cMerTubeSeamAlpha ∧ s31cMerTubeSeamAlpha < Real.pi
       unfold s31cMerTubeSeamAlpha; exact ⟨by linarith [hbd.2], by linarith [hbd.1]⟩
-    · rw [childBAnn_euc4Fst_mk]; change |(0 : ℝ)| < 1 / 2; norm_num
-    · rw [childBAnn_euc4Snd_mk]; linarith [mem_closedBall_zero_iff.mp hv]
+    · change |(euc4FstCLM (euc2ProdToEuc4 (p₀, v))) 1| < 1 / 2
+      rw [childBAnn_euc4Fst_mk]; change |(0 : ℝ)| < 1 / 2; norm_num
+    · change ‖euc4SndCLM (euc2ProdToEuc4 (p₀, v))‖ < 2
+      rw [childBAnn_euc4Snd_mk]; linarith [mem_closedBall_zero_iff.mp hv]
   have hT_cd : ContDiffOn ℝ ∞ Ttr W_tr := hT0_cd.mono hWtr_sub0
   have hT_bij : ∀ q ∈ W_tr, Bijective (fderiv ℝ Ttr q) := fun q hq => hT0_bij q (hWtr_sub0 hq)
   have hT_inj : InjOn Ttr W_tr := hT0_inj.mono hWtr_sub0
@@ -344,13 +462,13 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
     contMDiffOn_iff_contDiffOn.mp (contMDiffOn_of_mem_maximalAtlas he_max)
   have hTinv_map : ∀ q ∈ W_b, T_inv q ∈ W_tr ∧ Ttr (T_inv q) = q := fun q hq => by
     have hmem : T_inv q ∈ W_tr := by rw [← he_tgt]; exact e_tr.map_source hq
-    exact ⟨hmem, by rw [← he_symm _ hmem]; exact e_tr.right_inv hq⟩
+    exact ⟨hmem, by rw [← he_symm _ hmem]; exact e_tr.left_inv hq⟩
   have hTinv_bij : ∀ q ∈ W_b, Bijective (fderiv ℝ T_inv q) := fun q hq => by
     have h1 := hTinv_map q hq
     have hfd_comp : (fderiv ℝ Ttr (T_inv q)).comp (fderiv ℝ T_inv q) = ContinuousLinearMap.id ℝ Euc4 :=
       (((hT_cd.contDiffAt (hWtr_open.mem_nhds h1.1)).differentiableAt (by simp)).hasFDerivAt.comp q
         ((hTinv_cd.contDiffAt (hWb_open.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq
-        (Filter.eventually_of_mem (hWb_open.mem_nhds hq) fun x hx => (hTinv_map x hx).2) |>.unique (hasFDerivAt_id q)
+        (Filter.eventually_of_mem (hWb_open.mem_nhds hq) fun x hx => ((hTinv_map x hx).2).symm) |>.unique (hasFDerivAt_id q)
     have hinj : Injective (fderiv ℝ T_inv q) := fun x y hxy => by
       have h3 : ∀ w, fderiv ℝ Ttr (T_inv q) (fderiv ℝ T_inv q w) = w :=
         fun w => congrArg (fun L : Euc4 →L[ℝ] Euc4 => L w) hfd_comp
@@ -371,10 +489,13 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
     let q_b := euc2ProdToEuc4 (a, v); let q_t := euc2ProdToEuc4 (p₀, v)
     have hqb : q_b ∈ W_b := hDisc_b ⟨(a, v), ⟨rfl, hv⟩, rfl⟩
     have hqt : q_t ∈ W_tr := hDisc ⟨(p₀, v), ⟨rfl, hv⟩, rfl⟩
+    have hTq : HasFDerivAt Ttr (fderiv ℝ Ttr q_t) (T_inv q_b) := by
+      rw [hTinv_seam v hv]
+      exact ((hT_cd.contDiffAt (hWtr_open.mem_nhds hqt)).differentiableAt (by simp)).hasFDerivAt
     have hfd_comp : (fderiv ℝ Ttr q_t).comp (fderiv ℝ T_inv q_b) = ContinuousLinearMap.id ℝ Euc4 :=
-      (((hTinv_seam v hv ▸ ((hT_cd.contDiffAt (hWtr_open.mem_nhds hqt)).differentiableAt (by simp))).hasFDerivAt.comp q_b
+      ((hTq.comp q_b
         ((hTinv_cd.contDiffAt (hWb_open.mem_nhds hqb)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq
-        (Filter.eventually_of_mem (hWb_open.mem_nhds hqb) fun x hx => (hTinv_map x hx).2)).unique (hasFDerivAt_id q_b)
+        (Filter.eventually_of_mem (hWb_open.mem_nhds hqb) fun x hx => ((hTinv_map x hx).2).symm)).unique (hasFDerivAt_id q_b)
     let d := euc4FstCLM (fderiv ℝ T_inv q_b (childBAnnInl4 w))
     let k_v := euc4SndCLM (fderiv ℝ T_inv q_b (childBAnnInl4 w))
     have hsplit : fderiv ℝ T_inv q_b (childBAnnInl4 w) = childBAnnInl4 d + childBAnnInr4 k_v := by
@@ -391,15 +512,17 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         show euc4FstCLM (childBAnnInl4 w) = w from childBAnn_euc4Fst_mk w 0] at h3
     have hd_decomp : d = d 0 • e0 + d 1 • e1 := by ext i; fin_cases i <;> simp [e0, e1]
     have hinner : inner ℝ w z.1 = d 0 * f_in v := by
-      rw [← hAw, hd_decomp, map_add, map_smul, map_smul, map_add, map_smul, map_smul, map_add, map_smul, map_smul,
+      conv_lhs => rw [← hAw, hd_decomp]
+      rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul, map_add, map_smul, map_smul,
         inner_add_left, inner_smul_left, inner_smul_left]
       simp only [conj_trivial]
       change d 0 * f_in v + d 1 * inner ℝ (s31cSeamBlockU Ttr q_t e1) z.1 = d 0 * f_in v
       rw [(hT0_jac v (mem_closedBall_zero_iff.mp hv)).2.2.1, mul_zero, add_zero]
-    rw [real_inner_comm z.1 w, hinner, mul_div_cancel_right₀ _ (lt_of_lt_of_le hκ_pos (hκ_ge v hv)).ne']
+    rw [real_inner_comm w z.1, hinner, mul_div_cancel_right₀ _ (lt_of_lt_of_le hκ_pos (hκ_ge v hv)).ne']
   -- Quantitative constants for collar-or-cone (`θ_sec = 1/2`, `c_0 = 1/(64*M_inv)`) and Zone-4 strip:
   have hMT1 : 1 ≤ Est.M_T := Est.hM
   have hδj0 : 0 < (S1.δ k).1 j := (S1.C k).size_pos (S1.δ k) j
+  have hθ0_pos : 0 < s31cMerTubeSeamAngle := hbd.1
   let c_0 : ℝ := 1 / (64 * M_inv)
   have hc0_pos : 0 < c_0 := by positivity
   have hsin_pos : 0 < Real.sin (s31cMerTubeSeamAngle / 2) :=
@@ -452,15 +575,15 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
     let ψ_out := (euc4FstCLM q_out) 1
     let v_out := euc4SndCLM q_out
     have hq_rew : q_out = euc2ProdToEuc4 (WithLp.toLp 2 ![α_out, ψ_out], v_out) := by
-      rw [← euc2ProdToEuc4_euc4ToEuc2Prod q_out]; congr 1; apply Prod.ext
-      · ext i; fin_cases i <;> rfl
-      · rfl
+      exact (euc2ProdToEuc4_euc4ToEuc2Prod q_out).symm.trans
+        (congrArg euc2ProdToEuc4 (Prod.ext (by ext i; fin_cases i <;> rfl) rfl))
     have hvout_lt2 : ‖v_out‖ < 2 := hT_map.1.2
     have hu_dinv : u ∈ Metric.closedBall a δ_inv := by
       have : r_half ≤ δ_inv / 2 := (min_le_left _ _).trans (min_le_left _ _)
       simpa [Metric.mem_closedBall, dist_eq_norm] using hu_rh.trans (by linarith)
-    have hv_einv : v ∈ Metric.closedBall (0 : Euc 2) (1 + ε_inv) :=
-      mem_closedBall_zero_iff.mpr (hv_hi.trans (by linarith [(min_le_right _ _).trans (min_le_left _ _)]))
+    have hv_einv : v ∈ Metric.closedBall (0 : Euc 2) (1 + ε_inv) := by
+      have hε_inv : ε_sec ≤ ε_inv := (min_le_right _ _).trans (min_le_left _ _)
+      exact mem_closedBall_zero_iff.mpr (by linarith)
     have hEst_q := hDeriv_inv u hu_dinv v hv_einv
     rw [max_eq_right (by linarith : (0 : ℝ) ≤ ‖v‖ - 1)] at hEst_q
     have hε_32 : ε_sec ≤ 1 / (32 * M_inv) := (min_le_right _ _).trans (min_le_right _ _)
@@ -472,9 +595,12 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
       have h2M : 2 * M_inv * (‖u - a‖ + (‖v‖ - 1) ^ 2) ≤ (3 / 32 : ℝ) * (‖v‖ - 1) := by
         have hsum : ‖u - a‖ + (‖v‖ - 1) ^ 2 ≤ (3 / (64 * M_inv)) * (‖v‖ - 1) := by
           dsimp only [c_0] at hcase
-          have : (1 / (64 * M_inv) + 1 / (32 * M_inv)) = 3 / (64 * M_inv) := by
+          have hcoeff : (1 / (64 * M_inv) + 1 / (32 * M_inv)) = 3 / (64 * M_inv) := by
             field_simp [show M_inv ≠ 0 by linarith]; ring
-          linarith
+          calc ‖u - a‖ + (‖v‖ - 1) ^ 2
+              ≤ (1 / (64 * M_inv)) * (‖v‖ - 1) + (1 / (32 * M_inv)) * (‖v‖ - 1) := add_le_add hcase hsq
+            _ = (1 / (64 * M_inv) + 1 / (32 * M_inv)) * (‖v‖ - 1) := by ring
+            _ = (3 / (64 * M_inv)) * (‖v‖ - 1) := by rw [hcoeff]
         calc 2 * M_inv * (‖u - a‖ + (‖v‖ - 1) ^ 2)
             ≤ 2 * M_inv * ((3 / (64 * M_inv)) * (‖v‖ - 1)) := mul_le_mul_of_nonneg_left hsum (by linarith)
           _ = (3 / 32 : ℝ) * (‖v‖ - 1) := by field_simp [show M_inv ≠ 0 by linarith]; ring
@@ -538,109 +664,46 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         rintro _ ⟨⟨x1, x2⟩, ⟨hx1, hx2⟩, rfl⟩
         exact hBox_Wb ⟨(x1, x2), ⟨Metric.closedBall_subset_closedBall (by linarith) hx1,
           Metric.closedBall_subset_closedBall (by linarith) hx2⟩, rfl⟩
-      have hErr_u : ‖(euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) - p₀) -
-          euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))‖ ≤
-          M_inv * ‖u - a‖ ^ 2 := by
-        let g : Euc 2 → Euc 2 := fun x =>
-          euc4FstCLM (T_inv (euc2ProdToEuc4 (x, v_p))) -
-            euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (x - a)))
-        have hbox_x : ∀ x ∈ segment ℝ a u, euc2ProdToEuc4 (x, v_p) ∈ childBAnnProdBox a δ_inv (1 + ε_inv) := fun x hx =>
-          ⟨(x, v_p), ⟨(convex_closedBall a δ_inv).segment_subset (mem_closedBall_self hδinv0.le) hu_dinv hx,
-            Metric.closedBall_subset_closedBall (by linarith) hvp_mem⟩, rfl⟩
-        have hfd_inv_lip : ∀ p1 ∈ childBAnnProdBox a δ_inv (1 + ε_inv),
-            ∀ p2 ∈ childBAnnProdBox a δ_inv (1 + ε_inv),
-              ‖fderiv ℝ T_inv p1 - fderiv ℝ T_inv p2‖ ≤ M_inv * ‖p1 - p2‖ := fun p1 hp1 p2 hp2 =>
-          (childBAnnProdBox_convex a δ_inv (1 + ε_inv)).norm_image_sub_le_of_norm_fderiv_le
-            (fun q hq => ((hTinv_cd.fderiv_of_isOpen hWb_open (m := ∞) (by simp)).contDiffAt
-              (hWb_open.mem_nhds (hbox_sub_inv hq))).differentiableAt (by simp))
-            (fun q hq => (hBox_inv_est q hq).2.2.2) hp2 hp1
-        have hg_d : ∀ x ∈ segment ℝ a u, HasFDerivAt g
-            (euc4FstCLM.comp ((fderiv ℝ T_inv (euc2ProdToEuc4 (x, v_p)) -
-              fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p))).comp childBAnnInl4)) x := fun x hx => by
-          have hTd := ((hTinv_cd.contDiffAt (hWb_open.mem_nhds (hbox_sub_inv (hbox_x x hx)))).differentiableAt (by simp)).hasFDerivAt
-          have h1 := euc4FstCLM.hasFDerivAt.comp x (hTd.comp x (by simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v_p x))
-          have h2 := (euc4FstCLM.comp ((fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p))).comp childBAnnInl4)).hasFDerivAt.comp
-            x ((hasFDerivAt_id x).sub_const a)
-          exact (h1.sub h2).congr_fderiv (by ext h; simp [sub_apply])
-        have hm := (convex_segment a u).norm_image_sub_le_of_norm_fderiv_le
-          (fun x hx => (hg_d x hx).differentiableAt)
-          (fun x hx => by
-            rw [(hg_d x hx).fderiv]
-            refine (childBAnn_opNorm_fst_inl _).trans ((hfd_inv_lip _ (hbox_x x hx) _ (hbox_x a (left_mem_segment ℝ a u))).trans ?_)
-            have hd_x : ‖euc2ProdToEuc4 (x, v_p) - euc2ProdToEuc4 (a, v_p)‖ = ‖x - a‖ := by
-              have := childBAnn_euc4_dist_inl a (x - a) v_p; rwa [add_sub_cancel] at this
-            have hx_le : ‖x - a‖ ≤ ‖u - a‖ := by
-              rcases hx with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
-              have : s1 • a + s2 • u - a = s2 • (u - a) := by have : s1 = 1 - s2 := by linarith; subst this; module
-              rw [this, norm_smul, Real.norm_of_nonneg hs2]; exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
-            rw [hd_x]; exact mul_le_mul_of_nonneg_left hx_le (by linarith))
-          (left_mem_segment ℝ a u) (right_mem_segment ℝ a u)
-        have hg0 : g a = p₀ := by
-          dsimp only [g]; rw [sub_self, map_zero, map_zero, map_zero, sub_zero, hTinv_seam v_p hvp_mem, childBAnn_euc4Fst_mk]
-        dsimp only [g] at hm; rw [hg0] at hm
-        have hrew : (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) -
-            euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))) - p₀ =
-            (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) - p₀) -
-            euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a))) := by abel
-        rw [hrew] at hm; nlinarith only [hm]
-      have hErr_v : ‖euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v))) - euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p)))‖ ≤
-          M_inv * (‖u - a‖ + (‖v‖ - 1)) * (‖v‖ - 1) := by
-        have hseg_w : ∀ w ∈ segment ℝ v_p v, ‖w‖ ≤ 1 + ε_inv ∧ max 0 (‖w‖ - 1) ≤ ‖v‖ - 1 := fun w hw => by
-          rcases hw with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
-          have h1 : ‖s1 • v_p + s2 • v‖ ≤ ‖v‖ := by
-            calc ‖s1 • v_p + s2 • v‖ ≤ s1 * ‖v_p‖ + s2 * ‖v‖ := by
-                  refine (norm_add_le _ _).trans ?_; rw [norm_smul, norm_smul, Real.norm_of_nonneg hs1, Real.norm_of_nonneg hs2]
-              _ ≤ s1 * ‖v‖ + s2 * ‖v‖ := add_le_add (mul_le_mul_of_nonneg_left (by linarith [mem_closedBall_zero_iff.mp hvp_mem]) hs1) le_rfl
-              _ = ‖v‖ := by rw [← add_mul, hs12, one_mul]
-          exact ⟨h1.trans (mem_closedBall_zero_iff.mp hv_einv), max_le (by linarith) (by linarith)⟩
-        have hg_d : ∀ w ∈ segment ℝ v_p v, HasFDerivAt (fun x => euc4FstCLM (T_inv (euc2ProdToEuc4 (u, x))))
-            (euc4FstCLM.comp ((fderiv ℝ T_inv (euc2ProdToEuc4 (u, w))).comp childBAnnInr4)) w := fun w hw => by
-          have hmem : euc2ProdToEuc4 (u, w) ∈ W_b :=
-            hBox_Wb ⟨(u, w), ⟨Metric.closedBall_subset_closedBall (by linarith) hu_dinv,
-              mem_closedBall_zero_iff.mpr (by linarith [(hseg_w w hw).1])⟩, rfl⟩
-          exact euc4FstCLM.hasFDerivAt.comp w
-            ((((hTinv_cd.contDiffAt (hWb_open.mem_nhds hmem)).differentiableAt (by simp)).hasFDerivAt).comp w (childBAnn_hasFDerivAt_prod_inr u w))
-        have hm := (convex_segment v_p v).norm_image_sub_le_of_norm_fderiv_le
-          (fun w hw => (hg_d w hw).differentiableAt)
-          (fun w hw => by
-            rw [(hg_d w hw).fderiv]
-            exact ((hDeriv_inv u hu_dinv w (mem_closedBall_zero_iff.mpr (hseg_w w hw).1)).1).trans
-              (mul_le_mul_of_nonneg_left (add_le_add le_rfl (hseg_w w hw).2) (by linarith)))
-          (left_mem_segment ℝ v_p v) (right_mem_segment ℝ v_p v)
-        rwa [hdv_p] at hm
+      have hErr_raw := swSeamAlt_fst_quadratic_taylor hWb_open hTinv_cd hTinv_seam hδinv0 hεinv0 hMinv1
+        hbox_sub_inv (fun q hq => (hBox_inv_est q hq).2.2.2)
+        (fun x hx w hw => (hDeriv_inv x hx w hw).1) hu_dinv hv_einv hv1
       have hErr_tot : ‖(euc4FstCLM q_out - p₀) -
           euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))‖ ≤
           C_inv_2 * ‖u - a‖ ^ 2 := by
-        have htri := norm_add_le (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v))) - euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))))
-          ((euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) - p₀) -
-            euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a))))
-        have hrew : (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v))) - euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p)))) +
-            ((euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) - p₀) -
-              euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))) =
-            (euc4FstCLM q_out - p₀) -
-              euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a))) := by abel
-        rw [hrew] at htri
         have hvu_le : ‖v‖ - 1 ≤ ‖u - a‖ / c_0 := hv_u.le
         have hsq_v : (‖u - a‖ + (‖v‖ - 1)) * (‖v‖ - 1) ≤ (1 / c_0 + 1 / c_0 ^ 2) * ‖u - a‖ ^ 2 := by
-          have h1 : ‖u - a‖ + (‖v‖ - 1) ≤ (1 + 1 / c_0) * ‖u - a‖ := by nlinarith only [hvu_le]
+          have h1 : ‖u - a‖ + (‖v‖ - 1) ≤ (1 + 1 / c_0) * ‖u - a‖ := by
+            rw [add_mul, one_mul, one_div_mul_eq_div]; linarith
           have h2 := mul_le_mul h1 hvu_le (by linarith) (by positivity)
           have h3 : (1 + 1 / c_0) * ‖u - a‖ * (‖u - a‖ / c_0) = (1 / c_0 + 1 / c_0 ^ 2) * ‖u - a‖ ^ 2 := by
-            field_simp [hc0_pos.ne']; ring
+            field_simp [hc0_pos.ne']
           linarith
         have hC : M_inv * (1 + 1 / c_0 + 1 / c_0 ^ 2) ≤ C_inv_2 := by
-          dsimp only [C_inv_2]; nlinarith only [hMinv1, div_pos one_pos hc0_pos, div_pos one_pos (sq_pos_of_pos hc0_pos)]
-        nlinarith only [htri, hErr_u, hErr_v, hsq_v, hC, hMinv1, sq_nonneg ‖u - a‖]
+          dsimp only [C_inv_2]
+          refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+          have h1 : 1 / c_0 ≤ 2 / c_0 := div_le_div_of_nonneg_right (by norm_num) hc0_pos.le
+          have h2 : 1 / c_0 ^ 2 ≤ 2 / c_0 ^ 2 := div_le_div_of_nonneg_right (by norm_num) (sq_nonneg c_0)
+          linarith
+        have hM_comb : M_inv * ‖u - a‖ ^ 2 + M_inv * (‖u - a‖ + (‖v‖ - 1)) * (‖v‖ - 1) ≤
+            M_inv * (1 + 1 / c_0 + 1 / c_0 ^ 2) * ‖u - a‖ ^ 2 := by
+          have := mul_le_mul_of_nonneg_left hsq_v (show (0 : ℝ) ≤ M_inv by linarith)
+          linarith
+        exact hErr_raw.trans (hM_comb.trans (mul_le_mul_of_nonneg_right hC (sq_nonneg _)))
       have hErr_coord0 : |(α_out - s31cMerTubeSeamAlpha) -
           (euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))) 0| ≤
-          C_inv_2 * ‖u - a‖ ^ 2 :=
-        (show |((euc4FstCLM q_out - p₀) - _) 0| ≤ ‖(euc4FstCLM q_out - p₀) - _‖ from
-          Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 0).trans hErr_tot
+          C_inv_2 * ‖u - a‖ ^ 2 := by
+        have h0 := PiLp.norm_apply_le ((euc4FstCLM q_out - p₀) -
+          euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (a, v_p)) (childBAnnInl4 (u - a)))) (0 : Fin 2)
+        rw [Real.norm_eq_abs] at h0
+        simpa [α_out, p₀] using h0.trans hErr_tot
       have hr_C : C_inv_2 * r_half ≤ (1 / 2 : ℝ) / (8 * Est.M_T) :=
         (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_left _ _)) hCinv2_pos.le).trans_eq
           (by field_simp [hCinv2_pos.ne', show Est.M_T ≠ 0 by linarith])
       have hα_lo : ((1 / 2 : ℝ) / (2 * Est.M_T)) * ‖u - a‖ ≤ α_out - s31cMerTubeSeamAlpha := by
-        have h1 : C_inv_2 * ‖u - a‖ ^ 2 ≤ ((1 / 2 : ℝ) / (8 * Est.M_T)) * ‖u - a‖ := by
-          nlinarith only [hr_C, hu_rh, hu_pos, hCinv2_pos]
+        have h1 : C_inv_2 * ‖u - a‖ ^ 2 ≤ ((1 / 2 : ℝ) / (8 * Est.M_T)) * ‖u - a‖ :=
+          calc C_inv_2 * ‖u - a‖ ^ 2 = (C_inv_2 * ‖u - a‖) * ‖u - a‖ := by ring
+            _ ≤ ((1 / 2 : ℝ) / (8 * Est.M_T)) * ‖u - a‖ :=
+                mul_le_mul_of_nonneg_right (by nlinarith only [hr_C, hu_rh, hCinv2_pos]) hu_pos.le
         have hpos_q : 0 < (1 / 2 : ℝ) / Est.M_T := by positivity
         have hrew1 : (1 / 2 : ℝ) / (2 * Est.M_T) = (1 / 2) * ((1 / 2 : ℝ) / Est.M_T) := by ring
         have hrew2 : (1 / 2 : ℝ) / (8 * Est.M_T) = (1 / 8) * ((1 / 2 : ℝ) / Est.M_T) := by ring
@@ -648,29 +711,32 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
           show ((1 / 2 : ℝ) / (2 * Est.M_T)) * ‖u - a‖ + ((1 / 2 : ℝ) / (8 * Est.M_T)) * ‖u - a‖ ≤
             ((1 / 2 : ℝ) / Est.M_T) * ‖u - a‖ by rw [hrew1, hrew2]; nlinarith only [hpos_q, hu_pos]]
       have hq_norm_bd : ‖euc4FstCLM q_out - p₀‖ ≤ C_ψ * ‖u - a‖ := by
-        have hvu_sq : (‖v‖ - 1) ^ 2 ≤ (1 / c_0 ^ 2) * ‖u - a‖ ^ 2 :=
-          (mul_le_mul hv_u.le hv_u.le (by linarith) (by positivity)).trans_eq (by field_simp [hc0_pos.ne'])
+        have hvu_sq : (‖v‖ - 1) ^ 2 ≤ (1 / c_0 ^ 2) * ‖u - a‖ ^ 2 := by
+          rw [sq]; exact (mul_le_mul hv_u.le hv_u.le (by linarith) (by positivity)).trans_eq
+            (by field_simp [hc0_pos.ne'])
         have hu_le1 : ‖u - a‖ ≤ 1 := hu_rh.trans ((min_le_left _ _).trans (min_le_right _ _) |>.trans (by norm_num))
         have hsq_le : ‖u - a‖ ^ 2 ≤ ‖u - a‖ := by nlinarith only [hu_pos, hu_le1]
-        dsimp only [C_ψ]; nlinarith only [hEst_q.2.2.1, hvu_sq, hsq_le, hMinv1, div_pos one_pos (sq_pos_of_pos hc0_pos)]
+        dsimp only [C_ψ, q_out]; nlinarith only [hEst_q.2.2.1, hvu_sq, hsq_le, hMinv1, div_pos one_pos (sq_pos_of_pos hc0_pos)]
       have hα_hi : α_out ≤ s31cMerTubeSeamAlpha + s31cMerTubeSeamAngle / 2 := by
-        have ha : |α_out - s31cMerTubeSeamAlpha| ≤ C_ψ * ‖u - a‖ :=
-          (show |(euc4FstCLM q_out - p₀) 0| ≤ ‖euc4FstCLM q_out - p₀‖ from
-            Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 0).trans hq_norm_bd
+        have ha : |α_out - s31cMerTubeSeamAlpha| ≤ C_ψ * ‖u - a‖ := by
+          have h0 := PiLp.norm_apply_le (euc4FstCLM q_out - p₀) (0 : Fin 2)
+          rw [Real.norm_eq_abs] at h0; simpa [α_out, p₀] using h0.trans hq_norm_bd
         have h2 : C_ψ * r_half ≤ s31cMerTubeSeamAngle / 4 :=
           (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
             hCψ_pos.le).trans_eq (by dsimp only [C_ψ]; field_simp [show M_inv ≠ 0 by linarith, show (1 + 1 / c_0 ^ 2 : ℝ) ≠ 0 by positivity]; ring)
         linarith [(abs_le.mp ha).2, mul_le_mul_of_nonneg_left hu_rh hCψ_pos.le, h2, hbd.1]
       have hψ_cone : ψ_out ^ 2 < 2 * Real.sin (s31cMerTubeSeamAngle / 2) * (α_out - s31cMerTubeSeamAlpha) := by
         have hb : |ψ_out| ≤ C_ψ * ‖u - a‖ := by
-          simpa [ψ_out, p₀] using (show |(euc4FstCLM q_out - p₀) 1| ≤ ‖euc4FstCLM q_out - p₀‖ from
-            Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 1).trans hq_norm_bd
+          have h1 := PiLp.norm_apply_le (euc4FstCLM q_out - p₀) (1 : Fin 2)
+          rw [Real.norm_eq_abs] at h1; simpa [ψ_out, p₀] using h1.trans hq_norm_bd
         have hψ_sq : ψ_out ^ 2 ≤ C_ψ ^ 2 * ‖u - a‖ ^ 2 := by nlinarith only [hb, sq_abs ψ_out, abs_nonneg ψ_out, hCψ_pos, hu_pos]
         have h2 : C_ψ ^ 2 * r_half ≤ Real.sin (s31cMerTubeSeamAngle / 2) * (1 / 2 : ℝ) / (4 * Est.M_T) :=
           (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
             (sq_nonneg C_ψ)).trans_eq (by field_simp [hCψ_pos.ne', show Est.M_T ≠ 0 by linarith])
-        have h3 : C_ψ ^ 2 * ‖u - a‖ ^ 2 ≤ (Real.sin (s31cMerTubeSeamAngle / 2) * (1 / 2 : ℝ) / (4 * Est.M_T)) * ‖u - a‖ := by
-          nlinarith only [h2, hu_rh, hu_pos, sq_nonneg C_ψ]
+        have h3 : C_ψ ^ 2 * ‖u - a‖ ^ 2 ≤ (Real.sin (s31cMerTubeSeamAngle / 2) * (1 / 2 : ℝ) / (4 * Est.M_T)) * ‖u - a‖ :=
+          calc C_ψ ^ 2 * ‖u - a‖ ^ 2 = (C_ψ ^ 2 * ‖u - a‖) * ‖u - a‖ := by ring
+            _ ≤ (Real.sin (s31cMerTubeSeamAngle / 2) * (1 / 2 : ℝ) / (4 * Est.M_T)) * ‖u - a‖ :=
+                mul_le_mul_of_nonneg_right (by nlinarith only [h2, hu_rh, sq_nonneg C_ψ]) hu_pos.le
         have h4 : (Real.sin (s31cMerTubeSeamAngle / 2) * (1 / 2 : ℝ) / Est.M_T) * ‖u - a‖ ≤
             2 * Real.sin (s31cMerTubeSeamAngle / 2) * (α_out - s31cMerTubeSeamAlpha) :=
           le_trans (le_of_eq (by field_simp [show Est.M_T ≠ 0 by linarith]))
@@ -690,7 +756,8 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         hU_ret ⟨(p_ret.1.1, p_ret.2.1), ⟨⟨mem_closedBall_zero_iff.mp p_ret.1.2, hp_ret⟩, p_ret.2.2⟩, rfl⟩
       have hz_eq := hU_inj hp_Unat hqb_Unat hEq
       have hv_eq : p_ret.2.1 = v := by simpa only [handleToEuc4, childBAnn_euc4Snd_mk] using congrArg euc4SndCLM hz_eq
-      linarith [mem_closedBall_zero_iff.mp p_ret.2.2]
+      have hpr1 : ‖v‖ ≤ 1 := by rw [← hv_eq]; exact mem_closedBall_zero_iff.mp p_ret.2.2
+      linarith
     · -- Avoids `(S1.t k).torusMap j '' modelPuncturedTorus4D`:
       have hF_eq : F_base (euc2ProdToEuc4 (u, v)) = G_tor q_out := by
         rw [← hT_map.2]; exact (hT0_compat _ (hWtr_sub0 hT_map.1)).2
@@ -758,18 +825,20 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         rw [← hz_eq]; simpa [handleToEuc4, childBAnn_euc4Fst_mk] using hp_ret j
       have hTay := Est.hTaylor q_u hqu_mem v hv_mem
       rw [max_eq_right (by linarith : (0 : ℝ) ≤ ‖v‖ - 1)] at hTay
+      have hdw_half : 2 * δ_w ≤ (r_end - 1) / (32 * Est.M_T) := by
+        linarith [hδw_le, show 2 * ((r_end - 1) / (64 * Est.M_T)) = (r_end - 1) / (32 * Est.M_T) by ring]
       by_cases hnear : s31cMerTubeSeamAlpha - α ≤ (r_end - 1) / (32 * Est.M_T)
       · -- Case A: near `p₀`, so `‖(Ttr q).2‖ > 1`, contradicting `hH1`:
         have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ (r_end - 1) / (32 * Est.M_T) :=
-          abs_le.mpr ⟨by linarith, by linarith [show δ_w ≤ (r_end - 1) / (32 * Est.M_T) by linarith]⟩
+          abs_le.mpr ⟨by linarith, by linarith⟩
         have hq_bd : ‖q_u - p₀‖ ≤ (r_end - 1) / (16 * Est.M_T) := by
-          have : 2 * δ_w ≤ (r_end - 1) / (32 * Est.M_T) := by linarith
           have : (r_end - 1) / (32 * Est.M_T) + (r_end - 1) / (32 * Est.M_T) = (r_end - 1) / (16 * Est.M_T) := by ring
           linarith
         have hv_sq : (‖v‖ - 1) ^ 2 ≤ (r_end - 1) / (32 * Est.M_T) := by
           have h1 : ‖v‖ - 1 ≤ r_end - 1 := by linarith
           have h2 : r_end - 1 ≤ 1 / (32 * Est.M_T) := by linarith
-          nlinarith only [hv_lo, h1, h2, hrend1]
+          have h3 : (r_end - 1) * (1 / (32 * Est.M_T)) = (r_end - 1) / (32 * Est.M_T) := by ring
+          nlinarith only [hv_lo, h1, h2, h3, hrend1]
         have h2M : 2 * Est.M_T * (‖q_u - p₀‖ + (‖v‖ - 1) ^ 2) ≤ (3 / 16 : ℝ) * (r_end - 1) := by
           have hsum : ‖q_u - p₀‖ + (‖v‖ - 1) ^ 2 ≤ (3 / (32 * Est.M_T)) * (r_end - 1) := by
             have : (r_end - 1) / (16 * Est.M_T) + (r_end - 1) / (32 * Est.M_T) = (3 / (32 * Est.M_T)) * (r_end - 1) := by ring
@@ -785,11 +854,11 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         let h := s31cMerTubeSeamAlpha - α
         have hh0 : 0 < h := lt_trans (by positivity) hnear
         have hh_le : h ≤ δ_z4 := by dsimp only [h]; linarith
-        have hψ_lt : |ψ| ≤ h := by
-          have : 2 * δ_w ≤ (r_end - 1) / (32 * Est.M_T) := by linarith
-          linarith
+        have hψ_lt : |ψ| ≤ h := by linarith
         have hqu_2h : ‖q_u - p₀‖ ≤ 2 * h := by
-          have : |α - s31cMerTubeSeamAlpha| = h := by rw [abs_of_neg (by dsimp only [h]; linarith)]; dsimp only [h]; ring
+          have : |α - s31cMerTubeSeamAlpha| = h := by
+            change |α - s31cMerTubeSeamAlpha| = s31cMerTubeSeamAlpha - α
+            rw [abs_of_neg (by dsimp only [h] at hh0; linarith)]; ring
           linarith
         have hv_32 : ‖v‖ - 1 ≤ 32 * Est.M_T * h := by
           have h1 : r_end - 1 < 32 * Est.M_T * h := (div_lt_iff₀ (by positivity : 0 < 32 * Est.M_T)).mp hnear |>.trans_eq (by ring)
@@ -798,85 +867,14 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
         have hvp_mem : v_p ∈ ClosedD2 := by
           rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by linarith)),
             inv_mul_cancel₀ (by linarith)]
-        have hdv_p : ‖v - v_p‖ = ‖v‖ - 1 := by
-          have heq : v - ‖v‖⁻¹ • v = (1 - ‖v‖⁻¹) • v := by rw [sub_smul, one_smul]
-          rw [heq, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr (inv_le_one_of_one_le₀ (by linarith))),
-            sub_mul, one_mul, inv_mul_cancel₀ (by linarith)]
         have hbox_sub_Wtr : childBAnnProdBox p₀ Est.δ₀ (1 + Est.ε₀) ⊆ W_tr := by
           rintro _ ⟨⟨x1, x2⟩, ⟨hx1, hx2⟩, rfl⟩
           exact Est.hBox ⟨(x1, x2), ⟨Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hx1,
             Metric.closedBall_subset_closedBall (by linarith [Est.hε]) hx2⟩, rfl⟩
-        have hErr_u : ‖(euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))) - a) -
-            euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))‖ ≤
-            Est.M_T * ‖q_u - p₀‖ ^ 2 := by
-          let g : Euc 2 → Euc 2 := fun x =>
-            euc4FstCLM (Ttr (euc2ProdToEuc4 (x, v_p))) -
-              euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (x - p₀)))
-          have hbox_x : ∀ x ∈ segment ℝ p₀ q_u, euc2ProdToEuc4 (x, v_p) ∈ childBAnnProdBox p₀ Est.δ₀ (1 + Est.ε₀) := fun x hx =>
-            ⟨(x, v_p), ⟨(convex_closedBall p₀ Est.δ₀).segment_subset (mem_closedBall_self Est.hδ.le) hqu_mem hx,
-              Metric.closedBall_subset_closedBall (by linarith [Est.hε]) hvp_mem⟩, rfl⟩
-          have hfd_lip : ∀ p1 ∈ childBAnnProdBox p₀ Est.δ₀ (1 + Est.ε₀),
-              ∀ p2 ∈ childBAnnProdBox p₀ Est.δ₀ (1 + Est.ε₀),
-                ‖fderiv ℝ Ttr p1 - fderiv ℝ Ttr p2‖ ≤ Est.M_T * ‖p1 - p2‖ := fun p1 hp1 p2 hp2 =>
-            (childBAnnProdBox_convex p₀ Est.δ₀ (1 + Est.ε₀)).norm_image_sub_le_of_norm_fderiv_le
-              (fun x hx => ((hT_cd.fderiv_of_isOpen hWtr_open (m := ∞) (by simp)).contDiffAt
-                (hWtr_open.mem_nhds (hbox_sub_Wtr hx))).differentiableAt (by simp))
-              (fun x hx => (Est.hBlock x hx).2.2.2) hp2 hp1
-          have hg_d : ∀ x ∈ segment ℝ p₀ q_u, HasFDerivAt g
-              (euc4FstCLM.comp ((fderiv ℝ Ttr (euc2ProdToEuc4 (x, v_p)) -
-                fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p))).comp childBAnnInl4)) x := fun x hx => by
-            have hTd := ((hT_cd.contDiffAt (hWtr_open.mem_nhds (hbox_sub_Wtr (hbox_x x hx)))).differentiableAt (by simp)).hasFDerivAt
-            have h1 := euc4FstCLM.hasFDerivAt.comp x (hTd.comp x (by simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v_p x))
-            have h2 := (euc4FstCLM.comp ((fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p))).comp childBAnnInl4)).hasFDerivAt.comp
-              x ((hasFDerivAt_id x).sub_const p₀)
-            exact (h1.sub h2).congr_fderiv (by ext w; simp [sub_apply])
-          have hm := (convex_segment p₀ q_u).norm_image_sub_le_of_norm_fderiv_le
-            (fun x hx => (hg_d x hx).differentiableAt)
-            (fun x hx => by
-              rw [(hg_d x hx).fderiv]
-              refine (childBAnn_opNorm_fst_inl _).trans ((hfd_lip _ (hbox_x x hx) _ (hbox_x p₀ (left_mem_segment ℝ p₀ q_u))).trans ?_)
-              have hd_x : ‖euc2ProdToEuc4 (x, v_p) - euc2ProdToEuc4 (p₀, v_p)‖ = ‖x - p₀‖ := by
-                have := childBAnn_euc4_dist_inl p₀ (x - p₀) v_p; rwa [add_sub_cancel] at this
-              have hx_le : ‖x - p₀‖ ≤ ‖q_u - p₀‖ := by
-                rcases hx with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
-                have : s1 • p₀ + s2 • q_u - p₀ = s2 • (q_u - p₀) := by have : s1 = 1 - s2 := by linarith; subst this; module
-                rw [this, norm_smul, Real.norm_of_nonneg hs2]; exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
-              rw [hd_x]; exact mul_le_mul_of_nonneg_left hx_le (by linarith))
-            (left_mem_segment ℝ p₀ q_u) (right_mem_segment ℝ p₀ q_u)
-          have hg0 : g p₀ = a := by
-            dsimp only [g]; rw [sub_self, map_zero, map_zero, map_zero, sub_zero,
-              hT0_seam v_p (mem_closedBall_zero_iff.mp hvp_mem), childBAnn_euc4Fst_mk]
-          dsimp only [g] at hm; rw [hg0] at hm
-          have hrew : (euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))) -
-              euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))) - a =
-              (euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))) - a) -
-              euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀))) := by abel
-          rw [hrew] at hm; nlinarith only [hm]
-        have hErr_v : ‖euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v))) - euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p)))‖ ≤
-            Est.M_T * (‖q_u - p₀‖ + (‖v‖ - 1)) * (‖v‖ - 1) := by
-          have hseg_w : ∀ w ∈ segment ℝ v_p v, ‖w‖ ≤ 1 + Est.ε₀ ∧ max 0 (‖w‖ - 1) ≤ ‖v‖ - 1 := fun w hw => by
-            rcases hw with ⟨s1, s2, hs1, hs2, hs12, rfl⟩
-            have h1 : ‖s1 • v_p + s2 • v‖ ≤ ‖v‖ := by
-              calc ‖s1 • v_p + s2 • v‖ ≤ s1 * ‖v_p‖ + s2 * ‖v‖ := by
-                    refine (norm_add_le _ _).trans ?_; rw [norm_smul, norm_smul, Real.norm_of_nonneg hs1, Real.norm_of_nonneg hs2]
-                _ ≤ s1 * ‖v‖ + s2 * ‖v‖ := add_le_add (mul_le_mul_of_nonneg_left (by linarith [mem_closedBall_zero_iff.mp hvp_mem]) hs1) le_rfl
-                _ = ‖v‖ := by rw [← add_mul, hs12, one_mul]
-            exact ⟨h1.trans (mem_closedBall_zero_iff.mp hv_mem), max_le (by linarith) (by linarith)⟩
-          have hg_d : ∀ w ∈ segment ℝ v_p v, HasFDerivAt (fun x => euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, x))))
-              (euc4FstCLM.comp ((fderiv ℝ Ttr (euc2ProdToEuc4 (q_u, w))).comp childBAnnInr4)) w := fun w hw => by
-            have hmem : euc2ProdToEuc4 (q_u, w) ∈ W_tr :=
-              Est.hBox ⟨(q_u, w), ⟨Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hqu_mem,
-                mem_closedBall_zero_iff.mpr (by linarith [(hseg_w w hw).1, Est.hε])⟩, rfl⟩
-            exact euc4FstCLM.hasFDerivAt.comp w
-              ((((hT_cd.contDiffAt (hWtr_open.mem_nhds hmem)).differentiableAt (by simp)).hasFDerivAt).comp w (childBAnn_hasFDerivAt_prod_inr q_u w))
-          have hm := (convex_segment v_p v).norm_image_sub_le_of_norm_fderiv_le
-            (fun w hw => (hg_d w hw).differentiableAt)
-            (fun w hw => by
-              rw [(hg_d w hw).fderiv]
-              exact ((Est.hTaylor q_u hqu_mem w (mem_closedBall_zero_iff.mpr (hseg_w w hw).1)).1).trans
-                (mul_le_mul_of_nonneg_left (add_le_add le_rfl (hseg_w w hw).2) (by linarith)))
-            (left_mem_segment ℝ v_p v) (right_mem_segment ℝ v_p v)
-          rwa [hdv_p] at hm
+        have hErr_raw := swSeamAlt_fst_quadratic_taylor hWtr_open hT_cd
+          (fun w hw => hT0_seam w (mem_closedBall_zero_iff.mp hw)) Est.hδ Est.hε hMT1
+          hbox_sub_Wtr (fun x hx => (Est.hBlock x hx).2.2.2)
+          (fun x hx w hw => (Est.hTaylor x hx w hw).1) hqu_mem hv_mem (by linarith)
         have hdecomp : q_u - p₀ = (-h) • e0 + ψ • e1 := by
           ext i; fin_cases i <;> simp [q_u, p₀, e0, e1, h]
         have hLin_inn : inner ℝ (euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))) z.1 ≤
@@ -889,15 +887,6 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
           nlinarith [hκ_ge v_p hvp_mem, hh0]
         set Δ := euc4FstCLM (Ttr q) - a
         have hErr_inn : inner ℝ Δ z.1 ≤ -(κ_sec / 2) * h := by
-          have htri := norm_add_le (euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v))) - euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))))
-            ((euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))) - a) -
-              euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀))))
-          have hrew : (euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v))) - euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p)))) +
-              ((euc4FstCLM (Ttr (euc2ProdToEuc4 (q_u, v_p))) - a) -
-                euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))) =
-              Δ - euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀))) := by
-            dsimp only [Δ, q]; abel
-          rw [hrew] at htri
           have hbd1 : Est.M_T * ‖q_u - p₀‖ ^ 2 ≤ 4 * Est.M_T * h ^ 2 := by
             have : ‖q_u - p₀‖ ^ 2 ≤ (2 * h) ^ 2 := by nlinarith [hqu_2h, norm_nonneg (q_u - p₀), hh0]
             nlinarith
@@ -906,9 +895,9 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
             have h2 : (‖q_u - p₀‖ + (‖v‖ - 1)) * (‖v‖ - 1) ≤ (34 * Est.M_T * h) * (32 * Est.M_T * h) :=
               mul_le_mul h1 hv_32 (by linarith) (by positivity)
             nlinarith
-          have hMT_le : Est.M_T ≤ Est.M_T ^ 3 := by nlinarith
+          have hMT_le : Est.M_T ≤ Est.M_T ^ 3 := by nlinarith [hMT1, sq_nonneg (Est.M_T - 1)]
           have htot : ‖Δ - euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))‖ ≤
-              1100 * Est.M_T ^ 3 * h ^ 2 := by nlinarith
+              1100 * Est.M_T ^ 3 * h ^ 2 := by nlinarith [hErr_raw, hbd1, hbd2, hMT_le, sq_nonneg h]
           have hcs := abs_real_inner_le_norm (Δ - euc4FstCLM (fderiv ℝ Ttr (euc2ProdToEuc4 (p₀, v_p)) (childBAnnInl4 (q_u - p₀)))) z.1
           rw [norm_eq_one_of_boundaryS1 z, mul_one, inner_sub_left] at hcs
           have hh_κ : 1100 * Est.M_T ^ 3 * h ≤ κ_sec / 2 := by
@@ -919,9 +908,11 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
               _ = κ_sec / 2 := by field_simp [show Est.M_T ≠ 0 by linarith]; ring
           nlinarith [(abs_le.mp hcs).2, hLin_inn, htot, hh_κ, hh0]
         have hΔ_bd : ‖Δ‖ ≤ 68 * Est.M_T ^ 2 * h := by
-          have hv_le1 : ‖v‖ - 1 ≤ 1 := by linarith
+          have hv_le1 : ‖v‖ - 1 ≤ 1 := by
+            have hinv : (1 : ℝ) / (32 * Est.M_T) ≤ 1 := (div_le_one (by positivity)).mpr (by linarith)
+            linarith [hez4_32]
           have hv_sq : (‖v‖ - 1) ^ 2 ≤ 32 * Est.M_T * h := by nlinarith [hv_lo, hv_le1, hv_32]
-          have hMT_sq : Est.M_T ≤ Est.M_T ^ 2 := by nlinarith
+          have hMT_sq : Est.M_T ≤ Est.M_T ^ 2 := by nlinarith [hMT1]
           nlinarith [hTay.2.2.1, hqu_2h, hv_sq, hMT_sq, hh0]
         have hsq : ‖euc4FstCLM (Ttr q) - (S1.C k).u j‖ ^ 2 =
             ((S1.δ k).1 j) ^ 2 + 2 * (S1.δ k).1 j * inner ℝ Δ z.1 + ‖Δ‖ ^ 2 := by
@@ -940,14 +931,15 @@ theorem swSeamAlt_seamTransition_inv_and_hull_clear
               calc 10000 * Est.M_T ^ 4 * h ≤ 10000 * Est.M_T ^ 4 * ((S1.δ k).1 j * κ_sec / (10000 * Est.M_T ^ 4)) :=
                     mul_le_mul_of_nonneg_left (hh_le.trans hle) (by positivity)
                 _ = (S1.δ k).1 j * κ_sec := by field_simp [show Est.M_T ≠ 0 by linarith]
-            nlinarith [show 0 < Est.M_T ^ 4 * h by positivity]
-          nlinarith
-        nlinarith [hsq, hErr_inn, hΔ_sq, hH2, hδj0, norm_nonneg (euc4FstCLM (Ttr q) - (S1.C k).u j)]
+            have hpos_m : 0 < Est.M_T ^ 4 * h := by positivity
+            nlinarith only [h3, hpos_m]
+          nlinarith only [h1, h2, hh0]
+        nlinarith only [hsq, hErr_inn, hΔ_sq, hH2, hδj0, norm_nonneg (euc4FstCLM (Ttr q) - (S1.C k).u j)]
     · -- Avoids `(S1.t k).torusMap j '' modelPuncturedTorus4D`:
       rintro ⟨y, hy_mod, hEq⟩
       have hchart := hVinj_inj hq_Wtr.1.1.1.2 (hMod_Vinj hy_mod) hEq.symm
       exact swSeamAlt_merTube_not_mem_modelPuncturedTorus_of_norm_gt_one false α ψ
-        (by linarith) (by linarith [hq_Wtr.2, show euc4SndCLM q = v from childBAnn_euc4Snd_mk q_u v])
+        (by linarith) (by have hv2 : ‖euc4SndCLM q‖ < 2 := hq_Wtr.2; rwa [childBAnn_euc4Snd_mk] at hv2)
         (hchart ▸ hy_mod)
 
 end SeamTransitionAndInv

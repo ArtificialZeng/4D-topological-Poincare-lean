@@ -29,8 +29,8 @@ open scoped Manifold ContDiff Classical
 def cdx25B2_corner1_Lend (sgn_u : ℝ) : Euc 2 →L[ℝ] Euc 2 :=
   LinearMap.toContinuousLinearMap
     { toFun := fun w => WithLp.toLp 2 ![-sgn_u * w 1, w 0]
-      map_add' := fun u v => by ext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun r v => by ext i; fin_cases i <;> simp <;> ring }
+      map_add' := fun u v => by ext i; fin_cases i <;> (simp; try ring)
+      map_smul' := fun r v => by ext i; fin_cases i <;> (simp; try ring) }
 
 lemma cdx25B2_corner1_Lend_apply (sgn_u : ℝ) (w : Euc 2) :
     cdx25B2_corner1_Lend sgn_u w = WithLp.toLp 2 ![-sgn_u * w 1, w 0] := rfl
@@ -528,7 +528,7 @@ theorem cdx25B2_seamBridge_euc4_cone
         have hArg := hT_inj hMem1 hMem2 hT_eq
         have hv_eq : v_z = v' := by
           have := congrArg (fun x => (euc4ToEuc2Prod x).2) hArg
-          simpa [euc4ToEuc2Prod_euc2ProdToEuc4] using this
+          rw [euc4ToEuc2Prod_euc2ProdToEuc4, euc4ToEuc2Prod_euc2ProdToEuc4] at this; exact this
         rw [hv_eq] at hvz_norm; linarith
       · push Not at hcase
         have htri := norm_add_le (euc4SndCLM (Φ_BC.F z₂)) (v_z - euc4SndCLM (Φ_BC.F z₂))

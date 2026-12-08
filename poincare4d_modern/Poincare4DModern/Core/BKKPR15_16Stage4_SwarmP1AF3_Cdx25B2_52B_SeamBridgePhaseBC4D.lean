@@ -10,7 +10,7 @@ to exact `T(q_ex + δ_tor • L_end w, r_end • u)` at `‖u‖ = 3/2`, with:
   (separating `B.F '' cdx25B_openAnnulus` from Corner 1 / Far Leg!). -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 6000000
 set_option maxRecDepth 4096
 
 noncomputable section
@@ -121,10 +121,10 @@ theorem cdx25B2_seamBridge_phaseBC
   have hBox_U0 : childBAnnProdBox 0 δ_tor r_mid ⊆ U_0 := by
     rintro _ ⟨⟨ξ, v⟩, ⟨hξ, hv⟩, rfl⟩
     refine ⟨?_, ?_⟩
-    · change ‖euc4FstCLM (euc2ProdToEuc4 (ξ, v))‖ < Est.δ₀
-      rw [childBAnn_euc4Fst_mk]; linarith [mem_closedBall_zero_iff.mp hξ, Est.hδ]
-    · change ‖euc4SndCLM (euc2ProdToEuc4 (ξ, v))‖ < 1 + 2 * Est.ε₀
-      rw [childBAnn_euc4Snd_mk]; linarith [mem_closedBall_zero_iff.mp hv, Est.hε]
+    · simp only [Set.mem_preimage, Metric.mem_ball, dist_zero_right, childBAnn_euc4Fst_mk]
+      linarith [mem_closedBall_zero_iff.mp hξ, Est.hδ]
+    · simp only [Set.mem_preimage, Metric.mem_ball, dist_zero_right, childBAnn_euc4Snd_mk]
+      linarith [mem_closedBall_zero_iff.mp hv, Est.hε]
   have hU0_qex_W : ∀ z ∈ U_0, euc2ProdToEuc4 (q_ex, euc4SndCLM z) ∈ W := fun z hz =>
     Est.hBox ⟨(q_ex, euc4SndCLM z), ⟨Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hqex_mem,
       Metric.ball_subset_closedBall hz.2⟩, rfl⟩
@@ -173,8 +173,9 @@ theorem cdx25B2_seamBridge_phaseBC
     have hTd := ((hT_cd.contDiffAt (hW.mem_nhds (hBoxSubW (hMemBox hξ hv)))).differentiableAt (by simp)).hasFDerivAt
     have h1 := euc4FstCLM.hasFDerivAt.comp ξ (hTd.comp ξ (childBAnn_hasFDerivAt_prod_inl q_ex v ξ))
     have hd : HasFDerivAt (fun x => R₁ x v)
-        (euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (q_ex + ξ, v))).comp childBAnnInl4) - A_T v) ξ := by
-      simpa only [R₁, Function.comp_def, sub_zero] using (h1.sub_const (T₁ v)).sub (A_T v).hasFDerivAt
+        (euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (q_ex + ξ, v))).comp childBAnnInl4) - A_T v) ξ :=
+      ((h1.sub_const (T₁ v)).sub (A_T v).hasFDerivAt).congr_of_eventuallyEq
+        (Eventually.of_forall fun _ => rfl)
     refine ⟨_, hd, ?_⟩
     calc ‖euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (q_ex + ξ, v))).comp childBAnnInl4) - A_T v‖
         ≤ ‖fderiv ℝ T (euc2ProdToEuc4 (q_ex + ξ, v)) - fderiv ℝ T (euc2ProdToEuc4 (q_ex, v))‖ :=
@@ -331,8 +332,8 @@ theorem cdx25B2_seamBridge_phaseBC
     hR2_dξ hR2_lip_ξ hF1_dv_bd hχR2_dv_bd
   -- Step 5: Compose `Ψ_BC` with radial reversal `P(z) = (δ_tor • L_end w, v_rev u)`:
   obtain ⟨U_2, hU2_open, hU2_sub, _, hv_cd, hv_bij, hv_inj, hv_norm⟩ :=
-    cdx25B2_radialReverse2D_props (r_lo := r_end) (r_hi := r_mid) (by linarith) (by linarith)
-  let v_rev : Euc 2 → Euc 2 := fun u => (r_mid - 2 * (r_mid - r_end) * (‖u‖ - 1)) • (‖u‖⁻¹ • u)
+    cdx25B2_radialReverse2D_props (r_mid := r_end) (R_out := r_mid) (by linarith) (by linarith)
+  let v_rev : Euc 2 → Euc 2 := fun u => ((r_mid - 2 * (r_mid - r_end) * (‖u‖ - 1)) / ‖u‖) • u
   let P : Euc4 → Euc4 := fun z => euc2ProdToEuc4 (δ_tor • L_end (euc4SndCLM z), v_rev (euc4FstCLM z))
   let U_P : Set Euc4 := euc4FstCLM ⁻¹' U_2
   have hUP_open : IsOpen U_P := hU2_open.preimage euc4FstCLM.continuous
@@ -448,18 +449,21 @@ theorem cdx25B2_seamBridge_phaseBC
   · intro z hz
     let u := (euc4ToEuc2Prod z).1; let w := (euc4ToEuc2Prod z).2
     let r_z := r_mid - 2 * (r_mid - r_end) * (‖u‖ - 1)
-    let v_z := v_rev u
+    let v_z := r_z • (‖u‖⁻¹ • u)
+    have hvz_eq : v_rev u = v_z := by dsimp [v_rev, v_z, r_z]; rw [div_eq_mul_inv, mul_smul]
     let ξ_z := δ_tor • L_end w
     have hξm : ξ_z ∈ Metric.closedBall (0 : Euc 2) δ_tor := mem_closedBall_zero_iff.mpr (by
       dsimp [ξ_z]; rw [norm_smul, Real.norm_of_nonneg hδtor0.le, hLend_norm]
       exact mul_le_of_le_one_right hδtor0.le hz.2.2)
-    have hvn : ‖v_z‖ = r_z := hv_norm u (hU2_sub ⟨hz.1, hz.2.1⟩)
+    have hvn : ‖v_z‖ = r_z := by rw [← hvz_eq]; exact hv_norm u (hU2_sub ⟨hz.1, hz.2.1⟩)
     have hvm : v_z ∈ Metric.closedBall (0 : Euc 2) r_mid := mem_closedBall_zero_iff.mpr (by
       rw [hvn]; dsimp [r_z]; nlinarith [hz.1])
     have hf1 : euc4FstCLM ((Ψ_BC ∘ P) z) = T₁ v_z + A_T v_z ξ_z + χ_C v_z • R₁ ξ_z v_z := by
-      simp only [Function.comp_apply, Ψ_BC, P, childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk]; rfl
+      simp only [Function.comp_apply, Ψ_BC, P, childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk]
+      change T₁ (v_rev u) + A_T (v_rev u) ξ_z + χ_C (v_rev u) • R₁ ξ_z (v_rev u) = _; rw [hvz_eq]
     have hf2 : euc4SndCLM ((Ψ_BC ∘ P) z) = ψ v_z + χ_C v_z • R₂ ξ_z v_z := by
-      simp only [Function.comp_apply, Ψ_BC, P, childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk]; rfl
+      simp only [Function.comp_apply, Ψ_BC, P, childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk]
+      change ψ (v_rev u) + χ_C (v_rev u) • R₂ ξ_z (v_rev u) = _; rw [hvz_eq]
     have hDist2 : ‖euc4SndCLM ((Ψ_BC ∘ P) z) - v_z‖ ≤
         2 * Est.M_T * (‖q_ex - p₀‖ + (r_mid - 1) ^ 2) + Est.M_T * δ_tor := by
       rw [hf2, show ψ v_z + χ_C v_z • R₂ ξ_z v_z - v_z = (ψ v_z - v_z) + χ_C v_z • R₂ ξ_z v_z by abel]
@@ -496,8 +500,9 @@ theorem cdx25B2_seamBridge_phaseBC
       have hψ1 : ψ v_z = T₂ v_z := hψ_lo_eq v_z (by rw [hvn]; linarith)
       change Ψ_BC (P z) = T (euc2ProdToEuc4 (q_ex + ξ_z, v_z))
       simp only [Ψ_BC, P, childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk]
-      change euc2ProdToEuc4 (T₁ v_z + A_T v_z ξ_z + χ_C v_z • R₁ ξ_z v_z, ψ v_z + χ_C v_z • R₂ ξ_z v_z) = _
-      rw [hχ1, hψ1, one_smul, one_smul]
+      change euc2ProdToEuc4 (T₁ (v_rev u) + A_T (v_rev u) ξ_z + χ_C (v_rev u) • R₁ ξ_z (v_rev u),
+        ψ (v_rev u) + χ_C (v_rev u) • R₂ ξ_z (v_rev u)) = _
+      rw [hvz_eq, hχ1, hψ1, one_smul, one_smul]
       have ha1 : T₁ v_z + A_T v_z ξ_z + R₁ ξ_z v_z = euc4FstCLM (T (euc2ProdToEuc4 (q_ex + ξ_z, v_z))) := by
         dsimp [R₁]; abel
       have ha2 : T₂ v_z + R₂ ξ_z v_z = euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ_z, v_z))) := by

@@ -208,12 +208,12 @@ theorem swMidJ_coreEntry_and_midJ_of_torusConnector
     have h2 : κ_sec * ell * e_seam ≤ src := by
       have := (le_div_iff₀ (by positivity : (0 : ℝ) < κ_sec * ell)).mp h1; linarith
     linarith [hsrc0]
-  -- 5. Invoke torus connector `hTor` with `δ_w_max` small enough for `Box4`:
-  let δ_w_max : ℝ := min (e_seam / (32 * M_T)) (min (δ_0 / 2) (e_box4 / 2))
-  have hδwmax0 : 0 < δ_w_max := lt_min (by positivity) (lt_min (half_pos hδ0) (half_pos he4_pos))
+  -- 5. Invoke torus connector `hTor` with `δ_w_max` small enough for `Box4` (with `ψ_lim = 2 * δ_w`):
+  let δ_w_max : ℝ := min (e_seam / (64 * M_T)) (min (δ_0 / 4) (e_box4 / 4))
+  have hδwmax0 : 0 < δ_w_max := lt_min (by positivity) (lt_min (by positivity) (by positivity))
   obtain ⟨α_exit, r_end, δ_w, T_tor, hα_lo, hα_hi, hrend_lo, hrend_hi, hδw0, hδw_max, _, hδw_e, hδw_Lp,
       hT_in, hT_out, hT_ann, hT_open⟩ :=
-    hTor (J.D.W.old.hp_params p) sgn hμ0 (J.D.W.old.hεmin_le p) hτm_b.1 hτm_b.2
+    hTor (J.D.W.old.hp_params p) sgn hμ0 (by linarith [J.D.W.old.hεmin_le p, (J.D.W.old.hp_params p).hεt0_pos]) hτm_b.1 hτm_b.2
       (J.hSlab.hτ_lower p).le (J.hSlab.hτ_tight p) (J.hSlab.hφ_tight p)
       hd0 hd16 hσ0 hσ1 hδdesc0 le_rfl hAng hPhi hCos he0 h4e_μ hLp0 hLp_ang hLp_e hδwmax0
   -- 6. Build Euclidean seam bridge `C_seam` at `(q_ex, r_end)` and thin `T_tor` to `δ_tor ≤ δ_bridge`:
@@ -295,14 +295,23 @@ theorem swMidJ_coreEntry_and_midJ_of_torusConnector
       hC_in hC_out hC_ann hC_open
   -- 9. Verify `Box4 ⊆ K_env` and `Box4` clears `S1.B.swarmRetainedBase S1.ρ t.1`:
   let Box4 : Set Euc4 :=
-    cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) δ_w (1 + e_seam / 2) r_end
+    cdx25B2_torusBox4D 2 (s31cMerTubeSeamAlpha + (5 / 4 : ℝ) * L_push + δ_w) (2 * δ_w) (1 + e_seam / 2) r_end
   have hPush_e4 : (5 / 4 : ℝ) * L_push + δ_w ≤ e_box4 / 2 := by
     have h1 : (5 / 4 : ℝ) * L_push + δ_w ≤ (11 / 8 : ℝ) * L_push := by linarith [hδw_Lp]
     dsimp only [L_push] at h1; nlinarith only [h1, hell4, h2e_e4, he0]
+  have h2δw_e4 : 2 * δ_w ≤ e_box4 / 2 := by
+    have h1 : δ_w ≤ e_box4 / 4 := hδw_max.trans ((min_le_right _ _).trans (min_le_right _ _)); linarith
+  have h2δw_eMT : 2 * δ_w ≤ e_seam / (32 * M_T) := by
+    have h1 : δ_w ≤ e_seam / (64 * M_T) := hδw_max.trans (min_le_left _ _)
+    have hMT_pos : 0 < M_T := by linarith
+    have h2 : 2 * (e_seam / (64 * M_T)) = e_seam / (32 * M_T) := by field_simp [hMT_pos.ne']; ring
+    linarith
+  have h2δw_δ0 : 2 * δ_w ≤ δ_0 / 2 := by
+    have h1 : δ_w ≤ δ_0 / 4 := hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _)); linarith
   have hBox4_sub_Kenv : Box4 ⊆ K_env := fun z hz => by
     obtain ⟨α, ψ, v, h1, h2, h3, h4, h5, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp hz
     exact cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, h1, by linarith [h2, hPush_e4],
-      by linarith [h3, hδw_max.trans ((min_le_right _ _).trans (min_le_right _ _))],
+      by linarith [h3, h2δw_e4],
       by linarith, by linarith [h5, hrend_hi, h2e_e4], rfl⟩
   have hBox4_ret : Disjoint ((S1.t t.1).torusMap t.2.1 '' Box4) (S1.B.swarmRetainedBase S1.ρ t.1) := by
     rw [Set.disjoint_left]
@@ -312,19 +321,18 @@ theorem swMidJ_coreEntry_and_midJ_of_torusConnector
         s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)) := by rw [s31cMerTubeChart4D_apply]; rfl
     rw [hchart] at hRet
     by_cases hfar : α ≤ s31cMerTubeSeamAlpha - δ_in
-    · exact (hFar4_box α ψ v h1 hfar (by linarith [h3, hδw_max.trans ((min_le_right _ _).trans (min_le_right _ _))])
+    · exact (hFar4_box α ψ v h1 hfar (by linarith [h3, h2δw_e4])
         (by linarith) (by linarith [h5, hrend_hi, h2e_e4])).2 hRet
     · push Not at hfar
-      have hPush_e : (5 / 4 : ℝ) * L_push + δ_w ≤ e_seam / (16 * M_T) := by
+      have hPush_e : (5 / 4 : ℝ) * L_push + (2 * δ_w) ≤ e_seam / (16 * M_T) := by
         have h1' : (5 / 4 : ℝ) * L_push ≤ (5 / 4 : ℝ) * (1 / (128 * M_T)) * e_seam := by
           dsimp only [L_push]; nlinarith only [hell_MT, he0]
-        have h2' : δ_w ≤ e_seam / (32 * M_T) := hδw_max.trans (min_le_left _ _)
         have h3' : (5 / 4 : ℝ) * (1 / (128 * M_T)) * e_seam + e_seam / (32 * M_T) ≤ e_seam / (16 * M_T) := by
           have : 0 < M_T := by linarith
           field_simp [this.ne']; nlinarith only [he0]
         linarith
-      have hPush_δ0 : (5 / 4 : ℝ) * L_push + δ_w ≤ δ_0 / 2 := by
-        have h1' : (5 / 4 : ℝ) * L_push + δ_w ≤ (11 / 8 : ℝ) * L_push := by linarith [hδw_Lp]
+      have hPush_δ0 : (5 / 4 : ℝ) * L_push + (2 * δ_w) ≤ δ_0 / 2 := by
+        have h1' : (5 / 4 : ℝ) * L_push + (2 * δ_w) ≤ (3 / 2 : ℝ) * L_push := by linarith [hδw_Lp]
         have h2' : e_seam ≤ δ_0 / 4 := he_b2.trans (min_le_left _ _)
         dsimp only [L_push] at h1'; nlinarith only [h1', hell4, h2', he0]
       have hRet_Unat : cdx25B_nativeRetProduct (S1 := S1) t.1 1 ⊆ U_nat :=
@@ -333,9 +341,8 @@ theorem swMidJ_coreEntry_and_midJ_of_torusConnector
       exact swMidJ_box4_clear_retainedBase_near_seam t hRet_Unat hUnat_inj hWtr_open hΦ_cd hΦ_compat hΦ_seam
         hδ0 hε0 hMT1 hκ0 hBox_Wtr (fun q hq => (hBox_est q hq).2.2.2)
         (fun q₁ hq₁ v₁ hv₁ => let d := hDeriv_est q₁ hq₁ v₁ hv₁; ⟨d.1, d.2.2.1, d.2.2.2⟩)
-        hκ_bd hδin0 hδin_δ0 hδin_κ hδin_inw he0 hLp0 hδw0 h2e_ε0 hPush_e hPush_δ0
-        (hδw_max.trans (min_le_left _ _)) (hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _)))
-        he_MT128 he_κsq he_κ1 hfar.le h2 h3 h4 (h5.trans hrend_hi) hRet
+        hκ_bd hδin0 hδin_δ0 hδin_κ hδin_inw he0 hLp0 (by linarith : 0 < 2 * δ_w) h2e_ε0 hPush_e hPush_δ0
+        h2δw_eMT h2δw_δ0 he_MT128 he_κsq he_κ1 hfar.le (by linarith [h2, hδw0]) h3 h4 (h5.trans hrend_hi) hRet
   -- 10. Lift `T_tor` → `T_tor_M`:
   obtain ⟨T_tor_M, hTM_in, hTM_out, hTM_res, hTM_Room, hSep_AT_raw, hTM_car, hTM_exact, hTM_sph, hSep_TE⟩ :=
     swMidJ_lift_torusConnector_and_sep J x j Sph A E' hSph_extra hA_extra T_tor
@@ -399,7 +406,7 @@ theorem swMidJ_v15_slot3_joint_of_torusConnector
     V0D04JointCaseAR2BV3AndChildB := by
   intro η_fill M _ _ _ _ r K ι P Qv hLift hFull outCaps probe ε _ _ S1 hClear sep G Sel hCaseA
   obtain ⟨J⟩ := swMidJ_exists_joint_reserved_wideBody Qv hLift hFull outCaps probe S1 hClear sep G Sel hCaseA
-  refine ⟨G, Sel, J.D, ⟨J.Spec⟩, fun x j => ?_⟩
+  refine ⟨G, Sel, J.D, J.hSpec, fun x j => ?_⟩
   exact (swMidJ_coreEntry_and_midJ_of_torusConnector hTor J hFull probe hClear.1 x j).2
 
 end MasterSpliceAndSlot3

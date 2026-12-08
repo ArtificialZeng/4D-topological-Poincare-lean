@@ -142,19 +142,19 @@ theorem swBBPush_fiberwise_euc4_diffeo
     (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.comp
       (hF.comp (contDiff_const.add (contDiff_id.smul contDiff_const)))
   have hslice_deriv (z : Euc4) (t : ℝ) : c ≤ deriv (slice z) t := by
-    have hshift : slice z = fun s => slice (z + t • EuclideanSpace.single j (1 : ℝ)) (s - t) := by
-      funext s; simp only [slice, sub_smul, add_assoc, add_sub_cancel]
+    let g : ℝ → ℝ := fun s => s - t
+    have hshift : slice z = fun s => slice (z + t • EuclideanSpace.single j (1 : ℝ)) (g s) := by
+      funext s; simp only [slice, g, sub_smul, add_assoc, add_sub_cancel]
+    have hg0 : g t = 0 := sub_self t
     have hdiff_s : HasDerivAt (slice (z + t • EuclideanSpace.single j (1 : ℝ)))
-        (deriv (slice (z + t • EuclideanSpace.single j (1 : ℝ))) 0) (t - t) := by
-      rw [sub_self]
+        (deriv (slice (z + t • EuclideanSpace.single j (1 : ℝ))) 0) (g t) := by
+      rw [hg0]
       exact ((hslice_cd (z + t • EuclideanSpace.single j (1 : ℝ))).differentiable (by simp) 0).hasDerivAt
-    have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := by
-      simpa using (hasDerivAt_id t).sub_const t
-    have hcomp : HasDerivAt (fun s => slice (z + t • EuclideanSpace.single j (1 : ℝ)) (s - t))
-        (deriv (slice (z + t • EuclideanSpace.single j (1 : ℝ))) 0 * 1) t :=
-      HasDerivAt.comp (f := slice (z + t • EuclideanSpace.single j (1 : ℝ))) (h₂ := fun s => s - t)
-        t hdiff_s hsub
-    rw [← hshift] at hcomp
+    have hsub : HasDerivAt g 1 t := by
+      simpa [g] using (hasDerivAt_id t).sub_const t
+    have hcomp : HasDerivAt (slice z)
+        (deriv (slice (z + t • EuclideanSpace.single j (1 : ℝ))) 0 * 1) t := by
+      rw [hshift]; exact hdiff_s.comp t hsub
     rw [hcomp.deriv, mul_one]
     exact hDeriv (z + t • EuclideanSpace.single j (1 : ℝ))
   have hbij : Function.Bijective F := by
@@ -325,12 +325,11 @@ theorem swBBPush_kStep_coordShift4D
         simpa using (((hasDerivAt_pow 2 t).sub_const (a ^ 2)).div_const (b ^ 2 - a ^ 2))
       have h2 := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp)
         ((t ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2))).hasDerivAt
-      have h3 : HasDerivAt (swBBPushPlateau1D a b)
-          (-(deriv Real.smoothTransition ((t ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2)) * (2 * t / (b ^ 2 - a ^ 2)))) t := by
-        have hEq : swBBPushPlateau1D a b = fun s => 1 - Real.smoothTransition ((s ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2)) := rfl
-        rw [hEq]
-        exact ((h2.comp t h1).const_sub (1 : ℝ)).congr_deriv (by ring)
-      rw [h3.deriv, abs_neg, abs_mul, abs_div, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2),
+      have h3 := (h2.comp t h1).const_sub (1 : ℝ)
+      have h3d : deriv (swBBPushPlateau1D a b) t =
+          -(deriv Real.smoothTransition ((t ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2)) * (2 * t / (b ^ 2 - a ^ 2))) :=
+        h3.deriv
+      rw [h3d, abs_neg, abs_mul, abs_div, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2),
         abs_of_pos hden]
       have h1' : |deriv Real.smoothTransition ((t ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2))| ≤ M := hM _
       have h2' : 2 * |t| / (b ^ 2 - a ^ 2) ≤ 2 * b / (b ^ 2 - a ^ 2) :=
@@ -718,7 +717,6 @@ theorem swBBPush_model2HitFingerDiffeo4D
     (hra : 0 < r_a) (hr0 : 2 * r_a < r₀)
     (hRb : R₁ < R_b) (hRbc : R_b < R_c) (hraRb : r_a < 2 * R_b) (hr0Rc : r₀ ≤ R_c) :
     let lam : ℝ := r_a / (2 * R_b)
-    let δ_f : ℝ := min (1 / 8 : ℝ) ((R - R₁) / (4 * R))
     ∃ Φ : Euc4 ≃ₜ Euc4,
       ContDiff ℝ ∞ Φ ∧
       ContDiff ℝ ∞ Φ.symm ∧
@@ -737,7 +735,8 @@ theorem swBBPush_model2HitFingerDiffeo4D
         (R₁ / (8 * R) < |s₂ + 1 / 2| ∨ R₁ ^ 2 < (8 * R * (s₂ + 1 / 2)) ^ 2 + (lam⁻¹ * v₂) ^ 2) →
         R₁ ^ 2 < (Φ (WithLp.toLp 2 ![(0 : ℝ), s₂, R, v₂]) 2) ^ 2 +
                  (Φ (WithLp.toLp 2 ![(0 : ℝ), s₂, R, v₂]) 3) ^ 2) := by
-  intro lam δ_f
+  intro lam
+  let δ_f : ℝ := min (1 / 8 : ℝ) ((R - R₁) / (4 * R))
   have hR₁0 : 0 < R₁ := by linarith
   have hRb0 : 0 < R_b := by linarith
   have hR0 : 0 < R := by linarith
@@ -910,15 +909,15 @@ theorem swBBPush_model2HitFingerDiffeo4D
         swBBPushPlateau1D_one_of_le hρ₁.le (by linarith) (by rw [abs_zero]; exact hρ₁.le)
       have hp3 : swBBPushPlateau1D r_a r₀ v₂ = 1 :=
         swBBPushPlateau1D_one_of_le hra.le (by linarith) hv₂
-      dsimp only [χ₁, z0]; simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, hp0, hp3,
+      dsimp only [χ₁, z0]; simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, hp0, hp3,
         one_mul, mul_one]
     have hb := swBBPushS2Bump_bounds hδf0 hδf2 s₂
     have hlin := hσ_lin z0 (by simp [z0, abs_of_pos hR0]) (by
       rw [hχ]; simp only [z0, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
       rw [abs_le]; constructor <;> nlinarith)
     rw [hlin, hχ]
-    ext k; fin_cases k <;> simp [z0, EuclideanSpace.single] <;> ring
+    ext k; fin_cases k <;> (simp [z0, EuclideanSpace.single]; try ring)
   have hτ_keep_v : ∀ (z : Euc4) (k : Fin 4), k ≠ 1 → (τ_neg (τ_pos z)) k = z k := fun z k hk => by
     have h1 : ∀ w : Euc4, (τ_pos w) k = w k := fun w => by
       change (τp0 (T_pos w) - (-(1 / 2 : ℝ) • EuclideanSpace.single (1 : Fin 4) (1 : ℝ))) k = w k
@@ -990,7 +989,7 @@ theorem swBBPush_model2HitFingerDiffeo4D
         dsimp only [β₂, flankCut]
         have hfl_p' : r_fl_out ≤ |s₂ - 1 / 2| := hfl_p
         have hfl_n' : r_fl_out ≤ |s₂ + 1 / 2| := hfl_n
-        simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons,
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
           swBBPushPlateau1D_zero_of_ge hrfl_pos.le hrfl_lt hfl_p',
           swBBPushPlateau1D_zero_of_ge hrfl_pos.le hrfl_lt hfl_n', add_zero, mul_zero, zero_mul]))).1
     have hs3 : τ_pos (WithLp.toLp 2 ![(0 : ℝ), s₂, -R, v₂]) = WithLp.toLp 2 ![(0 : ℝ), s₂, -R, v₂] :=
@@ -1024,12 +1023,12 @@ theorem swBBPush_model2HitFingerDiffeo4D
       have hp3 : swBBPushPlateau1D R (R + δ_v) (8 * R * (s₂ - 1 / 2)) = 1 :=
         swBBPushPlateau1D_one_of_le hR0.le (by linarith) (hv1_le.trans hR₁R.le)
       dsimp only [β₂, flankCut]
-      simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons, hp0, hp1, hp2, hp3, add_zero, mul_one]
     have hs2 : Φ_st (WithLp.toLp 2 ![(0 : ℝ), s₂, 8 * R * (s₂ - 1 / 2), v₂]) =
         WithLp.toLp 2 ![(0 : ℝ), s₂, 8 * R * (s₂ - 1 / 2), lam⁻¹ * v₂] := by
       rw [hst_lin _ hβ_eq (by simpa using hv₂)]
-      ext k; fin_cases k <;> simp [EuclideanSpace.single] <;> ring
+      ext k; fin_cases k <;> (simp [EuclideanSpace.single]; try ring)
     have hv2_Rb : |lam⁻¹ * v₂| ≤ R_b := by
       rw [abs_mul, abs_inv, abs_of_pos hlam0]
       calc lam⁻¹ * |v₂| ≤ lam⁻¹ * (lam * R_b) := mul_le_mul_of_nonneg_left hv₂ (inv_nonneg.mpr hlam0.le)
@@ -1054,7 +1053,7 @@ theorem swBBPush_model2HitFingerDiffeo4D
         (by rw [hTz1, hsh_prod, add_neg_cancel, abs_zero]; exact hrfl_pos.le)
       change T_pos.symm (τp0 (T_pos z2)) = _
       rw [hlin, hsh_prod, Homeomorph.symm_apply_eq]
-      ext k; fin_cases k <;> simp [T_pos, z2, EuclideanSpace.single] <;> ring
+      ext k; fin_cases k <;> (simp [T_pos, z2, EuclideanSpace.single]; try ring)
     have hs4 : τ_neg (WithLp.toLp 2 ![(0 : ℝ), 1 / 2, 8 * R * (s₂ - 1 / 2), lam⁻¹ * v₂]) =
         WithLp.toLp 2 ![(0 : ℝ), 1 / 2, 8 * R * (s₂ - 1 / 2), lam⁻¹ * v₂] :=
       (hτn_fix_iff _ (Or.inr (Or.inl (by norm_num)))).1
@@ -1085,12 +1084,12 @@ theorem swBBPush_model2HitFingerDiffeo4D
       have hp3 : swBBPushPlateau1D R (R + δ_v) (-(8 * R * (s₂ + 1 / 2))) = 1 :=
         swBBPushPlateau1D_one_of_le hR0.le (by linarith) (hv1_le.trans hR₁R.le)
       dsimp only [β₂, flankCut]
-      simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons, hp0, hp1, hp2, hp3, zero_add, mul_one]
     have hs2 : Φ_st (WithLp.toLp 2 ![(0 : ℝ), s₂, -(8 * R * (s₂ + 1 / 2)), v₂]) =
         WithLp.toLp 2 ![(0 : ℝ), s₂, -(8 * R * (s₂ + 1 / 2)), lam⁻¹ * v₂] := by
       rw [hst_lin _ hβ_eq (by simpa using hv₂)]
-      ext k; fin_cases k <;> simp [EuclideanSpace.single] <;> ring
+      ext k; fin_cases k <;> (simp [EuclideanSpace.single]; try ring)
     have hv2_Rb : |lam⁻¹ * v₂| ≤ R_b := by
       rw [abs_mul, abs_inv, abs_of_pos hlam0]
       calc lam⁻¹ * |v₂| ≤ lam⁻¹ * (lam * R_b) := mul_le_mul_of_nonneg_left hv₂ (inv_nonneg.mpr hlam0.le)
@@ -1116,7 +1115,7 @@ theorem swBBPush_model2HitFingerDiffeo4D
         (by rw [hTz1, hsh_prod, add_neg_cancel, abs_zero]; exact hrfl_pos.le)
       change T_neg.symm (τn0 (T_neg z2)) = _
       rw [hlin, hsh_prod, Homeomorph.symm_apply_eq]
-      ext k; fin_cases k <;> simp [T_neg, z2, EuclideanSpace.single] <;> ring
+      ext k; fin_cases k <;> simp [T_neg, z2, EuclideanSpace.single]
     change τ_neg (τ_pos (Φ_st (σ _))) = _
     rw [hs1, hs2]; change τ_neg (τ_pos z2) = _; rw [hs3, hs4]
   · -- Everywhere outside the two excised ellipses, `v₁² + v₂² > R₁²`:
@@ -1149,7 +1148,7 @@ theorem swBBPush_model2HitFingerDiffeo4D
           have hp3 : swBBPushPlateau1D R (R + δ_v) (8 * R * (s₂ - 1 / 2)) = 1 :=
             swBBPushPlateau1D_one_of_le hR0.le (by linarith) (hv1_le.trans hR₁R.le)
           dsimp only [β₂, flankCut]
-          simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+          simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
             Matrix.head_cons, Matrix.tail_cons, hp0, hp1, hp2, hp3, add_zero, mul_one]
         have hv2_val : (Φ (WithLp.toLp 2 ![(0 : ℝ), s₂, R, v₂])) 3 = lam⁻¹ * v₂ := by
           change (τ_neg (τ_pos (Φ_st (σ _)))) 3 = _
@@ -1187,7 +1186,7 @@ theorem swBBPush_model2HitFingerDiffeo4D
             have hp3 : swBBPushPlateau1D R (R + δ_v) (-(8 * R * (s₂ + 1 / 2))) = 1 :=
               swBBPushPlateau1D_one_of_le hR0.le (by linarith) (hv1_le.trans hR₁R.le)
             dsimp only [β₂, flankCut]
-            simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+            simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
               Matrix.head_cons, Matrix.tail_cons, hp0, hp1, hp2, hp3, zero_add, mul_one]
           have hv2_val : (Φ (WithLp.toLp 2 ![(0 : ℝ), s₂, R, v₂])) 3 = lam⁻¹ * v₂ := by
             change (τ_neg (τ_pos (Φ_st (σ _)))) 3 = _
@@ -1394,7 +1393,7 @@ theorem swBBPush_quarterBend_regularAnnulus
       have hrrad_d : HasDerivAt (fun t => (R_v + a) -
           (a - δ_r * euc4SndCLM (γ t) 1) * Real.sin (Real.pi * (‖euc4FstCLM (γ t)‖ - 1))) drrad (0 : ℝ) := by
         have h := (hrb_d.fun_mul hsin_d).const_sub (R_v + a)
-        exact h.congr_deriv (by simp [hγ0, drrad, rb, n, θ, ρ, u]; ring)
+        exact h.congr_deriv (by simp [hγ0, drrad, rb, n, θ, ρ, u])
       -- Derivative of `s₂`:
       let ds₂ : ℝ := s_dir * (-(drb * Real.cos θ + rb * (-(Real.sin θ) * (Real.pi * dρ))))
       have hs₂_d : HasDerivAt (fun t => swBBPushQuarterBendMap R_v a q₁ δ_r s₂₀ sgn (γ t) 1) ds₂ (0 : ℝ) := by
@@ -1423,7 +1422,8 @@ theorem swBBPush_quarterBend_regularAnnulus
       rw [← hsnd_eq] at hsnd_d
       have hvec0 : drrad • (ρ⁻¹ • u) + rrad • ((-(dρ / ρ ^ 2)) • u + ρ⁻¹ • vu) = 0 := by
         have h := hsnd_d.unique hsnd_z
-        simpa [hγ0, u, ρ, rrad, rb, n, θ, add_comm] using h
+        rw [add_comm] at h
+        simpa [hγ0, u, ρ, rrad, rb, n, θ] using h
       -- Inner product with `ρ⁻¹ • u` gives `drrad = 0`!
       have hinner_uhat : @inner ℝ (Euc 2) _ (ρ⁻¹ • u) ((-(dρ / ρ ^ 2)) • u + ρ⁻¹ • vu) = 0 := by
         rw [inner_add_right, inner_smul_right, inner_smul_right, inner_smul_left, inner_smul_left,

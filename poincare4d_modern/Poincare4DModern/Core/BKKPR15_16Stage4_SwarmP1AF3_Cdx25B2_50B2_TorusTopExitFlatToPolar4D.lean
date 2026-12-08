@@ -7,7 +7,7 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_50B1_TorusTopEx
 
 set_option autoImplicit false
 set_option maxRecDepth 4096
-set_option maxHeartbeats 2500000
+set_option maxHeartbeats 4000000
 
 noncomputable section
 
@@ -90,8 +90,9 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     · rw [max_eq_left h]; nlinarith
   let rtop : ℝ → ℝ := fun y => 1 + ε_s - ε_t0 * R₁ * Real.cos ((1 / 8 : ℝ) * σ' * y)
   have hrtop_diff (y : ℝ) : ε_t0 * Δ ≤ rtop y - r_bot := by
-    dsimp [rtop, r_bot]
-    nlinarith [Real.cos_le_one ((1 / 8 : ℝ) * σ' * y), hp.hεt0_pos, hR1_pos]
+    have h1 : ε_t0 * R₁ * Real.cos ((1 / 8 : ℝ) * σ' * y) ≤ ε_t0 * R₁ :=
+      mul_le_of_le_one_right (mul_pos hp.hεt0_pos hR1_pos).le (Real.cos_le_one _)
+    dsimp [rtop, r_bot]; linarith
   let G : Euc 3 → Euc 3 := fun p =>
     let x := (1 / 8 : ℝ) * σ' * p 2
     WithLp.toLp 2 ![τ_star + c_sgn * ε_t1 * R₁ * ((1 - χ (p 0)) * x + χ (p 0) * Real.sin x),
@@ -140,8 +141,8 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     have hx_le : |x| ≤ (1 / 8 : ℝ) * σ' := by
       dsimp [x]; rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) h2
     have hx1 : |x| ≤ 1 := hx_le.trans (by linarith)
-    have hχ0 := Real.smoothTransition.nonneg (2 * (p 0 - 1))
-    have hχ1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
+    have hχ0 : 0 ≤ χ (p 0) := Real.smoothTransition.nonneg (2 * (p 0 - 1))
+    have hχ1 : χ (p 0) ≤ 1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
     have hCosLo : Real.cos ((1 / 8 : ℝ) * σ') ≤ Real.cos x := by
       rw [← Real.cos_abs x]
       exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
@@ -150,7 +151,8 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
       Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, (abs_le.mp hx_le).1],
         by linarith [Real.pi_gt_three, (abs_le.mp hx_le).2]⟩
     have hrtop_le : rtop (p 2) ≤ 1 + ε_s - ε_t0 * R₁ * Real.cos ((1 / 8 : ℝ) * σ') := by
-      dsimp [rtop]; nlinarith [hp.hεt0_pos, hR1_pos]
+      have := mul_le_mul_of_nonneg_left hCosLo (mul_pos hp.hεt0_pos hR1_pos).le
+      dsimp [rtop]; linarith
     have hDiffPos : 0 < rtop (p 2) - r_bot := lt_of_lt_of_le (mul_pos hp.hεt0_pos hΔ0) (hrtop_diff (p 2))
     refine ⟨?_, ?_, ?_, ?_, fun hlt => ?_, fun hlt => ?_⟩
     · change |τ_star + c_sgn * ε_t1 * R₁ * ((1 - χ (p 0)) * x + χ (p 0) * Real.sin x) - τ_star| ≤ _
@@ -160,10 +162,11 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
         calc |(1 - χ (p 0)) * x + χ (p 0) * Real.sin x|
             ≤ |(1 - χ (p 0)) * x| + |χ (p 0) * Real.sin x| := abs_add_le _ _
           _ = (1 - χ (p 0)) * |x| + χ (p 0) * |Real.sin x| := by
-              rw [abs_mul, abs_mul, abs_of_nonneg (by linarith), abs_of_nonneg hχ0]
+              rw [abs_mul (1 - χ (p 0)) x, abs_mul (χ (p 0)) (Real.sin x),
+                abs_of_nonneg (by linarith), abs_of_nonneg hχ0]
           _ ≤ (1 - χ (p 0)) * |x| + χ (p 0) * |x| := by nlinarith [Real.abs_sin_le_abs (x := x)]
           _ = |x| := by ring
-      nlinarith [hp.hεt1_pos, hR1_pos]
+      exact mul_le_mul_of_nonneg_left (hconv.trans hx_le) (mul_pos hp.hεt1_pos hR1_pos).le
     · change |φ_star + wψ (p 0) * p 1 - φ_star| ≤ _
       rw [add_sub_cancel_left, abs_mul, abs_of_pos (hwψ_pos _)]
       exact (mul_le_of_le_one_right (hwψ_pos _).le h1).trans (hwψ_le _)
@@ -212,134 +215,151 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
       linarith
     have hCosPos : 0 < Real.cos ((1 / 8 : ℝ) * σ') :=
       Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
-    have hα_s : ε_t1 * R₁ * ((1 / 8 : ℝ) * σ') ≤ ε_t1 * R₁ := by nlinarith [hp.hεt1_pos, hR1_pos]
+    have hα_s : ε_t1 * R₁ * ((1 / 8 : ℝ) * σ') ≤ ε_t1 * R₁ :=
+      mul_le_of_le_one_right (mul_pos hp.hεt1_pos hR1_pos).le (by linarith)
     exact ⟨by linarith, by linarith, by linarith, by linarith [(abs_le.mp hb1).1],
-      by linarith [(abs_le.mp hb1).2], hψabs, by linarith [hr_lo], by nlinarith [hp.hεt0_pos, hR1_pos, hCosPos]⟩
+      by linarith [(abs_le.mp hb1).2], hψabs, by linarith [hr_lo],
+      by have := mul_pos (mul_pos hp.hεt0_pos hR1_pos) hCosPos; linarith⟩
   -- Derivative bijectivity and global injectivity via sharp `O(σ'⁴)` diagonal dominance!
   have hχ_deriv_le (t : ℝ) : |deriv χ t| ≤ 2 * M := by
     have hd : HasDerivAt χ (deriv Real.smoothTransition (2 * (t - 1)) * 2) t := by
       have h1 : HasDerivAt (fun s : ℝ => 2 * (s - 1)) 2 t := by
         simpa using ((hasDerivAt_id t).sub_const 1).const_mul (2 : ℝ)
-      exact (Real.smoothTransition.contDiff.differentiable (by simp) _).hasDerivAt.comp t h1
+      have hst : ContDiff ℝ ∞ Real.smoothTransition := Real.smoothTransition.contDiff
+      exact (hst.differentiable (by simp) _).hasDerivAt.comp t h1
     rw [hd.deriv, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     linarith [hM_bd (2 * (t - 1))]
   have hG_bij : ∀ p ∈ U_3, Bijective (fderiv ℝ G p) := fun p hpU => by
-    refine ⟨?_, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp ?_⟩
-    all_goals
-      refine (injective_iff_map_eq_zero _).mpr fun v hv => ?_
-      have hline : HasDerivAt (fun t : ℝ => p + t • v) v 0 :=
-        (((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p).congr_deriv (one_smul ℝ v)
-      have hγ : HasDerivAt (fun t : ℝ => G (p + t • v)) 0 0 := by
-        have h1 : HasFDerivAt G (fderiv ℝ G p) (p + (0 : ℝ) • v) := by
-          simpa using (hG_cd.differentiable (by simp) p).hasFDerivAt
-        have h2 : HasDerivAt (fun t : ℝ => G (p + t • v)) (fderiv ℝ G p v) 0 := h1.comp_hasDerivAt 0 hline
-        rwa [hv] at h2
-      let x := (1 / 8 : ℝ) * σ' * p 2
-      have hx_le : |x| ≤ (1 / 4 : ℝ) * σ' := by
-        dsimp [x]; rw [abs_mul, abs_of_pos (by positivity)]; nlinarith [hpU.2.2.1]
-      have hx1 : |x| ≤ 1 := hx_le.trans (by linarith)
-      have hχ0 := Real.smoothTransition.nonneg (2 * (p 0 - 1))
-      have hχ1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
-      have hCos_half : (1 / 2 : ℝ) ≤ Real.cos x := by
-        have h1 : Real.cos (Real.pi / 3) = 1 / 2 := Real.cos_pi_div_three
-        rw [← h1, ← Real.cos_abs x]
-        exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
-          ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ (by linarith [Real.pi_gt_three])
-      -- Partial derivatives in `(v 0, v 2)`:
-      have h0d : HasDerivAt (fun t : ℝ => p 0 + t * v 0) (v 0) 0 :=
-        (((hasDerivAt_id (0 : ℝ)).mul_const (v 0)).const_add (p 0)).congr_deriv (one_mul _)
-      have h2d : HasDerivAt (fun t : ℝ => p 2 + t * v 2) (v 2) 0 :=
-        (((hasDerivAt_id (0 : ℝ)).mul_const (v 2)).const_add (p 2)).congr_deriv (one_mul _)
-      have hχt : HasDerivAt (fun t : ℝ => χ (p 0 + t * v 0)) (deriv χ (p 0) * v 0) 0 := by
-        have hcd : ContDiff ℝ ∞ χ := Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
-        simpa using (hcd.differentiable (by simp) (p 0)).hasDerivAt.comp 0 h0d
-      have hxt : HasDerivAt (fun t : ℝ => (1 / 8 : ℝ) * σ' * (p 2 + t * v 2)) ((1 / 8 : ℝ) * σ' * v 2) 0 :=
-        h2d.const_mul ((1 / 8 : ℝ) * σ')
-      have hsint : HasDerivAt (fun t : ℝ => Real.sin ((1 / 8 : ℝ) * σ' * (p 2 + t * v 2)))
-          (Real.cos x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
-        have h0 : (1 / 8 : ℝ) * σ' * (p 2 + (0 : ℝ) * v 2) = x := by simp [x]
-        rw [← h0]; exact (Real.hasDerivAt_sin _).comp 0 hxt
-      have hcost : HasDerivAt (fun t : ℝ => Real.cos ((1 / 8 : ℝ) * σ' * (p 2 + t * v 2)))
-          (-Real.sin x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
-        have h0 : (1 / 8 : ℝ) * σ' * (p 2 + (0 : ℝ) * v 2) = x := by simp [x]
-        rw [← h0]; exact (Real.hasDerivAt_cos _).comp 0 hxt
-      let a_t := deriv χ (p 0) * (Real.sin x - x)
-      let a_w := ((1 - χ (p 0)) + χ (p 0) * Real.cos x) * ((1 / 8 : ℝ) * σ')
-      let r_t := 2 * (rtop (p 2) - r_bot)
-      let r_w := 2 * (p 0 - 1) * (ε_t0 * R₁ * Real.sin x * ((1 / 8 : ℝ) * σ'))
-      have ha0 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 0)
-          (c_sgn * ε_t1 * R₁ * (a_t * v 0 + a_w * v 2)) 0 := by
-        have h1 := ((hχt.const_sub 1).mul hxt).add (hχt.mul hsint)
-        have h2 := (h1.const_mul (c_sgn * ε_t1 * R₁)).const_add τ_star
-        refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun _ => by simp [G])).congr_deriv ?_
-        dsimp [a_t, a_w, x]; ring
-      have hb0 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 0) 0 0 :=
-        (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ
-      have ha2 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 2) (r_t * v 0 + r_w * v 2) 0 := by
-        have hrt : HasDerivAt (fun t : ℝ => rtop (p 2 + t * v 2) - r_bot)
-            (ε_t0 * R₁ * Real.sin x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
-          have h1 := ((hcost.const_mul (ε_t0 * R₁)).const_sub (1 + ε_s)).sub_const r_bot
-          exact h1.congr_deriv (by ring)
-        have h2 := (hrt.mul ((h0d.sub_const 1).const_mul 2)).const_add r_bot
-        refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun _ => by simp [G])).congr_deriv ?_
-        dsimp [r_t, r_w, rtop]; simp; ring
-      have hb2 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 2) 0 0 :=
-        (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ
-      have heq0 : a_t * v 0 + a_w * v 2 = 0 :=
-        (mul_eq_zero.mp (ha0.unique hb0)).resolve_left (mul_ne_zero (mul_ne_zero hc_ne hp.hεt1_pos.ne') hR1_pos.ne')
-      have heq2 : r_t * v 0 + r_w * v 2 = 0 := ha2.unique hb2
-      have haw_ge : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') ≤ a_w := by dsimp [a_w]; nlinarith
-      have hrt_ge : 2 * ε_t0 * Δ ≤ r_t := by dsimp [r_t]; linarith [hrtop_diff (p 2)]
-      have hat_le : |a_t| ≤ 2 * M * ((1 / 4 : ℝ) * σ') ^ 3 := by
-        dsimp [a_t]
-        rw [abs_mul, abs_sub_comm]
-        have h1 := hχ_deriv_le (p 0)
-        have h2 := (cdx25B2_abs_sub_sin_le_cube hx1).trans (pow_le_pow_left₀ (abs_nonneg x) hx_le 3)
-        exact mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
-      have hrw_le : |r_w| ≤ 2 * ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') := by
-        dsimp [r_w]
-        have hp0_bd : |2 * (p 0 - 1)| ≤ 2 := by rw [abs_le]; constructor <;> linarith [hpU.1, hpU.2.1]
-        have hsin_le : |Real.sin x| ≤ (1 / 4 : ℝ) * σ' := Real.abs_sin_le_abs.trans hx_le
-        have hrw_abs : |r_w| = |2 * (p 0 - 1)| * (ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ')) := by
-          dsimp [r_w]
-          rw [abs_mul, abs_mul, abs_mul, abs_mul, abs_of_pos hp.hεt0_pos, abs_of_pos hR1_pos,
-            abs_of_pos (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)]
-        rw [hrw_abs]
-        have hinner : ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ') ≤
-            ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') := by
-          have := hp.hεt0_pos; nlinarith [mul_pos this hR1_pos]
-        exact mul_le_mul hp0_bd hinner (by positivity) (by norm_num)
-      have hdet_pos : 0 < r_t * a_w - r_w * a_t := by
-        have hmain : ε_t0 * Δ * ((1 / 8 : ℝ) * σ') ≤ r_t * a_w := by
-          nlinarith [mul_pos hp.hεt0_pos hΔ0, show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity]
-        have herr : |r_w * a_t| ≤ (1 / 2 : ℝ) * (ε_t0 * Δ * ((1 / 8 : ℝ) * σ')) := by
-          rw [abs_mul]
-          have h1 := mul_le_mul hrw_le hat_le (abs_nonneg _) (by positivity)
-          have hσ4 : σ' ^ 4 ≤ σ' := by
-            have hσ1 : σ' ≤ 1 := by linarith
-            nlinarith [sq_nonneg σ', sq_nonneg (σ' ^ 2)]
-          have h2 : 2 * ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') * (2 * M * ((1 / 4 : ℝ) * σ') ^ 3) =
-              ε_t0 * ((1 / 8 : ℝ) * σ') * ((1 / 64 : ℝ) * (M * R₁ * σ' ^ 4)) := by ring
-          rw [h2] at h1
-          have h3 : (1 / 64 : ℝ) * (M * R₁ * σ' ^ 4) ≤ (1 / 2 : ℝ) * Δ := by nlinarith [mul_pos hM_pos hR1_pos]
-          nlinarith [mul_pos hp.hεt0_pos (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)]
-        linarith [(abs_le.mp herr).2, mul_pos (mul_pos hp.hεt0_pos hΔ0) (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)]
-      have hv0 : v 0 = 0 := by
-        have h : (r_t * a_w - r_w * a_t) * v 0 = 0 := by nlinarith
-        exact (mul_eq_zero.mp h).resolve_left hdet_pos.ne'
-      have hv2 : v 2 = 0 := by
-        rw [hv0, mul_zero, zero_add] at heq0
-        exact (mul_eq_zero.mp heq0).resolve_left (by linarith [show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity])
-      have hv1 : v 1 = 0 := by
-        have h1d : HasDerivAt (fun t : ℝ => p 1 + t * v 1) (v 1) 0 :=
-          (((hasDerivAt_id (0 : ℝ)).mul_const (v 1)).const_add (p 1)).congr_deriv (one_mul _)
-        have ha1 : HasDerivAt (fun t : ℝ => φ_star + wψ (p 0) * (p 1 + t * v 1)) (wψ (p 0) * v 1) 0 :=
-          (h1d.const_mul (wψ (p 0))).const_add φ_star
-        have hb1 : HasDerivAt (fun t : ℝ => φ_star + wψ (p 0) * (p 1 + t * v 1)) 0 0 :=
-          ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ).congr_of_eventuallyEq
-            (Eventually.of_forall fun _ => by simp [G, hv0])
-        exact (mul_eq_zero.mp (ha1.unique hb1)).resolve_left (hwψ_pos _).ne'
-      ext i; fin_cases i <;> assumption
+    suffices hinj : Injective (fderiv ℝ G p) from
+      ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+    refine (injective_iff_map_eq_zero _).mpr fun v hv => ?_
+    have hline : HasDerivAt (fun t : ℝ => p + t • v) v 0 :=
+      (((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p).congr_deriv (one_smul ℝ v)
+    have hγ : HasDerivAt (fun t : ℝ => G (p + t • v)) 0 0 := by
+      have h1 : HasFDerivAt G (fderiv ℝ G p) (p + (0 : ℝ) • v) := by
+        simpa using (hG_cd.differentiable (by simp) p).hasFDerivAt
+      have h2 : HasDerivAt (fun t : ℝ => G (p + t • v)) (fderiv ℝ G p v) 0 := h1.comp_hasDerivAt 0 hline
+      rwa [hv] at h2
+    let x := (1 / 8 : ℝ) * σ' * p 2
+    have hx_le : |x| ≤ (1 / 4 : ℝ) * σ' := by
+      dsimp [x]; rw [abs_mul, abs_of_pos (by positivity)]; nlinarith [hpU.2.2.1]
+    have hx1 : |x| ≤ 1 := hx_le.trans (by linarith)
+    have hχ0 : 0 ≤ χ (p 0) := Real.smoothTransition.nonneg (2 * (p 0 - 1))
+    have hχ1 : χ (p 0) ≤ 1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
+    have hCos_half : (1 / 2 : ℝ) ≤ Real.cos x := by
+      have h1 : Real.cos (Real.pi / 3) = 1 / 2 := Real.cos_pi_div_three
+      rw [← h1, ← Real.cos_abs x]
+      exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
+        ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ (by linarith [Real.pi_gt_three])
+    -- Partial derivatives in `(v 0, v 2)`:
+    have h0d : HasDerivAt (fun t : ℝ => p 0 + t * v 0) (v 0) 0 :=
+      (((hasDerivAt_id (0 : ℝ)).mul_const (v 0)).const_add (p 0)).congr_deriv (one_mul _)
+    have h2d : HasDerivAt (fun t : ℝ => p 2 + t * v 2) (v 2) 0 :=
+      (((hasDerivAt_id (0 : ℝ)).mul_const (v 2)).const_add (p 2)).congr_deriv (one_mul _)
+    have hχt : HasDerivAt (fun t : ℝ => χ (p 0 + t * v 0)) (deriv χ (p 0) * v 0) 0 := by
+      have hcd : ContDiff ℝ ∞ χ := Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
+      have h1 : HasDerivAt χ (deriv χ (p 0)) (p 0 + (0 : ℝ) * v 0) := by
+        rw [zero_mul, add_zero]; exact (hcd.differentiable (by simp) (p 0)).hasDerivAt
+      exact h1.comp 0 h0d
+    have hxt : HasDerivAt (fun t : ℝ => (1 / 8 : ℝ) * σ' * (p 2 + t * v 2)) ((1 / 8 : ℝ) * σ' * v 2) 0 :=
+      h2d.const_mul ((1 / 8 : ℝ) * σ')
+    have hsint : HasDerivAt (fun t : ℝ => Real.sin ((1 / 8 : ℝ) * σ' * (p 2 + t * v 2)))
+        (Real.cos x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
+      have h0 : (1 / 8 : ℝ) * σ' * (p 2 + (0 : ℝ) * v 2) = x := by simp [x]
+      rw [← h0]; exact (Real.hasDerivAt_sin _).comp 0 hxt
+    have hcost : HasDerivAt (fun t : ℝ => Real.cos ((1 / 8 : ℝ) * σ' * (p 2 + t * v 2)))
+        (-Real.sin x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
+      have h0 : (1 / 8 : ℝ) * σ' * (p 2 + (0 : ℝ) * v 2) = x := by simp [x]
+      rw [← h0]; exact (Real.hasDerivAt_cos _).comp 0 hxt
+    let a_t := deriv χ (p 0) * (Real.sin x - x)
+    let a_w := ((1 - χ (p 0)) + χ (p 0) * Real.cos x) * ((1 / 8 : ℝ) * σ')
+    let r_t := 2 * (rtop (p 2) - r_bot)
+    let r_w := 2 * (p 0 - 1) * (ε_t0 * R₁ * Real.sin x * ((1 / 8 : ℝ) * σ'))
+    have ha0 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 0)
+        (c_sgn * ε_t1 * R₁ * (a_t * v 0 + a_w * v 2)) 0 := by
+      have h1 := ((hχt.const_sub 1).mul hxt).add (hχt.mul hsint)
+      have h2 := (h1.const_mul (c_sgn * ε_t1 * R₁)).const_add τ_star
+      refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun _ => by simp [G])).congr_deriv ?_
+      dsimp [a_t, a_w, x]; simp only [zero_mul, add_zero]; ring
+    have hb0 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 0) 0 0 :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ
+    have ha2 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 2) (r_t * v 0 + r_w * v 2) 0 := by
+      have hrt : HasDerivAt (fun t : ℝ => rtop (p 2 + t * v 2) - r_bot)
+          (ε_t0 * R₁ * Real.sin x * ((1 / 8 : ℝ) * σ' * v 2)) 0 := by
+        have h1 := ((hcost.const_mul (ε_t0 * R₁)).const_sub (1 + ε_s)).sub_const r_bot
+        exact h1.congr_deriv (by ring)
+      have h2 := (hrt.mul ((h0d.sub_const 1).const_mul 2)).const_add r_bot
+      refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun _ => by simp [G])).congr_deriv ?_
+      dsimp [r_t, r_w, rtop]; simp only [zero_mul, add_zero]; ring
+    have hb2 : HasDerivAt (fun t : ℝ => (G (p + t • v)) 2) 0 0 :=
+      (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ
+    have heq0 : a_t * v 0 + a_w * v 2 = 0 :=
+      (mul_eq_zero.mp (ha0.unique hb0)).resolve_left (mul_ne_zero (mul_ne_zero hc_ne hp.hεt1_pos.ne') hR1_pos.ne')
+    have heq2 : r_t * v 0 + r_w * v 2 = 0 := ha2.unique hb2
+    have haw_ge : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') ≤ a_w := by
+      have hlin : (1 / 2 : ℝ) ≤ (1 - χ (p 0)) + χ (p 0) * Real.cos x := by nlinarith
+      exact mul_le_mul_of_nonneg_right hlin (by positivity)
+    have hrt_ge : 2 * ε_t0 * Δ ≤ r_t := by dsimp [r_t]; linarith [hrtop_diff (p 2)]
+    have hat_le : |a_t| ≤ 2 * M * ((1 / 4 : ℝ) * σ') ^ 3 := by
+      dsimp [a_t]
+      rw [abs_mul, abs_sub_comm]
+      have h1 := hχ_deriv_le (p 0)
+      have h2 := (cdx25B2_abs_sub_sin_le_cube hx1).trans (pow_le_pow_left₀ (abs_nonneg x) hx_le 3)
+      exact mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
+    have hrw_le : |r_w| ≤ 2 * ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') := by
+      have hp0_bd : |2 * (p 0 - 1)| ≤ 2 := by rw [abs_le]; constructor <;> linarith [hpU.1, hpU.2.1]
+      have hsin_le : |Real.sin x| ≤ (1 / 4 : ℝ) * σ' := Real.abs_sin_le_abs.trans hx_le
+      have hrw_abs : |r_w| = |2 * (p 0 - 1)| * (ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ')) := by
+        calc |r_w| = |2 * (p 0 - 1)| * |ε_t0 * R₁ * Real.sin x * ((1 / 8 : ℝ) * σ')| := abs_mul _ _
+          _ = |2 * (p 0 - 1)| * (ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ')) := by
+              congr 1; rw [abs_mul, abs_mul, abs_mul, abs_of_pos hp.hεt0_pos, abs_of_pos hR1_pos,
+                abs_of_pos (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)]
+      rw [hrw_abs]
+      have hinner : ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ') ≤
+          ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsin_le (mul_pos hp.hεt0_pos hR1_pos).le) (by positivity)
+      have hnn : 0 ≤ ε_t0 * R₁ * |Real.sin x| * ((1 / 8 : ℝ) * σ') := by have := hp.hεt0_pos; positivity
+      exact (mul_le_mul hp0_bd hinner hnn (by norm_num)).trans_eq (by ring)
+    have hdet_pos : 0 < r_t * a_w - r_w * a_t := by
+      have hmain : ε_t0 * Δ * ((1 / 8 : ℝ) * σ') ≤ r_t * a_w := by
+        have h1 := mul_le_mul hrt_ge haw_ge (by positivity) (by linarith [mul_pos hp.hεt0_pos hΔ0, hrt_ge])
+        linarith
+      have herr : |r_w * a_t| ≤ (1 / 2 : ℝ) * (ε_t0 * Δ * ((1 / 8 : ℝ) * σ')) := by
+        rw [abs_mul]
+        have hnn_rw : 0 ≤ 2 * ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') := by have := hp.hεt0_pos; positivity
+        have h1 := mul_le_mul hrw_le hat_le (abs_nonneg _) hnn_rw
+        have hσ4 : σ' ^ 4 ≤ σ' := by
+          have hσ1 : σ' ≤ 1 := by linarith
+          calc σ' ^ 4 = σ' * (σ' ^ 2 * σ') := by ring
+            _ ≤ σ' * 1 := mul_le_mul_of_nonneg_left (by nlinarith) hσ'0.le
+            _ = σ' := mul_one _
+        have h2 : 2 * ε_t0 * R₁ * ((1 / 4 : ℝ) * σ') * ((1 / 8 : ℝ) * σ') * (2 * M * ((1 / 4 : ℝ) * σ') ^ 3) =
+            ε_t0 * ((1 / 8 : ℝ) * σ') * ((1 / 64 : ℝ) * (M * R₁ * σ' ^ 4)) := by ring
+        rw [h2] at h1
+        have h3 : (1 / 64 : ℝ) * (M * R₁ * σ' ^ 4) ≤ (1 / 2 : ℝ) * Δ := by
+          have h3a := mul_le_mul_of_nonneg_left hσ4 (mul_pos hM_pos hR1_pos).le
+          linarith
+        have h4 := mul_le_mul_of_nonneg_left h3 (mul_pos hp.hεt0_pos (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)).le
+        linarith
+      linarith [(abs_le.mp herr).2, mul_pos (mul_pos hp.hεt0_pos hΔ0) (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)]
+    have hv0 : v 0 = 0 := by
+      have h : (r_t * a_w - r_w * a_t) * v 0 = 0 := by
+        have h' : (r_t * a_w - r_w * a_t) * v 0 = a_w * (r_t * v 0 + r_w * v 2) - r_w * (a_t * v 0 + a_w * v 2) := by ring
+        rw [heq2, heq0] at h'; simpa only [mul_zero, sub_self] using h'
+      exact (mul_eq_zero.mp h).resolve_left hdet_pos.ne'
+    have hv2 : v 2 = 0 := by
+      rw [hv0, mul_zero, zero_add] at heq0
+      exact (mul_eq_zero.mp heq0).resolve_left (by linarith [show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity])
+    have hv1 : v 1 = 0 := by
+      have h1d : HasDerivAt (fun t : ℝ => p 1 + t * v 1) (v 1) 0 :=
+        (((hasDerivAt_id (0 : ℝ)).mul_const (v 1)).const_add (p 1)).congr_deriv (one_mul _)
+      have ha1 : HasDerivAt (fun t : ℝ => φ_star + wψ (p 0) * (p 1 + t * v 1)) (wψ (p 0) * v 1) 0 :=
+        (h1d.const_mul (wψ (p 0))).const_add φ_star
+      have hb1 : HasDerivAt (fun t : ℝ => φ_star + wψ (p 0) * (p 1 + t * v 1)) 0 0 :=
+        ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).hasFDerivAt.comp_hasDerivAt 0 hγ).congr_of_eventuallyEq
+          (Eventually.of_forall fun _ => by simp [G, hv0])
+      exact (mul_eq_zero.mp (ha1.unique hb1)).resolve_left (hwψ_pos _).ne'
+    ext i; fin_cases i <;> assumption
   have hG_inj : InjOn G {p : Euc 3 | 1 ≤ p 0 ∧ p 0 ≤ 3 / 2 ∧ (p 1) ^ 2 + (p 2) ^ 2 ≤ 1} := by
     intro p hp' q hq' hEq
     have h0 : (G p) 0 = (G q) 0 := congrArg (fun x : Euc 3 => x 0) hEq
@@ -350,118 +370,98 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     -- Mean-value bounds on `G_2` (gives `|p 0 - q 0| ≤ c_1 * |p 2 - q 2|`) and `G_0` (gives `|p 2 - q 2| ≤ c_2 * |p 0 - q 0|`):
     have hRdiff : |rtop (p 2) - rtop (q 2)| ≤ ε_t0 * R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2| := by
       let xp := (1 / 8 : ℝ) * σ' * p 2; let xq := (1 / 8 : ℝ) * σ' * q 2
+      have hxp : |xp| ≤ (1 / 8 : ℝ) * σ' := by
+        dsimp [xp]; rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) hp2_le
+      have hxq : |xq| ≤ (1 / 8 : ℝ) * σ' := by
+        dsimp [xq]; rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) hq2_le
+      have hcos_lip_lt : ∀ {a b : ℝ}, |a| ≤ (1 / 8 : ℝ) * σ' → |b| ≤ (1 / 8 : ℝ) * σ' → a < b →
+          |Real.cos a - Real.cos b| ≤ ((1 / 8 : ℝ) * σ') * |a - b| := fun {a b} ha hb hlt => by
+        obtain ⟨c, ⟨hc1, hc2⟩, hmv⟩ := exists_hasDerivAt_eq_slope Real.cos (fun s => -Real.sin s) hlt
+          Real.continuous_cos.continuousOn (fun s _ => Real.hasDerivAt_cos s)
+        have hc_bd : |c| ≤ (1 / 8 : ℝ) * σ' := abs_le.mpr ⟨by linarith [(abs_le.mp ha).1], by linarith [(abs_le.mp hb).2]⟩
+        have heq : Real.cos b - Real.cos a = (-Real.sin c) * (b - a) := (div_eq_iff (sub_pos.mpr hlt).ne').mp hmv.symm
+        rw [abs_sub_comm (Real.cos a), abs_sub_comm a, heq, abs_mul, abs_neg]
+        exact mul_le_mul_of_nonneg_right (Real.abs_sin_le_abs.trans hc_bd) (abs_nonneg _)
       have hcos_lip : |Real.cos xp - Real.cos xq| ≤ ((1 / 8 : ℝ) * σ') * |xp - xq| := by
-        rcases eq_or_ne xp xq with h | hne
+        rcases lt_trichotomy xp xq with hlt | h | hgt
+        · exact hcos_lip_lt hxp hxq hlt
         · rw [h, sub_self, abs_zero]; positivity
-        · wlog hlt : xp < xq generalizing xp xq
-          · rw [abs_sub_comm (Real.cos xp), abs_sub_comm xp]
-            exact this hne.symm (lt_of_le_of_ne (not_lt.mp hlt) hne.symm)
-          obtain ⟨c, ⟨hc1, hc2⟩, hmv⟩ := exists_hasDerivAt_eq_slope Real.cos (fun s => -Real.sin s) hlt
-            Real.continuous_cos.continuousOn (fun s _ => Real.hasDerivAt_cos s)
-          have hxp : |xp| ≤ (1 / 8 : ℝ) * σ' := by
-            dsimp [xp]; rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) hp2_le
-          have hxq : |xq| ≤ (1 / 8 : ℝ) * σ' := by
-            dsimp [xq]; rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) hq2_le
-          have hc_bd : |c| ≤ (1 / 8 : ℝ) * σ' := abs_le.mpr ⟨by linarith [(abs_le.mp hxp).1], by linarith [(abs_le.mp hxq).2]⟩
-          have heq : Real.cos xq - Real.cos xp = (-Real.sin c) * (xq - xp) :=
-            eq_mul_of_div_eq_right (sub_pos.mpr hlt).ne' hmv.symm
-          rw [abs_sub_comm (Real.cos xp), abs_sub_comm xp, heq, abs_mul, abs_neg]
-          exact mul_le_mul_of_nonneg_right (Real.abs_sin_le_abs.trans hc_bd) (abs_nonneg _)
+        · rw [abs_sub_comm (Real.cos xp), abs_sub_comm xp]; exact hcos_lip_lt hxq hxp hgt
       have hrt_eq : rtop (p 2) - rtop (q 2) = -(ε_t0 * R₁) * (Real.cos xp - Real.cos xq) := by
         dsimp [rtop, xp, xq]; ring
       have hx_sub : |xp - xq| = (1 / 8 : ℝ) * σ' * |p 2 - q 2| := by
         dsimp [xp, xq]; rw [← mul_sub, abs_mul, abs_of_pos (by positivity)]
       rw [hrt_eq, abs_mul, abs_neg, abs_of_pos (mul_pos hp.hεt0_pos hR1_pos)]
       calc ε_t0 * R₁ * |Real.cos xp - Real.cos xq|
-          ≤ ε_t0 * R₁ * (((1 / 8 : ℝ) * σ') * |xp - xq|) := mul_le_mul_of_nonneg_left hcos_lip (by positivity)
+          ≤ ε_t0 * R₁ * (((1 / 8 : ℝ) * σ') * |xp - xq|) := mul_le_mul_of_nonneg_left hcos_lip (mul_pos hp.hεt0_pos hR1_pos).le
         _ = ε_t0 * R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2| := by rw [hx_sub]; ring
     have hdt_le : 2 * ε_t0 * Δ * |p 0 - q 0| ≤ ε_t0 * R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2| := by
-      simp only [G, Matrix.cons_val] at h2
+      change r_bot + (rtop (p 2) - r_bot) * (2 * (p 0 - 1)) = r_bot + (rtop (q 2) - r_bot) * (2 * (q 0 - 1)) at h2
       have heq : (rtop (p 2) - r_bot) * (2 * (p 0 - q 0)) = -(rtop (p 2) - rtop (q 2)) * (2 * (q 0 - 1)) := by linarith
       have h1 := congrArg abs heq
-      rw [abs_mul, abs_mul, abs_neg, abs_of_pos (lt_of_lt_of_le (mul_pos hp.hεt0_pos hΔ0) (hrtop_diff (p 2))),
-        abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_nonneg (by linarith [hq'.1] : 0 ≤ 2 * (q 0 - 1))] at h1
+      rw [abs_mul (rtop (p 2) - r_bot), abs_mul (2 : ℝ), abs_mul (-(rtop (p 2) - rtop (q 2))), abs_neg,
+        abs_of_pos (lt_of_lt_of_le (mul_pos hp.hεt0_pos hΔ0) (hrtop_diff (p 2))),
+        abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_nonneg (by linarith [hq'.1] : 0 ≤ 2 * (q 0 - 1))] at h1
       have hq20 : 2 * (q 0 - 1) ≤ 1 := by linarith [hq'.2.1]
-      nlinarith [hrtop_diff (p 2), abs_nonneg (p 0 - q 0), abs_nonneg (rtop (p 2) - rtop (q 2))]
+      have h1' : 2 * ε_t0 * Δ * |p 0 - q 0| ≤ (rtop (p 2) - r_bot) * (2 * |p 0 - q 0|) := by
+        have := mul_le_mul_of_nonneg_right (hrtop_diff (p 2)) (mul_nonneg zero_le_two (abs_nonneg (p 0 - q 0)))
+        linarith
+      have h2' : |rtop (p 2) - rtop (q 2)| * (2 * (q 0 - 1)) ≤ |rtop (p 2) - rtop (q 2)| :=
+        mul_le_of_le_one_right (abs_nonneg _) hq20
+      linarith
     -- Next bound `|p 2 - q 2|` from `h0`:
     let F_a : ℝ → ℝ → ℝ := fun t y => (1 - χ t) * ((1 / 8 : ℝ) * σ' * y) + χ t * Real.sin ((1 / 8 : ℝ) * σ' * y)
     have hFa_eq : F_a (p 0) (p 2) = F_a (q 0) (q 2) := by
       simp only [G, Matrix.cons_val_zero] at h0
+      dsimp only [F_a]
       exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hc_ne hp.hεt1_pos.ne') hR1_pos.ne') (by linarith)
+    have hFa_y_lt : ∀ {a b : ℝ}, |a| ≤ 1 → |b| ≤ 1 → a < b →
+        (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') * |b - a| ≤ |F_a (p 0) b - F_a (p 0) a| := fun {a b} ha hb hlt => by
+      have h1 : ∀ y : ℝ, HasDerivAt (F_a (p 0)) (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * y)) * ((1 / 8 : ℝ) * σ')) y := fun y => by
+        have hy : HasDerivAt (fun s : ℝ => (1 / 8 : ℝ) * σ' * s) ((1 / 8 : ℝ) * σ') y := by
+          simpa using (hasDerivAt_id y).const_mul ((1 / 8 : ℝ) * σ')
+        have hs : HasDerivAt (fun s : ℝ => Real.sin ((1 / 8 : ℝ) * σ' * s)) (Real.cos ((1 / 8 : ℝ) * σ' * y) * ((1 / 8 : ℝ) * σ')) y :=
+          (Real.hasDerivAt_sin _).comp y hy
+        exact ((hy.const_mul (1 - χ (p 0))).add (hs.const_mul (χ (p 0)))).congr_deriv (by ring)
+      obtain ⟨c, ⟨hc1, hc2⟩, hmv⟩ := exists_hasDerivAt_eq_slope (F_a (p 0)) _ hlt
+        (fun y _ => (h1 y).continuousAt.continuousWithinAt) (fun y _ => h1 y)
+      have heq : F_a (p 0) b - F_a (p 0) a =
+          (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ')) * (b - a) :=
+        (div_eq_iff (sub_pos.mpr hlt).ne').mp hmv.symm
+      have hc_bd : |(1 / 8 : ℝ) * σ' * c| ≤ (1 / 8 : ℝ) * σ' := by
+        rw [abs_mul, abs_of_pos (by positivity)]
+        exact mul_le_of_le_one_right (by positivity) (abs_le.mpr ⟨by linarith [(abs_le.mp ha).1], by linarith [(abs_le.mp hb).2]⟩)
+      have hCos_half : (1 / 2 : ℝ) ≤ Real.cos ((1 / 8 : ℝ) * σ' * c) := by
+        rw [← Real.cos_pi_div_three, ← Real.cos_abs ((1 / 8 : ℝ) * σ' * c)]
+        exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
+          ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ (by linarith [Real.pi_gt_three])
+      have hχ0 : 0 ≤ χ (p 0) := Real.smoothTransition.nonneg (2 * (p 0 - 1))
+      have hχ1 : χ (p 0) ≤ 1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
+      have hge : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') ≤
+          ((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ') :=
+        mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
+      rw [heq, abs_mul, abs_of_pos (lt_of_lt_of_le (by positivity) hge)]
+      exact mul_le_mul_of_nonneg_right hge (abs_nonneg _)
     have hFa_y : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') * |p 2 - q 2| ≤ |F_a (p 0) (p 2) - F_a (p 0) (q 2)| := by
-      rcases eq_or_ne (p 2) (q 2) with h | hne
+      rcases lt_trichotomy (q 2) (p 2) with hlt | h | hgt
+      · exact hFa_y_lt hq2_le hp2_le hlt
       · rw [h, sub_self, abs_zero, mul_zero]; exact abs_nonneg _
-      · wlog hlt : q 2 < p 2 generalizing p q
-        · rw [abs_sub_comm (p 2), abs_sub_comm (F_a (p 0) (p 2))]
-          have h1 : ∀ y : ℝ, HasDerivAt (F_a (p 0)) (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * y)) * ((1 / 8 : ℝ) * σ')) y := fun y => by
-            have hy : HasDerivAt (fun s : ℝ => (1 / 8 : ℝ) * σ' * s) ((1 / 8 : ℝ) * σ') y := by
-              simpa using (hasDerivAt_id y).const_mul ((1 / 8 : ℝ) * σ')
-            have hs : HasDerivAt (fun s : ℝ => Real.sin ((1 / 8 : ℝ) * σ' * s)) (Real.cos ((1 / 8 : ℝ) * σ' * y) * ((1 / 8 : ℝ) * σ')) y :=
-              (Real.hasDerivAt_sin _).comp y hy
-            exact ((hy.const_mul (1 - χ (p 0))).add (hs.const_mul (χ (p 0)))).congr_deriv (by ring)
-          obtain ⟨c, ⟨hc1, hc2⟩, hmv⟩ := exists_hasDerivAt_eq_slope (F_a (p 0)) _
-            (lt_of_le_of_ne (not_lt.mp hlt) hne)
-            (fun y _ => (h1 y).continuousAt.continuousWithinAt) (fun y _ => h1 y)
-          have heq : F_a (p 0) (q 2) - F_a (p 0) (p 2) =
-              (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ')) * (q 2 - p 2) :=
-            eq_mul_of_div_eq_right (sub_pos.mpr (lt_of_le_of_ne (not_lt.mp hlt) hne)).ne' hmv.symm
-          have hc_bd : |(1 / 8 : ℝ) * σ' * c| ≤ (1 / 8 : ℝ) * σ' := by
-            rw [abs_mul, abs_of_pos (by positivity)]
-            exact mul_le_of_le_one_right (by positivity) (abs_le.mpr ⟨by linarith [(abs_le.mp hp2_le).1], by linarith [(abs_le.mp hq2_le).2]⟩)
-          have hCos_half : (1 / 2 : ℝ) ≤ Real.cos ((1 / 8 : ℝ) * σ' * c) := by
-            rw [← Real.cos_pi_div_three, ← Real.cos_abs ((1 / 8 : ℝ) * σ' * c)]
-            exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
-              ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ (by linarith [Real.pi_gt_three])
-          have hχ0 := Real.smoothTransition.nonneg (2 * (p 0 - 1))
-          have hχ1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
-          have hge : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') ≤ ((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ') := by
-            nlinarith
-          rw [heq, abs_mul, abs_of_pos (by linarith [show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity])]
-          exact mul_le_mul_of_nonneg_right hge (abs_nonneg _)
-        have h1 : ∀ y : ℝ, HasDerivAt (F_a (p 0)) (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * y)) * ((1 / 8 : ℝ) * σ')) y := fun y => by
-          have hy : HasDerivAt (fun s : ℝ => (1 / 8 : ℝ) * σ' * s) ((1 / 8 : ℝ) * σ') y := by
-            simpa using (hasDerivAt_id y).const_mul ((1 / 8 : ℝ) * σ')
-          have hs : HasDerivAt (fun s : ℝ => Real.sin ((1 / 8 : ℝ) * σ' * s)) (Real.cos ((1 / 8 : ℝ) * σ' * y) * ((1 / 8 : ℝ) * σ')) y :=
-            (Real.hasDerivAt_sin _).comp y hy
-          exact ((hy.const_mul (1 - χ (p 0))).add (hs.const_mul (χ (p 0)))).congr_deriv (by ring)
-        obtain ⟨c, ⟨hc1, hc2⟩, hmv⟩ := exists_hasDerivAt_eq_slope (F_a (p 0)) _ hlt
-          (fun y _ => (h1 y).continuousAt.continuousWithinAt) (fun y _ => h1 y)
-        have heq : F_a (p 0) (p 2) - F_a (p 0) (q 2) =
-            (((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ')) * (p 2 - q 2) :=
-          eq_mul_of_div_eq_right (sub_pos.mpr hlt).ne' hmv.symm
-        have hc_bd : |(1 / 8 : ℝ) * σ' * c| ≤ (1 / 8 : ℝ) * σ' := by
-          rw [abs_mul, abs_of_pos (by positivity)]
-          exact mul_le_of_le_one_right (by positivity) (abs_le.mpr ⟨by linarith [(abs_le.mp hq2_le).1], by linarith [(abs_le.mp hp2_le).2]⟩)
-        have hCos_half : (1 / 2 : ℝ) ≤ Real.cos ((1 / 8 : ℝ) * σ' * c) := by
-          rw [← Real.cos_pi_div_three, ← Real.cos_abs ((1 / 8 : ℝ) * σ' * c)]
-          exact Real.strictAntiOn_cos.antitoneOn ⟨abs_nonneg _, by linarith [Real.pi_gt_three]⟩
-            ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ (by linarith [Real.pi_gt_three])
-        have hχ0 := Real.smoothTransition.nonneg (2 * (p 0 - 1))
-        have hχ1 := Real.smoothTransition.le_one (2 * (p 0 - 1))
-        have hge : (1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') ≤ ((1 - χ (p 0)) + χ (p 0) * Real.cos ((1 / 8 : ℝ) * σ' * c)) * ((1 / 8 : ℝ) * σ') := by
-          nlinarith
-        rw [heq, abs_mul, abs_of_pos (by linarith [show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity])]
-        exact mul_le_mul_of_nonneg_right hge (abs_nonneg _)
+      · rw [abs_sub_comm (p 2), abs_sub_comm (F_a (p 0) (p 2))]; exact hFa_y_lt hp2_le hq2_le hgt
     have hFa_t : |F_a (q 0) (q 2) - F_a (p 0) (q 2)| ≤ 2 * M * ((1 / 8 : ℝ) * σ') ^ 3 * |p 0 - q 0| := by
       have heq : F_a (q 0) (q 2) - F_a (p 0) (q 2) =
           (χ (p 0) - χ (q 0)) * ((1 / 8 : ℝ) * σ' * q 2 - Real.sin ((1 / 8 : ℝ) * σ' * q 2)) := by
         dsimp [F_a]; ring
+      have hχ_lip_lt : ∀ {a b : ℝ}, a < b → |χ b - χ a| ≤ 2 * M * |b - a| := fun {a b} hlt => by
+        have hcd : ContDiff ℝ ∞ χ := Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
+        obtain ⟨c, _, hmv⟩ := exists_hasDerivAt_eq_slope χ (deriv χ) hlt hcd.continuous.continuousOn
+          (fun s _ => (hcd.differentiable (by simp) s).hasDerivAt)
+        have he : χ b - χ a = deriv χ c * (b - a) := (div_eq_iff (sub_pos.mpr hlt).ne').mp hmv.symm
+        rw [he, abs_mul]; exact mul_le_mul_of_nonneg_right (hχ_deriv_le c) (abs_nonneg _)
       have hχ_lip : |χ (p 0) - χ (q 0)| ≤ 2 * M * |p 0 - q 0| := by
-        rcases eq_or_ne (p 0) (q 0) with h | hne
+        rcases lt_trichotomy (q 0) (p 0) with hlt | h | hgt
+        · exact hχ_lip_lt hlt
         · rw [h, sub_self, sub_self, abs_zero, mul_zero]
-        · wlog hlt : q 0 < p 0 generalizing p q
-          · rw [abs_sub_comm (χ (p 0)), abs_sub_comm (p 0)]
-            have hcd : ContDiff ℝ ∞ χ := Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
-            obtain ⟨c, _, hmv⟩ := exists_hasDerivAt_eq_slope χ (deriv χ)
-              (lt_of_le_of_ne (not_lt.mp hlt) hne) hcd.continuous.continuousOn
-              (fun s _ => (hcd.differentiable (by simp) s).hasDerivAt)
-            have he := eq_mul_of_div_eq_right (sub_pos.mpr (lt_of_le_of_ne (not_lt.mp hlt) hne)).ne' hmv.symm
-            rw [he, abs_mul]; exact mul_le_mul_of_nonneg_right (hχ_deriv_le c) (abs_nonneg _)
-          have hcd : ContDiff ℝ ∞ χ := Real.smoothTransition.contDiff.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
-          obtain ⟨c, _, hmv⟩ := exists_hasDerivAt_eq_slope χ (deriv χ) hlt hcd.continuous.continuousOn
-            (fun s _ => (hcd.differentiable (by simp) s).hasDerivAt)
-          have he := eq_mul_of_div_eq_right (sub_pos.mpr hlt).ne' hmv.symm
-          rw [he, abs_mul]; exact mul_le_mul_of_nonneg_right (hχ_deriv_le c) (abs_nonneg _)
+        · rw [abs_sub_comm (χ (p 0)), abs_sub_comm (p 0)]; exact hχ_lip_lt hgt
       have hxq : |(1 / 8 : ℝ) * σ' * q 2| ≤ (1 / 8 : ℝ) * σ' := by
         rw [abs_mul, abs_of_pos (by positivity)]; exact mul_le_of_le_one_right (by positivity) hq2_le
       have hcub : |(1 / 8 : ℝ) * σ' * q 2 - Real.sin ((1 / 8 : ℝ) * σ' * q 2)| ≤ ((1 / 8 : ℝ) * σ') ^ 3 :=
@@ -477,22 +477,38 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     have hp2_eq : p 2 = q 2 := by
       by_contra hne
       have hpos : 0 < |p 2 - q 2| := abs_pos.mpr (sub_ne_zero.mpr hne)
-      have hdt_clean : 2 * Δ * |p 0 - q 0| ≤ R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2| := by
-        nlinarith [hp.hεt0_pos]
+      have hdt_clean : 2 * Δ * |p 0 - q 0| ≤ R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2| :=
+        le_of_mul_le_mul_left (show ε_t0 * (2 * Δ * |p 0 - q 0|) ≤ ε_t0 * (R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2|) by linarith [hdt_le]) hp.hεt0_pos
       have h1 : Δ * ((1 / 8 : ℝ) * σ') * |p 2 - q 2| ≤
           2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 5 * |p 2 - q 2| := by
-        have hmul := mul_le_mul_of_nonneg_left hdt_clean (show 0 ≤ 2 * M * ((1 / 8 : ℝ) * σ') ^ 3 by positivity)
-        nlinarith [hΔ0, hcomb]
+        have hmul1 := mul_le_mul_of_nonneg_left hcomb (show 0 ≤ 2 * Δ by positivity)
+        have hmul2 := mul_le_mul_of_nonneg_left hdt_clean (show 0 ≤ 2 * M * ((1 / 8 : ℝ) * σ') ^ 3 by positivity)
+        calc Δ * ((1 / 8 : ℝ) * σ') * |p 2 - q 2|
+            = 2 * Δ * ((1 / 2 : ℝ) * ((1 / 8 : ℝ) * σ') * |p 2 - q 2|) := by ring
+          _ ≤ 2 * Δ * (2 * M * ((1 / 8 : ℝ) * σ') ^ 3 * |p 0 - q 0|) := hmul1
+          _ = 2 * M * ((1 / 8 : ℝ) * σ') ^ 3 * (2 * Δ * |p 0 - q 0|) := by ring
+          _ ≤ 2 * M * ((1 / 8 : ℝ) * σ') ^ 3 * (R₁ * ((1 / 8 : ℝ) * σ') ^ 2 * |p 2 - q 2|) := hmul2
+          _ = 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 5 * |p 2 - q 2| := by ring
       have hσ4 : ((1 / 8 : ℝ) * σ') ^ 4 ≤ σ' := by
-        have : (1 / 8 : ℝ) * σ' ≤ 1 := by linarith
-        nlinarith [sq_nonneg ((1 / 8 : ℝ) * σ'), sq_nonneg (((1 / 8 : ℝ) * σ') ^ 2)]
+        have hle1 : (1 / 8 : ℝ) * σ' ≤ 1 := by linarith
+        have hnn : 0 ≤ (1 / 8 : ℝ) * σ' := by positivity
+        calc ((1 / 8 : ℝ) * σ') ^ 4 = ((1 / 8 : ℝ) * σ') * (((1 / 8 : ℝ) * σ') ^ 2 * ((1 / 8 : ℝ) * σ')) := by ring
+          _ ≤ ((1 / 8 : ℝ) * σ') * 1 := mul_le_mul_of_nonneg_left (by nlinarith) hnn
+          _ ≤ σ' := by linarith
       have hstrict : 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 5 < Δ * ((1 / 8 : ℝ) * σ') := by
-        have : 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 4 < Δ := by nlinarith [mul_pos hM_pos hR1_pos]
-        nlinarith [show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity]
-      nlinarith
+        have hlt : 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 4 < Δ := by
+          have h1' : 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 4 ≤ 2 * M * R₁ * σ' :=
+            mul_le_mul_of_nonneg_left hσ4 (by positivity)
+          have h2' : 0 < M * R₁ * σ' := by positivity
+          linarith
+        have h3' := mul_lt_mul_of_pos_right hlt (show (0 : ℝ) < (1 / 8 : ℝ) * σ' by positivity)
+        linarith [show 2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 4 * ((1 / 8 : ℝ) * σ') =
+          2 * M * R₁ * ((1 / 8 : ℝ) * σ') ^ 5 by ring]
+      have := mul_lt_mul_of_pos_right hstrict hpos; linarith
     have hp0_eq : p 0 = q 0 := by
       rw [hp2_eq, sub_self, abs_zero, mul_zero] at hdt_le
-      have : |p 0 - q 0| = 0 := le_antisymm (by nlinarith [mul_pos hp.hεt0_pos hΔ0]) (abs_nonneg _)
+      have hpos : 0 < 2 * ε_t0 * Δ := by have := hp.hεt0_pos; positivity
+      have : |p 0 - q 0| = 0 := le_antisymm (by nlinarith) (abs_nonneg _)
       exact sub_eq_zero.mp (abs_eq_zero.mp this)
     have hp1_eq : p 1 = q 1 := by
       simp only [G, hp0_eq, Matrix.cons_val_one, Matrix.cons_val_zero] at h1
@@ -511,7 +527,9 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     simp only [h1, h2, hnq, inv_one, one_smul, s31cCircleIso_one, Bool.false_eq_true, ↓reduceIte,
       G, χ, wψ, δ_v, sub_self, mul_zero, Real.smoothTransition.zero_of_nonpos le_rfl,
       sub_zero, one_mul, zero_mul, add_zero, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    congr 1; congr 1; ext i; fin_cases i <;> simp <;> ring
+    congr 1; congr 1
+    refine Prod.ext ?_ rfl
+    ext i; fin_cases i <;> (simp; try ring)
   · intro q
     rw [hAF]
     have h1 : (euc4ToEuc2Prod (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1))).1 = (3 / 2 : ℝ) • q.1.1.1 := by
@@ -524,7 +542,11 @@ theorem cdx25B2_topExit_flat_to_polar_tube4D
     simp only [h1, h2, hnq, hun, s31cCircleIso_one, Bool.false_eq_true, ↓reduceIte,
       G, χ, wψ, rtop, show (2 : ℝ) * (3 / 2 - 1) = 1 by norm_num,
       Real.smoothTransition.one_of_one_le le_rfl, sub_self, zero_mul, zero_add, one_mul, mul_one,
-      add_sub_cancel, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    congr 1; congr 1
+    refine Prod.ext ?_ ?_
+    · ext i; fin_cases i <;> (simp; try ring)
+    · congr 1; ring
   · intro z hz
     let u := (euc4ToEuc2Prod z).1
     let w := (euc4ToEuc2Prod z).2

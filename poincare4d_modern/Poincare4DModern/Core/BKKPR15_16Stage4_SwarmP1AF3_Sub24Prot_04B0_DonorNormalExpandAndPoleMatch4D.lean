@@ -139,8 +139,9 @@ theorem sub24Prot_04B0_normal_scale_annulus_euc
         field_simp [hx0.ne']
       have hd_map := (hd_h.comp_hasFDerivAt x hd_norm).smul (hasFDerivAt_id x)
       have hinj : Function.Injective (fderiv ℝ (fun y : Euc 2 => (rFn ‖y‖ * ‖y‖⁻¹) • y) x) := by
-        rw [show (fun y : Euc 2 => (rFn ‖y‖ * ‖y‖⁻¹) • y) = ((fun s => rFn s * s⁻¹) ∘ norm) • id from rfl,
-          hd_map.fderiv, injective_iff_map_eq_zero]
+        have hd_map' : HasFDerivAt (fun y : Euc 2 => (rFn ‖y‖ * ‖y‖⁻¹) • y) _ x :=
+          hd_map.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl)
+        rw [hd_map'.fderiv, injective_iff_map_eq_zero]
         intro w hw
         simp only [add_apply, ContinuousLinearMap.smulRight_apply, smul_apply,
           ContinuousLinearMap.id_apply, innerSL_apply_apply, smul_eq_mul, Function.comp_apply, id_eq] at hw
@@ -167,7 +168,7 @@ theorem sub24Prot_04B0_normal_scale_annulus_euc
         rwa [show (fderiv ℝ f z) w = 0 from hw] at h
       have hw1 : euc4FstCLM w = 0 := by
         have hrad_d : DifferentiableAt ℝ (fun y : Euc 2 => (rFn ‖y‖ * ‖y‖⁻¹) • y) u := by
-          have hnorm := (contDiffAt_id.norm ℝ hune)
+          have hnorm : ContDiffAt ℝ ∞ (fun y : Euc 2 => ‖y‖) u := contDiffAt_id.norm ℝ hune
           exact (((hrFn_cd.contDiffAt.comp u hnorm).mul (hnorm.inv (norm_ne_zero_iff.mpr hune))).smul
             contDiffAt_id).differentiableAt (by simp)
         have hrad_d0 : HasFDerivAt (fun y : Euc 2 => (rFn ‖y‖ * ‖y‖⁻¹) • y)
@@ -267,8 +268,10 @@ theorem sub24Prot_04B0_normal_scale_annulus_euc
     have ht1 : 2 * ((3 / 2 : ℝ) - 1) = 1 := by ring
     rw [ht1, Real.smoothTransition.one_of_one_le le_rfl]
     congr 1; apply Prod.ext
-    · congr 1; ring
-    · congr 1; ring
+    · refine congrArg (· • tgReflX2D b_q q.1.1.1) ?_
+      rw [mul_assoc, inv_mul_cancel₀ (by norm_num : (3 / 2 : ℝ) ≠ 0)]; ring
+    · refine congrArg (· • tgReflX2D b_w q.1.2.1) ?_
+      ring
   · intro z hz
     obtain ⟨hn1, hn2⟩ := hf_norm z hz
     refine ⟨by rw [hn1]; dsimp only [rFn]; nlinarith [hz.1],

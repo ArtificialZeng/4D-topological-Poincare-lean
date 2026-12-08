@@ -67,7 +67,8 @@ theorem cdxSolUltra_self_hit_outside_one_sheet_ambient_support
   intro hp
   let v : ClosedD2 := (Sel.partner p.1 p.2).2
   have hHit : (G.C p.1).disc.core p.2.1 = (G.C p.1).disc.core v := by
-    simpa only [hself, v] using Sel.partner_hit p.1 p.2
+    exact (Sel.partner_hit p.1 p.2).trans
+      (congrArg (fun x : Idx => (G.C x).disc.core v) hself)
   let q : StandardHandle := (v, ⟨0, mem_closedBall_self zero_le_one⟩)
   have hq : (G.C p.1).disc.framing q ∈ S := by
     change (G.C p.1).disc.core v ∈ S
@@ -100,7 +101,8 @@ theorem cdxSolUltra_no_actual_self_hit_clear_by_one_sheet_ambient_push
   have hp := cdxSolUltra_self_hit_outside_one_sheet_ambient_support Sel p hself hsep S hS_local
   apply hClear p.2.1 (mem_ball_self hrad)
   rw [hFix _ hp]
-  simpa only [hself] using Sel.partner_hit p.1 p.2
+  exact (Sel.partner_hit p.1 p.2).trans
+    (congrArg (fun x : Idx => (G.C x).disc.core (Sel.partner p.1 p.2).2) hself)
 
 end SelectedCrossingObstruction
 

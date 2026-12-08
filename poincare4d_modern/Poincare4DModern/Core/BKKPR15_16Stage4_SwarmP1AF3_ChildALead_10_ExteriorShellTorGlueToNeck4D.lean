@@ -119,14 +119,14 @@ theorem childALead10_chordS1_eq_rotAngle2D {s : ℝ} (hs : |s| ≤ 1) :
   have hs2 : -(1 : ℝ) ≤ s / 2 ∧ s / 2 ≤ 1 := by
     have h := abs_le.mp hs; constructor <;> linarith
   ext i; fin_cases i
-  · simp only [chordS1, rotAngle2D, torusBaseE0, Matrix.cons_val_zero, Matrix.cons_val_one,
-      mul_one, mul_zero, sub_zero]
+  · simp only [chordS1, rotAngle2D, torusBaseE0, Fin.zero_eta, Matrix.cons_val_zero,
+      Matrix.cons_val_one, mul_one, mul_zero, sub_zero]
     rw [Real.cos_two_mul', Real.sin_arcsin hs2.1 hs2.2, Real.cos_arcsin]
     have hsq : Real.sqrt (1 - (s / 2) ^ 2) ^ 2 = 1 - (s / 2) ^ 2 :=
       Real.sq_sqrt (by nlinarith [hs2.1, hs2.2])
     nlinarith
-  · simp only [chordS1, rotAngle2D, torusBaseE0, Matrix.cons_val_zero, Matrix.cons_val_one,
-      mul_one, mul_zero, add_zero]
+  · simp only [chordS1, rotAngle2D, torusBaseE0, Fin.mk_one, Matrix.cons_val_zero,
+      Matrix.cons_val_one, mul_one, mul_zero, add_zero]
     rw [Real.sin_two_mul, Real.sin_arcsin hs2.1 hs2.2, Real.cos_arcsin]
     have harg : 1 - (s / 2) ^ 2 = 1 - s ^ 2 / 4 := by ring
     rw [harg]; ring
@@ -247,20 +247,20 @@ theorem childALead10_torusShell_arcSlide_regularAnnulus4D
       (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (euc4SndCLM z) (1 : Fin 2)).trans_lt hz.2.2
     have h1 := abs_lt.mp hn1
     have hRdiff : |R_out - R_in| < 1 / 8 := abs_lt.mpr ⟨by linarith, by linarith⟩
-    have hR_in_range : 7 / 8 < RFun ‖euc4FstCLM z‖ ∧ RFun ‖euc4FstCLM z‖ < 5 / 4 := by
+    have hR_in_range : 3 / 4 < RFun ‖euc4FstCLM z‖ ∧ RFun ‖euc4FstCLM z‖ < 11 / 8 := by
       let r := ‖euc4FstCLM z‖
-      have hconv : RFun r = (1 - 2 * (r - 1)) * R_in + (2 * (r - 1)) * R_out := by dsimp only [RFun]; ring
       have hdiff_le : |2 * (r - 1) * (R_out - R_in)| ≤ (1 + 2 * δ_u) * |R_out - R_in| := by
         rw [abs_mul, abs_mul, abs_of_pos two_pos]
         have hr1 : |r - 1| ≤ 1 / 2 + δ_u := abs_le.mpr ⟨by linarith [hz.1], by linarith [hz.2.1]⟩
         nlinarith [abs_nonneg (R_out - R_in)]
       have hR_est : RFun r - R_in = 2 * (r - 1) * (R_out - R_in) := by dsimp only [RFun]; ring
       have habs : |RFun r - R_in| < 1 / 8 * (9 / 8) := by
+        rw [hR_est]
         have : (1 + 2 * δ_u) * |R_out - R_in| ≤ (9 / 8 : ℝ) * |R_out - R_in| :=
           mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg _)
         nlinarith
       have h' := abs_lt.mp habs
-      exact ⟨by linarith, by linarith⟩
+      exact ⟨by linarith [h'.1], by linarith [h'.2]⟩
     have hδ_lt : δ_r < 1 / 16 := by
       have hm : min R_in R_out < 9 / 8 := lt_of_le_of_lt (min_le_left _ _) hRin_hi
       linarith
@@ -392,9 +392,13 @@ theorem childALead10_torusShell_arcSlide_regularAnnulus4D
         ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).contDiffAt
           (isOpen_torusThickOpenDom.mem_nhds hdom)
       have hθ_at : ContDiffAt ℝ ∞ (fun w => if isB then torusThickInvPhi w else torusThickInvTheta w) (F z) := by
-        cases isB; · simpa using hth_at; · simpa using hph_at
+        cases isB
+        · simpa using hth_at
+        · simpa using hph_at
       have hφ_at : ContDiffAt ℝ ∞ (fun w => if isB then torusThickInvTheta w else torusThickInvPhi w) (F z) := by
-        cases isB; · simpa using hph_at; · simpa using hth_at
+        cases isB
+        · simpa using hph_at
+        · simpa using hth_at
       have hv_ne0 : torusThickInvV (F z) ≠ 0 := by
         rw [hv_eq]; intro h0
         have hn := congrArg norm h0
@@ -621,21 +625,13 @@ theorem childALead10_passive_to_neckEntry_regularAnnulus4D
     (hγ_ne : γ_p ≠ 0) (hγ_lt : |γ_p| < Real.pi)
     (ht0 : 0 < t) (ht : t < 1 / 4) :
     let s_ch : ℝ := if sgn then t else -t
-    let θ_ch : BoundaryS1 := ⟨chordS1 s_ch, mem_sphere_zero_iff_norm.mpr (by
-      have hle : |s_ch| ≤ 1 := by dsimp only [s_ch]; split_ifs <;> simp [abs_of_pos ht0] <;> linarith
-      rw [childALead10_chordS1_eq_rotAngle2D hle, norm_rotAngle2D]
-      simp [torusBaseE0, EuclideanSpace.norm_eq])⟩
     let θ_neck : BoundaryS1 :=
       if isB then
         ⟨WithLp.toLp 2 ![if sgn then (1 : ℝ) else -1, 0], mem_sphere_zero_iff_norm.mpr (by
-          have h := childALead10_euc2_norm_sq (WithLp.toLp 2 ![if sgn then (1 : ℝ) else -1, 0])
-          split_ifs at h ⊢ <;> simp at h <;> nlinarith [norm_nonneg (WithLp.toLp 2 ![(1 : ℝ), 0] : Euc 2),
-            norm_nonneg (WithLp.toLp 2 ![(-1 : ℝ), 0] : Euc 2)])⟩
+          cases sgn <;> simp [EuclideanSpace.norm_eq, Fin.sum_univ_two])⟩
       else
         ⟨WithLp.toLp 2 ![0, if sgn then (1 : ℝ) else -1], mem_sphere_zero_iff_norm.mpr (by
-          have h := childALead10_euc2_norm_sq (WithLp.toLp 2 ![0, if sgn then (1 : ℝ) else -1])
-          split_ifs at h ⊢ <;> simp at h <;> nlinarith [norm_nonneg (WithLp.toLp 2 ![(0 : ℝ), 1] : Euc 2),
-            norm_nonneg (WithLp.toLp 2 ![(0 : ℝ), -1] : Euc 2)])⟩
+          cases sgn <;> simp [EuclideanSpace.norm_eq, Fin.sum_univ_two])⟩
     ∃ A : Cdx25B2RegularAnnulus Euc4,
       (∀ u : BoundaryS1,
         A.F (euc2ProdToEuc4 (u.1, 0)) =
@@ -651,7 +647,11 @@ theorem childALead10_passive_to_neckEntry_regularAnnulus4D
         A.F z ∈ torusThickOpenDom ∧
         R_neck - δ_r ≤ ‖torusThickInvV (A.F z)‖ ∧
         ‖torusThickInvV (A.F z)‖ ≤ R_neck + δ_r) := by
-  intro s_ch θ_ch θ_neck
+  intro s_ch θ_neck
+  let θ_ch : BoundaryS1 := ⟨chordS1 s_ch, mem_sphere_zero_iff_norm.mpr (by
+    have hle : |s_ch| ≤ 1 := by dsimp only [s_ch]; split_ifs <;> simp [abs_of_pos ht0] <;> linarith
+    rw [childALead10_chordS1_eq_rotAngle2D hle, norm_rotAngle2D]
+    simp [torusBaseE0, EuclideanSpace.norm_eq])⟩
   have hmin : min R_neck R_neck = R_neck := min_self R_neck
   have hmax : max R_neck R_neck = R_neck := max_self R_neck
   obtain ⟨A, hIn, hOut, hDisj, hBand⟩ :=
@@ -663,7 +663,7 @@ theorem childALead10_passive_to_neckEntry_regularAnnulus4D
     let q : attachingRegion := ⟨(boundaryS1ToD2 u, ⟨0, mem_closedBall_self zero_le_one⟩), u.2⟩
     have hq := hIn q
     change A.F (euc2ProdToEuc4 (u.1, 0)) = _ at hq
-    rw [hq]; cases isB <;> simp [q, θ_ch, rotAngle2D_zero]
+    rw [hq]; cases isB <;> simp [q, θ_ch, boundaryS1ToD2, rotAngle2D_zero]
   · intro u
     let q : attachingRegion := ⟨(boundaryS1ToD2 u, ⟨0, mem_closedBall_self zero_le_one⟩), u.2⟩
     have hq := hOut q
@@ -672,7 +672,7 @@ theorem childALead10_passive_to_neckEntry_regularAnnulus4D
     unfold torusChordMap
     rw [euc4ToEuc2Prod_euc2ProdToEuc4]
     cases isB <;> cases sgn <;>
-      simp [q, θ_ch, θ_neck, s_ch, rotAngle2D_zero, childALead10_chordS1_zero]
+      simp [q, θ_ch, θ_neck, s_ch, boundaryS1ToD2, rotAngle2D_zero, childALead10_chordS1_zero]
 
 end TorusShellConnectors
 
@@ -714,7 +714,9 @@ theorem childALead10_lift_torusShell_to_stage1
       hcd := hComp_cd
       hbij := hComp_bij
       hinj := hComp_inj }
-  refine ⟨A_M, fun _ _ => rfl, Set.image_comp _ _ _, ?_⟩
+  refine ⟨A_M, fun _ _ => rfl, by
+    change (st.torusMap j ∘ A.F) '' cdx25B_annulus = _
+    exact Set.image_comp _ _ _, ?_⟩
   rw [Set.disjoint_left]
   rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, hEq⟩
   have hzw : A.F z = w := hInj_union (Or.inr ⟨z, hz, rfl⟩) (Or.inl hw) hEq.symm

@@ -1,18 +1,194 @@
 # Astra25 endgame handoff
 
-Verified 2026-12-08 00:19 UTC.
+Verified 2026-12-08 01:40 UTC.
+
+## Enriched Euclidean separator, capped transfers and same-body exit
+
+The requested positive-genus Case-A body with both children, `CdxUltra25BInnerCandidateFactory`, and `CdxUltra25BClosedLocRestoreChoice CdxUltra25BNoPuncturesOrCoreEntryPred` remain open. The new Euclidean instance has genuine selected A and B self-crossings. Its B partner excludes a selected wide Case-A body for this choice of generic family and selection. Other choices remain available to the existential factory.
+
+### What the Euclidean construction supplies
+
+At each control radius the input is `a4WitnessDETInput`. The proof chooses one prepared output, probe, Stage-1 handoff, enriched separator, generic family and selection. The receiving Stage-1 surface has genus at least two. There are distinct occupied A and B indices on the same parallel handle. Each selected partner is on its own source branch, both branch core obstacles are inhabited, and the entire selected index type is finite. A local construction deliberately introduces the transverse self-pairs in the generic cap family; the separate forced parallel handle comes from a collision of Whitney-core parameters. The proof of finiteness uses the unique Whitney label of this input and finiteness over the partner label.
+
+Two families of embedded punctured transverse tori are reserved on that same data. All full donor tori avoid every selected crossing value. A cap on each of the two basis curves of each thinned donor has finite double points and the stated top-cap properties. Its full framing misses Stage 1, every crossing mark and every other full donor. Its open framing misses its own thinned body. The top caps may meet one another. On each occupied donor a receiving collar of positive angular width clears the full framings of **all** top caps, including its own two. Its initial normal width can be any prescribed value in `(0,1]`. Its two face equations hold for every attaching parameter and either reflection choice. The proof separates the outer chord rim from the cap interiors and attaching maps, then uses compactness to retain that separation on the closed collar.
+
+On these same donors, `cdxAstra25_euclidean_occupied_capped_transfers` has two exterior-annulus conclusions. One preserves the complete original closed generic cores and prescribes both core circles. The other takes a normal reflection and strictly positive upper width for each tube, prescribes both faces for every `q : attachingRegion`, and protects the original cores up to their individual collar cutoffs, including all selected crossings. Each conclusion supplies pairwise disjoint exterior annuli in the receiving neighborhoods, a positive common clearance from the indicated obstacles, and pairwise disjoint open rooms surrounding the original crossings. The closed rooms miss all full donors, all full top framings and the entire chosen annulus family. The full-dimensional exterior theorem uses trimmed cores because the attaching rim of an original generic cap lies on its own parallel torus, as proved by `cdxAstra25_generic_rim_on_parallel_torus`. The two conclusions can choose different annuli and rooms.
+
+For every marked self-crossing and either assigned donor bank, one can transfer the core to its assigned pole. The transfer retains the original boundary framing, and exactly deletes the marked crossing from the intersection between the changed source patch and the retained part. Its regular source annulus lies inside that mark's room and can have arbitrarily small positive normal width. Each transfer compares against the same original generic family. The theorem does not assert that the modified disks collectively form an embedded family. Moreover the new central point belongs to the Stage-1 thickening and hence to `s2bZopen`.
+
+### Scope of the obstruction and the missing junctions
+
+The six tests in `CdxUltra25B_03C` use `extra05_r1WhitRadius` for the entire cap framing. The support of a local surgery measured from a marked parameter does not imply support in `‖u‖ < 1/2` measured from the original disk center. The per-branch core obstacle is the union of `v5cStage1ExtObstacle S1 x.1` and, over all labels, the A zero-sections and exact B dual cores. Each exact B dual core contains the B zero-section and the exact neck/slab. Nonzero normal coordinate in the B framing distinguishes points in a single embedded chart. It supplies no global injectivity across different sheets of an immersed disk. The compiled `caseASep_exists_embedded_B_sep_of_clean_MB1` asks explicitly for collective B-core injectivity, B/A separation and inner-to-outer clearance.
+
+`cdxAstra25_euclidean_caseA_source_displacement` gives a quantitative constraint. For disjoint open patches around the two source parameters of the actual transverse B self-hit, a positive displacement on at least one patch is necessary for every all-Case-A reconstruction on that handoff, including a reconstruction using a different separator. The threshold is relative to the displayed generic family. Neither this estimate nor the forced B partner rules out candidates far from that family.
+
+BKKPR, *The Disc Embedding Theorem*, Proposition 16.2 (printed pp. 254–256), separates the old caps from the Stage-1 caps in Figs. 16.10–16.11. The self-hit realized here is internal to the Stage-1 cap family and belongs to the push-down and transfer step of Fig. 16.12. Intersections among the resulting top caps are allowed. Fig. 16.13 subsequently requires separation from the old caps. The completed controlled splice from each cut source, via the exterior tube, into a capped transverse body remains open. In the framed tube construction the pole-side face has normal circle radius `R_hi > 1` in the retained-base chart. The available receiver has an inner chord face of radius `c < 1/4` in the donor chart. The center equality at the pole imposes no equality of these full faces. A chart transition, framed matching for all attaching parameters, and clearance for the joined body are needed. These numerical radii are measured in different coordinates.
+
+On an independently supplied Case-A selection, `cdxAstra25_same_body_descent_predecessor` starts with one fixed `D, CA`. Its sphere-side `A` meets `J`, and a new positive-width annulus `T` meets the narrowed exit `E` for every attaching parameter. The outer boundary of `E` is the literal ChildB boundary of this body. The open part of `T` misses `E` and its full image clears the ChildA and sphere-side pieces. A framed connector from `J.outer` to `T.inner` is still needed by this construction. The previously compiled `cdxAstra25_selectedV2_iff_no_punctures` prevents applying the V2 ChildA constructor at an actual puncture. The donor top caps in the Euclidean theorem attach to `sub25BInj_thinDonorBoundary`. A `CdxUltra25WideCoreEntryCap` requires the actual wide basis boundary and clearance from the chosen branch bodies. Those fields are not supplied by donor capping.
+
+### Build and integrity
+
+All owned targets were checked with the required single-target `lean_slot_exec.sh` queue and Lean 4.35.0. The table gives suffixes after `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_`. Each owned target has a successful build, zero target warnings and errors, fewer than 600 source lines, and zero whole-word matches for the nine prohibited tokens. The following target traces give the exact theorem names and transitive axiom sets. `Poincare4DModern/Final/Poincare4DTopological.lean` retains SHA256 `cc2d50a6e69551b002c8cd09a0a47b04012f310d03e3f06d74c9ac035b059d1c`; the frozen endpoint and invariant received no source edits.
+
+| Module suffix | Lines | Source SHA256 | Compiled .olean SHA256 |
+| --- | ---: | --- | --- |
+| `CdxAstra25_PositiveInputAudit4D` | 120 | `49cf212bf33f2a294c8abd5d34c28c8396a236038c454829037a07587558ac40` | `c341458cba396e43474ae4175f103125cfe3fc7b84ea21664d08d6e712dbca6a` |
+| `CdxAstra25_ProtectedExitDescent4D` | 218 | `eb2f5d1dbfe41e2836065177fbeb5d069a489ab2af4d219bfdae27eeff1cf2ff` | `480cae876d39613971af263d84c59f81463e65bd0572dfe7157c9c65c5b0e4a2` |
+| `CdxAstra25_ControlledTransfer4D` | 264 | `4fc645b2a11651cb0f6906fb54aa121d29c255730c76fcba12fa6740e69aa628` | `8a4a2e6671b8f1a7c531b0cfd59c1c896f2050ff62680750d131ca70740193b7` |
+| `CdxAstra25_CappedTransferRim4D` | 115 | `2ca341efb0faef33da3ff3cc5a73bddf47896bcda2cb2557cac23b5206d6cd40` | `76ba99748478c0f978956eca3701508fd6d30d3059fb1e89a2d5ab3e0ca5e83b` |
+| `CdxAstra25_CappedCrossingDonors4D` | 172 | `962aebd2e2e66b132e21591344f26a40b44febba0fd057db58e65ad9cbd7ead5` | `64f8803efdb2897a07c9d183f8b2b652f974229ac9512d13ab0d5c306a7dc710` |
+| `CdxAstra25_CappedExteriorAnnuli4D` | 140 | `5a3eee50d096266b28a75d6056cc3f87cabb0639232a9186497111f6c442caa8` | `6f2c7ce786e06e335a3db34bb36b62c3d708871d174c2455a4b892b342f0e310` |
+| `CdxAstra25_CappedFramedExterior4D` | 165 | `eb09b6f67ab623028531ca83d8322f35e1a938b43723354c93c6c6b1beda27b2` | `a79b050ae7f269ef48e52218fc08da5c5ca2f26be749f022880e32d6d04940db` |
+| `CdxAstra25_EuclideanCappedTransfers4D` | 102 | `00caaf8d69bc60ffb6396fd4eee3fdd122078b2982b3db2aa0b27bab78409272` | `fe9c1347af0ea5c715e65ee09279b2018e5bcf632d49e105d7a04a3bf809dc79` |
+| `CdxAstra25_EuclideanCappedRooms4D` | 158 | `51bf0414252f088617dc55e99bbacca8a8fbad37430b7c3e5cdfec0676347f94` | `d0bd7b7d566b4a8237ddae6be16040abc9b1dd29baf286a39d61124e7e62e1f3` |
+| `CdxAstra25_CappedReceivingCollar4D` | 191 | `c57cad9a7c5a523c80111834d146acb4f7673b550d4e95ab6de2d84e381e4583` | `fa8225f049983e3da90b80d36dff422a1fc9462c1de9f423be16a4648bc8effb` |
+
+#### Verbatim owned-target output
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PositiveInputAudit4D.lean:118:0: 'Poincare4DModern.Core.cdxAstra25_transverse_self_displacement_on_patches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PositiveInputAudit4D.lean:119:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_caseA_source_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ProtectedExitDescent4D.lean:116:0: 'Poincare4DModern.Core.cdxAstra25_regular_predecessor_at_inner_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ProtectedExitDescent4D.lean:216:0: 'Poincare4DModern.Core.cdxAstra25_same_body_descent_predecessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ControlledTransfer4D.lean:261:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_protected_transfer_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ControlledTransfer4D.lean:262:0: 'Poincare4DModern.Core.cdxAstra25_full_donors_off_all_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ControlledTransfer4D.lean:263:0: 'Poincare4DModern.Core.cdxAstra25_source_charts_off_entire_donor_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedTransferRim4D.lean:113:0: 'Poincare4DModern.Core.CdxAstra25CappedSelfTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedTransferRim4D.lean:114:0: 'Poincare4DModern.Core.cdxAstra25_capped_self_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedCrossingDonors4D.lean:171:0: 'Poincare4DModern.Core.cdxAstra25_cap_selected_donors_off_crossings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedExteriorAnnuli4D.lean:113:0: 'Poincare4DModern.Core.cdxAstra25_exterior_annuli_of_capped_donors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedExteriorAnnuli4D.lean:139:0: 'Poincare4DModern.Core.cdxAstra25_capped_donors_with_exterior_annuli' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedFramedExterior4D.lean:163:0: 'Poincare4DModern.Core.cdxAstra25_generic_rim_on_parallel_torus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedFramedExterior4D.lean:164:0: 'Poincare4DModern.Core.cdxAstra25_framed_annuli_of_capped_donors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanCappedTransfers4D.lean:101:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_finite_enriched_crossings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanCappedRooms4D.lean:91:0: 'Poincare4DModern.Core.cdxAstra25_rooms_for_capped_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanCappedRooms4D.lean:101:0: 'Poincare4DModern.Core.cdxAstra25_marked_handle_excludes_selected_body' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanCappedRooms4D.lean:157:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_occupied_capped_transfers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedReceivingCollar4D.lean:190:0: 'Poincare4DModern.Core.cdxAstra25_capped_receiving_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+#### Read-only dependency checks
+
+The previously pending narrow-threshold and two-sided donor-cap producers now have compiled receipts. The first attempt at `SwM1Donor_03` failed on the cap-boundary equality orientation and the namespace of the compact full-torus lemma. A subsequent sibling version compiled. The retained traces below refer to the current artifacts. The `SwPosGenus_01` dependency emits three unused-variable warnings at lines 683–684. All ten owned modules have warning-free target traces.
+
+The read-only diagnostic build of `Cdx25P1_57_MeridianCorridorReserve4D` at SHA256 `61f267fb58331d76563aa2f24e252b04538e92d5e5e70b48f04158f66dec8385` returned exit 1. The messages were `dsimp made no progress` at 1416 and `Unknown constant Set.disjoint_empty_left` at 1428. The proposed `Cdx25P1_58` consumer also takes the all-Case-A selection as input. A consumer of that assumption would still require a legal positive upstream selection.
+
+| Module suffix | Lines | Source SHA256 | Compiled .olean SHA256 |
+| --- | ---: | --- | --- |
+| `SwM1Donor_01B_Narrow512HalfThresholds4D` | 455 | `f507d6fc5a4f60926f91bee541d7a6d57e9192355fe1f2d74e2628b32dab8d0f` | `1e1c4c46e30db3c8fd9574aacc93898071251dfa722890fcf9b22fca31deb390` |
+| `SwM1Donor_01_ReservedDonorBridge4D` | 468 | `3dfa5c10c77bf3207d94a6d16ae32ba733d22cab111a8b78043a293fba6aab66` | `7408d5ab024ad45a0f0c1cc71f86b4aec1a6d484c017e26339fb7e4ab7bd4781` |
+| `SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D` | 604 | `d5fb6a3d50427871b3b8f08495280a1d33623326ec488d55e99925d85653730f` | `db8365ee2df899c70a8cb5974be4fdd646102116cfd729cf62ae69fdb3834731` |
+| `SwPosGenus_01_DonorCapAndDoublePts4D` | 1057 | `bef902524d7add21b5927b59a5eff66fc417096f400b6825906d1743a155822a` | `4e7b6ae31c190756da8fd4b47031e4b9771a6902c2acad97cff2c95ed96264f5` |
+| `SwPosGenus_02_TwoDonorEnrichedTopCaps4D` | 373 | `b1e5127a3ce45a101d4f9c44f3e0e24511fa47a2850113d8801bb030ce5a2bc2` | `b5c39cbca993f08e878fedd8b34452299ae0d7bbe3fb22a02ac694763946ea78` |
+| `SwPosGenus_03_FramedTwoBankDonorClosure4D` | 232 | `c875bee9b1afb56c5fb68951e1cfd3bd60e8eb62b9db8ae0687a2a3065f818cf` | `ecafe8c79ea3f3bf0dcfecbd1a0023b7e341d4c10e627d2fd0f3a7a20e9e27b6` |
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:448:0: 'Poincare4DModern.Core.swM1Donor_parSubCap_framing_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:449:0: 'Poincare4DModern.Core.swM1Donor_parSubCap_injOn_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:450:0: 'Poincare4DModern.Core.swM1Donor_parSubCap_dp_inner_and_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:451:0: 'Poincare4DModern.Core.swM1Donor_MB_par_outer_clear_neckSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:452:0: 'Poincare4DModern.Core.swM1Donor_MA_par_outer_clear_neckSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01B_Narrow512HalfThresholds4D.lean:453:0: 'Poincare4DModern.Core.swM1Donor_M1_half_offset_thresholds_narrowC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01_ReservedDonorBridge4D.lean:462:0: 'Poincare4DModern.Core.swM1Donor_exists_reservedDonor_topCaps_bothSides_of_Zext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01_ReservedDonorBridge4D.lean:463:0: 'Poincare4DModern.Core.swM1Donor_exists_reservedDonor_topCaps_bothSides_v3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01_ReservedDonorBridge4D.lean:464:0: 'Poincare4DModern.Core.swM1Donor_adaptive_actual_selected_hit_transfers_with_v3_topCaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01_ReservedDonorBridge4D.lean:465:0: 'Poincare4DModern.Core.swM1Donor_uncond_supply_with_bothSides_donor_topCaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_01_ReservedDonorBridge4D.lean:466:0: 'Poincare4DModern.Core.swM1Donor_hP1A_v3_of_halfwayAngularSub25_with_extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:597:0: 'Poincare4DModern.Core.swM1Donor_staticObs_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:598:0: 'Poincare4DModern.Core.swM1Donor_s2bLocalFillGropeUnion_sub_staticObs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:599:0: 'Poincare4DModern.Core.swM1Donor_M1_clear_staticObs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:600:0: 'Poincare4DModern.Core.swM1Donor_donor_disj_staticObs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:601:0: 'Poincare4DModern.Core.swM1Donor_exists_reservedDonor_topCaps_clear_bodies_and_otherDonors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwM1Donor_03_TwoDonorBankTopCapsAndBodies4D.lean:602:0: 'Poincare4DModern.Core.swM1Donor_twoDonorBank_full_with_exteriorTubes_topCaps_and_hTorClear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_01_DonorCapAndDoublePts4D.lean:1052:0: 'Poincare4DModern.Core.swPosGenus_M1_half_offset_thresholds_clear_bodies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_01_DonorCapAndDoublePts4D.lean:1053:0: 'Poincare4DModern.Core.swPosGenus_exists_reservedDonor_topCaps_clear_bodies_v3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_01_DonorCapAndDoublePts4D.lean:1054:0: 'Poincare4DModern.Core.swPosGenus_family_reservedDonor_topCaps_clear_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_01_DonorCapAndDoublePts4D.lean:1055:0: 'Poincare4DModern.Core.swPosGenus_round1V2_of_carrier_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_02_TwoDonorEnrichedTopCaps4D.lean:371:0: 'Poincare4DModern.Core.swPosGenus02_twoDonorBanks_topCaps_and_disjoint_exteriorTubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwPosGenus_03_FramedTwoBankDonorClosure4D.lean:230:0: 'Poincare4DModern.Core.swPosGenus03_framed_twoDonorBanks_topCaps_receiving_and_exteriorTubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+---
+
+## Earlier handoff
+
+Verified 2026-12-08 01:10 UTC.
 
 ## Actual A and B punctures on a legal Euclidean separator
 
 **A single legal upstream input now realizes a parallel handle with two distinct selected punctures on the same separator. The positive-genus wide body with both complete child caps, the inner candidate factory and the joint restore choice remain open.**
 
-For every input control radius, `cdxAstra25_euclidean_legal_selected_self_pairs` starts from `a4WitnessDETInput`. It constructs protected Stage 3, outward caps, a probe, a Stage-1 handoff, and a literal `Extra05Round1SeparatedCapsV2` on that handoff using the compiled `sub24Prot_exists_monotone_S1_and_sep_avoiding`. Both clearance statements hold on the same handoff, including the angular region reserved for transverse surface copies. The receiving surface has genus at least two. A single generic cap family on the original open and core obstacles realizes an A self-crossing and a B self-crossing over one specified parallel handle. Both branches have nonempty core obstacles. Every legal puncture selection pairs the two preimages of each marked crossing. The statement contains an actual selection and its two punctures. The chosen crossings were inserted into a legal generic family. They need not occur in every admissible replacement.
+For every input control radius, `cdxAstra25_euclidean_legal_selected_self_pairs` starts from `a4WitnessDETInput`. It constructs protected Stage 3, outward caps, a probe, a Stage-1 handoff, and a literal `Extra05Round1SeparatedCapsV2` on that handoff using the compiled `sub24Prot_exists_monotone_S1_and_sep_avoiding`. Both clearance statements hold on the same handoff, including the angular region reserved for transverse surface copies. The receiving surface has genus at least two. A single generic cap family on the original open and core obstacles realizes an A self-crossing and a B self-crossing over one specified parallel handle. Both branches have nonempty core obstacles. Every legal puncture selection pairs the two preimages of each marked crossing. The proof chooses an actual selection and its two punctures after inserting the marked crossings into the generic family.
 
-`cdxAstra25_real_fixed_family_wide_plan_obstruction` proves that every selection of this generic family precludes `CdxUltra25WideGlobalPlanGen` for every choice of the two control radii, Voronoi data and width. Both punctures and native Voronoi data exist. The obstruction follows from the forced B partner and the wide plan’s all-A property. Its scope is the particular family constructed on this separator. Choosing a different family or separator is still available in the joint factory.
+`cdxAstra25_real_fixed_family_wide_plan_obstruction` proves that every selection of this generic family precludes `CdxUltra25WideGlobalPlanGen` for every choice of the two control radii, Voronoi data and width. The theorem also supplies native Voronoi data. The obstruction follows from the forced B partner and the wide plan’s all-A property. Its scope is the particular family constructed on this separator. Choosing a different family or separator is still available in the joint factory.
 
-### Exterior framing on the source rim
+### Controlled push-down on these actual punctures
 
-`cdxAstra25_self_transfer_source_room` and `cdxAstra25_regular_self_source_annulus` produce a regular embedded annulus at positive normal width whenever the moved disk retains its original core outside a sufficiently small patch about the selected self-hit. The full annulus avoids the open obstacle, the branch core obstacle, all foreign branch cores and any additional closed set missing the original marked point. The source-side parametrization is exactly `W.extMap ∘ affDisc4D u d ∘ scaleV4D q`.
+`cdxAstra25_euclidean_reserved_self_transfers` chooses one separator, one generic family, one selection and a family of embedded punctured transverse tori for that selection. The two marked punctures have distinct, occupied, disjoint donor bodies. Each full donor torus also misses its assigned original crossing. At a fixed label, a point in one positive-offset torus cannot belong to any torus with offset below half that value. Finite partner fibers give simultaneous cutoffs for all marked points. Every donor body clears the Stage-1 thickenings. The full torus has a transverse pole on the retained sheet outside every closed excision disk. Shrinking the offsets below any prescribed positive cutoff is also possible. The theorem gives an individual transferred four-dimensional disk framing for each marked self-crossing, measured against the same original family.
+
+For each disk, the chosen point reaches its own assigned pole in a room of diameter controlled by `extra05E_r1BodyRadius`. In the split between the changed source patch and the retained part, the core intersection set loses exactly the marked physical crossing. Intersections with other original cap cores are preserved, as is avoidance of the separated A core and exact B dual cores. The retained rim has positive normal width, full-framing injectivity and clearance from the open obstacle, the branch core obstacle and every foreign parallel core. The source and donor rims are both regular framed annuli, with exact boundary parameterizations. Their full closed images are disjoint. The donor side clears every Stage-1 thickening and the old cap boundary wall. Its inner and outer faces have donor chord radii `c` and `1/4`, respectively. The source side uses the actual transferred framing on its own disk. The inner source mark on the moved disk lies in the receiving Stage-1 thickening and hence in `s2bZopen`. An exterior framed annulus joining the two rims, with obstacle clearance and compatible simultaneous surgery, is still needed. The cut bounds the support radius around the marked puncture. The separate bound `‖u‖ < 1/2` in the inner-candidate interface uses the origin of the original disk.
+
+The compiled `SwM1Donor_01A_EnrichedSepSupply4D` separately supplies an enriched separator. At final verification the split threshold producer `SwM1Donor_01B_Narrow512HalfThresholds4D` and the two-sided top-cap producer `SwM1Donor_01_ReservedDonorBridge4D` had no current compiled receipts. The completed Euclidean theorem ends at the two regular rims. It supplies neither a joint surgery nor the two top caps on a selected wide body.
 
 ### ChildA and the two ChildB ends on a supplied Case-A selection
 
@@ -41,12 +217,14 @@ In Proposition 16.2 the intersections between the old and primed cap families mu
 
 ## Build receipts for the current run
 
-The named targets were checked with the required slot wrapper and Lean 4.35.0. The final Lake traces record 19 modules, 49 printed declarations, zero target warnings and zero target errors. Every source passes the 600-line limit and the banned-token scan. The frozen root source SHA-256 at verification was `cc2d50a6e69551b002c8cd09a0a47b04012f310d03e3f06d74c9ac035b059d1c`.
+The named targets were checked with the required slot wrapper and Lean 4.35.0. The final Lake traces record 22 modules, 58 printed declarations, zero target warnings and zero target errors. Every source passes the 600-line limit and the banned-token scan. The frozen root source SHA-256 at verification was `cc2d50a6e69551b002c8cd09a0a47b04012f310d03e3f06d74c9ac035b059d1c`.
 
 | Module | Lines | Printed declarations | Source SHA-256 | Compiled .olean SHA-256 |
 | --- | ---: | ---: | --- | --- |
 | [ActualInput4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ActualInput4D.lean) | 269 | 2 | `e22543b2a5ab56dc664b560b40fd90edea365c75907eee0cfb236b339576ad1a` | `cf7b99dc9b62fb9f99974ace2127d3f7e7e51179f4b36ffbd418fb0b05a751a8` |
 | [BalancedWhitneyModel4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BalancedWhitneyModel4D.lean) | 146 | 6 | `3ab3b269fe7466fe50558e41878b570e0edd87a8bb7171da28fd96c6fab4d918` | `d60edad47a8d1dc2d724f00325faa83368db5629bb848645c8cd2920acaa1e5b` |
+| [DonorAvoidMarkedPoints4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_DonorAvoidMarkedPoints4D.lean) | 113 | 4 | `7ea0317bfc7f2dbad5a072587df2622eba1d8ffcc5b3de2e7e4ac8dccdae5b21` | `b94238086a5bfb144c6004805dad0fac0715556c39c380cd6cfbdeddd24fe941` |
+| [EuclideanReservedTransfers4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanReservedTransfers4D.lean) | 181 | 2 | `02af1e2a01504ec1022da311ef6e3bad96bb35231b7e07c93aee2022a685065e` | `6380f4c34c4683b52828c083a3a5d414ef04263e041bc12846d57e1eeca3c877` |
 | [EuclideanSelectedSelfPairs4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanSelectedSelfPairs4D.lean) | 95 | 1 | `b780a6fbb8ba4cc4499777e285b09f5c0d20545b96ea1d504f49c0c022fcc065` | `10f88c746108cce7fc88f31b5e23dc5a20d9c4b75db5c1d42361d0730bb1ee06` |
 | [FramedSelfRim4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_FramedSelfRim4D.lean) | 92 | 1 | `ae8af67d63640e13018845cf96707297e36966ecfaf1ec1536db869c0b28717e` | `01c67fae7eb133bd70e7a3742481a4ac8624f50fee1de88900b4b15c75e9f2be` |
 | [LowerWhitneyBand4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_LowerWhitneyBand4D.lean) | 147 | 2 | `4da67c89ffa37cd3bfd2c116de57a95adbb564a4b38d1c3e105e571307d9fb8d` | `cb608bbaec0e2e4ddb50f0d49d061f226dda6747a7f01a217bd5c600b1fe3f11` |
@@ -58,6 +236,7 @@ The named targets were checked with the required slot wrapper and Lean 4.35.0. T
 | [RealWidePlanObstruction4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_RealWidePlanObstruction4D.lean) | 90 | 1 | `e4f0a0566d7918f61f6dae59ba5f0af65589988d97257bc0659dd1de525e1a20` | `2e56b3c7d06e8171b4ceaec944a5f48a24f56da2de20bda4346a7b1323d75624` |
 | [ReparamWhitneyDisc4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_ReparamWhitneyDisc4D.lean) | 101 | 3 | `517d36119cd2802eb8c85b069e6346238cb00103497831584ca0950329d01504` | `5f7a405d10cd2bd682452245f735c7ad68a4ca65638ffbd79302505e3143547a` |
 | [SameBodyGeometry4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SameBodyGeometry4D.lean) | 218 | 2 | `0e7a1332d58d5b19837d15303f2ae3b5f33cfe2bf6dcc70d9dd1d63dd5cf4f22` | `b564f30b5059dacf1103b1ad77945590b14b74c7b88117f6aeb0f0e45cd9fe99` |
+| [SelectedDonorReserve4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedDonorReserve4D.lean) | 226 | 3 | `cc18c936ff0876ed36bbd6ac7404cb9d195925543f2a6bd1c6ce8b10e676e486` | `e811b19fb81a07cd9f8bf91098d458f64ad20f53a42e25db814c0eb00fb12aaa` |
 | [SelectedSelfHit4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedSelfHit4D.lean) | 139 | 5 | `1397af995e9940f33c9e9f4e4486f78492ccfb8eda3ea315b1400a231596aeee` | `11b03ad9c45035eb867680ae986558dff172bb122faf74c437b7555328f314a1` |
 | [SelfTransferRim4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelfTransferRim4D.lean) | 118 | 1 | `dc66973b4b80793d7620566d2155d98150b873c0a4228dca919229a1b104ca5b` | `a9c2b709b1e20a3b1be128b43b4763857af2feb436a96617af970096ce1a81fa` |
 | [UniqueWhitneyBase4D](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_UniqueWhitneyBase4D.lean) | 156 | 5 | `a57430002e488a2649c58241f2059983bbc5dbbd3890f55450767165bc799633` | `77dc812b5f0af753ee84c87b0cf7aec6ed6d207a78cc2f6b2e4b8152f005f04c` |
@@ -82,6 +261,18 @@ info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BalancedWhitn
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BalancedWhitneyModel4D.lean:143:0: 'Poincare4DModern.Core.cdxAstra25_balancedWhitney_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BalancedWhitneyModel4D.lean:144:0: 'Poincare4DModern.Core.cdxAstra25_balancedWhitney_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BalancedWhitneyModel4D.lean:145:0: 'Poincare4DModern.Core.cdxAstra25_balancedWhitney_only_crossings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_DonorAvoidMarkedPoints4D.lean:109:0: 'Poincare4DModern.Core.cdxAstra25_full_donors_below_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_DonorAvoidMarkedPoints4D.lean:110:0: 'Poincare4DModern.Core.cdxAstra25_selected_donors_off_marks_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_DonorAvoidMarkedPoints4D.lean:111:0: 'Poincare4DModern.Core.cdxAstra25_selected_donors_off_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_DonorAvoidMarkedPoints4D.lean:112:0: 'Poincare4DModern.Core.cdxAstra25_selected_full_donor_isCompact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanReservedTransfers4D.lean:179:0: 'Poincare4DModern.Core.cdxAstra25_reserved_self_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanReservedTransfers4D.lean:180:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_reserved_self_transfers' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_EuclideanSelectedSelfPairs4D.lean:94:0: 'Poincare4DModern.Core.cdxAstra25_euclidean_legal_selected_self_pairs' depends on axioms: [propext,
@@ -129,6 +320,11 @@ info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SameBodyGeome
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SameBodyGeometry4D.lean:217:0: 'Poincare4DModern.Core.cdxAstra25_same_body_protected_meridian_seam' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedDonorReserve4D.lean:223:0: 'Poincare4DModern.Core.cdxAstra25_selected_donor_reserve_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedDonorReserve4D.lean:224:0: 'Poincare4DModern.Core.cdxAstra25_selected_donor_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedDonorReserve4D.lean:225:0: 'Poincare4DModern.Core.cdxAstra25_donor_images_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_SelectedSelfHit4D.lean:134:0: 'Poincare4DModern.Core.cdxAstra25_parallel_handle_selected_self_pairs' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -170,6 +366,15 @@ info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_WhitneyKink4D
  Quot.sound]
 info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_WhitneyKink4D.lean:224:0: 'Poincare4DModern.Core.cdxAstra25_insert_regular_whitney_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+### Read-only geometric inputs
+
+| Declaration | Source SHA-256 | Compiled .olean SHA-256 |
+| --- | --- | --- |
+| [sub24Prot_exists_monotone_S1_and_sep_avoiding](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_03B_CloseHP1A_4D.lean) | `66d47d8dc439991c0410de19b8371b74f2726fbff086045e12f68dc2aa41017a` | `afe5205fb927fe80f1b4bb85733398774a97b81d3e836c1a7f18f3ec44101e04` |
+| [caseASep_wideGlobalPlan_forces_all_caseA](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CaseASep_07A_WidePlanCaseACollapse4D.lean) | `45b595ad0695c7db4ac0f47d9a81cb8214e71ec9909cf01a552bf2ff2dd5165a` | `a714b23f7547aa7f6fe4cb9dffa839167ddffccbedb9daa92a9655bd412f0c1c` |
+| [cdxUltra25B_controlled_localized_self_hit_to_retained_point](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_89_ControlledSelfDonor4D.lean) | `a169a5bd388b41710ec41906ea0fe583dba62861554953c0f85467323613f1ae` | `cd22f0da771da995001c27e687135dfcb12256c93f131eda2e7af8eb3ce16125` |
+| [cdxUltra25_actual_donor_regular_annulus](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_67A_ActualDonorRegularAnnulus4D.lean) | `23d1163acd208e2ad95dc60d0a36cf0b8632e0df69572b9094c887a9f3016931` | `2428cb88d347073bc7ed1782b1bbd3d5f8e4a4998303e805970b76f928046c92` |
 
 ## Historical receipts and earlier scope
 

@@ -126,7 +126,7 @@ theorem swPosGenus_M1_half_offset_thresholds_clear_bodies
       · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_open_disj_own_body l) ⟨p, hp_open, rfl⟩ hB
       · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_disj_punc l l) ⟨p, rfl⟩ hP
     · have h1 : (outCaps.toF3S2.clean.capB l).disc.framing p ∈ (Qv.Q.cornerChart l).chart.imgBall := by
-        rw [← outCaps.toF3S2.clean.capB_outer_eq l p hp_ge]
+        rw [outCaps.toF3S2.clean.capB_outer_eq l p hp_ge]
         exact (Qv.Q.cornerChart l).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart l).scale_four.le
           ⟨_, Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
             (swarmModelMeridianB_framing_subset_ball2 ⟨p, rfl⟩)), rfl⟩
@@ -193,13 +193,14 @@ theorem swPosGenus_M1_half_offset_thresholds_clear_bodies
       by_cases hlt : ‖(u : Euc2)‖ < 1 / 2
       · exact disjoint_left.mp (sep.hMB1_inner_clear_capBdy l m) ⟨u, hlt, rfl⟩ hm
       · have hge : 1 / 2 ≤ ‖(u : Euc2)‖ := not_lt.mp hlt
-        have hEq := sep.validMB1.hCollar l (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge
+        let p0 : StandardHandle := (u, ⟨0, mem_closedBall_self zero_le_one⟩)
+        have hEq := sep.validMB1.hCollar l p0 hge
         by_cases hlm : l = m
         · subst hlm
           have hmemB : (sep.M_B1 l).disc.core u ∈
               (outCaps.toF3S2.clean.capB l).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-            ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), mem_ball_zero_iff.mpr (hu.trans_lt (by norm_num)),
-              (outCaps.toF3S2.clean.capB_outer_eq l _ hge).trans hEq.symm⟩
+            ⟨p0, mem_ball_zero_iff.mpr (hu.trans_lt (by norm_num)),
+              (outCaps.toF3S2.clean.capB_outer_eq l p0 hge).trans hEq.symm⟩
           rcases hm with ⟨p, hp⟩ | ⟨p, hp⟩
           · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_open_disj_own_body l) hmemB
               (hp ▸ (Qv.Q.transverseSurface l).body.basisA_subset _ ⟨p, rfl⟩)
@@ -223,11 +224,11 @@ theorem swPosGenus_M1_half_offset_thresholds_clear_bodies
     · by_cases hlt : ‖(u : Euc2)‖ < 1 / 2
       · exact disjoint_left.mp (hM1_inner_clear_narrowC l).2 ⟨u, hlt, rfl⟩ hnar
       · have hge : 1 / 2 ≤ ‖(u : Euc2)‖ := not_lt.mp hlt
+        let p0 : StandardHandle := (u, ⟨0, mem_closedBall_self zero_le_one⟩)
         have hEq : (sep.M_B1 l).disc.core u = (outCaps.toF3S2.clean.capB l).disc.core u :=
-          (sep.validMB1.hCollar l (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge).trans
-            (outCaps.toF3S2.clean.capB_outer_eq l _ hge).symm
+          (sep.validMB1.hCollar l p0 hge).trans (outCaps.toF3S2.clean.capB_outer_eq l p0 hge).symm
         rw [hEq] at hnar
-        exact hCapB_open_outer_clear_Snar (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge
+        exact hCapB_open_outer_clear_Snar p0 hge
           (mem_ball_zero_iff.mpr (hu.trans_lt (by norm_num))) hnar
   obtain ⟨δA1, hδA10, hδA1⟩ := sub25BInj_compact_offset_clear_closed (sep.M_A1 l) hHalf_cpt
     ((hZbdy_cl.union hZns_cl).union hSnar_cl) hMA_half
@@ -389,8 +390,10 @@ theorem swPosGenus_M1_half_offset_thresholds_clear_bodies
       · subst hml; rcases hm with ⟨z_n, hz_n, hz_eq⟩ | ⟨_, ⟨p, hp, rfl⟩, hpEq⟩
         · exact hδnf_sub (Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0), ⟨u_h, huh_n, rfl⟩,
             hdist_z.trans_le (min_le_right _ _)⟩) (Or.inl ⟨_, ⟨z_n, hz_n, rfl⟩, hz_eq⟩)
-        · have hz_W := Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0),
-            ⟨(u_h, ⟨0, mem_closedBall_self zero_le_one⟩), ⟨huh_n.ge, rfl⟩, rfl⟩, hdist_z.trans_le (min_le_left _ _)⟩
+        · have hz_W : euc2ProdToEuc4 (u.1, SwarmV5.swarmCapOffset o) ∈ Metric.thickening δ_s K_slab :=
+            Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0),
+              ⟨(u_h, ⟨0, mem_closedBall_self zero_le_one⟩), ⟨huh_n.ge, rfl⟩, rfl⟩,
+              hdist_z.trans_le (min_le_left _ _)⟩
           have hEq_z := hWslab_inj hz_W (Metric.self_subset_thickening hδs0 K_slab ⟨p, hp, rfl⟩)
             (by rw [(sep.M_B1 m).disc.extMap_eq p, sep.validMB1.hCollar m p hp.1]; exact hpEq.symm)
           have hw1 := congrArg (fun z : Euc4 => (euc4SndCLM z) 1) hEq_z
@@ -425,12 +428,12 @@ theorem swPosGenus_exists_reservedDonor_topCaps_clear_bodies_v3
       Disjoint (Set.range (sep.M_B1 l).disc.core) Z_bodies) :
     ∃ α_top : Qv.Q.S.κ → ℝ, (∀ l, 0 < α_top l ∧ α_top l ≤ 1 / 200) ∧
       ∀ (l : Qv.Q.S.κ) (sgn : Bool) {α ρ : ℝ}
-        (hα0 : 0 < α) (hα_lt : α < α_top l) (hρ0 : 0 < ρ) (hρ8 : ρ ≤ α / 8)
+        (_hα0 : 0 < α) (_hα_lt : α < α_top l) (hρ0 : 0 < ρ) (_hρ8 : ρ ≤ α / 8)
         {hα16 : |α| ≤ 1 / 16} {hρ32 : ρ ≤ 1 / 32}
         (T : SwarmV5.SwarmLiftedParallelTorus Qv l sgn α ρ hα16 hρ0 hρ32)
-        {Z_obs : Set M} (hZobs_cl : IsClosed Z_obs)
-        (hZobs_sub : Z_obs ⊆ Z_bodies ∪ sub24NarrowClosedShellUnionC Qv c)
-        (hT_disj_Zobs : Disjoint (T.torusMap '' modelPuncturedTorus4D) Z_obs)
+        {Z_obs : Set M} (_hZobs_cl : IsClosed Z_obs)
+        (_hZobs_sub : Z_obs ⊆ Z_bodies ∪ sub24NarrowClosedShellUnionC Qv c)
+        (_hT_disj_Zobs : Disjoint (T.torusMap '' modelPuncturedTorus4D) Z_obs)
         {d : ℝ} (hd0 : 0 < d) (hd1 : d < 1),
         let D_thin := (T.torusMap ∘ torusNormalScale d) '' modelPuncturedTorus4D
         ∀ side : Bool,
@@ -517,7 +520,7 @@ theorem swPosGenus_exists_reservedDonor_topCaps_clear_bodies_v3
       · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_open_disj_own_body l) ⟨p, hp_open, rfl⟩ hB
       · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_disj_punc l l) ⟨p, rfl⟩ hP
     · have h1 : (outCaps.toF3S2.clean.capB l).disc.framing p ∈ (Qv.Q.cornerChart l).chart.imgBall := by
-        rw [← outCaps.toF3S2.clean.capB_outer_eq l p hp_ge]
+        rw [outCaps.toF3S2.clean.capB_outer_eq l p hp_ge]
         exact (Qv.Q.cornerChart l).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart l).scale_four.le
           ⟨_, Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
             (swarmModelMeridianB_framing_subset_ball2 ⟨p, rfl⟩)), rfl⟩
@@ -611,14 +614,15 @@ theorem swPosGenus_exists_reservedDonor_topCaps_clear_bodies_v3
           rw [T.basisB_eq p]
           exact (((Qv.capSmooth l (extra05_capBIdx Qv l)).swarmParSubCap sgn hB8 hρ0 hρ32).disc.agrees_boundary p).symm)
         CB
-        (swPosGenus_parSubCap_injOn_outer (sep.M_B1 l) (fun p₁ hp₁ p₂ hp₂ hEq => by
+        (swPosGenus_parSubCap_injOn_outer (sep.M_B1 l) (δ_inj := 1) (fun p₁ hp₁ p₂ hp₂ hEq => by
           rw [sep.validMB1.hCollar l p₁ hp₁.1, sep.validMB1.hCollar l p₂ hp₂.1] at hEq
           exact swarmMeridianB_handle_injective <|
             (Qv.Q.cornerChart l).chart.scaledEmbed_injOn (Qv.Q.cornerChart l).scale_four.le
               (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
                 (swarmModelMeridianB_framing_subset_ball2 ⟨p₁, rfl⟩)))
               (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
-                (swarmModelMeridianB_framing_subset_ball2 ⟨p₂, rfl⟩))) hEq) sgn hB8 hρ0 hρ32 (by linarith))
+                (swarmModelMeridianB_framing_subset_ball2 ⟨p₂, rfl⟩))) hEq) sgn hB8 hρ0 hρ32
+          (by rw [abs_neg, abs_of_pos (by linarith)]; linarith))
         (hCB_open_disj_nar.mono_right hT_sub_nar)
         (hdpB l sgn hB8 hρ0 hρ32 h8α_dpB).1 (hdpB l sgn hB8 hρ0 hρ32 h8α_dpB).2
         ((sep.validMB1.hSmall l).mono ((sep.M_B1 l).swarmParSubCap_range_subset sgn hB8 hρ0 hρ32))
@@ -701,23 +705,9 @@ theorem swPosGenus_family_reservedDonor_topCaps_clear_all
   let Z_other : Set M := ⋃ j : {j : _ // j ≠ i}, (T j.1).torusMap '' swarmFullThickTorus4D
   have hZother_cl : IsClosed Z_other := by
     refine (hLF.comp_injective Subtype.val_injective).isClosed_iUnion fun j => ?_
-    have hα200 : α j.1 ≤ 1 / 200 := (hα_lt j.1).le.trans (hα_top (l j.1)).2
-    have hEq : (T j.1).torusMap '' swarmFullThickTorus4D =
-        (Qv.Q.cornerChart (l j.1)).chart.scaledEmbed ''
-          (swarmParTorusMap (sgn j.1) (α j.1) (ρ j.1) '' swarmFullThickTorus4D) := by
-      ext y; constructor
-      · rintro ⟨z, hz, rfl⟩; rw [(T j.1).torusMap_eq]; exact ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-      · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨z, hz, ((T j.1).torusMap_eq z).symm⟩
-    rw [hEq]
-    have hCpt_par : IsCompact (swarmParTorusMap (sgn j.1) (α j.1) (ρ j.1) '' swarmFullThickTorus4D) :=
-      SwarmGeom2BTransversePunctureRoute.isCompact_swarmFullThickTorus4D.image
-        (contDiff_swarmParTorusMap (sgn j.1) (α j.1) (ρ j.1)).continuous
-    refine (hCpt_par.image_of_continuousOn
-      (((Qv.Q.cornerChart (l j.1)).chart.scaledEmbed_continuousOn
-        (Qv.Q.cornerChart (l j.1)).scale_four.le).mono fun _ hz => ?_)).isClosed
-    exact Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
-      (s24cModelParTorusShell_subset_ball2
-        (s24c_parTorus_subset_modelParTorusShell (sgn j.1) (hα0 j.1) hα200 (hρ0 j.1) (hρ8 j.1) hz)))
+    dsimp only [Function.comp_apply]
+    exact (SwarmGeom2BTransversePunctureRoute.isCompact_swarmFullThickTorus4D.image_of_continuousOn
+      ((T j.1).htor_cd.continuousOn.mono (T j.1).htor_dom_full)).isClosed
   have hZother_sub : Z_other ⊆ sub24NarrowClosedShellUnionC Qv c := by
     rintro _ hy
     rcases Set.mem_iUnion.mp hy with ⟨j, z, hz, rfl⟩

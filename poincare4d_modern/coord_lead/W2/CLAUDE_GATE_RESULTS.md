@@ -416,3 +416,88 @@ Closure walks (lead gate, same method as above; all exit 0, axioms = propext, Qu
 Reading: root slot 1 (`Sub2.4`) is closed; `hP1A_v3` now follows from ONE hypothesis (all of `Sub2.5`: for every Stage-1 output of the closed `Sub2.4` shape, a Stage-2 branch with a full `V0Round1WitnessV3`). The gate checks derivations only, not whether that hypothesis is provable.
 
 Not gated: `SwCaseAAlt_02_ClosedBCycleObstructionAndThinBSeam4D.lean` (07:48 local, no olean at the time, one occurrence of the word `sorry`). Facts read from source for the thin `b_B` proposal: the V3 fields `hGA/hGB_openBody_clear_bB` are consumed towards `hP1A_v3` only at `S32C_07B2:309`; the engine `s32c_stage_family_onePass_corridor_pushdown` (`S32C_07B1B:203`) takes `K_bB` as a free closed set and returns disjointness from that same set (lines 248–249); `v6StepDKbB` occurs in 67 files, `V0Round1WitnessV3` in 75, `V0CanonicalInv2V3` in 50. A thin variant must be a NEW parallel chain; editing `v6StepDKbB` in place would invalidate the closed chain, these gates and the clean rebuild.
+
+## 2026-12-08T02:25Z — audit on the user's request (Claude is not the lead)
+
+`Poincare4DModern.Core.cdxSolUltra_hP1A_v3_of_positiveOpenCapCoreSupply : CdxSolUltraPositiveOpenCapCoreSupply → hP1A_v3` in `…CdxSolUltra_04C_PositiveOpenCoreSupply4D.lean` (sha256 cc7a0bfd5560c01b): exit 0, closure 71,787, axioms propext / Classical.choice / Quot.sound, sorryAx_reached=false, unknown=0, unsafe_or_partial=0. Frozen `Core/TwoScaleProp16InterfaceV3_4D.lean` still 0dd39250b5d42d21; the file defining `v6StepDKbB` unchanged since 12-07 20:18 local (f107fa0e0c72a825). The hypothesis is not proved; it is universally quantified over `G` and `Sel`.
+
+## 2026-12-08T03:20Z — advisory scan (Claude is not the lead)
+
+`Poincare4DModern.Core.swV3BSub32_04B_hP1A_v3_of_canonical04A_positiveBranches` in `…SwV3BSub32_04B_ConditionalMasterBridge4D.lean` (sha256 961a17b859af4bd1): exit 0, closure 71,835, three standard axioms, sorryAx_reached=false, unknown=0, unsafe_or_partial=0. Hypothesis shape: `∃ r_res ρ_user cut_extra, ∀ instance, SwV3BSub32Canonical04AGood … → ∃ Bpos …` (a class of instances characterised by `Good`, not one named instance). Not proved. Root file unchanged (three placeholders).
+
+## 2026-12-08T04:05Z — advisory scan (Claude is not the lead)
+
+`Poincare4DModern.Core.sub24_08F3_hP1A_v3_of_canonical04A_splitPole_supply` in `…Sub24_08F3_Canonical04ASplitPoleJoinToHP1Av34D.lean` (sha256 7ec5210b584dc18e): exit 0, closure 71,644, three standard axioms, sorryAx_reached=false, unknown=0, unsafe_or_partial=0. Remaining hypothesis `hSupply`: on every instance with `SwV3BSub32Canonical04AGood` plus five donor-clearance facts (`b_clif` threshold, thin-donor clearance, foreign retained bases, top-cap framings off the donor puncture box), produce `∃ S2, CdxAstraV3BControlledInvariant η_fill Qv hLift S1 S2`. Not proved. Root file unchanged (placeholders). Notes 36 and 37 still unread by the swarm (access times unchanged).
+
+## 2026-12-08 05:15Z (13:15 UTC+8) — ledger wiring endpoints (advisory scan; one check each)
+
+| Theorem | Source file | SHA-256 (16) | Closure | Axioms | sorryAx / unknown / unsafe |
+|---|---|---|---|---|---|
+| `Poincare4DModern.Core.swFinal_hP1A_v3_of_ledger` | `BKKPR15_16Stage4_SwarmP1AF3_SwFinal_00_SupplyLedger4D` | `251858880dcb60c6` | 72,145 | propext, Quot.sound, Classical.choice | false / 0 / 0 |
+| `Poincare4DModern.Core.swFinal98_hP1A_v3_of_instPacks` | `BKKPR15_16Stage4_SwarmP1AF3_SwFinal_98_MasterAssemblyContract4D` | `df0b7e1082ec7c28` | 72,255 | propext, Quot.sound, Classical.choice | false / 0 / 0 |
+
+Both are CONDITIONAL (hypothesis `hLedger` / `hInst`: on every `SwFinalCanonical08F2Good` instance, produce the ledger / the four packs). `hP1A_v3` is still not proved. By the theorem heads: ledger has 45 fields; `swFinal98_ledger_of_instPacks` leaves 34 (four packs); `swFinal98_ledger_of_room01_pieces` leaves 21 hypotheses besides `hFull`, `h04A`.
+
+## 2026-12-08 05:30Z (13:30 UTC+8) — R1-A of command 40 (Claude lead)
+
+| Theorem | Source file | SHA-256 | Closure | Axioms | sorryAx / unknown / unsafe |
+|---|---|---|---|---|---|
+| `Poincare4DModern.Core.swFinal98B_hP1A_v3_of_instPacks` | `BKKPR15_16Stage4_SwarmP1AF3_SwFinal_98B_V3BInteriorWallContract4D` | `c97ecd374abc232f79b57a11f658623c5b6f24b172ef672f5b22d20a5239dfcd` | 72,198 | propext, Quot.sound, Classical.choice | false / 0 / 0 |
+
+CONDITIONAL (wall-patch contract: `hZeroWall` replaced by `SwFinal98BV3BBaseWall`). File frozen at this SHA by command 41. REQUEST-40-1 (Step 0 envelope certificate in `SwFinal_99B`) approved with conditions in command 41.
+
+## 2026-12-08 06:12Z（14:12 UTC+8）— R1-B：四步链合同 `SwFinal_99B`（修订版，REQUEST-40-1 三条件已并入）
+
+| 项 | 值 |
+| :--- | :--- |
+| 根 | `Poincare4DModern.Core.swFinal99B_hP1A_v3_of_staticEnv_4step_DAG` |
+| 源文件 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99B_ChainDAGToHP1Av34D.lean`（371 行，28,058 字节） |
+| `.lean` SHA-256 | `33e0a7977538898a4e4742fd8bfa5dc742a3a74ebad01589d78d3d209d057a7c` |
+| 闭包 | visited = 72,306 |
+| 公理 | `propext`, `Quot.sound`, `Classical.choice` |
+| `sorryAx` / unknown / unsafe | false / 0 / 0 |
+| 退出码 / 用时 | 0 / 45 s |
+| 结论 | **PASS，合同自此冻结**。陈述：`hStep0 → hStep1 → hStep2 → hStep3 → hP1A_v3`，恰四个假设。条件性结果，不是定理本身。 |
+
+核对（读源码）：`hStep0` 给出 `SwFinal99BQvGraphClamp ∧ (∀ …, SwFinalCanonical08F2Good → ∃ …, SwFinal99BStep0Env)`；`SwFinal99BStep0Env` 含 `hK_sub_Z : ∀ i, K_out_env i ⊆ Z_out_env` 与 `hKenv_eq`（`K_out_env` 的具体并集式），空包络退化被排除；无 `hStage1`；Step 3 包仍是 `SwFinal99AStep3OutAndCrossPack`（未加字段）。
+
+
+## 2026-12-08 13:26Z（21:26 UTC+8）— 支柱 1A 无条件闭合闸门：`SwFinal_99C_Closer4D`（`CLAUDE-CMD-56/57` 主控独立闸门 PASS）
+
+| 项 | 独立核验实测值 |
+| :--- | :--- |
+| 根定理 | `Poincare4DModern.Core.swFinal99B_hP1A_v3_uncond : Poincare4DModern.Core.hP1A_v3`（**零前提、无条件定理**） |
+| 源文件 | `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwFinal_99C_Closer4D.lean`（23 行，1,036 字节） |
+| `.lean` SHA-256 | `a8ab3dbe60b92411805aa3c75ce8afdfa37489d7c74923e67964c0d4d97eb34b` |
+| 四步链总合同 `SwFinal_99B` SHA-256 | `07eec7be59f435f17280650823ec28f1d580833f1a098b16a4c17e8f46f27381`（29,478 B，已冻结） |
+| `Step0Uncond4D` SHA-256 | `383b0ca59fd8cea067bc5205afdbfc8f7ff939330183baa927b5d17c5eac45a0`（27,390 B，已冻结） |
+| `Step1Uncond4D` SHA-256 | `05a19a9154449b95a2347b8d03fcb4d52b232829d285abfe1e97f760c080b01e`（6,980 B，无条件闭合 `4 / 4`，自此冻结） |
+| `Step2Uncond4D` SHA-256 | `d7af7bfc4de23d10f008b7a4c4a58b86928e091937edd7fc0bedc594e39af1b3`（23,679 B，已冻结） |
+| `Step3Uncond4D` SHA-256 | `56f9260213312aefb17d94b7ec8f14d8e22b80874d2e0772080c09b948b6d944`（8,172 B，已冻结） |
+| 冻结接口 `TwoScaleProp16InterfaceV3_4D` SHA-256 | `0dd39250b5d42d2139acbe0b1d05039a7fccac8ea9cd53a0d4b52bebf76e8447`（零字节未动） |
+| `gate_run.sh` 常量闭包 | `visited = 75,080` |
+| `#print axioms` & `WALK axioms` | `[propext, Classical.choice, Quot.sound]` |
+| `sorryAx_reached` / `unknown` / `unsafe_or_partial` | `false` / `0 []` / `0 []` |
+| 退出码 / 用时 | `EXIT 0` / `22 s` |
+| 联合传递源码闭包（`V15 + 99C`）独立核查 | `4,607` 模块（`1,294` 净室 `out/` 实编 + `3,313` 只读 `root_rebuild_out/`），`MISSING_SRC = 0`、`BANNED = []`、`MISSING_OLEAN = 0`、`SRC_STALE = 0`、`DAG_STALE = 0` |
+| 结论 | **PASS（无条件闭合 `Poincare4DModern.Core.hP1A_v3`，残项归零）**。`Step1Uncond4D` 与 `SwFinal_99C_Closer4D` 自此列入永久冻结清单；由 `CLAUDE-CMD-58` 书面授权根文件 `Poincare4DModern/Final/Poincare4DTopological.lean` 接线并进入最终独立净室根闸门。 |
+
+
+## 2026-12-08 13:36Z（21:36 UTC+8）— 最终独立净室根闸门（`ROOT READY`）：`Poincare4DModern.Final.poincare_4d_topological`（PASS）
+
+| 项 | 主控独立净室根闸门实测值 |
+| :--- | :--- |
+| 根定理 | `Poincare4DModern.Final.poincare_4d_topological`（**任意宇宙层级 `{M : Type u_1}`、零前提假设、逐字节原陈述**） |
+| 根文件 | `Poincare4DModern/Final/Poincare4DTopological.lean`（41 行，1,534 字节） |
+| 根文件 `.lean` SHA-256 | `28b2d59035fa66a1a3a5531a98d2c6c3be5aea59b4ec5a3cc08f08c5538ddd6d` |
+| 净室根 `.olean` SHA-256 | `c7024037829cdd32…`（18,912 B，纯零 Overlay 实编） |
+| `ROOT_BUILD_ORDER.txt` | `4,608` 个非 Mathlib 传递源码模块（SHA-256 `f6f039c507e521f3…`，`out_of_order = 0`、`unlisted_deps = 0`） |
+| `ROOT_CLOSURE_MANIFEST.txt` | `4,608` 模块源码哈希清单（SHA-256 `2083b5e8240f668f…`） |
+| 全闭包禁用词与新鲜度审计 | `banned_hits = []`（零 `sorry`/`admit`/`axiom`/`opaque`/`unsafe`/`partial`/`implemented_by`/`extern`）、`missing_ol = 0`、`src_stale = 0`、`dag_stale = 0` |
+| 8 个核心冻结文件 SHA-256 | 100% 逐字节吻合（`TwoScaleProp16InterfaceV3_4D` `0dd39250…`、`SwFinal_98B` `c97ecd37…`、`SwFinal_99B` `07eec7be…`、`Step0..3Uncond4D`、`SwFinal_99C_Closer4D` `a8ab3dbe…`） |
+| 纯零 Overlay `LEAN_PATH` | 严格 10 项：`pre_rebuild_99c_check/out` + 只读 `coord_lead/root_rebuild_out` + `stable435` 外部 Mathlib 包（**零 `.lake/build`、零 `Accept/.direct`、零 `vendor/*/.lake`**） |
+| `walk_root` 常量级全图遍历 | **`visited = 151,778`** |
+| `#print axioms` & `WALK axioms` | **`[propext, Classical.choice, Quot.sound]`** |
+| `sorryAx_reached` / `unknown` / `unsafe_or_partial` | **`false` / `0 []` / `0 []`** |
+| 退出码 | **`EXIT 0`** |
+| 最终裁定 | **`ROOT READY`（100% 无条件证明完成并通过独立净室根闸门）** |

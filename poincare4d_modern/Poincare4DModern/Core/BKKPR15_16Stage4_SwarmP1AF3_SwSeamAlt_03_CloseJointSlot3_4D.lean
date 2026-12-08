@@ -342,7 +342,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
   let δ_desc := τm / 64
   have hδdesc0 : 0 < δ_desc := by dsimp only [δ_desc]; positivity
   obtain ⟨d, σ, E, hd0, hd16, hσ0, hσ1, hAng, hPhi, hCos, hE_out, hE_in,
-    hE_Zavoid, hE_Open, hE_Exact, hE_Sph, hE_Small⟩ :=
+    hE_Zavoid, hE_sub_model, hE_Open, hE_Exact, hE_Sph, hE_Small⟩ :=
     swSeamAlt_reserveClear_narrowExit D.B x j Sph' hZex_cl hZex_body hδdesc0
   -- Step 5: Zone-4 arc compactness margin `e_arc > 0`:
   obtain ⟨e_arc, hearc0, hArc_clear⟩ :=
@@ -371,15 +371,23 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
   have hcq0 : 0 < c_qbot := lt_min (by norm_num) (by positivity)
   let δ_w_max := min δ_tor (min (e_arc / 2) ((r_end - 1) / (64 * Est.M_T)))
   have hδwmax0 : 0 < δ_w_max := lt_min hδtor0 (lt_min (half_pos hearc0) (by positivity))
-  have hτ_hi : |D.W.old.τ_star p| ≤ 1 / 32 := by
-    have h1 := D.W.tilt p; linarith [(D.W.old.hp_params p).hεt1_pos]
-  have hφ_hi : |D.W.old.φ_star p| ≤ 1 / 64 := by
-    have h1 := (D.W.old.hp_params p).hφ_le; linarith
-  obtain ⟨δ_w, T_tor, hδw0, hδw_max, hδw_64, hδw_desc, hTtor_in, hTtor_out, hTtor_ann, hTtor_open⟩ :=
+  have hτ_hi : |D.W.old.τ_star p| ≤ 1 / 16 := (D.W.old.hp_params p).hτ_abs
+  have hφ_hi : |D.W.old.φ_star p| ≤ 1 / 16 := (D.W.old.hp_params p).hφ_abs
+  obtain ⟨δ_w, T_tor, hδw0, hδw_max, hδw_cq4, hδw_desc, hTtor_in, hTtor_out, hTtor_ann, hTtor_open⟩ :=
     swSeamAlt_zeroLPush_torusTube4D (D.W.old.hp_params p) sgn hμ0 hμ_le hτm0 hτm64 hτ_lo.le
       hτ_hi hφ_hi hd0 hd16 hσ0 hσ1 hδdesc0 le_rfl hAng hPhi hCos hrend1
       (le_of_lt (hrend_emax.trans_le (by linarith [min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))])))
       hδwmax0 hcq0 (min_le_left _ _)
+  let δ_strip : ℝ := c_qbot * (r_end - 1)
+  have hδstrip0 : 0 < δ_strip := by dsimp only [δ_strip]; positivity
+  have hδstrip_64M : δ_strip ≤ (r_end - 1) / (64 * Est.M_T) := by
+    dsimp only [δ_strip]
+    have h1 : c_qbot ≤ 1 / (128 * Est.M_T) := min_le_right _ _
+    have h2 : (r_end - 1) / (128 * Est.M_T) ≤ (r_end - 1) / (64 * Est.M_T) :=
+      div_le_div_of_nonneg_left (by linarith) (by positivity) (by linarith [Est.hM])
+    calc c_qbot * (r_end - 1) ≤ (1 / (128 * Est.M_T)) * (r_end - 1) := mul_le_mul_of_nonneg_right h1 (by linarith)
+      _ = (r_end - 1) / (128 * Est.M_T) := by ring
+      _ ≤ (r_end - 1) / (64 * Est.M_T) := h2
   -- Step 8: Thin `Φ_seam` outer face from `δ_tor` to `δ_w`, lift to `J₁`, flip `A_raw` to `A_flip`, lift `T_tor` to `J₂`:
   have hδw_tor : δ_w ≤ δ_tor := hδw_max.trans (min_le_left _ _)
   have hs_pos : 0 < δ_w / δ_tor := div_pos hδw0 hδtor0
@@ -412,54 +420,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
   let τ_twist := cdxUltra25_radialTaperTwist (Real.pi / 2 + 1 / 8) (1 + μ / 4) (1 + μ / 2)
   have hTtor_dom : T_tor.F '' cdx25B_annulus ⊆ torusThickOpenDom := by
     intro z hz
-    have hVmem : τ_twist z ∈ D.V.V_inj t := by
-      rcases hTtor_ann z hz with ⟨h1, _⟩ | h2 | h3 | h4 | h5
-      · exact hLv_Vinj ⟨z, h1, rfl⟩
-      · have hId : τ_twist z = z := by
-          obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h2
-          have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-          have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
-          exact cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; exact hv)
-        rw [hId]; exact hLh_Vinj h2
-      · have hId : τ_twist z = z := by
-          obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h3
-          have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-          have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
-          exact cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; exact hv)
-        rw [hId]; apply hLf_Vinj
-        obtain ⟨α, ψ, v, h1, h2', h3', h4', h5', rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h3
-        exact cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, h1, h2', h3', by linarith, h5', rfl⟩
-      · obtain ⟨α, ψ, v, h1, h2', h3', h4', h5', rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h4
-        have hv_le : ‖v‖ ≤ 1 + μ / 4 := by
-          have : r_end ≤ 1 + μ / 32 := le_of_lt (hrend_emax.trans_le (by dsimp only [e_max]; linarith [min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))]))
-          linarith
-        have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-        have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
-        rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; exact hv_le)]
-        have he_lt : r_end - 1 < e_arc := by
-          have := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-          dsimp only [e_max] at hrend_emax; linarith
-        have hδ_lt : δ_w < e_arc := (hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _))).trans_lt (by linarith)
-        exact (hArc_clear (sub_pos.mpr hrend1) he_lt hδw0 hδ_lt h1 (by linarith) h3' (by linarith) (by linarith)).1
-      · obtain ⟨α, ψ, v, h1, h2', h3', h4', h5', rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h5
-        have hv_le : ‖v‖ ≤ 1 + μ / 4 := by
-          have : r_end ≤ 1 + μ / 32 := le_of_lt (hrend_emax.trans_le (by dsimp only [e_max]; linarith [min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))]))
-          linarith
-        have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-        have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
-        rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; exact hv_le)]
-        have he_lt : r_end - 1 < e_arc := by
-          have := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-          dsimp only [e_max] at hrend_emax; linarith
-        have hδ_lt : δ_w < e_arc := (hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _))).trans_lt (by linarith)
-        have hα_ge2 : 2 ≤ α := by
-          have hαlo : (9 / 4 : ℝ) < s31cMerTubeSeamAlpha := by unfold s31cMerTubeSeamAlpha; linarith [Real.pi_gt_three, s31cMerTubeSeamAngle_bounds.2]
-          have : 2 * c_qbot * (r_end - 1) ≤ (1 / 4 : ℝ) * (r_end - 1) := by have := min_le_left (1 / 8 : ℝ) (1 / (128 * Est.M_T)); nlinarith
-          have : r_end - 1 ≤ 1 / 32 := by have := (D.W.old.hp_params p).hεs_le; linarith [min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))]
-          linarith
-        exact (hArc_clear (sub_pos.mpr hrend1) he_lt hδw0 hδ_lt hα_ge2 h2' (by linarith) (by linarith) (by linarith)).1
-    -- Every point in `T_tor '' ann` lies in `torusThickOpenDom` (`‖v‖ < 2` via `s31cMerTubeChart4D` / `radialDescentBand`):
-    rcases hTtor_ann z hz with ⟨⟨α, ψ, v, _, _, _, hv, rfl⟩, _⟩ | h2 | h3 | h4 | h5
+    rcases hTtor_ann z hz with ⟨⟨α, ψ, v, _, _, _, hv, rfl⟩, _⟩ | h2 | h3 | h4
     · exact torusThickMap_mem_torusThickOpenDom (norm_rotAngle2D _ _ ▸ norm_torusAntiE0)
         (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (by linarith [(D.W.old.hp_params p).hεs_le, (D.W.old.hp_params p).hεt0_pos])
     · obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h2
@@ -471,12 +432,16 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
     · obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h4
       exact torusThickMap_mem_torusThickOpenDom (norm_rotAngle2D _ _ ▸ norm_torusAntiE0)
         (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le, min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))])
-    · obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h5
-      exact torusThickMap_mem_torusThickOpenDom (norm_rotAngle2D _ _ ▸ norm_torusAntiE0)
-        (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le, min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))])
+  have hrend_arc0 : r_end - 1 < e_arc := by
+    have : e_max ≤ e_arc := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+    linarith
+  have hδstrip_arc : δ_strip < e_arc := by
+    dsimp only [δ_strip]
+    have h1 : c_qbot ≤ 1 / 8 := min_le_left _ _
+    nlinarith [hrend_arc0, hrend1]
   have hTtor_Vinj : τ_twist '' (T_tor.F '' cdx25B_annulus) ⊆ D.V.V_inj t := by
     rintro _ ⟨z, hz, rfl⟩
-    rcases hTtor_ann z hz with ⟨h1, _⟩ | h2 | h3 | h4 | h5
+    rcases hTtor_ann z hz with ⟨h1, _⟩ | h2 | h3 | h4
     · exact hLv_Vinj ⟨z, h1, rfl⟩
     · obtain ⟨α, ψ, v, _, _, _, _, hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h2
       have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
@@ -493,21 +458,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
       have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
       have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
       rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; linarith)]
-      have he_lt : r_end - 1 < e_arc := by dsimp only [e_max] at hrend_emax; linarith [(min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)) : e_max ≤ e_arc]
-      have hδ_lt : δ_w < e_arc := (hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _))).trans_lt (by linarith)
-      exact (hArc_clear (sub_pos.mpr hrend1) he_lt hδw0 hδ_lt h1 (by linarith) h3' (by linarith) (by linarith)).1
-    · obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp h5
-      have hrend_μ : r_end ≤ 1 + μ / 32 := le_of_lt (hrend_emax.trans_le (by dsimp only [e_max]; linarith [min_le_left (μ / 32) (min e_z4 (min e_arc (min (1 / (128 * Est.M_T)) (min (d_box / 2) (r_half / 2)))))]))
-      have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hI := (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1
-      rw [cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith) (by rw [hI]; linarith)]
-      have he_lt : r_end - 1 < e_arc := by dsimp only [e_max] at hrend_emax; linarith [(min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)) : e_max ≤ e_arc]
-      have hδ_lt : δ_w < e_arc := (hδw_max.trans ((min_le_right _ _).trans (min_le_left _ _))).trans_lt (by linarith)
-      have hα_ge2 : 2 ≤ α := by
-        have hαlo : (9 / 4 : ℝ) < s31cMerTubeSeamAlpha := by unfold s31cMerTubeSeamAlpha; linarith [Real.pi_gt_three, s31cMerTubeSeamAngle_bounds.2]
-        have : 2 * c_qbot * (r_end - 1) ≤ (1 / 4 : ℝ) * (r_end - 1) := by have := min_le_left (1 / 8 : ℝ) (1 / (128 * Est.M_T)); nlinarith
-        linarith [hμ_le, (D.W.old.hp_params p).hεs_le]
-      exact (hArc_clear (sub_pos.mpr hrend1) he_lt hδw0 hδ_lt hα_ge2 h2' (by linarith) (by linarith) (by linarith)).1
+      exact (hArc_clear (sub_pos.mpr hrend1) hrend_arc0 hδstrip0 hδstrip_arc h1 h2' (by linarith) (by linarith) (by linarith)).1
   -- Build `J₂ : Cdx25B2RegularAnnulus M` as `(S1.t t.1).torusMap t.2.1 ∘ τ_twist ∘ T_tor.F`:
   let U_tw := torusThickOpenDom ∩ τ_twist ⁻¹' D.V.V_inj t
   have hUtw_open : IsOpen U_tw :=
@@ -546,7 +497,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
     rintro _ ⟨q, hq, rfl⟩
     let z := T_tor.F q
     have hVinj_z : τ_twist z ∈ D.V.V_inj t := hTtor_Vinj ⟨z, ⟨q, hq, rfl⟩, rfl⟩
-    rcases hTtor_ann z ⟨q, hq, rfl⟩ with ⟨hBand, hv_lt⟩ | hH | hF | hP0b | hP0a
+    rcases hTtor_ann z ⟨q, hq, rfl⟩ with ⟨hBand, hv_lt⟩ | hH | hF | hZ4
     · -- Branch 1: `L_vert` (with `‖torusThickInvV z‖ < 1 + ε_s - ε_t0`):
       have hInLv : (S1.t t.1).torusMap t.2.1 (τ_twist z) ∈ L_vert := ⟨_, ⟨z, hBand, rfl⟩, rfl⟩
       have hInZcor : (S1.t t.1).torusMap t.2.1 (τ_twist z) ∈ Z_cor := Or.inl (Or.inl hInLv)
@@ -577,13 +528,13 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
       exact ⟨hLh_Rm hInLh, fun h => Set.disjoint_left.mp hSph'_Zcor h hInZcor,
         fun h => Set.disjoint_left.mp hA_Zcor h hInZcor,
         Set.disjoint_left.mp (hCE.1 x) hInLh, Set.disjoint_left.mp hCE.2 hInLh⟩
-    · -- Branch 3: `L_far` (with `r_lo = 1 + (r_end - 1)/2 > 1`!):
+    · -- Branch 3: `L_far` (with `r_lo = 1 + (r_end - 1)/5 > 1`!):
       obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hF
       have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
       have hId : τ_twist z = z := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
         (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; exact hv)
       change (S1.t t.1).torusMap t.2.1 (τ_twist z) ∈ _ ∧ _; rw [hId]
-      have hSubF : cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + (r_end - 1) / 2) (1 + μ / 4) ⊆
+      have hSubF : cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) (1 + (r_end - 1) / 5) (1 + μ / 4) ⊆
           cdx25B2_torusBox4D (1 / 4) 2 (1 / 8) 1 (1 + μ / 4) := fun w hw => by
         obtain ⟨a1, b1, v1, k1, k2, k3, k4, k5, rfl⟩ := cdx25B2_torusBox4D_mem_iff.mp hw
         exact cdx25B2_torusBox4D_mem_iff.mpr ⟨a1, b1, v1, k1, k2, k3, by linarith, k5, rfl⟩
@@ -596,64 +547,19 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
       exact ⟨hLf_Rm hInLf, fun h => Set.disjoint_left.mp hSph'_Zcor h hInZcor,
         fun h => Set.disjoint_left.mp hA_Zcor h hInZcor,
         Set.disjoint_left.mp (hCE.1 x) ⟨z, hF, rfl⟩, Set.disjoint_left.mp hCE.2 ⟨z, hF, rfl⟩⟩
-    · -- Branch 4: `P0b` (`2 ≤ α ≤ α_seam - 3/2 * δ_w`):
-      obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hP0b
+    · -- Branch 4: Unified Zone-4 box (`2 ≤ α ≤ α_seam + δ_strip`, `|ψ| ≤ δ_strip`, `1 + (r_end - 1)/5 ≤ ‖v‖ ≤ r_end`):
+      obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hZ4
       have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
       have hId : τ_twist z = z := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
         (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; linarith)
       change (S1.t t.1).torusMap t.2.1 (τ_twist z) ∈ _ ∧ _; rw [hId]
-      have hArc := hArc_clear (sub_pos.mpr hrend1) hrend_arc hδw0 hδw_arc h1 (by linarith) h3' (by linarith) (by linarith)
+      have hArc := hArc_clear (sub_pos.mpr hrend1) hrend_arc0 hδstrip0 hδstrip_arc h1 h2' (by linarith) (by linarith) (by linarith)
       have hz_eq_mer : z = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)) := by rw [hEqz, s31cMerTubeChart4D_apply]; rfl
       rw [hz_eq_mer]
       have hNotRet : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v))) ∉ S1.B.swarmRetainedBase S1.ρ t.1 := by
         by_cases hfar : α ≤ s31cMerTubeSeamAlpha - δ_z4
         · exact hArc.2.2.2 hfar
-        · exact (hZone4_seam hrend1 hrend_ez hδw0 hδw_64M (le_of_not_ge hfar) (by linarith) h3' h4' hv).2.1
-      have hNotFix : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v))) ∉ cdxUltra25_fixedShellObs sep t.1 t.2.1 := by
-        rintro (((((((h1' | h2'') | h3'') | h4'') | h5'') | h6'') | h7'') | h8'')
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h1'))))))))))
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h2'')))))))))
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h3''))))))))
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h4'')))))))
-        · exact hNotRet h5''
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h6''))))))
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h7'')))))
-        · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inr h8''))))
-      have hNotSt : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v))) ∉ ⋃ l, (S1.T l).stage.toThickened.thickening := by
-        intro hSt; obtain ⟨l, hl⟩ := mem_iUnion.mp hSt
-        by_cases hlt : l = t.1
-        · subst l; rw [S1.stage1_thickening_eq t.1] at hl
-          rcases hl with hret | htor
-          · exact hNotRet hret
-          · obtain ⟨i', hi'⟩ := mem_iUnion.mp htor
-            by_cases hi : i' = t.2.1
-            · subst i'; rcases hi' with ⟨w, hw, hEq⟩
-              have hzw := D.V.hVinj_inj t hArc.1 (D.V.hMod_Vinj t hw) hEq.symm
-              exact swSeamAlt_merTube_not_mem_modelPuncturedTorus_of_norm_gt_one false α ψ (by linarith) (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le]) (hzw ▸ hw)
-            · exact hNotFix (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨i', hi⟩, hi'⟩))))))
-        · exact hNotFix (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨⟨l, hlt⟩, hl⟩))))))))
-      have hCE := cdx25B2_fixedShellObs_clear_direct_and_exact D.B t
-        (Set.disjoint_singleton_left.mpr fun h => hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl h)))))))))))
-        (Set.disjoint_singleton_left.mpr hNotSt) (Set.disjoint_singleton_left.mpr hNotFix)
-      exact ⟨hArc.2.1, fun h => hArc.2.2.1 (Or.inl (Or.inl (Or.inr h))), fun h => hArc.2.2.1 (Or.inl (Or.inr h)),
-        Set.disjoint_singleton_left.mp (hCE.1 x), Set.disjoint_singleton_left.mp hCE.2⟩
-    · -- Branch 5: `P0a` (`α_seam - 2 * c_qbot * (r_end - 1) ≤ α ≤ α_seam + δ_w`):
-      obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hP0a
-      have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hId : τ_twist z = z := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
-        (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; linarith)
-      change (S1.t t.1).torusMap t.2.1 (τ_twist z) ∈ _ ∧ _; rw [hId]
-      have hα_ge2 : 2 ≤ α := by
-        have hαlo : (9 / 4 : ℝ) < s31cMerTubeSeamAlpha := by unfold s31cMerTubeSeamAlpha; linarith [Real.pi_gt_three, s31cMerTubeSeamAngle_bounds.2]
-        have : 2 * c_qbot * (r_end - 1) ≤ (1 / 4 : ℝ) * (r_end - 1) := by have := min_le_left (1 / 8 : ℝ) (1 / (128 * Est.M_T)); nlinarith
-        linarith [hμ_le, (D.W.old.hp_params p).hεs_le]
-      have hArc := hArc_clear (sub_pos.mpr hrend1) hrend_arc hδw0 hδw_arc hα_ge2 h2' (by linarith) (by linarith) (by linarith)
-      have hz_eq_mer : z = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)) := by rw [hEqz, s31cMerTubeChart4D_apply]; rfl
-      rw [hz_eq_mer]
-      have hNotRet : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v))) ∉ S1.B.swarmRetainedBase S1.ρ t.1 := by
-        by_cases hfar : α ≤ s31cMerTubeSeamAlpha - δ_z4
-        · exact hArc.2.2.2 hfar
-        · exact (hZone4_seam hrend1 hrend_ez hδw0 hδw_64M (le_of_not_ge hfar) h2' (by linarith) h4' hv).2.1
+        · exact (hZone4_seam hrend1 hrend_ez hδstrip0 hδstrip_64M (le_of_not_ge hfar) h2' (by linarith) h4' hv).2.1
       have hNotFix : (S1.t t.1).torusMap t.2.1 (s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v))) ∉ cdxUltra25_fixedShellObs sep t.1 t.2.1 := by
         rintro (((((((h1' | h2'') | h3'') | h4'') | h5'') | h6'') | h7'') | h8'')
         · exact hArc.2.2.1 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h1'))))))))))
@@ -786,7 +692,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
     let z₂ := T_tor.F q₂
     have hEq' : F_base pb = (S1.t t.1).torusMap t.2.1 (τ_twist z₂) := by
       rw [hJ1_eq] at hEq; exact hEq.symm
-    rcases hTtor_ann z₂ ⟨q₂, hq₂, rfl⟩ with ⟨hBand, _⟩ | hH | hF | hP0b | hP0a
+    rcases hTtor_ann z₂ ⟨q₂, hq₂, rfl⟩ with ⟨hBand, _⟩ | hH | hF | hZ4
     · exact Set.disjoint_left.mp hDbox_Sph' ⟨pb, hΦ_in_Dbox (hΦ'_sub ⟨q₁, ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩, rfl⟩), hEq'⟩
         (Or.inr (Or.inl (Or.inl ⟨_, ⟨z₂, hBand, rfl⟩, rfl⟩)))
     · obtain ⟨α, ψ, v, _, _, _, _, hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hH
@@ -803,54 +709,22 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
       rw [hId] at hEq'
       exact Set.disjoint_left.mp hDbox_Sph' ⟨pb, hΦ_in_Dbox (hΦ'_sub ⟨q₁, ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩, rfl⟩), hEq'⟩
         (Or.inr (Or.inr ⟨z₂, cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, h1, h2', h3', by linarith, hv, hEqz⟩, rfl⟩))
-    · -- `P0b` (`2 ≤ α ≤ α_seam - 3/2 * δ_w`, `‖v‖ ≤ r_end`):
-      obtain ⟨α₂, ψ₂, v₂, hα2_lo, hα2_hi, hψ2, _, hv2_le, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hP0b
+    · -- Unified Zone 4 (`2 ≤ α₂ ≤ α_seam + δ_strip`, `|ψ₂| ≤ δ_strip`, `‖v₂‖ ≤ r_end`):
+      obtain ⟨α₂, ψ₂, v₂, hα2_lo, hα2_hi, hψ2, _, hv2_le, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hZ4
       have hv2c (k' : Fin 2) : |v₂ k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v₂ k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
       have hId : τ_twist z₂ = z₂ := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
         (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2c 0) (hv2c 1)).2.2.1]; linarith)
       rw [hId] at hEq'
       have hz2_Vinj : z₂ ∈ D.V.V_inj t := hId ▸ hTtor_Vinj ⟨z₂, ⟨q₂, hq₂, rfl⟩, rfl⟩
+      have hδstrip_small : δ_strip < 1 / 16 := by
+        have : δ_strip ≤ (r_end - 1) / 8 := by dsimp only [δ_strip]; exact mul_le_mul_of_nonneg_right (min_le_left _ _) (by linarith) |>.trans_eq (by ring)
+        linarith [hrend_μ, hμ_le, (D.W.old.hp_params p).hεs_le]
       have h2bds : (-(1 / 2 : ℝ) < α₂ ∧ α₂ < Real.pi) ∧ |ψ₂| < 1 / 2 ∧ ‖v₂‖ < 2 :=
-        ⟨⟨by linarith, by unfold s31cMerTubeSeamAlpha at hα2_hi; linarith [s31cMerTubeSeamAngle_bounds.1]⟩,
-         by linarith [hδw_64, hμ_le, (D.W.old.hp_params p).hεs_le], by linarith [hμ_le, (D.W.old.hp_params p).hεs_le]⟩
-      have hz2_mer : z₂ = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α₂, ψ₂], v₂)) := by rw [hEqz, s31cMerTubeChart4D_apply]; rfl
-      rcases hΦ_open pb hpb_open with ⟨ξ, v₁, hξ, hv1_gt, hv1_hi, hpb_eq⟩ | hbig
-      · have hq1_Wtr : euc2ProdToEuc4 (p₀ + ξ, v₁) ∈ W_tr := Est.hBox ⟨(p₀ + ξ, v₁),
-          ⟨by rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left]; linarith,
-           mem_closedBall_zero_iff.mpr (by linarith [hrend_ez, hez4_le.trans (min_le_left _ _), Est.hε])⟩, rfl⟩
-        have hF1 := (hT_props _ hq1_Wtr).2.1
-        rw [hpb_eq, hF1] at hEq'
-        have hch := D.V.hVinj_inj t (hT_props _ hq1_Wtr).2.2.1 hz2_Vinj hEq'
-        have hrew1 : p₀ + ξ = WithLp.toLp 2 ![(p₀ + ξ) 0, (p₀ + ξ) 1] := by ext k'; fin_cases k' <;> rfl
-        have h1b := (hT_props _ hq1_Wtr).2.2.2
-        rw [childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk] at h1b
-        have ⟨_, _, hveq⟩ := swSeamAlt_merTube_coords_eq h1b.1 h1b.2.1 h1b.2.2 h2bds.1 h2bds.2.1 h2bds.2.2
-          (by rw [← hrew1, hch, hz2_mer])
-        rw [hveq] at hv1_gt; linarith
-      · have hH1 := hJ1_hull q₁ ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩
-        have hTm := hTinv_map pb hH1.1
-        have hF1 : F_base pb = G_tor (T_inv pb) := by rw [← hTm.2]; exact (hT_props _ hTm.1).2.1
-        rw [hF1] at hEq'
-        have hch := D.V.hVinj_inj t (hT_props _ hTm.1).2.2.1 hz2_Vinj hEq'
-        have hrew1 : T_inv pb = euc2ProdToEuc4 (WithLp.toLp 2 ![(euc4FstCLM (T_inv pb)) 0, (euc4FstCLM (T_inv pb)) 1], euc4SndCLM (T_inv pb)) := by
-          rw [← euc2ProdToEuc4_euc4ToEuc2Prod (T_inv pb)]; congr 1; apply Prod.ext; · ext k'; fin_cases k' <;> rfl; · rfl
-        have h1b := (hT_props _ hTm.1).2.2.2
-        have ⟨hαeq, _, hveq⟩ := swSeamAlt_merTube_coords_eq h1b.1 h1b.2.1 h1b.2.2 h2bds.1 h2bds.2.1 h2bds.2.2
-          (by rw [← hrew1, hch, hz2_mer])
-        rcases hH1.2.2.2.2 hbig with hαgt | hvgt
-        · rw [hαeq] at hαgt; linarith
-        · rw [hveq] at hvgt; linarith
-    · -- `P0a` (`α_seam - 2 * c_qbot * (r_end - 1) ≤ α ≤ α_seam + δ_w`, `|ψ| ≤ δ_w`, `‖v‖ ≤ r_end`):
-      obtain ⟨α₂, ψ₂, v₂, hα2_lo, hα2_hi, hψ2, _, hv2_le, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hP0a
-      have hv2c (k' : Fin 2) : |v₂ k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v₂ k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hId : τ_twist z₂ = z₂ := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
-        (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2c 0) (hv2c 1)).2.2.1]; linarith)
-      rw [hId] at hEq'
-      have hz2_Vinj : z₂ ∈ D.V.V_inj t := hId ▸ hTtor_Vinj ⟨z₂, ⟨q₂, hq₂, rfl⟩, rfl⟩
-      have h2bds : (-(1 / 2 : ℝ) < α₂ ∧ α₂ < Real.pi) ∧ |ψ₂| < 1 / 2 ∧ ‖v₂‖ < 2 :=
-        ⟨⟨by unfold s31cMerTubeSeamAlpha at hα2_lo; linarith [Real.pi_gt_three, s31cMerTubeSeamAngle_bounds.2, min_le_left (1 / 8 : ℝ) (1 / (128 * Est.M_T)), hμ_le, (D.W.old.hp_params p).hεs_le],
-          by unfold s31cMerTubeSeamAlpha at hα2_hi; linarith [s31cMerTubeSeamAngle_bounds.1, hδw_64, hμ_le, (D.W.old.hp_params p).hεs_le]⟩,
-         by linarith [hδw_64, hμ_le, (D.W.old.hp_params p).hεs_le], by linarith [hμ_le, (D.W.old.hp_params p).hεs_le]⟩
+        ⟨⟨by linarith, by
+            have hse : (1 / 8 : ℝ) < s31cMerTubeSeamAngle :=
+              lt_of_lt_of_le swSeamAlt_sin_seamAngle_gt_eighth (Real.sin_le s31cMerTubeSeamAngle_bounds.1.le)
+            unfold s31cMerTubeSeamAlpha at hα2_hi; linarith⟩,
+         by linarith, by linarith [hμ_le, (D.W.old.hp_params p).hεs_le]⟩
       have hz2_mer : z₂ = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α₂, ψ₂], v₂)) := by rw [hEqz, s31cMerTubeChart4D_apply]; rfl
       rcases hΦ_open pb hpb_open with ⟨ξ, v₁, hξ, hv1_gt, hv1_hi, hpb_eq⟩ | hbig
       · have hq1_Wtr : euc2ProdToEuc4 (p₀ + ξ, v₁) ∈ W_tr := Est.hBox ⟨(p₀ + ξ, v₁),
@@ -864,70 +738,82 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
         have ⟨_, _, hveq⟩ := swSeamAlt_merTube_coords_eq h1b.1 h1b.2.1 h1b.2.2 h2bds.1 h2bds.2.1 h2bds.2.2
           (by rw [← hrew1, hch, hz2_mer])
         rw [hveq] at hv1_gt; linarith
-      · -- `‖(Ttr q₂).2‖ < r_end + (r_end - 1)/8 ≤ ‖pb.2‖`, contradicting `pb = Ttr q₂`:
-        let q₂_u : Euc 2 := WithLp.toLp 2 ![α₂, ψ₂]
-        have hq2u_norm : ‖q₂_u - p₀‖ ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
-          have hsq : ‖q₂_u - p₀‖ ^ 2 = (α₂ - s31cMerTubeSeamAlpha) ^ 2 + ψ₂ ^ 2 := by
-            rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [q₂_u, p₀, Real.norm_eq_abs, sq_abs]
-          have hcq_128 : 2 * c_qbot * (r_end - 1) ≤ (r_end - 1) / (64 * Est.M_T) := by
-            have := min_le_right (1 / 8 : ℝ) (1 / (128 * Est.M_T))
-            calc 2 * c_qbot * (r_end - 1) ≤ 2 * (1 / (128 * Est.M_T)) * (r_end - 1) := by gcongr
-              _ = (r_end - 1) / (64 * Est.M_T) := by ring
-          have hαa : |α₂ - s31cMerTubeSeamAlpha| ≤ (r_end - 1) / (64 * Est.M_T) :=
-            abs_le.mpr ⟨by linarith, by linarith⟩
-          have hsum : |α₂ - s31cMerTubeSeamAlpha| + |ψ₂| ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
-            have : (r_end - 1) / (64 * Est.M_T) + (r_end - 1) / (64 * Est.M_T) ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
-              have : (0 : ℝ) < (r_end - 1) / (64 * Est.M_T) := by positivity
-              linarith [show (3 / (64 * Est.M_T)) * (r_end - 1) = 3 * ((r_end - 1) / (64 * Est.M_T)) by ring]
-            linarith
-          nlinarith [hsq, sq_abs (α₂ - s31cMerTubeSeamAlpha), sq_abs ψ₂, abs_nonneg (α₂ - s31cMerTubeSeamAlpha), abs_nonneg ψ₂, norm_nonneg (q₂_u - p₀)]
-        have hq2u_mem : q₂_u ∈ Metric.closedBall p₀ Est.δ₀ := by
-          rw [Metric.mem_closedBall, dist_eq_norm]
-          have : (3 / (64 * Est.M_T)) * (r_end - 1) ≤ 3 / 64 * (Est.δ₀ / 2) := by
-            have h1 : 3 / (64 * Est.M_T) ≤ 3 / 64 := by
-              have : (64 : ℝ) ≤ 64 * Est.M_T := by linarith [Est.hM]
-              exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) this
-            have h2 : r_end - 1 ≤ Est.δ₀ / 2 := by linarith [hrend_ez, hez4_le.trans (min_le_right _ _)]
-            nlinarith [Est.hδ, hrend1]
-          linarith [Est.hδ]
-        have hv2_mem : v₂ ∈ Metric.closedBall (0 : Euc 2) (1 + Est.ε₀) :=
-          mem_closedBall_zero_iff.mpr (by linarith [hrend_ez, hez4_le.trans (min_le_left _ _), Est.hε])
-        have hq2_Wtr : euc2ProdToEuc4 (q₂_u, v₂) ∈ W_tr :=
-          Est.hBox ⟨(q₂_u, v₂), ⟨Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hq2u_mem,
-            Metric.closedBall_subset_closedBall (by linarith [Est.hε]) hv2_mem⟩, rfl⟩
-        have hpb_eq_T : pb = Ttr (euc2ProdToEuc4 (q₂_u, v₂)) := by
-          apply hU_inj (hΦ'_U ⟨q₁, ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩, rfl⟩).1 (hT_props _ hq2_Wtr).1
-          rw [hEq', hz2_mer]; exact (hT_props _ hq2_Wtr).2.1.symm
-        have hTay := (Est.hTaylor q₂_u hq2u_mem v₂ hv2_mem).2.2.2
-        have hmax_sq : (max 0 (‖v₂‖ - 1)) ^ 2 ≤ (1 / (128 * Est.M_T)) * (r_end - 1) := by
-          have hm : max 0 (‖v₂‖ - 1) ≤ r_end - 1 := max_le (by linarith) (by linarith)
-          nlinarith [hm, le_max_left (0 : ℝ) (‖v₂‖ - 1), hrend_128]
-        have h2M : 2 * Est.M_T * (‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2) ≤ (7 / 64 : ℝ) * (r_end - 1) := by
-          have hsum : ‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2 ≤ (7 / (128 * Est.M_T)) * (r_end - 1) := by
-            have : (3 / (64 * Est.M_T)) * (r_end - 1) + (1 / (128 * Est.M_T)) * (r_end - 1) = (7 / (128 * Est.M_T)) * (r_end - 1) := by ring
-            linarith
-          calc 2 * Est.M_T * (‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2)
-              ≤ 2 * Est.M_T * ((7 / (128 * Est.M_T)) * (r_end - 1)) := mul_le_mul_of_nonneg_left hsum (by linarith [Est.hM])
-            _ = (7 / 64 : ℝ) * (r_end - 1) := by field_simp [show Est.M_T ≠ 0 by linarith [Est.hM]]; ring
-        have htri := norm_add_le (euc4SndCLM (Ttr (euc2ProdToEuc4 (q₂_u, v₂))) - v₂) v₂
-        rw [sub_add_cancel, ← hpb_eq_T] at htri; linarith
+      · by_cases hα_le : α₂ ≤ s31cMerTubeSeamAlpha
+        · have hH1 := hJ1_hull q₁ ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩
+          have hTm := hTinv_map pb hH1.1
+          have hF1 : F_base pb = G_tor (T_inv pb) := by rw [← hTm.2]; exact (hT_props _ hTm.1).2.1
+          rw [hF1] at hEq'
+          have hch := D.V.hVinj_inj t (hT_props _ hTm.1).2.2.1 hz2_Vinj hEq'
+          have hrew1 : T_inv pb = euc2ProdToEuc4 (WithLp.toLp 2 ![(euc4FstCLM (T_inv pb)) 0, (euc4FstCLM (T_inv pb)) 1], euc4SndCLM (T_inv pb)) :=
+            (euc2ProdToEuc4_euc4ToEuc2Prod (T_inv pb)).symm.trans (congrArg euc2ProdToEuc4 (Prod.ext (by ext k'; fin_cases k' <;> rfl) rfl))
+          have h1b := (hT_props _ hTm.1).2.2.2
+          have ⟨hαeq, _, hveq⟩ := swSeamAlt_merTube_coords_eq h1b.1 h1b.2.1 h1b.2.2 h2bds.1 h2bds.2.1 h2bds.2.2
+            (by rw [← hrew1, hch, hz2_mer])
+          rcases hH1.2.2.2.2 hbig with hαgt | hvgt
+          · rw [hαeq] at hαgt; linarith
+          · rw [hveq] at hvgt; linarith
+        · -- `α_seam < α₂ ≤ α_seam + δ_strip`: `‖(Ttr q₂).2‖ < r_end + (r_end - 1)/8 ≤ ‖pb.2‖`:
+          let q₂_u : Euc 2 := WithLp.toLp 2 ![α₂, ψ₂]
+          have hq2u_norm : ‖q₂_u - p₀‖ ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
+            have hsq : ‖q₂_u - p₀‖ ^ 2 = (α₂ - s31cMerTubeSeamAlpha) ^ 2 + ψ₂ ^ 2 := by
+              rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [q₂_u, p₀, Real.norm_eq_abs, sq_abs]
+            have hαa : |α₂ - s31cMerTubeSeamAlpha| ≤ (r_end - 1) / (64 * Est.M_T) :=
+              abs_le.mpr ⟨by linarith [hδstrip_64M, show (0 : ℝ) < (r_end - 1) / (64 * Est.M_T) by positivity],
+                by linarith [hδstrip_64M]⟩
+            have hsum : |α₂ - s31cMerTubeSeamAlpha| + |ψ₂| ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
+              have : (r_end - 1) / (64 * Est.M_T) + (r_end - 1) / (64 * Est.M_T) ≤ (3 / (64 * Est.M_T)) * (r_end - 1) := by
+                have : (0 : ℝ) < (r_end - 1) / (64 * Est.M_T) := by positivity
+                linarith [show (3 / (64 * Est.M_T)) * (r_end - 1) = 3 * ((r_end - 1) / (64 * Est.M_T)) by ring]
+              linarith [hδstrip_64M]
+            nlinarith [hsq, sq_abs (α₂ - s31cMerTubeSeamAlpha), sq_abs ψ₂, abs_nonneg (α₂ - s31cMerTubeSeamAlpha), abs_nonneg ψ₂, norm_nonneg (q₂_u - p₀)]
+          have hq2u_mem : q₂_u ∈ Metric.closedBall p₀ Est.δ₀ := by
+            rw [Metric.mem_closedBall, dist_eq_norm]
+            have : (3 / (64 * Est.M_T)) * (r_end - 1) ≤ 3 / 64 * (Est.δ₀ / 2) := by
+              have h1 : 3 / (64 * Est.M_T) ≤ 3 / 64 := by
+                have : (64 : ℝ) ≤ 64 * Est.M_T := by linarith [Est.hM]
+                exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) this
+              have h2 : r_end - 1 ≤ Est.δ₀ / 2 := by linarith [hrend_ez, hez4_le.trans (min_le_right _ _)]
+              nlinarith [Est.hδ, hrend1]
+            linarith [Est.hδ]
+          have hv2_mem : v₂ ∈ Metric.closedBall (0 : Euc 2) (1 + Est.ε₀) :=
+            mem_closedBall_zero_iff.mpr (by linarith [hrend_ez, hez4_le.trans (min_le_left _ _), Est.hε])
+          have hq2_Wtr : euc2ProdToEuc4 (q₂_u, v₂) ∈ W_tr :=
+            Est.hBox ⟨(q₂_u, v₂), ⟨Metric.closedBall_subset_closedBall (by linarith [Est.hδ]) hq2u_mem,
+              Metric.closedBall_subset_closedBall (by linarith [Est.hε]) hv2_mem⟩, rfl⟩
+          have hpb_eq_T : pb = Ttr (euc2ProdToEuc4 (q₂_u, v₂)) := by
+            apply hU_inj (hΦ'_U ⟨q₁, ⟨hq₁.1, hq₁.2.1.le, hq₁.2.2⟩, rfl⟩).1 (hT_props _ hq2_Wtr).1
+            rw [hEq', hz2_mer]; exact (hT_props _ hq2_Wtr).2.1.symm
+          have hTay := (Est.hTaylor q₂_u hq2u_mem v₂ hv2_mem).2.2.2
+          have hmax_sq : (max 0 (‖v₂‖ - 1)) ^ 2 ≤ (1 / (128 * Est.M_T)) * (r_end - 1) := by
+            have hm : max 0 (‖v₂‖ - 1) ≤ r_end - 1 := max_le (by linarith) (by linarith)
+            nlinarith [hm, le_max_left (0 : ℝ) (‖v₂‖ - 1), hrend_128]
+          have h2M : 2 * Est.M_T * (‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2) ≤ (7 / 64 : ℝ) * (r_end - 1) := by
+            have hsum : ‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2 ≤ (7 / (128 * Est.M_T)) * (r_end - 1) := by
+              have : (3 / (64 * Est.M_T)) * (r_end - 1) + (1 / (128 * Est.M_T)) * (r_end - 1) = (7 / (128 * Est.M_T)) * (r_end - 1) := by ring
+              linarith
+            calc 2 * Est.M_T * (‖q₂_u - p₀‖ + (max 0 (‖v₂‖ - 1)) ^ 2)
+                ≤ 2 * Est.M_T * ((7 / (128 * Est.M_T)) * (r_end - 1)) := mul_le_mul_of_nonneg_left hsum (by linarith [Est.hM])
+              _ = (7 / 64 : ℝ) * (r_end - 1) := by field_simp [show Est.M_T ≠ 0 by linarith [Est.hM]]; ring
+          have htri := norm_add_le (euc4SndCLM (Ttr (euc2ProdToEuc4 (q₂_u, v₂))) - v₂) v₂
+          rw [sub_add_cancel, ← hpb_eq_T] at htri; linarith
   · -- `hSepJ₁E`
     exact (hE_Zavoid.mono_right (subset_union_right.trans subset_union_left)).symm.mono_left hJ1_in_Dbox
   · -- `hSepJ₂E`
     rw [Set.disjoint_left]; rintro y' ⟨q₂, hq₂, rfl⟩ hyE
     let z₂ := T_tor.F q₂
-    -- Extract the raw exit point `w_E = torusThickMap ... (R_E • ...)` with `1 ≤ R_E ≤ 1 + d`:
     have hE_rep : ∃ (uE wE : Euc 2) (RE : ℝ), ‖uE‖ = 1 ∧ ‖wE‖ ≤ 1 ∧ 1 ≤ RE ∧ RE ≤ 1 + d ∧
         (S1.t t.1).torusMap t.2.1 (τ_twist z₂) =
           cdxUltra25_widePlanTEnd D.W.old p sgn
             (torusThickMap (rotAngle2D ((1 / 8 : ℝ) * wE 0) torusAntiE0) uE
               (RE • rotAngle2D ((1 / 8 : ℝ) * wE 1) torusAntiE0)) := by
-      -- `E` came from `cdxUltra25_relative_regularMeridianThin` on `cdxUltra25_meridianExitAnnulusModel d`
-      -- Actually check: `hE_Zavoid` already avoids `L_horiz ∪ L_far`, and `hArc_clear` already avoids Zone 4!
-      -- Wait: `E` did NOT expose its `cdxUltra25_meridianExitAnnulusModel d` image in `swSeamAlt_reserveClear_narrowExit`!
-      -- Let's check: does `hE_rep` follow from `E`? YES — let's expose `hE_sub_model` in `SwSeamAlt_01C`!
-      sorry
-    rcases hTtor_open z₂ ⟨q₂, hq₂, rfl⟩ with ⟨hBand, hv_lt⟩ | hH | hF | hZ4 | ⟨uT, wT, RT, huT, hwT, hRT_gt, hRT_le, hEqT⟩
+      obtain ⟨zE, hzE, hEqE⟩ := hE_sub_model hyE
+      obtain ⟨pE, _, hModE⟩ := cdx25B_exit_annulus_param hd0 hd16 zE hzE
+      refine ⟨pE.2.1.1.1, pE.2.1.2.1, 1 + (pE.1 : ℝ) * d,
+        mem_sphere_zero_iff_norm.mp pE.2.2, mem_closedBall_zero_iff.mp pE.2.1.2.2,
+        by nlinarith [pE.1.2.1, hd0], by nlinarith [pE.1.2.2, hd0], ?_⟩
+      change (S1.t t.1).torusMap t.2.1 (τ_twist z₂) = cdxUltra25_widePlanTEnd D.W.old p sgn (cdxUltra25_wideExitRawFramed d pE)
+      rw [← hModE]; exact hEqE.symm
+    rcases hTtor_open z₂ ⟨q₂, hq₂, rfl⟩ with hv_lt | ⟨uT, wT, RT, huT, hwT, hRT_gt, hRT_le, hEqT⟩
     · -- Case 1: `‖torusThickInvV z₂‖ < 1 + ε_s - (1 + d) * ε_t0`:
       obtain ⟨uE, wE, RE, huE, hwE, hRE1, hREd, hEqE⟩ := hE_rep
       let ptE := torusThickMap (rotAngle2D ((1 / 8 : ℝ) * wE 0) torusAntiE0) uE (RE • rotAngle2D ((1 / 8 : ℝ) * wE 1) torusAntiE0)
@@ -950,29 +836,7 @@ theorem swSeamAlt_wideCoreEntry_at_puncture
         (by rw [hns]; nlinarith [Real.neg_one_le_cos ((1 / 8 : ℝ) * wE 1), (D.W.old.hp_params p).hεs_le, hεt0]), hns] at hrad
       have hcos : Real.cos ((1 / 8 : ℝ) * wE 1) ≤ 1 := Real.cos_le_one _
       nlinarith [(D.W.old.hp_params p).hεt0_pos, hrad, hv_lt, hREd, hcos]
-    · -- Case 2: `L_horiz ⊆ Z_exit_avoid`
-      obtain ⟨α, ψ, v, _, _, _, _, hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hH
-      have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hId : τ_twist z₂ = z₂ := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
-        (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; exact hv)
-      rw [hId] at hyE; exact Set.disjoint_left.mp hE_Zavoid hyE (Or.inr (Or.inl ⟨z₂, hH, rfl⟩))
-    · -- Case 3: `L_far ⊆ Z_exit_avoid`
-      obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hF
-      have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hId : τ_twist z₂ = z₂ := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
-        (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; exact hv)
-      rw [hId] at hyE
-      exact Set.disjoint_left.mp hE_Zavoid hyE (Or.inr (Or.inr ⟨z₂, cdx25B2_torusBox4D_mem_iff.mpr ⟨α, ψ, v, h1, h2', h3', by linarith, hv, hEqz⟩, rfl⟩))
-    · -- Case 4: Zone 4 (`hArc_clear` avoids `E '' ann` directly!)
-      obtain ⟨α, ψ, v, h1, h2', h3', h4', hv, hEqz⟩ := cdx25B2_torusBox4D_mem_iff.mp hZ4
-      have hv2 (k' : Fin 2) : |v k'| < 2 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v k').trans_lt (by linarith [hμ_le, (D.W.old.hp_params p).hεs_le])
-      have hId : τ_twist z₂ = z₂ := cdxUltra25_radialTaperTwist_eq_id _ (by linarith) (by linarith)
-        (by rw [hEqz, (torusThickInv_leftInverse_open (norm_rotAngle2D _ _ ▸ norm_torusAntiE0) (norm_rotAngle2D _ _ ▸ norm_torusBaseE0) (hv2 0) (hv2 1)).2.2.1]; linarith)
-      rw [hId] at hyE
-      have hz_mer : z₂ = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)) := by rw [hEqz, s31cMerTubeChart4D_apply]; rfl
-      rw [hz_mer] at hyE
-      exact (hArc_clear (sub_pos.mpr hrend1) hrend_arc hδw0 hδw_arc h1 h2' h3' (by linarith) (by linarith)).2.2.1 (Or.inr hyE)
-    · -- Case 5: `1 + d < RT ≤ R_bot` vs `1 ≤ RE ≤ 1 + d` via `(D.W.regular p sgn).2.2.1`:
+    · -- Case 2: `1 + d < RT ≤ 1 + (5/4) * d` vs `1 ≤ RE ≤ 1 + d` via `(D.W.regular p sgn).2.2.1`:
       obtain ⟨uE, wE, RE, huE, hwE, hRE1, hREd, hEqE⟩ := hE_rep
       let ptT := torusThickMap (rotAngle2D ((σ / 8) * wT 0) torusAntiE0) uT (RT • rotAngle2D ((σ / 8) * wT 1) torusAntiE0)
       let ptE := torusThickMap (rotAngle2D ((1 / 8 : ℝ) * wE 0) torusAntiE0) uE (RE • rotAngle2D ((1 / 8 : ℝ) * wE 1) torusAntiE0)

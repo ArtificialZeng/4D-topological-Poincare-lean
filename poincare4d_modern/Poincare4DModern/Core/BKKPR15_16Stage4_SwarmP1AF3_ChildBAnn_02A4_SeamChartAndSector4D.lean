@@ -100,17 +100,10 @@ variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   {r : M → HalfLine} {K : Set M} {ι : Type}
 
 set_option maxHeartbeats 1800000 in
-/-- **Stage-1 Seam Transition Pair & Uniform Forward-Sector Clearance
-(`childBAnn_stage1_seamTransition_and_sector`)**:
-Wraps `s31c_seam_transition_chart` together with its smooth inverse `T_inv` and
-`childBAnn_seamTransition_estimates`, proving:
-1. Uniform `C^2` / coercivity bounds `(δ_0, ε_0, c_A, M_T)` for `Φ_tr` on `childBAnnProdBox p_0 δ_0 (1 + ε_0)`.
-2. Uniform inward normal derivative lower bound `κ_sec > 0`:
-   `∀ v ∈ ClosedD2, κ_sec ≤ inner ℝ (A_T (p_0, v) e_0) z_seam.1 ∧ inner ℝ (A_T (p_0, v) e_1) z_seam.1 = 0`.
-3. **Uniform Forward-Sector Clearance**: for any `θ_sec ∈ (0, 1]`, there exist `r_half > 0, ε_sec > 0`
-   such that EVERY `(u, v)` with `u` in the forward cone `S(r_half, θ_sec)` and `1 < ‖v‖ ≤ 1 + ε_sec`
-   has `u ∈ cdx25B_strictBase S1 k` and avoids both `S1.B.swarmRetainedBase S1.ρ k` and
-   `(S1.t k).torusMap j '' modelPuncturedTorus4D`. -/
+/-- **Stage-1 Seam Transition Pair & Uniform Forward-Sector Clearance**:
+Wraps `s31c_seam_transition_chart` and its smooth inverse `T_inv` with uniform `C^2`/coercivity
+bounds `(δ_0, ε_0, c_A, M_T)`, uniform inward normal derivative bound `κ_sec > 0`, and uniform
+forward-sector clearance from `S1.B.swarmRetainedBase S1.ρ k` and `(S1.t k).torusMap j '' modelPuncturedTorus4D`. -/
 theorem childBAnn_stage1_seamTransition_and_sector
     {η_fill : ControlRadius}
     {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
@@ -181,8 +174,11 @@ theorem childBAnn_stage1_seamTransition_and_sector
   have hDisc_sub : s31cSeamDisc4D ⊆ W_tr := by
     rintro _ ⟨⟨_, v⟩, ⟨rfl, hv⟩, rfl⟩
     refine ⟨⟨hDisc_sub0 ⟨(p_0, v), ⟨rfl, hv⟩, rfl⟩, ?_⟩, ?_⟩
-    · rw [childBAnn_euc4Snd_mk]; linarith [mem_closedBall_zero_iff.mp hv]
-    · refine Metric.self_subset_thickening hrG0 _ ?_
+    · change ‖euc4SndCLM (euc2ProdToEuc4 (p_0, v))‖ < 2
+      rw [childBAnn_euc4Snd_mk]; linarith [mem_closedBall_zero_iff.mp hv]
+    · change s31cMerTubeChart4D isB (euc2ProdToEuc4 (WithLp.toLp 2 ![s31cMerTubeSeamAlpha, 0], v)) ∈
+        Metric.thickening r_G modelPuncturedTorus4D
+      refine Metric.self_subset_thickening hrG0 modelPuncturedTorus4D ?_
       rw [s31cMerTubeChart4D_apply]
       let q_s := s31cMerTubeSeamPt isB
       exact ⟨(q_s.1, ⟨v, hv⟩), ⟨le_of_eq q_s.2.symm, trivial⟩, rfl⟩
@@ -219,11 +215,11 @@ theorem childBAnn_stage1_seamTransition_and_sector
     contMDiffOn_iff_contDiffOn.mp (contMDiffOn_of_mem_maximalAtlas he_max)
   have hTinv_map : ∀ q ∈ W_b, T_inv q ∈ W_tr ∧ Φ_tr (T_inv q) = q := fun q hq => by
     have hmem : T_inv q ∈ W_tr := by rw [← he_tgt]; exact e_tr.map_source hq
-    exact ⟨hmem, by rw [← he_symm _ hmem]; exact e_tr.right_inv hq⟩
+    exact ⟨hmem, by rw [← he_symm _ hmem]; exact e_tr.left_inv hq⟩
   have hTinv_fderiv : ∀ q ∈ W_b, (fderiv ℝ Φ_tr (T_inv q)).comp (fderiv ℝ T_inv q) = ContinuousLinearMap.id ℝ Euc4 := fun q hq =>
     ((((hΦtr_cd0.mono hWtr_sub0).contDiffAt (hWtr_open.mem_nhds (hTinv_map q hq).1)).differentiableAt (by simp)).hasFDerivAt.comp q
       ((hTinv_cd.contDiffAt (hWb_open.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt).congr_of_eventuallyEq
-      (Filter.eventually_of_mem (hWb_open.mem_nhds hq) fun x hx => (hTinv_map x hx).2) |>.unique (hasFDerivAt_id q)
+      (Filter.eventually_of_mem (hWb_open.mem_nhds hq) fun x hx => (hTinv_map x hx).2.symm) |>.unique (hasFDerivAt_id q)
   have hTinv_bij : ∀ q ∈ W_b, Function.Bijective (fderiv ℝ T_inv q) := fun q hq => by
     have hfd_comp := hTinv_fderiv q hq
     have hinj : Function.Injective (fderiv ℝ T_inv q) := fun a b hab => by
@@ -261,15 +257,16 @@ theorem childBAnn_stage1_seamTransition_and_sector
         show euc4FstCLM (childBAnnInl4 w) = w from childBAnn_euc4Fst_mk w 0] at h3
     have hd_decomp : d = d 0 • e0 + d 1 • e1 := by
       ext i; rw [PiLp.add_apply, PiLp.smul_apply, PiLp.smul_apply, smul_eq_mul, smul_eq_mul]
-      fin_cases i <;> simp only [e0, e1, Matrix.cons_val_zero, Matrix.cons_val_one, mul_one, mul_zero, add_zero, zero_add]
+      fin_cases i <;> dsimp [e0, e1] <;> ring
     have hinner : inner ℝ w z_seam.1 = d 0 * f_in v := by
-      rw [← hAw, hd_decomp, map_add, map_smul, map_smul, map_add, map_smul, map_smul, map_add, map_smul, map_smul,
+      conv_lhs => rw [← hAw, hd_decomp]
+      rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul, map_add, map_smul, map_smul,
         inner_add_left, inner_smul_left, inner_smul_left]
       simp only [conj_trivial]
       have hperp : inner ℝ (euc4FstCLM ((fderiv ℝ Φ_tr q_t) (childBAnnInl4 e1))) z_seam.1 = 0 :=
         (hΦtr_jac v (mem_closedBall_zero_iff.mp hv)).2.2.1
       rw [hperp, mul_zero, add_zero]
-    rw [real_inner_comm z_seam.1 w, hinner, mul_div_cancel_right₀ _ (lt_of_lt_of_le hκ_pos (hκ_ge v hv)).ne']
+    rw [real_inner_comm w z_seam.1, hinner, mul_div_cancel_right₀ _ (lt_of_lt_of_le hκ_pos (hκ_ge v hv)).ne']
   -- Combine all exports:
   refine ⟨V_F, W_tr, Φ_tr, δ_0, ε_0, c_A, M_T, κ_sec, hVF_open, hVF_sub, hAret_VF, hFbase_inj,
     hWtr_open, hDisc_sub, hΦtr_cd0.mono hWtr_sub0, fun q hq => hΦtr_bij0 q (hWtr_sub0 hq),
@@ -292,13 +289,13 @@ theorem childBAnn_stage1_seamTransition_and_sector
       have hρ0_pos : 0 < ρ_0 := by
         obtain ⟨m, hm, hm_eq⟩ := Finset.exists_mem_eq_inf' hne f
         have hmj : m ≠ j := (Finset.mem_filter.mp hm).2
-        have hgap := (S1.C k).size_gap (S1.δ k) hmj.symm
-        have htri := norm_add_le (u_seam - (S1.C k).u j) ((S1.C k).u j - (S1.C k).u m)
-        rw [sub_add_sub_cancel] at htri
+        have hgap : (S1.δ k).1 j + (S1.δ k).1 m < ‖(S1.C k).u j - (S1.C k).u m‖ := (S1.C k).size_gap (S1.δ k) hmj.symm
+        have htri := norm_add_le ((S1.C k).u j - u_seam) (u_seam - (S1.C k).u m)
+        rw [sub_add_sub_cancel, norm_sub_rev ((S1.C k).u j) u_seam] at htri
         have hdj : ‖u_seam - (S1.C k).u j‖ = (S1.δ k).1 j := by
           dsimp only [u_seam]; rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hδj0.le,
             norm_eq_one_of_boundaryS1 z_seam, mul_one]
-        rw [← hm_eq]; dsimp only [f]; rw [norm_sub_rev] at hgap; linarith
+        dsimp only [ρ_0]; rw [hm_eq]; dsimp only [f]; linarith only [hgap, htri, hdj]
       refine ⟨ρ_0 / 2, half_pos hρ0_pos, fun m hm => ?_⟩
       have hle : ρ_0 ≤ f m := Finset.inf'_le f (Finset.mem_filter.mpr ⟨Finset.mem_univ m, hm⟩)
       dsimp only [f] at hle; linarith
@@ -314,6 +311,7 @@ theorem childBAnn_stage1_seamTransition_and_sector
       (min (s31cMerTubeSeamAngle / (8 * M_inv * (1 + 1 / c_0 ^ 2)))
         (Real.sin (s31cMerTubeSeamAngle / 2) * θ_sec / (4 * M_T * C_ψ ^ 2)))))
   let ε_sec : ℝ := min ε_0 (min ε_inv (1 / (8 * M_inv)))
+  have hθ0_pos : 0 < s31cMerTubeSeamAngle := s31cMerTubeSeamAngle_bounds.1
   have hrh0 : 0 < r_half := lt_min (lt_min (by positivity) (by linarith)) (lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity))))
   have hεsec0 : 0 < ε_sec := lt_min hε0 (lt_min hεinv0 (by positivity))
   have hBox_sub_Wb : childBAnnProdBox u_seam r_half (1 + ε_sec) ⊆ W_b := by
@@ -334,10 +332,11 @@ theorem childBAnn_stage1_seamTransition_and_sector
           rw [show u - (S1.C k).u m = (S1.δ k).1 m • z_seam.1 + (u - u_seam) by dsimp only [u_seam]; abel,
             norm_add_sq_real, norm_smul, Real.norm_of_nonneg hδj0.le, norm_eq_one_of_boundaryS1 z_seam,
             mul_one, inner_smul_left]; simp only [conj_trivial]; ring
-        nlinarith only [hsq, hδj0, hcone, hθ0, hu_pos, norm_nonneg (u - (S1.C k).u m)]
+        have hinner_nn : 0 ≤ inner ℝ z_seam.1 (u - u_seam) := by nlinarith only [hcone, hθ0, hu_pos]
+        nlinarith only [hsq, hδj0, hinner_nn, hu_pos, norm_nonneg (u - (S1.C k).u m)]
       · have h1 : r_half ≤ ρ_punc / 2 := (min_le_right _ _).trans (min_le_left _ _)
         have htri' := norm_add_le (u_seam - u) (u - (S1.C k).u m)
-        rw [sub_add_sub_cancel, norm_sub_rev] at htri'
+        rw [sub_add_sub_cancel, norm_sub_rev u_seam u] at htri'
         linarith [hρpunc m hmj]
   refine ⟨hu_strict, fun v hv1 hv2 => ?_⟩
   have hqv_box : euc2ProdToEuc4 (u, v) ∈ childBAnnProdBox u_seam r_half (1 + ε_sec) :=
@@ -351,14 +350,16 @@ theorem childBAnn_stage1_seamTransition_and_sector
       hAret_VF ⟨(p.1.1, p.2.1), ⟨⟨mem_closedBall_zero_iff.mp p.1.2, hp⟩, p.2.2⟩, rfl⟩
     have hz_eq : handleToEuc4 p = euc2ProdToEuc4 (u, v) := hFbase_inj hp_VF hqv_VF hEq
     have hv_eq : p.2.1 = v := by simpa only [handleToEuc4, childBAnn_euc4Snd_mk] using congrArg euc4SndCLM hz_eq
-    linarith [mem_closedBall_zero_iff.mp p.2.2]
+    have hle1 : ‖v‖ ≤ 1 := by rw [← hv_eq]; exact mem_closedBall_zero_iff.mp p.2.2
+    linarith only [hv1, hle1]
   · -- Disjoint from `(S1.t k).torusMap j '' modelPuncturedTorus4D`:
     have hT_map := hTinv_map _ hqv_Wb
     have hF_eq : F_base (euc2ProdToEuc4 (u, v)) = G_tor (T_inv (euc2ProdToEuc4 (u, v))) := by
-      rw [← hT_map.2]; exact (hΦtr_compat0 _ (hWtr_sub0 hT_map.1)).2
+      conv_lhs => rw [← hT_map.2]
+      exact (hΦtr_compat0 _ (hWtr_sub0 hT_map.1)).2
     rw [hF_eq]
     rintro ⟨y, hy_mod, hEq⟩
-    have hy_VG : y ∈ V_G := Metric.self_subset_thickening hrG0 _ hy_mod
+    have hy_VG : y ∈ V_G := Metric.self_subset_thickening hrG0 modelPuncturedTorus4D hy_mod
     have hchart_eq : s31cMerTubeChart4D isB (T_inv (euc2ProdToEuc4 (u, v))) = y :=
       hrG_inj hT_map.1.2 hy_VG hEq.symm
     have hnot_mod : s31cMerTubeChart4D isB (T_inv (euc2ProdToEuc4 (u, v))) ∉ modelPuncturedTorus4D := by
@@ -367,24 +368,26 @@ theorem childBAnn_stage1_seamTransition_and_sector
       let ψ_out := (euc4FstCLM q_out) 1
       let v_out := euc4SndCLM q_out
       have hq_rew : q_out = euc2ProdToEuc4 (WithLp.toLp 2 ![α_out, ψ_out], v_out) := by
-        rw [← euc2ProdToEuc4_euc4ToEuc2Prod q_out]; congr 1; apply Prod.ext
-        · ext i; fin_cases i <;> rfl
-        · rfl
+        have hp : euc4ToEuc2Prod q_out = (WithLp.toLp 2 ![α_out, ψ_out], v_out) := Prod.ext (by ext i; fin_cases i <;> rfl) rfl
+        rw [← hp, euc2ProdToEuc4_euc4ToEuc2Prod]
       have hvout_lt2 : ‖v_out‖ < 2 := hT_map.1.1.2
       have hu_dinv : u ∈ Metric.closedBall u_seam δ_inv := by
         have : r_half ≤ δ_inv / 2 := (min_le_left _ _).trans (min_le_left _ _)
         simpa [Metric.mem_closedBall, dist_eq_norm] using hu_le.trans (by linarith)
-      have hv_einv : v ∈ Metric.closedBall (0 : Euc 2) (1 + ε_inv) :=
-        mem_closedBall_zero_iff.mpr (hv2.trans (by linarith [(min_le_right _ _).trans (min_le_left _ _)]))
+      have hv_einv : v ∈ Metric.closedBall (0 : Euc 2) (1 + ε_inv) := by
+        have hε_le : ε_sec ≤ ε_inv := (min_le_right _ _).trans (min_le_left _ _)
+        exact mem_closedBall_zero_iff.mpr (hv2.trans (by linarith only [hε_le]))
       have hEst_q := hDeriv_inv u hu_dinv v hv_einv
       rw [max_eq_right (by linarith : (0 : ℝ) ≤ ‖v‖ - 1)] at hEst_q
-      rw [hq_rew]
+      change s31cMerTubeChart4D isB q_out ∉ modelPuncturedTorus4D; rw [hq_rew]
       by_cases hcase : ‖u - u_seam‖ ≤ c_0 * (‖v‖ - 1)
       · refine childBAnn_merTube_not_mem_modelPuncturedTorus_of_norm_gt_one isB α_out ψ_out ?_ hvout_lt2
         have hε_c0 : ε_sec ≤ 1 / (8 * M_inv) := (min_le_right _ _).trans (min_le_right _ _)
         have h1 : 2 * M_inv * (‖u - u_seam‖ + (‖v‖ - 1) ^ 2) ≤ (1 / 2 : ℝ) * (‖v‖ - 1) := by
           have h2 : (‖v‖ - 1) ^ 2 ≤ (1 / (8 * M_inv)) * (‖v‖ - 1) := by nlinarith only [hv1, hv2, hε_c0]
-          have h3 : ‖u - u_seam‖ + (‖v‖ - 1) ^ 2 ≤ (1 / (4 * M_inv)) * (‖v‖ - 1) := by dsimp only [c_0] at hcase; linarith
+          have h3 : ‖u - u_seam‖ + (‖v‖ - 1) ^ 2 ≤ (1 / (4 * M_inv)) * (‖v‖ - 1) := by
+            have hadd : (1 / (8 * M_inv)) + (1 / (8 * M_inv)) = 1 / (4 * M_inv) := by ring
+            dsimp only [c_0] at hcase; rw [← hadd, add_mul]; linarith only [hcase, h2]
           calc 2 * M_inv * (‖u - u_seam‖ + (‖v‖ - 1) ^ 2)
               ≤ 2 * M_inv * ((1 / (4 * M_inv)) * (‖v‖ - 1)) := mul_le_mul_of_nonneg_left h3 (by linarith)
             _ = (1 / 2 : ℝ) * (‖v‖ - 1) := by field_simp [show M_inv ≠ 0 by linarith]; ring
@@ -451,7 +454,7 @@ theorem childBAnn_stage1_seamTransition_and_sector
             have h2 := (euc4FstCLM.comp ((fderiv ℝ T_inv (euc2ProdToEuc4 (u_seam, v_p))).comp childBAnnInl4)).hasFDerivAt.comp
               x ((hasFDerivAt_id x).sub_const u_seam)
             exact (h1.sub h2).congr_fderiv (by ext h; simp [sub_apply])
-          have hm := (convex_segment u_seam u).norm_image_sub_le_of_norm_fderiv_le
+          have hm := (convex_segment u_seam u).norm_image_sub_le_of_norm_fderiv_le (f := g) (C := M_inv * ‖u - u_seam‖)
             (fun x hx => (hg_d x hx).differentiableAt)
             (fun x hx => by
               rw [(hg_d x hx).fderiv]
@@ -462,13 +465,13 @@ theorem childBAnn_stage1_seamTransition_and_sector
                 have := childBAnn_euc4_dist_inl u_seam (x - u_seam) v_p; rwa [add_sub_cancel] at this
               have hx_le : ‖x - u_seam‖ ≤ ‖u - u_seam‖ := by
                 rcases hx with ⟨a, b, ha, hb, hab, rfl⟩
-                have : a • u_seam + b • u - u_seam = b • (u - u_seam) := by have : a = 1 - b := by linarith; subst this; module
+                have : a • u_seam + b • u - u_seam = b • (u - u_seam) := by rw [show a = 1 - b by linarith only [hab]]; module
                 rw [this, norm_smul, Real.norm_of_nonneg hb]; exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
               rw [hd_x]; exact mul_le_mul_of_nonneg_left hx_le (by linarith))
             (left_mem_segment ℝ u_seam u) (right_mem_segment ℝ u_seam u)
           have hg0 : g u_seam = p_0 := by
             dsimp only [g]; rw [sub_self, map_zero, map_zero, map_zero, sub_zero, hTinv_seam v_p hvp_mem, childBAnn_euc4Fst_mk]
-          dsimp only [g] at hm; rw [hg0] at hm
+          rw [hg0] at hm; dsimp only [g] at hm
           have hrew : (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) -
               euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (u_seam, v_p)) (childBAnnInl4 (u - u_seam)))) - p_0 =
               (euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p))) - p_0) -
@@ -480,7 +483,7 @@ theorem childBAnn_stage1_seamTransition_and_sector
             rcases hw with ⟨a, b, ha, hb, hab, rfl⟩
             have h1 : ‖a • v_p + b • v‖ ≤ ‖v‖ := by
               calc ‖a • v_p + b • v‖ ≤ a * ‖v_p‖ + b * ‖v‖ := by
-                    refine (norm_add_le _ _).trans ?_; rw [norm_smul, norm_smul, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]
+                    refine (norm_add_le _ _).trans ?_; rw [norm_smul a v_p, norm_smul b v, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]
                 _ ≤ a * ‖v‖ + b * ‖v‖ := add_le_add (mul_le_mul_of_nonneg_left (by linarith [mem_closedBall_zero_iff.mp hvp_mem]) ha) le_rfl
                 _ = ‖v‖ := by rw [← add_mul, hab, one_mul]
             exact ⟨h1.trans (mem_closedBall_zero_iff.mp hv_einv), max_le (by linarith) (by linarith)⟩
@@ -518,24 +521,26 @@ theorem childBAnn_stage1_seamTransition_and_sector
               rw [add_mul, one_mul, one_div_mul_eq_div]; linarith only [hvu_le]
             have h2 := mul_le_mul h1 hvu_le (by linarith) (by positivity)
             have h3 : (1 + 1 / c_0) * ‖u - u_seam‖ * (‖u - u_seam‖ / c_0) = (1 / c_0 + 1 / c_0 ^ 2) * ‖u - u_seam‖ ^ 2 := by
-              field_simp [hc0_pos.ne']; ring
+              field_simp [hc0_pos.ne']
             linarith
           have hErr_v' : ‖euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v))) - euc4FstCLM (T_inv (euc2ProdToEuc4 (u, v_p)))‖ ≤
               M_inv * ((1 / c_0 + 1 / c_0 ^ 2) * ‖u - u_seam‖ ^ 2) :=
             hErr_v.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hsq_v (by linarith))
           have hC : M_inv * (1 + 1 / c_0 + 1 / c_0 ^ 2) ≤ C_inv_2 := by
-            dsimp only [C_inv_2]; nlinarith only [hMinv1, div_pos one_pos hc0_pos, div_pos one_pos (sq_pos_of_pos hc0_pos)]
+            dsimp only [C_inv_2]; rw [show 2 / c_0 = 2 * (1 / c_0) by ring, show 2 / c_0 ^ 2 = 2 * (1 / c_0 ^ 2) by ring]
+            nlinarith only [hMinv1, div_pos one_pos hc0_pos, div_pos one_pos (sq_pos_of_pos hc0_pos)]
           nlinarith only [htri, hErr_u, hErr_v', hC, sq_nonneg ‖u - u_seam‖]
         have hErr_coord0 : |(α_out - s31cMerTubeSeamAlpha) -
             (euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (u_seam, v_p)) (childBAnnInl4 (u - u_seam)))) 0| ≤
-            C_inv_2 * ‖u - u_seam‖ ^ 2 :=
-          (show |((euc4FstCLM q_out - p_0) - _) 0| ≤ ‖(euc4FstCLM q_out - p_0) - _‖ from
-            Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 0).trans hErr_tot
+            C_inv_2 * ‖u - u_seam‖ ^ 2 := by
+          let d0 : Euc 2 := (euc4FstCLM q_out - p_0) - euc4FstCLM (fderiv ℝ T_inv (euc2ProdToEuc4 (u_seam, v_p)) (childBAnnInl4 (u - u_seam)))
+          exact (Real.norm_eq_abs (d0 0) ▸ PiLp.norm_apply_le d0 0).trans hErr_tot
         have hr_C : C_inv_2 * r_half ≤ θ_sec / (8 * M_T) :=
           (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
             hCinv2_pos.le).trans_eq (by field_simp [hCinv2_pos.ne', show M_T ≠ 0 by linarith])
         have hα_lo : (θ_sec / (2 * M_T)) * ‖u - u_seam‖ ≤ α_out - s31cMerTubeSeamAlpha := by
-          have h1 : C_inv_2 * ‖u - u_seam‖ ^ 2 ≤ (θ_sec / (8 * M_T)) * ‖u - u_seam‖ := by nlinarith only [hr_C, hu_le, hu_pos, hCinv2_pos]
+          have h1 : C_inv_2 * ‖u - u_seam‖ ^ 2 ≤ (θ_sec / (8 * M_T)) * ‖u - u_seam‖ := by
+            rw [sq ‖u - u_seam‖, ← mul_assoc]; exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left hu_le hCinv2_pos.le).trans hr_C) hu_pos.le
           have h2 : (θ_sec / (2 * M_T)) * ‖u - u_seam‖ + (θ_sec / (8 * M_T)) * ‖u - u_seam‖ ≤ (θ_sec / M_T) * ‖u - u_seam‖ := by
             have hpos_q : 0 < θ_sec / M_T := div_pos hθ0 (by linarith)
             have hrew1 : θ_sec / (2 * M_T) = (1 / 2) * (θ_sec / M_T) := by ring
@@ -562,14 +567,14 @@ theorem childBAnn_stage1_seamTransition_and_sector
           linarith [(abs_le.mp ha).2, mul_le_mul_of_nonneg_left hu_le hCψ_pos.le, h2, s31cMerTubeSeamAngle_bounds.1]
         have hψ_cone : ψ_out ^ 2 < 2 * Real.sin (s31cMerTubeSeamAngle / 2) * (α_out - s31cMerTubeSeamAlpha) := by
           have hb : |ψ_out| ≤ C_ψ * ‖u - u_seam‖ := by
-            have h2 : (euc4FstCLM q_out - p_0) 1 = ψ_out := by simp only [ψ_out, p_0, PiLp.sub_apply, Matrix.cons_val_one, sub_zero]
+            have h2 : (euc4FstCLM q_out - p_0) 1 = ψ_out := by change (euc4FstCLM q_out) 1 - 0 = ψ_out; exact sub_zero _
             exact (h2 ▸ (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (euc4FstCLM q_out - p_0) 1)).trans hq_norm_bd
           have hψ_sq : ψ_out ^ 2 ≤ C_ψ ^ 2 * ‖u - u_seam‖ ^ 2 := by nlinarith only [hb, sq_abs ψ_out, abs_nonneg ψ_out, hCψ_pos, hu_pos]
           have h2 : C_ψ ^ 2 * r_half ≤ Real.sin (s31cMerTubeSeamAngle / 2) * θ_sec / (4 * M_T) :=
             (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))))
               (sq_nonneg C_ψ)).trans_eq (by field_simp [hCψ_pos.ne', show M_T ≠ 0 by linarith])
           have h3 : C_ψ ^ 2 * ‖u - u_seam‖ ^ 2 ≤ (Real.sin (s31cMerTubeSeamAngle / 2) * θ_sec / (4 * M_T)) * ‖u - u_seam‖ := by
-            nlinarith only [h2, hu_le, hu_pos, sq_nonneg C_ψ]
+            rw [sq ‖u - u_seam‖, ← mul_assoc]; exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left hu_le (sq_nonneg C_ψ)).trans h2) hu_pos.le
           have h4 : (Real.sin (s31cMerTubeSeamAngle / 2) * θ_sec / M_T) * ‖u - u_seam‖ ≤
               2 * Real.sin (s31cMerTubeSeamAngle / 2) * (α_out - s31cMerTubeSeamAlpha) :=
             le_trans (le_of_eq (by field_simp [show M_T ≠ 0 by linarith]))

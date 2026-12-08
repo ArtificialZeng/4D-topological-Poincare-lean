@@ -151,7 +151,7 @@ theorem sub25BInj_M1_half_offset_thresholds
           have hmemB : (sep.M_B1 l).disc.core u ∈
               (outCaps.toF3S2.clean.capB l).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
             ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), mem_ball_zero_iff.mpr (hu.trans_lt (by norm_num)),
-              (outCaps.toF3S2.clean.capB_outer_eq l _ hge).trans hEq.symm⟩
+              (outCaps.toF3S2.clean.capB_outer_eq l (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge).trans hEq.symm⟩
           rcases hm with ⟨p, hp⟩ | ⟨p, hp⟩
           · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_open_disj_own_body l) hmemB
               (hp ▸ (Qv.Q.transverseSurface l).body.basisA_subset _ ⟨p, rfl⟩)
@@ -160,7 +160,7 @@ theorem sub25BInj_M1_half_offset_thresholds
         · have h1 : (sep.M_B1 l).disc.core u ∈ (Qv.Q.cornerChart l).chart.imgBall :=
             hEq ▸ (Qv.Q.cornerChart l).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart l).scale_four.le
               ⟨_, Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
-                (swarmModelMeridianB_framing_subset_ball2 ⟨_, rfl⟩)), rfl⟩
+                (swarmModelMeridianB_framing_subset_ball2 ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), rfl⟩)), rfl⟩
           have h2 : (sep.M_B1 l).disc.core u ∈ (Qv.Q.cornerChart m).chart.imgBall := by
             rcases hm with ⟨p, hp⟩ | ⟨p, hp⟩
             · rw [← hp, hLift.basisA_map_eq m p]
@@ -177,7 +177,7 @@ theorem sub25BInj_M1_half_offset_thresholds
       · have hge : 1 / 2 ≤ ‖(u : Euc2)‖ := not_lt.mp hlt
         have hEq : (sep.M_B1 l).disc.core u = (outCaps.toF3S2.clean.capB l).disc.core u :=
           (sep.validMB1.hCollar l (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge).trans
-            (outCaps.toF3S2.clean.capB_outer_eq l _ hge).symm
+            (outCaps.toF3S2.clean.capB_outer_eq l (u, ⟨0, mem_closedBall_self zero_le_one⟩) hge).symm
         rw [hEq] at hres
         rcases hSres_sub_BP hres with hB | hP
         · exact disjoint_left.mp (outCaps.toF3S2.clean.capB_open_disj_own_body l)
@@ -356,9 +356,10 @@ theorem sub25BInj_M1_half_offset_thresholds
       · subst hml; rcases hm with ⟨z_n, hz_n, hz_eq⟩ | ⟨_, ⟨p, hp, rfl⟩, hpEq⟩
         · exact hδnf_sub (Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0), ⟨u_h, huh_n, rfl⟩,
             hdist_z.trans_le (min_le_right _ _)⟩) (Or.inl ⟨_, ⟨z_n, hz_n, rfl⟩, hz_eq⟩)
-        · have hz_W := Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0),
-            ⟨(u_h, ⟨0, mem_closedBall_self zero_le_one⟩), ⟨huh_n.ge, PiLp.zero_apply 1⟩, rfl⟩,
-            hdist_z.trans_le (min_le_left _ _)⟩
+        · have hz_W : euc2ProdToEuc4 (u.1, SwarmV5.swarmCapOffset o) ∈ Metric.thickening δ_s K_slab :=
+            Metric.mem_thickening_iff.mpr ⟨euc2ProdToEuc4 (u_h.1, 0),
+              ⟨(u_h, ⟨0, mem_closedBall_self zero_le_one⟩), ⟨huh_n.ge, by simp⟩, rfl⟩,
+              hdist_z.trans_le (min_le_left _ _)⟩
           have hEq_z := hWslab_inj hz_W (Metric.self_subset_thickening hδs0 K_slab ⟨p, hp, rfl⟩)
             (by rw [(sep.M_B1 m).disc.extMap_eq p, sep.validMB1.hCollar m p hp.1]; exact hpEq.symm)
           have hw1 := congrArg (fun z : Euc4 => (euc4SndCLM z) 1) hEq_z

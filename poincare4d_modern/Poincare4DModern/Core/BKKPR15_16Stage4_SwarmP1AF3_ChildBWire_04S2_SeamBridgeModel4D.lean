@@ -56,7 +56,8 @@ lemma childBWire_radialReverse2D_regular {r_end R_out : ℝ} (hrend : 0 < r_end)
   have hU_sub : {u : Euc 2 | 1 ≤ ‖u‖ ∧ ‖u‖ ≤ 3 / 2} ⊆ U := fun u hu =>
     ⟨by linarith [hu.1], by dsimp only [r_of]; nlinarith only [hu.1, hu.2, hrend, hlt]⟩
   have hρ_cd : ContDiffOn ℝ ∞ ρ U := fun u hu => by
-    have hu0 : u ≠ 0 := by intro h0; rw [h0, norm_zero] at hu; linarith [hu.1]
+    have hu0 : u ≠ 0 := by
+      intro h0; subst h0; change 1 / 2 < ‖(0 : Euc 2)‖ ∧ _ at hu; rw [norm_zero] at hu; linarith [hu.1]
     have hnorm_cd := (childBAnn_norm_euc2_fderiv_bound hu0).1
     exact (((contDiffAt_const.sub (contDiffAt_const.mul (hnorm_cd.sub contDiffAt_const))).div
       hnorm_cd (norm_pos_iff.mpr hu0).ne').smul contDiffAt_id).contDiffWithinAt
@@ -80,12 +81,16 @@ lemma childBWire_radialReverse2D_regular {r_end R_out : ℝ} (hrend : 0 < r_end)
       have hr_d : HasFDerivAt (fun x : Euc 2 => r_of ‖x‖) ((-(2 * (R_out - r_end)) * ‖u‖⁻¹) • innerSL ℝ u) u := by
         refine ((hasFDerivAt_const R_out u).sub ((hnd.sub_const 1).const_mul (2 * (R_out - r_end)))).congr_fderiv ?_
         ext h; simp [smul_apply]; ring
-      refine (hr_d.div hnd hu_pos.ne').congr_fderiv ?_
-      ext h; simp only [smul_apply, sub_apply, smul_eq_mul, innerSL_apply_apply]
+      have hdiv : (fun x : Euc 2 => r_of ‖x‖ / ‖x‖) = fun x => r_of ‖x‖ * (‖x‖)⁻¹ :=
+        funext fun _ => div_eq_mul_inv _ _
+      rw [hdiv]
+      refine (hr_d.mul ((hasDerivAt_inv hu_pos.ne').comp_hasFDerivAt u hnd)).congr_fderiv ?_
+      ext h
+      simp only [add_apply, smul_apply, smul_eq_mul, innerSL_apply_apply, inv_eq_one_div]
       field_simp [hu_pos.ne']; ring
     have hρ_d : HasFDerivAt ρ ((r_of ‖u‖ / ‖u‖) • ContinuousLinearMap.id ℝ (Euc 2) +
         ((((-(2 * (R_out - r_end)) * ‖u‖ - r_of ‖u‖) / (‖u‖ ^ 2) * ‖u‖⁻¹) • innerSL ℝ u).smulRight u)) u :=
-      (hcoeff_d.smul (hasFDerivAt_id u)).congr_fderiv (by ext h; simp [add_comm])
+      (hcoeff_d.smul (hasFDerivAt_id u)).congr_fderiv (by ext h; simp)
     rw [injective_iff_map_eq_zero]; intro h hh
     rw [hρ_d.fderiv] at hh
     simp only [add_apply, smul_apply, ContinuousLinearMap.id_apply,
@@ -130,20 +135,21 @@ lemma childBWire_blockTriangular4D_bij
     euc2ProdToEuc4 (c (euc4SndCLM z) + B (euc4SndCLM z) (euc4FstCLM z), ψ (euc4SndCLM z))
   suffices hinj : Function.Injective (fderiv ℝ F (euc2ProdToEuc4 (w, v))) from
     ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+  have hSnd_eq : euc4SndCLM (euc2ProdToEuc4 (w, v)) = v := childBAnn_euc4Snd_mk w v
   have hFc_d : DifferentiableAt ℝ (fun z : Euc4 => c (euc4SndCLM z)) (euc2ProdToEuc4 (w, v)) :=
-    hc.comp _ (by rw [childBAnn_euc4Snd_mk]; exact euc4SndCLM.differentiableAt)
+    (hSnd_eq.symm ▸ hc).comp _ euc4SndCLM.differentiableAt
   have hFB_d : DifferentiableAt ℝ (fun z : Euc4 => B (euc4SndCLM z) (euc4FstCLM z)) (euc2ProdToEuc4 (w, v)) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := Euc 2) (F := Euc 2)).differentiableAt.comp _
-      ((hB.comp _ (by rw [childBAnn_euc4Snd_mk]; exact euc4SndCLM.differentiableAt)).prodMk euc4FstCLM.differentiableAt)
+    ((hSnd_eq.symm ▸ hB).comp _ euc4SndCLM.differentiableAt).clm_apply euc4FstCLM.differentiableAt
   have hFψ_d : DifferentiableAt ℝ (fun z : Euc4 => ψ (euc4SndCLM z)) (euc2ProdToEuc4 (w, v)) :=
-    hψ.comp _ (by rw [childBAnn_euc4Snd_mk]; exact euc4SndCLM.differentiableAt)
+    (hSnd_eq.symm ▸ hψ).comp _ euc4SndCLM.differentiableAt
   have hF_d : DifferentiableAt ℝ F (euc2ProdToEuc4 (w, v)) :=
     euc2ProdToEuc4CLM.differentiableAt.comp _ ((hFc_d.add hFB_d).prodMk hFψ_d)
   have hSnd_d : HasFDerivAt (fun z => euc4SndCLM (F z))
       ((fderiv ℝ ψ v).comp euc4SndCLM) (euc2ProdToEuc4 (w, v)) := by
-    rw [show (fun z => euc4SndCLM (F z)) = fun z => ψ (euc4SndCLM z) from
-      funext fun z => childBAnn_euc4Snd_mk _ _]
-    exact hψ.hasFDerivAt.comp _ (by rw [childBAnn_euc4Snd_mk]; exact euc4SndCLM.hasFDerivAt)
+    rw [show (fun z => euc4SndCLM (F z)) = ψ ∘ euc4SndCLM from funext fun z => childBAnn_euc4Snd_mk _ _]
+    have hψ' : HasFDerivAt ψ (fderiv ℝ ψ v) (euc4SndCLM (euc2ProdToEuc4 (w, v))) := by
+      rw [hSnd_eq]; exact hψ.hasFDerivAt
+    exact hψ'.comp (euc2ProdToEuc4 (w, v)) euc4SndCLM.hasFDerivAt
   have hInl_d : HasFDerivAt (fun x : Euc 2 => euc4FstCLM (F (euc2ProdToEuc4 (x, v)))) (B v) w := by
     rw [show (fun x : Euc 2 => euc4FstCLM (F (euc2ProdToEuc4 (x, v)))) = fun x => c v + B v x from
       funext fun x => by dsimp only [F]; rw [childBAnn_euc4Fst_mk, childBAnn_euc4Snd_mk, childBAnn_euc4Fst_mk]]
@@ -158,9 +164,10 @@ lemma childBWire_blockTriangular4D_bij
     rw [← euc2ProdToEuc4_euc4ToEuc2Prod h]
     change euc2ProdToEuc4 (euc4FstCLM h, euc4SndCLM h) = _; rw [hsnd0]; rfl
   have hfst0 : B v (euc4FstCLM h) = 0 := by
+    have hlin : HasFDerivAt (fun x : Euc 2 => euc2ProdToEuc4 (x, v)) childBAnnInl4 w := by
+      simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v w
     have h1 := congrArg (fun L : Euc 2 →L[ℝ] Euc 2 => L (euc4FstCLM h))
-      ((euc4FstCLM.hasFDerivAt.comp _ (hF_d.hasFDerivAt.comp w
-        (by simpa only [zero_add] using childBAnn_hasFDerivAt_prod_inl 0 v w))).unique hInl_d)
+      ((euc4FstCLM.hasFDerivAt.comp _ (hF_d.hasFDerivAt.comp w hlin)).unique hInl_d)
     simp only [ContinuousLinearMap.comp_apply] at h1
     rw [← hh_inl, hh, map_zero] at h1; exact h1.symm
   rw [hh_inl, (injective_iff_map_eq_zero _).mp hB_bij.1 _ hfst0, map_zero]
@@ -242,6 +249,18 @@ theorem childBWire_seamBridge_regularAnnulus4D
     hSmall_δ1.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hMTδ_C : M_T * δ_tor ≤ Δ_C / 8 :=
     hSmall_δ1.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
+  let A_T : Euc 2 → (Euc 2 →L[ℝ] Euc 2) := fun v =>
+    euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (q_ex, v))).comp childBAnnInl4)
+  let χ_C : Euc 2 → ℝ := fun v => 1 - Real.smoothTransition ((‖v‖ - (r_end + Δ_C / 4)) / (Δ_C / 2))
+  let Ψ_C : Euc4 → Euc4 := fun z =>
+    let ξ := euc4FstCLM z; let v := euc4SndCLM z
+    euc2ProdToEuc4
+      (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) + A_T v ξ +
+        χ_C v • (euc4FstCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+          euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) - A_T v ξ),
+       euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))) +
+        χ_C v • (euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
+          euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v)))))
   -- 1. Phase C (`Ψ_C`) from `ChildBWire_04S1`:
   have hPhC := childBWire_seamTransition_phaseC_regular T hWt_open hT_cd hBox_sub hδ0 hε0 hcA hMT1
     hMst1 hMst hqex hδtor0 hδtor_le hrend hrm1 hrm1_le
@@ -249,15 +268,38 @@ theorem childBWire_seamBridge_regularAnnulus4D
     (fun v hv => ⟨(hDeriv_bd v hv).1, (hDeriv_bd v hv).2.1⟩)
     hSmall_C1 hSmall_δ1_C hSmall_δ2 hSmall_δ3
   obtain ⟨U_C, hUC_open, hBox_UC, hΨC_cd, hΨC_bij, hΨC_inj, hΨC_hi, hΨC_lo, hΨC_err⟩ := hPhC
+  change ContDiffOn ℝ ∞ Ψ_C U_C at hΨC_cd
+  change ∀ z ∈ U_C, Function.Bijective (fderiv ℝ Ψ_C z) at hΨC_bij
+  change Set.InjOn Ψ_C (childBAnnProdBox (0 : Euc 2) δ_tor r_mid_1) at hΨC_inj
+  change ∀ ξ v : Euc 2, r_mid_1 - Δ_C / 4 ≤ ‖v‖ →
+      Ψ_C (euc2ProdToEuc4 (ξ, v)) =
+        euc2ProdToEuc4 (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) + A_T v ξ,
+          euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v)))) at hΨC_hi
+  change ∀ ξ v : Euc 2, ‖v‖ ≤ r_end + Δ_C / 4 →
+      Ψ_C (euc2ProdToEuc4 (ξ, v)) = T (euc2ProdToEuc4 (q_ex + ξ, v)) at hΨC_lo
+  change ∀ ξ ∈ Metric.closedBall (0 : Euc 2) δ_tor, ∀ v ∈ Metric.closedBall (0 : Euc 2) r_mid_1,
+      ‖euc4FstCLM (Ψ_C (euc2ProdToEuc4 (ξ, v))) - euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v)))‖ ≤ 2 * M_T * δ_tor ∧
+      ‖euc4SndCLM (Ψ_C (euc2ProdToEuc4 (ξ, v))) - euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v)))‖ ≤ M_T * δ_tor at hΨC_err
   -- 2. Phase B normal-blend diffeo `ψ` from compiled `ChildBAnn_02A1`:
+  let χ_B : Euc 2 → ℝ := fun v => 1 - Real.smoothTransition ((‖v‖ - (r_mid_1 + Δ_B / 4)) / (Δ_B / 2))
+  let ψ : Euc 2 → Euc 2 := fun v => v + χ_B v • (euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))) - v)
   have hNB := childBAnn_seamTransition_normalBlend_diffeo T hWt_open hT_cd hBox_sub hδ0 hε0 hMT1
     hMst1 hMst (Metric.closedBall_subset_closedBall (by linarith) hqex)
     (by linarith : 1 < r_mid_1) hrm hrm_le
     (fun v hv => (hDeriv_bd v hv).2.1) (fun v hv => (hDeriv_bd v hv).2.2)
     (hSmall_B1.trans (min_le_left _ _)) hSmall_B2
   obtain ⟨hψ_cd, hψ_d, hψ_bilip, hψ_lo, hψ_hi, hψ_err⟩ := hNB
-  let χ_B : Euc 2 → ℝ := fun v => 1 - Real.smoothTransition ((‖v‖ - (r_mid_1 + Δ_B / 4)) / (Δ_B / 2))
-  let ψ : Euc 2 → Euc 2 := fun v => v + χ_B v • (euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))) - v)
+  change ContDiffOn ℝ ∞ ψ (Metric.ball (0 : Euc 2) (1 + 2 * ε_0)) at hψ_cd
+  change ∀ v ∈ Metric.closedBall (0 : Euc 2) r_mid,
+      ‖fderiv ℝ (fun w => ψ w - w) v‖ ≤ 1 / 4 ∧
+      (∀ h : Euc 2, (3 / 4 : ℝ) * ‖h‖ ≤ ‖(fderiv ℝ ψ v) h‖) ∧
+      Function.Bijective (fderiv ℝ ψ v) at hψ_d
+  change ∀ v₁ ∈ Metric.closedBall (0 : Euc 2) r_mid, ∀ v₂ ∈ Metric.closedBall (0 : Euc 2) r_mid,
+      (3 / 4 : ℝ) * ‖v₁ - v₂‖ ≤ ‖ψ v₁ - ψ v₂‖ at hψ_bilip
+  change ∀ v : Euc 2, ‖v‖ ≤ r_mid_1 + Δ_B / 4 → ψ v = euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))) at hψ_lo
+  change ∀ v : Euc 2, r_mid - Δ_B / 4 ≤ ‖v‖ → ψ v = v at hψ_hi
+  change ∀ v ∈ Metric.closedBall (0 : Euc 2) r_mid,
+      ‖ψ v - v‖ ≤ 2 * M_T * (‖q_ex - p_0‖ + (r_mid - 1) ^ 2) at hψ_err
   have hErr_B : 2 * M_T * (‖q_ex - p_0‖ + (r_mid - 1) ^ 2) ≤ Δ_B / 16 := by
     have h1 : (2 * M_st / Δ_B) * (2 * M_T * (‖q_ex - p_0‖ + (r_mid - 1) ^ 2)) ≤ 1 / 8 := hSmall_B2
     have h2 : 2 * (2 * M_T * (‖q_ex - p_0‖ + (r_mid - 1) ^ 2)) / Δ_B ≤ 1 / 8 := by
@@ -270,8 +312,6 @@ theorem childBWire_seamBridge_regularAnnulus4D
   -- 3. Phase A fiber data `(c_A, B_A)` on `U_vA := ball 0 (1 + 2*ε_0)`:
   let r_a1 := r_mid + Δ_A
   let r_a2 := r_mid + 2 * Δ_A
-  let A_T : Euc 2 → (Euc 2 →L[ℝ] Euc 2) := fun v =>
-    euc4FstCLM.comp ((fderiv ℝ T (euc2ProdToEuc4 (q_ex, v))).comp childBAnnInl4)
   let M_gl : Euc 2 →L[ℝ] Euc 2 := (A_T 0).comp (L_end.comp (tgReflY2D flipW))
   obtain ⟨γ_GL, C_GL, hCGL1, hγ_cd, hγ_0, hγ_1, hγ_bij, hγ_bd⟩ := childBAnn_exists_gl2_pos_path M_gl hDet_pos
   let δ_gl : ℝ := min (δ_out / (2 * C_GL)) δ_tor
@@ -318,17 +358,23 @@ theorem childBWire_seamBridge_regularAnnulus4D
   have hBA_match : ∀ x : Euc 2, r_a1 - Δ_A / 4 ≤ ‖x‖ → ‖x‖ ≤ r_a1 + Δ_A / 4 →
       ρ_A x • ((γ_GL (s_2 x)).comp (tgReflY2D flipW)) = ρ_A x • ((A_T (s_3 x • x)).comp L_end) := fun x h1 h2 => by
     rw [hs2.2.2.1 x h2, hγ_1 1 le_rfl, hs3.2.2.2.1 x h1, zero_smul]
-    congr 1; ext w
-    change A_T 0 (L_end (tgReflY2D flipW (tgReflY2D flipW w))) = A_T 0 (L_end w)
+    congr 1; apply ContinuousLinearMap.ext; intro w
+    simp only [ContinuousLinearMap.comp_apply, M_gl]
     rw [tgReflY2D_invol]
   have hBA_eq_hi : ∀ v : Euc 2, r_a1 - Δ_A / 4 < ‖v‖ →
       B_A =ᶠ[𝓝 v] fun x => ρ_A x • ((γ_GL (s_2 x)).comp (tgReflY2D flipW)) := fun v hv =>
     Filter.eventually_of_mem ((isOpen_lt continuous_const continuous_norm).mem_nhds hv) fun x hx => by
-      dsimp only [B_A]; split_ifs with hge; · rfl; · exact (hBA_match x hx.le (by linarith)).symm
+      by_cases hge : r_a1 ≤ ‖x‖
+      · simp only [B_A, hge, ↓reduceIte]
+      · simp only [B_A, hge, ↓reduceIte]
+        exact (hBA_match x hx.le (by linarith [not_le.mp hge])).symm
   have hBA_eq_lo : ∀ v : Euc 2, ‖v‖ < r_a1 + Δ_A / 4 →
       B_A =ᶠ[𝓝 v] fun x => ρ_A x • ((A_T (s_3 x • x)).comp L_end) := fun v hv =>
     Filter.eventually_of_mem ((isOpen_lt continuous_norm continuous_const).mem_nhds hv) fun x hx => by
-      dsimp only [B_A]; split_ifs with hge; · exact hBA_match x (by linarith) hx.le; · rfl
+      by_cases hge : r_a1 ≤ ‖x‖
+      · simp only [B_A, hge, ↓reduceIte]
+        exact hBA_match x (by linarith) hx.le
+      · simp only [B_A, hge, ↓reduceIte]
   let U_vA : Set (Euc 2) := Metric.ball (0 : Euc 2) (1 + 2 * ε_0)
   have hTfd_cd : ContDiffOn ℝ ∞ (fderiv ℝ T) W_t := hT_cd.fderiv_of_isOpen hWt_open (m := ∞) (by simp)
   have hAT_cd : ContDiffOn ℝ ∞ A_T U_vA :=
@@ -363,7 +409,7 @@ theorem childBWire_seamBridge_regularAnnulus4D
       ⟨fun a b hab => hL.1 (smul_right_injective (Euc 2) hρne (by simpa using hab)),
        fun y => by obtain ⟨x, hx⟩ := hL.2 ((ρ_A v)⁻¹ • y); exact ⟨x, by simp [hx, smul_smul, mul_inv_cancel₀ hρne]⟩⟩
     dsimp only [B_A]; split_ifs
-    · exact hsmul_bij _ ((hγ_bij (s_2 v)).comp (tgReflY2D_bijective flipW))
+    · exact hsmul_bij _ ((hγ_bij (s_2 v)).comp (Function.Involutive.bijective (tgReflY2D_invol flipW)))
     · have hsv : euc2ProdToEuc4 (q_ex, s_3 v • v) ∈ childBAnnProdBox p_0 δ_0 (1 + ε_0) := by
         refine ⟨(q_ex, s_3 v • v), ⟨Metric.closedBall_subset_closedBall (by linarith) hqex, ?_⟩, rfl⟩
         rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg (hs3.2.1 v).1]
@@ -373,8 +419,9 @@ theorem childBWire_seamBridge_regularAnnulus4D
   have hψ_bij_all : ∀ v ∈ Metric.closedBall (0 : Euc 2) R_out, Function.Bijective (fderiv ℝ ψ v) := fun v hv => by
     by_cases hle : ‖v‖ ≤ r_mid
     · exact (hψ_d v (mem_closedBall_zero_iff.mpr hle)).2.2
-    · have heq : ψ =ᶠ[𝓝 v] id :=
-        Filter.eventually_of_mem ((isOpen_lt continuous_const continuous_norm).mem_nhds (by linarith [not_le.mp hle]))
+    · have hlt_v : r_mid - Δ_B / 4 < ‖v‖ := by linarith [not_le.mp hle, hΔB]
+      have heq : ψ =ᶠ[𝓝 v] id :=
+        Filter.eventually_of_mem ((isOpen_lt continuous_const continuous_norm).mem_nhds hlt_v)
           fun x hx => hψ_hi x hx.le
       rw [heq.fderiv_eq, fderiv_id]; exact Function.bijective_id
   have hψ_inj_all : Set.InjOn ψ (Metric.closedBall (0 : Euc 2) R_out) := fun v₁ hv₁ v₂ hv₂ hEq => by
@@ -417,22 +464,16 @@ theorem childBWire_seamBridge_regularAnnulus4D
     rw [injective_iff_map_eq_zero]; intro z hz
     have h1 := congrArg euc4FstCLM hz; have h2 := congrArg euc4SndCLM hz
     rw [map_zero] at h1 h2
-    have h1' : δ_tor • L_end (euc4FstCLM z) = 0 := by simpa [L_ξ, childBAnn_euc4Fst_mk] using h1
-    have h2' : euc4SndCLM z = 0 := by simpa [L_ξ, childBAnn_euc4Snd_mk] using h2
+    have h1' : δ_tor • L_end (euc4FstCLM z) = 0 := by
+      change euc4FstCLM (euc2ProdToEuc4 (δ_tor • L_end (euc4FstCLM z), euc4SndCLM z)) = 0 at h1
+      rwa [childBAnn_euc4Fst_mk] at h1
+    have h2' : euc4SndCLM z = 0 := by
+      change euc4SndCLM (euc2ProdToEuc4 (δ_tor • L_end (euc4FstCLM z), euc4SndCLM z)) = 0 at h2
+      rwa [childBAnn_euc4Snd_mk] at h2
     have h1'' : euc4FstCLM z = 0 :=
       (injective_iff_map_eq_zero _).mp hLend_bij.1 _ ((smul_eq_zero.mp h1').resolve_left hδtor0.ne')
     rw [← euc2ProdToEuc4_euc4ToEuc2Prod z]
     change euc2ProdToEuc4 (euc4FstCLM z, euc4SndCLM z) = 0; rw [h1'', h2']; exact map_zero euc2ProdToEuc4CLM
-  let χ_C : Euc 2 → ℝ := fun v => 1 - Real.smoothTransition ((‖v‖ - (r_end + Δ_C / 4)) / (Δ_C / 2))
-  let Ψ_C : Euc4 → Euc4 := fun z =>
-    let ξ := euc4FstCLM z; let v := euc4SndCLM z
-    euc2ProdToEuc4
-      (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) + A_T v ξ +
-        χ_C v • (euc4FstCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
-          euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) - A_T v ξ),
-       euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v))) +
-        χ_C v • (euc4SndCLM (T (euc2ProdToEuc4 (q_ex + ξ, v))) -
-          euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v)))))
   let Φ_AB : Euc4 → Euc4 := fun z =>
     euc2ProdToEuc4 (c_A (euc4SndCLM z) + B_A (euc4SndCLM z) (euc4FstCLM z), ψ (euc4SndCLM z))
   let Φ_raw : Euc4 → Euc4 := fun z => if ‖euc4SndCLM z‖ ≤ r_mid_1 then Ψ_C (L_ξ z) else Φ_AB z
@@ -448,7 +489,9 @@ theorem childBWire_seamBridge_regularAnnulus4D
     have hc : c_A v = euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v))) := by
       dsimp only [c_A]; rw [hs3_1, sub_self, zero_smul, zero_add, one_smul]
     have hB : B_A v w = A_T v (δ_tor • L_end w) := by
-      dsimp only [B_A]; simp only [hnot, ↓reduceIte, hρ, hs3_1, one_smul, map_smul]
+      dsimp only [B_A]
+      simp only [hnot, ↓reduceIte, hρ, hs3_1, one_smul, smul_apply,
+        ContinuousLinearMap.comp_apply, map_smul]
     rw [hc, hB]
   have hGlue_m1 : ∀ x : Euc4, r_mid_1 - Δ_C / 4 ≤ ‖euc4SndCLM x‖ → ‖euc4SndCLM x‖ ≤ r_mid_1 + Δ_B / 4 →
       Ψ_C (L_ξ x) = Φ_AB x := fun x hlo hhi => by
@@ -467,12 +510,17 @@ theorem childBWire_seamBridge_regularAnnulus4D
   have hΦraw_eq_lo : ∀ z : Euc4, ‖euc4SndCLM z‖ < r_mid_1 + Δ_B / 4 →
       Φ_raw =ᶠ[𝓝 z] fun x => Ψ_C (L_ξ x) := fun z hz =>
     Filter.eventually_of_mem ((isOpen_lt euc4SndCLM.continuous.norm continuous_const).mem_nhds hz) fun x hx => by
-      dsimp only [Φ_raw]; split_ifs with hle; · rfl
-      · exact (hGlue_m1 x (by linarith [not_le.mp hle]) hx.le).symm
+      by_cases hle : ‖euc4SndCLM x‖ ≤ r_mid_1
+      · simp only [Φ_raw, hle, ↓reduceIte]
+      · simp only [Φ_raw, hle, ↓reduceIte]
+        exact (hGlue_m1 x (by linarith [not_le.mp hle]) hx.le).symm
   have hΦraw_eq_hi : ∀ z : Euc4, r_mid_1 - Δ_C / 4 < ‖euc4SndCLM z‖ →
       Φ_raw =ᶠ[𝓝 z] Φ_AB := fun z hz =>
     Filter.eventually_of_mem ((isOpen_lt continuous_const euc4SndCLM.continuous.norm).mem_nhds hz) fun x hx => by
-      dsimp only [Φ_raw]; split_ifs with hle; · exact hGlue_m1 x hx.le (by linarith); · rfl
+      by_cases hle : ‖euc4SndCLM x‖ ≤ r_mid_1
+      · simp only [Φ_raw, hle, ↓reduceIte]
+        exact hGlue_m1 x hx.le (by linarith)
+      · simp only [Φ_raw, hle, ↓reduceIte]
   have hΦAB_cd : ContDiffOn ℝ ∞ Φ_AB {z : Euc4 | ‖euc4SndCLM z‖ < 1 + 2 * ε_0} := by
     have hmem : ∀ z ∈ {z : Euc4 | ‖euc4SndCLM z‖ < 1 + 2 * ε_0}, euc4SndCLM z ∈ U_vA := fun z hz =>
       mem_ball_zero_iff.mpr hz
@@ -489,14 +537,17 @@ theorem childBWire_seamBridge_regularAnnulus4D
   have hBox_Uraw : childBAnnProdBox (0 : Euc 2) 1 R_out ⊆ U_raw := by
     rintro _ ⟨⟨w, v⟩, ⟨hw, hv⟩, rfl⟩
     by_cases hle : ‖v‖ ≤ r_mid_1
-    · left; refine ⟨by rw [childBAnn_euc4Snd_mk]; linarith, ?_⟩
+    · left; refine ⟨by change ‖euc4SndCLM (euc2ProdToEuc4 (w, v))‖ < _; rw [childBAnn_euc4Snd_mk]; linarith, ?_⟩
       change L_ξ (euc2ProdToEuc4 (w, v)) ∈ U_C
       rw [hLξ_apply]
       apply hBox_UC
       refine ⟨(δ_tor • L_end w, v), ⟨mem_closedBall_zero_iff.mpr ?_, mem_closedBall_zero_iff.mpr hle⟩, rfl⟩
       rw [norm_smul, Real.norm_of_nonneg hδtor0.le, hLend_norm]
       exact mul_le_of_le_one_right hδtor0.le (mem_closedBall_zero_iff.mp hw)
-    · right; rw [childBAnn_euc4Snd_mk]
+    · right
+      change r_mid_1 - Δ_C / 4 < ‖euc4SndCLM (euc2ProdToEuc4 (w, v))‖ ∧
+        ‖euc4SndCLM (euc2ProdToEuc4 (w, v))‖ < 1 + 2 * ε_0
+      rw [childBAnn_euc4Snd_mk]
       exact ⟨by linarith [not_le.mp hle], by linarith [mem_closedBall_zero_iff.mp hv]⟩
   have hΦraw_bij : ∀ z ∈ childBAnnProdBox (0 : Euc 2) 1 R_out, Function.Bijective (fderiv ℝ Φ_raw z) := by
     rintro _ ⟨⟨w, v⟩, ⟨hw, hv⟩, rfl⟩
@@ -508,6 +559,7 @@ theorem childBWire_seamBridge_regularAnnulus4D
         rw [norm_smul, Real.norm_of_nonneg hδtor0.le, hLend_norm]
         exact mul_le_of_le_one_right hδtor0.le (mem_closedBall_zero_iff.mp hw)
       have hΨd := ((hΨC_cd.contDiffAt (hUC_open.mem_nhds hLmem)).differentiableAt (by simp)).hasFDerivAt
+      change Function.Bijective (fderiv ℝ (Ψ_C ∘ L_ξ) (euc2ProdToEuc4 (w, v)))
       rw [(hΨd.comp _ L_ξ.hasFDerivAt).fderiv]
       exact (hΨC_bij _ hLmem).comp hLξ_bij
     · rw [(hΦraw_eq_hi _ (by rw [childBAnn_euc4Snd_mk]; linarith [not_le.mp hle])).fderiv_eq]
@@ -519,6 +571,8 @@ theorem childBWire_seamBridge_regularAnnulus4D
         (hBA_bij v hv) (hψ_bij_all v hv)
   have hΦraw_inj : Set.InjOn Φ_raw (childBAnnProdBox (0 : Euc 2) 1 R_out ∩ {z : Euc4 | r_end ≤ ‖euc4SndCLM z‖}) := by
     rintro _ ⟨⟨⟨w₁, v₁⟩, ⟨hw₁, hv₁⟩, rfl⟩, hr₁⟩ _ ⟨⟨⟨w₂, v₂⟩, ⟨hw₂, hv₂⟩, rfl⟩, hr₂⟩ hEq
+    change r_end ≤ ‖euc4SndCLM (euc2ProdToEuc4 (w₁, v₁))‖ at hr₁
+    change r_end ≤ ‖euc4SndCLM (euc2ProdToEuc4 (w₂, v₂))‖ at hr₂
     rw [childBAnn_euc4Snd_mk] at hr₁ hr₂
     have hLbox : ∀ w v : Euc 2, w ∈ Metric.closedBall (0 : Euc 2) 1 → ‖v‖ ≤ r_mid_1 →
         L_ξ (euc2ProdToEuc4 (w, v)) ∈ childBAnnProdBox (0 : Euc 2) δ_tor r_mid_1 := fun w v hw hv => by
@@ -533,7 +587,8 @@ theorem childBWire_seamBridge_regularAnnulus4D
       intro wa va wb vb hwa _ _ hva_le hvb_gt hvb_R hcontra
       have hSnd := congrArg euc4SndCLM hcontra
       rw [hLξ_apply] at hSnd
-      change euc4SndCLM (Ψ_C (euc2ProdToEuc4 (δ_tor • L_end wa, va))) = ψ vb at hSnd
+      dsimp only [Φ_AB] at hSnd
+      rw [childBAnn_euc4Snd_mk, childBAnn_euc4Snd_mk] at hSnd
       have hξa : δ_tor • L_end wa ∈ Metric.closedBall (0 : Euc 2) δ_tor := by
         rw [mem_closedBall_zero_iff, norm_smul, Real.norm_of_nonneg hδtor0.le, hLend_norm]
         exact mul_le_of_le_one_right hδtor0.le (mem_closedBall_zero_iff.mp hwa)
@@ -603,8 +658,12 @@ theorem childBWire_seamBridge_regularAnnulus4D
     rw [hd.fderiv, injective_iff_map_eq_zero]; intro h hh
     have h1 := congrArg euc4FstCLM hh; have h2 := congrArg euc4SndCLM hh
     rw [map_zero] at h1 h2
-    have h1' : euc4SndCLM h = 0 := by simpa [childBAnn_euc4Fst_mk] using h1
-    have h2' : fderiv ℝ ρ (euc4FstCLM z) (euc4FstCLM h) = 0 := by simpa [childBAnn_euc4Snd_mk] using h2
+    have h1' : euc4SndCLM h = 0 := by
+      change euc4FstCLM (euc2ProdToEuc4 (euc4SndCLM h, fderiv ℝ ρ (euc4FstCLM z) (euc4FstCLM h))) = 0 at h1
+      rwa [childBAnn_euc4Fst_mk] at h1
+    have h2' : fderiv ℝ ρ (euc4FstCLM z) (euc4FstCLM h) = 0 := by
+      change euc4SndCLM (euc2ProdToEuc4 (euc4SndCLM h, fderiv ℝ ρ (euc4FstCLM z) (euc4FstCLM h))) = 0 at h2
+      rwa [childBAnn_euc4Snd_mk] at h2
     have h2'' : euc4FstCLM h = 0 := (injective_iff_map_eq_zero _).mp (hρ_bij _ hz).1 _ h2'
     rw [← euc2ProdToEuc4_euc4ToEuc2Prod h]; change euc2ProdToEuc4 (euc4FstCLM h, euc4SndCLM h) = 0
     rw [h2'', h1']; exact map_zero euc2ProdToEuc4CLM
@@ -620,7 +679,9 @@ theorem childBWire_seamBridge_regularAnnulus4D
     have hbox : swapρ z ∈ childBAnnProdBox (0 : Euc 2) 1 R_out :=
       ⟨(euc4SndCLM z, ρ (euc4FstCLM z)),
         ⟨mem_closedBall_zero_iff.mpr hnw, mem_closedBall_zero_iff.mpr (by rw [hnr]; exact hro_hi)⟩, rfl⟩
-    exact ⟨hBox_Uraw_bij hbox, hbox, by dsimp only [swapρ]; rw [childBAnn_euc4Snd_mk, hnr]; exact hro_lo⟩
+    exact ⟨hBox_Uraw_bij hbox, hbox, by
+      change r_end ≤ ‖euc4SndCLM (euc2ProdToEuc4 (euc4SndCLM z, ρ (euc4FstCLM z)))‖
+      rw [childBAnn_euc4Snd_mk, hnr]; exact hro_lo⟩
   let U_4 : Set Euc4 := U_swap ∩ swapρ ⁻¹' U_raw_bij
   have hU4_open : IsOpen U_4 := hswap_cd.continuousOn.isOpen_inter_preimage hUswap_open hUraw_bij_open
   have hAnn_U4 : cdx25B_annulus ⊆ U_4 := fun z hz => ⟨hUρ_sub ⟨hz.1, hz.2.1⟩, (hAnn_swap z hz).1⟩
@@ -725,17 +786,19 @@ theorem childBWire_seamBridge_regularAnnulus4D
         rw [add_sub_cancel] at h1
         have h2 := norm_add_le v_z (euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v_z))) - v_z)
         rw [add_sub_cancel] at h2
-        linarith only [h1, h2, hT2, hErrC, hMTδ_B, hnv, hle1, hRout]
+        have hΔB_eq : Δ_B = r_mid - r_mid_1 := rfl
+        linarith only [h1, h2, hT2, hErrC, hMTδ_B, hnv, hle1, hRout, hΔB_eq, hrm]
       · have hp2 : p.2 = ψ v_z := by
           dsimp only [p]; rw [hCz]; dsimp only [Φ_raw]; rw [childBAnn_euc4Snd_mk, hnv]; simp only [hle1, ↓reduceIte]
-          dsimp only [Φ_AB]; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+          dsimp only [Φ_AB]; rw [euc4ToEuc2Prod_euc2ProdToEuc4, childBAnn_euc4Snd_mk]
         rw [hp2]
         by_cases hhi : r_mid - Δ_B / 4 ≤ r_z
         · rw [hψ_hi v_z (by rw [hnv]; exact hhi), hnv]; exact hrz_hi
         · have h1 := norm_add_le v_z (ψ v_z - v_z)
           rw [add_sub_cancel] at h1
           have h2 := (hψ_err v_z (mem_closedBall_zero_iff.mpr (by rw [hnv]; linarith [not_le.mp hhi]))).trans hErr_B
-          linarith only [h1, h2, hnv, not_le.mp hhi, hRout]
+          have hΔB_eq : Δ_B = r_mid - r_mid_1 := rfl
+          linarith only [h1, h2, hnv, not_le.mp hhi, hRout, hΔB_eq, hrm]
     · -- `r_mid + Δ_A ≤ r_z`:
       intro hge
       have hgt1 : ¬ (r_z ≤ r_mid_1) := by linarith
@@ -819,14 +882,16 @@ theorem childBWire_seamBridge_regularAnnulus4D
         rw [sub_add_sub_cancel] at htri
         have hT2' : ‖euc4SndCLM (T (euc2ProdToEuc4 (q_ex, v_z))) - v_z‖ ≤
             2 * M_T * (‖q_ex - p_0‖ + (r_mid - 1) ^ 2) := hT2.trans (by gcongr)
+        change ‖euc4SndCLM (Ψ_C (euc2ProdToEuc4 (δ_tor • L_end (euc4SndCLM z), v_z))) - v_z‖ ≤ _
         linarith only [htri, hErr.2, hT2']
       · have hp_eq : p = (euc4FstCLM (T (euc2ProdToEuc4 (q_ex, v_z))) + A_T v_z (δ_tor • L_end (euc4SndCLM z)), ψ v_z) := by
           dsimp only [p]; rw [hCz]; dsimp only [Φ_raw]; rw [childBAnn_euc4Snd_mk, hnv]; simp only [hle1, ↓reduceIte]
           rw [hΦAB_on_mid _ _ (by rw [hnv]; linarith), euc4ToEuc2Prod_euc2ProdToEuc4]
         rw [hp_eq]
-        refine ⟨by rw [add_sub_cancel_left]; linarith only [hAT_bd v_z (by rw [hnv]; exact hrz_hi), hMT0, hδtor0], ?_⟩
+        refine ⟨by dsimp only; rw [add_sub_cancel_left]; nlinarith only [hAT_bd v_z (by rw [hnv]; exact hrz_hi), hMT0, hδtor0], ?_⟩
+        dsimp only
         have hψe := hψ_err v_z (mem_closedBall_zero_iff.mpr (by rw [hnv]; exact hle_mid))
-        linarith only [hψe, hMT0, hδtor0]
+        nlinarith only [hψe, hMT0, hδtor0]
     · -- `r_z ≤ r_end + Δ_C / 4`:
       intro hlo
       have hle_m1 : r_z ≤ r_mid_1 := by linarith

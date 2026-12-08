@@ -84,9 +84,7 @@ theorem caseASep_no_reselectedCaseA_of_coveredWallCrossing
     apply hne
     have hk : kx = ky := congrArg Sigma.fst hEq
     subst hk
-    have h2 : (⟨.inr jx, (hpar sep.hG_eq).1⟩ :
-        {s : Fin (S1.T kx).stage.toThickened.genus ⊕ Fin (S1.T kx).stage.toThickened.genus // _}) =
-        ⟨.inr jy, (hpar sep.hG_eq).2⟩ := eq_of_heq (Sigma.mk.inj hEq).2
+    have h2 := eq_of_heq (Sigma.mk.inj hEq).2
     exact congrArg (Sigma.mk kx) (Sum.inr.inj (congrArg Subtype.val h2))
   obtain ⟨u, v, huv⟩ := caseASep_coveredWallCrossing_caps_intersect H (G.C x) (G.C y)
     (G.open_disj x) (G.open_disj y)
@@ -189,8 +187,8 @@ theorem caseASep_positiveJoint_upstream_and_p_origin_audit :
           (G : Cdx25p1CorridorGenericFamily sep) (Sel : Extra05EPunctureSelection G),
           (∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false) →
           ∀ p : S2BPuncIdx Sel,
-            ∃ (D : CdxUltra25SelectedWideBodyData Sel) (j : Fin (D.Body.branch p.1).genus)
-              (CA : Extra05ESub25ChildAData D.Body),
+            ∃ (D : CdxUltra25SelectedWideBodyData Sel) (j : Fin (D.Body.branch p.1).genus),
+              Nonempty (Extra05ESub25ChildAData D.Body) ∧
               cdx25p1_selectedPunc D p.1 j = p ∧
               0 < (D.B.branch p.1).g ∧
               Nonempty (Cdx25p1ChildAPathSpec D.Body) ∧
@@ -207,7 +205,7 @@ theorem caseASep_positiveJoint_upstream_and_p_origin_audit :
   · intro sep G Sel hCaseA p
     obtain ⟨D, j, CA, hj, hg, hSpec, hCert, hCoreA, _⟩ :=
       cdx25p1_positive_actual_childA_and_meridian_endpoints hFull probe hε hεA hClear hCaseA p
-    exact ⟨D, j, CA, hj, hg, hSpec, hCert, hCoreA⟩
+    exact ⟨D, j, ⟨CA⟩, hj, hg, hSpec, hCert, hCoreA⟩
 
 end PositiveUpstreamAndPOriginAudit
 

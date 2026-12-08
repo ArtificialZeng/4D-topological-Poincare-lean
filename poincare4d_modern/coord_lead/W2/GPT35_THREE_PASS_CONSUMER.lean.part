@@ -1,0 +1,176 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Trim_01A_Slot1Audit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_03A2_Stage0ParCapFamily4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S24C_03B2_Round1StepBFamily4D
+
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_06C3_Pass0AndSectorPass1_4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_06C2_NarrowShellPass2A_4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Trim_02D_Pass2BFamilySep4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Trim_02B_ConvexPrefixPushdown4D
+set_option autoImplicit false
+
+noncomputable section
+
+namespace Poincare4DModern.Core
+
+open Set Metric Topology Function Filter
+open Poincare4DModern.DiffTop
+open scoped Manifold ContDiff Classical
+
+section Sub24Closure
+
+variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
+  [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+  {r : M → HalfLine} {K : Set M} {ι : Type}
+
+private lemma cdx24_stage1ClearV3_closedLoc_mono_eps
+    {η_fill : ControlRadius} {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P} {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {ε' ε : SwarmV5.SwarmV4CapLabel Qv → ℝ} {Z_extra : Set M}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    (hle : ∀ i, ε' i ≤ ε i)
+    (h : V0Stage1ClearV3_ClosedLoc ε' Z_extra S1) :
+    V0Stage1ClearV3_ClosedLoc ε Z_extra S1 :=
+  ⟨⟨⟨fun x =>
+      let hx := h.1.1.1 x
+      ⟨hx.1, hx.2.1, hx.2.2.1,
+        lt_of_lt_of_le hx.2.2.2.1 (hle _),
+        lt_of_lt_of_le hx.2.2.2.2 (hle _)⟩,
+      h.1.1.2⟩, h.1.2⟩, h.2⟩
+
+abbrev GPT35ThreePass : Prop := ∀ {M : Type} [MetricSpace M] [SecondCountableTopology M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M] {r : M → HalfLine} {K : Set M} {ι : Type}, ∀ 
+    (η_fill : ControlRadius)
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    (Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P)
+    (hLift : SwarmCliffordModelLiftEq_v5 Qv)
+    (_hEx : Sub24ProtStage3Extra (stage4TwoRoundEta_v4 η_fill) P Qv hLift)
+    (oc : Sub24OutwardCaps Qv hLift)
+    (probe : Sub24ForeignBaseProbe Qv hLift)
+    (ε : SwarmV5.SwarmV4CapLabel Qv → ℝ) (_hε : ∀ i, 0 < ε i),
+    let Z_extra : Set M := oc.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv
+    ∃ (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift),
+      V0Stage1ClearV3_ClosedLoc ε Z_extra S1 ∧
+      ∃ (sph : ∀ m : Qv.Q.S.κ, S24CRound1SphereOne Qv hLift S1 m ∅)
+        (boxSpec : ∀ m : Qv.Q.S.κ, Sub24Pass0BoxSpec Qv oc.toF3S2.clean.carrierUnion m)
+        (G_all : ∀ l : Qv.Q.S.κ, Sub24Pass2ANarrowGuardData Qv hLift S1 (1 / 256) l
+          (sph l).x_hit.1 (Set.range (sph l).sphere.core))
+        (_G_base : ∀ l : Qv.Q.S.κ, Sub24TrimConvexBaseGuard Qv hLift S1 l
+          (Set.range (sph l).sphere.core) (sph l).x_hit.1
+          (s24cBaseObs Qv (sub24NarrowClosedShellUnionC Qv (1 / 256)))),
+        (∀ l (j : Fin (S1.C l).g), ¬ S1.isParTorus l j →
+          Sub24Pass1BoxLocalClass Qv hLift S1 boxSpec l j) ∧
+        (∀ m : Qv.Q.S.κ, (G_all m).B_box = (boxSpec m).B_box) ∧
+        (∀ l m : Qv.Q.S.κ, m ≠ l →
+          Disjoint (G_all m).B_box (S1.B.swarmRetainedBase S1.ρ l)) ∧
+        (∀ l m : Qv.Q.S.κ, m ≠ l →
+          Disjoint (G_all m).B_box (Set.range (sph l).sphere.core)) ∧
+        (∀ l (j : Fin (S1.C l).g), S1.isParTorus l j →
+          ∀ (θ φ : BoundaryS1) (v : ClosedD2), (θ, φ) ∈ torusPunctured2D →
+            ‖θ.1 - torusBaseE0‖ ^ 2 + ‖φ.1 - torusBaseE0‖ ^ 2 ≤ (9 / 32 : ℝ) ^ 2 →
+            (S1.t l).torusMap j (torusThickMap θ.1 φ.1 v.1) ∉ sub24NarrowClosedShellUnionC Qv (1 / 512)) ∧
+        (∀ l (j : Fin (S1.C l).g), S1.isParTorus l j →
+          (S1.t l).torusMap j '' sub24TrimHiNeckModel ⊆ sub24NarrowClosedShellUnionC Qv (1 / 256))
+theorem gpt35_slot1_consumer (hThreePass : GPT35ThreePass) :
+    Sub24TrimExistentialWitnessClosure Sub24ProtStage3ExtraPred := by
+  intro η_fill M _ _ _ _ r K ι P Qv hLift hEx oc probe ε hε hεA
+  have hFull := hEx.toFull
+  obtain ⟨ε₀, hε₀, hSlabFill⟩ := sub24_slabClear_nativeFill_r1SlabQuarter Qv hLift hFull
+  let ε_eff : SwarmV5.SwarmV4CapLabel Qv → ℝ := fun i => min (ε i) (ε₀ i)
+  have hε_eff_pos : ∀ i, 0 < ε_eff i := fun i => lt_min (hε i).1 (hε₀ i).1
+  have hε_eff_le : ∀ i, ε_eff i ≤ ε i := fun i => min_le_left _ _
+  have hε_eff_le0 : ∀ i, ε_eff i ≤ ε₀ i := fun i => min_le_right _ _
+  have hε_eff : ∀ i, 0 < ε_eff i ∧ ε_eff i ≤ 1 / 4 := fun i =>
+    ⟨hε_eff_pos i, (hε_eff_le i).trans (hε i).2⟩
+  have hε_eff_A : ∀ l, ε_eff ⟨l, extra05_capAIdx Qv l⟩ ≤ oc.toF3S2.deltaInjA l / 2 := fun l =>
+    (hε_eff_le _).trans (hεA l)
+  obtain ⟨S1, hClearCL', sph, boxSpec, G_all, G_base, hClass, hBbox_eq,
+      hForBbox_disj_ret, hForBbox_disj_sph, hLo_clear, hHi_in_out⟩ :=
+    hThreePass η_fill Qv hLift hEx oc probe ε_eff hε_eff_pos
+  let Z_extra : Set M := oc.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv
+  have hCar_sub : oc.toF3S2.clean.carrierUnion ⊆ Z_extra :=
+    Set.subset_union_left.trans Set.subset_union_left
+  have hProbe_sub : probe.Z_probe ⊆ Z_extra :=
+    Set.subset_union_right.trans Set.subset_union_left
+  have hCresc_sub : extra05E_crescentUnion Qv ⊆ Z_extra := Set.subset_union_right
+  have hClearCar := extra05E_stage1Clear_mono_Z hCar_sub hClearCL'.1.1
+  -- Stage 0 + Step B: clean parallel subcap family and raw fillings inside `< (1 / 4) * R`
+  let F := extra05E_combinedCapFamily hε_eff S1 (fun x => ⟨(hClearCar.1 x).2.2.2.1, (hClearCar.1 x).2.2.2.2⟩)
+  let F₀ : SwarmV5.SwarmSelectedParSubcapFamily Qv ε₀ := {
+    Idx := F.Idx, label := F.label, sgn := F.sgn, offset := F.offset, width := F.width
+    offset_le := F.offset_le, width_pos := F.width_pos, width_le := F.width_le
+    offset_lt := fun a => lt_of_lt_of_le (F.offset_lt a) (hε_eff_le0 (F.label a))
+    finite_fiber := F.finite_fiber }
+  obtain ⟨pair, Z_slab, hZsl_cl, hZsl_disj, hZsl_disc⟩ := hSlabFill F₀
+  obtain ⟨C0⟩ := sub24_stage0_clean_family_exists Qv hLift hFull oc hε_eff hε_eff_A S1
+    hClearCar pair Z_slab hZsl_cl hZsl_disj hZsl_disc
+  obtain ⟨B⟩ := s24c_stageB_collar_and_raw_fill Qv hLift hFull oc S1 hClearCar C0
+  -- Pass 0 + Pass 1 (`< (1 / 4) * R → < (3 / 10) * R`): clear boxes & `.localFill` balls
+  obtain ⟨f₁, hf₁_c, hf₁_b, hf₁_d, hf₁_s⟩ :=
+    sub24_pass01_rawFamily_preserve_bodyAndBoxes Qv hLift hFull oc S1 hClearCL'.2 boxSpec hClass C0 B
+  have hf₁_d_2A : ∀ i, Disjoint (f₁ i '' parabLens2D)
+      (s24cBaseObs Qv (sub24NarrowClosedShellUnionC Qv (1 / 256)) ∪
+        s24cLocalFillUnion S1 ∪ ⋃ m : Qv.Q.S.κ, (G_all m).B_box) := fun i => by
+    have hBaseSub : s24cBaseObs Qv (sub24NarrowClosedShellUnionC Qv (1 / 256)) ⊆
+        extra05_bodyAndNeckSlabObs Qv :=
+      s24cBaseObs_subset_bodyAndNeckSlab Qv hLift (sub24_narrowClosedShellUnionC_sub_shell Qv (1 / 256))
+    have hBoxEq : (⋃ m : Qv.Q.S.κ, (G_all m).B_box) = ⋃ m : Qv.Q.S.κ, (boxSpec m).B_box := by
+      congr 1; funext m; exact hBbox_eq m
+    rw [hBoxEq]
+    exact (hf₁_d i).mono_right (Set.union_subset_union_left _ (Set.union_subset_union_left _ hBaseSub))
+  -- Pass 2A (`< (3 / 10) * R → < (7 / 20) * R`): clear all retained bases
+  obtain ⟨f₂, hf₂_c, hf₂_b, hf₂_d, hf₂_s⟩ :=
+    sub24_pass2A_rawFamily_narrowShell Qv hLift hFull oc probe hCar_sub hProbe_sub hCresc_sub
+      S1 hClearCL'.1.1 hClearCL'.2 (1 / 256) sph G_all hForBbox_disj_ret hForBbox_disj_sph
+      C0 B f₁ hf₁_c hf₁_b hf₁_d_2A hf₁_s
+  -- Pass 2B (`< (7 / 20) * R → < (2 / 5) * R`): clear all `.parallelTorus` necks → exact `Extra05Round1SeparatedCapsV2`!
+  have hSep : Nonempty (Extra05Round1SeparatedCapsV2 η_fill Qv hLift oc S1) :=
+    sub24Trim_pass2B_rawFamily_to_exact_sep Qv hLift hFull oc S1 hCar_sub hCresc_sub hClearCL' sph
+      (by norm_num : (1 / 5120 : ℝ) ≤ 1 / 512) (by norm_num : (1 / 512 : ℝ) ≤ 1 / 256)
+      hLo_clear hHi_in_out G_base hZsl_cl hZsl_disj C0 B f₂ hf₂_c hf₂_b hf₂_d hf₂_s
+  exact ⟨S1, cdx24_stage1ClearV3_closedLoc_mono_eps hε_eff_le hClearCL', hSep⟩
+
+theorem gpt35_hP1A_of_threePass_and_slots23 (hThreePass : GPT35ThreePass) 
+    (hCaseA : V0D03StageAwareCaseAChoice_ClosedLoc)
+    (hJoint : V0D04JointCaseAR2BV3AndChildB) :
+    Poincare4DModern.Core.hP1A_v3 :=
+  sub24Trim_hP1A_v3_of_existential_sub24_and_v15_sub25
+    sub24Prot_exists_v5_and_extraBodyDisc
+    (fun _ _ _ _ _ _ _ _ _ _ _ _ hEx => hEx.toFull)
+    (gpt35_slot1_consumer hThreePass) hCaseA hJoint
+
+end Sub24Closure
+end Poincare4DModern.Core
+#print axioms Poincare4DModern.Core.gpt35_slot1_consumer
+
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let root : Name := `Poincare4DModern.Core.gpt35_hP1A_of_threePass_and_slots23
+  let mut todo : Array Name := #[root]
+  let mut seen : Std.HashSet Name := {}
+  let mut axs : Array Name := #[]
+  let mut unknown : Array Name := #[]
+  let mut unsafeC : Array Name := #[]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | unknown := unknown.push c; continue
+    if info.isUnsafe || info.isPartial then unsafeC := unsafeC.push c
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .axiomInfo _ => axs := axs.push c
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | .inductInfo v => next := next ++ v.ctors.toArray
+    | _ => pure ()
+    for x in next do
+      unless seen.contains x do todo := todo.push x
+  liftIO <| IO.println s!"WALK root={root} visited={visited}"
+  liftIO <| IO.println s!"WALK axioms={axs.toList}"
+  liftIO <| IO.println s!"WALK sorryAx_reached={seen.contains ``sorryAx} unknown={unknown.size} {unknown.toList.take 10} unsafe_or_partial={unsafeC.size} {unsafeC.toList.take 10}"
+#check @Poincare4DModern.Core.gpt35_hP1A_of_threePass_and_slots23

@@ -30,7 +30,7 @@ theorem cdx25B2_torus_lower_legs_euc4
     (hδh0 : 0 < δ_h) (hδh_le : δ_h ≤ min (1 / 64) (min (μ / 64) (Q₂.α₁ / 4)))
     (hell0 : 0 < ell) (hell_8 : ell ≤ 1 / 8)
     (he0 : 0 < e) (he_le : e ≤ min (μ / 128) (1 / 128))
-    (hδtc0 : 0 < δ_tor_cap) (hδsec0 : 0 < δ_sec) (hδsec_le : δ_sec ≤ 1 / 2) :
+    (hδtc0 : 0 < δ_tor_cap) (_hδsec0 : 0 < δ_sec) (hδsec_le : δ_sec ≤ 1 / 2) :
     let p₀ : Euc 2 := WithLp.toLp 2 ![s31cMerTubeSeamAlpha, (0 : ℝ)]
     let α_1 : ℝ := s31cMerTubeSeamAlpha + ell * e
     let r_end : ℝ := 1 + 2 * e
@@ -55,8 +55,29 @@ theorem cdx25B2_torus_lower_legs_euc4
          (2 ≤ α ∧ α ≤ s31cMerTubeSeamAlpha - δ_sec ∧ ‖v‖ ≤ r_end) ∨
          (1 / 4 ≤ α ∧ α ≤ 2 ∧ ‖v‖ ≤ r_3))) := by
   intro p₀ α_1 r_end α_3
-  obtain ⟨_, _, hSeam_gt2, hSeam_lt3⟩ := cdx25B2_sin_seamAlpha_gt_eighth
+  obtain ⟨hSeam_sin, _, hSeam_gt2, hSeam_lt3⟩ := cdx25B2_sin_seamAlpha_gt_eighth
   have hPi3 : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hSeam_gap : s31cMerTubeSeamAlpha < Real.pi - 1 / 8 := by
+    have h1 : (1 / 8 : ℝ) < Real.sin (Real.pi - s31cMerTubeSeamAlpha) := by
+      rw [Real.sin_pi_sub]; exact hSeam_sin
+    have h2 : Real.sin (Real.pi - s31cMerTubeSeamAlpha) ≤ Real.pi - s31cMerTubeSeamAlpha :=
+      Real.sin_le (by linarith)
+    linarith
+  have hSeam_lo : (21 / 8 : ℝ) < s31cMerTubeSeamAlpha := by
+    have hsin_eq : Real.sin (Real.pi - s31cMerTubeSeamAlpha) = Real.sqrt (1 - (31 / 32 : ℝ) ^ 2) := by
+      unfold s31cMerTubeSeamAlpha s31cMerTubeSeamAngle
+      rw [sub_sub_cancel, Real.sin_arccos]
+    have hsin_lt : Real.sin (Real.pi - s31cMerTubeSeamAlpha) < 1 / 4 := by
+      rw [hsin_eq]
+      have hsq : Real.sqrt (1 - (31 / 32 : ℝ) ^ 2) ^ 2 = 1 - (31 / 32 : ℝ) ^ 2 := Real.sq_sqrt (by norm_num)
+      nlinarith [Real.sqrt_nonneg (1 - (31 / 32 : ℝ) ^ 2)]
+    have hle_pi2 : Real.pi - s31cMerTubeSeamAlpha ≤ Real.pi / 2 := by
+      have := s31cMerTubeSeamAngle_bounds.2; unfold s31cMerTubeSeamAlpha; linarith
+    have hmul := Real.mul_le_sin (by linarith) hle_pi2
+    have hlt_pi8 : Real.pi - s31cMerTubeSeamAlpha < Real.pi / 8 := by
+      have h1 := mul_lt_mul_of_pos_left (hmul.trans_lt hsin_lt) Real.pi_pos
+      rw [← mul_assoc, mul_div_cancel₀ _ Real.pi_pos.ne'] at h1; linarith
+    linarith
   have hLq2_μ : L_q₂ ≤ μ / 64 := hLq2_le.trans (min_le_left _ _)
   have hLq2_64 : L_q₂ ≤ 1 / 64 := hLq2_le.trans (min_le_right _ _)
   have he_μ : e ≤ μ / 128 := he_le.trans (min_le_left _ _)
@@ -135,13 +156,14 @@ theorem cdx25B2_torus_lower_legs_euc4
     (-2 * δ_far) (2 * δ_far) (r_2 - 2 * δ_far) (r_2 + 2 * δ_far)
   have hSeam12 : ∀ q : attachingRegion,
       A₁.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = A₂.F (handleToEuc4 q.1) := fun q => by
-    rw [hA1_out q, hA2_in q]; simp only [zero_add, α_1_out, r_2]
+    rw [hA1_out q, hA2_in q]
   have hSep12 : Disjoint (A₁.F '' cdx25B_openAnnulus) (A₂.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]
     rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
     obtain ⟨α₁, ψ₁, v₁, hψ1, ⟨_, hα1hi, hr1lo, hr1hi, hα1open⟩, hF1⟩ :=
       hA1_bd z₁ ⟨hz₁.1, hz₁.2.1.le, hz₁.2.2⟩
     obtain ⟨α₂, ψ₂, v₂, hα2lo, hα2hi, _, hψ2lo, hψ2hi, hr2lo, hr2hi, hF2⟩ := hA2_bd z₂ hz₂
+    simp only [min_self, max_self, zero_sub, zero_add] at hψ2lo hψ2hi
     have hc := cdx25B2_merChart_eq_coords
       (by dsimp [α_1_out, α_1] at hα1open; linarith [hα1open hz₁, Q₁.hr1_le])
       (by dsimp [α_1] at hα1hi; linarith)
@@ -186,7 +208,7 @@ theorem cdx25B2_torus_lower_legs_euc4
       have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ 2 * ell * e := by
         dsimp [α_1_out, α_1] at h1 h2; rw [abs_le]; constructor <;> linarith [Q₁.hr1_le]
       have hle : ‖WithLp.toLp 2 ![α, ψ] - p₀‖ ≤ |α - s31cMerTubeSeamAlpha| + |ψ| := by
-        nlinarith [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
+        nlinarith only [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
           norm_nonneg (WithLp.toLp 2 ![α, ψ] - p₀), abs_nonneg (α - s31cMerTubeSeamAlpha), abs_nonneg ψ]
       linarith
     intro z hz
@@ -199,13 +221,14 @@ theorem cdx25B2_torus_lower_legs_euc4
           fun hge => hClose α ψ hge hαhi (by rw [sub_zero] at hψ; linarith), hEq.symm.trans hF⟩
       · obtain ⟨α, ψ, v, ha1, ha2, hp1, hp2, hr1, hr2, hF⟩ := cdx25B2_torusOpenBox_elim hV
         refine ⟨α, ψ, v, by dsimp [α_1_out, α_1] at ha1; linarith [Q₁.hr1_le],
-          by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg], abs_le.mpr ⟨hp1.le, hp2.le⟩,
+          by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg], abs_le.mpr ⟨by linarith, by linarith⟩,
           by dsimp [r_2, r_end] at hr1; linarith [Q₁.hα1_le], by dsimp [r_2] at hr2; linarith,
           fun _ => by dsimp [α_1_out, α_1] at ha1; linarith [Q₁.hr1_le],
           fun hge => hClose α ψ hge (by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg])
-            (abs_le.mpr ⟨hp1.le, hp2.le⟩), hF⟩
+            (abs_le.mpr ⟨by linarith, by linarith⟩), hF⟩
       · obtain ⟨α, ψ, v, ha1, ha2, haopen, hp1, hp2, hr1, hr2, hF⟩ :=
           hA2_bd z₂ ⟨hz₂.1, hz₂.2.1.le, hz₂.2.2⟩
+        simp only [min_self, max_self, zero_sub, zero_add] at hp1 hp2
         refine ⟨α, ψ, v, ha1, by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg],
           abs_le.mpr ⟨by linarith, by linarith⟩, by dsimp [r_2, r_end] at hr1; linarith [Q₁.hα1_le],
           by dsimp [r_2] at hr2; linarith, fun _ => haopen hz₂,
@@ -218,11 +241,12 @@ theorem cdx25B2_torus_lower_legs_euc4
           fun h => (ho h).elim, fun hge => hClose α ψ hge hαhi (by rw [sub_zero] at hψ; linarith), hEq.symm.trans hF⟩
       · obtain ⟨α, ψ, v, ha1, ha2, hp1, hp2, hr1, hr2, hF⟩ := cdx25B2_torusOpenBox_elim hV
         refine ⟨α, ψ, v, by dsimp [α_1_out, α_1] at ha1; linarith [Q₁.hr1_le],
-          by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg], abs_le.mpr ⟨hp1.le, hp2.le⟩,
+          by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg], abs_le.mpr ⟨by linarith, by linarith⟩,
           by dsimp [r_2, r_end] at hr1; linarith [Q₁.hα1_le], by dsimp [r_2] at hr2; linarith,
           fun h => (ho h).elim, fun hge => hClose α ψ hge (by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg])
-            (abs_le.mpr ⟨hp1.le, hp2.le⟩), hF⟩
+            (abs_le.mpr ⟨by linarith, by linarith⟩), hF⟩
       · obtain ⟨α, ψ, v, ha1, ha2, _, hp1, hp2, hr1, hr2, hF⟩ := hA2_bd z₂ hz₂
+        simp only [min_self, max_self, zero_sub, zero_add] at hp1 hp2
         refine ⟨α, ψ, v, ha1, by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg],
           abs_le.mpr ⟨by linarith, by linarith⟩, by dsimp [r_2, r_end] at hr1; linarith [Q₁.hα1_le],
           by dsimp [r_2] at hr2; linarith, fun h => (ho h).elim,
@@ -233,7 +257,7 @@ theorem cdx25B2_torus_lower_legs_euc4
     (-2 * δ_far) (2 * δ_far) (r_2 - (3 / 2 : ℝ) * δ_far) (r_2 + (3 / 2 : ℝ) * δ_far)
   have hSeam23 : ∀ q : attachingRegion,
       B₁₂.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = A₃.F (handleToEuc4 q.1) := fun q => by
-    rw [hB12_out q, hA2_out q, hA3_in q]; simp only [zero_add]
+    rw [hB12_out q, hA2_out q, hA3_in q]
   have hSep23 : Disjoint (B₁₂.F '' cdx25B_openAnnulus) (A₃.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]
     rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
@@ -269,12 +293,12 @@ theorem cdx25B2_torus_lower_legs_euc4
     (-2 * δ_far) (2 * δ_far) (r_2_out - δ_far / 2) (r_2_out + δ_far / 2)
   have hSeam34 : ∀ q : attachingRegion,
       B₁₃.F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = A₄.F (handleToEuc4 q.1) := fun q => by
-    rw [hB13_out q, hA3_out q, hA4_in q]; simp only [zero_add, α_3, r_2_out]
+    rw [hB13_out q, hA3_out q, hA4_in q]
   have hSep34 : Disjoint (B₁₃.F '' cdx25B_openAnnulus) (A₄.F '' cdx25B_annulus) := by
     rw [Set.disjoint_left]
     rintro _ ⟨z₁, hz₁, rfl⟩ ⟨z₂, hz₂, hEq⟩
     obtain ⟨α₄, ψ₄, v₄, hα4, hψ4, hr4lo, hr4hi, _, hF4⟩ := hA4_bd z₂ hz₂
-    have h4_inv := cdx25B2_merChart_eval_inv
+    have h4_inv := cdx25B2_merChart_eval_inv (α := α₄) (ψ := ψ₄) (v := v₄)
       (by dsimp [α_3] at hα4; rw [max_eq_right hδf_h] at hα4; linarith [(abs_le.mp hα4).1, Q₂.hα1_le])
       (by dsimp [α_3] at hα4; rw [max_eq_right hδf_h] at hα4; linarith [(abs_le.mp hα4).2, Q₂.hα1_pos])
       (by rw [sub_zero, max_eq_right hδf_h] at hψ4; linarith) (by linarith)
@@ -283,18 +307,19 @@ theorem cdx25B2_torus_lower_legs_euc4
       rw [hF4, h4_inv.2.2.2.1]; dsimp [α_3] at hα4; rw [max_eq_right hδf_h] at hα4; linarith [(abs_le.mp hα4).2]
     rcases hB13_open ⟨z₁, hz₁, rfl⟩ with (⟨w₁, hw₁, hE1⟩ | hV) | ⟨w₃, hw₃, hE3⟩
     · obtain ⟨α₁, ψ₁, v₁, hα1lo, hα1hi, hψ1, _, hr1hi, _, _, hF1⟩ := hB12_eval w₁ hw₁
-      have hi1 := cdx25B2_merChart_eval_inv (by linarith) (by dsimp [α_1] at hα1hi; linarith)
+      have hi1 := cdx25B2_merChart_eval_inv (α := α₁) (ψ := ψ₁) (v := v₁)
+        (by linarith) (by dsimp [α_1] at hα1hi; linarith)
         (by linarith) (by dsimp [r_end] at hr1hi; linarith)
       have hα1_ge : 2 ≤ cdx25B2_torusAlpha (B₁₂.F w₁) := by rw [hF1, hi1.2.2.2.1]; exact hα1lo
-      rw [← hE1, hEq] at hα1_ge; linarith
+      rw [hE1, ← hEq] at hα1_ge; linarith
     · have hradV : cdx25B2_torusRad (B₁₃.F z₁) < r_2 + (3 / 2 : ℝ) * δ_far := hV.2.2.2.2.2.2.2.2
-      rw [hEq] at hradV; dsimp [r_2_out] at hrad4; linarith [Q₂.hr1_nonneg]
+      rw [← hEq] at hradV; dsimp [r_2_out] at hrad4; linarith [Q₂.hr1_nonneg]
     · obtain ⟨α₃, ψ₃, v₃, hψ3, ⟨hα3lo, hα3hi, _, hr3hi, hr3open⟩, hF3⟩ :=
         hA3_bd w₃ ⟨hw₃.1, hw₃.2.1.le, hw₃.2.2⟩
-      have hi3 := cdx25B2_merChart_eval_inv (by linarith) (by linarith)
+      have hi3 := cdx25B2_merChart_eval_inv (α := α₃) (ψ := ψ₃) (v := v₃) (by linarith) (by linarith)
         (by rw [sub_zero] at hψ3; linarith) (by dsimp [r_2, r_end] at hr3hi; linarith [Q₁.hα1_pos, Q₂.hr1_le])
       have hrad3 : cdx25B2_torusRad (A₃.F w₃) < r_2_out := by rw [hF3, hi3.2.2.2.2.2.2]; exact hr3open hw₃
-      rw [← hE3, hEq] at hrad3; linarith
+      rw [hE3, ← hEq] at hrad3; linarith
   have hRoom34 : ∀ q : attachingRegion, A₄.F (handleToEuc4 q.1) ∈ V₃₄ := fun q => by
     rw [hA4_in q]
     have hw0 : |q.1.2.1 0| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le q.1.2.1 0).trans (mem_closedBall_zero_iff.mp q.1.2.2)
@@ -333,7 +358,7 @@ theorem cdx25B2_torus_lower_legs_euc4
       have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ 4 * ell * e := by
         dsimp [α_1] at hhi; rw [abs_le]; constructor <;> linarith
       have hle : ‖WithLp.toLp 2 ![α, ψ] - p₀‖ ≤ |α - s31cMerTubeSeamAlpha| + |ψ| := by
-        nlinarith [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
+        nlinarith only [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
           norm_nonneg (WithLp.toLp 2 ![α, ψ] - p₀), abs_nonneg (α - s31cMerTubeSeamAlpha), abs_nonneg ψ]
       linarith
     · push Not at h1
@@ -366,9 +391,9 @@ theorem cdx25B2_torus_lower_legs_euc4
               Real.norm_eq_abs, sq_abs]
           have hα_abs : |α - s31cMerTubeSeamAlpha| ≤ 2 * ell * e := by
             dsimp [α_1_out, α_1] at ha1 ha2; rw [abs_le]; constructor <;> linarith [Q₁.hr1_le, Q₁.hr1_nonneg]
-          have hψ_abs : |ψ| ≤ 2 * δ_far := abs_le.mpr ⟨hp1.le, hp2.le⟩
+          have hψ_abs : |ψ| ≤ 2 * δ_far := abs_le.mpr ⟨by linarith, by linarith⟩
           have hle : ‖WithLp.toLp 2 ![α, ψ] - p₀‖ ≤ |α - s31cMerTubeSeamAlpha| + |ψ| := by
-            nlinarith [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
+            nlinarith only [hsq, sq_abs (α - s31cMerTubeSeamAlpha), sq_abs ψ,
               norm_nonneg (WithLp.toLp 2 ![α, ψ] - p₀), abs_nonneg (α - s31cMerTubeSeamAlpha), abs_nonneg ψ]
           linarith
         exact ⟨α, ψ, v, by dsimp [α_1_out, α_1] at ha1; linarith [Q₁.hr1_le],
@@ -376,6 +401,7 @@ theorem cdx25B2_torus_lower_legs_euc4
           by dsimp [r_2, r_end] at hr1; linarith [Q₁.hα1_le], by dsimp [r_2] at hr2; linarith, hF,
           Or.inl ⟨hBall, by dsimp [r_2] at hr2; linarith⟩⟩
       · obtain ⟨α, ψ, v, ha1, ha2, _, hp1, hp2, hr1, hr2, hF⟩ := hA2_bd w₂ hw₂
+        simp only [min_self, max_self, zero_sub, zero_add] at hp1 hp2
         have hψ' : |ψ| ≤ δ_far := abs_le.mpr ⟨by linarith, by linarith⟩
         have hreg := hClassify α ψ v ha1 (by dsimp [α_1_out] at ha2; linarith [Q₁.hr1_nonneg]) hψ'
           (by dsimp [r_2] at hr2; linarith)

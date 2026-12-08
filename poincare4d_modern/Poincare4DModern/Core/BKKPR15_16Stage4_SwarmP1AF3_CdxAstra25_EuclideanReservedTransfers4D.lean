@@ -89,8 +89,14 @@ theorem cdxAstra25_reserved_self_transfer
     CdxAstra25ReservedSelfTransfer R p := by
   have hb : cdxAstra25_partnerBase Sel p = p.1.1 := congrArg Sigma.fst hs.symm
   obtain ⟨z,_,hz,hr,hret,_⟩ := R.retained_pole p
-  have hoff := fun he => R.pole_ne_private p (hz.symm.trans he)
-  rw [hb] at hz hr hret hoff
+  let pole : M := (R.torus p).torusMap (torusChordMap 0)
+  let atBase (k : Qv.Q.S.κ) : Prop :=
+    (Qv.Q.S.whitney k).core z = pole ∧
+      (∀ j, (S1.δ k).1 j ≤ ‖z.1 - (S1.C k).u j‖) ∧
+      pole ∈ S1.B.swarmRetainedBase S1.ρ k ∧ (Qv.Q.S.whitney k).core z ≠ Qv.Q.q k
+  have h0 : atBase (cdxAstra25_partnerBase Sel p) :=
+    ⟨hz,fun j => (hr j).le,hret,fun he => R.pole_ne_private p (hz.symm.trans he)⟩
+  obtain ⟨hPole,hRad,hRet,hOff⟩ := (congrArg atBase hb).mp h0
   intro cut hcut
   let T := R.torus p
   let full := T.torusMap '' swarmFullThickTorus4D
@@ -98,11 +104,11 @@ theorem cdxAstra25_reserved_self_transfer
   obtain ⟨d,hd,hdCut,hdU,hRim⟩ := cdxAstra25_self_transfer_source_room hFull p hs full closedFull hmiss cut hcut
   obtain ⟨W,a,N,hNo,hdiam,hS,hF,hforeign,ha,hcut',hball,hm,hreg,hbd,hext,hdel,hothers,hmain,htail⟩ :=
     cdxUltra25B_controlled_localized_self_hit_to_retained_point Sel p.1 p.2 hs d hd z
-      (fun j => (hr j).le) hoff
-  have he := hm.trans hz
+      hRad hOff
+  have he := hm.trans hPole
   have hstage : W.core p.2.1 ∈ (S1.T p.1.1).stage.toThickened.thickening := by
     rw [he,S1.stage1_thickening_eq]
-    exact Or.inl hret
+    exact Or.inl hRet
   obtain ⟨q,hq,hq2,hinj,hclear⟩ := hRim W (fun w hw => hext w (hcut'.trans hw))
   obtain ⟨A,hA,hASub⟩ := cdxAstra25_regular_self_source_annulus W p.2.1.1 hd hdU hq hq2 hreg hinj
   have hAclear := hclear.mono_left hASub
@@ -147,15 +153,21 @@ private theorem reservedTransfersAt (h : CdxAstra25LegalSelectedPairsAt η_fill 
     hx,hy,ix,iy,sx,sy,zx,zy,_,_,_,_,⟨Sel,pa,pb,hpa,hpb,hpa',hpb'⟩,_⟩ :=
     h
   obtain ⟨R,hmiss⟩ := cdxAstra25_selected_donors_off_marks Sel hp.toFull hreserve
+  let I := SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq
+  let side (t : I) := t.2.1.isRight
+  let slot (t : I) := (Sum.elim id id t.2.1).val
+  have sideA := (congrArg side hpa).trans sx
+  have sideB := (congrArg side hpb).trans sy
   have hne : pa ≠ pb := by
     intro h
-    have hs := congrArg (fun t : S2BPuncIdx Sel => t.1.2.1.isRight) h
-    rw [hpa,hpb] at hs
-    exact Bool.noConfusion (sx.symm.trans (hs.trans sy))
+    exact Bool.noConfusion (sideA.symm.trans ((congrArg (fun t : S2BPuncIdx Sel => side t.1) h).trans sideB))
   have ha := hpa.trans hpa'.symm
   have hb := hpb.trans hpb'.symm
-  exact ⟨Q,hL,oc,S1,sep,k,j,H,Sel,pa,pb,R,hp,hg,hpar,by rwa [hpa],by rwa [hpb],
-    by rwa [hpa],by rwa [hpb],by rwa [hpa],by rwa [hpb],ha,hb,by rwa [hpa],by rwa [hpb],hne,
+  exact ⟨Q,hL,oc,S1,sep,k,j,H,Sel,pa,pb,R,hp,hg,hpar,
+    (congrArg Sigma.fst hpa).trans hx,(congrArg Sigma.fst hpb).trans hy,
+    (congrArg slot hpa).trans ix,(congrArg slot hpb).trans iy,sideA,sideB,ha,hb,
+    (congrArg (fun t : I => (s2bZcore sep t).Nonempty) hpa).mpr zx,
+    (congrArg (fun t : I => (s2bZcore sep t).Nonempty) hpb).mpr zy,hne,
     cdxAstra25_donor_images_ne R hne,R.pair_disj hne,
     cdxAstra25_reserved_self_transfer hp.toFull R pa ha (hmiss pa),cdxAstra25_reserved_self_transfer hp.toFull R pb hb (hmiss pb)⟩
 

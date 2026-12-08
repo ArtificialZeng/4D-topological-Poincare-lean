@@ -119,7 +119,7 @@ theorem swMultiGlue_sphere_arc_joinedIn (c : Euc 2) {R : ℝ} (hR : 0 < R)
     have hsq : ‖(WithLp.toLp 2 ![R * Real.cos ((1 - (s : ℝ)) * θ₁ + (s : ℝ) * θ₂),
         R * Real.sin ((1 - (s : ℝ)) * θ₁ + (s : ℝ) * θ₂)] : Euc 2)‖ ^ 2 = R ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
-      simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]
       calc (R * Real.cos _) ^ 2 + (R * Real.sin _) ^ 2
           = R ^ 2 * (Real.cos _ ^ 2 + Real.sin _ ^ 2) := by ring
         _ = R ^ 2 := by rw [Real.cos_sq_add_sin_sq, mul_one]

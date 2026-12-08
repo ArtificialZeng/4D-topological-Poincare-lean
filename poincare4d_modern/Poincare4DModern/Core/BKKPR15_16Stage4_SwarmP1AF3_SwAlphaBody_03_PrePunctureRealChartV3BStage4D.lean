@@ -68,7 +68,8 @@ theorem swAlphaBody03_vseg_convex (c : Euc 2) (a : ℝ) :
   intro x hx y hy s t hs ht hst
   refine ⟨?_, ?_⟩
   · change s * x 0 + t * y 0 = c 0
-    rw [hx.1, hy.1]; nlinarith
+    rw [hx.1, hy.1]; calc s * c 0 + t * c 0 = (s + t) * c 0 := by ring
+      _ = c 0 := by rw [hst, one_mul]
   · change |s * x 1 + t * y 1 - c 1| ≤ a
     have hEq : s * x 1 + t * y 1 - c 1 = s * (x 1 - c 1) + t * (y 1 - c 1) := by
       calc s * x 1 + t * y 1 - c 1 = s * x 1 + t * y 1 - (s + t) * c 1 := by rw [hst, one_mul]
@@ -80,7 +81,8 @@ theorem swAlphaBody03_vseg_convex (c : Euc 2) (a : ℝ) :
           rw [abs_mul, abs_mul, abs_of_nonneg hs, abs_of_nonneg ht]
       _ ≤ s * a + t * a := add_le_add (mul_le_mul_of_nonneg_left hx.2 hs)
           (mul_le_mul_of_nonneg_left hy.2 ht)
-      _ = a := by nlinarith
+      _ = a := by calc s * a + t * a = (s + t) * a := by ring
+          _ = a := by rw [hst, one_mul]
 
 /-- Every signed-wall segment `swAlphaBody03VSeg c a` lies inside `closedBall c r` for `a ≤ r`. -/
 theorem swAlphaBody03_vseg_sub_closedBall (c : Euc 2) {a r : ℝ} (har : a ≤ r) :
@@ -162,7 +164,7 @@ lemma swAlphaBody03_affineWall_iff_vseg
           ≤ Real.sqrt (1 - Real.sin θ ^ 2) ^ 2 := by nlinarith [Real.sqrt_nonneg (1 - Real.sin θ ^ 2)]
         _ = 1 - Real.sin θ ^ 2 := Real.sq_sqrt h1sub
     have hEq : (s_w * (u 1 - c 1)) ^ 2 = (|u 1 - c 1| * s_w) ^ 2 := by
-      rw [mul_pow, sq_abs]; ring
+      rw [mul_pow, mul_pow, sq_abs]; ring
     linarith
 
 end SignedWallSegment
@@ -174,7 +176,7 @@ section PrePunctureRealChartV3B
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
   {r : M → HalfLine} {K : Set M} {ι : Type} {η : ControlRadius}
-  {P : TwoScaleGenuineSmoothCInfDETInput r η K ι}
+  {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
 
 /-- **Pre-Puncture Real-Chart Signed-Wall `V3B` Base Certification**:
 Given ANY pre-reparam map `F : Euc4 → M`, `g` punctures `(u, δ)` strictly inside `ball 0 R_src`,
@@ -205,10 +207,12 @@ theorem swAlphaBody03_prePuncture_realChart_v3b_base
     (hru_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → 1 + s_r i * (u' 0 - c i 0) ≤ 3 / 2)
     (hw_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → |s_w i * (u' 1 - c i 1)| ≤ 2)
     (hseg_fit : ∀ i, Real.sqrt (1 - Real.sin (θ_of i) ^ 2) / s_w i ≤ r_wall i)
+    (n_map : Fin m → Euc 2 → ClosedD2 → ClosedD2)
     (hPatch_eq : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → ∀ v : ClosedD2,
       F (euc2ProdToEuc4 (u', v.1)) =
         swCaseAAltRealWallChart Qv (l_of i) (θ_of i) (θ₀_of i) (e_of i)
-          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1), v.1 0, v.1 1]))
+          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1),
+            (n_map i u' v).1 0, (n_map i u' v).1 1]))
     (hOutside_full : ∀ u' : Euc 2, ‖u'‖ < 1 →
       (∀ j : Fin g, δ j ≤ ‖u' - u j‖) →
       (∀ i : Fin m, u' ∉ Metric.closedBall (c i) (r_wall i)) →
@@ -238,7 +242,7 @@ theorem swAlphaBody03_prePuncture_realChart_v3b_base
     · rcases hex with ⟨i, hi⟩
       rw [hPatch_eq i u' hi v,
         swCaseAAlt_realChart_signedWall_mem_v6StepDKbB_iff Qv hLift hCorner_pw (l_of i)
-          (hθ_of i) (he_of i) (hru_pos i u' hi) (hru_le i u' hi) (hw_le i u' hi) v,
+          (hθ_of i) (he_of i) (hru_pos i u' hi) (hru_le i u' hi) (hw_le i u' hi) (n_map i u' v),
         swAlphaBody03_affineWall_iff_vseg (c i) (hsr0 i) (hsw0 i) u']
       constructor
       · intro h; exact ⟨i, h⟩
@@ -360,10 +364,12 @@ theorem swAlphaBody03_realChart_ofMultiPuncturedBase_stagePaths
     (hru_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → 1 + s_r i * (u' 0 - c i 0) ≤ 3 / 2)
     (hw_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → |s_w i * (u' 1 - c i 1)| ≤ 2)
     (hseg_fit : ∀ i, Real.sqrt (1 - Real.sin (θ_of i) ^ 2) / s_w i ≤ r_wall i)
+    (n_map : Fin m → Euc 2 → ClosedD2 → ClosedD2)
     (hPatch_eq : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → ∀ v : ClosedD2,
       F (euc2ProdToEuc4 (u', v.1)) =
         swCaseAAltRealWallChart Qv (l_of i) (θ_of i) (θ₀_of i) (e_of i)
-          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1), v.1 0, v.1 1]))
+          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1),
+            (n_map i u' v).1 0, (n_map i u' v).1 1]))
     (hOutside_full : ∀ u' : Euc 2, ‖u'‖ < 1 →
       (∀ j : Fin g, δ j ≤ ‖u' - u j‖) →
       (∀ i : Fin m, u' ∉ Metric.closedBall (c i) (r_wall i)) →
@@ -383,7 +389,7 @@ theorem swAlphaBody03_realChart_ofMultiPuncturedBase_stagePaths
     swAlphaBody03_prePuncture_realChart_v3b_base Qv hLift hCorner_pw F hRsrc1 u δ hδ0 hu_in hu_disj
       c r_wall R_wall hr0 hrR hc_in hc_disj hc_avoid_u
       l_of θ_of θ₀_of e_of s_r s_w hθ_of he_of hsr0 hsw0
-      hru_pos hru_le hw_le hseg_fit hPatch_eq hOutside_full
+      hru_pos hru_le hw_le hseg_fit n_map hPatch_eq hOutside_full
   let S_sub := sub24_07B_ofMultiPuncturedBase_outerAnnulus hg hRsrc0 hRsrc1 hRout_gt hRout1
     u δ hδ0 hu_in hu_disj F UF hUF_open hF_cd hF_bij hF_dom hF_inj hF_K hF_b
     torusMap torusOpenDom htor_open htor_cd htor_bij htor_dom htor_inj htor_pw htor_K
@@ -488,10 +494,12 @@ theorem swAlphaBody03_realChart_height1Grope_stagePaths
     (hru_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → 1 + s_r i * (u' 0 - c i 0) ≤ 3 / 2)
     (hw_le : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → |s_w i * (u' 1 - c i 1)| ≤ 2)
     (hseg_fit : ∀ i, Real.sqrt (1 - Real.sin (θ_of i) ^ 2) / s_w i ≤ r_wall i)
+    (n_map : Fin m → Euc 2 → ClosedD2 → ClosedD2)
     (hPatch_eq : ∀ i u', u' ∈ Metric.closedBall (c i) (r_wall i) → ∀ v : ClosedD2,
       C.disc.extMap (euc2ProdToEuc4 (u', v.1)) =
         swCaseAAltRealWallChart Qv (l_of i) (θ_of i) (θ₀_of i) (e_of i)
-          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1), v.1 0, v.1 1]))
+          (WithLp.toLp 2 ![1 + s_r i * (u' 0 - c i 0), s_w i * (u' 1 - c i 1),
+            (n_map i u' v).1 0, (n_map i u' v).1 1]))
     (hOutside_full : ∀ u' : Euc 2, ‖u'‖ < 1 →
       (∀ j : Fin g, δ j ≤ ‖u' - u j‖) →
       (∀ i : Fin m, u' ∉ Metric.closedBall (c i) (r_wall i)) →
@@ -547,7 +555,7 @@ theorem swAlphaBody03_realChart_height1Grope_stagePaths
       seamParam hseam_glue hbase_inter_torus hseam_open hTor_clear
       c r_wall R_wall hr0 hrR hc_in hc_disj hc_avoid_u
       l_of θ_of θ₀_of e_of s_r s_w hθ_of he_of hsr0 hsw0
-      hru_pos hru_le hw_le hseg_fit hPatch_eq hOutside_full
+      hru_pos hru_le hw_le hseg_fit n_map hPatch_eq hOutside_full
   have hCastA (j : Fin S.toThickened.genus) : bA (j.cast hG_eq) = S.toThickened.basisA j := by
     apply framedDiskBoundary_ext_map; funext p
     have h1 := hbA_eq (j.cast hG_eq) p

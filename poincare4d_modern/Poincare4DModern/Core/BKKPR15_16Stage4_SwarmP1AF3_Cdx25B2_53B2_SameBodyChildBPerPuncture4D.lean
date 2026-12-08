@@ -450,7 +450,7 @@ theorem cdx25B2_sameBody_childB_per_puncture
       have hμ16 : μ ≤ 1 / 16 := hμ_le_es.trans (by linarith [hp.hεs_le, hp.hεt0_pos])
       exact hPtClear _ (fun h => Set.disjoint_left.mp hLf_body ⟨_, hF0, rfl⟩ h)
         (cdx25B2_gt1_clear_stage1_of_fixed D.V t (hTtor_Vinj ⟨z, hz, rfl⟩)
-          (by rw [hEqB]; exact cdx25B2_not_mem_modelPuncturedTorus_of_gt1 (by linarith) (by linarith)) hNoFix) hNoFix hBad
+          (by rw [show T_tor_euc.F z = s31cMerTubeChart4D false (euc2ProdToEuc4 (WithLp.toLp 2 ![α, ψ], v)) from by rw [hEqB, s31cMerTubeChart4D_apply]; rfl]; exact cdx25B2_not_mem_modelPuncturedTorus_of_gt1 (by linarith) (by linarith)) hNoFix) hNoFix hBad
     · exact hPtClear _ (fun h => Set.disjoint_left.mp hLh_body ⟨_, hH, rfl⟩ h)
         (fun h => Set.disjoint_left.mp hLh_st ⟨_, hH, rfl⟩ h)
         (fun h => Set.disjoint_left.mp hLh_fix ⟨_, hH, rfl⟩ h) hBad

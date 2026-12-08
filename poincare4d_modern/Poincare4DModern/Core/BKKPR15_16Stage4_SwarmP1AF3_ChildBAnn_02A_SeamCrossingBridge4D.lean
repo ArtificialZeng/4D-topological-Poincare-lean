@@ -114,7 +114,7 @@ theorem childBAnn_stage1_baseToTorus_bridge4D
   have hAret_cpt : IsCompact A_ret := by
     have hcl : IsClosed A_ret := by
       rw [show A_ret = {u : Euc 2 | ‖u‖ ≤ 1} ∩ ⋂ m : Fin (S1.C k).g, {u : Euc 2 | (S1.δ k).1 m ≤ ‖u - (S1.C k).u m‖} by
-        ext u; simp only [A_ret, mem_inter_iff, mem_iInter, mem_setOf_eq]]
+        ext u; simp only [A_ret, mem_inter_iff, mem_iInter, mem_ofPred_eq]]
       exact (isClosed_le continuous_norm continuous_const).inter
         (isClosed_iInter fun m => isClosed_le continuous_const (continuous_id.sub continuous_const).norm)
     exact (isCompact_closedBall (0 : Euc 2) 1).of_isClosed_subset hcl fun _ hu => mem_closedBall_zero_iff.mpr hu.1
@@ -276,8 +276,9 @@ theorem childBAnn_stage1_baseToTorus_bridge4D
     union_subset (hCbase_sub.trans (by rw [Set.image_union]; exact union_subset (hArr_sub_Sph.trans hAW) hBand_W)) hKseam_W
   have hW_meet_cball : (W ∩ (Qv.Q.cornerChart k).chart.imgBall).Nonempty := by
     let e0 : Euc 2 := WithLp.toLp 2 ![(1 : ℝ), 0]
-    have he0 : ‖e0‖ = 1 := by have hsq : ‖e0‖ ^ 2 = 1 := by rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp [e0]
-                              nlinarith only [hsq, norm_nonneg e0]
+    have he0 : ‖e0‖ = 1 := by
+      have hsq : ‖e0‖ ^ 2 = 1 := by rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp only [e0, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]; norm_num
+      nlinarith only [hsq, norm_nonneg e0]
     have hRe0 : ‖A.R • e0‖ = A.R := by rw [norm_smul, Real.norm_of_nonneg (by linarith only [hARlo, hAe0]), he0, mul_one]
     refine ⟨A.Frel (euc2ProdToEuc4 (Sph'.x_hit.1, A.R • e0)),
       hBand_W ⟨_, ⟨(Sph'.x_hit.1, A.R • e0), ⟨⟨WithLp.toLp 2 ![(1 / 4 : ℝ), A.y],

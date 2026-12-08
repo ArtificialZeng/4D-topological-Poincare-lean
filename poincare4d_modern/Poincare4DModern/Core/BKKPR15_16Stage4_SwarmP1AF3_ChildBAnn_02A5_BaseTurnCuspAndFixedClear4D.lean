@@ -117,9 +117,9 @@ theorem childBAnn_seamDisc_clear_allFixed
   -- Combined closed obstacle `Z_all`:
   let Z_forT : Set M := ⋃ l : {l : Qv.Q.S.κ // l ≠ k}, (S1.T l.1).stage.toThickened.thickening
   let Z_othTor : Set M := ⋃ m : {m : Fin (S1.C k).g // m ≠ j}, (S1.t k).torusMap m.1 '' modelPuncturedTorus4D
-  have hZforT_cl : IsClosed Z_forT := by
-    have hlf := (hFull.cornerChart_lf.subset (fun l => S1.stage1_subset_cornerBall l)).comp_injective Subtype.val_injective
-    exact hlf.isClosed_iUnion fun l => (S1.T l.1).stage.toThickened.isCompact_thickening.isClosed
+  have hZforT_cl : IsClosed Z_forT :=
+    ((extra05E_stage1_thickening_lf S1).comp_injective Subtype.val_injective).isClosed_iUnion
+      fun l => (S1.T l.1).stage.toThickened.isCompact_thickening.isClosed
   have hZothTor_cl : IsClosed Z_othTor :=
     isClosed_iUnion_of_finite fun m =>
       (s32c_isCompact_modelPuncturedTorus4D.image_of_continuousOn
@@ -144,8 +144,8 @@ theorem childBAnn_seamDisc_clear_allFixed
       rcases hmem with hloc | hcol
       · obtain ⟨l, hl'⟩ := mem_iUnion.mp hloc
         obtain ⟨⟨m, hlm⟩, hz⟩ := mem_iUnion.mp hl'
-        by_cases hlk : l = k
-        · subst hlk
+        by_cases hlk : k = l
+        · rcases hlk with rfl
           have hmj : m ≠ j := fun hEq => hlm (hEq ▸ hPar)
           rcases hz with ⟨_, ⟨q, hq, rfl⟩, he⟩
           by_cases ht : ‖(q.1 : Euc 2) - (S1.C k).u m‖ < (S1.δ k).1 m
@@ -160,13 +160,13 @@ theorem childBAnn_seamDisc_clear_allFixed
             have hpq := ((S1.B.base k).chartOK (S1.ρ k)).2.2.2.2.1 ⟨q, hqret, rfl⟩ ⟨p, hu_ret, rfl⟩ he
             have hq_u : (q.1 : Euc 2) = u_seam := by simpa only [handleToEuc4, childBAnn_euc4Fst_mk] using congrArg euc4FstCLM hpq
             rw [hq_u] at heq; exact (ne_of_gt (hu_gt_ne m hmj)) heq
-        · exact Set.disjoint_left.mp (hCL.hLoc_disj_foreign_stage1 l m k hlm (Ne.symm hlk)) hz hT
+        · exact Set.disjoint_left.mp (hCL.hLoc_disj_foreign_stage1 l m k hlm hlk) hz hT
       · rcases hcol with hOwnC | hForC
         · exact (((S1.B.base k).collarOK (S1.ρ k).1 (S1.ρ k).2.1 (S1.ρ k).2.2).1 p hu_lt1) hOwnC
         · obtain ⟨l, hl⟩ := mem_iUnion.mp hForC
           exact (((S1.B.base k).collarOK (S1.ρ k).1 (S1.ρ k).2.1 (S1.ρ k).2.2).2 l.1 (Ne.symm l.2) p) hl
     · refine disjoint_iUnion_right.mpr fun l =>
-        (S1.hPairwise l.2.symm).mono_left (hKseam_ret.trans (by rw [S1.stage1_thickening_eq]; exact subset_union_left))
+        (S1.stage1_pw l.2.symm).mono_left (hKseam_ret.trans (by dsimp only; rw [S1.stage1_thickening_eq]; exact subset_union_left))
     · exact disjoint_iUnion_right.mpr fun m => ((S1.t k).htor_pw m.2.symm).mono_left hKseam_tor
   -- Open neighborhood of `K_seam` inside `(S1.B.base k).UF (S1.ρ k) ∩ F_base ⁻¹' Z_allᶜ`:
   have hOK := (S1.B.base k).chartOK (S1.ρ k)
@@ -237,8 +237,9 @@ theorem childBAnn_seamDisc_clear_allFixed
     have hne_x0 : u ≠ (own.x₀ k).1 := fun hEq => hu_out_own (hEq ▸ mem_closedBall_self (by positivity [own.hδ₀_pos k]))
     rw [← hΦ_id]
     intro hneck
-    have hv_e : ‖v‖ ≤ 1 + e_own := (mem_closedBall_zero_iff.mp hv).trans (by linarith [(min_le_right _ _).trans (min_le_right _ _)])
-    exact hne_x0 ((hΦown_neck u v hu_str.1 hu_str.2 hv_e).mp hneck)
+    have hε_own : ε_fix ≤ e_own := (min_le_right _ _).trans (min_le_right _ _)
+    have hv_e : ‖v‖ ≤ 1 + 2 * e_own := (mem_closedBall_zero_iff.mp hv).trans (by linarith only [hε_own, heown0])
+    exact hne_x0 ((hΦown_neck u v hu_str.1.le hv_e).mp hneck)
 
 set_option maxHeartbeats 1800000 in
 /-- **Cusp-Clear Turn-Ready Base Chart (`childBAnn_baseTurnReady_with_cuspClear`)**:
@@ -260,7 +261,7 @@ theorem childBAnn_baseTurnReady_with_cuspClear
     {T_base ε_cap r_cusp C_cusp : ℝ}
     (hTbase0 : 0 < T_base) (hTbase_le : T_base ≤ r_cusp)
     (hεcap0 : 0 < ε_cap) (hεcap_lt : ε_cap < Sph.ε_punc)
-    (hrcusp0 : 0 < r_cusp) (hCcusp0 : 0 < C_cusp)
+    (_hrcusp0 : 0 < r_cusp) (hCcusp0 : 0 < C_cusp)
     (hBox_disj : Disjoint (Metric.closedBall ((S1.C k).u j + (S1.δ k).1 j • z_seam.1) r_cusp)
       (Metric.closedBall Sph.x_hit.1 Sph.r_str_box)) :
     ∃ Sph' : S31CSub25PuncturedDualSphereV2 Qv hLift S1 sep (⋃ y, (Body.branch y).bodyEnv) k,
@@ -339,7 +340,7 @@ theorem childBAnn_baseTurnReady_with_cuspClear
       have hdj : ‖u_seam - (S1.C k).u j‖ = (S1.δ k).1 j := by
         dsimp only [u_seam]; rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg ((S1.C k).size_pos (S1.δ k) j).le,
           norm_eq_one_of_boundaryS1 z_seam, mul_one]
-      rw [hu_s, hdj] at hu; exact lt_irrefl _ (hu.2 j)
+      have hlt := hu.2 j; rw [hu_s, hdj] at hlt; exact lt_irrefl _ hlt
   obtain ⟨H, t, R, U, F, ht0, htT, hR1, _, _, _, _, _, _, hHsnd, hHfix,
     ⟨δB, hδB, hGermB⟩, hGermA, hIn, _, _, _, _, hDisjExtra, _,
     ⟨Ψ, y, d, _, hd, _, hΨa, hΨb, _, ⟨e_band, he_band, hRlo, hRhi_b, hBand⟩⟩⟩ :=
@@ -381,10 +382,11 @@ theorem childBAnn_baseTurnReady_with_cuspClear
     · rw [Set.disjoint_left]
       rintro _ ⟨_, ⟨⟨u, v⟩, ⟨⟨p, ⟨hp, hq⟩, rfl⟩, hv⟩, rfl⟩, rfl⟩ hb
       exact (hBand p hp hq v hv.1 hv.2).2.2 (hOpen hb)
-    · exact Sph'.hOpen_disj_innerShell.symm.mono_left (hArrImg.trans (Set.image_mono (Set.image_mono (Set.prod_mono
+    · apply Sph'.hOpen_disj_innerShell.symm.mono_left
+      exact hArrImg.trans (Set.image_mono (Set.image_mono (Set.prod_mono
         (fun u hu => ⟨(Sph'.hBox_ret _ (Metric.closedBall_subset_closedBall (by linarith [Sph'.hρ_lt_box, Sph'.hρ_pos]) hu)).1.le,
           fun m => ((Sph'.hBox_ret _ (Metric.closedBall_subset_closedBall (by linarith [Sph'.hρ_lt_box, Sph'.hρ_pos]) hu)).2 m).le⟩)
-        Subset.rfl))))
+        Subset.rfl)))
   -- Evaluate `hDisjExtra` at `a_seam := u_seam + t • z_seam.1` and `v := R • e0` (`F (e0, 0)`):
   have ha_eq : (S1.C k).u j + ((S1.δ k).1 j + t) • z_seam.1 = u_seam + t • z_seam.1 := by
     dsimp only [u_seam]; rw [add_smul]; abel
@@ -426,8 +428,10 @@ theorem childBAnn_baseTurnReady_with_cuspClear
       ⟨(a_seam, R • e0_b.1), ⟨⟨⟨⟨ha_strict.1.le, fun m => (ha_strict.2 m).le⟩, ha_ball⟩,
         mem_closedBall_zero_iff.mpr (by rw [hRe0_norm]; linarith [Sph.hε_pos])⟩,
         by rw [hRe0_norm]; linarith, by rw [ha_dist, hRe0_norm]; exact le_of_not_gt hle⟩, rfl⟩, rfl⟩))
+  have hsq_lt : (R - e_band - 1) ^ 2 ≤ (R - 1) ^ 2 := by nlinarith only [he_band, hRlo]
+  have hcusp_band : C_cusp * (R - e_band - 1) ^ 2 < t := by nlinarith only [ht_gt_cusp, hsq_lt, hCcusp0]
   exact ⟨Sph', hx, hΦ, hε, hρ.trans_le (min_le_right _ _), hcore, hmap, hOpen, A, hA, hR_lt_cap,
-    by dsimp only [A]; nlinarith only [ht_gt_cusp, he_band, hRlo, hCcusp0], hHsnd, hHfix, hVdom,
+    hcusp_band, hHsnd, hHfix, hVdom,
     fun p hp0 hp1 => (hBand p hp0 hp1 (R • e0_b.1) (by rw [hRe0_norm]; linarith) (by rw [hRe0_norm]; linarith)).1⟩
 
 end SeamDiscAndCuspTurn

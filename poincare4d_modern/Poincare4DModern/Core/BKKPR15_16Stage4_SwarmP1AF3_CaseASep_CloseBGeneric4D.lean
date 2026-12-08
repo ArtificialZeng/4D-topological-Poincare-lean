@@ -6,6 +6,9 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_04_BBLinkingOb
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_05_DirectV3AndSharpPushoff4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_06_FactoryAndV14Audit4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_07_V15AndGPTJointAudit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_08A_WallCertParityExclusion4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_08B_CoveredCertAndPositiveAudit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_08C_Prop162TransferAudit4D
 
 /-!
 # CaseASep Master Closure: B-Side Core-Injective Generic Family `G` & Exact Obstructions (`CaseASep_CloseBGeneric4D`)
@@ -290,6 +293,86 @@ theorem caseASep_v15_and_GPT_collapse_summary
   ⟨caseASep_jointWideCoreEntry_implies_selectedCaseA,
    caseASep_noPuncturesOrCoreEntry_implies_selectedCaseA⟩
 
+/-- **Master `CLAUDE_LEAD_MSG_32/33` Wall-Crossing Separation & Positive-Genus Audit Summary**:
+1. **Exact `Euc4` Separation (`08A` + `08B1/08B1B/08B2`)**: Uncovered `Sub25BInjGlobalWallCrossingCert`
+   is unconditionally EXCLUDED on every even-cardinality / `λ_M = 0` transverse cap pair (`CaseASep_08A`),
+   whereas covered `CaseASepCoveredWallCrossingCert` SURVIVES even intersections and still blocks
+   all disjoint caps (explicitly separated on smooth caps in `Euc4`).
+   *Honest Audit Verdict*: Neither certificate is yet instantiated on a full legal
+   `TwoScaleGenuineSmoothCInfDETInput`, so `CdxUltra25BClosedLocRestoreChoice CdxUltra25BNoPuncturesOrCoreEntryPred`
+   is NOT claimed refuted.
+2. **Positive-Genus Upstream & `p`-Origin (`08B`)**: `a4WitnessDETInput` yields positive Stage-1 genus
+   and `NoPar`, but a `.parallelTorus` puncture requires an actual Whitney-core collision (not Stage-0
+   `F'` hits), and `Cdx25P1_52` closes `ChildA` + meridian endpoints once an actual `p : S2BPuncIdx Sel`
+   is supplied.
+3. **BKKPR Ch. 16 Prop. 16.2 Pre-Stage-1 Donor Reserve (`08C`)**: Non-vacuity of the countable
+   pairwise-disjoint donor bank on `a4WitnessDETInput` clearing Stage-1 thickenings and `v0AllCapBdy Qv`. -/
+theorem caseASep_msg32_wallCert_separation_and_positive_audit :
+    (IsEmpty (Sub25BInjGlobalWallCrossingCert caseASep08B_b0 caseASep08B_b1 caseASep08B_Zopen) ∧
+     Nonempty (CaseASepCoveredWallCrossingCert caseASep08B_b0 caseASep08B_b1 caseASep08B_Zopen)) ∧
+    (let η_fill : ControlRadius := constControlRadius 1 one_pos
+     let η := stage4TwoRoundEta_v4 η_fill
+     let P := a4WitnessDETInput (p1aPieceInputRadius η)
+     ∃ (Qv : P1APreparedStage3Output_v5 η P)
+       (hLift : SwarmCliffordModelLiftEq_v5 Qv)
+       (oc : Sub24OutwardCaps Qv hLift) (probe : Sub24ForeignBaseProbe Qv hLift)
+       (ε : SwarmV5.SwarmV4CapLabel Qv → ℝ)
+       (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift),
+       Nonempty Qv.Q.S.κ ∧
+       (∃ k : Qv.Q.S.κ, 0 < (S1.T k).stage.toThickened.genus) ∧
+       V0Stage1ClearV3_ClosedLoc ε
+         (oc.toF3S2.clean.carrierUnion ∪ probe.Z_probe ∪ extra05E_crescentUnion Qv) S1 ∧
+       Nonempty (Extra05Round1SeparatedCapsV2_NoPar η_fill Qv hLift oc S1) ∧
+       (∀ {k l : Qv.Q.S.κ} {u v : ClosedD2}, (k, u) ≠ (l, v) →
+         (Qv.Q.S.whitney k).core u = (Qv.Q.S.whitney l).core v →
+         Nonempty (SwarmV5.SwarmStage1ParPunctureIdx S1)) ∧
+       (∀ (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift oc S1)
+          (G : Cdx25p1CorridorGenericFamily sep) (Sel : Extra05EPunctureSelection G),
+          (∀ p : S2BPuncIdx Sel, (Sel.partner p.1 p.2).1.2.1.isRight = false) →
+          ∀ p : S2BPuncIdx Sel,
+            ∃ (D : CdxUltra25SelectedWideBodyData Sel) (j : Fin (D.Body.branch p.1).genus),
+              Nonempty (Extra05ESub25ChildAData D.Body) ∧
+              cdx25p1_selectedPunc D p.1 j = p ∧
+              0 < (D.B.branch p.1).g ∧
+              Nonempty (Cdx25p1ChildAPathSpec D.Body) ∧
+              Nonempty (Sub25SealOutCorBodyCert D.Body) ∧
+              (∀ x (l : Fin (D.B.branch x).g), CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bA l)))) :=
+  ⟨caseASep_euc4_even_inter_separates_covered_from_uncovered,
+   caseASep_positiveJoint_upstream_and_p_origin_audit⟩
+
+/-- **Master Stage-4 Parity Exclusion, Parallel-Puncture Dichotomy & Frozen V3 Prop. 16.2 Contract Audit**:
+Unifies `CaseASep_08A` (even-count transverse Stage-4 B-caps exclude `Sub25BInjGlobalWallCrossingCert`),
+`CaseASep_08B` (empty `.parallelTorus` forces empty `SwarmOblig2BParBranchIdx` & empty `S2BPuncIdx`),
+and `CaseASep_08C` (frozen `V0CanonicalInv2V3` / `Stage2Surgery_V5` requires `openCapsAvoidAllBodies`,
+`finiteAA..BB`, `hGA/hGB_openBody_clear_bB`, and `hTop_pair`, NEVER mutual cap disjointness). -/
+theorem caseASep_msg33_stage4_parity_and_prop162_V3_audit
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
+    (W : V0Round1WitnessV3 η_fill Qv hLift S1 S2_r1) :
+    (∀ {kx ky : Qv.Q.S.κ}
+      {jx : Fin (S1.T kx).stage.toThickened.genus}
+      {jy : Fin (S1.T ky).stage.toThickened.genus}
+      (C₁ : SmoothCap4D ((S1.T kx).stage.toThickened.basisB jx))
+      (C₂ : SmoothCap4D ((S1.T ky).stage.toThickened.basisB jy)),
+      (∀ u : ClosedD2, (u : Euc 2) ∈ OpenD2 → C₁.disc.core u ∉ s2bZopen Qv S1) →
+      (∀ v : ClosedD2, (v : Euc 2) ∈ OpenD2 → C₂.disc.core v ∉ s2bZopen Qv S1) →
+      {p : ClosedD2 × ClosedD2 | C₁.disc.core p.1 = C₂.disc.core p.2}.Finite →
+      (∀ u v : ClosedD2, C₁.disc.core u = C₂.disc.core v →
+        IsManifoldTransverseAt 4 (discCoreMap4D C₁.disc) (discCoreMap4D C₂.disc) u.1 v.1) →
+      Even ({p : ClosedD2 × ClosedD2 | C₁.disc.core p.1 = C₂.disc.core p.2}.ncard) →
+      IsEmpty (Sub25BInjGlobalWallCrossingCert
+        ((S1.T kx).stage.toThickened.basisB jx)
+        ((S1.T ky).stage.toThickened.basisB jy)
+        (s2bZopen Qv S1))) ∧
+    (IsEmpty (SwarmV5.SwarmStage1ParPunctureIdx S1) →
+      ∀ (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1)
+        (G : Cdx25p1CorridorGenericFamily sep) (Sel : Extra05EPunctureSelection G),
+        IsEmpty (SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) ∧ IsEmpty (S2BPuncIdx Sel)) ∧
+    V0CanonicalInv2V3 η_fill Qv hLift S1 S2_r1 :=
+  ⟨fun C₁ C₂ h1 h2 hF hT hE =>
+      caseASep_no_globalWallCrossing_stage4_of_even_parB C₁ C₂ h1 h2 hF hT hE,
+   fun hE sep G Sel => caseASep_empty_stage2_punctures_of_empty_parTorus hE sep G Sel,
+   (caseASep_prop162_frozen_V3_contract_audit W).2.2.2.2.2.2⟩
+
 end MasterBridges
 
 #print axioms caseASep_round1_of_inner_B_cores_and_caseA_build
@@ -300,5 +383,7 @@ end MasterBridges
 #print axioms caseASep_sharp_pushoff_converse_summary
 #print axioms caseASep_factory_and_v14_audit_summary
 #print axioms caseASep_v15_and_GPT_collapse_summary
+#print axioms caseASep_msg32_wallCert_separation_and_positive_audit
+#print axioms caseASep_msg33_stage4_parity_and_prop162_V3_audit
 
 end Poincare4DModern.Core

@@ -1,5 +1,144 @@
 # V3B endgame verification record
 
+**The unconditional theorem `Poincare4DModern.Core.hP1A_v3` remains open.** The kernel-checked endpoint is `Poincare4DModern.Core.cdxAstraV3B_hP1A_v3_of_v3b_supply`, whose argument is `CdxAstraV3BControlledSupply`. It requires one Stage-2 family with a bare round-one V2 witness and the branchwise chart and path conditions. The requested zero-assumption declaration was not established.
+
+## Current verification
+
+The first workspace timestamp observed during this run was 08:59:18 GMT+8 on December 8, 2026. The requested cutoff was 08:37 GMT+8. The checks below were completed after the cutoff.
+
+- Module 02D gives pairwise disjoint, locally finite crossing charts for all selected self and distinct crossings. In each chart, membership in the union of all original cap cores is equivalent to membership in the two model planes.
+- Modules 02Q and 02R make local changes on disjoint disks in the source, including multiple disks on the same immersed cap. Module 02S gives paths from the selected hits to the assigned donor poles within the prescribed room, clear of the Stage-3 obstacle and the source attaching region.
+- Module 02T moves every selected center to an assigned pole, fixes the entire retained-partner normal fiber and separates the two original parameter values at each hit. Its range has the required diameter and local finiteness.
+- Module 02U moves two flanks of every selected crossing to their respective bank poles on one cap per branch. In this construction the flank supports leave the original crossing parameter and its retained partner fixed.
+- Module 02V places the two-flank caps, wall-clear thinned donors, both top caps and the disjoint exterior annuli on the same selected input. On the full attaching region it identifies the two ends of each annulus in neck and pole coordinates. The annuli avoid the full top framings and every thinned donor body.
+- Modules 02W0 and 02W move the center and both flanks on the same cap per branch. All relocated centers are pairwise distinct and avoid every original cap core, the entire B wall and every Stage-1 thickening. Both flanks land at the two prescribed donor poles. The outer collars and retained-partner fibers are fixed. The result applies to the banks chosen in 02V. These assertions control specified source parameters. Injectivity on the rest of each punctured cap remains open.
+- Module 02X glues the actual receiving collar to each assigned thinned donor. The resulting punctured torus is smooth and injective, has the prescribed full inner face, and preserves both basis framings. The result has piece-diameter control and avoids every Stage-1 body and the full cap-boundary union.
+
+## Remaining geometric proof
+
+For an inhabited puncture selection, the Stage-2 constructor still needs actual sheet-aware finger maps, injectivity after the flank disks are excised, disjointness from retained sheets and other fingers, and equality of the moved source and assigned donor collar maps on the entire framed attachment. A pole-center equation together with the two tube-end formulas leaves the source-to-tube and tube-to-donor identifications to prove. The resulting stage must carry both the V2 witness and the chart conditions used by Pass 2.
+
+The exterior annulus is disjoint from the entire thinned donor, including its rim. Joining its base-chart end to the donor receiving collar therefore requires another geometric construction. The source smoothing theorem also requires full rim equality, collar injectivity and disjointness. The wall reframing theorem requires agreement of the modified core with its wall model on a neighborhood and clearance elsewhere. [Source seam](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Sub24_08A_AnnulusToDonorTorusGlue4D.lean) · [Wall-model hypotheses](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwBBPush_04_MultiPatchRealWallReframe4D.lean)
+
+These obligations appear as `W_step`, `hStep_eq`, `hStep_inj`, `hStep_off_old`, `hStep_pw` and `hseam_glue` in `swMultiGlue02_fin_twoFlank_stage_and_v3bStagePaths`. The empty-selection case has already been discharged. The compiled equivalence `cdxSolUltra_enriched_supply_iff_nonemptySelection` identifies the remaining supply on this route as `CdxSolUltraNonemptySelectionSupply`. [Stage-2 constructor](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_02_TwoFlankMultiBranchV3B4D.lean) · [Supply equivalence](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxSolUltra_03D_EmptySelectionControlledSupply4D.lean)
+
+The compiled receiver-joining theorem takes `hSeam` on every point of the attaching region. The compiled mixed-branch constructor takes a grope on each branch with a nonempty puncture set, pairwise disjoint bodies, and clearance of each open cap from other bodies. Those hypotheses are still open for the cap family constructed here. [Receiver seam](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwRSplice_01C_SeamOpenAnd02F1Receiver4D.lean) · [Mixed-branch constructor](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxSolUltra_03G_MixedDirectControlledAssembly4D.lean)
+
+## Current module digests and axioms
+
+Checked 18 theorem axiom prints in 13 target traces. Every theorem below printed exactly `[propext, Classical.choice, Quot.sound]`. Each target trace contains zero warnings and zero errors. The digests are SHA-256. The 28 archived source and compiled module pairs and all 45 archived axiom entries were also rechecked.
+
+### 01B5_StagePathSupplyToHP1A_4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_01B5_StagePathSupplyToHP1A_4D.lean)
+
+- Source `c4109015a28187ad7b7dba21508a3d249b5d7e493aeb67ca830ae8a727f7affe`
+- Compiled module `c1e629ddc00690dcd94c700e9aac6e29554099ffc127e2dc7ad8bb90ca81c76e`
+- `Poincare4DModern.Core.cdxAstraV3B_hP1A_v3_of_controlled_supply`
+- `Poincare4DModern.Core.cdxAstraV3B_hP1A_v3_of_v3b_supply`
+
+### 02D_ActualSelectedCrossingCharts4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02D_ActualSelectedCrossingCharts4D.lean)
+
+- Source `f2aa6afdff8f0b97671aa10cc946ab0318a102c9856877701b8ed06b82d5bad6`
+- Compiled module `18b405a650106fad87d0e2fe55c3ae1b5eab3a993359a708079900636e43831d`
+- `Poincare4DModern.Core.cdxAstraV3B_simultaneous_selected_clean_charts`
+- `Poincare4DModern.Core.cdxAstraV3B_actual_selected_clean_chart`
+
+### 02G_CountableExteriorTubeFamily4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02G_CountableExteriorTubeFamily4D.lean)
+
+- Source `cca92500472f16637a0fbffe7de889abb907a9f4d4e595cd273a088bc7236642`
+- Compiled module `420821cbf29e27f1daf06eedac83229cc7741ae7ac85547a261e02f48c54cb2c`
+- `Poincare4DModern.Core.cdxAstraV3B_disjoint_halfway_exterior_tubes`
+
+### 02G1_AssignedDisjointExteriorTubes4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02G1_AssignedDisjointExteriorTubes4D.lean)
+
+- Source `f39570267787e82ba7245673240f364f00385de3f8b830844ca23c84f2dce4e3`
+- Compiled module `d50f33d3163927191b07a9efad50c3966df41e9e46a7d3b894797c964f06c786`
+- `Poincare4DModern.Core.cdxAstraV3B_assigned_disjoint_exterior_tubes`
+
+### 02Q_ThinSimultaneousSourcePush4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02Q_ThinSimultaneousSourcePush4D.lean)
+
+- Source `619a4eb0fe353f7fcc1a861f1c2c847efff11d05cea1f84b533728040bb4994b`
+- Compiled module `547b5396566d8b059b2d4e8fa8f0948de2664b83279300e965328a40fbd95bfc`
+- `Poincare4DModern.Core.cdxAstraV3B_source_push_of_core_annuli`
+
+### 02R_SimultaneousGuidedTransfers4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02R_SimultaneousGuidedTransfers4D.lean)
+
+- Source `438237e74d34a247885935287b7b3918531fdf47e64eab2d69462085c54c216b`
+- Compiled module `aa5648625d6d29be2273f883aa6af7b40c5445b0bfce8fcea747bc7cc5621b85`
+- `Poincare4DModern.Core.cdxAstraV3B_guided_transfers_in_source_disks`
+- `Poincare4DModern.Core.cdxAstraV3B_simultaneous_guided_transfers`
+
+### 02S_ActualDonorPolePaths4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02S_ActualDonorPolePaths4D.lean)
+
+- Source `a3d1f1715be0d5c6fcbb2e6d74383ab20b0857c5f81a1aedd08c1d2a18cf8bd2`
+- Compiled module `5ca0484d5dae634fc35a9d25e1df3b35f8623ac2efcc6976ccfeeed05d0db3da`
+- `Poincare4DModern.Core.cdxAstraV3B_distinct_path_to_assigned_pole`
+- `Poincare4DModern.Core.cdxAstraV3B_path_to_assigned_pole_in`
+- `Poincare4DModern.Core.cdxAstraV3B_path_to_assigned_pole`
+
+### 02T_SelectedPoleTransfers4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02T_SelectedPoleTransfers4D.lean)
+
+- Source `46307645820ea657943f61644410c10881a578e2b53fd706e58956a13d45a382`
+- Compiled module `5e2070189442d08df87460662d12c524f0300282f7639d1bf0a4fea01f645673`
+- `Poincare4DModern.Core.cdxAstraV3B_selected_pole_transfers`
+
+### 02U_TwoFlankSelectedPoleTransfers4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02U_TwoFlankSelectedPoleTransfers4D.lean)
+
+- Source `e046da0c28fefc9b6bebd413693237ab017450b0ee2498f2cdad4504df17cb77`
+- Compiled module `079c4615aa54ceefb2622f717c87cfd123edfc5c922fcff2de6ea4e89dcfb352`
+- `Poincare4DModern.Core.cdxAstraV3B_two_flank_selected_pole_transfers`
+
+### 02V_CappedFlanksAndFramedTubes4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02V_CappedFlanksAndFramedTubes4D.lean)
+
+- Source `92169dc8b2efb19dfd63ef12b97c61d041629c89dc2f995aa83cd9a024dc6fc3`
+- Compiled module `df525b7120a636be521575f99e738121fabeeed67b690913ead4c67a9d54f8d4`
+- `Poincare4DModern.Core.cdxAstraV3B_capped_flanks_with_framed_tubes`
+
+### 02W0_ClearCenterTarget4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02W0_ClearCenterTarget4D.lean)
+
+- Source `453bf0ace87b2614548a6e3980442ea4fbfbfb66b4dba1a4bd142199d1e5a085`
+- Compiled module `b8ade210b2ae0e5e29c3498dad02c9aa4f1baccbba9727bba04527083b73838b`
+- `Poincare4DModern.Core.cdxAstraV3B_clear_center_target`
+
+### 02W_ThreeSiteSelectedTransfers4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02W_ThreeSiteSelectedTransfers4D.lean)
+
+- Source `cbbdab10a14669cdd5b2925ab75ce9545071e06143aacf3508137e8a689fec51`
+- Compiled module `493baca6e33c2530a0b4815ba580f99e0c2da55a8b05e976c81a94dfc336e493`
+- `Poincare4DModern.Core.cdxAstraV3B_three_site_selected_pole_transfers`
+
+### 02X_AbsorbedAssignedReceivingCollar4D
+
+[Lean source](../../../Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02X_AbsorbedAssignedReceivingCollar4D.lean)
+
+- Source `a1a69d60e26534f48a150dca8211d255b046e41b325fa1430e22278bcc725b8b`
+- Compiled module `1031faa3a0c8e434503221d9300e13b2f2ed602bd17f8ffe7875f363d40f6ead`
+- `Poincare4DModern.Core.cdxAstraV3B_absorbed_assigned_receiving_collar`
+
+## Archived snapshot at 08:42 GMT+8
+
 **Unconditional pillar open.** Snapshot taken 2026-12-08 08:42:12 +0800.
 
 Lean verified `cdxAstraV3B_hP1A_v3_of_v3b_supply` with one geometric premise. That premise supplies a single Stage 2 family carrying both a round-one V2 witness and the stated chart conditions on every A and B branch.
@@ -18,7 +157,7 @@ Module 01H2 also gives the pillar from a bare V2 witness with finitely many loca
 
 The following 45 axiom-print entries are from 28 current build traces. Every listed declaration printed exactly `[propext, Classical.choice, Quot.sound]`. Every listed target trace contains zero warnings and zero errors. The source and module digests below identify the audited files.
 
-## Sources awaiting a current clean build
+## Sources awaiting a build at the 08:42 snapshot
 
 - `BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02D_ActualSelectedCrossingCharts4D.lean`
 - `BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02G_CountableExteriorTubeFamily4D.lean`
@@ -282,3 +421,13 @@ The conclusion of `cdxAstraV3B_enriched_prepared_two_donors_with_exterior_tubes`
 The first clock check for this run was 08:46:26 GMT+8. The required slot-wrapped Lake build of `CdxAstraV3B_01B5_StagePathSupplyToHP1A_4D` exited successfully and replayed the conditional endpoint. Its axiom list was `[propext, Classical.choice, Quot.sound]`. A separate check matched all 28 source and compiled SHA-256 pairs and all 45 named axiom lists against the target traces. Those traces contained zero target warnings and errors.
 
 The compiled `SwRootWire_04` endpoint takes an enriched supply, and `SwAlphaBody_01` derives branch clearance from prescribed local patches. The checked modules still require the geometric construction producing a common Stage-2 handoff. The zero-assumption pillar remains open.
+
+### Frozen V15 build check
+
+At the first clock check for this audit, 08:49:06 GMT+8 on December 8, the deadline had passed. The 28 source and compiled SHA-256 pairs and 45 axiom lists above matched the on-disk artifacts. The slot-wrapped Lake build replayed the enriched donor theorem in 02F1 successfully.
+
+The cached V15 implication exists at `Poincare4DModern/Accept/.direct/Poincare4DModern/Final/Frontier_Swarm_V15.olean`, SHA-256 `c6704b3c224557632d245497f5650e25ce8eb429f0abc92c589056b0856aff85`. A separate slot-wrapped `lake build Poincare4DModern.Final.Frontier_Swarm_V15` failed on unresolved import prefixes `UniverseActualPunctureSmoothing`, `OAIBridge` and `OAI`. The source of the cached implication explicitly takes `hP1A : Poincare4DModern.Core.hP1A_v3`. The checked Stage-2 producers still leave that premise open.
+
+The compiled sibling theorem `Poincare4DModern.Core.cdxSolUltra_no_actual_self_hit_clear_by_one_sheet_ambient_push` in `CdxSolUltra_01`, line 88, isolates one self-hit issue. If the ambient support pulls back into the ball around the selected source parameter and the partner parameter lies outside that ball, the shared image is fixed. The theorem's trace prints `[propext, Classical.choice, Quot.sound]`. A source-local splice must distinguish the two parameters.
+
+Module 02 also passed its individual slot-wrapped build with both standard axiom lists and zero target warnings. The compiled grope constructor `swAlphaBody03_realChart_height1Grope_stagePaths` makes the remaining seam condition explicit at `SwAlphaBody_03` line 463. Its hypothesis `hseam_glue` quantifies over every `p : attachingRegion` for each puncture.

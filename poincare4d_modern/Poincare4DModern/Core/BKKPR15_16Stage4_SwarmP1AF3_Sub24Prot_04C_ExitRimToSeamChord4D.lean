@@ -54,11 +54,12 @@ private lemma sub24Prot_04C_rot_two_arcsin_eq_chordS1 {t : ℝ} (ht : |t| ≤ 2)
   have hsin : Real.sin (Real.arcsin (t / 2)) = t / 2 := Real.sin_arcsin hlo hhi
   have hcos : Real.cos (Real.arcsin (t / 2)) = Real.sqrt (1 - (t / 2) ^ 2) := Real.cos_arcsin (t / 2)
   ext i; fin_cases i
-  · simp only [rotAngle2D, torusBaseE0, chordS1, Matrix.cons_val_zero, Matrix.cons_val_one,
-      mul_one, mul_zero, sub_zero, Real.cos_two_mul', hsin]
-    ring
-  · simp only [rotAngle2D, torusBaseE0, chordS1, Matrix.cons_val_zero, Matrix.cons_val_one,
-      mul_one, mul_zero, add_zero, Real.sin_two_mul, hsin, hcos]
+  · simp only [rotAngle2D, torusBaseE0, chordS1, WithLp.ofLp_toLp, Fin.zero_eta,
+      Matrix.cons_val_zero, Matrix.cons_val_one, mul_one, mul_zero, sub_zero, Real.cos_two_mul', hsin]
+    have hcs := Real.cos_sq_add_sin_sq (Real.arcsin (t / 2))
+    rw [hsin] at hcs; linarith
+  · simp only [rotAngle2D, torusBaseE0, chordS1, WithLp.ofLp_toLp, Fin.mk_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, mul_one, mul_zero, add_zero, Real.sin_two_mul, hsin, hcos]
     have hsq : 1 - (t / 2) ^ 2 = 1 - t ^ 2 / 4 := by ring
     rw [hsq]; ring
 
@@ -71,7 +72,7 @@ theorem sub24Prot_04C_chordToAngle_eq {q : Euc 2} (hq0 : |q 0| ≤ 2) (hq1 : |q 
         (rotAngle2D (sub24Prot_chordToAngle q 1) torusBaseE0) v := by
   dsimp only [torusChordMap, sub24Prot_chordToAngle]
   rw [euc4ToEuc2Prod_euc2ProdToEuc4]
-  simp only [WithLp.ofLp_toLp, Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [sub24Prot_04C_rot_two_arcsin_eq_chordS1 hq0, sub24Prot_04C_rot_two_arcsin_eq_chordS1 hq1]
 
 /-- **Chord-to-Angle Metric & Norm Bounds (`sub24Prot_04C_chordToAngle_bounds`)**. -/
@@ -131,7 +132,8 @@ theorem sub24Prot_04C_chordToAngle_bounds {q : Euc 2} (hq : ‖q‖ < 1) :
     have hsq2 : ‖sub24Prot_chordToAngle q‖ ^ 2 =
         (2 * Real.arcsin (q 0 / 2)) ^ 2 + (2 * Real.arcsin (q 1 / 2)) ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
-      simp [sub24Prot_chordToAngle, Real.norm_eq_abs, sq_abs]
+      simp only [sub24Prot_chordToAngle, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Real.norm_eq_abs, sq_abs]
     have h0sq : (q 0) ^ 2 ≤ (2 * Real.arcsin (q 0 / 2)) ^ 2 := by
       rw [← sq_abs (q 0), ← sq_abs (2 * Real.arcsin (q 0 / 2))]
       nlinarith [abs_nonneg (q 0), abs_nonneg (2 * Real.arcsin (q 0 / 2))]
@@ -154,7 +156,7 @@ theorem sub24Prot_04C_jordan_outside_puncture {a : Euc 2}
       simp only [PiLp.sub_apply, rotAngle2D, torusBaseE0, WithLp.ofLp_toLp,
         Matrix.cons_val_zero, Matrix.cons_val_one, mul_one, mul_zero, sub_zero, add_zero,
         Real.norm_eq_abs, sq_abs]
-      have h1 : Real.cos t = 1 - 2 * Real.sin (t / 2) ^ 2 := by
+      have h1 : Real.cos t = Real.cos (t / 2) ^ 2 - Real.sin (t / 2) ^ 2 := by
         have h := Real.cos_two_mul' (t / 2); rwa [show 2 * (t / 2) = t by ring] at h
       have h2 : Real.sin t = 2 * Real.sin (t / 2) * Real.cos (t / 2) := by
         have h := Real.sin_two_mul (t / 2); rwa [show 2 * (t / 2) = t by ring] at h
@@ -166,14 +168,17 @@ theorem sub24Prot_04C_jordan_outside_puncture {a : Euc 2}
         rcases le_total 0 t with hp | hn
         · rw [abs_of_nonneg hp, abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi
             (by linarith) (by linarith [(abs_le.mp ht).2]))]
-        · rw [abs_of_nonpos hn, neg_div, Real.sin_neg, abs_neg,
-            abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith)
-              (by linarith [(abs_le.mp ht).1]))]
+        · have hle0 : Real.sin (t / 2) ≤ 0 := by
+            have := Real.sin_nonneg_of_nonneg_of_le_pi (x := -(t / 2)) (by linarith)
+              (by linarith [(abs_le.mp ht).1])
+            rw [Real.sin_neg] at this; linarith
+          rw [abs_of_nonpos hn, neg_div, Real.sin_neg, abs_of_nonpos hle0]
       rw [← h1]
       exact Real.mul_le_sin (by positivity) (by linarith)
     have hj2 : ((2 / Real.pi) * (|t| / 2)) ^ 2 ≤ Real.sin (t / 2) ^ 2 := by
       rw [← sq_abs (Real.sin (t / 2))]
-      nlinarith [hj, abs_nonneg (Real.sin (t / 2)), abs_nonneg t, Real.pi_pos]
+      have hnn : 0 ≤ (2 / Real.pi) * (|t| / 2) := by positivity
+      nlinarith [hj, abs_nonneg (Real.sin (t / 2)), hnn]
     have hpi : Real.pi ≠ 0 := Real.pi_pos.ne'
     have hsimp : 4 * ((2 / Real.pi) * (|t| / 2)) ^ 2 = (4 / Real.pi ^ 2) * t ^ 2 := by
       field_simp [hpi]; rw [sq_abs]
@@ -191,7 +196,9 @@ theorem sub24Prot_04C_jordan_outside_puncture {a : Euc 2}
     have hpos : 0 < 4 / Real.pi ^ 2 := by positivity
     have h4 : 1 / Real.pi ^ 2 = (4 / Real.pi ^ 2) * (1 / 4) := by ring
     rw [h4]; exact mul_le_mul_of_nonneg_left hna4 hpos.le
-  linarith [hna]
+  have hsum : (4 / Real.pi ^ 2) * ‖a‖ ^ 2 =
+      (4 / Real.pi ^ 2) * (a 0) ^ 2 + (4 / Real.pi ^ 2) * (a 1) ^ 2 := by rw [hna]; ring
+  linarith
 
 /-! ## Section 2: Anisotropic `#235` Exit-Rim Rescaler `Cdx25B2RegularAnnulus Euc4` -/
 
@@ -207,8 +214,8 @@ private lemma sub24Prot_04C_rot_inj_small {u : Euc 2} (hu : ‖u‖ = 1) {a b : 
   have hcos : Real.cos (a - b) = 1 := by
     have h1 := congrArg (fun v : Euc 2 => ⟪u, v⟫) hsub
     have h2 : ⟪u, rotAngle2D (a - b) u⟫ = Real.cos (a - b) * ‖u‖ ^ 2 := by
-      rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two, Fin.sum_univ_two]
-      simp [dotProduct, rotAngle2D, Real.norm_eq_abs, sq_abs]; ring
+      rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.norm_sq_eq]
+      simp [dotProduct, Fin.sum_univ_two, rotAngle2D, Real.norm_eq_abs, sq_abs]; ring
     rw [h2, real_inner_self_eq_norm_sq, hu, one_pow, mul_one] at h1; exact h1
   have hab : |a - b| < 2 * Real.pi := by
     have ha' := abs_le.mp ha; have hb' := abs_le.mp hb
@@ -218,7 +225,7 @@ private lemma sub24Prot_04C_rot_inj_small {u : Euc 2} (hu : ‖u‖ = 1) {a b : 
   have hkl : |(k : ℝ)| < 1 := by
     rw [← hk, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * Real.pi)] at hab
     nlinarith [Real.pi_pos]
-  have hk0 : k = 0 := by have : |k| < 1 := by exact_mod_cast hkl; omega
+  have hk0 : k = 0 := by have h1 := abs_lt.mp (by exact_mod_cast hkl : |k| < 1); omega
   subst hk0; linarith [show a - b = 0 by simpa using hk.symm]
 
 /-- **Anisotropic `#235` Exit-Rim Rescaler (`sub24Prot_04C_anisotropic_exitRim_scale_annulus`)**:
@@ -371,11 +378,13 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       have := (abs_lt.mp hn1).2; nlinarith
     have hun : ‖‖(euc4ToEuc2Prod z).1‖⁻¹ • (euc4ToEuc2Prod z).1‖ = 1 := by
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr0.le), inv_mul_cancel₀ hr0.ne']
-    have hvn : ‖(R_v + δFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 1) •
-        (‖(euc4ToEuc2Prod z).1‖⁻¹ • (euc4ToEuc2Prod z).1)‖ < 2 := by
+    set v_r : Euc 2 := (R_v + δFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 1) •
+        (‖(euc4ToEuc2Prod z).1‖⁻¹ • (euc4ToEuc2Prod z).1)
+    have hvn : ‖v_r‖ < 2 := by
+      dsimp only [v_r]
       rw [norm_smul, Real.norm_of_nonneg hpos.le, hun, mul_one]; exact hlt2
-    exact ⟨(Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 0).trans_lt hvn,
-      (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le _ 1).trans_lt hvn, hpos⟩
+    exact ⟨(Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v_r (0 : Fin 2)).trans_lt hvn,
+      (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v_r (1 : Fin 2)).trans_lt hvn, hpos⟩
   have hF_bij : ∀ z ∈ U, Function.Bijective (fderiv ℝ F z) := fun z hz => by
     have hinj : Function.Injective (fderiv ℝ F z) := by
       rw [injective_iff_map_eq_zero]; intro dw hdw
@@ -390,10 +399,17 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       -- Compose with `torusThickInv` at `F z ∈ torusThickOpenDom`:
       obtain ⟨hv0, hv1, hρpos⟩ := hU_v_lt2 z hz
       have hinv_z := torusThickInv_leftInverse_open
-        (by cases isB <;> rw [norm_rotAngle2D] <;> assumption)
-        (by cases isB <;> rw [norm_rotAngle2D] <;> assumption) hv0 hv1
+        (θ := if isB then rotAngle2D (s2Fn ‖(euc4ToEuc2Prod z).1‖) torusAntiE0
+          else rotAngle2D (qFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 0) θ_p.1)
+        (φ := if isB then rotAngle2D (qFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 0) θ_p.1
+          else rotAngle2D (s2Fn ‖(euc4ToEuc2Prod z).1‖) torusAntiE0)
+        (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1])
+        (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1]) hv0 hv1
       have hFz_dom : F z ∈ torusThickOpenDom := by
-        cases isB <;> exact hinv_z.2.2.2
+        have hdom := hinv_z.2.2.2
+        cases isB <;> simpa [F] using hdom
+      let torusThickInv : Euc4 → Euc 2 × Euc 2 × Euc 2 :=
+        fun x => (torusThickInvTheta x, torusThickInvPhi x, torusThickInvV x)
       have hTinv_d : DifferentiableAt ℝ torusThickInv (F z) :=
         (contDiffOn_torusThickInv.contDiffAt (isOpen_torusThickOpenDom.mem_nhds hFz_dom)).differentiableAt (by simp)
       have hTinv_d0 : HasFDerivAt torusThickInv (fderiv ℝ torusThickInv (F z)) (F (z + (0 : ℝ) • dw)) := by
@@ -401,7 +417,7 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       have hγ_inv : HasDerivAt (fun t : ℝ => torusThickInv (F (z + t • dw))) 0 (0 : ℝ) :=
         (hTinv_d0.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv (map_zero _)
       have hev_U : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), z + t • dw ∈ U :=
-        hline.continuousAt.eventually (hU_open.mem_nhds hz)
+        hline.continuousAt.eventually (hU_open.mem_nhds (by simpa only [zero_smul, add_zero] using hz))
       have hγ_eq : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ),
           torusThickInv (F (z + t • dw)) =
             let r := ‖(euc4ToEuc2Prod (z + t • dw)).1‖
@@ -414,9 +430,13 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
         filter_upwards [hev_U] with t ht
         obtain ⟨ht0, ht1, _⟩ := hU_v_lt2 (z + t • dw) ht
         have hi := torusThickInv_leftInverse_open
-          (by cases isB <;> rw [norm_rotAngle2D] <;> assumption)
-          (by cases isB <;> rw [norm_rotAngle2D] <;> assumption) ht0 ht1
-        cases isB <;> exact Prod.ext hi.1 (Prod.ext hi.2.1 hi.2.2.1)
+          (θ := if isB then rotAngle2D (s2Fn ‖(euc4ToEuc2Prod (z + t • dw)).1‖) torusAntiE0
+            else rotAngle2D (qFn ‖(euc4ToEuc2Prod (z + t • dw)).1‖ * (euc4ToEuc2Prod (z + t • dw)).2 0) θ_p.1)
+          (φ := if isB then rotAngle2D (qFn ‖(euc4ToEuc2Prod (z + t • dw)).1‖ * (euc4ToEuc2Prod (z + t • dw)).2 0) θ_p.1
+            else rotAngle2D (s2Fn ‖(euc4ToEuc2Prod (z + t • dw)).1‖) torusAntiE0)
+          (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1])
+          (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1]) ht0 ht1
+        cases isB <;> simpa [F] using Prod.ext hi.1 (Prod.ext hi.2.1 hi.2.2.1)
       -- Extract zero derivatives of `φ_r`, `θ_r`, `v_r` at `t = 0`:
       set u0 := (euc4ToEuc2Prod z).1
       set du := (euc4ToEuc2Prod dw).1
@@ -435,10 +455,11 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
         have heq : (Real.sqrt ∘ fun y : Euc 2 => ‖y‖ ^ 2) = fun y : Euc 2 => ‖y‖ :=
           funext fun y => Real.sqrt_sq (norm_nonneg y)
         rw [heq, Real.sqrt_sq hr0.le] at hsqrt
-        have hfd0 : HasFDerivAt (fun y : Euc 2 => ‖y‖) _ (u0 + (0 : ℝ) • du) := by
+        have hfd0 : HasFDerivAt (fun y : Euc 2 => ‖y‖)
+            ((1 / (2 * ‖u0‖)) • ((2 : ℝ) • innerSL ℝ u0)) (u0 + (0 : ℝ) • du) := by
           simpa only [zero_smul, add_zero] using hsqrt
         exact (hfd0.comp_hasDerivAt (0 : ℝ) hu_line).congr_deriv (by
-          simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, innerSL_apply_apply]
+          simp only [smul_apply, smul_eq_mul, innerSL_apply_apply]
           field_simp [hr0.ne'])
       -- Helper: if `HasDerivAt (fun t => rotAngle2D (g t) c) 0 0` with `‖c‖ = 1` and `HasDerivAt g dg 0`, then `dg = 0`:
       have hrot_zero : ∀ {g : ℝ → ℝ} {dg : ℝ} {c : Euc 2}, ‖c‖ = 1 →
@@ -476,20 +497,17 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
             change _ = (torusThickInv (F (z + t • dw))).2.1
             rw [ht]; simp only [Bool.false_eq_true, ↓reduceIte]
             congr 1; congr 1; congr 1
-            change u0 + t • du = euc4FstCLM (z + t • dw); rw [map_add, map_smul])
+            change u0 + t • du = euc4FstCLM (z + t • dw); rw [map_add, map_smul]; rfl)
         · have h := ((ContinuousLinearMap.fst ℝ (Euc 2) (Euc 2 × Euc 2)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ_inv).congr_deriv (map_zero _)
           exact h.congr_of_eventuallyEq (by
             filter_upwards [hγ_eq] with t ht
             change _ = (torusThickInv (F (z + t • dw))).1
             rw [ht]; simp only [↓reduceIte]
             congr 1; congr 1; congr 1
-            change u0 + t • du = euc4FstCLM (z + t • dw); rw [map_add, map_smul])
-      have hs2_d : HasDerivAt s2Fn (2 * (s₂_out - s₂_in)) ‖u0‖ :=
-        (((((hasDerivAt_id ‖u0‖).sub_const 1).const_mul 2).mul_const (s₂_out - s₂_in)).const_add s₂_in).congr_deriv (by ring)
+            change u0 + t • du = euc4FstCLM (z + t • dw); rw [map_add, map_smul]; rfl)
       have hs2_comp : HasDerivAt (fun t => s2Fn ‖u0 + t • du‖)
-          (2 * (s₂_out - s₂_in) * (‖u0‖⁻¹ * ⟪u0, du⟫)) (0 : ℝ) := by
-        have h0 : HasDerivAt s2Fn (2 * (s₂_out - s₂_in)) ‖u0 + (0 : ℝ) • du‖ := by simpa using hs2_d
-        exact h0.comp (0 : ℝ) hnorm_d
+          (2 * (s₂_out - s₂_in) * (‖u0‖⁻¹ * ⟪u0, du⟫)) (0 : ℝ) :=
+        ((((hnorm_d.sub_const 1).const_mul 2).mul_const (s₂_out - s₂_in)).const_add s₂_in).congr_deriv (by ring)
       have h_rad_zero : ‖u0‖⁻¹ * ⟪u0, du⟫ = 0 := by
         have h0 := hrot_zero hanti1 hs2_comp hφ_zero
         exact (mul_eq_zero.mp h0).resolve_left (by
@@ -505,10 +523,10 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
             change _ = (torusThickInv (F (z + t • dw))).1
             rw [ht]; simp only [Bool.false_eq_true, ↓reduceIte]
             have h1 : (euc4ToEuc2Prod (z + t • dw)).1 = u0 + t • du := by
-              change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]
+              change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
             have h2 : (euc4ToEuc2Prod (z + t • dw)).2 0 = n0 0 + t * dn 0 := by
               have : (euc4ToEuc2Prod (z + t • dw)).2 = n0 + t • dn := by
-                change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]
+                change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
               rw [this]; simp
             rw [h1, h2])
         · have h := (((ContinuousLinearMap.fst ℝ (Euc 2) (Euc 2)).comp
@@ -518,10 +536,10 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
             change _ = (torusThickInv (F (z + t • dw))).2.1
             rw [ht]; simp only [↓reduceIte]
             have h1 : (euc4ToEuc2Prod (z + t • dw)).1 = u0 + t • du := by
-              change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]
+              change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
             have h2 : (euc4ToEuc2Prod (z + t • dw)).2 0 = n0 0 + t * dn 0 := by
               have : (euc4ToEuc2Prod (z + t • dw)).2 = n0 + t • dn := by
-                change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]
+                change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
               rw [this]; simp
             rw [h1, h2])
       have hq_comp : HasDerivAt (fun t => qFn ‖u0 + t • du‖) 0 (0 : ℝ) := by
@@ -543,10 +561,10 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
           change _ = (torusThickInv (F (z + t • dw))).2.2
           rw [ht]
           have h1 : (euc4ToEuc2Prod (z + t • dw)).1 = u0 + t • du := by
-            change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]
+            change euc4FstCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
           have h2 : (euc4ToEuc2Prod (z + t • dw)).2 1 = n0 1 + t * dn 1 := by
             have : (euc4ToEuc2Prod (z + t • dw)).2 = n0 + t • dn := by
-              change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]
+              change euc4SndCLM (z + t • dw) = _; rw [map_add, map_smul]; rfl
             rw [this]; simp
           cases isB <;> simp [h1, h2])
       have hδ_comp : HasDerivAt (fun t => δFn ‖u0 + t • du‖) 0 (0 : ℝ) := by
@@ -568,8 +586,10 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       have hv_d := hρ_d.smul hu_unit_d
       have hv_eq0 : (δFn ‖u0‖ * dn 1) • (‖u0‖⁻¹ • u0) +
           (R_v + δFn ‖u0‖ * n0 1) • (‖u0‖⁻¹ • du) = 0 := by
-        have h := hv_d.unique hv_zero
-        simpa only [zero_smul, add_zero, zero_mul] using h
+        have h : (R_v + δFn ‖u0‖ * n0 1) • (‖u0‖⁻¹ • du) +
+            (δFn ‖u0‖ * dn 1) • (‖u0‖⁻¹ • u0) = 0 := by
+          simpa only [zero_smul, add_zero, zero_mul] using hv_d.unique hv_zero
+        rwa [add_comm] at h
       have hinn_u : ⟪u0, du⟫ = 0 := (mul_eq_zero.mp h_rad_zero).resolve_left (inv_ne_zero hr0.ne')
       have hinn_eq : ⟪u0, (δFn ‖u0‖ * dn 1) • (‖u0‖⁻¹ • u0) +
           (R_v + δFn ‖u0‖ * n0 1) • (‖u0‖⁻¹ • du)⟫ = 0 := by rw [hv_eq0, inner_zero_right]
@@ -605,8 +625,12 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
             rotAngle2D (s2Fn ‖(euc4ToEuc2Prod z).1‖) torusAntiE0) := fun z hz => by
     obtain ⟨hv0, hv1, hρpos⟩ := hU_v_lt2 z (hU_sub hz)
     have hinv := torusThickInv_leftInverse_open
-      (by cases isB <;> rw [norm_rotAngle2D] <;> assumption)
-      (by cases isB <;> rw [norm_rotAngle2D] <;> assumption) hv0 hv1
+      (θ := if isB then rotAngle2D (s2Fn ‖(euc4ToEuc2Prod z).1‖) torusAntiE0
+        else rotAngle2D (qFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 0) θ_p.1)
+      (φ := if isB then rotAngle2D (qFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 0) θ_p.1
+        else rotAngle2D (s2Fn ‖(euc4ToEuc2Prod z).1‖) torusAntiE0)
+      (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1])
+      (by cases isB <;> simp [norm_rotAngle2D, hanti1, hθ1]) hv0 hv1
     have hr0 : 0 < ‖(euc4ToEuc2Prod z).1‖ := by linarith [hz.1]
     have hun : ‖‖(euc4ToEuc2Prod z).1‖⁻¹ • (euc4ToEuc2Prod z).1‖ = 1 := by
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr0.le), inv_mul_cancel₀ hr0.ne']
@@ -623,10 +647,14 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
     have hhi : R_v + δFn ‖(euc4ToEuc2Prod z).1‖ * (euc4ToEuc2Prod z).2 1 ≤ R_v + max δ₁ δ₂ := by
       have := (abs_le.mp hn1).2; nlinarith
     cases isB
-    · refine ⟨hinv.2.2.2, hinv.2.2.1, ?_, ?_, Prod.ext hinv.1 hinv.2.1⟩
+    · dsimp only [F]
+      simp only [Bool.false_eq_true, ↓reduceIte] at hinv ⊢
+      refine ⟨hinv.2.2.2, hinv.2.2.1, ?_, ?_, Prod.ext hinv.1 hinv.2.1⟩
       · rw [hinv.2.2.1, hvn]; exact hlo
       · rw [hinv.2.2.1, hvn]; exact hhi
-    · refine ⟨hinv.2.2.2, hinv.2.2.1, ?_, ?_, Prod.ext hinv.1 hinv.2.1⟩
+    · dsimp only [F]
+      simp only [↓reduceIte] at hinv ⊢
+      refine ⟨hinv.2.2.2, hinv.2.2.1, ?_, ?_, Prod.ext hinv.1 hinv.2.1⟩
       · rw [hinv.2.2.1, hvn]; exact hlo
       · rw [hinv.2.2.1, hvn]; exact hhi
   have hF_inj : Set.InjOn F cdx25B_annulus := fun z₁ hz₁ z₂ hz₂ hEq => by
@@ -677,8 +705,8 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr10.le), inv_mul_cancel₀ hr10.ne']
     have hu2n : ‖‖(euc4ToEuc2Prod z₁).1‖⁻¹ • (euc4ToEuc2Prod z₂).1‖ = 1 := by
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr10.le), ← hr_eq, inv_mul_cancel₀ hr10.ne']
-    rw [norm_smul, norm_smul, Real.norm_of_nonneg hρ1.le, Real.norm_of_nonneg hρ2.le,
-      hu1n, hu2n, mul_one, mul_one] at hnorm_v
+    rw [norm_smul, hu1n, mul_one, norm_smul, hu2n, mul_one,
+      Real.norm_of_nonneg hρ1.le, Real.norm_of_nonneg hρ2.le] at hnorm_v
     have hn1_eq : (euc4ToEuc2Prod z₁).2 1 = (euc4ToEuc2Prod z₂).2 1 :=
       mul_left_cancel₀ (hδFn_pos _).ne' (by linarith)
     rw [hn1_eq] at hveq
@@ -705,14 +733,17 @@ theorem sub24Prot_04C_anisotropic_exitRim_scale_annulus
       rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 2), hu1, mul_one]
     change F (euc2ProdToEuc4 ((3 / 2 : ℝ) • q.1.1.1, q.1.2.1)) = _
     dsimp only [F, s2Fn, qFn, δFn]
-    rw [euc4ToEuc2Prod_euc2ProdToEuc4, h32, smul_smul]
+    rw [euc4ToEuc2Prod_euc2ProdToEuc4]
+    dsimp only
+    rw [h32]
+    have hunit : (3 / 2 : ℝ)⁻¹ • ((3 / 2 : ℝ) • q.1.1.1) = q.1.1.1 := by
+      rw [smul_smul]; norm_num
     have ht1 : 2 * ((3 / 2 : ℝ) - 1) = 1 := by ring
-    rw [ht1, Real.smoothTransition.one_of_one_le le_rfl]
-    have hc1 : (3 / 2 : ℝ)⁻¹ * (3 / 2) = 1 := by norm_num
+    rw [ht1, Real.smoothTransition.one_of_one_le le_rfl, hunit]
     have hs : s₂_in + 1 * (s₂_out - s₂_in) = s₂_out := by ring
     have hq' : q₁ + (q₂ - q₁) * 1 = q₂ := by ring
     have hδ' : δ₁ + (δ₂ - δ₁) * 1 = δ₂ := by ring
-    rw [hc1, one_smul, hs, hq', hδ']
+    rw [hs, hq', hδ']
   · rw [Set.disjoint_left]
     rintro _ ⟨z, hz, rfl⟩ ⟨⟨⟨θ, φ⟩, vw⟩, _, hEq⟩
     obtain ⟨_, _, hlo, _, _⟩ := hAnn_inv z hz

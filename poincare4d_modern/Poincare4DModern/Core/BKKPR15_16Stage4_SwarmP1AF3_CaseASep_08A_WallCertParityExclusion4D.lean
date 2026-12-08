@@ -409,7 +409,7 @@ theorem caseASep_globalWallCrossing_forces_odd_transverse_hits
   omega
 
 /-- **UNCONDITIONAL EVEN-PARITY EXCLUSION OF `Sub25BInjGlobalWallCrossingCert`**:
-On ANY smooth 4-manifold `M`, if `b₁, b₂` admit ANY two smooth caps `C₁, C₂` avoiding `Z_open` on
+On ANY smooth 4-manifold `M`, if `b₁, b₂` possess ANY two smooth caps `C₁, C₂` avoiding `Z_open` on
 `OpenD2` whose cores intersect transversely in a finite set of **EVEN** cardinality, then
 `IsEmpty (Sub25BInjGlobalWallCrossingCert b₁ b₂ Z_open)` (even for arbitrary continuous `H.coords`!). -/
 theorem caseASep_no_globalWallCrossing_of_even_transverse_caps

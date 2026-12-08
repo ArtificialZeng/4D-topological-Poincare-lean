@@ -93,7 +93,9 @@ lemma childALead09_signedWallFrame_excess {θ θ₀ e : ℝ} (hθ : |θ| < Real.
   have h2 := Real.cos_sq_add_sin_sq (θ + e * z 3)
   have he : (Real.cos (θ + e * z 3) / Real.cos θ) ^ 2 * (Real.cos θ) ^ 2 =
       (Real.cos (θ + e * z 3)) ^ 2 := by field_simp [hc]
-  simp only [Matrix.cons_val_two, Matrix.cons_val_three]
+  change (z 1 * (Real.cos (θ + e * z 3) / Real.cos θ)) ^ 2 +
+    Real.sin (θ + e * z 3) ^ 2 - 1 =
+      (Real.cos (θ + e * z 3) / Real.cos θ) ^ 2 * ((z 1) ^ 2 + Real.sin θ ^ 2 - 1)
   linear_combination h2 + he - (Real.cos (θ + e * z 3) / Real.cos θ) ^ 2 * h1
 
 /-- `t ↦ cos t + sin t` is strictly increasing on `[-1/4, 1/4]`. -/
@@ -108,7 +110,7 @@ private lemma childALead09_strictMonoOn_cos_add_sin_quarter :
   have hpi := Real.two_le_pi
   have htabs : |t| < 1 / 4 := abs_lt.mpr ht
   have hsin_abs : |Real.sin t| < 1 / 4 := (Real.abs_sin_le_abs (x := t)).trans_lt htabs
-  have hcos_pos : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have hcos_pos : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hsin_sq : (Real.sin t) ^ 2 < (1 / 4 : ℝ) ^ 2 := by nlinarith [sq_abs (Real.sin t), abs_nonneg (Real.sin t)]
   have hcs := Real.cos_sq_add_sin_sq t
   have hcos_gt : (3 / 4 : ℝ) < Real.cos t := by nlinarith
@@ -384,7 +386,7 @@ theorem childALead09_realBHitWallFrame_fiber_iff_v6StepDKbB
       rw [hex]
       constructor
       · intro h; by_contra hgt; push Not at hgt
-        have : 0 < (Real.cos (θ + e * m.1 1) / Real.cos θ) ^ 2 * ((z0 1) ^ 2 + Real.sin θ ^ 2 - 1) :=
+        have hpos : 0 < (Real.cos (θ + e * z0 3) / Real.cos θ) ^ 2 * ((z0 1) ^ 2 + Real.sin θ ^ 2 - 1) :=
           mul_pos hcoeff_pos (by change 0 < w ^ 2 + Real.sin θ ^ 2 - 1; linarith)
         linarith
       · intro h
@@ -549,8 +551,8 @@ theorem childALead09_realBHitPatchFrame_exact_and_inj
     have hn0_eq : n₁.1 0 = n₂.1 0 := sub_eq_zero.mp (mul_eq_zero.mp hn0_diff |>.resolve_left he0)
     refine ⟨?_, Subtype.ext ?_⟩
     · ext i; fin_cases i
-      · have : u₁ 0 - u₀ 0 = u₂ 0 - u₀ 0 := hu0_eq; linarith
-      · have : u₁ 1 - u₀ 1 = u₂ 1 - u₀ 1 := hu1_eq; linarith
+      · change u₁ 0 = u₂ 0; have : u₁ 0 - u₀ 0 = u₂ 0 - u₀ 0 := hu0_eq; linarith
+      · change u₁ 1 = u₂ 1; have : u₁ 1 - u₀ 1 = u₂ 1 - u₀ 1 := hu1_eq; linarith
     · ext i; fin_cases i
       · exact hn0_eq
       · exact hn1_eq

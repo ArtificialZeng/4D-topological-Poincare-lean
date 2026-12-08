@@ -1,0 +1,33 @@
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let root : Name := `__ROOTNAME__
+  let mut todo : Array Name := #[root]
+  let mut seen : Std.HashSet Name := {}
+  let mut axs : Array Name := #[]
+  let mut unknown : Array Name := #[]
+  let mut unsafeC : Array Name := #[]
+  let mut visited := 0
+  while !todo.isEmpty do
+    let c := todo.back!
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    visited := visited + 1
+    let some info := env.find? c | unknown := unknown.push c; continue
+    if info.isUnsafe || info.isPartial then unsafeC := unsafeC.push c
+    let mut next := info.type.getUsedConstants
+    match info with
+    | .axiomInfo _ => axs := axs.push c
+    | .thmInfo v => next := next ++ v.value.getUsedConstants
+    | .defnInfo v => next := next ++ v.value.getUsedConstants
+    | .opaqueInfo v => next := next ++ v.value.getUsedConstants
+    | .inductInfo v => next := next ++ v.ctors.toArray
+    | _ => pure ()
+    for x in next do
+      unless seen.contains x do todo := todo.push x
+  liftIO <| IO.println s!"WALK root={root} visited={visited}"
+  liftIO <| IO.println s!"WALK axioms={axs.toList}"
+  liftIO <| IO.println s!"WALK sorryAx_reached={seen.contains ``sorryAx} unknown={unknown.size} {unknown.toList.take 10} unsafe_or_partial={unsafeC.size} {unsafeC.toList.take 10}"
+#check @__ROOTNAME__
