@@ -23,7 +23,7 @@ fixed `sep : Extra05Round1SeparatedCapsV2`, where `G.sub` confines `(G.C x).disc
    `u ≠ v`, `(G.C x).disc.core u = (G.C x).disc.core v`, again forcing a Case-B target.
 3. **Concrete Smooth Non-Vacuity (`caseASep_local_crossing_B_pair_obstruction`)**:
    In `M = Euc4`, exhibits concrete smooth embedded caps `C₀ : Fin 2 → SmoothCap4D (b ·)` that
-   admit `Extra05EGenericCapFamily` unconditionally, yet admit NO B-core-injective `G` inside
+   possess `Extra05EGenericCapFamily` unconditionally, yet allow NO B-core-injective `G` inside
    `Set.range (C₀ ·).disc.framing`, while enlarging the slab separates their full framings smoothly.
 
 All declarations depend strictly on `[propext, Classical.choice, Quot.sound]`.

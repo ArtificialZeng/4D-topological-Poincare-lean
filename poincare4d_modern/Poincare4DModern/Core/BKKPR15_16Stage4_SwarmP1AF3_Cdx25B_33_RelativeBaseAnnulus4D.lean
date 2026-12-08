@@ -70,6 +70,7 @@ theorem cdx25B_relative_lifted_base_annulus_of_strict_patch
         ∃ e_band : ℝ, 0 < e_band ∧ 1 < R-e_band ∧ R+2*e_band < 1+e₀ ∧
           ∀ p : Euc 2, |p 0| ≤ 1/4+d → |p 1-y| ≤ d →
             ∀ v : Euc 2, R-e_band ≤ ‖v‖ → ‖v‖ ≤ R+e_band →
+              Ψ.toEquiv p ∈ cdx25B_strictBase S1 k ∧
               Frel (euc2ProdToEuc4 (Ψ.toEquiv p,v)) ∉
                 (Z ∪ ⋃ l : Qv.Q.S.κ, (S1.T l).stage.toThickened.thickening) ∪
                   SwarmV5.swarmRound2ModelExactNeckAndSlab Qv k ∧
@@ -289,7 +290,7 @@ theorem cdx25B_relative_lifted_base_annulus_of_strict_patch
         rw [Equiv.apply_symm_apply]; rfl
       rw [← he]
       exact congrArg Fstr hTv
-    constructor
+    refine ⟨(hStrict _ ha).1,?_,?_⟩
     · rintro (hbad | hbad)
       · rw [hEq] at hbad
         exact hExt u' hu'A v hvlo (hvhi.trans (by linarith)) hbad

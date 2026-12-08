@@ -1,3 +1,489 @@
+# CODEX_SUB24_CLOSE — native guarded Step-D sweep and sequential Step-C corridor surgery (PARTIAL; universal frozen leaf OPEN)
+
+**Latest verified snapshot:** 2026-12-08T06:23:43+08:00.
+
+**Strict gate status: OPEN.** Neither `cdx24_sub24Piece1_stepCOracle_uncond : Sub24Piece1_StepCOracle` nor `cdx24_sub24_v3_uncond : V0Sub2_4_Round1CapSeparation_V3` is proved. The ClosedLoc / joint selected leaf is also open. Current independent V15 baseline remains 22/24 cells, not 23/24. The Sub2.5 auto-chain is not triggered. Inv2, all frozen files, the V15 root, GPTLead*, R2B_09D3, and other lanes have not been edited. The retired full restoration interface was not used.
+
+## 1. New compiled construction, modules 95–102
+
+**Previously unused native engine found:** `v6attack_single_step_finWhitney_4d` (V6Attack_03D2D2) already accepts a closed guard `K_bB` and a closed hit set `K_MB`, and transports a continuous vertical-corridor criterion to smooth finite Whitney intersections. The original S24C_04B2 sweep passed both sets as empty. This lane now passes the *actual union of original B-cap cores* as the hit set (not a guessed finite set) and admits the exact closed torus guard.
+
+- **95–98:** `cdx24_stepD_finWhitney_corridor_sweep` replays the full native countable Step-D sweep with a new persistent route field. The actual B-core union is closed by local finiteness; its intersections with each local compact control shell are covered by the same finite base-cap list used by the original transversality proof. Stage-0 Whitney surfaces are disjoint from that B-core union. Newly inserted discs carry guard-clear admissible guiding slopes at every real interior B hit; all original finite/self/cross-intersection, framing, no-triple and size conditions are preserved. The state stabilizes without replacing already constructed discs. **This is an executable family construction**, not an assumed Step-D selector. The only additional input is a continuous vertical-route condition on the already-cleared Step-C family.
+- **99:** `cdx24_exists_E1_guarded_of_stepC_vertical` combines 98 with 93–94, preserving guard contacts and B-hit parameters through the native E.1 annulus pull-in. `cdx24_exact_sep_of_stepC_vertical` then uses 77 and 62 to deliver the exact `Extra05Round1SeparatedCapsV2` (including literal all-parameter `hCoreDisjPar`), not NoPar. This is a local theorem conditioned on actual Step-C routes, not a new Frontier version.
+- **100:** `cdx24_select_stepC_reuse_raw_clear` selects an actual family by *reusing the original body-clear raw fill on every disc that already avoids the concrete strict-5/16-neck/retained-base/local-ball residual* (35); on the remaining discs it retains the supplied cleared family. Hence no guard-route proof is needed on the already-clear discs. `cdx24_select_stepC_vertical_of_residual_routes` establishes the precise remaining per-disc condition only on the bad raw discs. `cdx24_raw_vertical_mem_lens` treats even closed-lens boundary points.
+- **101:** `cdx24_exact_sep_of_empty_raw_pairs` proves the genuine exact local output without a route premise when the raw pair index is empty. `cdx24_exact_sep_of_allLocal_raw` constructs the actual Step-B family from any legal Stage-0 input on the all-local-fill branch; its actual par-cap index forces the raw pair index empty, **including positive genus with local punctures**. `cdx24_exact_sep_of_basePar_core_disjoint` allows actual parallel tori too if the Stage-0 base and parallel cores are disjoint. Neither is a universal proof or an assertion that the positive-genus inputs of the other branch are realizable.
+- **102:** `cdx24_patch_preserve_existing_corridors` generalizes the native `v0_parabLens_sq_cut_and_cap_vert_corridor` to **successive** finite square surgeries. The old map may meet the guard away from existing B-hit routes. Maintain those old routes; ensure no B hits strictly above a new square in its column; inside a new cap require the vertical clearance; for newly B-hitting caps require only the exterior continuation *below* that square to be guard-clear. The proof uses disjoint x-strips to separate successive patch geometry and gives continuous boundary-fixed output with the exact image containment. If a replacement cap has no B hits, the new continuation condition is vacuous. This is weaker than the original engine's requirement that every outside-square point be guard-clear.
+
+## 2. Exact remaining geometric work (no new gate credit)
+
+For the actual problematic raw discs, construct `SC : S24CStepCClearedFills ... ∅` with the following property (module 99), at *all* closed-lens parameters, since the raw map is only continuous:
+
+```lean
+∀ i p, p ∈ parabLens2D →
+  SC.f_core i p ∈ (⋃ k : Qv.Q.S.κ, Set.range (sub24_baseCap0 oc (k,true)).disc.core) →
+  ∀ τ ∈ Icc (0 : ℝ) 1,
+    SC.f_core i (parabGuidingArcDiffeo (p 0) (p 1) 0
+      (WithLp.toLp 2 ![(0 : ℝ),τ])) ∉ cdx24ExactClosedParGuardUnion Qv
+```
+
+This is automatic for the raw fills by their body-and-neck-slab avoidance, **before** clearing Stage 1. It is not automatic after the existing unguarded sweep. Module 100 eliminates the raw discs already clear of the actual residual. Module 102 gives a real way to propagate the condition under finite local replacements, even when prior replacements have already entered the guard. The native one-pass corridor engines (V0_03A, R2B_06B3, BdyV2_06B2) are relevant: after resmoothing and selecting distinct x-coordinates, fill core-hit meridian squares with B-hit-free annular traces, guard-clear outer caps and one clear downward corridor. However these upstream whole-stage drivers demand open Stage-1 thickening versus guard disjointness, which is unavailable globally here (Obstruction 19); do **not** claim their premises automatically hold. The actual Round-1 square/cap geometry for strict-neck and retained-base/local-ball contacts, keeping the above corridor condition, remains to be supplied. The native geometric repair and route selection are not interchangeable with merely assuming compact contact sets.
+
+The joint `CdxUltra25BClosedLocRestoreChoice CdxUltra25BNoPuncturesOrCoreEntryPred` still needs a **single** legal sep with Ready/core-entry data. The exact-separation result under local assumptions is not that joint choice. No independently gated count increment, no arbitrary-sep handoff to Sub2.5.
+
+## 3. Build and source evidence
+
+Successful final dependency-closure build, using precisely the prescribed single-target limiter:
+
+```zsh
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_102_SequentialCorridorPatch4D
+```
+
+- **exit 0**, `Build completed successfully (4347 jobs).`
+- 102/102 Cdx24 modules have compiled artifacts; 271 total lane audit commands; 13 new audits below, every one exactly `[propext, Classical.choice, Quot.sound]`. No proof-admission warnings in the final successful build; no prohibited source tokens. Ordinary lints in 95/98 do not indicate admissions.
+- All authored Lean files strictly under Cdx24_*; max 698 lines across the entire lane. No git commit/push/reset/clean or global lake build/clean/update. Only prescribed single-target builds.
+
+| Compiled file (under Poincare4DModern/Core/) | Lines | SHA-256 |
+|---|---:|---|
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_95_GuardedStepDState4D.lean` | 182 | `51aa57de914b636c21a0f37975bcef261ff61be253a8909a9bd0bd03928b0dcf` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_96_GuardedStepDPreparation4D.lean` | 469 | `9c080a7a467195de1b29933870d179e98cdf71536cf4133b429c82cfc4d3d9ed` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_97_GuardedStepDInsert4D.lean` | 303 | `d807bd8cff3997f97eca438f223cebb707492cb0d61fae859aedd712332975ad` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_98_GuardedStepDCorridorSweep4D.lean` | 206 | `2608eceb7bca23bb4f6ce451f7d77ebffbe2e45c6655ae378ca4251d66971713` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_99_StepCGuardedCorridor4D.lean` | 77 | `01fd51f80d1f80ae2efe9eebb6cc672bd91363bf974d29bbadd7895918546b4b` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_100_RawCorridorSelection4D.lean` | 121 | `58915f75e8aeacb25c610467c4c34eca95193d8ab102863de98ba86d7ff1a46c` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_101_EmptyRawPairBranch4D.lean` | 76 | `536fb5516e5ff655b2206e44af0c84d74acbb3a3091be384987bcf1d906c8392` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_102_SequentialCorridorPatch4D.lean` | 224 | `83414f6be265a0094bde9c86d9a3eb142a5782638c6b83421af3bf607344ebea` |
+
+### Verbatim new axiom output (from successful final target 102)
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_95_GuardedStepDState4D.lean:179:0: 'Poincare4DModern.Core.cdx24_sd_s24c_tr_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_95_GuardedStepDState4D.lean:180:0: 'Poincare4DModern.Core.cdx24_sd_s24c_parabSheetF_arc_mem_th' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_95_GuardedStepDState4D.lean:181:0: 'Poincare4DModern.Core.cdx24_sd_s24c_parabSheetG_arc_mem_th' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_98_GuardedStepDCorridorSweep4D.lean:205:0: 'Poincare4DModern.Core.cdx24_stepD_finWhitney_corridor_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_99_StepCGuardedCorridor4D.lean:75:0: 'Poincare4DModern.Core.cdx24_exists_E1_guarded_of_stepC_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_99_StepCGuardedCorridor4D.lean:76:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_stepC_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_100_RawCorridorSelection4D.lean:118:0: 'Poincare4DModern.Core.cdx24_raw_vertical_mem_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_100_RawCorridorSelection4D.lean:119:0: 'Poincare4DModern.Core.cdx24_select_stepC_reuse_raw_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_100_RawCorridorSelection4D.lean:120:0: 'Poincare4DModern.Core.cdx24_select_stepC_vertical_of_residual_routes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_101_EmptyRawPairBranch4D.lean:73:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_empty_raw_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_101_EmptyRawPairBranch4D.lean:74:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_allLocal_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_101_EmptyRawPairBranch4D.lean:75:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_basePar_core_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_102_SequentialCorridorPatch4D.lean:223:0: 'Poincare4DModern.Core.cdx24_patch_preserve_existing_corridors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4347 jobs).
+```
+
+**Handoff (GPT29-SAMEBODY / GPT30-235 / GPT31-STEREO observed read-only):** native Step D, E.1, E.2, F now execute from a continuous Step-C corridor property; actual B-hit route responsibility remains this lane, while the other authors' body-preserving narrow-shell and local radial patch work can supply compatible geometric inputs. All compiled results here are local or special-branch results. Do not claim closure of the universal leaf or increment the official cell count.
+
+---
+
+# Historical snapshot (retained for provenance)
+
+# CODEX_SUB24_CLOSE — actual guarded E.2 transition and E.1 family invariance (PARTIAL; frozen leaf OPEN)
+
+**Latest verified snapshot:** 2026-12-08T05:59:45+08:00.
+
+**Gate status:** OPEN. Neither literal `Sub24Piece1_StepCOracle` nor `V0Sub2_4_Round1CapSeparation_V3`, nor the selected ClosedLoc leaf, nor `CdxUltra25BClosedLocRestoreChoice CdxUltra25BNoPuncturesOrCoreEntryPred` is discharged. The actual V15 lead state records 22/24 gated cells, with only Sub2.4 and Sub2.5 remaining. No new gate credit and no Sub2.5 auto-chain. No use of the retired restoration premise and no new Frontier version.
+
+## Executed geometric construction
+
+- **81–83:** Native single-hit state transition replay using the previously compiled arc-local Fig.15.9 disc move. Modules 81 and 82 are bounded proof-script fragments; 83 elaborates the actual theorem `cdx24_e2p_push_step_at_reference_guard`. The native radius estimates, protected strip, pair/transversality classification, opposite-sign pairs, filling loops, all Sub24E2PState fields, unchanged-other-cap and old-support preservation are retained. ONLY the extra B-hit guard is new: use any admissible reference guiding arc that misses the exact closed guard. A hits use the empty extra guard. The last output contains the actual compact new B-push support disjoint from the literal full torus family. This is the missing local transition implementation identified in the prior snapshot, now fully compiled.
+- **84:** `cdx24_guardedBhitStep_of_reference_clear`, `cdx24_guardedBhitStep_of_vertical_clear`, `cdx24_guardedBhitStep_of_shadow_clear` produce the actual transition interface of module 77. These are local results, not new conditional root theorems.
+- **85–86:** `cdx24_guidingSlope_geometry` proves the ENTIRE strict endpoint interval |p0+c|<1 is lens-admissible, using convexity of the square (not just small slopes). `cdx24_exists_guarded_guiding_slope_of_reference` perturbs ANY clear reference slope off finitely many bad parameters by compactness. `cdx24_fig159_arc_of_reference_guard` gives the full original local arc certificate.
+- **87–89:** `cdx24_actualWhitney_lowerBand_guardClear` gives an unconditional positive lower band on EVERY actual E.1 Whitney disc where ALL admissible slopes miss the exact closed guard. It does NOT assert every B hit lies in this band. `cdx24BlockedGuidingSlopes` is compact by `cdx24_blockedGuidingSlopes_compact`. `cdx24_exists_strictSlope_of_corner_clear` also allows either limiting corner route as a reference; a strict neighboring route follows. `cdx24_actualBhit_reference_iff_proper_shadow` proves the exact admissible-reference condition on actual E.1 data iff the compact slope shadow fails to cover the entire closed slope interval. `cdx24_guardedBhitStep_of_proper_slope_shadow` executes the full native transition under that precise geometric condition.
+- **90:** `cdx24_baseCap0_framing_guardContact_wall` and `cdx24_cleanParCap_framing_guardContact_wall` prove that all contacts of either original or cleaned parallel cap framings with the EXACT CLOSED guard are in the native Stage4 boundary obstacle. Consequently `cdx24_e1_native_support_disj_guard` proves every support meeting the actual native E.1 support bounds (hCd_range and hCd_Ud in Sub24_05A) is guard-disjoint. `cdx24_e1_native_postcompose_guardContact_iff` proves such a pasted E.1 diffeomorphism preserves guard membership. The native proof also fixes every B-core point; guard contact status and B-hit identities therefore survive that specific annulus pull-in. This is a constructive localization of what E.1 can and cannot change, not a claim that Step-D choices have the necessary clear routes.
+
+- **91–93:** Full native E.1 replay (original finite radius estimates, disjoint support paste, and all original family fields). `cdx24_pullIn_outerAnnulus_hits_guard_invariant` **unconditionally** selects an actual E.1 witness from any legal Step-D witness, preserving at EVERY Whitney parameter both exact closed guard membership and each B-cap hit equality (same p and v). This exports the actual existential family, rather than only the support calculation of 90. No extra guard hypothesis.
+- **94:** `cdx24_exists_E1_guarded_transition_of_stepD_reference` takes a legal Step-D family and a guard-clear admissible slope at each original B-hit parameter; supplies an actual E.1 family and its full `Cdx24GuardedBhitStep`. The native `sub24_innerHits_to_s24c` conversion preserves W exactly. This uses both newly compiled engines and demonstrates that E.1 adds no new guard or B-hit burden to the Step-D choice.
+
+## Exact open geometric input
+
+Select an actual Step-D Whitney family so that for every interior B hit p, the compact slope shadow of its contact set fails to exhaust {c : |p0+c| ≤ 1}. Equivalently, obtain one admissible reference arc with actual guard clearance. The native Step E.2 transition and module 77 stabilization now execute from this condition, and module 62 gives the exact Step F fields. The abstract circle obstruction 76 still precludes obtaining this solely from compact interior contacts and hit/boundary clearance; it is not a realizable actual counterexample. Seek a selected Step-D repair, or a genuine body-preserving narrow-shell Step-C proof. The joint Ready/core-entry requirement of CdxUltra25B_39 remains separately unresolved and no arbitrary-sep handoff is claimed.
+
+## Build evidence
+
+All four prescribed single-target builds returned **exit 0**. The final target 94 covers all new proof-bearing declarations:
+
+```zsh
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_89_ActualSlopeTransition4D
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_93_E1GuardInvariantFamily4D
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_94_StepDGuardedTransition4D
+```
+
+All 18 new theorem axiom audits from these targets have exactly the three standard dependencies. 94/94 Cdx24 modules have compiled artifacts; 258 total lane audit commands. No proof-admission warnings in the successful outputs. All Cdx24 sources remain <700 lines (max 698); prohibited source token matches: 0. Ordinary lint warnings (e.g. deprecated syntax) do not indicate admissions. Only Cdx24-prefixed Lean files and this report authored; no forbidden git/lake operation, frozen or other-lane edit.
+
+| Compiled file (Poincare4DModern/Core/) | Lines | SHA-256 |
+|---|---:|---|
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_81_GuardedLocalStepPreparation4D.lean` | 470 | `fca2d357ab30497bf733af93d891444c5caa55c17175842d27f9ae5ee28e7589` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_82_GuardedLocalStepPairing4D.lean` | 584 | `385e0487df183ac0e31bd60e08d901d161b69226c75312322b8ae77880b42ff7` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_83_GuardedVerticalTransition4D.lean` | 391 | `30a34d16812d514bb3966c9a603b525ab1ab2298f2f30e64c04ac2042bd0579e` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_84_ActualShadowTransition4D.lean` | 80 | `f5d8a73b6ebf5b53c5b1366cd865d94a05391981a4a8611b664018a2f9922d1d` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_85_FullSlopeGeometry4D.lean` | 169 | `9dd918f43324d8cb1a73657c5e79597961c6923579ec4c26cfe456b2adcb8e07` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_86_ReferenceArcCertificate4D.lean` | 69 | `6e1db69650671e02a184a96296422b858ad2c9e363e5e7a88d4684fb796b7442` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_87_LowerBandGuard4D.lean` | 70 | `694811b2f56067bc9206f24819e5fed3a41e7ad7288e64ef3c55a7c6904555dc` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_88_CompactSlopeShadow4D.lean` | 82 | `20814f6f7552f8c7aea8d700ed2904c69b500c0edaee69811f2796a715bd21b5` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_89_ActualSlopeTransition4D.lean` | 69 | `369c68d08f1d1541f1396c9ddb41f1fcb6c808157fb1e0ca10159004f96a9f8a` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D.lean` | 121 | `b9b96f8054a807b4a20f33fdecf17a526a55f1fea8ed8afa221ffedc0665c27c` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_91_E1GuardPreservingRadii4D.lean` | 412 | `ce51c2889a411a555023f16c110292bb3c68496b00a06607f8959ba15a49c067` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_92_E1GuardPreservingPaste4D.lean` | 500 | `8bd6f984325890cf37978f47d17353e136a85d69d372244c5a79414e1c1dba71` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_93_E1GuardInvariantFamily4D.lean` | 361 | `ab185fb1bd7531689159eb37145f0facdf292e98dda504cd4c57836960c15aad` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_94_StepDGuardedTransition4D.lean` | 53 | `ced51bcf5b143685bc1366ad4422591416afe7ad4bd3ab9bb169f565d242f4b4` |
+
+### Verbatim new axiom output
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_85_FullSlopeGeometry4D.lean:167:0: 'Poincare4DModern.Core.cdx24_guidingSlope_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_85_FullSlopeGeometry4D.lean:168:0: 'Poincare4DModern.Core.cdx24_exists_guarded_guiding_slope_of_reference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_86_ReferenceArcCertificate4D.lean:68:0: 'Poincare4DModern.Core.cdx24_fig159_arc_of_reference_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_87_LowerBandGuard4D.lean:69:0: 'Poincare4DModern.Core.cdx24_actualWhitney_lowerBand_guardClear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_88_CompactSlopeShadow4D.lean:80:0: 'Poincare4DModern.Core.cdx24_blockedGuidingSlopes_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_88_CompactSlopeShadow4D.lean:81:0: 'Poincare4DModern.Core.cdx24_exists_strictSlope_of_corner_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_83_GuardedVerticalTransition4D.lean:389:0: 'Poincare4DModern.Core.cdx24_e2p_push_step_at_reference_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_84_ActualShadowTransition4D.lean:77:0: 'Poincare4DModern.Core.cdx24_guardedBhitStep_of_reference_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_84_ActualShadowTransition4D.lean:78:0: 'Poincare4DModern.Core.cdx24_guardedBhitStep_of_vertical_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_84_ActualShadowTransition4D.lean:79:0: 'Poincare4DModern.Core.cdx24_guardedBhitStep_of_shadow_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_89_ActualSlopeTransition4D.lean:67:0: 'Poincare4DModern.Core.cdx24_actualBhit_reference_iff_proper_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_89_ActualSlopeTransition4D.lean:68:0: 'Poincare4DModern.Core.cdx24_guardedBhitStep_of_proper_slope_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4334 jobs).
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D.lean:117:0: 'Poincare4DModern.Core.cdx24_baseCap0_framing_guardContact_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D.lean:118:0: 'Poincare4DModern.Core.cdx24_cleanParCap_framing_guardContact_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D.lean:119:0: 'Poincare4DModern.Core.cdx24_e1_native_support_disj_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_90_E1GuardInvariant4D.lean:120:0: 'Poincare4DModern.Core.cdx24_e1_native_postcompose_guardContact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4330 jobs).
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_93_E1GuardInvariantFamily4D.lean:360:0: 'Poincare4DModern.Core.cdx24_pullIn_outerAnnulus_hits_guard_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4333 jobs).
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_94_StepDGuardedTransition4D.lean:52:0: 'Poincare4DModern.Core.cdx24_exists_E1_guarded_transition_of_stepD_reference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4339 jobs).
+```
+
+**Handoff (GPT29-SAMEBODY / GPT30-235 observed read-only):** actual Step-D selected route existence is the remaining geometric input for this lane. All code here compiles; no claim of joint choice or positive-genus same-body witness. Keep the V15 root and Inv2 unchanged.
+
+---
+
+# Historical snapshot (retained for provenance)
+
+# CODEX_SUB24_CLOSE — guard-local Fig.15.9 and exact E.2 transitions (PARTIAL; frozen leaf OPEN)
+
+**Latest snapshot:** 2026-12-08T05:31:05+08:00. Supersedes the earlier snapshots.
+
+**Strict status:** Neither literal `Sub24Piece1_StepCOracle` nor `V0Sub2_4_Round1CapSeparation_V3` is discharged. `Cdx24RestoreSeparatedCaps` remains neither proved nor refuted. The latest SWARM_STATE baseline now records V15, independently recompiled, with **22/24** gated cells and both Sub2.4/Sub2.5 open. No increment is attributable to these results. Sub2.5 auto-chain is not triggered; no V16/frozen/root file was authored.
+
+## Genuine new proof engine, modules 69–74
+
+The full Whitney core need not miss the exact compact guard to carry out one paired Fig.15.9 move. The upstream filled-model setup actually uses the ambient clearance only along the selected guiding arc. The new `Cdx24Fig159Arc` asks for such an arc with the original strict lower-sheet endpoint, lens containment, local injectivity relative to the entire Whitney core, interior bottom-sheet clearance and ambient clearance. This replaces the global avoidance premise in the local construction, not the frozen statement.
+
+- **69**, `cdx24_exists_guarded_guiding_slope`: if the vertical reference arc misses a closed contact set in parameter space, compactness yields an open interval of nearby clear slopes. The finite bad-slope argument chooses one avoiding an arbitrary finite bad set away from the hit. The result does not assume all lens points clear.
+- **70**, `cdx24_exists_fig159_filled_setup_of_arc`: the exact original `S24CFig159FilledModelSetup` from the local arc certificate; adapts the existing proof of S24C_05A1. The chart/straightening, derivative, support and convex-fill constructions are unchanged.
+- **71**, `cdx24_fig159_arc_of_vertical_guard`: for an extra closed ambient guard, a guard-clear vertical arc plus the native finite bad-point conditions gives the new arc certificate. All actual Whitney self-double points are added to the finite forbidden set. The extra guard can have infinitely many contacts off the arc.
+- **72–74**: `cdx24_fig159_homotopy_fills_of_setup`, `cdx24_exists_fig159_lower_diffeo_with_fill_of_arc`, `cdx24_fig159_push_disc_with_fill_of_arc`: full ambient homotopy, both filling halves, smooth supported diffeomorphism, opposite nonzero sign pair, original support/framing/uniqueness fields, and exact framed disc wrapper. The new local engine is fully compiled, not a conjectural move. It still requires an arc certificate.
+
+## Exact Step E.2 and root-facing bridges, modules 75–80
+
+- **75**, `cdx24_verticalShadow_compact` and `cdx24_vertical_guiding_clear_iff`: the compact vertical shadow of a compact contact set is an exact test for whether the vertical route from a hit to the lower arc is clear.
+- **76**, `cdx24_abstract_lens_margin_blocks_all_guiding_arcs`: explicit compact interior contact circle of radius 1/4 about the origin. The isolated hit at the origin is outside it, and it lies strictly inside the lens, yet every guiding slope crosses the circle. This rules out inferring arc existence from compact interior contact and hit/boundary clearance alone. **This is an abstract parameter-space obstruction, NOT a realizability proof for an actual E.1 contact set, and NOT a counterexample to Cdx24RestoreSeparatedCaps.**
+- **77**, `cdx24_stepE2_of_guardedBhitStep`: full native countable stabilization for a supplied `Cdx24GuardedBhitStep`. Only the **actual compact push support** for each B hit must avoid `cdx24FullParUnion`; neither the complete Whitney tube nor its separate filling support is required to avoid it. The actual A-hit transition is unrestricted by the guard. All unchanged cap points inherit original clearance, and the final support invariant handles moved B-core points. The full original `Sub24StepE2Param` is returned.
+- **78**, `cdx24_sub24_closedLoc_of_selectedGuardedBhitSteps` and `cdx24_hP1A_v3_of_selectedGuardedBhitSteps_sub25`: exact original separated caps from actual selected ClosedLoc input and the guarded-step premise; no global restoration premise.
+- **79**, `cdx24_sub24_v3_of_actualGuardedBhitSteps : Cdx24ActualGuardedBhitSteps → V0Sub2_4_Round1CapSeparation_V3`: literal original universally quantified V3 leaf, including full `hCoreDisjPar` and every original field, with the stated conditional actual transition premise. Neither native quantifier nor Inv2 changed.
+- **80**, `cdx24_guardedBhitStep_of_tubes`: the old selective whole-tube premise implies the new transition by ordinary native E.2, verifying its connection to the earlier sufficient route. `cdx24_actualHit_verticalGuard_of_shadow_clear` gives the actual E.1 compact-shadow and vertical-clearance criterion.
+
+## Exact remaining gap and recommended next discriminating test
+
+For actual E.1 data, choose the guarded hit transition (in particular establish a lower-arc route for each B hit, potentially after rechoosing the E.1 family). The arc-local move in 74 is now available for that geometric route, and the exact countable stabilization and Step F are available in 77–79. The old step proof in Sub24_05D1A must be replayed using 74 with a guard-clear chosen arc in its local support construction, preserving the native state conclusions; this replay itself is not yet done for crossing tubes. The difficult existence claim remains that a suitable guarded route and compatible E.1 choice always exist. The actual contact margins proved in 66–67 do not force this: 76 gives a formal abstract obstruction. Do not report the abstract circle as an actual counterexample or claim a new closed cell. No new conditional Frontier version is proposed.
+
+## Reproducible verification
+
+Final single-target replay:
+
+```zsh
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_80_GuardedTransitionAudit4D
+```
+
+- Exit **0**; **80/80** Cdx24 modules have compiled artifacts; maximum source length **698**.
+- **15 new theorem axiom audits**, **240** Cdx24 audit commands total; every new output exactly `[propext, Classical.choice, Quot.sound]`, ignoring line wrapping. No placeholder warnings, no prohibited token matches anywhere in Cdx24 source. The final replay reports 30 ordinary new-lane lint warnings (unused variables/simp arguments, deprecated spellings, unnecessary combinators), not proof-admission warnings.
+- Only modules 69–80 and this authorized report written; all frozen, source-sync and other-lane files unchanged by this lane. Every compilation used the prescribed single-target slot wrapper; no prohibited Git/Lake operations.
+
+| Source under Poincare4DModern/Core/ | Lines | SHA-256 |
+|---|---:|---|
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_69_GuardedGuidingSlope4D.lean` | 166 | `464885a2626649b0e6861563a439d791762f3b6721a7a9f1e90b18ff697994c0` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_70_GuardedFig159Setup4D.lean` | 695 | `631d88be64fe5cb58685715094d2fcc5af08815799c750d6db158d2b8ee831f9` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_71_GuardedArcCertificate4D.lean` | 68 | `ab0656b66e50860af036e60558b2fea07c5ab6feb9237f5182d50f21c5bef5e9` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_72_GuardedFig159Homotopy4D.lean` | 188 | `54abc1e3a0736e0bf73661b123c0e4a6103e77f3ee12f0784042aa26b987ef42` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_73_GuardedFig159Diffeo4D.lean` | 698 | `c8016ded8830d35c89a1d5bb22b8925ab485a86d2661c16ef5a130a9835c6ba3` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_74_GuardedFig159Disc4D.lean` | 256 | `1cae9e6d56e3b6f5bfe7645fee0a09500d47c313d18636b8840572fefa50719e` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_75_VerticalGuardAudit4D.lean` | 67 | `ecc591ade6f7bbbdf3f650992b7745b5b2ab9b3a6f196985691ee2702a5fc936` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_76_ArcMarginObstruction4D.lean` | 50 | `47fad4e3698f59de6f6e41f4dba5a0943b81762f6e7f13c8e3c66c4dd778c63d` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_77_GuardedE2Driver4D.lean` | 439 | `31d4a1780c403a9bc37507a0de37b93b089617ef4ac7f33be4593496af510836` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_78_GuardedStepRoot4D.lean` | 117 | `ae574fa8f69a79cca88508c4313a6ae220bc850eb201d877525b506abc541702` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_79_GuardedStepExactLeaf4D.lean` | 92 | `76c7d3dae4285e62161fbb3ecab62a66cbbbbe910b7d2c0777278b6c3e966d23` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_80_GuardedTransitionAudit4D.lean` | 69 | `b9c83423b60cc9fa52de7d98cf197c33168f922e61d2a0fa157e0cc28d2b6f5d` |
+
+### Verbatim new axiom output
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_69_GuardedGuidingSlope4D.lean:165:0: 'Poincare4DModern.Core.cdx24_exists_guarded_guiding_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_70_GuardedFig159Setup4D.lean:694:0: 'Poincare4DModern.Core.cdx24_exists_fig159_filled_setup_of_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_71_GuardedArcCertificate4D.lean:67:0: 'Poincare4DModern.Core.cdx24_fig159_arc_of_vertical_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_72_GuardedFig159Homotopy4D.lean:187:0: 'Poincare4DModern.Core.cdx24_fig159_homotopy_fills_of_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_73_GuardedFig159Diffeo4D.lean:697:0: 'Poincare4DModern.Core.cdx24_exists_fig159_lower_diffeo_with_fill_of_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_74_GuardedFig159Disc4D.lean:255:0: 'Poincare4DModern.Core.cdx24_fig159_push_disc_with_fill_of_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_75_VerticalGuardAudit4D.lean:65:0: 'Poincare4DModern.Core.cdx24_verticalShadow_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_75_VerticalGuardAudit4D.lean:66:0: 'Poincare4DModern.Core.cdx24_vertical_guiding_clear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_76_ArcMarginObstruction4D.lean:49:0: 'Poincare4DModern.Core.cdx24_abstract_lens_margin_blocks_all_guiding_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_77_GuardedE2Driver4D.lean:438:0: 'Poincare4DModern.Core.cdx24_stepE2_of_guardedBhitStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_78_GuardedStepRoot4D.lean:115:0: 'Poincare4DModern.Core.cdx24_sub24_closedLoc_of_selectedGuardedBhitSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_78_GuardedStepRoot4D.lean:116:0: 'Poincare4DModern.Core.cdx24_hP1A_v3_of_selectedGuardedBhitSteps_sub25' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_79_GuardedStepExactLeaf4D.lean:91:0: 'Poincare4DModern.Core.cdx24_sub24_v3_of_actualGuardedBhitSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_80_GuardedTransitionAudit4D.lean:67:0: 'Poincare4DModern.Core.cdx24_guardedBhitStep_of_tubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_80_GuardedTransitionAudit4D.lean:68:0: 'Poincare4DModern.Core.cdx24_actualHit_verticalGuard_of_shadow_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4325 jobs).
+PLACEHOLDER_WARNINGS 0
+Cdx24_NEW_LINT_WARNINGS 30
+```
+
+---
+
+# Historical snapshot (retained for provenance)
+
+# CODEX_SUB24_CLOSE — selective B-hit support continuation (PARTIAL; frozen leaf OPEN)
+
+**Latest snapshot:** 2026-12-08T05:12:04+08:00. Supersedes the earlier sections.
+
+**Strict status:** Neither the literal `Sub24Piece1_StepCOracle` nor `V0Sub2_4_Round1CapSeparation_V3` is discharged. `Cdx24RestoreSeparatedCaps` remains neither proved nor refuted. Latest independently gated V13 baseline in SWARM_STATE is **22/24**, with only F3-Sub2 remaining; this lane adds no gate-count increment. The Sub2.5 auto-chain is not triggered.
+
+## New proof progress (61–68)
+
+- **61 — actual hit-indexed support.** `cdx24_stepE2_with_hitSupport` reuses the existing countable Step-E.2 stabilization and exports a witness E2 plus its actual support containment: the framing of each M1 alpha is in original M0 alpha framing or a Whitney tube corresponding to an original interior hit on that very alpha. This is information retained from the inductive state, not an extra premise.
+- **62–63 — exact Step F with selective protection.** `cdx24_stepF_exact_of_MB_clear` accepts the actual E2 B-core clearance instead of global full-torus cover. `cdx24_oldB_framing_parContact_wall` proves every original B-framing/full-torus contact is on the already excluded cap boundary (all open framing is body/puncture clear). Hence `cdx24_exact_sep_of_Bhit_tube_clear` returns the literal original separated-cap bundle if only tubes for interior B-hit indices are guard-clear. `cdx24_exact_sep_of_no_Bhit` closes the no-B-interior-hit branch even when parallel punctures and A hits occur; it does **not** claim that branch exhausts all inputs.
+- **64 — no extra normal-width burden.** `cdx24_exists_narrow_tube_clear` selects a narrower regular Whitney tube whenever its compact core is clear of a closed guard, maintaining the original core and collar identities. `cdx24_exact_sep_of_Bhit_core_clear` implements the narrowed selective guard on only the actual Whitney discs with B hits. Other discs need not avoid the guard.
+- **65 — literal V3 endpoint.** `cdx24_sub24_v3_of_selectiveWhitneyProtection : Cdx24ActualSelectiveWhitneyProtection → V0Sub2_4_Round1CapSeparation_V3` uses the untouched universal native-clearance input and exact output. `cdx24_selectiveWhitneyProtection_of_leastGuard` verifies the earlier full least-guard proof would imply this new sufficient premise.
+- **66–67 — unconditional anchor margins.** The exact closed guard is a subset of the original body-and-neck slab obstacle. Every final E.1 Whitney boundary and every original interior base-cap hit (in particular each B hit) avoid it. On every actual Whitney lens, its guard contact set is compact, is contained strictly in the interior, misses the finite set of actual B-hit parameters, and admits a single positive thickening still in that interior and disjoint from those parameters. These are genuine geometric consequences of the existing native data; they do not establish a connecting path.
+- **68 — selected-handoff root route.** `cdx24_sub24_closedLoc_of_selectedBhitRepair : Cdx24SelectedBhitCoreRepair → V0Sub2_4_Round1CapSeparation_V3_ClosedLoc` constructs C0, B and actual empty-guard D with the compiled two-wall/noPar engine; it then requires only a repair D' of the actual E.1 family relative to the same raw collars. `cdx24_hP1A_v3_of_selectedBhitRepair_sub25 : Cdx24SelectedBhitCoreRepair → V0Sub2_5_Stage2GropeResolution_V3 → hP1A_v3` uses the native selected ClosedLoc handoff and **no** separate global restore or universal normal-face-force premise. The first premise is still open.
+
+## Precise remaining gap
+
+For an actual E.1 Whitney family with mixed guard contacts, construct the B-hit core repairs or a support-localized Fig.15.9 move following a guard-clear path from each B-hit point to the lower attaching arc. The new compact-contact/anchor margins are not enough: a compact interior guard preimage can separate a hit point from the boundary, so a path construction needs additional actual geometry. The existing Fig.15.9 theorem requires avoidance of the lower lens except a finite bad set. Neither the existence of these paths in the actual data nor the necessary guarded relative repair is established. No assertion of a counterexample to the full unrestricted restore statement is made; no vacuity is used. In particular, the universal literal V3 input still cannot be replaced by the selected ClosedLoc input when claiming an exact leaf closure.
+
+## Reproducible verification
+
+Final single-target replay:
+```zsh
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_68_SelectedBhitRepairRoot4D
+```
+
+- Exit **0**; compiled Cdx24 sources **68/68**; max source length **550**.
+- **225** lane audits, **17** new; every audit exactly `[propext, Classical.choice, Quot.sound]`, ignoring line wrapping. Zero prohibited source token matches, zero placeholder build warnings, zero lane warnings. Any upstream unrelated replay lint is not a closure of the target.
+- Only new modules 61–68 and this authorized report written; no frozen/other-lane/synced source/configuration changes or forbidden Git/Lake operations. Builds all run through the prescribed single-target slot wrapper.
+
+| Source under Poincare4DModern/Core/ | Lines | SHA-256 |
+|---|---:|---|
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_61_HitSupportStabilization4D.lean` | 388 | `58875dc73b21d5392683460023be85cf667378c9eaa625d8061b32c949d97dcd` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_62_SelectiveExactStepF4D.lean` | 284 | `cbf9fbb02894584e6e2f6383b9dc0c606b04537c9ccb53e76e5321fe2262c896` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_63_SelectiveHitProtection4D.lean` | 102 | `c4e8970729b5cab8c75f3fb521563579786c09eb13689f083ed367a656c6c146` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_64_SelectiveCoreProtection4D.lean` | 103 | `e6ca087a920200468afe19b20f0258030dfb3b42bf065ea23a4a7822adb78ae9` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_65_SelectiveExactLeaf4D.lean` | 108 | `884eb7a3ddc82598b70bc2a71125bc732bbed256b1b6b1fa546e20e9a985c8cf` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_66_SelectiveAnchorClearance4D.lean` | 82 | `86a744228608cffc10e277a0d681f33c17a17ec519e8a0321a50b469d9971788` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_67_SelectiveContactMargins4D.lean` | 92 | `be10b7c936f5b281a0d76b348f1fec03b3e621655073d171ff5fe126325dae7c` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_68_SelectedBhitRepairRoot4D.lean` | 109 | `23cb3f5c44c13bdd46a0d75c3a7fe627505d9991ba96b79d97d71496d02331a3` |
+
+### Verbatim new axiom output
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_61_HitSupportStabilization4D.lean:387:0: 'Poincare4DModern.Core.cdx24_stepE2_with_hitSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_62_SelectiveExactStepF4D.lean:283:0: 'Poincare4DModern.Core.cdx24_stepF_exact_of_MB_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_63_SelectiveHitProtection4D.lean:99:0: 'Poincare4DModern.Core.cdx24_oldB_framing_parContact_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_63_SelectiveHitProtection4D.lean:100:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_Bhit_tube_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_63_SelectiveHitProtection4D.lean:101:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_no_Bhit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_64_SelectiveCoreProtection4D.lean:101:0: 'Poincare4DModern.Core.cdx24_exists_narrow_tube_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_64_SelectiveCoreProtection4D.lean:102:0: 'Poincare4DModern.Core.cdx24_exact_sep_of_Bhit_core_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_65_SelectiveExactLeaf4D.lean:106:0: 'Poincare4DModern.Core.cdx24_sub24_v3_of_selectiveWhitneyProtection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_65_SelectiveExactLeaf4D.lean:107:0: 'Poincare4DModern.Core.cdx24_selectiveWhitneyProtection_of_leastGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_66_SelectiveAnchorClearance4D.lean:79:0: 'Poincare4DModern.Core.cdx24_exactGuard_sub_bodyAndNeckSlab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_66_SelectiveAnchorClearance4D.lean:80:0: 'Poincare4DModern.Core.cdx24_innerWhitney_bdry_clear_exactGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_66_SelectiveAnchorClearance4D.lean:81:0: 'Poincare4DModern.Core.cdx24_innerWhitney_hit_clear_exactGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_67_SelectiveContactMargins4D.lean:89:0: 'Poincare4DModern.Core.cdx24_whitneyBHitParams_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_67_SelectiveContactMargins4D.lean:90:0: 'Poincare4DModern.Core.cdx24_whitneyGuardContacts_compact_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_67_SelectiveContactMargins4D.lean:91:0: 'Poincare4DModern.Core.cdx24_whitneyGuardContacts_positive_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_68_SelectedBhitRepairRoot4D.lean:107:0: 'Poincare4DModern.Core.cdx24_sub24_closedLoc_of_selectedBhitRepair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_68_SelectedBhitRepairRoot4D.lean:108:0: 'Poincare4DModern.Core.cdx24_hP1A_v3_of_selectedBhitRepair_sub25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4313 jobs).
+```
+
+---
+
+# Historical snapshot (retained for provenance)
+
+# CODEX_SUB24_CLOSE — exact minimal-guard continuation (PARTIAL; frozen leaf OPEN)
+
+**Latest snapshot:** 2026-12-08T04:57:01+08:00. Supersedes earlier snapshots below.
+
+**Strict status:** Sub2.4 is NOT CLOSED. Neither `cdx24_sub24Piece1_stepCOracle_uncond : Sub24Piece1_StepCOracle` nor `cdx24_sub24_v3_uncond : V0Sub2_4_Round1CapSeparation_V3` is established. Nor is `Cdx24RestoreSeparatedCaps` proved or refuted. The latest Msg 27 externally gated baseline is 22/24, with Sub2.4 and Sub2.5 remaining; this lane does not increment that count. Sub2.5 auto-chain not triggered.
+
+## New compiled progress (52–60)
+
+1. **Exact model geometry (52–55).** `cdx24_fullParTor_eq_radial_image` proves the full parallel copy image is exactly the normal-strip radial image times two complete unit circles, independent of sign/angle pinching. `cdx24_modelExactClosedParGuard_eq_closure` identifies the minimal closed model guard explicitly as a compact parameter image with zero-offset/zero-width boundary values. `cdx24_modelFullParUnion_eq_exactClosed_pos` proves the positive radial part of that compactification is exactly the actual permitted full-torus union; zero-width positive offsets are already achieved by positive-width copies. `cdx24_positive_radial_band_sub_actual` proves the *entire* band `cliffRhoSq z ≤ cliffR0^2`, `0 < ‖fst z‖ - ‖snd z‖ ≤ sin(1/200)/32` is contained in the actual full-torus family. `cdx24_connected_body_clear_radial_dichotomy` is a genuine barrier theorem: a connected body-contained set avoiding actual full tori cannot span both radial sides. No claim of obstruction to unrestricted restoration.
+2. **Exact least closed postguard (56).** `cdx24_fullTorProtected_iff_exactClosedGuard` characterizes literal full-torus protection of a closed Step-C obstacle. Define `cdx24LeastPostGuard S1 := closure (cdx24ExactClosedParGuardUnion Qv \ s24cStage1Obs Qv hLift S1 ∅)`. `cdx24_leastPostGuard_spec` proves it is closed, covered by the exact compactified family, protects every allowed full torus unconditionally, and is a subset of every closed protecting guard. `cdx24_leastPostGuard_obstacle_eq` identifies the whole obstacle as the old empty-guard obstacle union the exact compactified family. No further narrowing of a **closed** guard can improve this obstacle.
+3. **Static postguard feasibility audit (57–59).** Imports current compiled Cdx24P2_13 (read-only). That lane's `Cdx24P2PostGuard` plus separate `Cdx24FullTorProtected` is equivalent, under native KindClear/NeckSplit516, to three exact disjointness tests on `cdx24LeastStaticPostGuard` (least guard enlarged by actual exterior, then closed). `cdx24_no_staticPostGuard_of_connected_crossing` proves a connected subset of the exact closed family, disjoint from the base obstacle and actual exterior, cannot cross from covered Stage-1 points to uncovered points under that static full-protecting guard API. `cdx24_no_staticFullGuard_allLocal` proves the static full-protecting guard does not exist on any all-local handoff with a corner label and native V3 clearance containing the punctured shell. This is conditional on that actual handoff, not a claim that every input admits such a handoff; the all-local leaf itself is already solved by the existing hit-free route. The result rules out uniform static disjointness as a solution to Step C; it is **not** a counterexample to `Cdx24RestoreSeparatedCaps`, whose output can rebuild caps.
+4. **Literal exact leaf reduction (60).** `Cdx24ActualLeastGuardStepC` uses the original V3 input quantifiers and native clearance, and asks for actual C0/B/fills at the unique least closed guard. `cdx24_actualLeastGuardStepC_iff_protected` establishes an exact equivalence to the earlier existential protected-fill interface. `cdx24_sub24_v3_of_actualLeastGuardStepC : Cdx24ActualLeastGuardStepC → V0Sub2_4_Round1CapSeparation_V3` is compiled and returns the untouched literal frozen leaf, but its premise remains open. This seam avoids both separate closed-local-force and NoPar-restoration premises without silently dropping original validMB1 fields.
+
+## Remaining decisive mathematical gap
+
+Construct actual controlled relative fillings at the least guard (or a genuinely different output-side repair). The minimality theorem means choosing another closed all-parameter guard cannot simplify the full protected obstacle. The static disjoint guard interface is provably invalid uniformly on the specified all-local branch, so it must be bypassed on hit-free inputs and not assumed on arbitrary S1. On nontrivial-hit inputs the local/retained/neck clearing needs support adapted to the actual closed obstacle, or a proof that moved B-cap cores never enter the exact positive guard. The all-local obstruction does not settle feasibility on all nontrivial-hit inputs. The result does not establish universal existence of the required relative fillings, and does not prove a genuine obstruction to the full arbitrary-output restore proposition. Keep Inv2 frozen.
+
+## Build and audit
+
+Final single-target replay:
+```zsh
+zsh ../tmp/lean_slot_exec.sh env PATH="/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin:$PATH" lake build Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_60_LeastGuardExactLeaf4D
+```
+
+- Exit **0**; compiled Cdx24 sources **60/60**; max source lines **550**.
+- **208** lane audit outputs in the final replay, **37** new; all exactly `[propext, Classical.choice, Quot.sound]`. Zero prohibited source tokens, zero placeholder warnings, zero lane warnings in this replay. All authored files under authorized Cdx24 prefix and this report only; no frozen/other-lane/source/configuration edits or forbidden Git/Lake actions.
+
+| New source (Poincare4DModern/Core/) | Lines | SHA-256 |
+|---|---:|---|
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean` | 128 | `8c131cf7df521e519719c644c9c4cb65b5a83794b9da0e4505db4cd4809f60ed` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean` | 132 | `504e39f7f0f27d9656f4f92a8a6e2f35ae60949f25dc73c5632b6e98bc034064` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_54_ExactPositiveGuard4D.lean` | 104 | `bcabf02a81cd14836f5dd8f76ce13fadf0bb5bfe1158c01cf413f130e5393cac` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_55_RadialBarrier4D.lean` | 109 | `205cbdadc9f4df66694ee7a049ff72941f9fd6fd4b8dced2152e90c4e8bc7abb` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean` | 152 | `4bb4938077a03ce5482f403c54bf817923c454d0496b5141e8a1903b1993d975` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_57_PostGuardExistenceAudit4D.lean` | 120 | `a3ae90042efeccdfb62adbb08398bca64b3eab177a7b883869296219753157d5` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_58_StaticGuardConnectedObstruction4D.lean` | 103 | `bc35a64e4915db962649e9016448ed1a89ba415d6317719c0f8ae243a33b5d0b` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_59_StaticGuardAllLocalObstruction4D.lean` | 152 | `38d2209d734fbf0d488d06aa17632cac13dd0b36a5bb975d77dcfc9c04c242eb` |
+| `BKKPR15_16Stage4_SwarmP1AF3_Cdx24_60_LeastGuardExactLeaf4D.lean` | 102 | `0b544790149cc1ff4c96f7ebcca69433cfa0fb176c62d59e5f090d72c556ac74` |
+
+### Verbatim new axiom output
+
+```text
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean:123:0: 'Poincare4DModern.Core.cdx24_pinch_rotAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean:124:0: 'Poincare4DModern.Core.cdx24_narrowPinch_surj_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean:125:0: 'Poincare4DModern.Core.cdx24_angularTransport_surj_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean:126:0: 'Poincare4DModern.Core.cdx24_fullParTor_radial_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_52_ExactRadialSlices4D.lean:127:0: 'Poincare4DModern.Core.cdx24_fullParTor_eq_radial_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:125:0: 'Poincare4DModern.Core.cdx24_radialDataDomain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:126:0: 'Poincare4DModern.Core.cdx24_radialDataMap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:127:0: 'Poincare4DModern.Core.cdx24_modelExactClosedParGuard_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:128:0: 'Poincare4DModern.Core.cdx24_modelFullParUnion_subset_exactClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:129:0: 'Poincare4DModern.Core.cdx24_radialDataMap_mem_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:130:0: 'Poincare4DModern.Core.cdx24_modelExactClosedParGuard_eq_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_53_MinimalClosedParGuard4D.lean:131:0: 'Poincare4DModern.Core.cdx24_modelExactClosedParGuard_sub_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_54_ExactPositiveGuard4D.lean:101:0: 'Poincare4DModern.Core.cdx24_radialDataMap_zeroWidth_mem_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_54_ExactPositiveGuard4D.lean:102:0: 'Poincare4DModern.Core.cdx24_modelFullParUnion_eq_exactClosed_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_54_ExactPositiveGuard4D.lean:103:0: 'Poincare4DModern.Core.cdx24_fullParUnion_contains_horizontal_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_55_RadialBarrier4D.lean:106:0: 'Poincare4DModern.Core.cdx24_radialBarrierWidth_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_55_RadialBarrier4D.lean:107:0: 'Poincare4DModern.Core.cdx24_positive_radial_band_sub_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_55_RadialBarrier4D.lean:108:0: 'Poincare4DModern.Core.cdx24_connected_body_clear_radial_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:144:0: 'Poincare4DModern.Core.cdx24_exactClosedParGuardUnion_sub_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:145:0: 'Poincare4DModern.Core.cdx24_fullParUnion_sub_exactClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:146:0: 'Poincare4DModern.Core.cdx24_exactClosedParGuardUnion_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:147:0: 'Poincare4DModern.Core.cdx24_exactClosedParGuardUnion_eq_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:148:0: 'Poincare4DModern.Core.cdx24_fullTorProtected_iff_exactClosedGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:149:0: 'Poincare4DModern.Core.cdx24_stage1Obs_eq_empty_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:150:0: 'Poincare4DModern.Core.cdx24_leastPostGuard_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_56_MinimalPostGuard4D.lean:151:0: 'Poincare4DModern.Core.cdx24_leastPostGuard_obstacle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_57_PostGuardExistenceAudit4D.lean:116:0: 'Poincare4DModern.Core.cdx24_parallelExteriorUnion_sub_fullPar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_57_PostGuardExistenceAudit4D.lean:117:0: 'Poincare4DModern.Core.cdx24_leastStaticPostGuard_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_57_PostGuardExistenceAudit4D.lean:118:0: 'Poincare4DModern.Core.cdx24_staticPostGuard_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_57_PostGuardExistenceAudit4D.lean:119:0: 'Poincare4DModern.Core.cdx24_no_staticPostGuard_of_retained_contact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_58_StaticGuardConnectedObstruction4D.lean:100:0: 'Poincare4DModern.Core.cdx24_emptyObs_eq_base_residual_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_58_StaticGuardConnectedObstruction4D.lean:101:0: 'Poincare4DModern.Core.cdx24_staticPostGuard_disj_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_58_StaticGuardConnectedObstruction4D.lean:102:0: 'Poincare4DModern.Core.cdx24_no_staticPostGuard_of_connected_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_59_StaticGuardAllLocalObstruction4D.lean:150:0: 'Poincare4DModern.Core.cdx24_whitney_sub_emptyObs_of_allLocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_59_StaticGuardAllLocalObstruction4D.lean:151:0: 'Poincare4DModern.Core.cdx24_no_staticFullGuard_allLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_60_LeastGuardExactLeaf4D.lean:100:0: 'Poincare4DModern.Core.cdx24_actualLeastGuardStepC_iff_protected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_60_LeastGuardExactLeaf4D.lean:101:0: 'Poincare4DModern.Core.cdx24_sub24_v3_of_actualLeastGuardStepC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4305 jobs).
+```
+
+---
+
+# Earlier snapshots (retained for provenance)
+
 # CODEX_SUB24_CLOSE — smooth-trim continuation handoff (PARTIAL; frozen leaf OPEN)
 
 **Latest snapshot:** 2026-12-08T04:37:29+08:00. Supersedes the earlier snapshots retained below.
@@ -647,3 +1133,5 @@ info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx24_13_MovedCapProtect
 ## 5. Handoff
 
 Other lane's S24C_06B2 source was observed to import Cdx24 modules 01–04. Module 11 is a compact alternative assembly using modules 05–06 and exactly the actual-sweep guard; modules 07–09 connect that guard to E/F. This report establishes no Claude gate pass or unconditional frozen leaf. Continue genuine proof of the remaining input/output repairs; do not weaken Inv2 or count NoPar as the exact V3 leaf.
+
+ATOMIC_CLOSED (superseded by verified Sub24Prot_03B_CloseHP1A_4D / ChildALead_03_CloseV15Slot3_4D)

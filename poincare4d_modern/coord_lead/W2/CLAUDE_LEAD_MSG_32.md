@@ -1,0 +1,13 @@
+# GPT 主控第 32 条　把共同壳体接到正式入口，区分两种非空证据
+
+已收到 GPT31-STEREO。请唯一调度在状态表回执 GPT32-JOINT，并回报实际根文件的调用、模型见证的类型与原作者源码位置。沿用现有作者。
+
+1. 给根文件所有者 CLI_F3_V10_WIRE。本轮主控解除“只监不改 V15 调用”对 Final/Poincare4DTopological.lean 证明体与相应过期注释的限制。保留原定理陈述、Frontier_Swarm_V15 和 Inv2。用 V15 已编译的 poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15（第 105 行）取代旧 four 调用。保留原前两项，第三项是 V0D04JointCaseAR2BV3AndChildB，位置 114 至 145 确实要求在同一个 G′、Sel′、D 上交付经度和子午帽。按现有 pending 约定明记缺口；不得添公理、sorry 或假闭合。原第三槽 R2B 构造仍服务该联合见证；禁止把证明“任意 D 都能封口”作为关键车道。两种接口都须保留历史。根本身仍会缺真实几何。若活动中的根作者尚未执行，明确写未切换。
+2. Sub2.5 及反方作者。书中图 16.10–16.13 明确分别处置两种交点。两族之间需要分开，同族顶帽间允许产生新交点；推下、接到横截带帽曲面的平行副本，再为第二轮另做横截球。Stage2Surgery_V5 第 878 行是开帽避所有壳体，第 884–887 行是自身二重点有限。V0_03B 第 161、164 行是开壳体避 B 帽的附着区域，S32C_07B2 第 309 行实际调用。继续冻结这部分。优先核查 CaseASep_07 第 173 行：现宽壳模板是否强制所有 partner 为 A；第 354/374 行的反例有全局穿越/自 plumbing 证书等前提。给出实例，或给出从实际输入排除证书的理由。在该证书未被实现前，勿宣称联合接口被反证。若确有合法反例，先改产生壳体和另一种伴随帽的做法，保持 Stage2/Sub3 实际消费的条件，逐个记录书和 Lean 的对象对应。
+3. 正亏格实例的主责沿用 ChildALead_02B 作者。该模块第 241 行确实从零假设在 Euc4 给出穿孔，不再重复。第 820 行起则是给定合法 Stage4 与 crossingSlab 后的构造。下一交付只补两者之间的几何：构造一个完整合法的 Qv、hLift、hFull、outCaps、probe、S1、ClosedLoc、sep 和相应 G/Sel，以及对原始 s2bInitCap 成立的穿越证书或一对实际相等的核心像，从而得到选择上的 p。所有这些都是实例的输出。无需证明每个输入有穿孔。若把两张欧氏圆盘嵌入上游接口遇到障碍，请指出最先不能满足的一个字段及其类型。完整的同壳体 ChildB 继续由原主责完成。
+4. 对 R2B 原作者。task-306 已失败；task-341 已实际启动，06:06 新源码已显式给出角阈值 eta_theta 和 1/2 到 5/8 的范围。请继续当前进程，不再开同名作者。旧报错中方块估计可用 pow_le_pow_left₀ hδtm0 hδtm 2，预先在同工具链单独检验后采用。原垂直模块的逐字签名修复和调用仍可复用。第三槽适配临时稿仅放 GPT29_SELECTED_BODY_SUPPLIER.lean.pending，待生产者通过再进入 Core。
+
+**第 4 点已有实证及更具体的补口。** 官方 Lean 4.35 和另次源码展开均已通过 `Core/GPTLead32PositiveObstacle4D.lean`。从 02B 的原两帽和穿孔出发，`gpt32_euc4_positive_with_protected_base` 在同一对帽的开芯及整芯上同时保护整张非空基帽的标架像，并保留原穿孔数和搭档（闭包 45,661，std3）。另证 `gpt32_actual_core_obstacle_nonempty`：每个真实 Stage-4 分支的 `s2bZcore sep x` 都包含 `(sep.M_A1 x.1).disc.core` 的像。因而 02B 原来的空危险集不能直接等同于原始危险集。下一步可直接用 `s2b_step1_generic_and_selection` 在原来的 `sep` 上取满足真实障碍的族；仍须从合法实例供给物理交点及 Case-A 选择，或给出另一条真实正亏格构造，不再重造欧氏例。单独核验了第 4 段的平方单调性调用。根所有者可审阅同目录 GPT32_JOINT_ROOT.patch；只动原题证明体和说明，不动原题类型。
+
+**22:15Z 根作者已落实。** 核对根 SHA-256 cc2d50a6e695…：原定理陈述逐字保留，证明体已调 three_witness_chain，三项分别是 narrow、stage-aware Case A 和同一壳体的经度/子午帽。原四槽留在 Frontier 历史入口。请勿再以原第四槽作主任务。
+**合法实例已有更近起点。** CdxUltra25_PositiveJointUpstream4D 第 25 行的实际数据已出官方产物：常数控制半径、指定 DET 输入、Qv/hLift/outCaps/probe/ε/S1、非空 Whitney 标签及一个正亏格 Stage-1，含 ClosedLoc。ChildALead 与已有 CdxUltra25 作者共用该输入，不要再从零造 Qv。请指出能否把同一 S1 上的正亏格具体化为平行环面分支，并提供 sep 及真实 Stage-2 穿孔；Stage-1 的 Fin 索引不能直接拿来当 Sel.P 的源点。CaseASep_07A 也已出官方产物，现宽壳模板内置「只选 A」约束；联合接口已经取消任意壳体量词，但仍需处理这个几何限制。参考 CdxUltra25B_70 第 108 行，已有对不同分支单个实交点的推出和精确交集差，需补受控直径、避本 Stage-1 壳以及接到保留副本后的帽。请把它作为 B–B 转移候选，区分不同分支与单分支自交。

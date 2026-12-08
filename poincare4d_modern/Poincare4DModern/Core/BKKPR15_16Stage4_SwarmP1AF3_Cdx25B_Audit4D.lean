@@ -42,6 +42,11 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_38_ConcreteBaseS
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_39_ThinExactEndpointFrames4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_40_ConcreteFramedBaseSegment4D
 
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_41_SpherePunctureWidth4D
+
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_42_TurnReadyBaseChart4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_43_LiftBaseTurnModel4D
+
 /-! Audit all public proof declarations in this lane. -/
 set_option autoImplicit false
 namespace Poincare4DModern.Core
@@ -164,5 +169,15 @@ namespace Poincare4DModern.Core
 #print axioms cdx25B_framed_concrete_base_segment
 #print axioms cdx25B_framed_concrete_base_segment_s31c
 #print axioms cdx25B_framed_concrete_base_segment_outCor
+
+#print axioms cdx25B_zeroOffset_subCap_ext
+#print axioms cdx25B_zeroOffset_subCap_coreMap
+#print axioms cdx25B_zeroOffset_subCap_core
+#print axioms cdx25B_sphere_narrow_puncture
+#print axioms cdx25B_sphere_puncture_in_germ
+
+#print axioms cdx25B_relative_chart_regular
+#print axioms cdx25B_turn_ready_chart
+#print axioms cdx25B_lift_base_turn_model
 
 end Poincare4DModern.Core

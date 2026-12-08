@@ -295,3 +295,152 @@ WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []
 ### Refreshed Clean-Rebuild Manifest & Topological Order
 - Total non-Mathlib modules: **3,667** (`0` unresolved, `0` cycles)
 - `IMMUTABLE_LAYER_A2`: `L1..L1518` (`1,518`), `IMMUTABLE_OAI`: `L1519..L1980` (`462`), `IMMUTABLE_CLOSED_P4D`: `L1981..L3666` (`1,686`, ending at `Frontier_Swarm_V13`), `PENDING_FINAL_SEAL`: `L3667` (`Poincare4DTopological`).
+
+
+---
+
+## [V14 WITNESS-CHAIN MILESTONE — `CLAUDE_LEAD_MSG_28.md` §1–§2 IMPLEMENTED & KERNEL-WALKED!] (`2026-12-07T21:08Z`)
+
+Upgraded the active end-to-end baseline from `Frontier_Swarm_V13` to **`Poincare4DModern/Final/Frontier_Swarm_V14.lean`** (via brand-new bridge **`Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_03_V14WitnessChainBridge4D.lean`**), aligned **`Poincare4DModern/Final/Poincare4DTopological.lean`** to V14's exact 4 witness-chain slots, regenerated **`ROOT_CLOSURE_MANIFEST.txt`** & **`ROOT_BUILD_ORDER.txt`**, and completed full transitive kernel walks (`walk_root.lean.part`) on BOTH the 4-slot and collapsed 3-slot V14 baselines — leaving `Frontier_Swarm_V6..V13`, `V0CanonicalInv2V3`, and `TwoScaleProp16InterfaceV3_4D` completely untouched!
+
+### Retired V13 Traps & What Changed in V14
+- **Retired V13 Slot 1 (`Cdx24RestoreSeparatedCaps`)**: refuted without `V0Stage1ClearV3` (Obstruction 19, `S24C_06C4` / `Sub24_06A`); replaced by Obstruction-19-free **`Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc`** (`Sub24_06A_NarrowShellAndAudit4D`).
+- **Retired V13 Slots 2–4 (`Sub25SealConcrete{Body,ChildA,ChildB}Factory sub25SealOutCorSpec`)**: trapped by fixed-`sep` perturbation (`CaseASep_04`), Case-B 4D linking (`OutCor_03`), and `∀ Body` over-quantification of `Sub25SealOutCorBodyCert`; replaced by an explicit **witness chain** over ONE concrete selected wide Case-A body with already-compiled **`R2B_09C.r2b_09c_sub25_childA_concrete_uncond` (`k = 0`)** wired directly in!
+- **Retained ZERO Pillar 1B assumptions**: **`cdxUltra3A_hP1B_v3_uncond : Poincare4DModern.Core.hP1B_v3`** (`visited=94,876`, Claude Lead Msg 27 PASS) remains wired directly in!
+
+### Compiled Files, SHA-256 Checksums & Hygiene Scan (`code_banned=0`)
+
+| File | SHA-256 | Hygiene / Build Status |
+| :--- | :--- | :--- |
+| `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_03_V14WitnessChainBridge4D.lean` | `56283eb98c0af08a3ed71b00c9b27709bf58d79b1a894951d11daa5095fd5d1e` | `code_banned=0 []`, `lake build` `exit 0` (0 warnings, all 11 `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V14.lean` | `14816c0391baaa41c1adc61977c3c569b9c6e88d1c49e5be5ae1350c8d3dcf0d` | `code_banned=0 []`, overlay build `exit 0` (0 warnings, `Accept/.direct/Poincare4DModern/Final/Frontier_Swarm_V14.{olean,ilean}`) |
+| `Poincare4DModern/Final/Poincare4DTopological.lean` | `1d47e579fd5784edbe70b78ea7fb9df78a495d0df40c8c1fb079a8d72251956d` | `code_banned=0 []`, 4 Pillar-1A witness-chain slots → `Frontier_Swarm_V14`, ZERO Pillar 1B slots (`PENDING_FINAL_SEAL`, `L3788`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V13.lean` *(untouched)* | `9d041c148158f0cb35787f9f0aecd9a6f4c046eea829baf447c312e72e98e72c` | Preserved verbatim (zero dependency from `Poincare4DTopological`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V10.lean` *(untouched)* | `0e4b0b0a88a373700e088bb46a7a3025725a9ba416d64c6d0b3be07cb6a0dfff` | Preserved verbatim (zero dependency from `Poincare4DTopological`) |
+
+### Verbatim `#print axioms` & Transitive Kernel Walks (`Frontier_Swarm_V14`)
+```text
+'Poincare4DModern.Final.poincare_4d_topological_of_one_pillar_hP1A_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_one_atomic_sublemma_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_two_leaves_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_sub24ClosedLoc_and_witness_chain_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WALK root=Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV14 visited=148470
+WALK axioms=[propext, Quot.sound, Classical.choice]
+WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []
+Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV14 : Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc →
+  Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc →
+    Poincare4DModern.Core.V0D03CaseABodyWithR2BChildASpecV2 →
+      Poincare4DModern.Core.V0D03SelectedCaseAChildBOnWideBody →
+        ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+          (h : ContinuousMap.HomotopyEquiv M ↑(Metric.sphere 0 1)), Nonempty (M ≃ₜ ↑(Metric.sphere 0 1))
+
+WALK root=Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV14 visited=148465
+WALK axioms=[propext, Quot.sound, Classical.choice]
+WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []
+Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV14 : Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc →
+  Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc →
+    Poincare4DModern.Core.V0D03JointCaseAR2BAndChildB →
+      ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+        (h : ContinuousMap.HomotopyEquiv M ↑(Metric.sphere 0 1)), Nonempty (M ≃ₜ ↑(Metric.sphere 0 1))
+```
+
+### Active 4 V14 Pillar-1A Witness-Chain Hypotheses & Non-Vacuity / Inhabitability Check (`CLAUDE_LEAD_MSG_28.md` §2.4)
+All universal ambient inputs (`Qv, hLift, hFull, outCaps, probe, S1, hClearV3_ClosedLoc, pair, Z_slab`) are unconditionally inhabited (`swarmP1AExtra_exists_v5_and_extraFull`, `sub24_outwardCaps_uncond`, `sub24_exists_foreignBaseProbe`, `v0d_sub1_stage1NeckHandoffV3_closedLoc_uncond`, `sub24_slabClear_nativeFill_r1SlabQuarter`):
+1. **`Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc`** (`Sub2.4`): Obstruction-19-free narrow-shell Step-C bridge (`sub24NarrowClosedShellUnion Qv` unconditionally satisfies `Cdx24FullTorProtected` in `Sub24_06A`; parametric `poincare_4d_topological_of_sub24ClosedLoc_and_witness_chain_SwarmV14` also accepts any `V0Sub2_4_Round1CapSeparation_V3_ClosedLoc`).
+2. **`Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc`** (`Sub2.5` Stage A — B–B elimination / Case-A choice): allows fresh separated witness `sep'` (avoiding fixed-`sep` perturbation and Case-B 4D linking); adapter `v0d03_stageAwareCaseAChoice_of_innerCandidate` directly imports `CdxUltra25BInnerCandidateFactory` (and subsumes zero-puncture choices vacuously).
+3. **`Poincare4DModern.Core.V0D03CaseABodyWithR2BChildASpecV2`** (`Sub2.5` Stage B — Concrete Body + `R2B_09C` `ChildA` `k = 0`): purely existential (`∃ G' Sel' D, Nonempty (R2BSub25ChildAShellSpecV2 D.Body)`); `CdxUltra25SelectedWideBodyData` is unconditionally nonempty (`cdxUltra25_exists_selectedWideBodyData_limitClear`), `R2BChildAEntryBundle` & reserved Case-A corridor with `hNear_clear_inner` + `hParRoom` are already constructed on wide bodies, and already-compiled **`R2B_09C.r2b_09c_sub25_childA_concrete_uncond` (`k = 0`)** immediately discharges literal `ChildA`!
+4. **`Poincare4DModern.Core.V0D03SelectedCaseAChildBOnWideBody`** (`Sub2.5` Stage C — Concrete Meridian `ChildB` on THAT Selected Body): quantifies ONLY over concrete `D : CdxUltra25SelectedWideBodyData Sel` carrying `R2BSub25ChildAShellSpecV2 D.Body` (full closed `bodyEnv`, exact `cdxUltra25_widePinchedA` `bB`, adapter `v0d03_wideChildB_of_literal` from `Extra05ESub25ChildBData D.Body`). Furthermore, collapsed 3-slot `V0D03JointCaseAR2BAndChildB` eliminates even `∀ D` if `ChildB` requires any additional reservation field on `D`.
+
+### Refreshed Clean-Rebuild Manifest & Topological Order (`ROOT_CLOSURE_MANIFEST.txt` / `ROOT_BUILD_ORDER.txt`)
+- Total non-Mathlib modules: **3,788** (`0` unresolved, `0` cycles; `Poincare4DModern=1,808`, `OAI=462`, `layer_a2=1,518`, `layer_a=0`)
+- `IMMUTABLE_LAYER_A2`: `L1..L1518` (`1,518`), `IMMUTABLE_OAI`: `L1519..L1980` (`462`), `IMMUTABLE_CLOSED_P4D`: `L1981..L3787` (`1,807`, ending at `Frontier_Swarm_V14` with ZERO dependency on `Frontier_Swarm_V10..V13`), `PENDING_FINAL_SEAL`: `L3788` (`Poincare4DTopological`).
+
+
+---
+
+## [V15 CRITICAL `SpecV3` UPGRADE — RETIRES NEWLY REFUTED `R2BSub25ChildAShellSpecV2`, WIRES COMPILED `R2B_09D1B` `SpecV3` `ChildA` (`k = 0`) & KERNEL-WALKED!] (`2026-12-07T21:19Z`)
+
+During the continuous endgame watch (`21:12Z`), caught a freshly compiled formal obstruction refuting V14 Slot 3 (`R2BSub25ChildAShellSpecV2`) on every positive-genus body (`Cdx25P1_33.cdx25p1_childA_specV2_no_positive_genus`, `Cdx25P1_33.cdx25p1_selectedWide_no_specV2`, `CdxAstra25_VerticalSlab4D.cdxAstra25_selectedV2_iff_no_punctures` — its unbounded `‖fst q‖ < 1` slab hits the retained opposite base near `‖fst q‖ = 1`). Immediately upgraded the active baseline to **`Poincare4DModern/Final/Frontier_Swarm_V15.lean`** (via **`V0_03D_04_V15WitnessChainBridge4D.lean`**) wiring in the newly compiled **`R2B_09D1B.r2b_09d1b_sub25_childA_of_specV3` (`k = 0`)** replacement on 100%-inhabitable **`R2BSub25ChildAShellSpecV3`** (leaving `Frontier_Swarm_V6..V14`, `V0CanonicalInv2V3`, and `hP1A_v3`/`hP1B_v3` completely untouched!).
+
+### Compiled Files, SHA-256 Checksums & Hygiene Scan (`code_banned=0`)
+
+| File | SHA-256 | Hygiene / Build Status |
+| :--- | :--- | :--- |
+| `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_R2B_09D1B_ChildACloseSpecV3_4D.lean` | `03c137fc63f876dfd97c7bd659721b4f4c1181b3c7f73577d21d070c2c3f9b71` | **`k = 0` UNCONDITIONAL `SpecV3` `ChildA`** (`r2b_09d1b_sub25_childA_of_specV3`, `code_banned=0`) |
+| `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_04_V15WitnessChainBridge4D.lean` | `57f0bc3384ebd57ae9b2a5f461b523d0258ccece6f13296c5c7b06236cfdacf9` | `code_banned=0 []`, `lake build` `exit 0` (0 warnings, all 9 `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, includes adapter `v0d04_specV3_of_pathSpec` from `Cdx25p1ChildAPathSpec` & `Cdx24SelectedBhitCoreRepair` bridge) |
+| `Poincare4DModern/Final/Frontier_Swarm_V15.lean` | `a55784ee04b5d3e1eec47d6a55f9928d884b82e74d19f8b8133990eab73663e6` | `code_banned=0 []`, overlay build `exit 0` (0 warnings, `Accept/.direct/Poincare4DModern/Final/Frontier_Swarm_V15.{olean,ilean}`) |
+| `Poincare4DModern/Final/Poincare4DTopological.lean` | `fc813df49998e76a8dc741a0a908eec1511db1899b868bcc8218356534bacd87` | `code_banned=0 []`, 4 obstruction-free `SpecV3` witness-chain slots → `Frontier_Swarm_V15`, ZERO Pillar 1B slots (`PENDING_FINAL_SEAL`, `L3840`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V14.lean` *(untouched, superseded)* | `14816c0391baaa41c1adc61977c3c569b9c6e88d1c49e5be5ae1350c8d3dcf0d` | Preserved verbatim (superseded due to `Cdx25P1_33` refutation of `R2BSub25ChildAShellSpecV2`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V13.lean` *(untouched, superseded)* | `9d041c148158f0cb35787f9f0aecd9a6f4c046eea829baf447c312e72e98e72c` | Preserved verbatim |
+
+### Verbatim `#print axioms` & Transitive Kernel Walk (`Frontier_Swarm_V15`)
+```text
+'Poincare4DModern.Final.poincare_4d_topological_of_one_pillar_hP1A_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_one_atomic_sublemma_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_two_leaves_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_selectedBhit_and_witness_chain_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_sub24ClosedLoc_and_witness_chain_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WALK root=Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15 visited=148467
+WALK axioms=[propext, Quot.sound, Classical.choice]
+WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []
+Poincare4DModern.Final.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15 : Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc →
+  Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc →
+    Poincare4DModern.Core.V0D04CaseABodyWithR2BChildASpecV3 →
+      Poincare4DModern.Core.V0D04SelectedCaseAChildBOnWideBodyV3 →
+        ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+          (h : ContinuousMap.HomotopyEquiv M ↑(Metric.sphere 0 1)), Nonempty (M ≃ₜ ↑(Metric.sphere 0 1))
+```
+
+### Active 4 V15 Obstruction-Free `SpecV3` Witness-Chain Hypotheses (ZERO Pillar 1B!)
+1. **`Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc`** (`Sub2.4`; also exports `Cdx24SelectedBhitCoreRepair` via `poincare_4d_topological_of_selectedBhit_and_witness_chain_SwarmV15` and arbitrary `V0Sub2_4_Round1CapSeparation_V3_ClosedLoc`)
+2. **`Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc`** (`Sub2.5` Stage A — stage-aware `sep'` Case-A choice)
+3. **`Poincare4DModern.Core.V0D04CaseABodyWithR2BChildASpecV3`** (`Sub2.5` Stage B — purely existential concrete selected wide Case-A body exporting 100%-inhabitable **`R2BSub25ChildAShellSpecV3`** [compact interior slab `≤ 1 - c_Lam / 64` + actual straightened entry image `59/64 ≤ ‖fst z‖ < 1`, strictly implied by `Cdx25p1ChildAPathSpec` via `v0d04_specV3_of_pathSpec`], immediately firing compiled **`R2B_09D1B.r2b_09d1b_sub25_childA_of_specV3` [`k = 0`]**; `cdxAstra25_exists_wideBody_with_clear_straight_tails` confirms entry-tail inhabitability on positive-genus wide bodies!)
+4. **`Poincare4DModern.Core.V0D04SelectedCaseAChildBOnWideBodyV3`** (`Sub2.5` Stage C — concrete meridian `ChildB` on THAT selected wide Case-A body carrying `R2BSub25ChildAShellSpecV3`; collapsed 3-slot `V0D04JointCaseAR2BV3AndChildB` removes even `∀ D`!)
+
+### Refreshed Clean-Rebuild Manifest & Topological Order (`ROOT_CLOSURE_MANIFEST.txt` / `ROOT_BUILD_ORDER.txt`)
+- Total non-Mathlib modules: **3,840** (`0` unresolved, `0` cycles)
+- `IMMUTABLE_LAYER_A2`: `L1..L1518` (`1,518`), `IMMUTABLE_OAI`: `L1519..L1980` (`462`), `IMMUTABLE_CLOSED_P4D`: `L1981..L3839` (`1,859`, ending at `Frontier_Swarm_V15` with ZERO dependency on `Frontier_Swarm_V10..V14`), `PENDING_FINAL_SEAL`: `L3840` (`Poincare4DTopological`).
+
+
+---
+
+## [GPT32-JOINT ROOT ALIGNMENT — `Poincare4DTopological.lean` SWITCHED TO V15 3-SLOT PURELY EXISTENTIAL SAME-BODY CALL (`CLAUDE_LEAD_MSG_32.md` §1)] (`2026-12-07T22:18Z`)
+
+Executed GPT Lead `CLAUDE_LEAD_MSG_32.md` §1 (`GPT32-JOINT`): switched the proof body and outdated comments of **`Poincare4DModern/Final/Poincare4DTopological.lean`** from the old 4-slot call to the already-compiled 3-slot purely existential same-body call **`Frontier_Swarm_V15.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15`** (`Frontier_Swarm_V15.lean` line 105), leaving `Frontier_Swarm_V15.lean` (both 3-slot and 4-slot theorems preserved for history), `V0_03D_04_V15WitnessChainBridge4D.lean`, `V0CanonicalInv2V3`, and the verbatim target signature of `Poincare4DModern.Final.poincare_4d_topological` completely untouched!
+
+### SHA-256 Checksums & Hygiene Audit (`code_banned=0`)
+
+| File | SHA-256 | Status |
+| :--- | :--- | :--- |
+| `Poincare4DModern/Final/Poincare4DTopological.lean` | `cc2d50a6e69551b002c8cd09a0a47b04012f310d03e3f06d74c9ac035b059d1c` | `code_banned=0 []`, switched to `poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15` (3 pending slots, ZERO axioms/`sorry`/fake closures; `PENDING_FINAL_SEAL` `L3840`) |
+| `Poincare4DModern/Final/Frontier_Swarm_V15.lean` *(untouched)* | `a55784ee04b5d3e1eec47d6a55f9928d884b82e74d19f8b8133990eab73663e6` | Preserved verbatim (`code_banned=0 []`; both 3-slot & 4-slot theorems retained) |
+| `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_04_V15WitnessChainBridge4D.lean` *(untouched)* | `57f0bc3384ebd57ae9b2a5f461b523d0258ccece6f13296c5c7b06236cfdacf9` | Preserved verbatim |
+
+### Active 3 Pending Slots in `Poincare4DModern/Final/Poincare4DTopological.lean` (Lines 52–54 — Genuine Geometry Still Open)
+1. `PENDING_SLOT_1_SUB24_NARROW_SHELL_STEPC` (`Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc`)
+2. `PENDING_SLOT_2_SUB25_STAGE_AWARE_CASEA_CHOICE` (`Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc`)
+3. `PENDING_SLOT_3_SUB25_JOINT_CASEA_R2BV3_AND_CHILDB` (`Poincare4DModern.Core.V0D04JointCaseAR2BV3AndChildB` — existentially delivering `R2BSub25ChildAShellSpecV3 D.Body` + meridian `CdxUltra25WideCoreEntryCap D.B x ((D.B.branch x).bB j)` on the **SAME** `(G', Sel', D)`, removing `∀ D` from the root call)
+
+### Verbatim Transitive Kernel Walk (`poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15`)
+```text
+WALK root=Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15 visited=148462
+WALK axioms=[propext, Quot.sound, Classical.choice]
+WALK sorryAx_reached=false unknown=0 [] unsafe_or_partial=0 []
+Poincare4DModern.Final.poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15 : Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc →
+  Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc →
+    Poincare4DModern.Core.V0D04JointCaseAR2BV3AndChildB →
+      ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+        (h : ContinuousMap.HomotopyEquiv M ↑(Metric.sphere 0 1)), Nonempty (M ≃ₜ ↑(Metric.sphere 0 1))
+```
+
+### Refreshed Manifests (`ROOT_CLOSURE_MANIFEST.txt` / `ROOT_BUILD_ORDER.txt`)
+- Total non-Mathlib modules: **3,840** (`0` unresolved, `0` cycles; `IMMUTABLE_LAYER_A2=1,518`, `IMMUTABLE_OAI=462`, `IMMUTABLE_CLOSED_P4D=1,859` ending at `Frontier_Swarm_V15`, `PENDING_FINAL_SEAL=1` at `L3840` `Poincare4DTopological` with updated SHA-256 `cc2d50a6...`).
+
+
+ATOMIC_CLOSED — Superseded by unconditional Slot 1 / ChildA / P1B / Sub3.1 closures (07:48 GMT+8).

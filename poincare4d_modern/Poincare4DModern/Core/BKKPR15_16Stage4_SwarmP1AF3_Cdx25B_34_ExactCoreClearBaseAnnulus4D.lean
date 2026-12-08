@@ -123,6 +123,7 @@ theorem cdx25B_exactCore_clear_base_annulus_of_strict_patch
           ∀ p : Euc 2, |p 0| ≤ 1/4+d → |p 1-y| ≤ d →
             ∀ v : Euc 2, R-e_band ≤ ‖v‖ → ‖v‖ ≤ R+e_band →
               let q := ((S1.B.base k).F (S1.ρ k) ∘ H.toEquiv) (euc2ProdToEuc4 (Ψ.toEquiv p,v))
+              Ψ.toEquiv p ∈ cdx25B_strictBase S1 k ∧
               q ∉ (((cdx25B_baseAnnulusFixedObs Body k ∪ Wᶜ) ∪ Zextra) ∪
                 ⋃ l : Qv.Q.S.κ, (S1.T l).stage.toThickened.thickening) ∪
                   SwarmV5.swarmRound2ModelExactNeckAndSlab Qv k ∧

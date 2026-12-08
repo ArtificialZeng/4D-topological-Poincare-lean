@@ -66,7 +66,9 @@ theorem cdx25B_sphere_narrow_puncture
       Sph'.ε_punc = Sph.ε_punc ∧ Sph'.ρ_punc = Sph.ρ_punc*s ∧
       Sph'.D_sph.disc.core = Sph.D_sph.disc.core ∧
       discCoreMap4D Sph'.D_sph.disc = discCoreMap4D Sph.D_sph.disc ∧
-      Set.range Sph'.D_sph.disc.framing ⊆ Set.range Sph.D_sph.disc.framing := by
+      Set.range Sph'.D_sph.disc.framing ⊆ Set.range Sph.D_sph.disc.framing ∧
+      Sph'.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} ⊆
+        Sph.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} := by
   let h0 : |(0:ℝ)| ≤ 1/16 := by norm_num
   let b' := Sph.b_punc.subDisc h0 hs hs32
   let D := Sph.D_sph.subCap h0 hs hs32
@@ -133,7 +135,7 @@ theorem cdx25B_sphere_narrow_puncture
     hArr_disj_obs := Sph.hArr_disj_obs.mono_left (Set.image_mono (Set.image_mono
       (Set.prod_mono (Metric.closedBall_subset_closedBall hρ) Subset.rfl)))
     hNeck_avoid_x_hit := Sph.hNeck_avoid_x_hit }
-  exact ⟨Sph',rfl,rfl,rfl,rfl,hcore,hmap,hRange⟩
+  exact ⟨Sph',rfl,rfl,rfl,rfl,hcore,hmap,hRange,hOpen⟩
 
 /-- For any positive germ width, there is a narrower admissible
 puncture sphere with exactly the same core and old arrival chart. -/
@@ -146,12 +148,14 @@ theorem cdx25B_sphere_puncture_in_germ
       Sph'.ε_punc = Sph.ε_punc ∧ Sph'.ρ_punc < d ∧
       Sph'.D_sph.disc.core = Sph.D_sph.disc.core ∧
       discCoreMap4D Sph'.D_sph.disc = discCoreMap4D Sph.D_sph.disc ∧
-      Set.range Sph'.D_sph.disc.framing ⊆ Set.range Sph.D_sph.disc.framing := by
+      Set.range Sph'.D_sph.disc.framing ⊆ Set.range Sph.D_sph.disc.framing ∧
+      Sph'.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} ⊆
+        Sph.D_sph.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} := by
   let s := min (1/32 : ℝ) (d/(2*Sph.ρ_punc))
   have hs : 0 < s := lt_min (by norm_num) (div_pos hd (by linarith [Sph.hρ_pos]))
-  obtain ⟨Sph',hx,hΦ,hε,hρ,hcore,hmap,hRange⟩ :=
+  obtain ⟨Sph',hx,hΦ,hε,hρ,hcore,hmap,hRange,hOpen⟩ :=
     cdx25B_sphere_narrow_puncture Sph hs (min_le_left _ _)
-  refine ⟨Sph',hx,hΦ,hε,?_,hcore,hmap,hRange⟩
+  refine ⟨Sph',hx,hΦ,hε,?_,hcore,hmap,hRange,hOpen⟩
   rw [hρ]
   have h := (le_div_iff₀ (show 0 < 2*Sph.ρ_punc by linarith [Sph.hρ_pos])).mp (min_le_right (1/32:ℝ) (d/(2*Sph.ρ_punc)))
   nlinarith

@@ -1588,3 +1588,983 @@ by this execution; other concurrently present prefix files (16B–16M)
 were not edited. All compilation was single-target through
 `zsh ../tmp/lean_slot_exec.sh`. No git operations, global build,
 frozen-file edit, or SWARM_STATE edit was performed.
+
+## MSG 27/28 continuation — OBSTRUCTION_VERIFIED (R2B V2 intermediate certificate ONLY)
+
+**URGENT to ChildA/Taper/Glue lanes:** The new
+`Cdx25P1_33_VerticalSlabObstruction4D` proves that the
+`R2BSub25ChildAShellSpecV2 Body` of `R2B_09C` cannot exist when
+ANY `Fin (Body.branch x).genus` is inhabited. This is an actual
+literal-body obstruction, NOT just a missing bound. First direct target
+check exit 0; all four theorem prints were exactly the three standard
+axioms. The final target with selected-body specialization is being built.
+
+* `cdx25p1_body_retains_outer_tail`: each literal Body branch retains
+  an entire outer radial tail of a cap whose full framing is contained
+  in its original generic cap.
+* `cdx25p1_subcap_meets_interior_of_boundary_neighborhood`: if two
+  smooth caps share the fixed attaching map and the smaller carrier is
+  contained in the larger, every open coordinate neighborhood of a
+  fixed normal boundary slice contains an interior point of the larger
+  cap belonging to the smaller cap's retained outer tail. Compactness
+  plus `SmoothCap4D.open_disj_bdy` and boundary injectivity prove this;
+  no unstated equality of collar parametrizations is used.
+* `cdx25p1_childA_specV2_no_positive_genus`: take the opposite
+  branch of any puncture, and its old generic attaching slice
+  `w=(8*τ_star,0)`. Its normal norm is at most 1/4. At the
+  boundary the collar transition maps into the Stage-1 model, hence
+  outside the positively expanded shell. By compactness and continuity
+  there is an open coordinate neighborhood with exactly the V2
+  vertical-slab inequalities and the SECOND disjunct
+  (`q ∈ W_col ∧ H q ∉ own_shell`). The retained opposite branch
+  necessarily contains an actual interior point there, contradicting
+  `Spec.hVerticalSlab_clear_body`.
+* `cdx25p1_childA_specV2_forces_genus_zero`: all genera must be zero.
+
+**Scope:** This formally refutes using the broad
+`hVerticalSlab_clear_body` as a field of a concrete positive-genus
+body certificate. It does NOT prove `¬ Sub25SealConcreteChildAFactory
+sub25SealOutCorSpec`, nor any impossibility of the unchanged
+`V0CanonicalInv2V3` / `V0Sub2_5_Stage2GropeResolution_V3`.
+The latter require only an actual taper, not every point of that
+over-quantified slab. Do not try to inhabit the old V2 by adding
+shell-angle separation: the offending points instead lie in the
+retained opposite *base*, arbitrarily near its old attaching region.
+The fix is path-specific clearance for the exact straightened entry
+map near the attachment, and compact slab clearance only below the
+interior radial ceiling. No frozen declarations should be edited.
+
+Constructive parallel progress: `Cdx25P1_30` gives exact dependent
+ChildA/ChildB-to-`CdxUltra25WideDirectCaps` adapter on the very same
+selected wide body; `31` and `32` give a uniform closed global
+interior-corridor reservation with a prescribed positive normal floor,
+and a terminal-slab width from the exact generic dual-core avoidance.
+Those modules have each compiled via the slot queue. They are usable
+for a genuinely selected, path-specific witness chain (Msg 28).
+
+**Final selected-body strengthening of the obstruction** (33 built, exit
+0): `cdx25p1_selectedWide_no_specV2 D p` for any actual selected
+puncture `p : S2BPuncIdx Sel`, and
+`cdx25p1_selectedWide_no_OutCor_to_specV2 D p`. The latter uses the
+already compiled actual `cdx25p1_selectedWide_OutCor_cert D`; hence
+there is specifically no implication from the true OutCor certificate
+of this selected positive-genus body to the old V2 certificate.
+
+**Repair available for witness-chain integration:** 
+`Cdx25P1_34_PathSpecificChildATaper4D` (direct Lean check exit 0)
+defines `Cdx25p1ChildABaseGeometry`, `Cdx25p1ChildAPathSpec`,
+`Cdx25p1ChildAModelTaperData` and proves
+`cdx25p1_modelTaper_of_pathSpec` using the existing R2B_09B/09C
+analytic maps. It removes BOTH the unused whole-band V1 entry
+predicate and the impossible whole-slab V2 disjunction. The actual
+cap construction uses these two explicit body-specific fields instead:
+
+* `hInteriorSlab_clear_body`: only for
+  `r_near < ‖fst q‖ ≤ 1-c_Lam/64`, with the same normal slab.
+* `hActualEntry_clear_body`: only the exact
+  `r2b_09b_straightEntryMap` on `29/32 < ‖fst z‖ < 1`,
+  `‖snd z‖≤1`.
+
+The three-leg compact corridor and prescribed straightening bundle
+remain unchanged. This is not a fresh universal ChildA factory;
+it is a targeted repair of the falsified intermediate record. 
+`35_PathSpecificCapAssembly4D` is rebinding the compiled R2B_08C
+assembly to this reduced record, with no alteration of the final
+ChildA conclusions. The parallel `Sub25ChildAGlue` lane should
+instantiate this path-specific geometry (rather than V1/V2), using
+its actual `Z_obs` clear-body property for the exact entry path and
+`Z_res` for the compact interior slab and corridor. Do not require
+clearance of the retained-cap tail.
+
+**Path-specific cap assembly now compiled:** `34` and `35` both
+single-target Lake exit 0 and no target warnings. The theorem
+`cdx25p1_childA_of_pathSpec` constructs literal
+`Nonempty (Extra05ESub25ChildAData Body)` from a
+`Cdx25p1ChildAPathSpec Body`, with no old V1 or V2 record in its
+hypotheses. This reuses R2B_09B/09C's analytic maps and R2B_08C's
+cap/finite-hit/pairing assembly, adapting only the dependent input
+types and the two clearance calls. The frozen Body and ChildA
+conclusions are unmodified. The more general
+`cdx25p1_childA_cap_from_path_taper` also accepts *any* concrete
+path-taper witness provider on `Cdx25p1ChildABaseGeometry Body`
+(in particular the exact Case-A taper from the parallel
+`Sub25ChildAGlue_04A` construction once its dependencies are green).
+
+Direct same-body bridge:
+`cdx25p1_round1_of_selected_pathSpec_and_childB` consumes a real
+`D : CdxUltra25SelectedWideBodyData Sel`, the corrected path
+certificate for `D.Body`, and ChildB for that very same body,
+producing literal `V0Round1WitnessV3` via `CdxUltra25_45`.
+This is a conditional assembly, NOT a claim that Slot #3 has gone
+to zero. Instantiating all path-clearance fields of one selected
+positive-genus Body remains essential.
+
+## URGENT V14 EXACT SLOT AUDIT — OBSTRUCTION_VERIFIED (2026-12-08 05:16 MYT)
+
+**Do not gate V14 with the old V2 shell specification.** In
+`Cdx25P1_39_V14SlotObstructionAndRepair4D` the exact literal V14
+bridge has been kernel-checked (queued direct Lean, exit 0, no warnings).
+
+* `cdx25p1_selectedWide_specV2_empty_punc`: any selected wide body
+  bearing old V2 has an empty puncture index.
+* `cdx25p1_crossingSlab_no_specV2`: the independently defined
+  `CaseASepBBCrossingSlabCert` forces positive genus in *every*
+  literal Body on that separated input, even with a different
+  generic family and puncture selection. Consequently no such
+  body can carry old V2.
+* `cdx25p1_v14_slot3_obstruction_of_crossing`: if that crossing
+  certificate is realized on an admitted all-Case-A input, literal
+  V14 Slot 3 is false. Conditional on an actual crossing witness;
+  not an unqualified refutation of Slot 3.
+* **`cdx25p1_v14_slot4_vacuous_due_specV2` inhabits the exact
+  literal V14 Slot 4** (`V0D03SelectedCaseAChildBOnWideBody`),
+  only because its V2 antecedent eliminates every genus index.
+  This is **NOT a positive-genus meridian-cap closure**; do not
+  count it as genuine geometric progress.
+* `cdx25p1_v14_joint_iff_body_due_specV2`: literal old joint
+  V14 witness obligation iff old Slot 3; old Slot 4 contributes
+  no meridian construction.
+
+**Concrete replacement bridge, without any frozen-file edits:** 
+`Cdx25p1JointCaseAChildren` chooses one actual wide body and provides
+its literal `Extra05ESub25ChildAData` and direct
+`CdxUltra25WideCoreEntryCap` for each meridian.
+`Cdx25p1JointCaseAPathAndChildB` instead supplies the corrected
+path-specific longitude certificate. Compiled direct same-body
+assembly and these exact transfer theorems:
+`cdx25p1_jointCaseAChildren_of_path`,
+`cdx25p1_sub25ClosedLoc_of_jointCaseAChildren`,
+`cdx25p1_hP1A_v3_of_narrowShell_jointCaseAChildren`,
+`cdx25p1_hP1A_v3_of_narrowShell_jointCaseAPathAndChildB`.
+These keep the frozen conclusion and precise stage-aware
+Case-A input; no V1/V2 clearance predicate is needed. A genuine
+same-body path/caps witness still has to be constructed. No claim
+of unconditional closure of the V13 or V14 geometric target.
+
+Exact queued direct Lean output for module 39:
+
+```
+'Poincare4DModern.Core.cdx25p1_selectedWide_specV2_empty_punc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_crossingSlab_no_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_slot3_obstruction_of_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_slot4_vacuous_due_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_joint_iff_body_due_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_jointCaseAChildren_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_sub25ClosedLoc_of_jointCaseAChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_hP1A_v3_of_narrowShell_jointCaseAChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_hP1A_v3_of_narrowShell_jointCaseAPathAndChildB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+## Queued compilation and exact axiom audit — modules 30–39
+
+Every listed module separately passed single-target Lake build (exit 0); job counts below. Fresh queued direct checks isolate target warnings from replayed dependency warnings.
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_30_SelectedWideDirectCapAssembly4D
+
+Lake build exit 0 (4287 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `91518ba7d2b845dad2cc1185f5c6a01dbc6f3362c4bba6eed9f18f705602fd4d`.
+
+```
+'Poincare4DModern.Core.cdx25p1_localFillGrope_sub_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_literal_childA_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_literal_childB_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_wide_direct_caps_of_selected_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_round1_of_selected_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_31_UniformNormalCorridor4D
+
+Lake build exit 0 (4281 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `1f93bbbd26abb0ccf0444d96f0d072924ed98295314ab4b438d2c4a5b31cccd6`.
+
+```
+'Poincare4DModern.Core.cdx25p1_compact_normal_band_clear_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_B_normal_trace_clear_generic_cores' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_32_GlobalInteriorReservation4D
+
+Lake build exit 0 (4282 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `98adf73fcf1cf13c9364f967b158b358f59ea6251f47779a3200c25495a0eabb`.
+
+```
+'Poincare4DModern.Core.cdx25p1_generic_cores_clear_terminal_slab' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_BNormalCorridor_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_exists_B_core_clear_normal_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_exists_global_B_interior_reservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_33_VerticalSlabObstruction4D
+
+Lake build exit 0 (4285 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `ea817eebed3542cd564d2d2bffdd99dfd3cc3bc3c6e767ea2e457ba29e4ee90c`.
+
+```
+'Poincare4DModern.Core.cdx25p1_body_retains_outer_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_subcap_meets_interior_of_boundary_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_childA_specV2_no_positive_genus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_childA_specV2_forces_genus_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selectedWide_no_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selectedWide_no_OutCor_to_specV2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_34_PathSpecificChildATaper4D
+
+Lake build exit 0 (4286 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `900e8be04fe11bfa5088b3ae036ec0545adec87a7f7c00a794aeaeaf799b8407`.
+
+```
+'Poincare4DModern.Core.cdx25p1_modelTaper_of_pathSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### V15 synchronization (05:21 MYT; active dependency pending)
+
+Read-only `V0_03D_04_V15WitnessChainBridge4D` and
+`Frontier_Swarm_V15` now discard the obstructed old certificate and
+use `R2BSub25ChildAShellSpecV3`. The compiled
+`v0d04_specV3_of_pathSpec` adapter accepts our corrected certificate
+from module 34. Our exact Slot-3 closure adapter is prepared in
+`Cdx25P1_40_CloseV15SelectedChildA4D`, named
+`cdx25p1_v15_selected_childA_closed :
+V0D04CaseABodyWithR2BChildASpecV3`, pending the active build of
+`R2B_09D3_CloseSelectedWideCaseAChildA4D` (no duplicate construction or
+compilation of the other lane). Its source exports
+`r2b_09d3_selectedWide_caseA_body_and_childA_of_closedLoc`, which
+chooses the actual D over the original G/Sel and uses the already
+admitted closed local-fill field to discharge the selected-limit
+guard. Once the dependency is green, the adapter consumes exactly
+the admitted V15 Slot 3 input and supplies `G, Sel, hCaseA, D, hSpec`
+with no extra hypothesis. At this timestamp the dependency has
+NOT yet compiled, therefore the Slot 3 theorem is **not yet closed**.
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_35_PathSpecificCapAssembly4D
+
+Lake build exit 0 (4295 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `f17d04dd13ab8fcc4233a9d78674918f23189027a111543b6afd33e1abf12cbb`.
+
+```
+'Poincare4DModern.Core.cdx25p1_childA_cap_from_path_taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_childA_of_pathSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_round1_of_selected_pathSpec_and_childB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_36_SelectedPathGeometry4D
+
+Lake build exit 0 (4289 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `2095b849e371dbc20704ece6a84ce27a603907c91422365838558aa73fbf2062`.
+
+```
+'Poincare4DModern.Core.cdx25p1_selectedPunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selected_path_baseGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_caseA_path_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_37_PathReservationMargins4D
+
+Lake build exit 0 (4287 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `357bf4f10c22fbdcf9ae6ccaa033639bd71c638c54010786cbc0f1192b82c829`.
+
+```
+'Poincare4DModern.Core.cdx25p1_compact_corridor_uniform_thickening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_straight_entry_slab_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_entry_clear_of_reserved_slab_and_outer_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_38_SelectedCoreEntryAssembly4D
+
+Lake build exit 0 (4309 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `2fad06c391de954992e1c4f6d234a81fe1a2c610561195d58197cd2fb320c4a2`.
+
+```
+'Poincare4DModern.Core.cdx25p1_selected_childA_coreEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_round1_of_selected_pathSpec_and_meridian_coreEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+### BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_39_V14SlotObstructionAndRepair4D
+
+Lake build exit 0 (4414 jobs); fresh queued direct Lean exit 0, zero target warnings, zero banned tokens. SHA-256 `0827324955437c1dcbff224dc77894005059474fd5c7ea2d2f305c8739ef5e0b`.
+
+```
+'Poincare4DModern.Core.cdx25p1_selectedWide_specV2_empty_punc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_crossingSlab_no_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_slot3_obstruction_of_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_slot4_vacuous_due_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_v14_joint_iff_body_due_specV2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_jointCaseAChildren_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_sub25ClosedLoc_of_jointCaseAChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_hP1A_v3_of_narrowShell_jointCaseAChildren' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_hP1A_v3_of_narrowShell_jointCaseAPathAndChildB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+## Consolidated lane inventory — 2026-12-08 05:23 MYT
+
+Modules 30–39: **10/10 passed** fresh queued direct checks; 38/38 requested prints have exactly the standard three dependencies, no target warning and no forbidden source token. Earlier module audit blocks above retain their verbatim outputs. This is the full artifact inventory, not a new count of closed frontier cells.
+
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_01_DetourBudgetAndClear4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_02_ChildBasisSwap4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_03_ChildAObstructionAndChildBTransfer4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_04_ChildFactoriesExactConsequences4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_05_ChildCoreRoomObstructions4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_06_EmbeddedBranchStabilization4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_07_EmbeddedCoreFactoryObstruction4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_08_EmbeddedFramingFactoryObstruction4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_09_OppositeCapReframe4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_10_EmbeddedAFactoryNoGo4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_11_ChildBEnvelopeObstruction4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_12_PuncturedBranchStabilization4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_13_AnyABranchNoGo4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_14_UniversalFactoryCollapse4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_15_FactoryTripleExactScope4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16B_CaseAParentEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16C_CaseAOutCorBoundary4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16D_CaseAParentModelEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16E_CaseAForeignEntryClear4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16F_CaseAOwnEntryClear4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16G_CaseAGluedEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16H_CaseASelectedEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16I_RadialEntryNormalize4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16J_NormalizedInjectiveEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16K_SelectedStandardLongitudeEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16L_SelectedPlanLongitudeReady4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16M_LimitClearLongitudePlan4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16_BumpedLongitudeEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_16_SelectedLongitudePullback4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_17_BumpedLongitudeEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_18_SelectedGlobalEntryClear4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_19_CaseAMoppEntry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_20_SelectedBodyLongitudeWitness4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_21_SelectedRadialGap4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_22_BoundaryAndTerminalCorridor4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_23_SelectedWideExactLongitude4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_24_ReserveChildACorridor4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_25_CorridorGenericPrethin4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_26_LiteralBodyReservedCorridor4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_27_SelectedBodyOffClosedCorridor4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_28_ForgetGenericPrethin4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_29_ReservedOriginalBody4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_30_SelectedWideDirectCapAssembly4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_31_UniformNormalCorridor4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_32_GlobalInteriorReservation4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_33_VerticalSlabObstruction4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_34_PathSpecificChildATaper4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_35_PathSpecificCapAssembly4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_36_SelectedPathGeometry4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_37_PathReservationMargins4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_38_SelectedCoreEntryAssembly4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_39_V14SlotObstructionAndRepair4D` — present.
+- `Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_40_CloseV15SelectedChildA4D` — PENDING — not a closure.
+
+Read-only frozen-source verification: `V0_03B_Stage1ExtAndInv2V3Interface4D` SHA-256 `7c86ee856e53320b010871b853b601015c4d6c236b3eac12d8066c47b40dd185`; `V0_03C_Sub1ExtAndSub2V3Reduction4D` SHA-256 `c35a5f0e524112df084ab580ce50104cfb656baeac1e604e1584a5ca09fa0136`; `Frontier_Swarm_V13` SHA-256 `9d041c148158f0cb35787f9f0aecd9a6f4c046eea829baf447c312e72e98e72c`. No writes outside assigned source prefix and this report.
+
+## GPT review directive (21:23Z): positive-genus same-body witness
+
+`Cdx25P1_41_PathSpecConverseAndPositiveGenus4D` direct Lean
+exit 0, zero warnings: the V3 certificate is not merely a weaker
+interface. `cdx25p1_pathSpec_of_specV3` gives the exact original
+`Cdx25p1ChildAPathSpec`. The truncated-slab plus actual outer
+entry conditions imply the *whole* 29/32-to-1 entry region by
+module 37, so the previously compiled taper assembly applies.
+`cdx25p1_selectedWide_realizes_puncture D p` gives a literal
+genus index for the SPECIFIED original puncture p (no existential
+switch to a puncture-free Sel); and
+`cdx25p1_selectedWide_meridian_room D x j` supplies an actual
+strictly positive full framed meridian exit (d ≤ 1/16), avoiding
+the entire literal body union, for every real genus index of the SAME
+D. Neither result asserts a complete meridian disk.
+
+Exact queued direct axiom output:
+```
+'Poincare4DModern.Core.cdx25p1_pathSpec_of_specV3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selectedWide_realizes_puncture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selectedWide_meridian_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The actual requested non-vacuity theorem is now prepared under
+`Cdx25P1_42_PositiveGenusSameBodyWitness4D`:
+`cdx25p1_exists_positive_genus_pathSpec_childA_meridianRoom`.
+Its input is the accepted stage-aware Case-A selection and a real
+`p : S2BPuncIdx Sel` (NOT a hypothesis on a supplied body or its
+certificate); it outputs one `D` over this very Sel together
+with its explicit genus index realizing p, OutCor, exact PathSpec,
+literal ChildA, direct longitude core-entry and full framed meridian
+exit room at every puncture. Awaiting completion of the actively
+building R2B_09D3 concrete geometric constructor. Until that module
+and this one compile, this theorem is **pending** and cannot be used
+to increment the closed-slot count. Full meridian continuation on that
+same body remains the additional ChildB burden.
+
+## GPT29-SAMEBODY — 05:31 MYT acknowledgment
+
+Read the new lead Msg 29. Withdrawn the uncompiled local 40 Slot-3
+adapter and its sleeping dependency watcher (no other lane/process
+or source touched): GPT's independent `GPTLead29SelectedBodySupplier4D`
+now exclusively owns that adapter. The 41 converse / puncture / full
+framed exit lemmas are compiled, Lake exit 0 (**4300 jobs**), with the
+verbatim direct outputs just above. This lane owns the distinct
+positive-genus same-D theorem 42 only; its source awaits the active
+original R2B_09D3 supplier build. Actual p is an explicit legal
+selection index, not a constructed proof that an arbitrary admitted
+input has one. The final ChildB continuation requires the actual
+`CdxUltra25WideCoreEntryCap` on precisely the D from this witness;
+the positive-length exit is not that full cap. No new conditional
+frontier, no modification of the frozen target.
+
+**Independent actual positive-genus partial witness (no 09D3 dependency):**
+`Cdx25P1_43_PositiveGenusReservedBody4D` /
+`cdx25p1_exists_positive_genus_reserved_body_and_meridian_room`
+passed queued direct Lean (exit 0, zero warnings). From a legal
+Case-A selection, its specified actual puncture p, and the admitted
+ClosedLoc, it **constructs** the globally closed, core/seam- and
+Stage-1-clear compact interior corridor at a prescribed positive
+normal floor; pre-thins G without changing the core maps, selected
+puncture sets or partner assignment; chooses the actual wide D;
+realizes p in that D's literal genus index; produces OutCor;
+reserves the whole compact corridor from that very body's carrier;
+and supplies every full framed meridian exit of strictly positive
+length on the same D. No extra assumption of a body, clearance
+cert or path spec. The corridor is a genuine interior reservation,
+not yet the matched actual straightened-entry path of 42, and
+the meridian exit is not yet the full meridian continuation/cap.
+The theorem therefore does not claim ChildA or ChildB closure.
+
+```
+'Poincare4DModern.Core.cdx25p1_exists_positive_genus_reserved_body_and_meridian_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+Module 43 single-target Lake build **exit 0 (4327 jobs)**; direct
+check exit 0, no target warnings, no banned tokens. SHA-256
+`87f16d8559294c366a5ec3b0dd2da9c6d88533d99411a9a499af74a3d33581a7`.
+Module 41 SHA-256
+`f961e89455b100faef62cd85e0dd81b580c214372958117f690488ad3b278902`.
+
+## GPT30-235 dependency status — 05:39 MYT
+
+Read lead Msg 30: upstream `R2B_09D3` task-235 ended **build failed**,
+and did not produce an artifact. The first reported genuine issue is
+line 235:14 (dependent chart mismatch), followed by 240:42 (nonexistent
+`hV_sub_Vinj` field; correct existing field is `hV_sub_inj`). The
+original author and GPT's exclusive extracted shell proof own the
+repairs. This lane will not edit or duplicate those proofs, the V15
+Slot-3 adapter, or the other meridian/input-witness lane. Full 42
+remains an uncompiled draft pending a green original supplier.
+The compiled independent positive-genus reserve witness 43 and
+converse/meridian-room results 41 do not depend on that failed build.
+
+## Final lane handoff — 2026-12-08 05:44 MYT
+
+Own-prefix inventory: 54 compiled artifacts, 1 pending source module. All new 30–39, 41 and 43 separately passed queued single-target builds and direct checks with zero warnings and exact standard dependencies. 40 was withdrawn in obedience to GPT29 exclusive ownership; no new frontier was created.
+
+- Pending `BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_42_PositiveGenusSameBodyWitness4D`, SHA-256 `c819f9020277328995acbc8d0e1087ee8a0f0e55d0da1903e0319fb7690d1db7`: **not compiled or gated**.
+
+The 42 dependency watcher explicitly timed out after 10 minutes; 09D3 still has no usable artifact. Lead Msg 30 confirms the earlier build failure and the compiled exact shell-lemma repair owned by GPT; the original author must incorporate it and complete the remaining proof. No duplicated 09D3, Slot-3 adapter, mixed-hit input proof, or ChildB continuation was attempted.
+
+**Exact accounting:** 43 constructs a concrete positive-genus reserved body and full framed meridian departure FROM a legal given puncture. It does not construct an admitted upstream input containing a puncture. 42 would add the actual longitude PathSpec and full ChildA on that same body, but is pending. Complete ChildB core-and-entry on the same body and the joint restoration/choice remain open. The old pure detour and V2 whole-slab obstructions are verified, not an obstruction to the frozen conjecture or the new V3 path. No closure-count decrement claimed.
+
+## GPT29-SAMEBODY continuation — 05:55 MYT, 2026-12-08
+
+**New distinct geometry for ChildB coexistence (NOT another frontier
+or Slot-3 adapter):** module
+`Cdx25P1_44_SimultaneousMeridianRooms4D` was built through the required
+queue, exit 0 (4349 jobs), target zero warnings; queued direct Lean also
+exit 0, no warnings. It proves that every full selected-meridian seam
+lies in its own literal compact outer shell; the seams are compact,
+and their pairwise disjointness and local finiteness produce a
+simultaneous family of pairwise disjoint locally finite *open* rooms.
+It also gives exact radial time rescaling of the **whole** framed
+departure, preserving strict positive time.
+
+Exact direct output:
+```
+'Poincare4DModern.Core.cdx25p1_meridianSeam_subset_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_meridianSeam_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_exists_simultaneous_meridian_rooms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4DModern.Core.cdx25p1_wideExit_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+SHA-256 `5a1e0176407ab00785508460605159c8deeefbf100c88f9abb7fcb923e09901f`.
+
+**Handoff to Cdx25B / Cdx25B2:** the next module
+`Cdx25P1_45_SimultaneousRegularMeridianExits4D` has passed queued
+direct Lean exit 0, zero warnings (single-target Lake pending at this
+timestamp). The theorem `cdx25p1_simultaneous_regular_meridian_exits`
+takes a FIXED selected D and a closed reservation Z disjoint from
+the entire literal body union. It chooses positive departure widths
+and regular full 4D annuli at ALL actual genus indices of D with:
+- exact bB boundary parameter equality on D.Body and exact shell
+  facing inner frame (not up to reparametrization);
+- full open annulus clearance from the wide carrier obstacle;
+- closed annulus Stage-3/exact-dual clearance and native diameter;
+- the **whole closed annulus** avoiding Z, and all closed annular
+  images locally finite and pairwise disjoint.
+
+The actual-index bijection
+`cdx25p1_selectedPuncEquiv D : Cdx25p1SelectedBodyPuncIdx D ≃ S2BPuncIdx Sel`
+is explicit; the wide index for `i : Cdx25p1SelectedBodyPuncIdx D`
+is `D.f i.1 i.2`. Thus the ChildB lane can retain precisely the
+already selected D and its ChildA corridor, including an optional
+preselected compact corridor Z. These are departure annuli only,
+not complete incoming annuli or `CdxUltra25WideCoreEntryCap`.
+
+At 05:55, task-306 R2B_09D3 has been running on the original author's
+modified source since 05:44 (Lean PID 39618), no olean yet. It is
+not the failed task-235. Do not duplicate or interrupt it. Msg 30
+amendments read; do not claim the pending module 42 or any full
+ChildA/body supplier compiled. Original positive-genus input
+existence is still a separate task and owned by the existing lanes.
+
+### 05:59 MYT verified update
+
+Module 45 single-target Lake **exit 0 (4352 jobs)**, target no warnings;
+queued direct Lean exit 0 and zero warnings. Source SHA-256
+`1560ca4c47880329f8a4970b4e254a7ae79f7a274421c96262d5faa9ef0d9eac`.
+
+Exact direct output:
+```
+'Poincare4DModern.Core.cdx25p1_selectedPuncEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_selectedPuncEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_regular_meridian_exit_in_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_meridianSeam_subset_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_simultaneous_regular_meridian_exits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+**Constructive same-body witness upgrade (no 09D3 import):**
+`Cdx25P1_46_PositiveGenusJointCorridorExits4D` /
+`cdx25p1_exists_positive_genus_joint_corridor_exits` single-target
+Lake **exit 0 (4379 jobs)**, target zero warnings. Source SHA-256
+`1849f45f14a519f80c41b28048b76bbb036e11af6238c6bd57915cee89fc14d3`.
+
+From a legal upstream Case-A selection with a SPECIFIED actual
+original puncture p and ClosedLoc, this theorem constructs the
+closed interior longitude reservation Z (prescribed normal floor
+and strict radial bands), pre-thins the generic family retaining
+its entire core maps and selected partners, and chooses ONE selected
+wide D with OutCor. It exhibits the literal genus index i matching p,
+explicit positive wide genus, and disjointness of D's entire body
+from Z. Crucially, the output now includes **one joint regular
+meridian exit family on all actual i**, preserving exact endpoint
+frames, all open-carrier and closed exact-core clearances, and native
+diameter; the ENTIRE closed annular images are mutually disjoint,
+locally finite, and each avoids Z. This is not a mere chosen-body
+hypothesis and is not a restatement of the final root. It strengthens
+43 / 65 from a pointwise exit to genuinely simultaneous global
+clearance. It does NOT construct the full ChildA taper or the full
+ChildB incoming cap. Do not decrement the residual count.
+
+Verbatim Lake output:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_46_PositiveGenusJointCorridorExits4D.lean:85:0: 'Poincare4DModern.Core.cdx25p1_exists_positive_genus_joint_corridor_exits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4379 jobs).
+```
+
+No banned tokens in 44–46 (raw scan); frozen and other-lane files
+untouched. In addition to the pre-reserved model corridor, module 47
+is being checked for simultaneous reservation of full framed
+strictly truncated portions of actual ChildA caps, to be used once
+the actual A data is available. At 05:59 the original author task-306
+is still live, with no usable 09D3 artifact.
+
+### 06:01 MYT — actual ChildA protection lemma (compiled)
+
+`Cdx25P1_47_ActualChildATruncationReservation4D` single-target Lake
+**exit 0 (4353 jobs)**, target zero warnings; SHA-256
+`8ff5828f32bf3cf4bda51976b3a76e6e96a2d7d39da0f742e33255d17e2a32ad`.
+This is independent of 09D3 and gives a stronger, exact handoff:
+given the actual literal A-cap family on D (not merely a prospective
+model corridor), its full framing family is locally finite.
+For ANY per-puncture radial cutoff `a i < 1`, the union of the
+closed truncated full framed ChildA images is closed and disjoint
+from the entire body. Apply module 45 with this exact union as Z.
+This proves the simultaneously chosen meridian exits can avoid every
+actual ChildA truncated interior, including near-entry annular
+bands up to any strict cutoff. It does not (and should not) require
+disjointness at the actual attaching seam or claim caps are already
+constructed. The A-cap hypothesis must come from the actual geometry,
+not a universally asserted shape-free factory.
+
+Verbatim Lake:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_47_ActualChildATruncationReservation4D.lean:94:0: 'Poincare4DModern.Core.cdx25p1_actualChildA_full_lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_47_ActualChildATruncationReservation4D.lean:95:0: 'Poincare4DModern.Core.cdx25p1_actualChildATruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_47_ActualChildATruncationReservation4D.lean:96:0: 'Poincare4DModern.Core.cdx25p1_actualChildATruncation_closed_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4353 jobs).
+```
+
+Read GPT31-STEREO; no duplicate stereo construction. The independently
+owned ChildALead_02B source includes a proposed Euc4 Bool-index
+local generic-cap witness and the legal-stage4 dichotomy; it has no
+usable compiled artifact at this check, and the former is not the
+full upstream Stage4 legal input. We did not edit or duplicate it.
+The new 44–47 are all compiled source witnesses (12 audited
+declarations), no banned tokens in their code. `Inv2` and all frozen
+files remain untouched. The active root and closure counts remain
+unchanged.
+
+### 06:04 MYT — task-306 failed, actual dependency blocker
+
+**09D3 ORIGINAL BUILD FAILED (task-306)**: PID 39202/39618 exited,
+no usable .olean. The read-only original author's task-306.log ends
+`error: build failed`. The first genuine errors are **289:12,
+291:12, invalid `▸` notation** (dependent equality transport), then
+361:6 linarith, 451:46 unsolved goals, 622:51 linarith, 718:8 whnf
+heartbeat timeout, followed by further pre/post-data declaration
+and field errors. This is NOT a geometric impossibility certificate.
+The original author and GPT retain exclusive ownership and already
+have GPT's exact shell lemma. This lane will not rewrite or duplicate
+09D3/Slot-3. Module 42 is still pending. No new freeze or closure count.
+
+### 06:06 MYT — full actual ChildA protection (not merely truncation)
+
+A stronger result supersedes the need to truncate ChildA for departure
+clearance: the torus model separates the **full** framed A and B
+attaching regions in its normal coordinates. In
+`Cdx25P1_48_ActualChildAFullSeamClear4D` the exact literal bA/bB
+ranges on ANY two actual indices are disjoint: different branches use
+disjoint body carriers, different punctures in one branch use disjoint
+torus carriers, and the same puncture uses the injective torus map
+and the previously compiled full attaching-region separation.
+Because the actual A open interiors miss every body, their **entire
+closed** framing union (including attaching regions) is closed and
+misses every B seam. It is NOT asserted disjoint from the whole body.
+
+Module 48 Lake exit 0 (4356 jobs), no target warnings, queued direct
+Lean exit 0 and no warnings. SHA-256
+`3be03a68ae2a49e0187d1670ffa7eae9a4d0739d9b836dc69f224a4bc519ae62`.
+Verbatim direct:
+```
+'Poincare4DModern.Core.cdx25p1_meridianSeam_eq_literal_bB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_literal_bA_bB_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_actualChildAFullUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4DModern.Core.cdx25p1_actualChildAFull_closed_clear_meridianSeams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+
+**Direct ChildB lane handoff:** import
+`Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_49_SimultaneousExitsOffActualChildA4D`.
+The theorem `cdx25p1_simultaneous_regular_exits_off_actualChildA D CA`
+needs only the SAME selected D and its actual complete **literal**
+ChildA family CA. It constructs regular meridian departures at all
+actual indices, all the exact endpoint/obstacle/diameter conditions
+of 45, pairwise disjointness and local finiteness of entire closed
+departure annuli, and disjointness of every such annulus from
+**the entire actual ChildA family including all boundary normal
+disks**. No extra geometric assumption about compatibility between
+the full A caps and the B departure is required. Neither D nor CA is
+changed. This does not assert that the subsequent B continuation
+or B cap is disjoint from A; the remaining full B construction is
+still owned by the ChildB lane.
+
+Module 49 single-target Lake exit 0 (4357 jobs), zero target warnings;
+SHA-256 `eeac16973dbd94c9a20bb8103b585d1f403c2e25f99505b3ea9142e7c8f2151d`.
+Verbatim:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_49_SimultaneousExitsOffActualChildA4D.lean:65:0: 'Poincare4DModern.Core.cdx25p1_simultaneous_regular_exits_off_actualChildA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4357 jobs).
+```
+
+Read the newest GPT31-STEREO amendments: S31S_00E2 and the lead's
+exact full-spec transfer have succeeded. No duplicate stereo
+proof was undertaken. The immediate real blockers are the failed
+09D3 full selected A supplier and the full B seam-to-shell
+continuation. Existing 42 remains pending and unchanged; 46
+constructs from a supplied legal p, while 49 preserves the full
+actual A once available. A local Euc4 generic-cap example (even if
+it compiles) must not be counted as a complete admitted Stage4
+input with Qv/S1/sep/ClosedLoc.
+
+### Final continuation handoff — 06:07 MYT
+
+Six new owned modules 44–49 have each passed individual queued
+single-target Lake builds and final queued direct Lean checks, exit
+0, zero target-source warnings, and no banned source tokens. (Lake
+replays diagnostics from old dependencies; no frozen-file warnings
+were repaired.) Total new audited declarations: **18** (44–47 count
+corrected to 13). All exact printouts are above; final direct checks
+for 46, 47, 49 also returned precisely the listed three standard
+dependencies. No new conditional root / Slot-3 adapter or universal
+factory was written.
+
+At this last check **ChildALead_02B has now acquired its own
+.olean**; its `childALead_euc4_concrete_positive_genus_caseA_witness`
+constructs a legal Bool-indexed generic-cap example in Euc4 with
+a physical mixed hit and an actual puncture. This is useful
+independent local non-vacuity, not an instance of the entire
+Stage4 Qv/S1/sep/ClosedLoc input. Its separate
+`childALead_arbitrary_legal_input_dichotomy` accounts for the
+no-puncture and given positive-selection branches. This lane
+has neither duplicated nor edited those source proofs.
+
+**Exact remaining status:** The full same-D positive-genus
+`ChildA + ChildB` instance and `CdxUltra25JointWideCoreEntry sep`
+are OPEN. Module 42 cannot be compiled because the protected
+09D3 task-306 failed and no usable supplier artifact exists.
+Module 46 is the actual positive-genus reserved-body and ALL
+regular meridian-exit witness from a legal given p; module 49
+constructs the fully compatible departure family once the actual
+ChildA family is available. These do not supply a full incoming
+meridian continuation or cap. Neither p-origin nor any full-root
+closure is claimed by these new lemmas. No k decrement, no change
+to frozen Inv2 or Pillar B.
+
+## GPT32-JOINT continuation — 06:18 MYT (2026-12-08)
+
+Read Msg 32: the root switch is exclusively owned by CLI_F3_V10_WIRE;
+the actual legal positive-Stage4 input construction is exclusively
+assigned to ChildALead_02B's author. No duplicate source, no new
+Slot-3 adapter. Keep Inv2/Pillar B untouched. We inspected the
+compiled `cdxUltra25_positiveJoint_actual_nonempty_stage1` in
+`CdxUltra25_PositiveJointUpstream4D`: this is genuine zero-hypothesis
+nonempty legal Stage1 on the Euclidean DET witness, but it stops
+before the actual `sep` and does not provide any Stage2 puncture.
+The local generic-family Bool example and the given-crossing
+results of ChildALead_02B likewise cannot replace the missing full
+legal Stage4 example. Task-341 (09D3 original owner) is still
+running and no artifact exists as of 06:18; do not call it closed.
+
+### Module 50: actual sphere-ready native departure + full ChildA protection
+
+`Cdx25P1_50_SphereReadyExitsOffActualChildA4D` queued Lake **exit 0**
+(4368 jobs, target 0 warnings). SHA256
+`7fe9a285f276b2248abd957168595e32491cc36d98a0c0bd27d0c92851fb1b62`.
+First attempt timed out at an image-inclusion tactic; replacement by
+explicit preimage witnesses resolved it (second compile 10s).
+The result is stricter than 49 for the actual ChildB assembly:
+the native annulus is the literal map used by
+`Cdx25BWideExitReady` / `Cdx25BWideIncomingCorridor` and
+`cdx25B_wide_coreEntry_of_incoming`. For every actual index of the
+same literal D, keep the prescribed V2 sphere, shorten its positive
+width to any specified positive upper bound, and obtain pairwise
+disjoint locally finite full native departure images all disjoint
+from the entire actual CA family, including full boundary frames.
+No free sphere or body switch. The chosen CA and sphere data are
+inputs here, not claimed outputs of 50.
+
+Verbatim successful target build:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_50_SphereReadyExitsOffActualChildA4D.lean:127:0: 'Poincare4DModern.Core.cdx25p1_wideExitReady_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_50_SphereReadyExitsOffActualChildA4D.lean:128:0: 'Poincare4DModern.Core.cdx25p1_nativeExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_50_SphereReadyExitsOffActualChildA4D.lean:129:0: 'Poincare4DModern.Core.cdx25p1_sphereReady_exit_in_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_50_SphereReadyExitsOffActualChildA4D.lean:130:0: 'Poincare4DModern.Core.cdx25p1_simultaneous_sphereReady_exits_off_actualChildA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4368 jobs).
+```
+
+**ChildB handoff:** Use `cdx25p1_sphereReady_exit_in_room` for a
+prescribed full-seam room and upper bound on departure length, or
+the simultaneous theorem for a fixed actual D and CA. The exact
+native exit image is `cdx25p1_nativeExit D i d '' cdx25B_annulus`.
+No reparametrization or loss of the actual full q map in the B
+join. This does not demand global A/B top-cap disjointness (not a
+field of the literal V3 assembly). Only shell-side departure
+clearance is provided.
+
+Read-only now compiled: `S31S_00E3_MasterStereoPuncture4D` and
+`Cdx25B2_34_DualSphereClosure4D`; module 51 is queued to construct
+the *actual* V2 paired spheres and vertical base exits for all
+original indices, with these same protected sphere-ready shell
+departures and additionally disjointness from the associated full
+base-side annulus. No dependency on an assumed stereo profile.
+
+### Module 51: actual V2 sphere + base-side annulus, with protected shell-side exit
+
+`Cdx25P1_51_ActualSpheresAndBaseExitsOffChildA4D` queued Lake
+**exit 0 (4525 jobs)**, target zero warnings, SHA256
+`1bdbd4463656ed73eb175beecc6596a4e389aa7cc05d19dba633f546d12c7808`.
+The first build encountered a dependent record elaboration timeout;
+the existential form of its actual data compiled in 12s. It invokes
+the now-compiled `cdx25B2_dualSpherePieceV2` and
+`cdx25B_wide_vertical_base_exit`, constructing an actual sphere
+with filled pairings and actual regular sphere-to-native-base exit
+for *every* original index on one D. The output includes all native
+base endpoint equations, complete carrier/exact/sphere clearances
+and control budget, and simultaneous sphere-ready shell exits:
+each of the latter avoids both the entire actual CA family AND
+its own associated entire closed base-side annulus. This supplies
+the base-vs-shell cross-piece clearance required by
+`cdx25B_wide_coreEntry_of_three_pieces` (83); no new B factory,
+no stereo assumption, no second D. It remains a construction
+on the given D and actual CA, not a full B cap.
+
+Verbatim successful target build:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_51_ActualSpheresAndBaseExitsOffChildA4D.lean:140:0: 'Poincare4DModern.Core.cdx25p1_selectedPartnerTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_51_ActualSpheresAndBaseExitsOffChildA4D.lean:141:0: 'Poincare4DModern.Core.cdx25p1_actual_sphere_base_exit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_51_ActualSpheresAndBaseExitsOffChildA4D.lean:142:0: 'Poincare4DModern.Core.cdx25p1_actual_spheres_base_and_Aprotected_departures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4525 jobs).
+```
+
+**Major read-only handoff at 06:24:** `ChildALead_03_CloseV15Slot3_4D`
+has a compiled artifact (06:20) with
+`childALead_03_exists_selectedWide_caseA_body_and_childA` and
+`childALead_03_v15_slot3_uncond`. The original protected 09D3
+task-341 is still running; no new adapter or duplicate producer
+has been written. Instead module 52 consumes the independently
+compiled ChildALead_03 supplier directly, retains the exact original
+G/Sel and specified p, and combines its actual literal CA / corrected
+specification with the paired sphere and both regular meridian
+endpoints from 51. This bypasses the *compilation dependency*
+of the old 42 draft, not the missing original full B connector.
+
+### Module 52: **actual ChildA + paired B endpoints on the same positive-genus D**
+
+`Cdx25P1_52_PositiveActualChildAAndMeridianEndpoints4D` queued
+Lake **exit 0 (4591 jobs)**, compile 10s, target zero warnings,
+SHA-256 `c96405c075f9c57e454f3b68301fea92f539fdd415d0df96bcf32b33ed0c8326`.
+
+The theorem
+`Poincare4DModern.Core.cdx25p1_positive_actual_childA_and_meridian_endpoints`
+is the constructive given-p non-vacuity checkpoint. In contrast to
+42/43/46/49, it constructs **actual** D with **actual literal CA**
+and the complete corrected `Cdx25p1ChildAPathSpec D.Body` from the
+legal upstream parameters and the original supplied p, all on the
+original G/Sel. The index j literally satisfies
+`cdx25p1_selectedPunc D p.1 j = p`, `0 < (D.B.branch p.1).g`.
+It also produces the OutCor certificate, all literal native A
+`CdxUltra25WideCoreEntryCap` witnesses, actual paired V2 sphere at
+the specific partner, actual full regular sphere-to-base annulus
+with exact normal parameter equations and requested budget, and
+native `Cdx25BWideExitReady` at the exact same D.B, p.1, D.f p.1 j.
+The shell-side exit avoids the entire actual CA family and its own
+closed base-side annulus. Neither A-spec nor A-cap nor a paired
+sphere nor a base or shell endpoint is a hypothesis.
+
+Verbatim:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_52_PositiveActualChildAAndMeridianEndpoints4D.lean:85:0: 'Poincare4DModern.Core.cdx25p1_positive_actual_childA_and_meridian_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4591 jobs).
+```
+
+**Separate accounting:** The legal full Stage4 positive input
+(origin of p) is still being constructed by the designated
+ChildALead author. 52 takes p as INPUT, so it is not that closed
+instance. Also 52's meridian output is paired V2 sphere plus
+both regular endpoints, NOT a full
+`CdxUltra25WideCoreEntryCap D.B p.1 ((D.B.branch p.1).bB (D.f p.1 j))`.
+The actual middle regular connector with full seam matches and
+cross-piece clearances remains with ChildB lanes. No root or
+joint-hypothesis decrement. The prior pending 42 is unchanged;
+it is no longer the critical dependency for this given-p result.
+There is still no claimed obstruction to the V15 actual joint
+interface or to frozen Inv2.
+
+**Root state read-only:** coordinator's GPT32-JOINT receipt
+now records the root's switch to the three-witness-chain theorem
+and three real pending geometry slots. We did not edit it.
+
+### Module 53: descent-reserve entry without changing the protected departure
+
+`Cdx25P1_53_KeepProtectedDepartureIntoDescent4D` queued Lake
+**exit 0 (4603 jobs)**, 11s, target zero warnings, SHA-256
+`d4a72eb2c0d8e7385bcfd0ab8b58a952de3c9fcc2cc8d3593dbed1eb0c3b3f53`.
+The exact `cdx25p1_keep_nativeExit_into_descentReserve` keeps the
+*already chosen* width d from modules 51/52 rather than choosing a
+new departure. For ANY positive descent angle threshold it chooses
+a positive normal narrowing of the opposite (incoming) end,
+with its full disk in `cdxUltra25_selectedDescentReserve`, and
+keeps the original literal full bB attaching region exactly.
+The result includes both closed- and open-annulus image inclusions
+into the exact earlier native exit. Thus every 51/52 A-protection,
+base-annulus cross-piece clearance, sphere clearance, exact carrier
+clearance and diameter inequality transfers by monotonicity. This
+can also be consumed by 91's more general regular-exit interface;
+no dependency on a hypothetical new body or separate ChildA witness.
+
+Verbatim:
+```
+info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_53_KeepProtectedDepartureIntoDescent4D.lean:84:0: 'Poincare4DModern.Core.cdx25p1_keep_nativeExit_into_descentReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (4603 jobs).
+```
+
+### GPT33-SAME-D-EXIT receipt / final handoff (06:29 MYT)
+
+Read and complied with Msg 33. Lead independently accepted
+ChildALead_03's source, has independently compiled the same-D vertical
+exit combination, and explicitly recognized this lane's compiled 52.
+The actual complete CA, corrected SpecV3/PathSpec, exact positive genus
+index and both real ChildB endpoints are now together in module 52
+**for a legal supplied p**. For all actual indices, choose the body
+and CA once with ChildALead_03 and use module 51 directly.
+Use module 53 if the torus-side incoming path requires a narrow
+descent-reserve frame while preserving the exact original protected
+exit already chosen in 51/52. The full mid-connector remains with
+the existing ChildB principal authors; no duplicate work on their
+middle seam was undertaken. No substitute universal body factory.
+
+All four new modules 50–53: individually successful queued Lake
+builds, nine audited declarations (seven theorems and two definitions) with the exact three standard
+axioms, zero target-source warnings, raw forbidden-token scan zero,
+445 total source lines. Existing dependency warning replays are
+unchanged. No edits to frozen Inv2, Pillar B, other prefixes, synced
+sources, root, or lakefile; no prohibited Git or global Lake commands.
+At the last check task-341 (09D3) is still running with no artifact.
+We have a separate compiled supplier and do not depend on this task.
+
+**OPEN / no closure claimed:** (1) actual full legal Stage2 puncture
+input (p-origin) still belongs to its designated positive-witness
+author; (2) full middle framed meridian seam continuation, which
+must join the actual paired sphere/base exit to the already chosen
+shell exit, avoiding all specified obstacles and preserving all
+parameters; (3) the resulting B-cap at D.B, p.1, D.f p.1 j, then
+all-j family on that same D and actual joint root. The root now has
+three pending geometry slots (owner's GPT32 receipt); neither
+`CdxUltra25JointWideCoreEntry sep` nor the joint V15 slot is closed
+by this lane. No k decrement, no root-ready marker, no auto-chain.

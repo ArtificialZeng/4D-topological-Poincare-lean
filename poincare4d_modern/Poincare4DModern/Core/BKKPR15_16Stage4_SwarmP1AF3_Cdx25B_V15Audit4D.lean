@@ -1,0 +1,12 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_ContinuationAudit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_58_V15SelectedChildB4D
+
+/-! Audit of wide taper, actual turn and V15 witness-chain adapters. -/
+namespace Poincare4DModern.Core
+#print axioms cdx25B_pinch_preserves_normal
+#print axioms cdx25B_old_framed_exit_radial_lower
+#print axioms cdx25B_wide_exit_taper_ready
+#print axioms cdx25B_carrier_base_turn_exists
+#print axioms cdx25B_v15_childB_of_selected_incoming
+#print axioms cdx25B_v15_joint_of_selected_incoming
+end Poincare4DModern.Core

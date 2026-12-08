@@ -79,29 +79,29 @@ private def caseASepThinParB
   SwarmV5.swarmGuideCapCastBoundary (caseASep_parB_bdy_eq_of_sep sep k j h)
     ((M_thin l).swarmParSubCap sgn (extra05E_abs_neg_eight_le_half hb.1) hb.2.1 hb.2.2)
 
-private lemma caseASepThinParB_core_eq
+private lemma caseASepThinParB_core_exists
     (sep : Extra05Round1SeparatedCapsV2Gen η_cap η_pre2 η_sep Qv hLift outCaps S1)
     (M_thin : ∀ l : Qv.Q.S.κ,
       SmoothCap4D (preparedCapBoundary (Qv.Q.transverseSurface l) (extra05_capBIdx Qv l)))
     (k : Qv.Q.S.κ) (j : Fin (S1.T k).stage.toThickened.genus)
     (h : S1.isParTorus k (j.cast (sep.hG_eq k))) (u : ClosedD2) :
-    let j' := j.cast (sep.hG_eq k)
-    let l := S1.parTorusLabel k j' h
-    let α := S1.parTorusAlpha k j' h
-    let hb := S1.parTorus_bounds k j' h
-    (caseASepThinParB sep M_thin k j h).disc.core u =
-      (M_thin l).disc.framing
-        (⟨swarmPuncDiskDiffeo2D.toEquiv u.1, by
-          rw [mem_closedBall_zero_iff, norm_swarmPuncDiskDiffeo2D]
-          exact mem_closedBall_zero_iff.mp u.2⟩,
-         ⟨SwarmV5.swarmCapOffset (-(8 * α)), by
-          rw [mem_closedBall_zero_iff, SwarmV5.swarmCapOffset_norm]
-          exact (extra05E_abs_neg_eight_le_half hb.1).trans (by norm_num)⟩) := by
-  dsimp only [caseASepThinParB]
+    ∃ p : StandardHandle,
+      (p.1 : Euc 2) = swarmPuncDiskDiffeo2D.toEquiv u.1 ∧
+      (p.2 : Euc 2) = SwarmV5.swarmCapOffset (-(8 * S1.parTorusAlpha k (j.cast (sep.hG_eq k)) h)) ∧
+      (caseASepThinParB sep M_thin k j h).disc.core u =
+        (M_thin (S1.parTorusLabel k (j.cast (sep.hG_eq k)) h)).disc.framing p := by
   let j' := j.cast (sep.hG_eq k)
   let l := S1.parTorusLabel k j' h
   let sgn := S1.parTorusSgn k j' h
+  let α := S1.parTorusAlpha k j' h
   let hb := S1.parTorus_bounds k j' h
+  refine ⟨(⟨swarmPuncDiskDiffeo2D.toEquiv u.1, by
+      rw [mem_closedBall_zero_iff, norm_swarmPuncDiskDiffeo2D]
+      exact mem_closedBall_zero_iff.mp u.2⟩,
+    ⟨SwarmV5.swarmCapOffset (-(8 * α)), by
+      rw [mem_closedBall_zero_iff, SwarmV5.swarmCapOffset_norm]
+      exact (extra05E_abs_neg_eight_le_half hb.1).trans (by norm_num)⟩), rfl, rfl, ?_⟩
+  dsimp only [caseASepThinParB]
   change (SwarmV5.swarmGuideCapCastBoundary (caseASep_parB_bdy_eq_of_sep sep k j h)
     ((M_thin l).swarmParSubCap sgn (extra05E_abs_neg_eight_le_half hb.1) hb.2.1 hb.2.2)).disc.framing
     (u, ⟨0, mem_closedBall_self zero_le_one⟩) = _
@@ -143,23 +143,13 @@ private lemma caseASepThinParB_inner_disj_ownSlab
     (caseASepThinParB sep M_thin k j h).disc.core u ∉ (Qv.Q.cornerChart l).chart.scaledEmbed ''
       (swarmModelMeridianB.framing '' {q : StandardHandle | (1 / 2 : ℝ) ≤ ‖(q.1 : Euc 2)‖ ∧ (q.2 : Euc 2) 1 = 0}) := by
   dsimp only
-  let j' := j.cast (sep.hG_eq k)
-  let l := S1.parTorusLabel k j' h
-  let C := M_thin l
   rintro ⟨_, ⟨q, ⟨hq1, _⟩, rfl⟩, hqEq⟩
-  have hq_thin : C.disc.framing q = (Qv.Q.cornerChart l).chart.scaledEmbed (swarmModelMeridianB.framing q) :=
-    (hThin_col l q hq1).trans (sep.validMB1.hCollar l q hq1)
-  have hEq' : C.disc.framing q = C.disc.framing
-      (⟨swarmPuncDiskDiffeo2D.toEquiv u.1, by
-        rw [mem_closedBall_zero_iff, norm_swarmPuncDiskDiffeo2D]; exact mem_closedBall_zero_iff.mp u.2⟩,
-       ⟨SwarmV5.swarmCapOffset (-(8 * S1.parTorusAlpha k j' h)), by
-        rw [mem_closedBall_zero_iff, SwarmV5.swarmCapOffset_norm]
-        exact (extra05E_abs_neg_eight_le_half (S1.parTorus_bounds k j' h).1).trans (by norm_num)⟩) :=
-    hq_thin.trans (hqEq.trans (caseASepThinParB_core_eq sep M_thin k j h u))
-  have hPair := hThin_inj l hEq'
-  have hfst : ‖(q.1 : Euc 2)‖ = ‖swarmPuncDiskDiffeo2D.toEquiv u.1‖ :=
-    congrArg (fun p : StandardHandle => ‖(p.1 : Euc 2)‖) hPair
-  rw [norm_swarmPuncDiskDiffeo2D] at hfst
+  obtain ⟨p, hp1, _, hCore⟩ := caseASepThinParB_core_exists sep M_thin k j h u
+  have hq_thin := (hThin_col (S1.parTorusLabel k (j.cast (sep.hG_eq k)) h) q hq1).trans
+    (sep.validMB1.hCollar _ q hq1)
+  have hPair : q = p := hThin_inj _ (hq_thin.trans (hqEq.trans hCore))
+  have hfst : ‖(q.1 : Euc 2)‖ = ‖(p.1 : Euc 2)‖ := congrArg (fun x : StandardHandle => ‖(x.1 : Euc 2)‖) hPair
+  rw [hp1, norm_swarmPuncDiskDiffeo2D] at hfst
   linarith
 
 private lemma caseASep_thin_framing_eq_cast
@@ -169,6 +159,7 @@ private lemma caseASep_thin_framing_eq_cast
     (M_thin a).disc.framing q = (M_thin b).disc.framing q := by
   subst hab; rfl
 
+set_option maxHeartbeats 600000 in
 private theorem caseASep_build_sep_of_thin
     (sep : Extra05Round1SeparatedCapsV2Gen η_cap η_pre2 η_sep Qv hLift outCaps S1)
     {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ} {Z_extra : Set M}
@@ -185,7 +176,8 @@ private theorem caseASep_build_sep_of_thin
     (hThin_disj : ∀ l, Disjoint ((M_thin l).disc.framing '' {p : StandardHandle | ‖(p.1 : Euc 2)‖ ≤ 1 / 2})
       (caseASepInnerPushoffObs sep l)) :
     ∃ sep' : Extra05Round1SeparatedCapsV2Gen η_cap η_pre2 η_sep Qv hLift outCaps S1,
-      sep'.hG_eq = sep.hG_eq ∧
+      (sep'.hG_eq = sep.hG_eq ∧ sep'.M_A1 = sep.M_A1 ∧ sep'.M_B1 = sep.M_B1 ∧
+        sep'.Z_fill_sep = sep.Z_fill_sep) ∧
       (∀ (x y : SwarmV5.SwarmOblig2BParBranchIdx S1 sep'.hG_eq) (u v : ClosedD2),
         x.2.1.isRight = true → y.2.1.isRight = true →
         (extra05E_sub25_initCap sep' x).disc.core u =
@@ -201,10 +193,10 @@ private theorem caseASep_build_sep_of_thin
       (C_parB' k j h).disc.core u ∈
         (M_thin (S1.parTorusLabel k (j.cast (sep.hG_eq k)) h)).disc.framing ''
           {p : StandardHandle | ‖(p.1 : Euc 2)‖ ≤ 1 / 2} := by
-    rw [caseASepThinParB_core_eq sep M_thin k j h u]
-    refine ⟨_, ?_, rfl⟩
-    change ‖swarmPuncDiskDiffeo2D.toEquiv u.1‖ ≤ 1 / 2
-    rw [norm_swarmPuncDiskDiffeo2D]; exact hu.le
+    obtain ⟨p, hp1, _, hCore⟩ := caseASepThinParB_core_exists sep M_thin k j h u
+    refine ⟨p, ?_, hCore.symm⟩
+    change ‖(p.1 : Euc 2)‖ ≤ 1 / 2
+    rw [hp1, norm_swarmPuncDiskDiffeo2D]; exact hu.le
   have hSmall (k : Qv.Q.S.κ) (j : Fin (S1.T k).stage.toThickened.genus)
       (h : S1.isParTorus k (j.cast (sep.hG_eq k))) :
       HasControlDiameter r η_sep (Set.range (C_parB' k j h).disc.framing) := by
@@ -230,28 +222,30 @@ private theorem caseASep_build_sep_of_thin
       · rw [extra05_exactDualCore_eq_neckSlab_union_innerCore Qv m (sep.M_B1 m) (sep.validMB1.hCollar m)] at hD
         rcases hD with hNS | ⟨v, _, hvEq⟩
         · by_cases hml : m = l
-          · subst hml
+          · subst m
             rcases hNS with hNeck | hSlab
-            · exact Set.disjoint_left.mp (hThin_disj m) hIn (Or.inl (Or.inr hNeck))
+            · exact Set.disjoint_left.mp (hThin_disj l) hIn (Or.inl (Or.inr hNeck))
             · exact caseASepThinParB_inner_disj_ownSlab sep M_thin hThin_col hThin_inj k j h u hult hSlab
           · exact Set.disjoint_left.mp (hThin_disj l) hIn (Or.inr (mem_iUnion.mpr ⟨⟨m, hml⟩, hNS⟩))
-        · by_cases hml : m = l
-          · have hvEq' : (M_thin l).disc.framing (v, ⟨0, mem_closedBall_self zero_le_one⟩) =
-                (C_parB' k j h).disc.core u := by
-              rw [← hml]; exact (hThin_core m v).trans hvEq
-            have hvEq'' := hvEq'.trans (caseASepThinParB_core_eq sep M_thin k j h u)
-            have hPair := hThin_inj l hvEq''
-            have hsnd : ‖(0 : Euc 2)‖ = ‖SwarmV5.swarmCapOffset (-(8 * S1.parTorusAlpha k (j.cast (sep.hG_eq k)) h))‖ :=
-              congrArg (fun p : StandardHandle => ‖(p.2 : Euc 2)‖) hPair
+        · obtain ⟨p, _, hp2, hCore⟩ := caseASepThinParB_core_exists sep M_thin k j h u
+          by_cases hml : m = l
+          · subst m
+            have hvEq' : (M_thin l).disc.framing (v, ⟨0, mem_closedBall_self zero_le_one⟩) =
+                (M_thin l).disc.framing p := by
+              change (M_thin l).disc.core v = (M_thin l).disc.framing p
+              exact (hThin_core l v).trans (hvEq.trans hCore)
+            have hPair : (v, ⟨0, mem_closedBall_self zero_le_one⟩) = p := hThin_inj l hvEq'
+            have hsnd := congrArg (fun x : StandardHandle => ‖(x.2 : Euc 2)‖) hPair
             have hαpos : 0 < S1.parTorusAlpha k (j.cast (sep.hG_eq k)) h :=
               (hClear.1 ⟨k, j.cast (sep.hG_eq k), h⟩).1
-            rw [norm_zero, SwarmV5.swarmCapOffset_norm, abs_neg, abs_mul,
+            simp only [hp2, norm_zero, SwarmV5.swarmCapOffset_norm, abs_neg, abs_mul,
               abs_of_pos (by norm_num : (0 : ℝ) < 8), abs_of_pos hαpos] at hsnd
             linarith
           · have hvEq' : (M_thin m).disc.framing (v, ⟨0, mem_closedBall_self zero_le_one⟩) =
-                (C_parB' k j h).disc.core u := (hThin_core m v).trans hvEq
-            have hEq'' := hvEq'.trans (caseASepThinParB_core_eq sep M_thin k j h u)
-            exact Set.disjoint_left.mp (hThin_pw hml) ⟨_, hEq''⟩ ⟨_, rfl⟩
+                (M_thin l).disc.framing p := by
+              change (M_thin m).disc.core v = (M_thin l).disc.framing p
+              exact (hThin_core m v).trans (hvEq.trans hCore)
+            exact Set.disjoint_left.mp (hThin_pw hml) ⟨_, hvEq'⟩ ⟨p, rfl⟩
   have hOwnStage1 (k : Qv.Q.S.κ) (j : Fin (S1.T k).stage.toThickened.genus)
       (h : S1.isParTorus k (j.cast (sep.hG_eq k))) :
       Disjoint ((C_parB' k j h).disc.core '' {u : ClosedD2 | (u : Euc 2) ∈ OpenD2})
@@ -302,9 +296,9 @@ private theorem caseASep_build_sep_of_thin
           (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hBdy)))))
       · rcases mem_iUnion.mp hNS with ⟨m, hm⟩
         by_cases hml : m = l
-        · subst hml
+        · subst m
           rcases hm with hNeck | hSlab
-          · exact Set.disjoint_left.mp (hThin_disj m) hIn (Or.inl (Or.inr hNeck))
+          · exact Set.disjoint_left.mp (hThin_disj l) hIn (Or.inl (Or.inr hNeck))
           · exact caseASepThinParB_inner_disj_ownSlab sep M_thin hThin_col hThin_inj k j h u hult hSlab
         · exact Set.disjoint_left.mp (hThin_disj l) hIn (Or.inr (mem_iUnion.mpr ⟨⟨m, hml⟩, hm⟩))
   have hCresc (m k : Qv.Q.S.κ) (j : Fin (S1.T k).stage.toThickened.genus)
@@ -319,7 +313,7 @@ private theorem caseASep_build_sep_of_thin
         (Or.inl (Or.inl (Or.inl (Or.inr (mem_iUnion.mpr ⟨m, hC⟩)))))
   let sep' := caseASep_replace_sep_CparB sep C_parB' (caseASepThinParB_col sep M_thin hThin_col)
     hSmall hDisjM1 hOwnStage1 hExt hObs hCresc
-  refine ⟨sep', rfl, ?_⟩
+  refine ⟨sep', ⟨rfl, rfl, rfl, rfl⟩, ?_⟩
   intro x y u v hx hy hEq
   rcases x with ⟨kx, ⟨jx | jx, hpx⟩⟩; · simp at hx
   rcases y with ⟨ky, ⟨jy | jy, hpy⟩⟩; · simp at hy
@@ -327,18 +321,19 @@ private theorem caseASep_build_sep_of_thin
   let jy' := jy.cast (sep.hG_eq ky)
   let lx := S1.parTorusLabel kx jx' hpx
   let ly := S1.parTorusLabel ky jy' hpy
-  have hEq' : (M_thin lx).disc.framing _ = (M_thin ly).disc.framing _ :=
-    (caseASepThinParB_core_eq sep M_thin kx jx hpx u).symm.trans
-      (hEq.trans (caseASepThinParB_core_eq sep M_thin ky jy hpy v))
+  obtain ⟨px, hpx1, hpx2, hCoreX⟩ := caseASepThinParB_core_exists sep M_thin kx jx hpx u
+  obtain ⟨py, hpy1, hpy2, hCoreY⟩ := caseASepThinParB_core_exists sep M_thin ky jy hpy v
+  have hEq' : (M_thin lx).disc.framing px = (M_thin ly).disc.framing py :=
+    hCoreX.symm.trans (hEq.trans hCoreY)
   have hl_eq : lx = ly := by
     by_contra hne
-    exact Set.disjoint_left.mp (hThin_pw hne) ⟨_, rfl⟩ ⟨_, hEq'.symm⟩
-  have hPair := hThin_inj lx (hEq'.trans (caseASep_thin_framing_eq_cast M_thin hl_eq.symm _))
+    exact Set.disjoint_left.mp (hThin_pw hne) ⟨px, rfl⟩ ⟨py, hEq'.symm⟩
+  have hPair : px = py := hThin_inj lx (hEq'.trans (caseASep_thin_framing_eq_cast M_thin hl_eq.symm py))
   have hu_eq : u = v := Subtype.ext (swarmPuncDiskDiffeo2D.toEquiv.injective
-    (congrArg (fun p : StandardHandle => (p.1 : Euc 2)) hPair))
+    (hpx1.symm.trans ((congrArg (fun p : StandardHandle => (p.1 : Euc 2)) hPair).trans hpy1)))
   have hα_eq : S1.parTorusAlpha kx jx' hpx = S1.parTorusAlpha ky jy' hpy := by
     have hOff := SwarmV5.swarmCapOffset_injective
-      (congrArg (fun p : StandardHandle => (p.2 : Euc 2)) hPair)
+      (hpx2.symm.trans ((congrArg (fun p : StandardHandle => (p.2 : Euc 2)) hPair).trans hpy2))
     linarith
   have hsig_eq : (⟨kx, jx'⟩ : Σ k, Fin (S1.C k).g) = ⟨ky, jy'⟩ := by
     by_contra hne_sig
@@ -349,6 +344,38 @@ private theorem caseASep_build_sep_of_thin
   have hj_eq : jx = jy := Fin.ext (by simpa [jx', jy'] using congrArg Fin.val hj')
   subst hj_eq
   exact Prod.ext rfl hu_eq
+
+/-- Base-preserving variant of `caseASep_exists_embedded_B_sep_of_clean_MB1`, additionally
+recording exact preservation of `M_A1`, `M_B1`, and `Z_fill_sep`. -/
+theorem caseASep_exists_embedded_B_sep_preserve_base_of_clean_MB1
+    (sep : Extra05Round1SeparatedCapsV2Gen η_cap η_pre2 η_sep Qv hLift outCaps S1)
+    (hFull : SwarmP1AStage3ExtraFull η P Qv hLift)
+    {ε : SwarmV5.SwarmV4CapLabel Qv → ℝ} {Z_extra : Set M}
+    (hClear : P1AStage4Stage1Clear ε Z_extra S1)
+    (hMB1_inj : ∀ k l (u v : ClosedD2),
+      (sep.M_B1 k).disc.core u = (sep.M_B1 l).disc.core v → (k, u) = (l, v))
+    (hMB1_disj_MA1 : ∀ k m,
+      Disjoint (Set.range (sep.M_B1 k).disc.core) (Set.range (sep.M_A1 m).disc.core))
+    (hMB1_inner_outerB : ∀ k l (u : ClosedD2), ‖(u : Euc 2)‖ < 1 / 2 →
+      (sep.M_B1 k).disc.core u ∉ (Qv.Q.cornerChart l).chart.scaledEmbed ''
+        (swarmModelMeridianB.framing '' {q : StandardHandle | (1 / 2 : ℝ) ≤ ‖(q.1 : Euc 2)‖}))
+    (hMA1_inner_outerB : ∀ k l (u : ClosedD2), ‖(u : Euc 2)‖ < 1 / 2 →
+      (sep.M_A1 k).disc.core u ∉ (Qv.Q.cornerChart l).chart.scaledEmbed ''
+        (swarmModelMeridianB.framing '' {q : StandardHandle | (1 / 2 : ℝ) ≤ ‖(q.1 : Euc 2)‖})) :
+    ∃ sep' : Extra05Round1SeparatedCapsV2Gen η_cap η_pre2 η_sep Qv hLift outCaps S1,
+      (sep'.hG_eq = sep.hG_eq ∧ sep'.M_A1 = sep.M_A1 ∧ sep'.M_B1 = sep.M_B1 ∧
+        sep'.Z_fill_sep = sep.Z_fill_sep) ∧
+      (∀ (x y : SwarmV5.SwarmOblig2BParBranchIdx S1 sep'.hG_eq) (u v : ClosedD2),
+        x.2.1.isRight = true → y.2.1.isRight = true →
+        (extra05E_sub25_initCap sep' x).disc.core u =
+          (extra05E_sub25_initCap sep' y).disc.core v → (x, u) = (y, v)) := by
+  obtain ⟨hInjHalf, hPwHalf⟩ := caseASep_MB1_half_inj_and_pw sep hFull hMB1_inj hMB1_inner_outerB
+  obtain ⟨M_thin, hCol, hSub, hCore, hInj, hPw, hDisj⟩ :=
+    caseASep_exists_thinHalfCollar_family_inj_pw_avoid sep.M_B1 (extra05E_sep_MB1_lf sep)
+      hInjHalf hPwHalf (caseASepInnerPushoffObs sep)
+      (caseASep_innerPushoffObs_isClosed sep hFull)
+      (caseASep_innerPushoffObs_disj_SInner sep hFull hClear hMB1_disj_MA1 hMA1_inner_outerB)
+  exact caseASep_build_sep_of_thin sep hClear M_thin hCol hSub hCore hInj hPw hDisj
 
 /-- **Constructive Replacement of `sep.C_parB` from Clean `sep.M_B1`**:
 Requires **ZERO** injectivity or separation hypotheses on original `sep.C_parB`! Thinning `sep.M_B1`
@@ -376,13 +403,9 @@ theorem caseASep_exists_embedded_B_sep_of_clean_MB1
         x.2.1.isRight = true → y.2.1.isRight = true →
         (extra05E_sub25_initCap sep' x).disc.core u =
           (extra05E_sub25_initCap sep' y).disc.core v → (x, u) = (y, v)) := by
-  obtain ⟨hInjHalf, hPwHalf⟩ := caseASep_MB1_half_inj_and_pw sep hFull hMB1_inj hMB1_inner_outerB
-  obtain ⟨M_thin, hCol, hSub, hCore, hInj, hPw, hDisj⟩ :=
-    caseASep_exists_thinHalfCollar_family_inj_pw_avoid sep.M_B1 (extra05E_sep_MB1_lf sep)
-      hInjHalf hPwHalf (caseASepInnerPushoffObs sep)
-      (caseASep_innerPushoffObs_isClosed sep hFull)
-      (caseASep_innerPushoffObs_disj_SInner sep hFull hClear hMB1_disj_MA1 hMA1_inner_outerB)
-  exact caseASep_build_sep_of_thin sep hClear M_thin hCol hSub hCore hInj hPw hDisj
+  obtain ⟨sep', hBase, hB⟩ := caseASep_exists_embedded_B_sep_preserve_base_of_clean_MB1 sep hFull hClear
+    hMB1_inj hMB1_disj_MA1 hMB1_inner_outerB hMA1_inner_outerB
+  exact ⟨sep', hBase.1, hB⟩
 
 end ThinReplacementBuilder
 
@@ -473,6 +496,7 @@ theorem caseASep_exists_B_core_inj_generic_of_orig_M1_clean
 
 end CanonicalCleanEndpoints
 
+#print axioms caseASep_exists_embedded_B_sep_preserve_base_of_clean_MB1
 #print axioms caseASep_exists_embedded_B_sep_of_clean_MB1
 #print axioms caseASep_exists_B_core_inj_generic_of_clean_MB1
 #print axioms caseASep_exists_B_core_inj_generic_of_orig_M1_clean

@@ -5,7 +5,7 @@ namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
-variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
+variable {M : Type} [MetricSpace M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 set_option maxHeartbeats 1600000 in
 /-- Localized torus push-down supported only in a closed angular annulus.

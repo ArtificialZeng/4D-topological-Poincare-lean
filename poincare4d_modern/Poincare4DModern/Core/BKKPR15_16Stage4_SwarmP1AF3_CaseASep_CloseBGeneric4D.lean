@@ -3,14 +3,18 @@ import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_02_HalfThinInj
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_03A_InnerPushoffObs4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_03B_BReplacementPushoff4D
 import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_04_BBLinkingObstruction4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_05_DirectV3AndSharpPushoff4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_06_FactoryAndV14Audit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep_07_V15AndGPTJointAudit4D
 
 /-!
 # CaseASep Master Closure: B-Side Core-Injective Generic Family `G` & Exact Obstructions (`CaseASep_CloseBGeneric4D`)
 
-Unifies the four `CaseASep_*` modules into end-to-end bridges to `CdxUltra25_23`
-(`cdxUltra25_round1_of_selected_caseA`), `CdxUltra25_27`, and `CdxUltra25_28`
-(`cdxUltra25_widePlan_of_initial_B_cores`), together with the exact 4D topological obstructions for
-arbitrary fixed `sep`:
+Unifies all five `CaseASep_*` modules into end-to-end bridges to `CdxUltra25_23`
+(`cdxUltra25_round1_of_selected_caseA`), `CdxUltra25_27`, `CdxUltra25_28`, guard-free direct-child
+endpoints `CdxUltra25_45`/`46D` and `CdxUltra25B_03C`/`07`, together with the exact 4D topological
+obstructions for arbitrary fixed `sep` and sharp converse obstructions for small-offset parallel
+push-off from immersed `sep.M_B1`:
 
 ## Positive Results (Eliminating All Case-B Shells)
 1. **Unconditional Outer-Collar Separation (`CaseASep_01`)**: For ANY `sep`, initial B-side caps
@@ -229,6 +233,63 @@ theorem caseASep_fixed_sep_obstructions_summary
    fun _ hx H G => (caseASep_no_caseA_only_of_selfPlumbing hx H G).2,
    caseASep_local_crossing_B_pair_obstruction orientEuc4⟩
 
+/-- **Master Sharp Push-Off Converse Summary**:
+Certifies why BOTH `hMB1_inj` (for `k = l` and `k ≠ l`) AND `hMB1_disj_MA1` in `CaseASep_03B`
+are strictly necessary for small-offset parallel push-off from `sep.M_B1`: any core collision of
+`sep.M_B1` (with itself, another `sep.M_B1`, or `sep.M_A1`) is automatically interior and
+transverse, forcing all sufficiently small-offset `(sep.M_B1 l).swarmParSubCap` push-offs to
+inherit self-hits, pair-hits, or `sep.M_A1` collisions. -/
+theorem caseASep_sharp_pushoff_converse_summary
+    (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1) :
+    (∀ l (u v : ClosedD2), u ≠ v → (sep.M_B1 l).disc.core u = (sep.M_B1 l).disc.core v →
+      ∃ δ > 0, ∀ (s : Bool) {o ρ : ℝ} (ho : |o| ≤ 1 / 2) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 32),
+        |o| < δ → ∃ a b : ClosedD2, a ≠ b ∧
+          ((sep.M_B1 l).swarmParSubCap s ho hρ0 hρ).disc.core a =
+            ((sep.M_B1 l).swarmParSubCap s ho hρ0 hρ).disc.core b) ∧
+    (∀ k l (u v : ClosedD2), (k, u) ≠ (l, v) →
+      (sep.M_B1 k).disc.core u = (sep.M_B1 l).disc.core v →
+      ∃ δ > 0, ∀ (s₁ s₂ : Bool) {o₁ o₂ ρ₁ ρ₂ : ℝ}
+        (ho₁ : |o₁| ≤ 1 / 2) (ho₂ : |o₂| ≤ 1 / 2)
+        (hρ₁0 : 0 < ρ₁) (hρ₁ : ρ₁ ≤ 1 / 32) (hρ₂0 : 0 < ρ₂) (hρ₂ : ρ₂ ≤ 1 / 32),
+        |o₁| < δ → |o₂| < δ → ∃ a b : ClosedD2,
+          ((sep.M_B1 k).swarmParSubCap s₁ ho₁ hρ₁0 hρ₁).disc.core a =
+            ((sep.M_B1 l).swarmParSubCap s₂ ho₂ hρ₂0 hρ₂).disc.core b) ∧
+    (∀ k l (u v : ClosedD2), (sep.M_A1 k).disc.core u = (sep.M_B1 l).disc.core v →
+      ∃ δ > 0, ∀ (s : Bool) {o ρ : ℝ} (ho : |o| ≤ 1 / 2) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 32),
+        |o| < δ → ∃ a b : ClosedD2,
+          (sep.M_A1 k).disc.core a = ((sep.M_B1 l).swarmParSubCap s ho hρ0 hρ).disc.core b) :=
+  ⟨caseASep_MB1_selfHit_forces_small_parSubCap_selfHit sep,
+   caseASep_MB1_pairHit_forces_small_parSubCap_pairHit sep,
+   caseASep_MA1_MB1_hit_forces_small_parSubCap_hit_MA1 sep⟩
+
+/-- **Master Slot #2 Attacker Summary (`CLAUDE_LEAD_MSG_27 §3.2` & `MSG_28`)**:
+Unifies the exact simultaneous 3-factory compatibility equivalence across all `Spec`, the Catch-22
+refutation of all-Case-A concrete `Sub25SealConcreteBodyFactory` specs, and the live `Frontier_Swarm_V14`
+Slot 4 vacuity defect (`caseASep_v14_slot4_vacuously_true`, NOT a geometric `ChildB` closure!). -/
+theorem caseASep_factory_and_v14_audit_summary :
+    ((∃ Spec : Sub25SealBodySpecFamily,
+        Sub25SealConcreteBodyFactory Spec ∧
+        Sub25SealConcreteChildAFactory Spec ∧
+        Sub25SealConcreteChildBFactory Spec) ↔ Cdx25BJointBodyCapsFactory) ∧
+    V0D03SelectedCaseAChildBOnWideBody :=
+  ⟨caseASep_exists_compatible_spec_iff_jointFactory, caseASep_v14_slot4_vacuously_true⟩
+
+/-- **Master `Frontier_Swarm_V15` & GPT Single-Hypothesis Audit Summary (`CaseASep_07A` + `07`)**:
+1. Every `CdxUltra25WideGlobalPlanGen` unconditionally forces all punctures to be Case-A
+   (`caseASep_wideGlobalPlan_forces_all_caseA`), so GPT's `CdxUltra25BNoPuncturesOrCoreEntry sep`
+   unconditionally implies `CdxUltra25BSelectedCaseA sep` (geometrically realizing `μ(C_parB) = 0`
+   in `M \ Z_open`, strictly stronger than BKKPR Ch. 16 Prop. 16.2 Fig. 16.12).
+2. Any admissible `ClosedLoc` Stage-1 input carrying a Stage-1 B-boundary wall-crossing or
+   self-plumbing certificate refutes GPT's single-hypothesis target and all 9 other active
+   B-separation / V15 Slot 2 targets (`caseASep_refute_all_ten_targets_of_wallCrossing` /
+   `_of_selfPlumbing`). -/
+theorem caseASep_v15_and_GPT_collapse_summary
+    (sep : Extra05Round1SeparatedCapsV2 η_fill Qv hLift outCaps S1) :
+    (CdxUltra25JointWideCoreEntry sep → CdxUltra25BSelectedCaseA sep) ∧
+    (CdxUltra25BNoPuncturesOrCoreEntry sep → CdxUltra25BSelectedCaseA sep) :=
+  ⟨caseASep_jointWideCoreEntry_implies_selectedCaseA,
+   caseASep_noPuncturesOrCoreEntry_implies_selectedCaseA⟩
+
 end MasterBridges
 
 #print axioms caseASep_round1_of_inner_B_cores_and_caseA_build
@@ -236,5 +297,8 @@ end MasterBridges
 #print axioms caseASep_widePlan_of_clean_MB1
 #print axioms caseASep_round1_of_orig_M1_clean_and_caseA_build
 #print axioms caseASep_fixed_sep_obstructions_summary
+#print axioms caseASep_sharp_pushoff_converse_summary
+#print axioms caseASep_factory_and_v14_audit_summary
+#print axioms caseASep_v15_and_GPT_collapse_summary
 
 end Poincare4DModern.Core

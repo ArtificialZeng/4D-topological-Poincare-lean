@@ -63,6 +63,7 @@ theorem cdx25B2_exists_thin_half_inj
   rw [sub_self,norm_zero,zero_add,sub_zero] at h
   exact h.trans_lt (hz.2.2.trans_lt hμδ)
 
+omit [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M] in
 /-- A compact center fiber of any continuous chart contained in an open
 room has a uniform positive horizontal width, independently of angle
 and of the radial coordinate in the full closed normal disk. -/
@@ -98,7 +99,7 @@ theorem cdx25B2_arrival_room
     have hd := norm_euc2ProdToEuc4_sub_le u v x v
     rw [sub_self,norm_zero,add_zero] at hd
     exact hd.trans_lt ((by simpa only [Metric.mem_closedBall,dist_eq_norm] using hu : ‖u-x‖ ≤ ρ).trans_lt hρδ)
-  exact ⟨ρ,hρ,hρa,hSub.trans inter_subset_left,fun _ ⟨z,hz,rfl⟩ => (hSub hz).2⟩
+  exact ⟨ρ,hρ,hρa,hSub.trans inter_subset_left,by rintro _ ⟨z,hz,rfl⟩; exact (hSub hz).2⟩
 
 #print axioms cdx25B2_exists_thin_half_inj
 #print axioms cdx25B2_arrival_room

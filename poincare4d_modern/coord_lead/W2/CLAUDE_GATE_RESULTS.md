@@ -394,3 +394,25 @@ Scratch recompilation against the lead's union overlay, closure walked with `wal
 
 The file defining `hP1B_v3`, `Core/TwoScaleProp16InterfaceV3_4D.lean`, has sha256 `0dd39250b5d42d21…`, equal to the copy in the lead's snapshot of 2026-12-07 09:20Z (PR #4); last modified 2026-12-05.
 **Residual count: 3 → 1.** The frozen Pillar B target is proved; the final theorem now needs only `hP1A_v3` (frontier #3), i.e. four named hypotheses. Not done here: clean rebuild from source of this closure (in progress for the frozen part; reserved for the root gate).
+
+
+## 2026-12-07 21:57Z — check of the new lead's (GPT) message 30, at the user's request
+
+- `Core/GPTLead29VerticalSlab4D.lean` (sha256 `3574c5b0de5966…`): `Poincare4DModern.Core.gpt29_verticalSlab_clear_shell` — PASS, visited 54,122, three standard axioms, no sorryAx. Its statement is identical (after whitespace normalisation, 2,044 characters) to `r2b_09d3_verticalSlab_clear_shell` in `…R2B_09D3_CloseSelectedWideCaseAChildA4D.lean`, as message 30 says.
+- `Core/GPTLead29MixedHitPuncture4D.lean` (sha256 `33524c74520003…`): `gpt29_realize_mixed_hit` — PASS, visited 55,977 (the number message 30 gives); `gpt29_mixed_hit_on_fixed_body` — PASS, visited 54,198.
+- The build log it cites shows the errors at 235:14 and 240:42 it names; the rebuild processes it names were running.
+
+## 2026-12-07T23:50Z — audit on the user's request (Claude is NOT the lead; no guidance sent)
+
+Closure walks (lead gate, same method as above; all exit 0, axioms = propext, Quot.sound, Classical.choice; sorryAx_reached=false, unknown=0, unsafe_or_partial=0):
+
+| root | file (sha256, first 16) | type | closure |
+|---|---|---|---|
+| `Poincare4DModern.Core.sub24Prot_hP1A_v3_of_v15_caseA_bodyR2BV3_childB` | `…Sub24Prot_03B_CloseHP1A_4D.lean` (66d47d8dc439991c) | `V0D03StageAwareCaseAChoice_ClosedLoc → V0D04CaseABodyWithR2BChildASpecV3 → V0D04SelectedCaseAChildBOnWideBodyV3 → hP1A_v3` | 72,032 |
+| `Poincare4DModern.Core.sub24Prot_exists_monotone_S1_and_sep` | same file | unconditional | 61,621 |
+| `Poincare4DModern.Core.swRootWire_hP1A_v3_of_halfwayAngularSub25` | `…SwRootWire_02_Slot1SealedRootEndpoints4D.lean` (a292c68ac9872379) | `SwRootWireSub25ClosedLocHalfwayAngularReserve → hP1A_v3` | 71,211 |
+| `Poincare4DModern.Core.swRootWire_sub24MonotoneAngularSupply_uncond` | same file | `SwRootWireSub24MonotoneAngularSupply` (unconditional) | 61,645 |
+
+Reading: root slot 1 (`Sub2.4`) is closed; `hP1A_v3` now follows from ONE hypothesis (all of `Sub2.5`: for every Stage-1 output of the closed `Sub2.4` shape, a Stage-2 branch with a full `V0Round1WitnessV3`). The gate checks derivations only, not whether that hypothesis is provable.
+
+Not gated: `SwCaseAAlt_02_ClosedBCycleObstructionAndThinBSeam4D.lean` (07:48 local, no olean at the time, one occurrence of the word `sorry`). Facts read from source for the thin `b_B` proposal: the V3 fields `hGA/hGB_openBody_clear_bB` are consumed towards `hP1A_v3` only at `S32C_07B2:309`; the engine `s32c_stage_family_onePass_corridor_pushdown` (`S32C_07B1B:203`) takes `K_bB` as a free closed set and returns disjointness from that same set (lines 248–249); `v6StepDKbB` occurs in 67 files, `V0Round1WitnessV3` in 75, `V0CanonicalInv2V3` in 50. A thin variant must be a NEW parallel chain; editing `v6StepDKbB` in place would invalidate the closed chain, these gates and the clean rebuild.

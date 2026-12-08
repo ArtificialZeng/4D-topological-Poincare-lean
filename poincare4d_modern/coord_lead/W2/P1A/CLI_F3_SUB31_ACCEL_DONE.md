@@ -127,3 +127,6 @@ With `F3-Sub3` closed and wired into `Frontier_Swarm_V10`, `CLI_F3_SUB31_ACCEL` 
   info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_S31C_04B0_Sub25ChildBAssembly4D.lean:541:0: 'Poincare4DModern.Core.s31c_sub25_cball_props' depends on axioms: [propext, Classical.choice, Quot.sound]
   info: Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_S31C_04B0_Sub25ChildBAssembly4D.lean:542:0: 'Poincare4DModern.Core.s31c_sub25_childB_of_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
   ```
+
+
+ATOMIC_CLOSED — Superseded by unconditional Slot 1 / ChildA / P1B / Sub3.1 closures (07:48 GMT+8).

@@ -54,11 +54,13 @@ theorem childBAnn_model_framingBridge4D
             (R_base - δ_w * q.1.2.1 0) • q.1.1.1)) ∧
       (∀ z ∈ cdx25B_annulus, ‖(euc4ToEuc2Prod z).1‖ ≤ 9 / 8 →
         (euc4ToEuc2Prod (Φ z)).1 ∈ Metric.closedBall x_hit ρ_punc ∧
-        R_base < ‖(euc4ToEuc2Prod (Φ z)).2‖ ∧ ‖(euc4ToEuc2Prod (Φ z)).2‖ ≤ R_top) ∧
+        R_base + 2 * δ_w < ‖(euc4ToEuc2Prod (Φ z)).2‖ ∧ ‖(euc4ToEuc2Prod (Φ z)).2‖ ≤ R_top) ∧
       (∀ z ∈ cdx25B_annulus, 9 / 8 ≤ ‖(euc4ToEuc2Prod z).1‖ →
         (euc4ToEuc2Prod (Φ z)).1 ∈ Ψ.toEquiv '' {v : Euc 2 | |v 0| ≤ 1 / 4 + d ∧ |v 1 - y| ≤ d} ∧
         R_base - ε_band ≤ ‖(euc4ToEuc2Prod (Φ z)).2‖ ∧
-        ‖(euc4ToEuc2Prod (Φ z)).2‖ ≤ R_base + ε_band) := by
+        ‖(euc4ToEuc2Prod (Φ z)).2‖ ≤ R_base + ε_band ∧
+        (‖(euc4ToEuc2Prod z).1‖ < 3 / 2 → -(1 / 4 : ℝ) <
+          (Ψ_adj.toEquiv.symm (euc4ToEuc2Prod (Φ z)).1) 0)) := by
   intro x_hit
   obtain ⟨Ψ_adj, δ_w, c_in, c_end, η_end, U_3, G, hδw0, hδw_le, hcin0, hcend0, hηend0, hηend_lt,
     hΨa, hΨb, hdet, hU3_open, hU3_sub, hG_cd, hG_bij, hG_inj, hG_pos, hCol1, hCol32, hC1, hC2⟩ :=
@@ -116,12 +118,13 @@ theorem childBAnn_model_framingBridge4D
     have hmem := hP3_mem z hz
     have hc := hC1 (toP3 z) hmem.1 hle hmem.2.2
     rw [hΦ_norm z hz]
-    exact ⟨by simpa [Φ, euc4ToEuc2Prod_euc2ProdToEuc4] using hc.1, hc.2⟩
+    exact ⟨by dsimp only [Φ]; rw [euc4ToEuc2Prod_euc2ProdToEuc4]; exact hc.1, hc.2⟩
   · intro z hz hge
     have hmem := hP3_mem z hz
     have hc := hC2 (toP3 z) hge hmem.2.1 hmem.2.2
     rw [hΦ_norm z hz]
-    exact ⟨by simpa [Φ, euc4ToEuc2Prod_euc2ProdToEuc4] using hc.1, hc.2⟩
+    exact ⟨by simpa [Φ, euc4ToEuc2Prod_euc2ProdToEuc4] using hc.1, hc.2.1, hc.2.2.1,
+      fun hlt => by simpa [Φ, euc4ToEuc2Prod_euc2ProdToEuc4] using hc.2.2.2 hlt⟩
 
 end FramingBridgeModel4D
 

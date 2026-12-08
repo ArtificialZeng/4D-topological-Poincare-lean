@@ -1,0 +1,18 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_V15Audit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_63_PositiveSelectedBothEntries4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_65_ReservedPositiveRegularExit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_66_JoinBaseExitPieces4D
+
+namespace Poincare4DModern.Core
+#print axioms cdx25B_carrier_narrow_base_turn
+#print axioms cdx25B_leftStrip_margin
+#print axioms cdx25B_turn_exit_separated
+#print axioms cdx25B_exitFace_margin
+#print axioms cdx25B_exit_model_carrier_lift
+#print axioms cdx25B_raw_exit_germ_margin
+#print axioms cdx25B_exit_model_actual_parameters
+#print axioms cdx25B_positive_wide_both_entries
+#print axioms cdx25B_carrier_vertical_exit_pieces_of_model
+#print axioms cdx25B_reserved_positive_regular_exit
+#print axioms cdx25B_join_base_exit_pieces
+end Poincare4DModern.Core

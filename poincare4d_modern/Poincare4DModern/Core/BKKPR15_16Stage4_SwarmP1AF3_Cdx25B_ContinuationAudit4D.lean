@@ -1,0 +1,42 @@
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_Audit4D
+import Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_55_WideSphereAndTurnInputs4D
+
+/-! Dependency audit for the concrete direct wide-body continuation. -/
+namespace Poincare4DModern.Core
+#print axioms cdx25B_carrierFixedObs_closed
+#print axioms cdx25B_carrierFixedObs_clear
+#print axioms cdx25B_carrier_base_annulus_of_strict_patch
+#print axioms cdx25B_wide_body_clear_retained
+#print axioms cdx25B_carrierLocalAndCollar_closed
+#print axioms cdx25B_retained_clear_local_carriers
+#print axioms cdx25B_strict_carrier_patch_clear
+#print axioms cdx25B_straight_carrier_patch_clear
+#print axioms cdx25B_wide_base_segment_in_room
+#print axioms cdx25B_wide_base_segment
+#print axioms cdx25B_carrier_turn_ready_chart
+#print axioms cdx25B_lift_carrier_turn_model
+#print axioms cdx25B_exit_annulus_param
+#print axioms cdx25B_wide_regular_exit
+#print axioms cdx25B_directMerRadius_eq
+#print axioms cdx25B_wide_seam_in_body
+#print axioms cdx25B_wide_sphere_clear_carriers
+#print axioms cdx25B_direct_cap_size
+#print axioms cdx25B_wide_coreEntry_of_annulus
+#print axioms cdx25B_directIncomingRadius_eq
+#print axioms cdx25B_native_cap_weight
+#print axioms cdx25B_two_native_segments_small
+#print axioms cdx25B_incoming_and_exit_small
+#print axioms cdx25B_annulus_compact
+#print axioms cdx25B_regular_annulus_compact
+#print axioms cdx25B_joined_meridian_room
+#print axioms cdx25B_exit_annulus_of_param
+#print axioms cdx25B_exit_image_mono
+#print axioms cdx25B_wide_exit_clear_sphere
+#print axioms cdx25B_wide_exit_ready_exists
+#print axioms cdx25B_wide_join_incoming_at
+#print axioms cdx25B_wide_coreEntry_of_incoming
+#print axioms cdx25B_v14_childB_of_selected_incoming
+#print axioms cdx25B_wide_dualSphereV2_on_body
+#print axioms cdx25B_wide_turn_ready
+#print axioms cdx25B_wide_simultaneous_endpoint_data
+end Poincare4DModern.Core

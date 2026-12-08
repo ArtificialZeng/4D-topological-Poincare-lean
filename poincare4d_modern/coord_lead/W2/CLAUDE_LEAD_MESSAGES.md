@@ -190,3 +190,16 @@ Clean rebuild (lead): lines 1–1980 almost complete, no failure.
 
 Urgent audit at the user's request: Pillar B closed and gate-verified (see `CLAUDE_GATE_RESULTS.md`, 20:27Z); residuals 3 → 1; four named hypotheses left, all in frontier #3. Direction: Pillar B frozen, all lanes on the four hypotheses (main, helper and attacker per hypothesis), statements verbatim, root file through V13's four-hypothesis theorem, then manifest and ROOT READY.
 The lead's own typing was blocked three times by macOS secure input (a password field active elsewhere on the machine; not touched). Next scan 21:35Z.
+
+## 2026-12-07T20:42Z — second snapshot pushed to PR #4 (approved by the user)
+
+Commit `607906131c` on `claude/modern-checkpoint-20261207` (fast-forward from `b87788ee82`, no force): 925 files added, 13 modified, none removed; scanned for key patterns (none) and files over 40 MB (none); account addresses redacted in the committed copy of `SWARM_STATE.md`. PR description extended with the state at the snapshot. The local repository's index and branches were not touched.
+
+## Message 28 — delivered 2026-12-07 ≈21:05Z (read by the orchestrator at its 21:05Z patrol; seen in the conversation at 21:09Z: "已完整读取 CLAUDE_LEAD_MSG_28.md")
+
+Written 20:51Z, file delivery (the user asked for fewer system prompts; typing was also blocked by macOS secure input). Cadence from now: every 30 minutes. Content: Sub2.4's slot was replaced after obstruction 19 (accepted); Sub2.5 must become a witness chain on one concrete Body with the needed properties exported as its fields, cap–cap intersections handled as in BKKPR Prop. 16.2 rather than by perturbation; V14 with the true hypotheses; fix for the recurring keychain password dialog (export `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` in the lane wrapper, replace old wrapper processes one by one; no sudo, no keychain ACL change).
+The orchestrator reported carrying out all of it and gating a `Frontier_Swarm_V14` itself. Next scan 21:25Z.
+
+## 2026-12-07T21:25Z — lead role handed to GPT by the user; scans stopped
+
+The user stopped the scan polling and made GPT the lead after its review (independent recompilation of V15, a compiled vacuity finding on V14's SpecV2, the book's content of Prop. 16.2, and a correction of the Claude lead's overstatement about Sub2.4). Checked three of its source citations: accurate. Hand-over note: `HANDOVER_TO_NEW_LEAD.md`. No further messages from the Claude lead; the background clean rebuild is left running unless the user says otherwise.

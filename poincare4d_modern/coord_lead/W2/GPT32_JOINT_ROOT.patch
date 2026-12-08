@@ -1,0 +1,65 @@
+--- a/Poincare4DModern/Final/Poincare4DTopological.lean
++++ b/Poincare4DModern/Final/Poincare4DTopological.lean
+@@ -1,58 +1,24 @@
+ import Poincare4DModern.Final.Frontier_Swarm_V15
+--- ENDGAME V15 4-SLOT OBSTRUCTION-FREE SpecV3 WITNESS-CHAIN IMPORTS
+--- (ENTIRE PILLAR 1B hP1B_v3 CLOSED! R2B_09D1B SpecV3 ChildA k = 0 ALREADY WIRED IN!
+---  REFUTED R2BSub25ChildAShellSpecV2 COMPLETELY RETIRED!):
+--- import Poincare4DModern.Core.<SUB24_NARROW_MODULE>       -- closes Sub24NarrowShellStepC_ClosedLoc
+--- import Poincare4DModern.Core.<SUB25_CASEA_MODULE>        -- closes V0D03StageAwareCaseAChoice_ClosedLoc
+--- import Poincare4DModern.Core.<SUB25_BODY_R2BV3_MODULE>   -- closes V0D04CaseABodyWithR2BChildASpecV3 (fires R2B_09D1B ChildA k = 0!)
+--- import Poincare4DModern.Core.<SUB25_CHILDB_V3_MODULE>    -- closes V0D04SelectedCaseAChildBOnWideBodyV3
+ 
+ /-!
+-# Zero-Assumption End-to-End 4D Topological Poincaré Conjecture (`Poincare4DTopological.lean`)
+-
+-Routes directly through the active obstruction-free `SpecV3` witness-chain
+-`Frontier_Swarm_V15.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15`
+-(`Frontier_Swarm_V15.lean`, strictly `[propext, Classical.choice, Quot.sound]`, **ZERO Pillar 1B
+-assumptions**, **ZERO `Cdx24RestoreSeparatedCaps`**, **ZERO `∀ Body` / `Sub25SealOutCorBodyCert`**,
+-**ZERO refuted `R2BSub25ChildAShellSpecV2`** [falsified for positive genus by `Cdx25P1_33` /
+-`CdxAstra25_VerticalSlab4D`], **ZERO `Inv2` modification**, ZERO dependency on obsolete
+-`Frontier_Swarm_V10..V14`, and with already-compiled **`R2B_09D1B.r2b_09d1b_sub25_childA_of_specV3`**
+-[`k = 0`] wired directly into the witness chain!):
+-- Exact verbatim frozen target theorem name & signature:
+-  `Poincare4DModern.Final.poincare_4d_topological`
+-- Four remaining Pillar-1A (`F3-Sub2`) obstruction-free `SpecV3` witness-chain placeholder slots:
+-  1. `PENDING_SLOT_1_SUB24_NARROW_SHELL_STEPC` (`Poincare4DModern.Core.Sub24NarrowShellStepC_ClosedLoc`)
+-  2. `PENDING_SLOT_2_SUB25_STAGE_AWARE_CASEA_CHOICE` (`Poincare4DModern.Core.V0D03StageAwareCaseAChoice_ClosedLoc`)
+-  3. `PENDING_SLOT_3_SUB25_CASEA_BODY_WITH_R2B_SPECV3` (`Poincare4DModern.Core.V0D04CaseABodyWithR2BChildASpecV3`)
+-  4. `PENDING_SLOT_4_SUB25_SELECTED_CASEA_CHILDB_V3` (`Poincare4DModern.Core.V0D04SelectedCaseAChildBOnWideBodyV3`)
+-- Once all 4 Pillar-1A witness-chain slots are filled, compile via the direct overlay, verify
+-  `#print axioms` prints ONLY `[propext, Classical.choice, Quot.sound]`, run `walk_root.lean.part`,
+-  regenerate `coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt` and `coord_lead/W2/ROOT_BUILD_ORDER.txt`,
+-  write `ROOT READY` at the top of `coord_lead/W2/SWARM_STATE.md`, and halt all lanes.
++The remaining inputs are the narrow-shell Step C, the stage-aware Case A
++choice, and a joint construction of both children on one chosen shell body.
+ -/
+ 
+ set_option autoImplicit false
+-
+ noncomputable section
+-
+ namespace Poincare4DModern.Final
+-
+ open scoped ContinuousMap
+ 
+-/-- **4D Topological Poincaré Conjecture (Zero-Assumption Endgame Target)** —
+-verbatim frozen statement, wired through
+-`Frontier_Swarm_V15.poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15`
+-(**ENTIRE Pillar 1B `hP1B_v3` & `R2B_09D1B` `SpecV3` concrete `ChildA` unconditionally closed!**). -/
+ theorem poincare_4d_topological
+     {M : Type*} [TopologicalSpace M] [T2Space M]
+     [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+     (h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :
+     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :=
+-  poincare_4d_topological_of_four_witness_chain_sublemmas_SwarmV15
++  poincare_4d_topological_of_three_witness_chain_sublemmas_SwarmV15
+     PENDING_SLOT_1_SUB24_NARROW_SHELL_STEPC
+     PENDING_SLOT_2_SUB25_STAGE_AWARE_CASEA_CHOICE
+-    PENDING_SLOT_3_SUB25_CASEA_BODY_WITH_R2B_SPECV3
+-    PENDING_SLOT_4_SUB25_SELECTED_CASEA_CHILDB_V3
++    PENDING_SLOT_3_SUB25_JOINT_CASEA_BODY_AND_CHILDREN
+     h
+ 
+ end Poincare4DModern.Final

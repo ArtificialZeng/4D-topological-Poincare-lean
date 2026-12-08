@@ -61,7 +61,7 @@ theorem cdx25B2_join_wide_exit
     rintro _ ⟨z,hz,rfl⟩
     exact hFroom ⟨_,hDom (hsub hz),rfl⟩
   have hShellcl : IsClosed (F '' swarmFullThickTorus4D) :=
-    (v0_isCompact_swarmFullThickTorus4D.image_of_continuousOn
+    (SwarmGeom2BTransversePunctureRoute.isCompact_swarmFullThickTorus4D.image_of_continuousOn
       (hFcd.continuousOn.mono s2b_fullThick_sub_openDom)).isClosed
   let V := W ∩ (Z ∪ F '' swarmFullThickTorus4D)ᶜ
   have hV : IsOpen V := hW.inter (hZ.union hShellcl).isOpen_compl
