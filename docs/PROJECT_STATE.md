@@ -1,3 +1,5 @@
+> **Status Update (2026-12-08 — SUPERSEDED BY `ROOT READY`):** The unconditional 4D topological Poincaré theorem is **PROVED and clean-room kernel-verified** in [`poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean`](../poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean) (Lean 4.35.0, `4,608` transitive `.lean` files, `2,287,059` LOC, `151,778` kernel constants, strictly `[propext, Classical.choice, Quot.sound]`, `sorryAx_reached = false`, `EXIT = 0`). See [`../README.md`](../README.md), [`../STATUS.md`](../STATUS.md), and [`../poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md`](../poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md). The 2026-10-18 Generation-1 baseline below is preserved for historical provenance.
+
 # Actual project state — Git migration 2026-10-18
 
 The unconditional four-dimensional **topological** Poincaré theorem is NOT proved and has NOT been submitted. The baseline is preservation of research, not acceptance of every experiment. No percentage derived from file counts is used.

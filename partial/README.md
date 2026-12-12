@@ -1,3 +1,5 @@
+> **归档说明（2026-12-08 — 已被 `poincare4d_modern/` 完整证明取代，`ROOT READY`）**：本目录属于 2026 年 10 月第一代探索阶段的历史快照，完整保留以供溯源。**原题 `poincare_4d_topological` 已于 2026-12-08 在第二代现代 BKKPR 架构 [`poincare4d_modern/`](../poincare4d_modern/) 中 100% 无条件证明完成并通过独立净室根闸门（`4,608` 文件、`151,778` 内核常量、仅标准三公理）**，详见仓库根目录 [`README_zh-CN.md`](../README_zh-CN.md) 与 [`STATUS.md`](../STATUS.md)。以下保留本子目录当时的历史说明。
+
 # 四维庞加莱问题：已验证的条件辅助引理
 
 **此工程不是课题完整解，没有上传到 Math-Challenge。**

@@ -1,3 +1,5 @@
+> **Archived (2026-12-08 — `ROOT READY`):** The unconditional 4D topological Poincaré theorem is complete and clean-room verified (`0` remaining proof obligations; no active dispatch). See [`../README.md`](../README.md) and [`../STATUS.md`](../STATUS.md). The 2026-10-19 Generation-1 allocation table below is retained for historical provenance.
+
 # Current bounded work allocation
 
 Author-compiled fixed-SHA candidates are immediately usable. Review occurs at assembled milestones or a concrete defect. Read only the named packet and necessary API context.

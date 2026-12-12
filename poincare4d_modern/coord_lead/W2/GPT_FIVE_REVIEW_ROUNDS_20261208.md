@@ -1,3 +1,5 @@
+> **Historical Snapshot (Superseded on 2026-12-08 — `ROOT READY`):** This dated handover/review log reflects an intermediate milestone during development. The 4D topological Poincaré theorem was **unconditionally proved and clean-room kernel-verified (`ROOT READY`) on 2026-12-08** in [`Poincare4DModern/Final/Poincare4DTopological.lean`](../../Poincare4DModern/Final/Poincare4DTopological.lean). See [`../../../README.md`](../../../README.md), [`../../../STATUS.md`](../../../STATUS.md), and [`CLAUDE_GATE_RESULTS.md`](CLAUDE_GATE_RESULTS.md).
+
 # GPT 主控五轮巡检
 
 2026-12-08 07:10（UTC+8）建立基线。设置时已核对原题入口和第 34 条回执。下一次十五分钟触发计为第一轮，最多五轮。

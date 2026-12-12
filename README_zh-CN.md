@@ -98,8 +98,8 @@ cd 4D-topological-Poincare-lean
 # 在已完成编译的净室目录上，单独重跑 30 秒内核常量图遍历闸门
 ./verify_poincare4d.sh --gate-only
 
-# 使用标准 Lake 构建根模块（首次运行过 Step 2 拉取 Mathlib 缓存后即可直接执行）
-cd poincare4d_modern && lake build Poincare4DModern.Final.Poincare4DTopological
+# 说明：poincare4d_modern/lakefile.toml 刻意不把 vendor/layer_a2 与 vendor/oai_smooth_sphere 混入同一 Lake 根，
+# 因此全量 4,608 模块的权威纯零 Overlay 复现构建请直接使用上方 ./verify_poincare4d.sh
 ```
 
 > **硬件与耗时说明**：从源码全量编译 229 万行四维微分与几何拓扑代码对内存有一定要求（大型 `Core/` 模块单个 `lean` 编译进程峰值约占 3–4 GiB 内存）。脚本默认将 `--jobs` 自动限制为 `min(CPU核数, 内存GB / 4, 8)`。在 32 GiB 以上内存机器使用 `--jobs 8` 时，首次全量净室冷编译约需 4–7 小时；`--audit-only` 源码全量静态复核仅需约 20 秒。
@@ -230,6 +230,7 @@ cd poincare4d_modern && lake build Poincare4DModern.Final.Poincare4DTopological
 ├── verify_poincare4d.sh                         # 跨平台一键净室编译与内核常量图终验脚本
 ├── README.md                                    # 纯英文项目主页文档
 ├── README_zh-CN.md                              # 纯中文项目主页文档（本文件）
+├── STATUS.md                                    # 当前最终状态（ROOT READY）与第一代历史归档
 ├── poincare4d_modern/                           # 第二代现代 BKKPR 证明主干（Lean 4.35.0）
 │   ├── Poincare4DModern/
 │   │   ├── Final/

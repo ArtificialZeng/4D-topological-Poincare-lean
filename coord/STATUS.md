@@ -1,3 +1,6 @@
+> **Status Update (2026-12-08 — SUPERSEDED):** **Original theorem complete: `true` (`ROOT READY`).**  
+> The Generation-1 orchestrator below is stopped and superseded. The unconditional 4D topological Poincaré theorem was proved and clean-room verified on 2026-12-08 in [`poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean`](../poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean) (`4,608` transitive `.lean` files, `151,778` kernel constants, strictly `[propext, Classical.choice, Quot.sound]`, `EXIT = 0`). See [`../README.md`](../README.md), [`../STATUS.md`](../STATUS.md), and [`../poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md`](../poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md). The 2026-10-19 Generation-1 status table below is preserved for historical provenance.
+
 # Freedman 4D orchestration status
 
 Updated: 2026-10-19T19:11:11.922339+00:00

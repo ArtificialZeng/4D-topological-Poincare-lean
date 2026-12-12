@@ -1,3 +1,5 @@
+> **Historical Snapshot (Superseded on 2026-12-08 — `ROOT READY`):** This dated checkpoint/handover reflects an intermediate milestone during development. The 4D topological Poincaré theorem was **unconditionally proved and clean-room kernel-verified (`ROOT READY`) on 2026-12-08** in [`Poincare4DModern/Final/Poincare4DTopological.lean`](../Poincare4DModern/Final/Poincare4DTopological.lean). See [`../../README.md`](../../README.md), [`../../STATUS.md`](../../STATUS.md), and [`../coord_lead/W2/CLAUDE_GATE_RESULTS.md`](../coord_lead/W2/CLAUDE_GATE_RESULTS.md).
+
 # CHECKPOINT 2026-12-05 — Lean formalization of the 4D topological Poincaré theorem (tree `poincare4d_modern`)
 
 Written by the lead (Claude) for whoever restarts this project: a different model, with no memory of the sessions

@@ -1,3 +1,5 @@
+> **Superseded (2026-12-08 — `ROOT READY`):** All 7 open residual propositions recorded in this 2026-12-05 Wave-2 snapshot have been **unconditionally discharged (`0` open residuals remaining)**. The complete zero-assumption theorem is wired in [`Poincare4DModern/Final/Poincare4DTopological.lean`](../../Poincare4DModern/Final/Poincare4DTopological.lean) (`151,778` kernel constants, standard 3 axioms only, `EXIT = 0`). See [`SWARM_STATE.md`](SWARM_STATE.md), [`CLAUDE_GATE_RESULTS.md`](CLAUDE_GATE_RESULTS.md), and [`../../../README.md`](../../../README.md). The 2026-12-05 frontier record below is preserved verbatim for historical provenance.
+
 # Wave 2 Machine-Checked Frontier (`coord_lead/W2/FRONTIER.md`)
 
 Updated: `2026-12-05T14:42:02Z` (Task W2-FR, rebuilt per LEAD Decisions 12 and 17).

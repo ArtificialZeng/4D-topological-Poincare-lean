@@ -98,8 +98,9 @@ cd 4D-topological-Poincare-lean
 # Re-run the 30-second kernel constant-DAG gate on an already-compiled clean output directory:
 ./verify_poincare4d.sh --gate-only
 
-# Standard Lake build inside poincare4d_modern/ (after Step 2 Mathlib bootstrap has run once):
-cd poincare4d_modern && lake build Poincare4DModern.Final.Poincare4DTopological
+# Note: poincare4d_modern/lakefile.toml intentionally isolates Poincare4DModern from vendored roots
+# (vendor/layer_a2 and vendor/oai_smooth_sphere), so use ./verify_poincare4d.sh above as the canonical
+# zero-overlay builder for all 4,608 transitive modules.
 ```
 
 > **Hardware Note:** Compiling all `2.29M` lines of 4D differential/geometric topology from scratch is CPU- and memory-intensive (~3–4 GiB RAM per parallel `lean` worker on heavy `Core/` modules). `./verify_poincare4d.sh` automatically scales `--jobs` to `min(CPU_CORES, RAM_GB / 4, 8)`. At `--jobs 8` (32+ GiB RAM recommended), a full cold clean-room build takes roughly 4–7 hours; `--audit-only` takes ~20 seconds.
@@ -230,6 +231,7 @@ Large-scale AI-assisted formalization of deep geometric topology succeeds or fai
 ├── verify_poincare4d.sh                         # One-click cross-platform clean-room build & kernel verifier
 ├── README.md                                    # English documentation (this file)
 ├── README_zh-CN.md                              # Chinese documentation
+├── STATUS.md                                    # Current verified status (ROOT READY) & Gen-1 history
 ├── poincare4d_modern/                           # Active modern BKKPR proof tree (Lean 4.35.0)
 │   ├── Poincare4DModern/
 │   │   ├── Final/

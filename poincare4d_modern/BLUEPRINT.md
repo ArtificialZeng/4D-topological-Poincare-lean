@@ -1,3 +1,6 @@
+> **Status (2026-12-08): COMPLETE & CLEAN-ROOM VERIFIED (`ROOT READY`).**  
+> All architectural layers below have been closed and wired into [`Poincare4DModern/Final/Poincare4DTopological.lean`](Poincare4DModern/Final/Poincare4DTopological.lean) (`SHA-256: 28b2d59035fa66a1...`), passing the independent zero-overlay clean-room kernel gate (`4,608` transitive `.lean` files, `2,287,059` LOC, `151,778` kernel constants, strictly `[propext, Classical.choice, Quot.sound]`, `sorryAx_reached = false`, `EXIT = 0`). See [`../README.md`](../README.md), [`../STATUS.md`](../STATUS.md), and [`coord_lead/W2/CLAUDE_GATE_RESULTS.md`](coord_lead/W2/CLAUDE_GATE_RESULTS.md).
+
 # Modern Lean 4 Blueprint: 4D Topological Poincaré Conjecture
 
 ## Frozen Target (`problem.md`)
