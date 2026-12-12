@@ -1,3 +1,5 @@
+> **完成状态更新（2026-12-08 — 已由 `poincare4d_modern/` 终局证明取代，`ROOT READY`）**：本文件记录的是 2026-10-18 第一代探索阶段的依赖草图（其中 `OPEN` 节点仅代表当时状态）。**完整原题 `poincare_4d_topological` 已于 2026-12-08 在第二代现代 BKKPR 架构 [`poincare4d_modern/`](../poincare4d_modern/) 中 100% 无条件闭合并通过独立净室根闸门（`4,608` 文件、`151,778` 内核常量、仅标准三公理）**。最终依赖图请见 [`../README_zh-CN.md`](../README_zh-CN.md#4-数学架构与模块组合方式) 与 [`../poincare4d_modern/BLUEPRINT.md`](../poincare4d_modern/BLUEPRINT.md)。
+
 # 原题证明主线与实际依赖边界
 
 快照：2026-10-18；源码导入库存提取于 2026-10-18T03:09:24.024242+00:00。这是现有工程的依赖说明，不是新的数学证明或编译验收。**完整原题 Lean 形式化尚未完成。**

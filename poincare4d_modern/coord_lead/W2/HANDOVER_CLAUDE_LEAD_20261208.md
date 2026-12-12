@@ -1,3 +1,5 @@
+> **Historical Snapshot (Superseded on 2026-12-08 — `ROOT READY`):** This dated handover/review log reflects an intermediate milestone during development. The 4D topological Poincaré theorem was **unconditionally proved and clean-room kernel-verified (`ROOT READY`) on 2026-12-08** in [`Poincare4DModern/Final/Poincare4DTopological.lean`](../../Poincare4DModern/Final/Poincare4DTopological.lean). See [`../../../README.md`](../../../README.md), [`../../../STATUS.md`](../../../STATUS.md), and [`CLAUDE_GATE_RESULTS.md`](CLAUDE_GATE_RESULTS.md).
+
 # 主控交接：给接替的 Claude 会话（2026-12-08 13:27 UTC+8）
 
 你接手的是 Freedman 四维拓扑庞加莱定理的 Lean 4.35 形式化的**主控**职责。上一任 Claude 会话额度将尽。读完本文件即可开始；细节按文末的指针按需查。

@@ -1,3 +1,5 @@
+> **完成状态更新（2026-12-08 — `ROOT READY`）**：本文件定义的冻结原题已于 **2026-12-08** 在 **Lean 4.35.0 + Mathlib4（`56a005855ea1`）** 下 100% 无条件形式化完成并通过独立净室根闸门（`4,608` 个传递源码文件、`151,778` 个内核常量、严格仅 `[propext, Classical.choice, Quot.sound]`、零 `sorry`/`admit`）。详见 [`Poincare4DTopological.lean`](poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean)、[`README_zh-CN.md`](README_zh-CN.md) 与 [`STATUS.md`](STATUS.md)。以下原文保留原始冻结目标与 2026-10-16 历史说明（文末历史进度措辞要求已被完成状态取代）。
+
 # 冻结目标
 
 原题：<https://www.math-challenge.org/en/projects/poincare_4d_topological>

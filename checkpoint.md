@@ -1,3 +1,21 @@
+# Final Closure Checkpoint — 2026-12-08 (`ROOT READY`)
+
+> **Status (2026-12-08): COMPLETE & CLEAN-ROOM VERIFIED (`ROOT READY`).**  
+> The exact frozen target theorem `Poincare4DModern.Final.poincare_4d_topological` has been **unconditionally proved and clean-room kernel-verified** in **Lean 4.35.0 + Mathlib4** under the Generation-2 modern BKKPR architecture in [`poincare4d_modern/`](poincare4d_modern/).
+
+- **Root Theorem**: `Poincare4DModern.Final.poincare_4d_topological` in [`poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean`](poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean) (`SHA-256: 28b2d59035fa66a1a3a5531a98d2c6c3be5aea59b4ec5a3cc08f08c5538ddd6d`, `0` placeholders, `0` unproven hypotheses).
+- **Toolchain & Mathlib4**: `leanprover/lean4:v4.35.0` + Mathlib4 `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- **Transitive Non-Mathlib Closure**: **4,608** `.lean` files (**2,287,059** lines of Lean) listed in [`ROOT_BUILD_ORDER.txt`](poincare4d_modern/coord_lead/W2/ROOT_BUILD_ORDER.txt) and hashed in [`ROOT_CLOSURE_MANIFEST.txt`](poincare4d_modern/coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt).
+- **Independent Kernel Walk (`walk_root`)**: `visited = 151,778`, `axioms = [propext, Classical.choice, Quot.sound]`, `sorryAx_reached = false`, `unknown = 0 []`, `unsafe_or_partial = 0 []`, `EXIT = 0`.
+- **Reproducibility & Authoritative Reports**: See [`README.md`](README.md), [`README_zh-CN.md`](README_zh-CN.md), [`STATUS.md`](STATUS.md), [`CLAUDE_GATE_RESULTS.md`](poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md), and [`./verify_poincare4d.sh`](verify_poincare4d.sh).
+- **External Leaderboard Note**: As of 2026-12-08, the `lean-lang.org/eval` production submission endpoint (`lean-eval-submission-server.lean-eval.workers.dev`) reports `production intake is currently disabled.`, so no external website submission has been lodged yet.
+
+---
+
+# Historical Generation-1 Checkpoint Archive (2026-10-17 — Superseded)
+
+> **Archive Notice:** Every section below is preserved verbatim from the Generation-1 exploration phase (October 2026) for provenance only. Statements below such as *"原目标保持未完成"*, *"Exact endpoint — still missing"*, and *"ACTIVE and incomplete"* are **superseded** by the 2026-12-08 `ROOT READY` unconditional closure above.
+
 ## 当前执行更新：M0（2026-10-17）
 
 暂停扩张几何分支，先核实 GUIDANCE-v2 的吞并路线。原四维 local/relative Newman 接口含不可能维数前提，属于空真；不将其编译成功计作几何进展。113 个所需参考缺失依赖已在 `research/m0_engulfing/reference_objects` 独立编译，原参考源未改。两处一般位置降维算术失效和 Connell 原骨架选法失效已通过受控编译探针定位；无占位符修补。

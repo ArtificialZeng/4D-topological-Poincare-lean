@@ -1,3 +1,5 @@
+> **Historical Snapshot (Superseded on 2026-12-08 — `ROOT READY`):** This dated handover/review log reflects an intermediate milestone during development. The 4D topological Poincaré theorem was **unconditionally proved and clean-room kernel-verified (`ROOT READY`) on 2026-12-08** in [`Poincare4DModern/Final/Poincare4DTopological.lean`](../../Poincare4DModern/Final/Poincare4DTopological.lean). See [`../../../README.md`](../../../README.md), [`../../../STATUS.md`](../../../STATUS.md), and [`CLAUDE_GATE_RESULTS.md`](CLAUDE_GATE_RESULTS.md).
+
 # Hand-over from the Claude lead — 2026-12-07T21:25Z
 
 The user has moved the lead role to GPT. From this note on the Claude lead sends no further guidance and runs no scans; `CLAUDE_LEAD_MSG_28.md` is its last message. The swarm's state file still says "next lead scan 21:35Z" — that scan will not happen.

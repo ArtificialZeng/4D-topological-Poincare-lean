@@ -1,5 +1,43 @@
 # 四维拓扑庞加莱 Lean 形式化：当前状态
 
+> **当前状态（2026-12-08）：100% 无条件证明完成并通过独立净室根闸门（`ROOT READY`）。**  
+> 本状态文档已与 [`README.md`](README.md) 及 [`README_zh-CN.md`](README_zh-CN.md) 同步。
+
+## 最终验证结论（`poincare4d_modern/`，第二代现代 BKKPR 架构）
+
+Freedman 四维**拓扑**庞加莱定理的精确冻结原陈述（见 [`problem.md`](problem.md)）已在 **Lean 4.35.0 + Mathlib4** 下完成**零假设、零 `sorry`、零 `admit`、零自定义公理**的完整机器验证形式化：
+
+```lean
+theorem poincare_4d_topological
+    {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
+    (h : M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :
+    Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 5)) 1) :=
+  poincare_4d_topological_of_one_pillar_hP1A_SwarmV15
+    Poincare4DModern.Core.swFinal99B_hP1A_v3_uncond
+    h
+```
+
+| 核验项 | 独立净室根闸门实测值 |
+| :--- | :--- |
+| **根定理全名** | `Poincare4DModern.Final.poincare_4d_topological` |
+| **根定理源文件** | [`poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean`](poincare4d_modern/Poincare4DModern/Final/Poincare4DTopological.lean)（`38` 行，`1,534 B`，SHA-256 `28b2d59035fa66a1a3a5531a98d2c6c3be5aea59b4ec5a3cc08f08c5538ddd6d`） |
+| **Lean / Mathlib4 版本** | `leanprover/lean4:v4.35.0`；Mathlib4 `56a005855ea17e0b0958f73ec801ae140b0a1679` |
+| **精确非 Mathlib 传递源码闭包** | **4,608** 个 `.lean` 文件（共 **2,287,059** 行 Lean 代码，见 [`ROOT_BUILD_ORDER.txt`](poincare4d_modern/coord_lead/W2/ROOT_BUILD_ORDER.txt) 与 [`ROOT_CLOSURE_MANIFEST.txt`](poincare4d_modern/coord_lead/W2/ROOT_CLOSURE_MANIFEST.txt)） |
+| **四步静态包络链（`SwFinal_99B`）闭合进度** | **`4 / 4` 步 / `50 / 50` 字段**无条件闭合（`Step0Uncond4D`、`Step1Uncond4D`、`Step2Uncond4D`、`Step3Uncond4D` → `SwFinal_99C_Closer4D.swFinal99B_hP1A_v3_uncond`） |
+| **内核常量全图遍历（`walk_root`）** | **`visited = 151,778`**，`unknown = 0 []`，`unsafe_or_partial = 0 []`，`sorryAx_reached = false` |
+| **依赖公理集合** | **`[propext, Classical.choice, Quot.sound]`**（严格仅 Lean 三条标准公理） |
+| **纯零 Overlay 新鲜度与禁用词审计** | `MISSING_SRC = 0`，`BANNED = []`，`SRC_STALE = 0`，`DAG_STALE = 0`，`EXIT = 0` |
+| **独立审计记录** | [`CLAUDE_GATE_RESULTS.md`](poincare4d_modern/coord_lead/W2/CLAUDE_GATE_RESULTS.md)、[`PRE_ROOT_BRIDGE_AUDIT.md`](poincare4d_modern/coord_lead/W2/PRE_ROOT_BRIDGE_AUDIT.md)、[`SWARM_STATE.md`](poincare4d_modern/coord_lead/W2/SWARM_STATE.md) |
+| **一键净室复现脚本** | 根目录 [`./verify_poincare4d.sh`](verify_poincare4d.sh)（支持 `--audit-only` / 全量净室重编 / `--gate-only`） |
+| **外部榜单提交状态** | 证明已在仓库公开并完成独立净室根闸门验证；截至 2026-12-08 检查，`https://lean-lang.org/eval/problems/poincare_4d_topological/` 对应的官方提交服务 `lean-eval-submission-server.lean-eval.workers.dev` 显示 `production intake is currently disabled.`，尚未向该外部榜单系统提交 |
+
+---
+
+## 历史归档：第一代探索阶段状态记录（2026 年 10 月，已由上述 2026-12-08 完整证明取代）
+
+> 以下保留 2026 年 10 月第一代探索阶段（`stable435/`、`formal435/`、`research/`）的历史进度日志以供溯源；其中“完整原题尚未完成”等表述仅代表当时历史节点的状态，已被上方 2026-12-08 `poincare4d_modern/` 的最终无条件完成状态完全取代。
+
 **原穿孔空间与 ℝ⁴ 的 proper 同伦等价已证明并独立复核。** 在原题的拓扑流形与同伦球面假设下，对任意指定点 p，实际构造 M\{p} 与 ℝ⁴ 的双向 proper 连续映射，以及两条在完整时间柱体上 proper 的逆同伦；没有另加识别、领圈或相对同伦假设。作者统一重编11源、查询62项声明；新增6源/39项独立重编复核通过，前5源亦已分组独审。均为官方 Lean 4.35.0、零源码诊断、仅标准三公理。旧库对象按哈希复用，未作全传递重建或完整4.36迁移。见 [终点源码](research/parallel_codex/proper_recognition/round2/ActualProperEquivalence.lean)、[独立复核](research/parallel_codex/proper_equivalence_peer_review/REPORT.md)。完整原题尚未完成、未提交。
 
 **两路独立 Codex CLI 继续运行并同步。** Casson 路正在同一个真实显式填充商上攻完整附着实心环面对；proper 路在上述已证结果之后推进 Freedman 的实际五维 W 构造及两端 proper 同伦等价。根协调已审成果、无穷远控制与独立验收。实际会话、轮次和任务见 `research/parallel_codex/coordination.json`。proper 同伦等价不作为同胚或 h-cobordism 乘积定理的替代。
