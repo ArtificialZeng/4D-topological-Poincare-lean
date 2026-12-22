@@ -17,6 +17,7 @@
 6. [形式化验收纪律与多智能体协作工程](#6-形式化验收纪律与多智能体协作工程)
 7. [仓库目录结构](#7-仓库目录结构)
 8. [核心数学参考文献](#8-核心数学参考文献)
+9. [许可证与署名](#9-许可证与署名)
 
 ---
 
@@ -117,7 +118,7 @@ cd 4D-topological-Poincare-lean
 | `Poincare4DModern/Core`（支柱 1A 主体与双尺度 DET 核心） | 1,617 | 1,129,141 | 67.65 MiB | Stage 1–4 受控带帽探索体（gropes）、Clifford 法丛提升、Whitney 移动与补全、Casson 柄与星形收缩核心 |
 | `Poincare4DModern/Outer`（外层四维/五维管线） | 411 | 384,278 | 23.05 MiB | BKKPR 外层归约管线：穿孔流形光滑化、Kirby 环面浸入技巧、五维受控光滑 $h$-配边、柄消去与领口粘合 |
 | `Poincare4DModern/Core`（支柱 1B：`hP1B_v3`） | 395 | 301,016 | 19.58 MiB | 分支探索体到塔（Grope-to-Tower）升维、横截对偶二维球面构造、向内重参数化领口交接（`cdxUltra3A_hP1B_v3_uncond`） |
-| `vendor/layer_a2`（微分拓扑与配边基础库） | 1,518 | 258,640 | 12.05 MiB | 带边与带角光滑流形、浸入、横截性、管状邻域与配边基础工具 |
+| `vendor/layer_a2`（微分拓扑与配边基础库） | 1,518 | 258,640 | 12.05 MiB | 带边与带角光滑流形、浸入、横截性、管状邻域与配边基础工具。含项目自研代码及 DifferentialGeometry、PoincareLib（[来源](#9-许可证与署名)） |
 | `vendor/oai_smooth_sphere`（光滑四维球面塔基础库） | 462 | 72,381 | 3.57 MiB | 引入并桥接的 `openai/math` 塔类型与四维光滑塔圆盘填充基础设施（`fill_tower_disk`） |
 | `Poincare4DModern/Core`（支柱 1A 终局收官链：`SwFinal_*`） | 161 | 63,457 | 4.20 MiB | 四步静态外包络 DAG（`SwFinal_99B`）、通用 $m$-斑内墙坐标卡接口（`SwFinal_98B`）、两阶段径向螺旋滑移与弯曲环面背弧交换微分同胚（`swFinal99B_hP1A_v3_uncond`） |
 | `Poincare4DModern/DiffTop`（四维微分拓扑专有层） | 26 | 60,295 | 3.33 MiB | 四维坐标卡拼接、紧支集环境同痕（ambient isotopy）、拐角磨光与局部微分同胚延拓 |
@@ -201,7 +202,7 @@ cd 4D-topological-Poincare-lean
 
 | 时间区间（北京时间 UTC+8） | 历时 | 阶段演进与关键里程碑 |
 | :--- | :--- | :--- |
-| **2026-10-18 – 2026-11-09** | 23 天 | **第一代探索（自底向上构造）**：由 Codex/GPT、Claude 与 DeepSeek 从零构建四维/五维环柄演算、Kirby 阶段流形与收缩库（历史分支累计约 270 万行 Lean），沉淀了底层微分拓扑基础库（`layer_a2`），但未触及根定理。 |
+| **2026-10-18 – 2026-11-09** | 23 天 | **第一代探索（自底向上构造）**：由 Codex/GPT、Claude 与 DeepSeek 构建四维/五维环柄演算、Kirby 阶段流形与收缩库（历史分支累计约 270 万行 Lean），并与开源库 DifferentialGeometry、PoincareLib 共同组成底层微分拓扑基础库（`layer_a2`），但未触及根定理。 |
 | **2026-11-10 – 2026-11-25** | 16 天 | **严格账本与接口证伪期**：Claude 接任主控，引入 SHA-256 陈述冻结与逐叶闭包闸门，核定真实进度约 41%，并暴露出若干带全称量词的中间冻结接口在数学上不成立；项目于 `11-25` 暂停以重构顶层路线。 |
 | **2026-12-02** | 1 天 | **第二代重构（`poincare4d_modern` BKKPR 现代架构）**：Google Antigravity 按现代 BKKPR 专著自顶向下重写主干（约 20 万行无 `sorry` 代码），将根定理条件归约至双尺度圆盘嵌入定理（严格口径约 50%）。 |
 | **2026-12-05 – 2026-12-07** | 3 天 | **多智能体蜂群攻坚与支柱 1B 闭合**：引入 `openai/math` 光滑四维球面塔基础库（`vendor/oai_smooth_sphere`）后重启；16 车道 Antigravity 蜂群（Gemini 4 Neon + Codex CLI）负责全部 Lean 编写，Claude 与 GPT 轮换担任战略主控、红队与独立闸门；闭合全部外层管线、无条件闭合**支柱 1B（`hP1B_v3`，94,876 常量）**，形式化证伪并淘汰 5 个过强中间假设，将支柱 1A 从 7 个残项压至最后 1 个（`Sub2.5`）。 |
@@ -228,6 +229,7 @@ cd 4D-topological-Poincare-lean
 ```text
 .
 ├── verify_poincare4d.sh                         # 跨平台一键净室编译与内核常量图终验脚本
+├── LICENSE / NOTICE                             # Apache 2.0 许可证与第三方署名
 ├── README.md                                    # 纯英文项目主页文档
 ├── README_zh-CN.md                              # 纯中文项目主页文档（本文件）
 ├── STATUS.md                                    # 当前最终状态（ROOT READY）与第一代历史归档
@@ -265,3 +267,31 @@ cd 4D-topological-Poincare-lean
 2. **M. H. Freedman and F. Quinn**, *Topology of 4-Manifolds*, Princeton Mathematical Series **39**, Princeton University Press, 1990.
 3. **S. Behrens, B. Kalmár, M. H. Kim, M. Powell, and A. Ray (eds.)**, *The Disc Embedding Theorem*, Oxford University Press, 2021.
 4. **R. C. Kirby and L. C. Siebenmann**, *Foundational Essays on Topological Manifolds, Smoothings, and Triangulations*, Annals of Mathematics Studies **88**, Princeton University Press, 1977.
+
+---
+
+## 9. 许可证与署名
+
+Copyright 2026 Zijian Zeng。本项目编写的代码按 [Apache License 2.0](LICENSE) 发布。第三方代码保留各自的版权与许可证声明。
+
+**最终证明中约 89% 的代码行由本项目完成。** 下表统计根定理依赖的 4,608 个文件，不含 Mathlib。
+
+| 来源 | 行数 | 占比 |
+| :--- | ---: | ---: |
+| `Poincare4DModern`（本项目） | 195.6 万 | 约 85.5% |
+| `vendor/layer_a2`（本项目代码与外部库） | 25.9 万 | 约 11.3% |
+| `vendor/oai_smooth_sphere`（OpenAI，含少量本项目桥接代码） | 7.2 万 | 约 3.2% |
+| **合计** | **228.7 万** | **100%** |
+
+两个 vendor 目录里也有本项目的代码。按实际来源统计如下：
+
+| 实际来源 | 行数 | 占比 |
+| :--- | ---: | ---: |
+| **本项目** | **2,040,092** | **约 89.2%** |
+| [DifferentialGeometry](https://github.com/qinz1yang/differential-geometry)，含 Álvaro Begué、Ayush Khaitan、Bennett Chow、Yuan Liao 等人的工作 | 172,816 | 约 7.6% |
+| [openai/math](https://github.com/openai/math) | 68,231 | 约 3.0% |
+| [PoincareLib](https://github.com/frenzymath/PoincareConjecture) | 5,920 | 约 0.3% |
+
+来源按目录划分，并与上游仓库逐个比对了文件哈希和路径。行数只反映规模，不代表数学分量：支柱 1B 依赖 OpenAI 的塔圆盘填充定理（`fill_tower_disk`），定理本身由 Freedman 于 1982 年证明。形式化建立在 [Mathlib](https://github.com/leanprover-community/mathlib4) 之上。
+
+完整声明：[NOTICE](NOTICE) · [layer_a2 来源](poincare4d_modern/vendor/layer_a2/NOTICE) · [layer_a2 第三方文件清单](poincare4d_modern/vendor/layer_a2/THIRD_PARTY_FILES.tsv) · [OpenAI 来源](poincare4d_modern/vendor/oai_smooth_sphere/NOTICE)

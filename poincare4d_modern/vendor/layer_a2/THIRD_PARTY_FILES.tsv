@@ -1,0 +1,922 @@
+path	origin	status	lines	copyright_in_header
+BarycentricCoordinates.lean	adapted from DifferentialGeometry	modified	321	Copyright (c) 2026 DifferentialGeometry contributors.
+DifferentialGeometry/Analysis/Calculus/Compactness/Superposition.lean	DifferentialGeometry	modified	41	
+DifferentialGeometry/Analysis/Calculus/Interpolation/LipschitzSelection.lean	DifferentialGeometry	modified	129	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Analysis/Calculus/Retraction/Ball.lean	DifferentialGeometry	modified	322	
+DifferentialGeometry/Analysis/Convex/FiniteGeneralPosition.lean	DifferentialGeometry	modified	126	
+DifferentialGeometry/Bundle/Orientation/Basic.lean	DifferentialGeometry	no file at the same path in the compared revisions	42	
+DifferentialGeometry/Bundle/Orientation/Classes.lean	DifferentialGeometry	no file at the same path in the compared revisions	50	
+DifferentialGeometry/Bundle/Orientation/Cover.lean	DifferentialGeometry	no file at the same path in the compared revisions	95	
+DifferentialGeometry/Bundle/Orientation/Map.lean	DifferentialGeometry	no file at the same path in the compared revisions	17	
+DifferentialGeometry/Bundle/Orientation/Section.lean	DifferentialGeometry	no file at the same path in the compared revisions	80	
+DifferentialGeometry/Bundle/Orientation/Transport.lean	DifferentialGeometry	no file at the same path in the compared revisions	75	
+DifferentialGeometry/Bundle/TangentSpace.lean	DifferentialGeometry	modified	331	
+DifferentialGeometry/External/CanonicalTopology/Analysis/LocalDerivativeHomotopy.lean	DifferentialGeometry	modified	114	
+DifferentialGeometry/External/CanonicalTopology/LinearAlgebra/Orientation.lean	DifferentialGeometry	modified	14	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineCarriers.lean	DifferentialGeometry	modified	85	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineChains.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineCones.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineMesh.lean	DifferentialGeometry	modified	82	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineNaturality.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineSimplex.lean	DifferentialGeometry	modified	75	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineSubdivision.lean	DifferentialGeometry	modified	80	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/AffineZeroCone.lean	DifferentialGeometry	modified	78	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Augmentation.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/BarycenterBounds.lean	DifferentialGeometry	modified	66	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CarrierMaps.lean	DifferentialGeometry	modified	56	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CarrierRestriction.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ChainCokernelElements.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ChainSupport.lean	DifferentialGeometry	modified	91	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ChainsIn.lean	DifferentialGeometry	modified	82	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CochainHomotopy.lean	DifferentialGeometry	modified	95	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CochainMaps.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Cochains.lean	DifferentialGeometry	modified	69	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CompactSupport.lean	DifferentialGeometry	modified	256	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/CompactVanishing.lean	DifferentialGeometry	modified	198	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ConnectedZeroHomology.lean	DifferentialGeometry	modified	43	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ContractibleCoverOne.lean	DifferentialGeometry	modified	41	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ContractiblePair.lean	DifferentialGeometry	modified	46	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ContractiblePairOne.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Cycles.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalTop.lean	DifferentialGeometry	modified	126	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalVanishing.lean	DifferentialGeometry	modified	135	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ExcisionQuotient.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/FineAffineImages.lean	DifferentialGeometry	modified	78	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Homotopy.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Integral.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LiftedFaces.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LiftedSimplex.lean	DifferentialGeometry	modified	66	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalBallHomology.lean	DifferentialGeometry	modified	269	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalCharts.lean	DifferentialGeometry	modified	162	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalCompactHomology.lean	DifferentialGeometry	modified	481	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalDerivativeComparison.lean	DifferentialGeometry	modified	387	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalHomology.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalLinearMaps.lean	DifferentialGeometry	modified	1400	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalOrientation.lean	DifferentialGeometry	modified	521	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/LocalStarConvex.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ManifoldCompactHomology.lean	DifferentialGeometry	modified	398	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ManifoldFundamentalClass.lean	DifferentialGeometry	modified	419	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/MeshBoundary.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/MeshIteration.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ModuleHomologyClasses.lean	DifferentialGeometry	modified	59	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ModuleHomologyCriterion.lean	DifferentialGeometry	modified	39	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ModuleHomologyMaps.lean	DifferentialGeometry	modified	52	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/OneDimensionalSphere.lean	DifferentialGeometry	modified	56	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/OpenExcision.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/PathChains.lean	DifferentialGeometry	modified	69	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/PathCones.lean	DifferentialGeometry	modified	104	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/PathEvaluation.lean	DifferentialGeometry	modified	26	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RadialHomotopy.lean	DifferentialGeometry	modified	65	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ReducedZero.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/Relative.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeCochains.lean	DifferentialGeometry	modified	248	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeComparison.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeEmpty.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeFunctoriality.lean	DifferentialGeometry	modified	65	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeHomeomorphism.lean	DifferentialGeometry	modified	173	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMaps.lean	DifferentialGeometry	modified	107	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMayerVietoris.lean	DifferentialGeometry	modified	815	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeVanishing.lean	DifferentialGeometry	modified	25	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeZero.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexBasis.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexBoundary.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexEvaluation.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexMaps.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexPushFaces.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SingularSubdivision.lean	DifferentialGeometry	modified	72	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SingularSubdivisionBoundary.lean	DifferentialGeometry	modified	49	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SingularSubdivisionHomotopy.lean	DifferentialGeometry	modified	54	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SingularSubdivisionIteration.lean	DifferentialGeometry	modified	90	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SingularSubdivisionNaturality.lean	DifferentialGeometry	modified	67	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallChains.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallComplex.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallCycles.lean	DifferentialGeometry	modified	75	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallHomology.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallRelative.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SmallSubspaceInclusion.lean	DifferentialGeometry	modified	52	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SphereHomologyOne.lean	DifferentialGeometry	modified	35	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SphereHomologyShift.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SphereHomologyVanishing.lean	DifferentialGeometry	modified	46	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SpherePuncture.lean	DifferentialGeometry	modified	81	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SphereRank.lean	DifferentialGeometry	modified	57	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SphereTopHomology.lean	DifferentialGeometry	modified	33	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionAffineAgreement.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionBoundary.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionCarriers.lean	DifferentialGeometry	modified	54	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionHomotopy.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionHomotopyIdentity.lean	DifferentialGeometry	modified	81	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionHomotopyNaturality.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionIterationHomotopy.lean	DifferentialGeometry	modified	75	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionMesh.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionNaturality.lean	DifferentialGeometry	modified	54	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubdivisionSmallness.lean	DifferentialGeometry	modified	91	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SubspaceCarriers.lean	DifferentialGeometry	modified	54	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/TotallyDisconnectedZero.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/TriangleFilling.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/TwoPointReducedZero.lean	DifferentialGeometry	modified	83	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/TwoSetSmallChains.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/UniversalHomotopyBoundary.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/UniversalSubdivisionFaces.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/UniversalSubdivisionIteration.lean	DifferentialGeometry	modified	56	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ZeroAugmentation.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ZeroChainClasses.lean	DifferentialGeometry	modified	64	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ZeroHomologyMaps.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/ConvexPlaneExtension.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/PlaneTriangle.lean	DifferentialGeometry	modified	118	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/StarConvexComplement.lean	DifferentialGeometry	modified	134	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/TriangleBoundaryQuotient.lean	DifferentialGeometry	modified	52	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/TriangleEdges.lean	DifferentialGeometry	modified	69	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/TriangleFaces.lean	DifferentialGeometry	modified	27	
+DifferentialGeometry/External/CanonicalTopology/Topology/Homotopy/TrianglePathBoundary.lean	DifferentialGeometry	modified	83	
+DifferentialGeometry/External/CanonicalTopology/Topology/LoopSpace/BasedCircle.lean	DifferentialGeometry	modified	112	
+DifferentialGeometry/External/CanonicalTopology/Topology/LoopSpace/Basic.lean	DifferentialGeometry	modified	138	
+DifferentialGeometry/External/CanonicalTopology/Topology/LoopSpace/ContinuousFilling.lean	DifferentialGeometry	modified	115	
+DifferentialGeometry/External/CanonicalTopology/Topology/LoopSpace/SimplyConnectedTarget.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/External/CanonicalTopology/Topology/LoopSpace/SpanningDisk.lean	DifferentialGeometry	modified	144	
+DifferentialGeometry/External/CanonicalTopology/Topology/Manifold/TangentOrientation.lean	DifferentialGeometry	modified	580	
+DifferentialGeometry/External/ClassificationOfSurfaces/Moise/Brouwer.lean	DifferentialGeometry	modified	213	Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
+DifferentialGeometry/External/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean	DifferentialGeometry	modified	813	Copyright (c) 2025 Steven Sivek and 2026 Kai Lam. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Accessible.lean	DifferentialGeometry	modified	270	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/AccessibleJoin.lean	DifferentialGeometry	modified	432	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/AlternatingCrosscuts.lean	DifferentialGeometry	modified	263	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/ArcCollars.lean	DifferentialGeometry	modified	1969	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/ArcComplement.lean	DifferentialGeometry	modified	782	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/ArcComplementPrep.lean	DifferentialGeometry	modified	1124	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Bounded.lean	DifferentialGeometry	modified	79	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/CombinatorialInvariance.lean	DifferentialGeometry	modified	543	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Concatenate.lean	DifferentialGeometry	modified	317	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/CrosscutAtMostTwo.lean	DifferentialGeometry	modified	633	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/CrosscutCells.lean	DifferentialGeometry	modified	464	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/CrosscutEncloses.lean	DifferentialGeometry	modified	555	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/CrosscutExists.lean	DifferentialGeometry	modified	494	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Curve.lean	DifferentialGeometry	modified	160	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Direction.lean	DifferentialGeometry	modified	457	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/FaceCycles.lean	DifferentialGeometry	modified	646	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/FaceCyclesLand.lean	DifferentialGeometry	modified	460	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/FaceCyclesProof.lean	DifferentialGeometry	modified	973	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/GeneralCrosscut.lean	DifferentialGeometry	modified	545	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Component.lean	DifferentialGeometry	modified	382	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Cycle.lean	DifferentialGeometry	modified	324	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/CycleJordan.lean	DifferentialGeometry	modified	234	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Degree.lean	DifferentialGeometry	modified	397	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Drawing.lean	DifferentialGeometry	modified	186	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Ear.lean	DifferentialGeometry	modified	373	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/K33.lean	DifferentialGeometry	modified	568	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/K33Closed.lean	DifferentialGeometry	modified	795	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/K33Land.lean	DifferentialGeometry	modified	896	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/K33Planar.lean	DifferentialGeometry	modified	547	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/OuterFace.lean	DifferentialGeometry	modified	145	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/PathGraph.lean	DifferentialGeometry	modified	337	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Redrawing.lean	DifferentialGeometry	modified	664	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/RelativeEar.lean	DifferentialGeometry	modified	268	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Tree.lean	DifferentialGeometry	modified	401	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/TwoConnected.lean	DifferentialGeometry	modified	382	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/VertexSquares.lean	DifferentialGeometry	modified	421	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Graph/Walk.lean	DifferentialGeometry	modified	542	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Jordan.lean	DifferentialGeometry	modified	905	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/JordanClosed.lean	DifferentialGeometry	modified	89	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/JordanSeparates.lean	DifferentialGeometry	modified	661	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/LocallyPolygonal.lean	DifferentialGeometry	modified	403	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/ModelCurve.lean	DifferentialGeometry	modified	495	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/OuterChain.lean	DifferentialGeometry	modified	794	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/OuterChainClosed.lean	DifferentialGeometry	modified	59	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Overlay.lean	DifferentialGeometry	modified	294	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/OverlayGraph.lean	DifferentialGeometry	modified	401	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Parity.lean	DifferentialGeometry	modified	1041	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/ParitySplitting.lean	DifferentialGeometry	modified	579	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Plane.lean	DifferentialGeometry	modified	239	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolyArcRealize.lean	DifferentialGeometry	modified	743	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolyLocal.lean	DifferentialGeometry	modified	432	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolyPath.lean	DifferentialGeometry	modified	173	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolygonBridge.lean	DifferentialGeometry	modified	621	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Polygonal.lean	DifferentialGeometry	modified	170	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolygonalCarrier.lean	DifferentialGeometry	modified	218	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolygonalCrosscut.lean	DifferentialGeometry	modified	648	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PolygonalJordan.lean	DifferentialGeometry	modified	629	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PrePolygonArc.lean	DifferentialGeometry	modified	946	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/PrePolygonSep.lean	DifferentialGeometry	modified	522	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Realization.lean	DifferentialGeometry	modified	1603	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SegmentCut.lean	DifferentialGeometry	modified	102	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SegmentMeet.lean	DifferentialGeometry	modified	71	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SegmentOrder.lean	DifferentialGeometry	modified	343	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SimpleArc.lean	DifferentialGeometry	modified	531	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Square.lean	DifferentialGeometry	modified	267	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SquareCycle.lean	DifferentialGeometry	modified	1055	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/SquareMover.lean	DifferentialGeometry	modified	653	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Strip.lean	DifferentialGeometry	modified	1018	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/StripConnected.lean	DifferentialGeometry	modified	526	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/StripConstants.lean	DifferentialGeometry	modified	321	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/StripLocal.lean	DifferentialGeometry	modified	451	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Subarc.lean	DifferentialGeometry	modified	333	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Subdivide.lean	DifferentialGeometry	modified	243	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/Topology.lean	DifferentialGeometry	modified	86	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/TwoArcs.lean	DifferentialGeometry	modified	328	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/External/Schoenflies/UniformBound.lean	DifferentialGeometry	modified	62	Copyright (c) 2026 Álvaro Begué. All rights reserved.
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/Background.lean	DifferentialGeometry	no file at the same path in the compared revisions	75	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/ChartSimplexBlend.lean	DifferentialGeometry	no file at the same path in the compared revisions	783	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/CubeTetrahedralChainBridge.lean	DifferentialGeometry	no file at the same path in the compared revisions	161	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/EuclideanSimplexGeneratorCriterion.lean	DifferentialGeometry	no file at the same path in the compared revisions	96	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassFrontier.lean	DifferentialGeometry	no file at the same path in the compared revisions	145	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassGeneratorFrontier.lean	DifferentialGeometry	no file at the same path in the compared revisions	193	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassMinimalHypotheses.lean	DifferentialGeometry	no file at the same path in the compared revisions	168	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassRealization.lean	DifferentialGeometry	no file at the same path in the compared revisions	130	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassRealizationCriterion.lean	DifferentialGeometry	no file at the same path in the compared revisions	194	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/FundamentalClassReduction.lean	DifferentialGeometry	no file at the same path in the compared revisions	52	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/Homology.lean	DifferentialGeometry	no file at the same path in the compared revisions	140	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LinearOrientation.lean	DifferentialGeometry	no file at the same path in the compared revisions	391	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LocalClassRealizationLocality.lean	DifferentialGeometry	no file at the same path in the compared revisions	117	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LocalClassRealizationTransport.lean	DifferentialGeometry	no file at the same path in the compared revisions	106	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LocalOrientationClassDegreeReduction.lean	DifferentialGeometry	no file at the same path in the compared revisions	136	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LoopModel.lean	DifferentialGeometry	no file at the same path in the compared revisions	144	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/LowDegreeHurewiczCubeBridge.lean	DifferentialGeometry	no file at the same path in the compared revisions	227	
+DifferentialGeometry/Geometry/Flow/RicciFlow/Surgery/Topology/OrientationDegree.lean	DifferentialGeometry	no file at the same path in the compared revisions	208	
+DifferentialGeometry/Topology/Algebra/Group/AmalgamatedProduct.lean	DifferentialGeometry	modified	87	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/Algebra/Module/InfiniteCyclicCriterion.lean	DifferentialGeometry	modified	185	
+DifferentialGeometry/Topology/Attachment/Basic.lean	DifferentialGeometry	modified	154	
+DifferentialGeometry/Topology/Attachment/Defs.lean	DifferentialGeometry	identical to upstream	57	
+DifferentialGeometry/Topology/Attachment/MappingCylinder.lean	DifferentialGeometry	modified	132	
+DifferentialGeometry/Topology/Attachment/MappingCylinderGluing.lean	DifferentialGeometry	modified	97	
+DifferentialGeometry/Topology/Attachment/Union.lean	DifferentialGeometry	identical to upstream	425	
+DifferentialGeometry/Topology/Category/TopCat/ClosedCover.lean	DifferentialGeometry	modified	78	
+DifferentialGeometry/Topology/Category/TopCat/PushoutClosedEmbedding.lean	DifferentialGeometry	modified	170	
+DifferentialGeometry/Topology/Category/TopCat/PushoutInjectivity.lean	DifferentialGeometry	modified	32	
+DifferentialGeometry/Topology/ClosedBall/AlexanderTrick.lean	DifferentialGeometry	modified	130	
+DifferentialGeometry/Topology/ClosedBall/NullhomotopyExtension.lean	DifferentialGeometry	modified	146	
+DifferentialGeometry/Topology/ClosedBall/OpenAnnulus.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/ClosedBall/RadialCompression.lean	DifferentialGeometry	modified	176	
+DifferentialGeometry/Topology/ClosedBall/Retraction.lean	DifferentialGeometry	modified	69	
+DifferentialGeometry/Topology/ClosedBall/UnitDisk.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/ClosedCover.lean	DifferentialGeometry	no file at the same path in the compared revisions	104	
+DifferentialGeometry/Topology/Cobordism/HomotopySphere.lean	DifferentialGeometry	modified	123	
+DifferentialGeometry/Topology/Collar/Attachment.lean	DifferentialGeometry	modified	33	
+DifferentialGeometry/Topology/Collar/AttachmentRescaling.lean	DifferentialGeometry	modified	110	
+DifferentialGeometry/Topology/Collar/Rescaling.lean	DifferentialGeometry	modified	142	
+DifferentialGeometry/Topology/Combinatorics/BranchUpdates.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/Topology/Connected/Frontier.lean	DifferentialGeometry	modified	133	
+DifferentialGeometry/Topology/Covering/Sections.lean	DifferentialGeometry	modified	15	
+DifferentialGeometry/Topology/Engulfing/EngulfingSequence.lean	DifferentialGeometry	modified	143	
+DifferentialGeometry/Topology/Engulfing/Local/Buffers/NewmanStableBuffers.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/Engulfing/Local/Buffers/RawFaceNeighborhood.lean	DifferentialGeometry	modified	33	
+DifferentialGeometry/Topology/Engulfing/Local/Buffers/RestorationBuffers.lean	DifferentialGeometry	modified	64	
+DifferentialGeometry/Topology/Engulfing/Local/Buffers/StaticProtectedSubcomplex.lean	DifferentialGeometry	modified	80	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/ChartCorrection.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/ChartPreimageStability.lean	DifferentialGeometry	modified	44	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/ChartSourceNeighborhood.lean	DifferentialGeometry	modified	49	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/CorrectedBufferedChart.lean	DifferentialGeometry	modified	43	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/FixedChartFromLocalModel.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/LocalOptimalApproximation.lean	DifferentialGeometry	modified	331	
+DifferentialGeometry/Topology/Engulfing/Local/Charts/LocalReplacement.lean	DifferentialGeometry	modified	234	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	120	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleAttachmentPreparation.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleChartSetup.lean	DifferentialGeometry	no file at the same path in the compared revisions	171	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleComparison.lean	DifferentialGeometry	modified	128	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleInnerGeometry.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstacleInnerModel.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstaclePreparation.lean	DifferentialGeometry	no file at the same path in the compared revisions	100	
+DifferentialGeometry/Topology/Engulfing/Local/Obstacle/LocalObstaclePullbackSetup.lean	DifferentialGeometry	modified	214	
+DifferentialGeometry/Topology/Engulfing/MapEngulfingSequence.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/Topology/Engulfing/Newman/Data/NewmanChartRefinement.lean	DifferentialGeometry	modified	115	
+DifferentialGeometry/Topology/Engulfing/Newman/Data/NewmanGlobalData.lean	DifferentialGeometry	modified	225	
+DifferentialGeometry/Topology/Engulfing/Newman/Data/NewmanLocalData.lean	DifferentialGeometry	modified	380	
+DifferentialGeometry/Topology/Engulfing/Newman/Induction/NewmanDimensionInduction.lean	DifferentialGeometry	modified	247	
+DifferentialGeometry/Topology/Engulfing/Newman/Induction/NewmanInduction.lean	DifferentialGeometry	modified	118	
+DifferentialGeometry/Topology/Engulfing/Newman/Induction/NewmanPreparation.lean	DifferentialGeometry	modified	189	
+DifferentialGeometry/Topology/Engulfing/Newman/Induction/NewmanProblem.lean	DifferentialGeometry	modified	136	
+DifferentialGeometry/Topology/Engulfing/Newman/Inner/NewmanInnerGeneralPosition.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/Engulfing/Newman/Inner/NewmanInnerIteration.lean	DifferentialGeometry	modified	90	
+DifferentialGeometry/Topology/Engulfing/Newman/Inner/NewmanInnerModel.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/Engulfing/Newman/Inner/NewmanInnerPreparation.lean	DifferentialGeometry	modified	222	
+DifferentialGeometry/Topology/Engulfing/Newman/Inner/NewmanInnerStep.lean	DifferentialGeometry	no file at the same path in the compared revisions	147	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanAssignedCharts.lean	DifferentialGeometry	modified	148	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanExpansion.lean	DifferentialGeometry	modified	230	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanLocalAttachment.lean	DifferentialGeometry	modified	59	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanMembrane.lean	DifferentialGeometry	modified	312	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanMembraneAvoidance.lean	DifferentialGeometry	modified	106	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanMembraneIteration.lean	DifferentialGeometry	modified	291	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanMembranePreparation.lean	DifferentialGeometry	modified	439	
+DifferentialGeometry/Topology/Engulfing/Newman/Membrane/NewmanRefinementTransport.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanLocalSaturation.lean	DifferentialGeometry	modified	434	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanProtectedComplex.lean	DifferentialGeometry	modified	234	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanProtectedModel.lean	DifferentialGeometry	no file at the same path in the compared revisions	155	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanProtectedStep.lean	DifferentialGeometry	no file at the same path in the compared revisions	156	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanQuotient.lean	DifferentialGeometry	modified	133	
+DifferentialGeometry/Topology/Engulfing/Newman/Protected/NewmanQuotientData.lean	DifferentialGeometry	modified	181	
+DifferentialGeometry/Topology/Engulfing/Newman/Step/NewmanLocalStep.lean	DifferentialGeometry	modified	249	
+DifferentialGeometry/Topology/Engulfing/Newman/Step/NewmanPartialChartStep.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/Engulfing/Newman/Step/NewmanPreparedAttachment.lean	DifferentialGeometry	modified	59	
+DifferentialGeometry/Topology/Engulfing/NewmanTheorem.lean	DifferentialGeometry	modified	38	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Approximation/ObstacleApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	111	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Approximation/ObstacleExpansionApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	50	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Approximation/ObstacleGeneralPosition.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Approximation/ObstacleStellarApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	96	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleAugmentation.lean	DifferentialGeometry	modified	242	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleExpansionCompatibility.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleExpansionPullback.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleRefinement.lean	DifferentialGeometry	modified	132	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleSharedFaces.lean	DifferentialGeometry	modified	99	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Augmentation/ObstacleSourceSubdivision.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstacleFaceOscillation.lean	DifferentialGeometry	modified	59	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstacleFiniteGPModel.lean	DifferentialGeometry	no file at the same path in the compared revisions	82	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstacleInnerObstacle.lean	DifferentialGeometry	modified	103	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstaclePullbackIntersections.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstaclePullbackModel.lean	DifferentialGeometry	modified	187	
+DifferentialGeometry/Topology/Engulfing/Obstacle/Pullback/ObstacleRawComplex.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/Engulfing/Prism/Prism.lean	DifferentialGeometry	modified	242	
+DifferentialGeometry/Topology/Engulfing/Prism/PrismColumns.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/Topology/Engulfing/Prism/SemicontinuousPrism.lean	DifferentialGeometry	modified	206	
+DifferentialGeometry/Topology/Engulfing/Prism/Stretch.lean	DifferentialGeometry	modified	265	
+DifferentialGeometry/Topology/Engulfing/Prism/TransversePrism.lean	DifferentialGeometry	modified	99	
+DifferentialGeometry/Topology/Engulfing/Prism/TransverseSemicontinuousPrism.lean	DifferentialGeometry	modified	164	
+DifferentialGeometry/Topology/Engulfing/ProtectedPolyhedron.lean	DifferentialGeometry	modified	176	
+DifferentialGeometry/Topology/Engulfing/Simplex/AdjoinSimplex.lean	DifferentialGeometry	modified	110	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/ColumnPolyhedron.lean	DifferentialGeometry	modified	148	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/ColumnPreimage.lean	DifferentialGeometry	modified	35	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/ExceptionalEngulfing.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/ExceptionalIntersection.lean	DifferentialGeometry	modified	152	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/ExceptionalSubsets.lean	DifferentialGeometry	modified	67	
+DifferentialGeometry/Topology/Engulfing/Simplex/Columns/NewmanExceptionalColumns.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/Topology/Engulfing/Simplex/ConeAttachment.lean	DifferentialGeometry	modified	506	
+DifferentialGeometry/Topology/Engulfing/Simplex/PartialChartEngulfing.lean	DifferentialGeometry	modified	148	
+DifferentialGeometry/Topology/Engulfing/Simplex/SimplexEngulfing.lean	DifferentialGeometry	modified	147	
+DifferentialGeometry/Topology/Engulfing/Simplex/SimplexEngulfingChart.lean	DifferentialGeometry	modified	123	
+DifferentialGeometry/Topology/Engulfing/Simplex/SimplexMembrane.lean	DifferentialGeometry	modified	610	
+DifferentialGeometry/Topology/Engulfing/Simplex/SimplexPrism.lean	DifferentialGeometry	modified	321	
+DifferentialGeometry/Topology/Engulfing/Simplex/SimplexPrismTransport.lean	DifferentialGeometry	modified	363	
+DifferentialGeometry/Topology/FixedPoint/Brouwer.lean	DifferentialGeometry	modified	33	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/FixedPoint/NoRetraction.lean	DifferentialGeometry	modified	51	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/Frontier.lean	DifferentialGeometry	modified	153	
+DifferentialGeometry/Topology/FundamentalGroup/BasepointChange.lean	DifferentialGeometry	modified	115	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/FundamentalGroup/Circle.lean	DifferentialGeometry	modified	62	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/FundamentalGroup/HomotopyEquiv.lean	DifferentialGeometry	modified	56	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/FundamentalGroup/Product.lean	DifferentialGeometry	modified	94	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/FundamentalGroup/Sphere.lean	DifferentialGeometry	modified	207	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/Handle/Defs.lean	DifferentialGeometry	identical to upstream	99	
+DifferentialGeometry/Topology/HighDimensional/TwistedSphere.lean	DifferentialGeometry	modified	312	
+DifferentialGeometry/Topology/Homeomorph/Alexander.lean	DifferentialGeometry	modified	167	Copyright (c) 2026 Yuan Liao. All rights reserved.
+DifferentialGeometry/Topology/Homeomorph/CompactSupportExtension.lean	DifferentialGeometry	modified	170	
+DifferentialGeometry/Topology/Homeomorph/Conjugate.lean	DifferentialGeometry	modified	145	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/Homeomorph/ExtensionByIdentity.lean	DifferentialGeometry	modified	144	
+DifferentialGeometry/Topology/Homeomorph/RadialCompactification.lean	DifferentialGeometry	modified	306	Copyright (c) 2026 Yuan Liao. All rights reserved.
+DifferentialGeometry/Topology/Homeomorph/SphereExtension.lean	DifferentialGeometry	modified	83	Copyright (c) 2026 Yuan Liao. All rights reserved.
+DifferentialGeometry/Topology/Homology/Algebra/CokernelHomotopy.lean	DifferentialGeometry	modified	92	
+DifferentialGeometry/Topology/Homology/Algebra/CokernelQuasiIso.lean	DifferentialGeometry	modified	34	
+DifferentialGeometry/Topology/Homology/Algebra/EulerCharacteristic.lean	DifferentialGeometry	modified	152	
+DifferentialGeometry/Topology/Homology/Algebra/EventualImage.lean	DifferentialGeometry	modified	73	
+DifferentialGeometry/Topology/Homology/Algebra/ExactSequenceEuler.lean	DifferentialGeometry	modified	146	
+DifferentialGeometry/Topology/Homology/Algebra/FiniteType.lean	DifferentialGeometry	modified	99	
+DifferentialGeometry/Topology/Homology/Algebra/LocallyNilpotent.lean	DifferentialGeometry	modified	46	
+DifferentialGeometry/Topology/Homology/Algebra/PushoutExact.lean	DifferentialGeometry	modified	40	
+DifferentialGeometry/Topology/Homology/Algebra/QuasiIsoMiddle.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/Topology/Homology/Bockstein.lean	DifferentialGeometry	modified	163	
+DifferentialGeometry/Topology/Homology/ChainSupportCompact.lean	DifferentialGeometry	modified	96	
+DifferentialGeometry/Topology/Homology/ConeEdgeHomotopy.lean	DifferentialGeometry	modified	151	
+DifferentialGeometry/Topology/Homology/ConeSphereHomotopy.lean	DifferentialGeometry	modified	215	
+DifferentialGeometry/Topology/Homology/ConeSpherePairing.lean	DifferentialGeometry	modified	143	
+DifferentialGeometry/Topology/Homology/ConeThreeSphereHomotopy.lean	DifferentialGeometry	modified	253	
+DifferentialGeometry/Topology/Homology/ConeThreeSpherePairing.lean	DifferentialGeometry	modified	150	
+DifferentialGeometry/Topology/Homology/ConeTriangleHomotopy.lean	DifferentialGeometry	modified	110	
+DifferentialGeometry/Topology/Homology/ConeTriangleNaturality.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/Homology/ContractibleCoverChainEvaluation.lean	DifferentialGeometry	modified	359	
+DifferentialGeometry/Topology/Homology/ContractibleCoverOneEvaluation.lean	DifferentialGeometry	modified	275	
+DifferentialGeometry/Topology/Homology/ContractibleCoverSignFunctional.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/Topology/Homology/CubeBoundaryFaceChain.lean	DifferentialGeometry	modified	224	
+DifferentialGeometry/Topology/Homology/CubeLocalClass.lean	DifferentialGeometry	modified	285	
+DifferentialGeometry/Topology/Homology/CubeLocalHomology.lean	DifferentialGeometry	modified	150	
+DifferentialGeometry/Topology/Homology/CubeSphereGenerator.lean	DifferentialGeometry	modified	225	
+DifferentialGeometry/Topology/Homology/CubeSphereLocalHomology.lean	DifferentialGeometry	modified	26	
+DifferentialGeometry/Topology/Homology/CycleClassMaps.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/Topology/Homology/CycleLinearEquiv.lean	DifferentialGeometry	modified	36	
+DifferentialGeometry/Topology/Homology/EuclideanLocalTop.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/Topology/Homology/EuclideanSimplexGenerator.lean	DifferentialGeometry	modified	31	
+DifferentialGeometry/Topology/Homology/EuclideanSimplexGeneratorComputation.lean	DifferentialGeometry	modified	238	
+DifferentialGeometry/Topology/Homology/EulerCharacteristic.lean	DifferentialGeometry	modified	206	
+DifferentialGeometry/Topology/Homology/FourSimplexConeHomotopy.lean	DifferentialGeometry	modified	167	
+DifferentialGeometry/Topology/Homology/FourSimplexTerminalFaces.lean	DifferentialGeometry	modified	113	
+DifferentialGeometry/Topology/Homology/HurewiczCube.lean	DifferentialGeometry	modified	1326	
+DifferentialGeometry/Topology/Homology/HurewiczFrontier.lean	DifferentialGeometry	modified	176	
+DifferentialGeometry/Topology/Homology/HurewiczNullhomotopyCriterion.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/Homology/HurewiczOneAbelianization.lean	DifferentialGeometry	modified	746	
+DifferentialGeometry/Topology/Homology/HurewiczOnePathLoopBridge.lean	DifferentialGeometry	no file at the same path in the compared revisions	336	
+DifferentialGeometry/Topology/Homology/HurewiczSphereCriterion.lean	DifferentialGeometry	modified	238	
+DifferentialGeometry/Topology/Homology/HurewiczThree.lean	DifferentialGeometry	modified	83	
+DifferentialGeometry/Topology/Homology/HurewiczTwo.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/Topology/Homology/HurewiczTwoAdditivity.lean	DifferentialGeometry	modified	21	
+DifferentialGeometry/Topology/Homology/HurewiczTwoMultiplication.lean	DifferentialGeometry	modified	918	
+DifferentialGeometry/Topology/Homology/IntegralChainMaps.lean	DifferentialGeometry	modified	42	
+DifferentialGeometry/Topology/Homology/LiftedSphere.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/Topology/Homology/LiftedSquareBoundaryDegree.lean	DifferentialGeometry	modified	324	
+DifferentialGeometry/Topology/Homology/Local/ChartTransport.lean	DifferentialGeometry	modified	283	
+DifferentialGeometry/Topology/Homology/Local/CompactEuclidean.lean	DifferentialGeometry	modified	143	
+DifferentialGeometry/Topology/Homology/Local/Injectivity.lean	DifferentialGeometry	modified	49	
+DifferentialGeometry/Topology/Homology/Local/LocalGood.lean	DifferentialGeometry	modified	104	
+DifferentialGeometry/Topology/Homology/Local/LocalGoodUnion.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/Topology/Homology/Local/LocalHomology.lean	DifferentialGeometry	modified	155	
+DifferentialGeometry/Topology/Homology/Local/Noncompact.lean	DifferentialGeometry	modified	120	
+DifferentialGeometry/Topology/Homology/Local/PointRestriction.lean	DifferentialGeometry	modified	86	
+DifferentialGeometry/Topology/Homology/Local/Radial.lean	DifferentialGeometry	modified	233	
+DifferentialGeometry/Topology/Homology/LocalGerm.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Homology/LocalizationTransport.lean	DifferentialGeometry	modified	70	
+DifferentialGeometry/Topology/Homology/MayerVietoris/MayerVietoris.lean	DifferentialGeometry	modified	241	
+DifferentialGeometry/Topology/Homology/MayerVietoris/OpenRelative.lean	DifferentialGeometry	modified	294	
+DifferentialGeometry/Topology/Homology/MayerVietoris/Relative.lean	DifferentialGeometry	modified	393	
+DifferentialGeometry/Topology/Homology/MayerVietoris/ShortExact.lean	DifferentialGeometry	modified	344	
+DifferentialGeometry/Topology/Homology/Naturality.lean	DifferentialGeometry	modified	492	
+DifferentialGeometry/Topology/Homology/PathCones.lean	DifferentialGeometry	modified	42	
+DifferentialGeometry/Topology/Homology/PositiveAffineNormalization.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/Topology/Homology/Punctures/ChartDiskRetract.lean	DifferentialGeometry	modified	393	
+DifferentialGeometry/Topology/Homology/Punctures/DiskComplement.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/Topology/Homology/Punctures/DiskExcision.lean	DifferentialGeometry	modified	143	
+DifferentialGeometry/Topology/Homology/Punctures/FundamentalClass.lean	DifferentialGeometry	modified	122	
+DifferentialGeometry/Topology/Homology/Punctures/PuncturedAcyclic.lean	DifferentialGeometry	modified	125	
+DifferentialGeometry/Topology/Homology/Punctures/PuncturedFilling.lean	DifferentialGeometry	modified	134	
+DifferentialGeometry/Topology/Homology/RayComplementCoverEvaluation.lean	DifferentialGeometry	modified	125	
+DifferentialGeometry/Topology/Homology/Relative.lean	DifferentialGeometry	modified	152	
+DifferentialGeometry/Topology/Homology/Relative/Basic.lean	DifferentialGeometry	modified	50	
+DifferentialGeometry/Topology/Homology/Relative/DeltaIso.lean	DifferentialGeometry	modified	228	
+DifferentialGeometry/Topology/Homology/Relative/Excision.lean	DifferentialGeometry	modified	128	
+DifferentialGeometry/Topology/Homology/Relative/HomotopyInvariance.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/Homology/Relative/Map.lean	DifferentialGeometry	modified	151	
+DifferentialGeometry/Topology/Homology/Relative/PairVanishing.lean	DifferentialGeometry	modified	60	
+DifferentialGeometry/Topology/Homology/Relative/SingularExcision.lean	DifferentialGeometry	modified	210	
+DifferentialGeometry/Topology/Homology/SimplexBoundaryChain.lean	DifferentialGeometry	modified	189	
+DifferentialGeometry/Topology/Homology/SimplexBoundaryFilling.lean	DifferentialGeometry	modified	272	
+DifferentialGeometry/Topology/Homology/SimplexBoundaryLocalClass.lean	DifferentialGeometry	modified	213	
+DifferentialGeometry/Topology/Homology/SimplexBoundarySphereGenerator.lean	DifferentialGeometry	modified	173	
+DifferentialGeometry/Topology/Homology/SimplexDegreeChainLevel.lean	DifferentialGeometry	modified	710	
+DifferentialGeometry/Topology/Homology/SimplexDegreeNaturality.lean	DifferentialGeometry	modified	97	
+DifferentialGeometry/Topology/Homology/SimplexFaceLocalHomology.lean	DifferentialGeometry	modified	35	
+DifferentialGeometry/Topology/Homology/SimplexFilling.lean	DifferentialGeometry	modified	92	
+DifferentialGeometry/Topology/Homology/SimplexLocalHomology.lean	DifferentialGeometry	modified	171	
+DifferentialGeometry/Topology/Homology/SimplexSphereChain.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/Topology/Homology/SingularPair.lean	DifferentialGeometry	modified	140	
+DifferentialGeometry/Topology/Homology/SingularSubcomplex.lean	DifferentialGeometry	modified	405	
+DifferentialGeometry/Topology/Homology/SmallChains.lean	DifferentialGeometry	modified	193	
+DifferentialGeometry/Topology/Homology/SmallChains/Compactness.lean	DifferentialGeometry	modified	64	
+DifferentialGeometry/Topology/Homology/SmallChains/QuasiIso.lean	DifferentialGeometry	modified	41	
+DifferentialGeometry/Topology/Homology/SmallChains/Subspace.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/Homology/SmallChains/Union.lean	DifferentialGeometry	modified	111	
+DifferentialGeometry/Topology/Homology/SphereConeNormalization.lean	DifferentialGeometry	modified	133	
+DifferentialGeometry/Topology/Homology/SphereFaceChains.lean	DifferentialGeometry	modified	67	
+DifferentialGeometry/Topology/Homology/SphereGenerator.lean	DifferentialGeometry	modified	136	
+DifferentialGeometry/Topology/Homology/SphereGeneratorCriterion.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/Topology/Homology/SphereHurewicz.lean	DifferentialGeometry	modified	124	
+DifferentialGeometry/Topology/Homology/SphereHurewiczPrecomposition.lean	DifferentialGeometry	modified	90	
+DifferentialGeometry/Topology/Homology/SphereNullity.lean	DifferentialGeometry	modified	43	
+DifferentialGeometry/Topology/Homology/SpherePuncture.lean	DifferentialGeometry	modified	20	
+DifferentialGeometry/Topology/Homology/SpherePunctureHomology.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Homology/Spheres/CompactZero.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/Homology/Spheres/HomotopySphereCompactness.lean	DifferentialGeometry	modified	16	
+DifferentialGeometry/Topology/Homology/Spheres/SphereHomology.lean	DifferentialGeometry	modified	303	
+DifferentialGeometry/Topology/Homology/Spheres/SphereTopology.lean	DifferentialGeometry	modified	309	
+DifferentialGeometry/Topology/Homology/SquareBoundaryDegree.lean	DifferentialGeometry	modified	305	
+DifferentialGeometry/Topology/Homology/SquareFundamentalChain.lean	DifferentialGeometry	modified	241	
+DifferentialGeometry/Topology/Homology/SquareSphereGenerator.lean	DifferentialGeometry	modified	286	
+DifferentialGeometry/Topology/Homology/Subdivision/AffineChains.lean	DifferentialGeometry	modified	469	
+DifferentialGeometry/Topology/Homology/Subdivision/AffinePieces.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/Homology/Subdivision/AffineSimplex.lean	DifferentialGeometry	modified	159	
+DifferentialGeometry/Topology/Homology/Subdivision/Barycentric.lean	DifferentialGeometry	modified	120	
+DifferentialGeometry/Topology/Homology/Subdivision/Cone.lean	DifferentialGeometry	modified	159	
+DifferentialGeometry/Topology/Homology/Subdivision/DiameterBound.lean	DifferentialGeometry	modified	359	
+DifferentialGeometry/Topology/Homology/Subdivision/EventualSmallness.lean	DifferentialGeometry	modified	75	
+DifferentialGeometry/Topology/Homology/Subdivision/Homotopy.lean	DifferentialGeometry	modified	165	
+DifferentialGeometry/Topology/Homology/Subdivision/Mesh.lean	DifferentialGeometry	modified	114	
+DifferentialGeometry/Topology/Homology/Subdivision/MeshChains.lean	DifferentialGeometry	modified	91	
+DifferentialGeometry/Topology/Homology/Subdivision/Naturality.lean	DifferentialGeometry	modified	150	
+DifferentialGeometry/Topology/Homology/Subdivision/Restriction.lean	DifferentialGeometry	modified	161	
+DifferentialGeometry/Topology/Homology/Subdivision/SimplexSmallness.lean	DifferentialGeometry	modified	188	
+DifferentialGeometry/Topology/Homology/Subdivision/Singular.lean	DifferentialGeometry	modified	220	
+DifferentialGeometry/Topology/Homology/Subdivision/SingularSupport.lean	DifferentialGeometry	modified	198	
+DifferentialGeometry/Topology/Homology/Subdivision/SmallSimplices.lean	DifferentialGeometry	modified	330	
+DifferentialGeometry/Topology/Homology/Subdivision/Subdivision.lean	DifferentialGeometry	modified	346	
+DifferentialGeometry/Topology/Homology/Subdivision/Support.lean	DifferentialGeometry	modified	200	
+DifferentialGeometry/Topology/Homology/Subdivision/Universal.lean	DifferentialGeometry	modified	329	
+DifferentialGeometry/Topology/Homology/Subdivision/UniversalGeometry.lean	DifferentialGeometry	modified	196	
+DifferentialGeometry/Topology/Homology/Support.lean	DifferentialGeometry	modified	153	
+DifferentialGeometry/Topology/Homology/TerminalTetrahedronFaces.lean	DifferentialGeometry	modified	70	
+DifferentialGeometry/Topology/Homology/TetrahedronBoundary.lean	DifferentialGeometry	modified	571	
+DifferentialGeometry/Topology/Homology/TetrahedronConeHomotopy.lean	DifferentialGeometry	modified	162	
+DifferentialGeometry/Topology/Homology/TetrahedronLocalGenerator.lean	DifferentialGeometry	modified	174	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereChain.lean	DifferentialGeometry	modified	60	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereConstant.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereHomologyInverse.lean	DifferentialGeometry	no file at the same path in the compared revisions	49	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereHomologyPairing.lean	DifferentialGeometry	modified	86	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereHurewicz.lean	DifferentialGeometry	no file at the same path in the compared revisions	28	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereIdentification.lean	DifferentialGeometry	modified	127	
+DifferentialGeometry/Topology/Homology/TetrahedronSpherePairing.lean	DifferentialGeometry	modified	45	
+DifferentialGeometry/Topology/Homology/TetrahedronSphereRelation.lean	DifferentialGeometry	modified	35	
+DifferentialGeometry/Topology/Homology/ThreeCycleRealization.lean	DifferentialGeometry	modified	405	
+DifferentialGeometry/Topology/Homology/TriangleBoundary.lean	DifferentialGeometry	modified	277	
+DifferentialGeometry/Topology/Homology/TriangleBoundaryDegree.lean	DifferentialGeometry	modified	45	
+DifferentialGeometry/Topology/Homology/TriangleConeHomotopy.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/Homology/TriangleLocalDegree.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/Topology/Homology/TriangleRayComplement.lean	DifferentialGeometry	modified	219	
+DifferentialGeometry/Topology/Homology/TriangleSphereFacePairing.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/Topology/Homology/TriangleSphereHomologyInverse.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/Homology/TriangleSphereHomologyPairing.lean	DifferentialGeometry	modified	82	
+DifferentialGeometry/Topology/Homology/TriangleSphereHurewicz.lean	DifferentialGeometry	modified	36	
+DifferentialGeometry/Topology/Homology/TriangleSpherePairing.lean	DifferentialGeometry	modified	42	
+DifferentialGeometry/Topology/Homology/TriangleSphereRelation.lean	DifferentialGeometry	modified	27	
+DifferentialGeometry/Topology/Homology/TwoCycleRealization.lean	DifferentialGeometry	modified	280	
+DifferentialGeometry/Topology/Homology/UniversalCoefficientsOne.lean	DifferentialGeometry	modified	293	
+DifferentialGeometry/Topology/Homology/UniversalCoefficientsOneLinearEquiv.lean	DifferentialGeometry	modified	365	
+DifferentialGeometry/Topology/Homotopy/Adjunction.lean	DifferentialGeometry	modified	50	
+DifferentialGeometry/Topology/Homotopy/BallHomotopyExtension.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/Topology/Homotopy/BallPrism.lean	DifferentialGeometry	modified	136	
+DifferentialGeometry/Topology/Homotopy/BasedMap.lean	DifferentialGeometry	modified	60	
+DifferentialGeometry/Topology/Homotopy/BasedMappingSpace.lean	DifferentialGeometry	modified	81	
+DifferentialGeometry/Topology/Homotopy/BasepointGroup.lean	DifferentialGeometry	modified	64	
+DifferentialGeometry/Topology/Homotopy/BasepointTransport.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/Topology/Homotopy/ClosedCoverHomotopy.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/Topology/Homotopy/CollapseMaps.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/Homotopy/CoordinateSwap.lean	DifferentialGeometry	modified	210	
+DifferentialGeometry/Topology/Homotopy/CubeBoundaryAdjunction.lean	DifferentialGeometry	modified	63	
+DifferentialGeometry/Topology/Homotopy/CubeBoundaryRelation.lean	DifferentialGeometry	modified	266	
+DifferentialGeometry/Topology/Homotopy/CubeCompactification.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/Topology/Homotopy/CubeConcatenation.lean	DifferentialGeometry	modified	84	
+DifferentialGeometry/Topology/Homotopy/CubeInterior.lean	DifferentialGeometry	modified	96	
+DifferentialGeometry/Topology/Homotopy/CubePathExtension.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/Homotopy/CubePrecomposition.lean	DifferentialGeometry	modified	130	
+DifferentialGeometry/Topology/Homotopy/CubePrism.lean	DifferentialGeometry	modified	120	
+DifferentialGeometry/Topology/Homotopy/CubePrismDeformation.lean	DifferentialGeometry	modified	49	
+DifferentialGeometry/Topology/Homotopy/CubePrismImage.lean	DifferentialGeometry	modified	64	
+DifferentialGeometry/Topology/Homotopy/CubeRadius.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/Topology/Homotopy/CubeSphereLocalHomeomorph.lean	DifferentialGeometry	modified	80	
+DifferentialGeometry/Topology/Homotopy/CubeSphereProjection.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/Homotopy/CubicalBoundary.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Homotopy/CubicalBoundaryFilling.lean	DifferentialGeometry	modified	31	
+DifferentialGeometry/Topology/Homotopy/EquivUnder.lean	DifferentialGeometry	modified	261	
+DifferentialGeometry/Topology/Homotopy/ExtensionUniqueness.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/Topology/Homotopy/Homeomorph.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Homotopy/LoopTopology.lean	DifferentialGeometry	modified	66	
+DifferentialGeometry/Topology/Homotopy/Map.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/Topology/Homotopy/OpenCollapse.lean	DifferentialGeometry	modified	97	
+DifferentialGeometry/Topology/Homotopy/OpenCollapseLocalHomeomorph.lean	DifferentialGeometry	modified	65	
+DifferentialGeometry/Topology/Homotopy/RayComplement.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/Homotopy/Reindex.lean	DifferentialGeometry	modified	47	
+DifferentialGeometry/Topology/Homotopy/SphereClasses.lean	DifferentialGeometry	modified	92	
+DifferentialGeometry/Topology/Homotopy/SphereFamilyDescent.lean	DifferentialGeometry	modified	65	
+DifferentialGeometry/Topology/Homotopy/SphereFilling.lean	DifferentialGeometry	modified	176	
+DifferentialGeometry/Topology/Homotopy/SphereNaturality.lean	DifferentialGeometry	modified	55	
+DifferentialGeometry/Topology/Homotopy/SpherePrecomposition.lean	DifferentialGeometry	modified	224	
+DifferentialGeometry/Topology/Homotopy/SphereTransport.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/Topology/Homotopy/SquareBoundary.lean	DifferentialGeometry	modified	41	
+DifferentialGeometry/Topology/Homotopy/SquareFilling.lean	DifferentialGeometry	modified	223	
+DifferentialGeometry/Topology/Homotopy/TransportComposition.lean	DifferentialGeometry	modified	44	
+DifferentialGeometry/Topology/Homotopy/TransportContinuity.lean	DifferentialGeometry	modified	60	
+DifferentialGeometry/Topology/InvarianceOfDomainManifold.lean	DifferentialGeometry	no file at the same path in the compared revisions	129	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/LocalDegree/SphereSuspension/RadialExtension.lean	DifferentialGeometry	modified	73	
+DifferentialGeometry/Topology/Manifold/Attachment/AdjunctionInjectivity.lean	DifferentialGeometry	modified	85	
+DifferentialGeometry/Topology/Manifold/Attachment/AdjunctionSeparation.lean	DifferentialGeometry	modified	113	
+DifferentialGeometry/Topology/Manifold/ChartDisk/Construction.lean	DifferentialGeometry	modified	644	
+DifferentialGeometry/Topology/Manifold/CountableAtlas.lean	DifferentialGeometry	no file at the same path in the compared revisions	16	
+DifferentialGeometry/Topology/Manifold/CoveringAtlas.lean	DifferentialGeometry	modified	186	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/ChartDiskComplement.lean	DifferentialGeometry	modified	148	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/GeneralPosition.lean	DifferentialGeometry	modified	193	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/HigherPushOff.lean	DifferentialGeometry	modified	252	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/OpenChartComplement.lean	DifferentialGeometry	modified	36	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/PuncturedCellConnectivity.lean	DifferentialGeometry	modified	72	
+DifferentialGeometry/Topology/Manifold/GeneralPosition/PushOff.lean	DifferentialGeometry	modified	282	
+DifferentialGeometry/Topology/Manifold/ModelTransport.lean	DifferentialGeometry	modified	60	
+DifferentialGeometry/Topology/Manifold/OpenSubtype.lean	DifferentialGeometry	modified	127	
+DifferentialGeometry/Topology/Manifold/Orientation.lean	DifferentialGeometry	modified	447	
+DifferentialGeometry/Topology/Manifold/Paths.lean	DifferentialGeometry	modified	19	
+DifferentialGeometry/Topology/Manifold/PuncturedConnected.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/Topology/Maps/CompactModification.lean	DifferentialGeometry	modified	31	
+DifferentialGeometry/Topology/Morse/Defs.lean	DifferentialGeometry	modified	67	
+DifferentialGeometry/Topology/Morse/Strip/Defs.lean	DifferentialGeometry	modified	124	
+DifferentialGeometry/Topology/Order/IntervalPush.lean	DifferentialGeometry	modified	52	
+DifferentialGeometry/Topology/Order/SemicontinuousInsertion/Insertion.lean	DifferentialGeometry	no file at the same path in the compared revisions	69	
+DifferentialGeometry/Topology/Order/SemicontinuousInsertion/WeakInsertion.lean	DifferentialGeometry	no file at the same path in the compared revisions	117	
+DifferentialGeometry/Topology/Pasting.lean	DifferentialGeometry	no file at the same path in the compared revisions	187	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/AmbientExtension.lean	DifferentialGeometry	modified	343	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/AmbientPointMove.lean	DifferentialGeometry	modified	183	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/OptimalMap.lean	DifferentialGeometry	modified	141	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/Perturbation/PiecewiseAffineLipschitz.lean	DifferentialGeometry	no file at the same path in the compared revisions	167	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/Perturbation/SmallPerturbation.lean	DifferentialGeometry	no file at the same path in the compared revisions	69	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/Perturbation/VertexPerturbation.lean	DifferentialGeometry	modified	257	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/PiecewiseApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	66	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/RelativeApproximation.lean	DifferentialGeometry	modified	532	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/RelativeBarycentricApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	117	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/RelativeEmbedding.lean	DifferentialGeometry	no file at the same path in the compared revisions	110	
+DifferentialGeometry/Topology/PiecewiseLinear/Approximation/RelativeStellarApproximation.lean	DifferentialGeometry	no file at the same path in the compared revisions	135	
+DifferentialGeometry/Topology/PiecewiseLinear/Arrangement.lean	DifferentialGeometry	no file at the same path in the compared revisions	309	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BallFrontier.lean	DifferentialGeometry	modified	129	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BallInterior.lean	DifferentialGeometry	modified	45	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BallRegularClosed.lean	DifferentialGeometry	modified	51	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BallSphereLink.lean	DifferentialGeometry	modified	222	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BallStarring.lean	DifferentialGeometry	modified	128	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Barycentric.lean	DifferentialGeometry	modified	305	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BoundaryExtension.lean	DifferentialGeometry	no file at the same path in the compared revisions	80	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BoundaryFaces.lean	DifferentialGeometry	no file at the same path in the compared revisions	128	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BoundaryInvariance.lean	DifferentialGeometry	modified	148	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/BoundaryOfBall.lean	DifferentialGeometry	modified	198	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/CellComplex.lean	DifferentialGeometry	modified	789	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ChartGlue.lean	DifferentialGeometry	no file at the same path in the compared revisions	207	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ChartPiece.lean	DifferentialGeometry	modified	147	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Combinatorial.lean	DifferentialGeometry	modified	281	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/CombinatorialZero.lean	DifferentialGeometry	modified	187	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Cone.lean	DifferentialGeometry	modified	281	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ConeBase.lean	DifferentialGeometry	modified	153	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ConeComplex.lean	DifferentialGeometry	no file at the same path in the compared revisions	307	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ConeExtension.lean	DifferentialGeometry	modified	151	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ConePairExtension.lean	DifferentialGeometry	modified	107	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ConeSphereBoundary.lean	DifferentialGeometry	modified	35	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Derived.lean	DifferentialGeometry	modified	566	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DerivedNeighborhood.lean	DifferentialGeometry	modified	180	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DerivedNeighborhoodCells.lean	DifferentialGeometry	modified	339	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DerivedNeighborhoodLink.lean	DifferentialGeometry	modified	366	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DerivedNeighborhoodManifold.lean	DifferentialGeometry	modified	142	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DerivedWeights.lean	DifferentialGeometry	modified	235	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/DualCells.lean	DifferentialGeometry	modified	720	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Exhaustion.lean	DifferentialGeometry	no file at the same path in the compared revisions	207	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ExhaustionGeneral.lean	DifferentialGeometry	modified	299	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/FaceLink.lean	DifferentialGeometry	modified	62	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/FaceNeighborhoodBall.lean	DifferentialGeometry	modified	679	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/FaceNeighborhoodLink.lean	DifferentialGeometry	modified	140	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/FrontierBoundary.lean	DifferentialGeometry	modified	508	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/GeneralPosition.lean	DifferentialGeometry	modified	5689	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/GeneratedSubcomplex.lean	DifferentialGeometry	no file at the same path in the compared revisions	85	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Gluing.lean	DifferentialGeometry	modified	840	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Groupoid.lean	DifferentialGeometry	modified	47	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/IsomorphicSubdivision.lean	DifferentialGeometry	modified	109	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Join.lean	DifferentialGeometry	modified	575	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/JoinBall.lean	DifferentialGeometry	modified	145	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/JoinInternal.lean	DifferentialGeometry	modified	383	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/JoinInvariance.lean	DifferentialGeometry	modified	106	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/JoinStandard.lean	DifferentialGeometry	no file at the same path in the compared revisions	244	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/JoinTransport.lean	DifferentialGeometry	no file at the same path in the compared revisions	129	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LinkDimension.lean	DifferentialGeometry	modified	217	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LinkEuclidean.lean	DifferentialGeometry	modified	188	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LinkHalfSpace.lean	DifferentialGeometry	modified	626	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LinkRadial.lean	DifferentialGeometry	modified	96	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LinkSubdivision.lean	DifferentialGeometry	modified	94	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/LocalManifold.lean	DifferentialGeometry	modified	295	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Manifold.lean	DifferentialGeometry	modified	164	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ManifoldInvariance.lean	DifferentialGeometry	modified	106	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ManifoldSubdivision.lean	DifferentialGeometry	modified	223	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/ManifoldWithBoundary.lean	DifferentialGeometry	modified	153	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Mesh.lean	DifferentialGeometry	modified	251	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/OpenStar.lean	DifferentialGeometry	modified	208	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLBallSphere.lean	DifferentialGeometry	modified	156	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLHomeomorph.lean	DifferentialGeometry	modified	121	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLHomeomorphTopology.lean	DifferentialGeometry	modified	45	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLImage.lean	DifferentialGeometry	modified	214	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLMap.lean	DifferentialGeometry	modified	151	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLPath.lean	DifferentialGeometry	modified	353	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PLPiece.lean	DifferentialGeometry	modified	345	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Pasting.lean	DifferentialGeometry	modified	205	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PieceRestrict.lean	DifferentialGeometry	no file at the same path in the compared revisions	130	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PieceTransition.lean	DifferentialGeometry	no file at the same path in the compared revisions	186	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PiecewiseAffine.lean	DifferentialGeometry	modified	276	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PiecewiseAffineSimplicial.lean	DifferentialGeometry	modified	89	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PolygonalSchoenflies.lean	DifferentialGeometry	modified	1328	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedra.lean	DifferentialGeometry	modified	217	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/DisjointGeometricUnion.lean	DifferentialGeometry	no file at the same path in the compared revisions	288	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/EnclosingSimplex.lean	DifferentialGeometry	no file at the same path in the compared revisions	68	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/FinitePolyhedra.lean	DifferentialGeometry	modified	68	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/PolyhedralIntersection.lean	DifferentialGeometry	no file at the same path in the compared revisions	121	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/SegmentThickening.lean	DifferentialGeometry	modified	72	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Geometry/SimplexInequalities.lean	DifferentialGeometry	no file at the same path in the compared revisions	76	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/CompatibleSimplicialImage.lean	DifferentialGeometry	no file at the same path in the compared revisions	142	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/PLSubcomplexExtension.lean	DifferentialGeometry	no file at the same path in the compared revisions	229	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/PiecewiseLinear.lean	DifferentialGeometry	no file at the same path in the compared revisions	142	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/PolyhedralMap.lean	DifferentialGeometry	modified	731	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/SimplicialPullback.lean	DifferentialGeometry	no file at the same path in the compared revisions	310	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/SimplicialVertexMap.lean	DifferentialGeometry	no file at the same path in the compared revisions	153	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Quotient/GeometricPolyhedralQuotient.lean	DifferentialGeometry	no file at the same path in the compared revisions	482	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Quotient/GeometricQuotientSubdivision.lean	DifferentialGeometry	no file at the same path in the compared revisions	197	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Quotient/LocalGeometricQuotient.lean	DifferentialGeometry	modified	127	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Quotient/PolyhedralQuotient.lean	DifferentialGeometry	no file at the same path in the compared revisions	564	
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Quotient/RealizedPolyhedralQuotient.lean	DifferentialGeometry	no file at the same path in the compared revisions	179	
+DifferentialGeometry/Topology/PiecewiseLinear/PolyhedralBoundary.lean	DifferentialGeometry	modified	89	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PolyhedralManifold.lean	DifferentialGeometry	modified	92	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Polyhedron.lean	DifferentialGeometry	modified	104	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/PolyhedronIn.lean	DifferentialGeometry	modified	80	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Polytope.lean	DifferentialGeometry	modified	127	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/RadialProjection.lean	DifferentialGeometry	modified	335	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/RegularNeighborhood.lean	DifferentialGeometry	no file at the same path in the compared revisions	98	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/RelativeDerived.lean	DifferentialGeometry	modified	808	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/RelativeGluing.lean	DifferentialGeometry	modified	147	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/RelativeSubdivision.lean	DifferentialGeometry	modified	132	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexAvoiding.lean	DifferentialGeometry	modified	325	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexBall.lean	DifferentialGeometry	no file at the same path in the compared revisions	87	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexBoundary.lean	DifferentialGeometry	modified	493	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexBoundaryImage.lean	DifferentialGeometry	modified	94	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexComplex.lean	DifferentialGeometry	no file at the same path in the compared revisions	135	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplexLink.lean	DifferentialGeometry	modified	200	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplicialImage.lean	DifferentialGeometry	no file at the same path in the compared revisions	154	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SimplicialMap.lean	DifferentialGeometry	modified	175	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Star.lean	DifferentialGeometry	modified	81	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StarAvoiding.lean	DifferentialGeometry	modified	152	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StarComplex.lean	DifferentialGeometry	modified	123	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StarIntersection.lean	DifferentialGeometry	modified	71	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StarJoin.lean	DifferentialGeometry	modified	180	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StarSubdivision.lean	DifferentialGeometry	modified	75	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StdChart.lean	DifferentialGeometry	modified	154	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StdSimplexCone.lean	DifferentialGeometry	modified	145	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/StellarSphere.lean	DifferentialGeometry	modified	408	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Subcomplex.lean	DifferentialGeometry	modified	143	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SubcomplexComplement.lean	DifferentialGeometry	modified	92	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Subdivision.lean	DifferentialGeometry	modified	73	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/SubdivisionTransport.lean	DifferentialGeometry	modified	247	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/Triangulation.lean	DifferentialGeometry	modified	133	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/TriangulationExistence.lean	DifferentialGeometry	modified	62	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/UpperLink.lean	DifferentialGeometry	modified	280	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PiecewiseLinear/VertexChart.lean	DifferentialGeometry	modified	313	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PlanarJordan/Regions.lean	DifferentialGeometry	modified	244	Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+DifferentialGeometry/Topology/PuncturedConnected.lean	DifferentialGeometry	no file at the same path in the compared revisions	302	
+DifferentialGeometry/Topology/Simplex/Attachment.lean	DifferentialGeometry	modified	325	
+DifferentialGeometry/Topology/Simplex/AttachmentRelativeHomology.lean	DifferentialGeometry	modified	211	
+DifferentialGeometry/Topology/Simplex/BallCoordinates.lean	DifferentialGeometry	modified	151	
+DifferentialGeometry/Topology/Simplex/BoundaryGluing.lean	DifferentialGeometry	modified	163	
+DifferentialGeometry/Topology/Simplex/BoundaryHomotopy.lean	DifferentialGeometry	modified	108	
+DifferentialGeometry/Topology/Simplex/BoundaryRetraction.lean	DifferentialGeometry	modified	228	
+DifferentialGeometry/Topology/Simplex/BoundarySphereFilling.lean	DifferentialGeometry	modified	46	
+DifferentialGeometry/Topology/Simplex/BoundarySphereReplacement.lean	DifferentialGeometry	modified	77	
+DifferentialGeometry/Topology/Simplex/Cone.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/Topology/Simplex/ConeContraction.lean	DifferentialGeometry	modified	33	
+DifferentialGeometry/Topology/Simplex/Coordinates.lean	DifferentialGeometry	modified	236	
+DifferentialGeometry/Topology/Simplex/CubeParametrization.lean	DifferentialGeometry	modified	175	
+DifferentialGeometry/Topology/Simplex/CubicalBoundaryHomotopy.lean	DifferentialGeometry	modified	84	
+DifferentialGeometry/Topology/Simplex/Extension.lean	DifferentialGeometry	modified	23	
+DifferentialGeometry/Topology/Simplex/Face.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/Topology/Simplex/FaceCompatibility.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/Topology/Simplex/FaceLocalHomeomorph.lean	DifferentialGeometry	modified	156	
+DifferentialGeometry/Topology/Simplex/FourSimplexCubeRelation.lean	DifferentialGeometry	modified	95	
+DifferentialGeometry/Topology/Simplex/FourSimplexHomotopyRelation.lean	DifferentialGeometry	modified	131	
+DifferentialGeometry/Topology/Simplex/FourSimplexJoin.lean	DifferentialGeometry	modified	142	
+DifferentialGeometry/Topology/Simplex/FourSimplexJoinSkeleton.lean	DifferentialGeometry	modified	103	
+DifferentialGeometry/Topology/Simplex/HomotopyExtension.lean	DifferentialGeometry	modified	95	
+DifferentialGeometry/Topology/Simplex/InactiveFaceContraction.lean	DifferentialGeometry	modified	187	
+DifferentialGeometry/Topology/Simplex/MapInjectivity.lean	DifferentialGeometry	modified	65	
+DifferentialGeometry/Topology/Simplex/NormedBall.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/Simplex/OrderedSupportFace.lean	DifferentialGeometry	modified	66	
+DifferentialGeometry/Topology/Simplex/Reindex.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/Topology/Simplex/RelativeHomology.lean	DifferentialGeometry	modified	156	
+DifferentialGeometry/Topology/Simplex/Skeleton.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/Simplex/SkeletonHomotopyExtension.lean	DifferentialGeometry	modified	150	
+DifferentialGeometry/Topology/Simplex/SkeletonSupportFaceGluing.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/Simplex/Sphere.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/Simplex/SphereCollapse.lean	DifferentialGeometry	modified	164	
+DifferentialGeometry/Topology/Simplex/SupportFace.lean	DifferentialGeometry	modified	106	
+DifferentialGeometry/Topology/Simplex/TetrahedronConeHomotopy.lean	DifferentialGeometry	modified	93	
+DifferentialGeometry/Topology/Simplex/TetrahedronCubeSphere.lean	DifferentialGeometry	modified	107	
+DifferentialGeometry/Topology/Simplex/TetrahedronEdgeIntersection.lean	DifferentialGeometry	modified	56	
+DifferentialGeometry/Topology/Simplex/TetrahedronFill.lean	DifferentialGeometry	modified	223	
+DifferentialGeometry/Topology/Simplex/TetrahedronGenLoop.lean	DifferentialGeometry	modified	96	
+DifferentialGeometry/Topology/Simplex/TetrahedronGenLoopRepresentation.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/Topology/Simplex/TetrahedronHomotopyExtension.lean	DifferentialGeometry	modified	47	
+DifferentialGeometry/Topology/Simplex/TetrahedronHomotopyRelation.lean	DifferentialGeometry	modified	263	
+DifferentialGeometry/Topology/Simplex/TetrahedronJoinBoundary.lean	DifferentialGeometry	modified	42	
+DifferentialGeometry/Topology/Simplex/TetrahedronJoinQuotient.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/Simplex/TetrahedronOneSkeleton.lean	DifferentialGeometry	modified	69	
+DifferentialGeometry/Topology/Simplex/TetrahedronOneSkeletonGluing.lean	DifferentialGeometry	modified	151	
+DifferentialGeometry/Topology/Simplex/TetrahedronSphere.lean	DifferentialGeometry	modified	39	
+DifferentialGeometry/Topology/Simplex/TetrahedronSphereCollapse.lean	DifferentialGeometry	modified	74	
+DifferentialGeometry/Topology/Simplex/TriangleContraction.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/Topology/Simplex/TriangleCubeSphere.lean	DifferentialGeometry	modified	140	
+DifferentialGeometry/Topology/Simplex/TriangleGenLoop.lean	DifferentialGeometry	modified	41	
+DifferentialGeometry/Topology/Simplex/TriangleSphere.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Simplex/TriangleSphereCollapse.lean	DifferentialGeometry	modified	444	
+DifferentialGeometry/Topology/Simplex/ULift.lean	DifferentialGeometry	modified	66	
+DifferentialGeometry/Topology/Simplex/VertexContraction.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/Simplex/VertexFaces.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/Simplex/VertexHomeomorphism.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/Simplex/VertexMap.lean	DifferentialGeometry	modified	78	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Coordinates/BarycentricChain.lean	DifferentialGeometry	modified	119	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Coordinates/BarycentricChainWeights.lean	DifferentialGeometry	modified	120	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Coordinates/BarycentricMesh.lean	DifferentialGeometry	modified	155	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Coordinates/BarycentricWeights.lean	DifferentialGeometry	modified	87	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricComplexSubdivision.lean	DifferentialGeometry	modified	139	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricCoverage.lean	DifferentialGeometry	modified	138	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricGeometric.lean	DifferentialGeometry	modified	139	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricRestriction.lean	DifferentialGeometry	modified	70	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricSubcomplex.lean	DifferentialGeometry	modified	72	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/BarycentricSubdivision.lean	DifferentialGeometry	modified	205	
+DifferentialGeometry/Topology/SimplicialComplex/Barycentric/Subdivision/FineSubdivision.lean	DifferentialGeometry	modified	207	
+DifferentialGeometry/Topology/SimplicialComplex/BoundaryCounting.lean	DifferentialGeometry	modified	104	
+DifferentialGeometry/Topology/SimplicialComplex/EmptyRealization.lean	DifferentialGeometry	modified	24	
+DifferentialGeometry/Topology/SimplicialComplex/EulerCharacteristic.lean	DifferentialGeometry	modified	103	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/ElementaryCollapse.lean	DifferentialGeometry	modified	156	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/ExpansionImageRefinement.lean	DifferentialGeometry	modified	91	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/ExpansionTransport.lean	DifferentialGeometry	modified	114	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/PrincipalFaces.lean	DifferentialGeometry	modified	101	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/SimplexAttachmentModel.lean	DifferentialGeometry	modified	141	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/SkeletalStages.lean	DifferentialGeometry	modified	280	
+DifferentialGeometry/Topology/SimplicialComplex/Expansion/StellarCollapse.lean	DifferentialGeometry	modified	344	
+DifferentialGeometry/Topology/SimplicialComplex/FiniteFaceInduction.lean	DifferentialGeometry	modified	51	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricCompactness.lean	DifferentialGeometry	modified	19	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricEulerCharacteristic.lean	DifferentialGeometry	modified	35	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricFaceBoundary.lean	DifferentialGeometry	modified	61	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricFaceHomeomorphism.lean	DifferentialGeometry	modified	70	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricInclusion.lean	DifferentialGeometry	modified	48	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricLink.lean	DifferentialGeometry	modified	54	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricRealizationHomeomorphism.lean	DifferentialGeometry	modified	76	
+DifferentialGeometry/Topology/SimplicialComplex/GeometricRealizationMap.lean	DifferentialGeometry	modified	128	
+DifferentialGeometry/Topology/SimplicialComplex/Incidence.lean	DifferentialGeometry	modified	157	
+DifferentialGeometry/Topology/SimplicialComplex/LinkCounting.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/Topology/SimplicialComplex/MaximalFace.lean	DifferentialGeometry	modified	99	
+DifferentialGeometry/Topology/SimplicialComplex/OrderedCellAttachment.lean	DifferentialGeometry	modified	146	
+DifferentialGeometry/Topology/SimplicialComplex/OrderedGeometricCell.lean	DifferentialGeometry	modified	124	
+DifferentialGeometry/Topology/SimplicialComplex/OrderedMaps.lean	DifferentialGeometry	modified	37	
+DifferentialGeometry/Topology/SimplicialComplex/OrderedRealizationEuler.lean	DifferentialGeometry	modified	40	
+DifferentialGeometry/Topology/SimplicialComplex/OrderedSimplicialSet.lean	DifferentialGeometry	modified	103	
+DifferentialGeometry/Topology/SimplicialComplex/Realization/BarycentricRealization.lean	DifferentialGeometry	modified	297	
+DifferentialGeometry/Topology/SimplicialComplex/Realization/GeometricRealization.lean	DifferentialGeometry	modified	230	
+DifferentialGeometry/Topology/SimplicialComplex/Realization/SimplicialGluing.lean	DifferentialGeometry	modified	271	
+DifferentialGeometry/Topology/SimplicialComplex/Realization/StandardRealizationCoordinates.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/CommonTriangulation.lean	DifferentialGeometry	modified	131	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/InverseSubdivision.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RefinementRestriction.lean	DifferentialGeometry	modified	88	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RefinementSupport.lean	DifferentialGeometry	modified	70	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RelativeTriangulation.lean	DifferentialGeometry	modified	424	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RelativeTriangulationExistence.lean	DifferentialGeometry	modified	184	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RelativeTriangulationExtension.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/SimplicialComplex/Refinement/RelativeTriangulationInduction.lean	DifferentialGeometry	modified	94	
+DifferentialGeometry/Topology/SimplicialComplex/Simplex.lean	DifferentialGeometry	modified	269	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/GridSubdivision.lean	DifferentialGeometry	modified	186	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/HyperplaneCut.lean	DifferentialGeometry	modified	138	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/HyperplaneRestriction.lean	DifferentialGeometry	modified	202	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarCommonRefinement.lean	DifferentialGeometry	modified	45	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarEdge.lean	DifferentialGeometry	modified	240	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarEdgeCoverage.lean	DifferentialGeometry	modified	71	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarEdgeWeights.lean	DifferentialGeometry	modified	235	
+DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarInvariantSubdivision.lean	DifferentialGeometry	modified	85	
+DifferentialGeometry/Topology/SimplicialComplex/Subcomplex/ExpansionSubcomplexNeighborhood.lean	DifferentialGeometry	modified	58	
+DifferentialGeometry/Topology/SimplicialComplex/Subcomplex/SubcomplexInterior.lean	DifferentialGeometry	modified	95	
+DifferentialGeometry/Topology/SimplicialComplex/Subcomplex/SubcomplexNeighborhood.lean	DifferentialGeometry	modified	106	
+DifferentialGeometry/Topology/SimplicialComplex/Subcomplex/SubcomplexSpaces.lean	DifferentialGeometry	modified	122	
+DifferentialGeometry/Topology/SimplicialComplex/Subcomplex/SubcomplexUnion.lean	DifferentialGeometry	modified	82	
+DifferentialGeometry/Topology/SimplicialComplex/Weights/DualSkeleton.lean	DifferentialGeometry	modified	127	
+DifferentialGeometry/Topology/SimplicialSet/BoundaryHomeomorphism.lean	DifferentialGeometry	modified	349	
+DifferentialGeometry/Topology/SimplicialSet/BoundaryRealization.lean	DifferentialGeometry	modified	208	
+DifferentialGeometry/Topology/SimplicialSet/CellAttachment.lean	DifferentialGeometry	modified	196	
+DifferentialGeometry/Topology/SimplicialSet/ChainColimits.lean	DifferentialGeometry	modified	32	
+DifferentialGeometry/Topology/SimplicialSet/Compactness.lean	DifferentialGeometry	modified	42	
+DifferentialGeometry/Topology/SimplicialSet/EulerCharacteristic.lean	DifferentialGeometry	modified	109	
+DifferentialGeometry/Topology/SimplicialSet/FiniteCellInduction.lean	DifferentialGeometry	modified	62	
+DifferentialGeometry/Topology/SimplicialSet/FiniteRealizationHomology.lean	DifferentialGeometry	modified	57	
+DifferentialGeometry/Topology/SimplicialSet/MaximalCell.lean	DifferentialGeometry	modified	177	
+DifferentialGeometry/Topology/SimplicialSet/RealizationCellInduction.lean	DifferentialGeometry	modified	89	
+DifferentialGeometry/Topology/SimplicialSet/RealizationEulerCharacteristic.lean	DifferentialGeometry	modified	53	
+DifferentialGeometry/Topology/SimplicialSet/RealizationHomology.lean	DifferentialGeometry	modified	159	
+DifferentialGeometry/Topology/SimplicialSet/RelativeRealization.lean	DifferentialGeometry	modified	145	
+DifferentialGeometry/Topology/SimplicialSet/UnionChains.lean	DifferentialGeometry	modified	59	
+DifferentialGeometry/Topology/Sphere/SphereHigherConnectivity.lean	DifferentialGeometry	modified	166	
+DifferentialGeometry/Topology/Sphere/SphereSimplyConnected.lean	DifferentialGeometry	modified	369	
+DifferentialGeometry/Topology/ThreeManifold/ChartLocalOrientation.lean	DifferentialGeometry	no file at the same path in the compared revisions	143	
+DifferentialGeometry/Topology/ThreeManifold/LocalOrientation.lean	DifferentialGeometry	modified	1445	
+DifferentialGeometry/Topology/ThreeManifold/LocalOrientationGenerator.lean	DifferentialGeometry	no file at the same path in the compared revisions	20	
+DifferentialGeometry/Topology/ThreeManifold/LocalOrientationRealization.lean	DifferentialGeometry	no file at the same path in the compared revisions	87	
+DifferentialGeometry/Topology/ThreeManifold/OrientedChartNeighborhood.lean	DifferentialGeometry	modified	102	
+DifferentialGeometry/Topology/VanKampen/AmalgamatedProduct.lean	DifferentialGeometry	modified	247	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/Based.lean	DifferentialGeometry	modified	636	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/CellIdentity.lean	DifferentialGeometry	modified	313	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/CoveredPath.lean	DifferentialGeometry	modified	87	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/Evaluation.lean	DifferentialGeometry	modified	1178	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/FullGroupoid.lean	DifferentialGeometry	modified	342	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/GroupoidTelescope.lean	DifferentialGeometry	modified	46	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/HomotopyGrid.lean	DifferentialGeometry	modified	67	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/HomotopyInvariance.lean	DifferentialGeometry	modified	478	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/Representative.lean	DifferentialGeometry	modified	180	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/RetractPushout.lean	DifferentialGeometry	modified	97	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/SelectedObjects.lean	DifferentialGeometry	modified	774	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/SimplyConnectedUnion.lean	DifferentialGeometry	modified	81	Copyright (c) 2026 Bennett Chow. All rights reserved.
+DifferentialGeometry/Topology/VanKampen/Subdivision.lean	DifferentialGeometry	modified	265	Copyright (c) 2026 Bennett Chow. All rights reserved.
+PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularCycles.lean	frenzymath/PoincareConjecture	modified	67	
+PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularHomologyClass.lean	frenzymath/PoincareConjecture	modified	161	
+PoincareLib/AlgebraicTopology/SingularHomology/Subdivision/SingularPrism.lean	frenzymath/PoincareConjecture	modified	124	
+PoincareLib/Topology/Homotopy/Cube/CubeBoundaryAdjustment.lean	frenzymath/PoincareConjecture	modified	188	
+PoincareLib/Topology/Homotopy/Cube/CubeHomotopyExtension.lean	frenzymath/PoincareConjecture	modified	99	
+PoincareLib/Topology/Homotopy/Cube/CubePrescribedNullhomotopy.lean	frenzymath/PoincareConjecture	modified	84	
+PoincareLib/Topology/Homotopy/Cube/CubeSimplexCoordinates.lean	frenzymath/PoincareConjecture	modified	242	
+PoincareLib/Topology/Homotopy/Cube/CubeSimplexDescent.lean	frenzymath/PoincareConjecture	modified	124	
+PoincareLib/Topology/Homotopy/Cube/CubeSphere.lean	frenzymath/PoincareConjecture	modified	288	
+PoincareLib/Topology/Homotopy/Cube/FoldCubeCoordinates.lean	frenzymath/PoincareConjecture	modified	161	
+PoincareLib/Topology/Homotopy/Cube/ThreeFaceFold.lean	frenzymath/PoincareConjecture	modified	164	
+PoincareLib/Topology/Homotopy/Extension/BallHomotopyExtension.lean	frenzymath/PoincareConjecture	modified	258	
+PoincareLib/Topology/Homotopy/Groups/HomotopyAddition.lean	frenzymath/PoincareConjecture	modified	466	
+PoincareLib/Topology/Homotopy/Groups/HomotopyMap.lean	frenzymath/PoincareConjecture	modified	43	
+PoincareLib/Topology/Homotopy/Hurewicz/HurewiczInjectivity.lean	frenzymath/PoincareConjecture	modified	133	
+PoincareLib/Topology/Homotopy/Hurewicz/HurewiczMap.lean	frenzymath/PoincareConjecture	modified	131	
+PoincareLib/Topology/Homotopy/Simplex/LegacySingularInterface.lean	frenzymath/PoincareConjecture	no file at the same path in the compared revisions	95	
+PoincareLib/Topology/Homotopy/Simplex/SimplexCoherence.lean	frenzymath/PoincareConjecture	modified	181	
+PoincareLib/Topology/Homotopy/Simplex/SimplexCompression.lean	frenzymath/PoincareConjecture	modified	467	
+PoincareLib/Topology/Homotopy/Simplex/SimplexCube.lean	frenzymath/PoincareConjecture	modified	240	
+PoincareLib/Topology/Homotopy/Simplex/SimplexFaceHomotopy.lean	frenzymath/PoincareConjecture	modified	120	
+PoincareLib/Topology/Homotopy/Simplex/SimplexGeometry.lean	frenzymath/PoincareConjecture	modified	252	
+PoincareLib/Topology/Homotopy/Simplex/SimplexRepresentatives.lean	frenzymath/PoincareConjecture	modified	123	
+PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexCubeConcatenation.lean	frenzymath/PoincareConjecture	modified	83	
+PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexFaceHomotopy.lean	frenzymath/PoincareConjecture	modified	165	
+PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHorn.lean	frenzymath/PoincareConjecture	modified	117	
+PoincareLib/Topology/Homotopy/Simplex/Singular/SimplexHornFilling.lean	frenzymath/PoincareConjecture	modified	121	
+PoincareLib/Topology/Homotopy/SingularComplex/KanMultiplication.lean	frenzymath/PoincareConjecture	modified	221	
+PoincareLib/Topology/Homotopy/SingularComplex/PointedHorn.lean	frenzymath/PoincareConjecture	modified	109	
+PoincareLib/Topology/Homotopy/SingularComplex/SimplicialHomologyDetection.lean	frenzymath/PoincareConjecture	modified	89	
+PoincareLib/Topology/Homotopy/SingularComplex/SingularHomologyDetection.lean	frenzymath/PoincareConjecture	modified	83	
+PoincareLib/Topology/Homotopy/SingularComplex/SingularHomotopyClasses.lean	frenzymath/PoincareConjecture	modified	117	
+PoincareLib/Topology/Homotopy/SingularComplex/SingularKan.lean	frenzymath/PoincareConjecture	modified	129	
+PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexDescent.lean	frenzymath/PoincareConjecture	modified	50	
+PoincareLib/Topology/Homotopy/SingularComplex/SingularSimplexLoops.lean	frenzymath/PoincareConjecture	modified	125	
+PoincareLib/Topology/Homotopy/Sphere/SphereDiskExtension.lean	frenzymath/PoincareConjecture	identical to upstream	300	
+RadialTubeCompression.lean	adapted from DifferentialGeometry	modified	128	Copyright (c) 2026 Yuan Liao; adapted by the present task.
