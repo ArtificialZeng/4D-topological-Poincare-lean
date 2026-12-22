@@ -17,6 +17,7 @@
 6. [Verification Discipline & Multi-Agent Engineering](#6-verification-discipline--multi-agent-engineering)
 7. [Repository Layout](#7-repository-layout)
 8. [Primary Mathematical References](#8-primary-mathematical-references)
+9. [License & Attribution](#9-license--attribution)
 
 ---
 
@@ -118,7 +119,7 @@ Every file listed below is transitively imported by `Poincare4DModern/Final/Poin
 | `Poincare4DModern/Core` (Pillar 1A & Two-Scale DET Core) | 1,617 | 1,129,141 | 67.65 MiB | Stage 1–4 controlled capped gropes, Clifford normal bundles, Whitney moves & completion, Casson handles, Bing-star shrinking |
 | `Poincare4DModern/Outer` | 411 | 384,278 | 23.05 MiB | BKKPR 4D/5D outer pipeline: puncture smoothing, Kirby immersion/torus trick, smooth 5D $h$-cobordism, handle cancellation, collar gluing |
 | `Poincare4DModern/Core` (Pillar 1B: `hP1B_v3`) | 395 | 301,016 | 19.58 MiB | Ramified grope-to-tower height raising, genuine transverse dual spheres, inward reparametrized collar handoff (`cdxUltra3A_hP1B_v3_uncond`) |
-| `vendor/layer_a2` | 1,518 | 258,640 | 12.05 MiB | Foundational differential topology, smooth manifolds with boundary/corners, immersions, transversality, cobordism infrastructure |
+| `vendor/layer_a2` | 1,518 | 258,640 | 12.05 MiB | Foundational differential topology, smooth manifolds with boundary/corners, immersions, transversality, cobordism infrastructure. Project code plus DifferentialGeometry and PoincareLib ([sources](#9-license--attribution)) |
 | `vendor/oai_smooth_sphere` | 462 | 72,381 | 3.57 MiB | Vendored `openai/math` tower types and smooth 4D tower disk-filling infrastructure (`fill_tower_disk`) |
 | `Poincare4DModern/Core` (Pillar 1A Endgame: `SwFinal_*`) | 161 | 63,457 | 4.20 MiB | 4-step static-envelope DAG (`SwFinal_99B`), $m$-patch interior wall charts (`SwFinal_98B`), 2-stage radial-spiral slide & curved torus back-arc swap (`swFinal99B_hP1A_v3_uncond`) |
 | `Poincare4DModern/DiffTop` | 26 | 60,295 | 3.33 MiB | 4D smooth charts, compactly supported ambient isotopies, corner rounding, local diffeomorphism gluing |
@@ -202,7 +203,7 @@ The formalization spanned **52 calendar days in total (`2026-10-18` – `2026-12
 
 | Date Range (UTC+8) | Duration | Milestone & Architectural Evolution |
 | :--- | :--- | :--- |
-| **2026-10-18 – 2026-11-09** | 23 days | **Generation 1 (Bottom-Up Exploration):** Codex/GPT, Claude, and DeepSeek built explicit 4D/5D handlebody, Kirby-calculus, and shrinking libraries from scratch (~2.7M lines of Lean across historical worktrees), establishing low-level differential topology (`layer_a2`) without reaching the root theorem. |
+| **2026-10-18 – 2026-11-09** | 23 days | **Generation 1 (Bottom-Up Exploration):** Codex/GPT, Claude, and DeepSeek built explicit 4D/5D handlebody, Kirby-calculus, and shrinking libraries (~2.7M lines of Lean across historical worktrees). Together with the open-source DifferentialGeometry and PoincareLib libraries, this work supplied the low-level differential topology in `layer_a2`, without reaching the root theorem. |
 | **2026-11-10 – 2026-11-25** | 16 days | **Strict Ledger & Interface Audits:** Claude assumed lead auditing with SHA-256 frozen targets and per-leaf closure gates. Honest gated completion measured ~41%, exposing several false universally quantified intermediate interfaces; work paused on `2026-11-25` to rethink the architecture. |
 | **2026-12-02** | 1 day | **Generation 2 (`poincare4d_modern` BKKPR Reboot):** Google Antigravity restructured the entire proof top-down around BKKPR (*The Disc Embedding Theorem*) in ~200K `sorry`-free lines, reducing the root theorem conditionally to the two-scale DET statement (~50% strict progress). |
 | **2026-12-05 – 2026-12-07** | 3 days | **Multi-Agent Swarm & Pillar 1B Closure:** After integrating vendored `openai/math` smooth 4D tower infrastructure (`vendor/oai_smooth_sphere`), a 16-lane Antigravity swarm (Gemini 4 Neon + Codex CLI lanes) executed under rotating Claude and GPT lead/red-team governance. Closed the entire BKKPR outer pipeline, unconditionally closed **Pillar 1B (`hP1B_v3`, 94,876 constants)**, formally refuted 5 over-strong intermediate specs, and reduced Pillar 1A from 7 frontiers to 1 (`Sub2.5`). |
@@ -229,6 +230,7 @@ Large-scale AI-assisted formalization of deep geometric topology succeeds or fai
 ```text
 .
 ├── verify_poincare4d.sh                         # One-click cross-platform clean-room build & kernel verifier
+├── LICENSE / NOTICE                             # Apache 2.0 and third-party attribution
 ├── README.md                                    # English documentation (this file)
 ├── README_zh-CN.md                              # Chinese documentation
 ├── STATUS.md                                    # Current verified status (ROOT READY) & Gen-1 history
@@ -266,3 +268,31 @@ Large-scale AI-assisted formalization of deep geometric topology succeeds or fai
 2. **M. H. Freedman and F. Quinn**, *Topology of 4-Manifolds*, Princeton Mathematical Series **39**, Princeton University Press, 1990.
 3. **S. Behrens, B. Kalmár, M. H. Kim, M. Powell, and A. Ray (eds.)**, *The Disc Embedding Theorem*, Oxford University Press, 2021.
 4. **R. C. Kirby and L. C. Siebenmann**, *Foundational Essays on Topological Manifolds, Smoothings, and Triangulations*, Annals of Mathematics Studies **88**, Princeton University Press, 1977.
+
+---
+
+## 9. License & Attribution
+
+Copyright 2026 Zijian Zeng. Code written for this project is released under the [Apache License 2.0](LICENSE). Third-party code keeps its own copyright and license notices.
+
+**About 89% of the lines in the final proof were written for this project.** The table shows the 4,608 files that the root theorem depends on, excluding Mathlib.
+
+| Source | Lines | Share |
+| :--- | ---: | ---: |
+| `Poincare4DModern` (this project) | 1,956,038 | about 85.5% |
+| `vendor/layer_a2` (project code and external libraries) | 258,640 | about 11.3% |
+| `vendor/oai_smooth_sphere` (OpenAI, with a small project bridge) | 72,381 | about 3.2% |
+| **Total** | **2,287,059** | **100%** |
+
+The two vendored directories also contain project code. Counting by origin gives:
+
+| Origin | Lines | Share |
+| :--- | ---: | ---: |
+| **This project** | **2,040,092** | **about 89.2%** |
+| [DifferentialGeometry](https://github.com/qinz1yang/differential-geometry), including work by Álvaro Begué, Ayush Khaitan, Bennett Chow, Yuan Liao and others | 172,816 | about 7.6% |
+| [openai/math](https://github.com/openai/math) | 68,231 | about 3.0% |
+| [PoincareLib](https://github.com/frenzymath/PoincareConjecture) | 5,920 | about 0.3% |
+
+Origin was assigned by directory and by comparing file hashes and paths with the upstream repositories. Line counts measure size, not mathematical weight: Pillar 1B relies on OpenAI's tower disk-filling theorem (`fill_tower_disk`), and the theorem itself is due to Freedman (1982). The formalization is built on [Mathlib](https://github.com/leanprover-community/mathlib4).
+
+Full notices: [NOTICE](NOTICE) · [layer_a2 sources](poincare4d_modern/vendor/layer_a2/NOTICE) · [layer_a2 third-party file list](poincare4d_modern/vendor/layer_a2/THIRD_PARTY_FILES.tsv) · [OpenAI sources](poincare4d_modern/vendor/oai_smooth_sphere/NOTICE)
