@@ -3,84 +3,42 @@
 "sha": "960f44e0352dad3146605359eb19c6e9fadb1adfb7c2bc5a3e5c09bb6bec2915",
 "ok": true,
 "n": 6,
-"sec": 6,
+"sec": 13,
 "log": "@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:114:44: error: `simp` made no progress\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:114:4: error: (kernel) declaration has metavariables 'OAI.AlgebraicTopology.AugmentedComplex.Hom.add'\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:115:44: error: `simp` made no progress\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:115:4: error: (kernel) declaration has metavariables 'OAI.AlgebraicTopology.AugmentedComplex.Hom.sub'\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:134:6: error: (kernel) application type mismatch\n  @Eq.ndrec (A.H n) (homologyClass x hx) (fun x ↦ ((L.add L').homologyMap n) x = (L.homologyMap n + L'.homologyMap n) x)\n    (class_add (cycle L hx) (cycle L' hx))\nargument has type\n  homologyClass (L.f x + L'.f x) ⋯ = homologyClass (L.f x) ⋯ + homologyClass (L'.f x) ⋯\nbut function has type\n  (fun x ↦ ((L.add L').homologyMap n) x = (L.homologyMap n + L'.homologyMap n) x) (homologyClass x hx) →\n    ∀ {b : A.H n},\n      homologyClass x hx = b → (fun x ↦ ((L.add L').homologyMap n) x = (L.homologyMap n + L'.homologyMap n) x) b\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Basic.lean:136:6: error: (kernel) application type mismatch\n  @Eq.ndrec (A.H n) (homologyClass x hx) (fun x ↦ ((L.sub L').homologyMap n) x = (L.homologyMap n - L'.homologyMap n) x)\n    (class_sub (cycle L hx) (cycle L' hx))\nargument has type\n  homologyClass (L.f x - L'.f x) ⋯ = homologyClass (L.f x) ⋯ - homologyClass (L'.f x) ⋯\nbut function has type\n  (fun x ↦ ((L.sub L').homologyMap n) x = (L.homologyMap n - L'.homologyMap n) x) (homologyClass x hx) →\n    ∀ {b : A.H n},\n      homologyClass x hx = b → (fun x ↦ ((L.sub L').homologyMap n) x = (L.homologyMap n - L'.homologyMap n) x) b\n@@DONE 6\n"
 },
-"Submission.P4D.Port436": {
-"sha": "76dc0a377055b5d91c005e9225e28a107b6b7a89756ad36c92ef7667174e2b33",
-"ok": true,
-"n": 1,
-"sec": 12,
-"log": "@@ERR\nSubmission/P4D/Port436.lean:54:0: error: not found: Mathlib.Algebra.Polynomial.Basic erase\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.AlgebraicTopology.AugmentedComplex.Homotopy": {
-"sha": "1cc8df49ee445a4496d2198079808c4a8ce4fbb6e5b5a8daaebc33f65bdb2e31",
-"ok": true,
-"n": 6,
-"sec": 4,
-"log": "@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:30:100: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsAddApply (A.M 0 →ₗ[k] B.M (0 + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:30:21: error: unsolved goals\nk : Type u\ninst✝ : CommRing k\nA : AugmentedComplex k\nB : AugmentedComplex k\nC : AugmentedComplex k\nn : ℕ\nf g h : A.Hom B\nO : ChainHomotopy f g\nP : C.Hom A\nK : ChainHomotopy g h\nx : A.M 0\n⊢ IsAddApply (A.M 0 →ₗ[k] B.M (0 + 1))\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:31:79: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsAddApply (A.M (n✝ + 1) →ₗ[k] B.M (n✝ + 1 + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:31:90: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  IsAddApply (A.M n✝ →ₗ[k] B.M (n✝ + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:30:130: error: unsolved goals\nk : Type u\ninst✝ : CommRing k\nA : AugmentedComplex k\nB : AugmentedComplex k\nC : AugmentedComplex k\nn : ℕ\nf g h : A.Hom B\nO : ChainHomotopy f g\nP : C.Hom A\nK : ChainHomotopy g h\nn✝ : ℕ\nx : A.M (n✝ + 1)\n⊢ Add (B.M (n✝ + 1))\n\nk : Type u\ninst✝ : CommRing k\nA : AugmentedComplex k\nB : AugmentedComplex k\nC : AugmentedComplex k\nn : ℕ\nf g h : A.Hom B\nO : ChainHomotopy f g\nP : C.Hom A\nK : ChainHomotopy g h\nn✝ : ℕ\nx : A.M (n✝ + 1)\n⊢ IsAddApply (A.M n✝ →ₗ[k] B.M (n✝ + 1))\n\nk : Type u\ninst✝ : CommRing k\nA : AugmentedComplex k\nB : AugmentedComplex k\nC : AugmentedComplex k\nn : ℕ\nf g h : A.Hom B\nO : ChainHomotopy f g\nP : C.Hom A\nK : ChainHomotopy g h\nn✝ : ℕ\nx : A.M (n✝ + 1)\n⊢ IsAddApply (A.M (n✝ + 1) →ₗ[k] B.M (n✝ + 1 + 1))\n@@ERR\nSubmission/P4D/OAI/AlgebraicTopology/AugmentedComplex/Homotopy.lean:29:4: error: (kernel) declaration has metavariables 'OAI.AlgebraicTopology.AugmentedComplex.ChainHomotopy.trans'\n@@DONE 6\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Homotopies": {
-"sha": "a48c8487da74f1fab88db6ab88f30aabe67f976bc0e8ab3dd72115c2327be485",
-"ok": true,
-"n": 1,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Homotopies.lean:172:6: error: Application type mismatch: The argument\n  image_subset_iff.mpr d\nhas type\n  f ∘ v '' C ⊆ V\nbut is expected to have type\n  MapsTo f (v '' C) V\nin the application\n  compactOpenNhds_open (IsCompact.image_of_continuousOn w (ContinuousOn.mono c t))\n    (image_subset_iff.mpr (MapsTo.mono_left i t)) o (image_subset_iff.mpr d)\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.ProjectionTransport": {
-"sha": "cee324dc11881730dfe73485a9faaa15eed4e84a6e2e473638adc372d1006da7",
-"ok": true,
-"n": 1,
-"sec": 6,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/ProjectionTransport.lean:117:50: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.359.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.IsotopyExtension": {
-"sha": "cacce4a8d90e64ea2199aeeee1d1d606071c0131a215fc595b55ffbf0a16338e",
-"ok": true,
-"n": 1,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/IsotopyExtension.lean:97:90: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.66.1 x✝.2` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Handles.ResizeTrace": {
-"sha": "7faded86c5d55e105425a50a05528cbea1b5b3480791d9a393763614d65caff4",
+"Submission.P4D.CompatibleFaceOverlap": {
+"sha": "94364cf65edb7a91a8fda910e5ee240f2098a5b6128cc291177658a500b3dbf6",
 "ok": true,
 "n": 1,
 "sec": 7,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/ResizeTrace.lean:129:6: error: Tactic `apply` failed: could not unify the conclusion of `@IsOpen.eventually_mem`\n  ∀ᶠ (x : ?X) in 𝓝 ?x, x ∈ ?s\nwith the goal\n  ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n\nNote: The full type of `@IsOpen.eventually_mem` is\n  ∀ {X : Type ?u.219} [inst : TopologicalSpace X] {x : X} {s : Set X}, IsOpen s → x ∈ s → ∀ᶠ (x : X) in 𝓝 x, x ∈ s\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  nhds ↦ 26\n\nX Y : Type\ninst✝⁷ : TopologicalSpace X\ninst✝⁶ : SmoothRetract X\ninst✝⁵ : CompactSpace X\ninst✝⁴ : TopologicalSpace Y\ninst✝³ : SmoothRetract Y\ninst✝² : CompactSpace Y\ninst✝¹ : Nonempty X\nI : Type\ninst✝ : Finite I\nk h : I → ℕ\nf : AttachingMaps k h X\ng : AttachingMaps h k Y\nc : X → Y\na : FramedSurgery f g c\nu : ℝ × X → X\nd : LocalDeformation u 1 (range (attachingMap f)) ∅\nh0 : ∀ (t : ℝ) (i : I) (z : attachingChartDomain (k i) (h i)), ‖z.2‖ ≤ 1 → u (t, f i z) = f i (rescaleNormal t z)\np : ℝ × X → X\nB : Set X\nn : B ⊆ univ\nl : CompactDeformation p 1 B\nj : ∀ᶠ (x : X) in 𝓝ˢ (range (attachingMap f)), ∀ (t : ℝ), p (t, x) = u (t, x)\nz : ∀ (t : ℝ) (i : I) (v : attachingChartDomain (k i) (h i)), ‖v.2‖ ≤ 1 → p (t, f i v) = resized t f i v\nr : Y → X\na' : FramedSurgery g f r\niv : LeftInvOn r c (openExterior f)\niv' : LeftInvOn c r (openExterior g)\nq : ℝ × Y → Y := fun s ↦ if s.2 ∈ openExterior g then c (p (s.1, r s.2)) else s.2\nqe : ∀ (y : Y), q (1, y) = y\nqw :\n  ∀ (t : ℝ),\n    0 < t →\n      ∀ (i : I) (v : attachingChartDomain (h i) (k i)),\n        ‖v.2‖ ≤ 1 → t * ‖v.2‖ ≤ 1 ∨ FramedSurgery (resized t f) (resized t g) c → q (t, g i v) = resized t g i v\ni : I\nv : unitEuclideanSphere (h i)\nt : coreSphere g i v ∉ openExterior g\nm : LocalDiffeoAt (g i) (v, 0)\n⊢ ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n@@DONE 1\n"
+"log": "@@ERR\nSubmission/P4D/CompatibleFaceOverlap.lean:32:6: error: Application type mismatch: The argument\n  stdSimplex.map ⇑(ConcreteCategory.hom (SimplexCategory.δ (a.succAbove b)))\nhas type\n  ↑(_root_.stdSimplex ?m.83 ((fun X ↦ Fin (X.len + 1)) ⦋n + 1⦌)) →\n    ↑(_root_.stdSimplex ?m.83 ((fun X ↦ Fin (X.len + 1)) ⦋n + 1 + 1⦌))\nbut is expected to have type\n  ?m.69 ⟶ ?m.43\nin the application\n  ?m.82 ≫ stdSimplex.map ⇑(ConcreteCategory.hom (SimplexCategory.δ (a.succAbove b)))\n@@DONE 1\n"
 },
-"Submission.P4D.OAI.DifferentialTopology.Handles.AuxiliaryDisks": {
-"sha": "a377d3d104cc616806c0e665dc3f46c12a891954b79ebd848a2e63a38851b0ac",
+"Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation": {
+"sha": "2c3c0155086e7c1ec7521095852f4b35e3b5b7655d12f61f6a169474a74cdeb4",
 "ok": true,
 "n": 1,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AuxiliaryDisks.lean:33:56: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.60.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
+"sec": 11,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/ZeroAugmentation.lean:40:5: error: failed to synthesize\n  TotallyDisconnectedSpace PUnit.{?u.34 + 1}\n(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached\n\nNote: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@DONE 1\n"
 },
-"Submission.P4D.OAI.GeometricTopology.TorusCompression.Cutting": {
-"sha": "acbd0d98179e2835e289e882a776fdf9f1f5076ab0be399d9c630d04fd6d8a16",
-"ok": true,
-"n": 2,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Cutting.lean:80:50: error: Application type mismatch: The argument\n  boundaryParametrization q d\nhas type\n  ComplexPlanePair → Prop\nbut is expected to have type\n  Set ComplexPlanePair\nin the application\n  Mathlib.Meta.SetNotationForOrder.SubsetElabAux (patch ∩ attachingImage q) (boundaryParametrization q d)\n@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Cutting.lean:81:62: error: Application type mismatch: The argument\n  boundaryParametrization (a.childEmbeddings i) d\nhas type\n  ComplexPlanePair → Prop\nbut is expected to have type\n  Set ComplexPlanePair\nin the application\n  Mathlib.Meta.SetNotationForOrder.SubsetElabAux (patch ∩ attachingImage (a.childEmbeddings i))\n    (boundaryParametrization (a.childEmbeddings i) d)\n@@DONE 2\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Handles.PatchNeighborhoods": {
-"sha": "50eae1da7cad6a1085a1f14cbaf5cccb6bd9321c920b0c73cf22a322d05bd76d",
-"ok": true,
-"n": 2,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:37:30: error: Application type mismatch: The argument\n  ProductPatch.image n\nhas type\n  MapsTo f (puncturedProduct A B) (patchExterior f A B U)\nbut is expected to have type\n  puncturedProduct A B ⊆ f ⁻¹' ?m.226\nin the application\n  image_subset_iff.mpr (ProductPatch.image n)\n@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:26:27: error: unsolved goals\nX : Type\ninst✝¹ : TopologicalSpace X\ninst✝ : SmoothRetract X\nU : Set X\nx y : X\nA B : Set coordinatePlane\nf : coordinatePlane × coordinatePlane → X\nn : ProductPatch f U A B\na : x ∈ U ∩ f '' A ×ˢ B\nb : y ∈ U ∩ f '' A ×ˢ B\nq : X → coordinatePlane × coordinatePlane\np : PatchInverse f U A B q\nt : q x ∈ puncturedProduct A B\nv : q y ∈ puncturedProduct A B\nw : IsPathConnected (puncturedProduct A B)\n⊢ JoinedIn (U ∩ f '' A ×ˢ B) x y\n@@DONE 2\n"
-},
-"Submission.P4D.OAI.GeometricTopology.TorusCompression.Refinement": {
-"sha": "3075e56365a5c4adef5238aaab18d8130fdd3316a6b9ed7e5867e6a7d3233085",
-"ok": true,
-"n": 2,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Refinement.lean:37:130: error: Invalid `⟨...⟩` notation: The expected type `?m.421.1 ?m.422 ?m.423` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Refinement.lean:37:110: error: Type mismatch\n  this\nhas type\n  ?m.423 ∈ ?m.431 ∩ ?m.432\nbut is expected to have type\n  x.1 ∈ C.drilledTorus ∩ Series.childRegion C D i\n@@DONE 2\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Handles.AccessibleNeighborhoods": {
-"sha": "95fce6803a607f491acd97492a523f5604aea9d26df54b2b272421a306aafbd6",
+"Submission.P4D.DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain": {
+"sha": "2dc0b8af80799c118b58debefc89db03c9eeabb38a6a74c2c8ae7b61395cdc7b",
 "ok": true,
 "n": 1,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AccessibleNeighborhoods.lean:84:60: error: Application type mismatch: The argument\n  fun x p m ↦ p.right ⟨m, p.left⟩\nhas type\n  ∀ x ∈ T ∩ (doublePointLocus d A ∩ T)ᶜ, x ∈ doublePointLocus d A → False\nbut is expected to have type\n  T ∩ (doublePointLocus d A ∩ T)ᶜ ⊆ ?m.60\nin the application\n  mem_of_superset (inter_mem j (IsOpen.mem_nhds IsClosed.isOpen_compl (mt And.left i.right))) fun x p m ↦\n    p.right ⟨m, p.left⟩\n@@DONE 1\n"
+"sec": 22,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/External/ClassificationOfSurfaces/Topology/InvarianceOfDomain.lean:580:4: error: Type mismatch\n  continuousOn_univ.mpr (ModelWithCorners.continuous I)\nhas type\n  ContinuousOn (↑I) univ\nbut is expected to have type\n  ContinuousOn I.toPartialEquiv.1 g.target\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.External.Schoenflies.Parity": {
+"sha": "f99cb9a8d0ed7ddcae2d626a84d457688f7bb096dbdc307135df1b0cca27c470",
+"ok": true,
+"n": 2,
+"sec": 13,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/External/Schoenflies/Parity.lean:527:2: error: Type mismatch\n  mem_biUnion ?m.16 hz\nhas type\n  z ∈ ⋃ x ∈ ?m.12, x.seg\nbut is expected to have type\n  z ∈ cover L\n@@ERR\nSubmission/P4D/DifferentialGeometry/External/Schoenflies/Parity.lean:527:22: error: Type mismatch\n  hP\nhas type\n  P ∈ L\nbut is expected to have type\n  P ∈ ?m.12\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.External.Schoenflies.SimpleArc": {
+"sha": "8a18ab26951e90614f373450d5c74415d025d0baba95d78500a6cb07cb0d1afa",
+"ok": true,
+"n": 1,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/External/Schoenflies/SimpleArc.lean:481:26: error: Type mismatch\n  hvs\nhas type\n  vs ∈ L\nbut is expected to have type\n  segsOf vs ∈ ?m.282\n@@DONE 1\n"
 }
 }
