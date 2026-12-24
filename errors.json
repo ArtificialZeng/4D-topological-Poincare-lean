@@ -334,5 +334,47 @@
 "n": 3,
 "sec": 271,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:93:14: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:727:6: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:1483:8: error: (kernel) unknown constant 'Poincare4DModern.Core.SkyscraperDesignPackage.Psi_attaching'\n@@DONE 3\n"
+},
+"Submission.P4D.Poincare4DModern.Core.KirbySkyscraperDesign": {
+"sha": "edf745eda17ad5e5f5e2b7495e9d9b1d7246441d3729dfc8da30fd577fdb2613",
+"ok": true,
+"n": 1,
+"sec": 20,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/KirbySkyscraperDesign.lean:1625:46: error: Application type mismatch: The argument\n  hdom\nhas type\n  (standardHandleNode (w ++ [false])).vertBdry = (standardHandleNode w).branchZero.vertBdry\nbut is expected to have type\n  (fun x ↦ x ∈ (standardHandleNode (w ++ [false])).vertBdry) = fun x ↦ x ∈ (standardHandleNode w).branchZero.vertBdry\nin the application\n  congrArg Subtype hdom\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.DiffTop.SphereAndHandleHomology": {
+"sha": "6ee4a437050b85778348e7d27004bafb09e6431515233127018e69d93435f685",
+"ok": true,
+"n": 1,
+"sec": 158,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/SphereAndHandleHomology.lean:688:2: error: No goals to be solved\n@@DONE 1\n"
+},
+"Submission.P4D.OAIBridge.A8_LocalKinkModel": {
+"sha": "be817c40b43c41c32816477f7901df65293b86a0977b9ed2b2de184def7ee3a1",
+"ok": true,
+"n": 2,
+"sec": 63,
+"log": "@@ERR\nSubmission/P4D/OAIBridge/A8_LocalKinkModel.lean:897:26: error: Application type mismatch: The argument\n  fun z hz ↦\n    have this := ?m.3846;\n    this\nhas type\n  ∀ (z : ℂ), 1 / 8 < z.re ^ 2 + z.im ^ 2 → 0 < z.re ^ 2 + z.im ^ 2\nbut is expected to have type\n  ?m.3797 ⊆ {z | 0 < z.re ^ 2 + z.im ^ 2}\nin the application\n  ContDiffOn.mono hU1 fun z hz ↦\n    have this := ?m.3846;\n    this\n@@ERR\nSubmission/P4D/OAIBridge/A8_LocalKinkModel.lean:911:26: error: Application type mismatch: The argument\n  fun z hz ↦\n    have this := ?m.4025;\n    this\nhas type\n  ∀ (z : ℂ), 1 / 8 < z.re ^ 2 + z.im ^ 2 → 0 < z.re ^ 2 + z.im ^ 2\nbut is expected to have type\n  ?m.3976 ⊆ {z | 0 < z.re ^ 2 + z.im ^ 2}\nin the application\n  ContDiffOn.mono hU1 fun z hz ↦\n    have this := ?m.4025;\n    this\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.ProperControlMap": {
+"sha": "2de135e082c6339e8f5b7fe4be21805cf96b1a4d476bb1ea87fbe5a44195baae",
+"ok": true,
+"n": 2,
+"sec": 26,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/ProperControlMap.lean:72:63: error: Application type mismatch: The argument\n  himg\nhas type\n  IsCompact ((@Subtype.val ℝ fun t ↦ 0 ≤ t) '' I)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.339 fun x ↦ x ∈ ?m.337) '' ?m.342)\nin the application\n  (IsInducing.isCompact_iff IsInducing.subtypeVal).mpr himg\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/ProperControlMap.lean:138:6: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase refine_1\nδ : ControlRadius\nk : ℕ\nhk : 1 ≤ k\nhmin : ∀ (m : ℕ), ∃ d, 0 < d ∧ ∀ (x : HalfLine), ↑m ≤ ↑x → ↑x ≤ ↑m + 2 → d ≤ δ.toFun x\nd : ℕ → ℝ := ⋯\nhd_pos : ∀ (m : ℕ), 0 < d m\nhd_le : ∀ (m : ℕ) (x : HalfLine), ↑m ≤ ↑x → ↑x ≤ ↑m + 2 → d m ≤ δ.toFun x\nreq : ℕ → ℕ := ⋯\nN : ℕ → ℕ := ⋯\nhN_mono : Monotone N\nhN_req : ∀ (m : ℕ), req m ≤ N m\nhN_ge_k : ∀ (m : ℕ), k ≤ N m\nhN_pos : ∀ (m : ℕ), 0 < N m\nhN_step : ∀ (m : ℕ), ↑k / ↑(N m) < d m\nt : ℕ → ℝ := ⋯\nht0 : t 0 = 0\nht_succ : ∀ (n : ℕ), t (n + 1) = t n + 1 / ↑(N ⌊t n⌋₊)\nht_strict : StrictMono t\nht_nonneg : ∀ (n : ℕ), 0 ≤ t n\nht_step_le : ∀ (n j : ℕ), t (n + j) ≤ t n + ↑j / ↑(N ⌊t n⌋₊)\nB : ℝ\nM : ℕ := ⋯\nhM_ge : B ≤ ↑M\n⊢ Decidable (∃ n, ↑M ≤ t n)\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Core.ControlRadiusArithmetic": {
+"sha": "a31b149b94d3aca415abe28a26799390859d4665eb4d7b3e8965b4ebf85007fb",
+"ok": true,
+"n": 1,
+"sec": 15,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/ControlRadiusArithmetic.lean:71:66: error: Type mismatch\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.85 fun x ↦ x ∈ ?m.87)\nbut is expected to have type\n  IsInducing (@Subtype.val ℝ fun t ↦ 0 ≤ t)\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.SmoothCappedCylinder5D": {
+"sha": "0234df92842dd90fa0375e4ba2629c7a15df278ee56ef30cc036305014ccaef5",
+"ok": true,
+"n": 3,
+"sec": 81,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:613:68: error: Type mismatch\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.40 fun x ↦ x ∈ ?m.42)\nbut is expected to have type\n  IsInducing (@Subtype.val ℝ fun t ↦ 0 ≤ t)\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:3626:69: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.5376.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:3862:6: error: Type mismatch\n  IsClosed.inter (IsClosed.preimage hγ_res (IsCompact.isClosed hK_comp)) ?m.701\nhas type\n  IsClosed ((fun t ↦ γ ↑t) ⁻¹' K ∩ ?m.699)\nbut is expected to have type\n  IsClosed Stay\n@@DONE 3\n"
 }
 }
