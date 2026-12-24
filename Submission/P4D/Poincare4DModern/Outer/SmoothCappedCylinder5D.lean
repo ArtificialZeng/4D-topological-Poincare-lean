@@ -3623,7 +3623,7 @@ private lemma exists_global_flow_of_atlas_field
             (Set.Icc (-τ) τ ×ˢ Bm m) :=
           (VF m).globalFlow_continuous_triple.comp_continuousOn
             ((continuousOn_const.prodMk continuousOn_fst).prodMk
-              ((em m).continuousOn.comp continuousOn_snd fun _ hp => hp.2.1))
+              ((em m).continuousOn.comp continuousOn_snd fun _ hp => (by exact hp.2.1)))
         refine (em m).symm.continuousOn.comp hinner fun ⟨t, x⟩ ⟨ht, hx⟩ => ?_
         have ht_lt : |t| < 3 * τ := by rw [abs_lt]; exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
         exact (Metric.ball_subset_closedBall.trans

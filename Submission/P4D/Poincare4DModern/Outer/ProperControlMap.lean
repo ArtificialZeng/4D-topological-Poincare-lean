@@ -69,7 +69,7 @@ theorem exists_control_grid (δ : ControlRadius) (k : ℕ) (hk : 1 ≤ k) :
           · rintro ⟨x, hx, rfl⟩; exact hx
           · intro hy; exact ⟨⟨y, le_trans (Nat.cast_nonneg m) hy.1⟩, hy, rfl⟩
         rw [this]; exact isClosed_Icc
-      exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr himg
+      exact ((Topology.IsInducing.subtypeVal (t := {t : ℝ | 0 ≤ t})).isCompact_iff).mpr himg
     have hI_ne : I.Nonempty := ⟨⟨(m : ℝ), Nat.cast_nonneg m⟩, le_rfl, by linarith⟩
     obtain ⟨x₀, hx₀, hle⟩ := hI_cpt.exists_isMinOn hI_ne δ.continuous_toFun.continuousOn
     exact ⟨δ x₀, δ.pos x₀, fun x h1 h2 => hle ⟨h1, h2⟩⟩
@@ -135,7 +135,7 @@ theorem exists_control_grid (δ : ControlRadius) (k : ℕ) (hk : 1 ≤ k) :
     -- Prove by contradiction that `∃ n, (M : ℝ) ≤ t n`
     have hex : ∃ n, (M : ℝ) ≤ t n := by
       classical
-      by_contra h
+      refine Classical.byContradiction fun h => ?_
       push Not at h
       have hstep_lb : ∀ (n : ℕ), 1 / (Nat.cast (N M) : ℝ) ≤ t (n + 1) - t n := by
         intro n

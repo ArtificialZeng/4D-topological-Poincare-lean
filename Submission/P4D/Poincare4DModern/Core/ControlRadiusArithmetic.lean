@@ -68,7 +68,8 @@ private lemma isCompact_halfLine_Iic (R : ℝ) :
       exact ⟨z.2, hz⟩
     · rintro ⟨ht0, htR⟩
       exact ⟨⟨t, ht0⟩, htR, rfl⟩
-  have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+  have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) :=
+    Topology.IsInducing.subtypeVal (t := {t : ℝ | 0 ≤ t})
   exact hind.isCompact_iff.mpr (by rw [hImg]; exact isCompact_Icc)
 
 /-- Inf-convolution of `ε / C` with slope `L`: `x ↦ ⨅ z : HalfLine, (ε z / C + L * dist x z)`. -/

@@ -1622,7 +1622,7 @@ private lemma standardHandleNode_branchZero (w : FinWord) :
   refine h1 _ _ ?_ ?_ hdom ?_
   · simp [standardHandleNode, CollaredSkyscraperData.branchZero, hr]
   · funext ℓ; simp [standardHandleNode, CollaredSkyscraperData.branchZero, hr]
-  · refine Function.hfunext (congrArg Subtype hdom) ?_
+  · refine Function.hfunext (congrArg (fun S : Set _ => (↥S)) hdom) ?_
     intro p₁ p₂ hp
     refine Function.hfunext rfl ?_
     intro t₁ t₂ ht

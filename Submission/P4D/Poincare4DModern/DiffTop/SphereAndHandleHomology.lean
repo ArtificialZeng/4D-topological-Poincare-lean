@@ -685,7 +685,6 @@ lemma isZero_homology_biprod {K₁ K₂ : ChainComplex AddCommGrpCat.{0} ℕ} (k
   have h1 : F.map (biprod.inl : K₁ ⟶ K₁ ⊞ K₂) = 0 := hZ₁.eq_of_src _ _
   have h2 : F.map (biprod.inr : K₂ ⟶ K₁ ⊞ K₂) = 0 := hZ₂.eq_of_src _ _
   rw [← htot, h1, h2, Limits.comp_zero, Limits.comp_zero, add_zero]
-  rfl
 
 /-- Helper: functorial homology isomorphism induced by an `SSet.{0}` isomorphism. -/
 def ssetHomologyIsoOfIso {S₁ S₂ : SSet.{0}} (e : S₁ ≅ S₂) (k : ℕ) :

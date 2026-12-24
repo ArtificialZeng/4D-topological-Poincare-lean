@@ -894,9 +894,11 @@ lemma contDiff_kinkFrame : ContDiff ℝ ∞ kinkFrame1 ∧ ContDiff ℝ ∞ kink
   -- Helper: `rotPair1` and `rotPair2` are smooth
   have hrot1_cd : ContDiffOn ℝ ∞ (fun z => rotPair1 (kinkRotFactor z) (stereoFrameU1 (kinkUnitV z)) (stereoFrameU2 (kinkUnitV z)))
       {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2} := by
-    have hU1' := hU1.mono fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
+    have hU1' := hU1.mono (t := {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2})
+      fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
       show (0 : ℝ) < z.re ^ 2 + z.im ^ 2 by linarith
-    have hU2' := hU2.mono fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
+    have hU2' := hU2.mono (t := {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2})
+      fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
       show (0 : ℝ) < z.re ^ 2 + z.im ^ 2 by linarith
     have hzr : ContDiffOn ℝ ∞ (fun z => (kinkRotFactor z).re) _ := Complex.reCLM.contDiff.comp_contDiffOn hrot_cd
     have hzi : ContDiffOn ℝ ∞ (fun z => (kinkRotFactor z).im) _ := Complex.imCLM.contDiff.comp_contDiffOn hrot_cd
@@ -908,9 +910,11 @@ lemma contDiff_kinkFrame : ContDiff ℝ ∞ kinkFrame1 ∧ ContDiff ℝ ∞ kink
           (hzi.mul ((contDiff_snd.comp contDiff_snd).comp_contDiffOn hU2'))))
   have hrot2_cd : ContDiffOn ℝ ∞ (fun z => rotPair2 (kinkRotFactor z) (stereoFrameU1 (kinkUnitV z)) (stereoFrameU2 (kinkUnitV z)))
       {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2} := by
-    have hU1' := hU1.mono fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
+    have hU1' := hU1.mono (t := {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2})
+      fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
       show (0 : ℝ) < z.re ^ 2 + z.im ^ 2 by linarith
-    have hU2' := hU2.mono fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
+    have hU2' := hU2.mono (t := {z : ℂ | (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2})
+      fun z (hz : (1 / 8 : ℝ) < z.re ^ 2 + z.im ^ 2) =>
       show (0 : ℝ) < z.re ^ 2 + z.im ^ 2 by linarith
     have hzr : ContDiffOn ℝ ∞ (fun z => (kinkRotFactor z).re) _ := Complex.reCLM.contDiff.comp_contDiffOn hrot_cd
     have hzi : ContDiffOn ℝ ∞ (fun z => (kinkRotFactor z).im) _ := Complex.imCLM.contDiff.comp_contDiffOn hrot_cd

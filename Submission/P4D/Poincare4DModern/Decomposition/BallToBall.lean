@@ -2471,17 +2471,20 @@ private theorem admissible_elim_point {n : ℕ}
   have : CompactSpace (BallBdry n) := isCompact_iff_compactSpace.mp (isClosed_ballBdry n).isCompact
   let r_bdry : BallBdry n ≃ₜ BallBdry n :=
     hrBdry_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective rBdryFun ⟨hrBdry_inj, hrBdry_surj⟩)
-  let ballHomeo : ClosedUnitBall n ≃ₜ ↥V := affineBallHomeo a hrV_pos hV_closedBall
+  -- Keep only the boundary property of the affine homeomorphism, so that the kernel never unfolds its formula.
+  obtain ⟨ballHomeo, hballHomeo⟩ : ∃ b : ClosedUnitBall n ≃ₜ ↥V,
+      ∀ x : ClosedUnitBall n, (b x).1 ∈ Metric.sphere a r_V ↔ x ∈ BallBdry n :=
+    ⟨affineBallHomeo a hrV_pos hV_closedBall, affineBallHomeo_mem_sphere_iff a hrV_pos hV_closedBall⟩
   let φFun : BallBdry n → BallBdry n := fun x =>
     ⟨ballHomeo.symm (i.symm (r_bdry x).1), by
       have hsph : (i.symm (r_bdry x).1).1 ∈ Metric.sphere a r_V := by
         rw [← hi_bdry, i.apply_symm_apply]; exact (r_bdry x).2
-      rw [← affineBallHomeo_mem_sphere_iff a hrV_pos hV_closedBall]
-      simpa [ballHomeo] using hsph⟩
+      rw [← hballHomeo]
+      simpa using hsph⟩
   let φInv : BallBdry n → BallBdry n := fun y =>
     r_bdry.symm ⟨i (ballHomeo y.1),
       (hi_bdry (ballHomeo y.1)).mpr
-        ((affineBallHomeo_mem_sphere_iff a hrV_pos hV_closedBall y.1).mpr y.2)⟩
+        ((hballHomeo y.1).mpr y.2)⟩
   let φ : BallBdry n ≃ₜ BallBdry n :=
     { toFun := φFun
       invFun := φInv
@@ -2503,13 +2506,15 @@ private theorem admissible_elim_point {n : ℕ}
         r_bdry.symm.continuous.comp
           (Continuous.subtype_mk
             (i.continuous.comp (ballHomeo.continuous.comp continuous_subtype_val)) _) }
+  obtain ⟨alex, halex⟩ : ∃ A : ClosedUnitBall n ≃ₜ ClosedUnitBall n,
+      ∀ x : BallBdry n, A x.1 = (φ x).1 := ⟨alexanderHomeo φ, alexanderHomeo_apply_ballBdry φ⟩
   let j : ClosedUnitBall n ≃ₜ ↥(D.s ⁻¹' V) :=
-    (alexanderHomeo φ).trans (ballHomeo.trans s_V.symm)
+    alex.trans (ballHomeo.trans s_V.symm)
   have hj_bdry : ∀ x : ClosedUnitBall n, x ∈ BallBdry n → D.s (j x).1 = (i.symm (D.r x)).1 := by
     intro x hx
-    have h1 : alexanderHomeo φ x = (φ ⟨x, hx⟩).1 := alexanderHomeo_apply_ballBdry φ ⟨x, hx⟩
+    have h1 : alex x = (φ ⟨x, hx⟩).1 := halex ⟨x, hx⟩
     have h2 : j x = s_V.symm (i.symm (D.r x)) := by
-      change s_V.symm (ballHomeo (alexanderHomeo φ x)) = s_V.symm (i.symm (D.r x))
+      change s_V.symm (ballHomeo (alex x)) = s_V.symm (i.symm (D.r x))
       rw [h1]
       change s_V.symm (ballHomeo (ballHomeo.symm (i.symm (r_bdry ⟨x, hx⟩).1))) =
         s_V.symm (i.symm (D.r x))
