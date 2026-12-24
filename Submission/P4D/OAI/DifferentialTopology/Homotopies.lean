@@ -169,7 +169,7 @@ lemma compactOpenNhds_pull {L : Set Z} (v : Z → X) (c : ContinuousOn v L) (i :
  rintro _ ⟨d, C, t, V, w, o, rfl⟩
  exact tendsto_principal.2 <| show ∀ᶠg in compactOpenNhds K f,MapsTo (g∘v) C V from
     (compactOpenNhds_open (f := f) (w.image_of_continuousOn (c.mono t)) (image_subset_iff.mpr (i.mono_left t)) o
-      (image_subset_iff.mpr d)).mono fun _ y _ z => y (mem_image_of_mem _ z)
+      (mapsTo_image_iff.mpr d)).mono fun _ y _ z => y (mem_image_of_mem _ z)
 
 lemma compactOpenNhds_rel {X Y : Type} [TopologicalSpace X] [SmoothRetract X]
     [TopologicalSpace Y][SmoothRetract Y]

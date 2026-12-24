@@ -27,8 +27,8 @@ structure ChainHomotopy (f g : Hom A B) where
 namespace ChainHomotopy
 variable (O : ChainHomotopy f g) (P : C.Hom A)
 def trans (K : ChainHomotopy g h) : ChainHomotopy f h :=
-  ⟨O.l+K.l, fun x => by rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_zero, K.homotopy_zero, add_apply, map_add], fun x => by
-   rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_succ, K.homotopy_succ, add_apply, add_apply, map_add]; abel⟩
+  ⟨O.l+K.l, fun x => by rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_zero, K.homotopy_zero, LinearMap.add_apply, map_add], fun x => by
+   rw [← sub_add_sub_cancel (f.f x) (g.f x), O.homotopy_succ, K.homotopy_succ, LinearMap.add_apply, LinearMap.add_apply, map_add]; abel⟩
 def pre : ChainHomotopy (P.compose f) (P.compose g) :=
   ⟨O.l ∘ₗ P.f, fun x => O.homotopy_zero (P.f x), fun x => (O.homotopy_succ (P.f x)).trans (congrArg₂ (·+·) rfl (congrArg (fun y => O.l y) (P.comm x)))⟩
 include O in

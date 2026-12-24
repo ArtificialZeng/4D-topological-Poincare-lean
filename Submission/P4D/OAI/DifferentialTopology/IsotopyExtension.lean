@@ -94,7 +94,7 @@ lemma orbit_embeddingFamily (r : IsPreconnected I) (a :∀ s ∈ I, EmbeddingFam
     (u :∀ s ∈ I, U ∈ 𝓝ˢ ((fun x => f (s, x)) '' K))
     {s t : S} (c : s ∈ I) (d : t ∈ I) :
     AmbientIsotopicOn (fun x => f (s, x)) (fun x => f (t, x)) K U ∅ :=
- orbit_embeddingFamily_rel r a (fun _ _ _ _ _ _ => Filter.Eventually.of_forall fun _ h => h.elim) k u c d
+ orbit_embeddingFamily_rel r a (fun _ _ _ _ _ _ => Filter.Eventually.of_forall fun _ h => (by exact h.elim)) k u c d
 
 omit [SmoothRetract S] in
 lemma fixedGermCondition_open (m :∀ x ∈ K, localDim x = localDim (f (s, x)))

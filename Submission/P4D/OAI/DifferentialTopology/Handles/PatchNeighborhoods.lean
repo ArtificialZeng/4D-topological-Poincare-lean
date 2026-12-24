@@ -34,7 +34,7 @@ lemma IsProductPatch.joinedIn_inter (m : IsProductPatch U W)
          (m := 2) localDim_coordinatePlane (by decide) n.openFiber
          ⟨⟨_, n.containsZero⟩, n.convexFiber.isPreconnected⟩)
    have z := ((w.joinedIn _ t _ v).map (n.diffeoOn.cont.mono puncturedProduct_sub)).mono
-        (image_subset_iff.mpr n.image)
+        n.image.image_subset
    rwa[(p.rightInverse x a.2).toLeftInverseGerm.leftInverse_apply, (p.rightInverse _ b.2).toLeftInverseGerm.leftInverse_apply] at z
 
 lemma ProductPatch.infinite_diff (n : ProductPatch f U A B) (u : A.Nonempty) :

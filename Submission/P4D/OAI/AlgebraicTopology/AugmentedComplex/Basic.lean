@@ -111,8 +111,8 @@ variable (L L' : A.Hom B) (T : B.Hom C)
 def compose : Hom A C := ⟨T.f ∘ₗ L.f,fun x => (T.comm _).trans (congrArg (fun y => T.f y) (L.comm x))⟩
 def id (A : AugmentedComplex.{u, v} k) : Hom A A := ⟨LinearMap.id, fun _ => rfl⟩
 def zero : Hom A B := ⟨0, fun _ => B.d.map_zero⟩
-def add : Hom A B := ⟨L.f+L'.f, fun x => by simp only [add_apply, map_add, L.comm, L'.comm]⟩
-def sub : Hom A B := ⟨L.f-L'.f, fun x => by simp only [sub_apply, map_sub, L.comm, L'.comm]⟩
+def add : Hom A B := ⟨L.f+L'.f, fun x => by simp only [LinearMap.add_apply, map_add, L.comm, L'.comm]⟩
+def sub : Hom A B := ⟨L.f-L'.f, fun x => by simp only [LinearMap.sub_apply, map_sub, L.comm, L'.comm]⟩
 theorem cycle (hx : A.Cycle x) : B.Cycle (L.f x) := by
   cases n with
   | zero => exact Cycle.degree_zero _

@@ -126,7 +126,8 @@ lemma FramedSurgery.resize_local (a : FramedSurgery f g c) :
     refine ((smooth_rescaleNormal 1).thenComp (by simpa using m.smoothAt : SmoothAt (g i) (rescaleNormal 1 (v, 0)))).congrOfEqOnNhd ?_
     have N : ∀ᶠ z : ℝ × attachingChartDomain (h i) (k i) in 𝓝 (1,v,0),
         0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1 := by
-      apply IsOpen.eventually_mem
+      apply IsOpen.eventually_mem (s := {z : ℝ × attachingChartDomain (h i) (k i) |
+        0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1})
       · exact (isOpen_lt continuous_const continuous_fst).and
            ((isOpen_lt (by fun_prop) continuous_const).and (isOpen_lt (by fun_prop) continuous_const))
       change 0 < (1 : ℝ) ∧ ‖(0 : euclidean _)‖ < 1 ∧ 1 * ‖(0 : euclidean _)‖ < 1

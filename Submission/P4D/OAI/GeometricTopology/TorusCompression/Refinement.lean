@@ -34,7 +34,7 @@ lemma realize_composition : ∃ h : Realization (TorusCompression.composeTori C 
    rintro x y z w0 m ⟨i,-, n⟩
    constructor
    · rintro rfl
-     obtain ⟨⟨a, b⟩, h, e⟩ := (show x.1 ∈ (C.charts i).boundaryImage from (Series.inter_eq_boundary C D i) ▸ (show _ ∈ _ ∩ _ from ⟨(p.identification.mem_source m).1, ((R i).mem_source n).1⟩))
+     obtain ⟨⟨a, b⟩, h, e⟩ := (show x.1 ∈ (C.charts i).boundaryImage from (Series.inter_eq_boundary C D i) ▸ (show x.1 ∈ C.drilledTorus ∩ Series.childRegion C D i from ⟨(p.identification.mem_source m).1, ((R i).mem_source n).1⟩))
      let a0 := boundaryEquivSphere.symm ⟨a, (show ((a, b) : OpenSolidTorus) ∈ TorusSubdivision.boundaryTorus from h).1⟩; let s := x.2
      have c : x = ((C.charts i).e (circlePoint a0, b), s) := Prod.ext e.symm rfl
      exact (p.identification.unique_right m (c.symm ▸ p.plug i a0 b s (p.identification.mem_source m).2)).trans ((R i).unique_right (c.symm ▸ f i _ _ ((B i).attach a0 b s (p.identification.mem_source m).2)) n)

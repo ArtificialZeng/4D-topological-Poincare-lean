@@ -30,7 +30,7 @@ lemma continuity_diskParameters (t :∀ i ∈ A, ContinuousOn (fun z => R (i, z)
   ContinuousOn R (diskParameters A) := by
  intro x i
  refine ContinuousWithinAt.congr_of_eventuallyEq (f := fun p => R (x.1, p.2)) ?_ ?_ ?_
- · exact ((t x.1 i.1).comp continuousOn_snd (fun _ j => j.2)) _ i
+ · exact ((t x.1 i.1).comp continuousOn_snd (fun _ j => (by exact j.2))) _ i
  · exact index_locally_constant.mono (by rintro ⟨i, y⟩ e; simp_all)
  · rfl
 

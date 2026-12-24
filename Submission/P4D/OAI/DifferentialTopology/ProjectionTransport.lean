@@ -114,7 +114,7 @@ lemma HasProjectedFrame.slide (k : IsCompact K)
     intro x u; rw [← nhdsWithin_prod_eq]
 
     let c': ContinuousOn (fun p : ℝ×X =>‖m (r (t, p.2))-m (r p)‖) (timeInterval ×ˢ K) :=
-      (((y _ n).comp continuousOn_snd (fun _ j => j.2)).sub i).norm
+      (((y _ n).comp continuousOn_snd (fun _ j => (by exact j.2))).sub i).norm
     exact (c' (t, x) ⟨n, u⟩).eventually_lt continuousWithinAt_const (by simp)
  filter_upwards[q, self_mem_nhdsWithin] with s p r
  exact ⟨fun w => HasProjectedFrame.step w (z t n) (y _ n) p,

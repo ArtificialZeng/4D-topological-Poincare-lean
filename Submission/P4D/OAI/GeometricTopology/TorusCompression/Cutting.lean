@@ -77,8 +77,8 @@ structure Realization (C : DisjointTori ι) {T} (d : RadiusProfile T) (a : Cut q
  identification : CompactGraph (C.drilledTorus ×ˢ T.closedInterval) patch
  attach x y s (h : s ∈ T.closedInterval) : identification.rel ((circlePoint x, y), s) (radialPoint q x y (d.r s))
  plug i x y s (h : s ∈ T.closedInterval) : identification.rel ((C.charts i).e (circlePoint x, y), s) (radialPoint (a.childEmbeddings i) x y (d.r s))
- intersection_subset : patch ∩ attachingImage q ⊆ boundaryParametrization q d
- footUpper i : patch ∩ attachingImage (a.childEmbeddings i) ⊆ boundaryParametrization (a.childEmbeddings i) d
+ intersection_subset : patch ∩ attachingImage q ⊆ {x | boundaryParametrization q d x}
+ footUpper i : patch ∩ attachingImage (a.childEmbeddings i) ⊆ {x | boundaryParametrization (a.childEmbeddings i) d x}
 
 def Realizable (A : Cut q ι) (C : DisjointTori ι) : Prop :=
  ∀ V, IsOpen V → A.boundary⊆ V → ∀ᶠ ε in 𝓝[<] (1:ℝ), ∀ T : HeightInterval, ∀ d : RadiusProfile T, ε < d.r T.a → ∃ x : Realization C d A,x.patch⊆ V
