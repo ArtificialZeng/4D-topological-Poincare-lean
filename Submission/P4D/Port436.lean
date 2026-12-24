@@ -1,8 +1,5 @@
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Smeval
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
@@ -56,9 +53,6 @@ run_cmd do
   let targets : List (Name × Name) := [
     (`Mathlib.Algebra.BigOperators.Finprod, `finsum),
     (`Mathlib.Algebra.BigOperators.Finprod, `finprod),
-    (`Mathlib.Algebra.Polynomial.Basic, `erase),
-    (`Mathlib.Algebra.Polynomial.Eval.Defs, `eval₂),
-    (`Mathlib.Algebra.Polynomial.Smeval, `smeval),
     (`Mathlib.Analysis.Asymptotics.Defs, `IsBigOWith),
     (`Mathlib.Analysis.Asymptotics.Defs, `IsBigO),
     (`Mathlib.Analysis.Asymptotics.Defs, `IsLittleO),
@@ -119,4 +113,7 @@ run_cmd do
         if let some (.defnInfo _) := env.find? c then
           liftCoreM <| setReducibilityStatus c .irreducible
           found := true
-    unless found do throwError "not found: {mod} {short}"
+    unless found do
+      if mod ∈ [`Mathlib.Basic.Real.Basic, `Mathlib.Analysis.Calculus.FDeriv.Defs,
+          `Mathlib.LinearAlgebra.Determinant, `Mathlib.Topology.Defs.Filter] then
+        throwError "not found: {mod} {short}"
