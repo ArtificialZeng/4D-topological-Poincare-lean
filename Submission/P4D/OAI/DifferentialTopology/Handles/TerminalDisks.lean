@@ -103,7 +103,7 @@ lemma update
  have s (j : G.Terminal) : SameBoundaryGerm (h j) (d j) := by
    refine eventually_nhdsSet_iff_forall.mpr ?_
    rintro _ ⟨x, rfl⟩
-   have e : diskParameters univ (j, x.val) := ⟨trivial, circle_mem_closedDisk x⟩
+   have e : (j, x.val) ∈ diskParameters univ := ⟨trivial, circle_mem_closedDisk x⟩
    exact t.fixedOutside _ e
       (mt (fun w => (b.iff e).mp (u w)) (by simp))
  refine ⟨b.disjoint, t.extend_genericity b.genericDisks q, fun j => (s j).trans (b.boundaryMatches j),?_⟩
@@ -112,7 +112,7 @@ lemma update
  · rintro ⟨z, _⟩ ⟨m, rfl⟩
    exact q.localDiffeoAt (j, z) ⟨trivial, m⟩
  intro x m
- have e : diskParameters univ (j, x) := ⟨trivial, mem_closedUnitDisk_iff.mpr m.le⟩
+ have e : (j, x) ∈ diskParameters univ := ⟨trivial, mem_closedUnitDisk_iff.mpr m.le⟩
  by_cases l : evaluateDiskFamily h (j, x) ∈ U
  · exact u l
  change evaluateDiskFamily h (j, x) ∈ V\G.support

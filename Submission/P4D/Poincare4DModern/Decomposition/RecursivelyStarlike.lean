@@ -1208,8 +1208,8 @@ theorem null_starlikeEquiv_shrinks
       Metric.diam (h '' Δ_ i) < ε ∧
       ∀ S ∈ D.elements \ {Δ_ i}, Metric.diam (h '' S) < ε ∨ ∀ x ∈ S, h x = x := fun i =>
     starlikeEquiv_shrinking_lemma (hstar (Δ_ i) (hΔ_mem i)) (hW_open i) (hΔ_sub_W i)
-      (fun S hS => (hK S hS.1).isClosed)
-      (fun S hS => D.pairwiseDisjoint hS.1 (hΔ_mem i) hS.2)
+      (fun S hS => (hK S (by exact hS.1)).isClosed)
+      (fun S hS => D.pairwiseDisjoint (by exact hS.1) (hΔ_mem i) (by exact hS.2))
       (D.pairwiseDisjoint.subset Set.sdiff_subset)
       (hnull.mono Set.sdiff_subset)
       hε

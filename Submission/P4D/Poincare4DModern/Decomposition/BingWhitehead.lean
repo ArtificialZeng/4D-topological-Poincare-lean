@@ -6645,8 +6645,8 @@ theorem ramifiedBW_stageIsotopicallyShrinkable (spec : RamifiedBWSpec)
       Disjoint (Set.range (G ∘ (spec.emb q).toFun)) (stdDiscA (spec.emb anc) k₀) ∨
       Disjoint (Set.range (G ∘ (spec.emb q).toFun)) (stdDiscB (spec.emb anc) k₀) :=
     hint0.imp
-      (Disjoint.mono_right (Set.subset_biUnion_of_mem (u := fun a => stdDiscA (spec.emb a) k₀) hanc))
-      (Disjoint.mono_right (Set.subset_biUnion_of_mem (u := fun a => stdDiscB (spec.emb a) k₀) hanc))
+      (Disjoint.mono_right fun x hx => Set.mem_iUnion₂.mpr ⟨anc, hanc, hx⟩)
+      (Disjoint.mono_right fun x hx => Set.mem_iUnion₂.mpr ⟨anc, hanc, hx⟩)
   -- Pull back `G ∘ spec.emb q` into `SolidTorus` via `(spec.emb anc).toHomeoRange.symm`.
   let pull : SolidTorus → SolidTorus := fun r =>
     (spec.emb anc).toHomeoRange.symm ⟨G ((spec.emb q).toFun r), hsub_range ⟨r, rfl⟩⟩

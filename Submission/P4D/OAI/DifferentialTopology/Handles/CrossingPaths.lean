@@ -128,7 +128,7 @@ lemma transverseSquare : TransverseSquare W (crossingCenter χ r η) (crossingCh
  rw[crossingCenter_crossingChart]
  exact TransverseSquare.transverseSquare_at_offset e (p.chart.localDiffeoAt _ (p.mapsTo_panel_of_square e h zero_mem_parameterSquare))
     (p.chart.cont.comp (continuousOn_of_forall_continuousAt fun _ _ => (smoothAt_crossingCoordinatesLift ..).continuousAt) (p.mapsTo_panel_of_square e h))
-    ((p.puncturedSquare_mapsTo e h).mono_right inter_subset_right) (p.local_sheet_eq e h)
+    ((p.puncturedSquare_mapsTo e h).mono_right (fun _ w => w.2)) (p.local_sheet_eq e h)
 
 /-- Crossing a collar at the attaching circle. -/
 def shiftedEnds (r : ℝ) (z : unitCircle×ℝ) : thickenedTorus := ((1, z.1), toComplex (-r) z.2)

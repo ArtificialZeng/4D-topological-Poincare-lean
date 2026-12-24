@@ -90,8 +90,12 @@ lemma attachingRegion_eq_attachingBoundaryH :
 def attachingRegionEquivH : attachingRegion ≃ₜ attachingBoundaryH :=
   Homeomorph.setCongr attachingRegion_eq_attachingBoundaryH
 
+private lemma setCongr_coe {X : Type*} [TopologicalSpace X] {s t : Set X} (h : s = t) (p : s) :
+    ((Homeomorph.setCongr h p : t) : X) = p.1 := rfl
+
 @[simp] lemma attachingRegionEquivH_coe (p : attachingRegion) :
-    (attachingRegionEquivH p : StandardHandleH) = p.1 := rfl
+    (attachingRegionEquivH p : StandardHandleH) = p.1 :=
+  setCongr_coe attachingRegion_eq_attachingBoundaryH p
 
 lemma attachingBoundaryH_subset_handleBoundary : attachingBoundaryH ⊆ HandleBoundary := by
   intro p hp
@@ -735,7 +739,7 @@ lemma Psi_attaching (P : SkyscraperDesignPackage S) (p : attachingRegion) :
         P.bdryS_subset_Design_S (P.attachingBdryS_subset_bdryS (P.attachingHomeo p).2)⟩ :=
     Subtype.ext (P.collarMinusS_zero (P.attachingHomeo p))
   rw [heq, collarMinus_zero] at h0
-  exact h0
+  exact h0.trans (attachingRegionEquivH_coe p)
 
 lemma Psi_mem_attachingCollarH_iff (P : SkyscraperDesignPackage S) (x : P.Design_S) :
     (P.Psi x).1 ∈ attachingCollarH ↔ x.1 ∈ P.attachingCollarS := by

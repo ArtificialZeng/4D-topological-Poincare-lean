@@ -245,7 +245,7 @@ lemma Admissible.trim {x : Tower} (a : x.Admissible) (b :¬x.IsTerminal)
  | attach r d =>
     have n :
       ∀ᶠs in 𝓝 (1:ℝ),∀x∈zeroSlice (closedUnitAnnulus s),r.surface.attachingBoundary.chart=ᶠ[𝓝 x]f:=by
-        apply eventually_zeroSlice_subset
+        refine eventually_zeroSlice_subset (U := {x | r.surface.attachingBoundary.chart =ᶠ[𝓝 x] f}) ?_
         erw[mem_nhdsSet_iff_forall]
         intro x i
         exact eventually_eventually_nhds.mpr (h.compactOpenNhds i)

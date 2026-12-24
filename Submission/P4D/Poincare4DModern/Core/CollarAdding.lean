@@ -1603,7 +1603,7 @@ theorem collarExt_subset_interior {Δ Δ' : Set (Euc 4)}
           (isOpen_lt continuous_norm continuous_const)
       let dirMap : Euc 4 → Euc 4 := fun y => ‖y‖⁻¹ • y
       have hdir_cont : ContinuousOn dirMap V₁ :=
-        (continuous_norm.continuousOn.inv₀ fun y hy => (lt_trans zero_lt_one hy.1).ne').smul
+        (continuous_norm.continuousOn.inv₀ fun y hy => (lt_trans zero_lt_one (by exact hy.1)).ne').smul
           continuousOn_id
       let V : Set (Euc 4) := V₁ ∩ dirMap ⁻¹' Metric.ball u δ₁
       have hV_open : IsOpen V := hdir_cont.isOpen_inter_preimage hV₁_open Metric.isOpen_ball

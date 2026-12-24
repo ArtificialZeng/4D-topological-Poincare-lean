@@ -925,7 +925,7 @@ private lemma exists_local_normal_proj_euc {n N : ℕ}
           ((ContinuousLinearMap.apply ℝ (Euc N) (eucBasis n i)).contDiff.comp_contDiffOn hfd_on).comp
             contDiffOn_fst (fun _ hp => hp.1)
         have h2 : ContDiffOn ℝ ∞ (fun p : Euc n × Euc N => g p.1 - p.2) Ω :=
-          (hg_cdOn.comp contDiffOn_fst (fun _ hp => hp.1)).sub contDiffOn_snd
+          (hg_cdOn.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).sub contDiffOn_snd
         exact h1.inner ℝ h2
       have hpi : ContDiffOn ℝ ∞ (fun p : Euc n × Euc N => fun i : Fin n =>
           ⟪fderiv ℝ g p.1 (eucBasis n i), g p.1 - p.2⟫) Ω :=

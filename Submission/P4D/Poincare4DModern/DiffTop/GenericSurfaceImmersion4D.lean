@@ -371,7 +371,7 @@ theorem exists_c1_margin_immersion_2_4
     let φ : Euc 2 × Euc 2 → ℝ := fun p => ‖fderiv ℝ f p.1 p.2‖
     have hφ_cont : ContinuousOn φ (K ×ˢ S) :=
       continuous_norm.comp_continuousOn
-        ((hfd_cont.comp continuous_fst.continuousOn (fun _ hp => hp.1)).clm_apply
+        ((hfd_cont.comp continuous_fst.continuousOn (fun _ hp => (by exact hp.1))).clm_apply
           continuous_snd.continuousOn)
     obtain ⟨p₀, hp₀, hp₀_min⟩ := hKS_cpt.exists_isMinOn (hKne.prod hS_ne) hφ_cont
     have hm_pos : 0 < φ p₀ := by
@@ -918,7 +918,7 @@ theorem exists_small_cubic_self_transverse_perturbation_2_4
     exact hermiteSolve0_differentiableOn gx.differentiable.differentiableOn
       gy.differentiable.differentiableOn (fun _ hz => hz.2.2)
       gp1.differentiable.differentiableOn gp2.differentiable.differentiableOn
-      ((hf_diff.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)).sub
+      ((hf_diff.comp gx.differentiable.differentiableOn (fun _ hz => (by exact hz.1))).sub
         (hf_diff.comp gy.differentiable.differentiableOn (fun _ hz => hz.2.1)))
       (hUk.1.sub (hd0.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)))
       (hUk.2.1.sub (hd1.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)))
@@ -930,7 +930,7 @@ theorem exists_small_cubic_self_transverse_perturbation_2_4
     exact hermiteSolve1_differentiableOn gx.differentiable.differentiableOn
       gy.differentiable.differentiableOn (fun _ hz => hz.2.2)
       gp1.differentiable.differentiableOn gp2.differentiable.differentiableOn
-      ((hf_diff.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)).sub
+      ((hf_diff.comp gx.differentiable.differentiableOn (fun _ hz => (by exact hz.1))).sub
         (hf_diff.comp gy.differentiable.differentiableOn (fun _ hz => hz.2.1)))
       (hUk.1.sub (hd0.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)))
       (hUk.2.1.sub (hd1.comp gx.differentiable.differentiableOn (fun _ hz => hz.1)))

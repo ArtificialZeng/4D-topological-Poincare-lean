@@ -152,8 +152,8 @@ lemma embedded_puncturedDisk (m : G.TerminalDisks d) (j : G.Terminal) : DiffeoOn
  rintro ⟨x, u⟩ ⟨a, rfl⟩ ⟨y, v⟩ ⟨b, rfl⟩ n
  rcases (mem_closedUnitDisk_iff.mp a.1).eq_or_lt with w|w
  · rcases (mem_closedUnitDisk_iff.mp b.1).eq_or_lt with t|t
-   · have c : attachingCircle (x, 0) := boundary_subset_attachingCircle (mem_unitCircleSet.mpr w)
-     have d : attachingCircle (y, 0) := boundary_subset_attachingCircle (mem_unitCircleSet.mpr t)
+   · have c : (x, 0) ∈ attachingCircle := boundary_subset_attachingCircle (mem_unitCircleSet.mpr w)
+     have d : (y, 0) ∈ attachingCircle := boundary_subset_attachingCircle (mem_unitCircleSet.mpr t)
      exact (G.terminalBoundary j).diffeoOn.injOn c d (Eq.trans ((m.boundaryMatches j).eqOn_attachingCircle c).symm
         (Eq.trans n ((m.boundaryMatches j).eqOn_attachingCircle d)))
    exact Prod.ext (congr_arg Prod.snd (s.surjectiveDifferential m (p := (j, y)) (q := (j, x)) b a t n.symm).symm) rfl

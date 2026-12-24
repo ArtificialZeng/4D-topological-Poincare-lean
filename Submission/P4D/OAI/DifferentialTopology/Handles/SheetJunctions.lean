@@ -136,7 +136,7 @@ lemma SheetJunction.frequently_supported_thirdSheet
     ∃ᶠz in 𝓝 0, z∈transverseHalfPlane ∧ HasMeridianSupportIn V W A (χ z):=by
  have h : IsPreconnected ((L ∪ K) ∩ H) := by
     rw[union_inter_distrib_right, d.inter_eq, union_empty]
-    exact (subsingleton_singleton.anti (fun _ i => b.intersectionSubset ⟨i.2, v i.1⟩)).isPreconnected
+    exact (subsingleton_singleton.anti (fun _ i => b.intersectionSubset ⟨(by exact i.2), v (by exact i.1)⟩)).isPreconnected
  have t : HasInessentialNeighborhood V ((L ∪ K) ∪ H) :=
     (g.union_inessential v r w).union (r.union g.compact) b.compact h b.inessentialNeighborhood
  obtain ⟨U, j, i, n, e, q⟩ := t.local o (union_subset (union_subset u k) m)

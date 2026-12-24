@@ -43,10 +43,10 @@ lemma hike_thin {p t : C.sites} {x y : modelSpace} (u : x ∈ commonRegion) (v :
   ⟨Subtype.ext b.1, Prod.ext b.2 (congr_arg (Prod.snd (α := C.ambientSurface)) e)⟩
 
 lemma hike_cont (p : C.sites) : ContinuousOn (insertionChart p) commonRegion :=
- ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn (fun _ i => puncturedTorus_subset_chart i.1)).prodMk
+ ((C.diffeoOn_torusInclusion p.prop).cont.comp continuous_fst.continuousOn (fun _ i => puncturedTorus_subset_chart (by exact i.1))).prodMk
      continuous_snd.continuousOn
 lemma city_cont (C : HandleSites) : ContinuousOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
-  (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn (fun _ i => C.puncturedDisk_subset_chart i.1)).prodMk
+  (C.diffeoOn_planeInclusion.cont.comp continuous_fst.continuousOn (fun _ i => C.puncturedDisk_subset_chart (by exact i.1))).prodMk
      continuous_snd.continuousOn
 lemma city_inj (C : HandleSites) : InjOn (baseChart C) (C.puncturedDisk ×ˢ univ) :=
  fun _ a _ b e => Prod.ext (C.diffeoOn_planeInclusion.injOn (C.puncturedDisk_subset_chart a.1) (C.puncturedDisk_subset_chart b.1) (congr_arg Prod.fst e)) (congr_arg (Prod.snd (α := C.ambientSurface)) e)

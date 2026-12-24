@@ -174,9 +174,10 @@ lemma exists_short_segment {N : Set complexTwoSpace} (n : N ∈ 𝓝 x) (v : V �
  have a:∀ᶠs in 𝓝 (0:ℝ),∀z∈timeInterval,
    transversePoint (z*s) ∈ c.domain ∧ c.chart (transversePoint (z*s)) ∈ N ∩ U := by
   refine isCompact_Icc.eventually_uniform_on_compact fun z _ =>?_
+  have h2 : c.chart ⁻¹' (N ∩ U) ∈ 𝓝 (0:complexTwoSpace) :=
+    (c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt <| by rw[c.imageCenter]; exact inter_mem n y
   have h:∀ᶠw in 𝓝 (0:complexTwoSpace), w∈c.domain∧ c.chart w∈N∩U:=inter_mem
-    (c.isOpen.mem_nhds c.containsOrigin)
-    ((c.diffeoOn.smoothAt _ c.containsOrigin).continuousAt <| by rw[c.imageCenter]; exact inter_mem n y)
+    (c.isOpen.mem_nhds c.containsOrigin) h2
   exact (show Continuous (fun u : ℝ×ℝ => transversePoint (u.2*u.1)) from continuous_transversePoint.comp
       (continuous_snd.mul continuous_fst)).tendsto (0, z) |>.eventually (by dsimp; rw[mul_zero, transversePoint_zero]; exact h)
 

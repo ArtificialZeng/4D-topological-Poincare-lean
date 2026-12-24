@@ -38,7 +38,7 @@ def SupportsFiniteMeridians (V W : Set complexTwoSpace) (S : Set (Set complexTwo
 lemma exists_maximal_meridian_support (a : RegularSheetGerm W P)
     (b : HasFiniteDisjointSupports V W S P) :
    ∃ Q, P ⊆ Q ∧ Maximal (SupportsFiniteMeridians V W S) Q := by
- apply zorn_subset_nonempty _ _ _ (show SupportsFiniteMeridians _ _ _ P from ⟨a, b⟩)
+ apply zorn_subset_nonempty {Q | SupportsFiniteMeridians V W S Q} _ _ (show SupportsFiniteMeridians _ _ _ P from ⟨a, b⟩)
  intro c n d h
  refine ⟨_, ⟨RegularSheetGerm.sUnion (fun _ m => (n m).1),?_⟩, fun _ => subset_sUnion_of_mem⟩
  intro F k p
