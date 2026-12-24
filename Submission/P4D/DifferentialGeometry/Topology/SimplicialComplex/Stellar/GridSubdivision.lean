@@ -32,10 +32,11 @@ theorem isOpen_affineCutSeparates (f : E →ᵃ[ℝ] ℝ) :
     IsOpen {p : E × E | affineCutSeparates f p.1 p.2} := by
   classical
   have hf := f.continuous_of_finiteDimensional
-  exact ((isOpen_lt (hf.comp continuous_fst) continuous_const).inter
-      (isOpen_lt continuous_const (hf.comp continuous_snd))).union
-    ((isOpen_lt (hf.comp continuous_snd) continuous_const).inter
-      (isOpen_lt continuous_const (hf.comp continuous_fst)))
+  have h1 : IsOpen {p : E × E | f p.1 < 0} := isOpen_lt (hf.comp continuous_fst) continuous_const
+  have h2 : IsOpen {p : E × E | 0 < f p.2} := isOpen_lt continuous_const (hf.comp continuous_snd)
+  have h3 : IsOpen {p : E × E | f p.2 < 0} := isOpen_lt (hf.comp continuous_snd) continuous_const
+  have h4 : IsOpen {p : E × E | 0 < f p.1} := isOpen_lt continuous_const (hf.comp continuous_fst)
+  exact (h1.inter h2).union (h3.inter h4)
 
 omit [DecidableEq E] in
 theorem exists_coordinateGridCut_separates {ι : Type*} (b : Basis ι ℝ E)

@@ -53,8 +53,9 @@ private def squareSwapParam :
     have hd : Continuous (fun p : unitInterval × (Fin 2 → unitInterval) => squareSwapDenom p.1) := by
       dsimp [squareSwapDenom]
       fun_prop
-    fin_cases i <;> dsimp [squareSwapRaw] <;>
-      exact Continuous.div (by fun_prop) hd (fun p => ne_of_gt (squareSwapDenom_pos p.1))
+    fin_cases i <;> dsimp [squareSwapRaw] <;> simp only [div_eq_mul_inv] <;>
+      refine Continuous.mul (?_ : Continuous fun p : unitInterval × (Fin 2 → unitInterval) => _)
+        (hd.inv₀ fun p => ne_of_gt (squareSwapDenom_pos p.1)) <;> fun_prop
 
 private theorem convex_combo_strict (r : unitInterval) (a b : ℝ)
     (ha : -1 < a ∧ a < 1) (hb : -1 < b ∧ b < 1) :

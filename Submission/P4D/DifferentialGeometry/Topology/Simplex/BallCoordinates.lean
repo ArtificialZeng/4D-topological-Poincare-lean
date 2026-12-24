@@ -49,8 +49,9 @@ def stdSimplexCoordinateHomeomorph (n : ℕ) :
     apply continuous_pi
     intro i
     refine Fin.cases ?_ (fun j ↦ ?_) i
-    · exact continuous_const.sub (continuous_finsetSum _ (fun j _ ↦
-        (continuous_apply j).comp continuous_subtype_val))
+    · have h : Continuous fun x : coordinateSimplex n ↦ ∑ j : Fin n, x.val j :=
+        continuous_finsetSum _ fun j _ ↦ (continuous_apply j).comp continuous_subtype_val
+      exact continuous_const.sub h
     · exact (continuous_apply j).comp continuous_subtype_val
 
 

@@ -94,7 +94,8 @@ theorem exists_bufferedChart_at (e : OpenPartialHomeomorph M (EuclideanSpace ℝ
       radii_lt := by linarith
       outer_subset := (closedBall_subset_ball (by linarith : δ / 2 < δ)).trans hball }
   refine ⟨b, rfl, hx, ?_⟩
-  exact mem_ball_self b.inner_pos
+  change e x ∈ ball (e x) (δ / 4)
+  exact mem_ball_self (by positivity)
 
 structure AdaptedPiecewiseLinearChart (K L : SimplicialComplex ℝ E) (g : C(K.space, M))
     (X : Set M) (n p : ℕ) extends BufferedChart M n where
