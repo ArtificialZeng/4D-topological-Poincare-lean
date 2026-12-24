@@ -142,7 +142,7 @@ theorem grouped_family_checkpoint : GroupedFamilyCheckpoint := by
     intro x
     obtain ⟨u, hu, hfin⟩ := hlf x
     refine ⟨u, hu, ?_⟩
-    let Bad : Set ℕ := fun n => (T n ∩ u).Nonempty
+    let Bad : Set ℕ := {n | (T n ∩ u).Nonempty}
     have hBad : Bad.Finite := hfin
     have hsub : ∀ i : b.Index,
         ((b.charts i '' closedBall (0 : Euclidean4) 2) ∩ u).Nonempty →

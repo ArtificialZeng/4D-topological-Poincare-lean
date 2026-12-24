@@ -77,7 +77,7 @@ def tangentChart (e : OpenPartialHomeomorph M E) :
     exact hc.isOpen_inter_preimage (e.open_source.preimage continuous_fst) e.open_target
   continuousOn_toFun := by
     exact continuous_fst.continuousOn.prodMk
-      ((e.continuousOn.comp continuous_snd.continuousOn (fun _ h => h.2)).sub
+      ((e.continuousOn.comp continuous_snd.continuousOn (fun _ h => (by exact h.2))).sub
         (e.continuousOn.comp continuous_fst.continuousOn (fun _ h => h.1)))
   continuousOn_invFun := by
     exact continuous_fst.continuousOn.prodMk

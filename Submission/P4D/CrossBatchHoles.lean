@@ -201,7 +201,7 @@ theorem actual_batch_sigma_family_spec : ActualBatchSigmaFamilySpec := by
     intro x
     obtain ⟨u, hu, hfin⟩ := hlf x
     refine ⟨u, hu, ?_⟩
-    let Bad : Set ℕ := fun n => (T n ∩ u).Nonempty
+    let Bad : Set ℕ := {n | (T n ∩ u).Nonempty}
     have hBad : Bad.Finite := hfin
     have hsub : ∀ i : (Σ n : ℕ, TopFaces (g n).S (g n).L),
         ((d i.1).charts i.2 '' closedBall (0 : Euclidean4) 2 ∩ u).Nonempty →

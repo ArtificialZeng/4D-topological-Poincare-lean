@@ -34,7 +34,7 @@ theorem integralRelativeConnecting_zero_liftCycles_apply (A : Set X)
           ((ComplexShape.down ℕ).next_eq' (by simp)) hz) ≫
         (integralRelativeChains A).homologyπ 1) (ULift.up 1)) =
       (((integralSingularChains (A : Set X)).liftCycles a 0 ChainComplex.next_nat_zero
-          (by rw [(integralSingularChains (A : Set X)).shape 0 0 (by simp), comp_zero])) ≫
+          (by rw [(integralSingularChains (A : Set X)).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
         (integralSingularChains (A : Set X)).homologyπ 0) (ULift.up 1) := by
   have h := (integralRelativeChainSequence_shortExact A).δ_eq 1 0 (by simp)
     (z ≫ (cokernel.π (integralSingularChainMap (singularSubspaceInclusion A))).f 1) hz
@@ -65,7 +65,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
         (integralSingularChains X).homologyπ 1) (ULift.up 1)) =
       (((integralSingularChains (subspaceIntersection A B)).liftCycles a 0
         ChainComplex.next_nat_zero (by rw [(integralSingularChains
-          (subspaceIntersection A B)).shape 0 0 (by simp), comp_zero])) ≫
+          (subspaceIntersection A B)).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
         (integralSingularChains (subspaceIntersection A B)).homologyπ 0) (ULift.up 1) := by
   let πA : integralSingularChains X ⟶ integralRelativeChains A :=
     cokernel.π (integralSingularChainMap (singularSubspaceInclusion A))
@@ -74,7 +74,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
   let ι : integralRelativeChains (subspaceIntersection A B) ⟶ integralRelativeChains A :=
     integralRelativeChainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
   have hzA : (z ≫ πA.f 1) ≫ (integralRelativeChains A).d 1 0 = 0 := by
-    rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, zero_comp]
+    rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, CategoryTheory.Limits.zero_comp]
   have hcondA : (integralSingularChainMap (singularSubspaceInclusion A)).f 1 ≫ πA.f 1 = 0 := by
     have h : ((integralSingularChainMap (singularSubspaceInclusion A) ≫
         cokernel.π (integralSingularChainMap (singularSubspaceInclusion A))).f 1) = 0 := by
@@ -95,7 +95,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
       rw [HomologicalComplex.comp_f] at h
       exact h
     rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, ← ha, Category.assoc,
-      hcondI, comp_zero]
+      hcondI, CategoryTheory.Limits.comp_zero]
   have hchain : (zB ≫ πI.f 1) ≫ ι.f 1 = z ≫ πA.f 1 := by
     have hπ : πI ≫ ι = (integralSingularChainMap (singularSubspaceInclusion B)) ≫ πA :=
       integralRelativeChainMap_π (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
@@ -111,7 +111,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
       rw [← hsplit]
       abel
     rw [Category.assoc, hπf, ← Category.assoc, hsplit', Preadditive.sub_comp, Category.assoc,
-      hcondA, comp_zero, sub_zero]
+      hcondA, CategoryTheory.Limits.comp_zero, sub_zero]
   have h1 : (integralAbsoluteToRelativeOneIsoOfContractible A).toLinearEquiv
       (((integralSingularChains X).liftCycles z 0 ((ComplexShape.down ℕ).next_eq' (by simp)) hz ≫
         (integralSingularChains X).homologyπ 1) (ULift.up 1)) =
@@ -128,7 +128,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
         (integralRelativeChains (subspaceIntersection A B)).homologyπ 1) (ULift.up 1)) := by
     rw [← Iso.toLinearEquiv_symm]
     have hzι : ((zB ≫ πI.f 1) ≫ ι.f 1) ≫ (integralRelativeChains A).d 1 0 = 0 := by
-      rw [hchain, Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, zero_comp]
+      rw [hchain, Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, CategoryTheory.Limits.zero_comp]
     have hstep : (integralRelativeOpenExcisionIso 1 A B hA hB hcover).toLinearEquiv
         (((integralRelativeChains (subspaceIntersection A B)).liftCycles (zB ≫ πI.f 1) 0
           ((ComplexShape.down ℕ).next_eq' (by simp)) hzI ≫
@@ -147,7 +147,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply [PathConnecte
         (integralRelativeChains (subspaceIntersection A B)).homologyπ 1) (ULift.up 1)) =
       (((integralSingularChains (subspaceIntersection A B)).liftCycles a 0
         ChainComplex.next_nat_zero (by rw [(integralSingularChains
-          (subspaceIntersection A B)).shape 0 0 (by simp), comp_zero])) ≫
+          (subspaceIntersection A B)).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
         (integralSingularChains (subspaceIntersection A B)).homologyπ 0) (ULift.up 1) :=
     integralRelativeConnecting_zero_liftCycles_apply (A := subspaceIntersection A B) zB hzI a ha
   rw [integralHomologyOneContractibleCoverEquiv]
@@ -177,7 +177,7 @@ theorem integralHomologyOneContractibleCoverEquiv_liftCycles_apply_of_subdivisio
         (integralSingularChains X).homologyπ 1) (ULift.up 1)) =
       (((integralSingularChains (subspaceIntersection A B)).liftCycles a 0
         ChainComplex.next_nat_zero (by rw [(integralSingularChains
-          (subspaceIntersection A B)).shape 0 0 (by simp), comp_zero])) ≫
+          (subspaceIntersection A B)).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
         (integralSingularChains (subspaceIntersection A B)).homologyπ 0) (ULift.up 1) := by
   rw [← congrArg (fun f => f (ULift.up 1))
     (integralSingularSubdivisionIterate_liftCycles_homologyπ 0 k z hz
@@ -220,7 +220,7 @@ theorem integralSphereHomologyOneKernelEquiv_liftCycles_apply {E : Type u}
         ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).liftCycles a 0
         ChainComplex.next_nat_zero (by rw [(integralSingularChains (subspaceIntersection
           ({v}ᶜ : Set (Metric.sphere (0 : E) 1))
-          ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).shape 0 0 (by simp), comp_zero])) ≫
+          ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
         (integralSingularChains (subspaceIntersection
           ({v}ᶜ : Set (Metric.sphere (0 : E) 1))
           ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).homologyπ 0) (ULift.up 1) := by
@@ -271,7 +271,7 @@ theorem integralSphereHomologyOneReducedEquiv_liftCycles_apply {E : Type u}
           ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).liftCycles a 0
           ChainComplex.next_nat_zero (by rw [(integralSingularChains (subspaceIntersection
             ({v}ᶜ : Set (Metric.sphere (0 : E) 1))
-            ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).shape 0 0 (by simp), comp_zero])) ≫
+            ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero])) ≫
           (integralSingularChains (subspaceIntersection
             ({v}ᶜ : Set (Metric.sphere (0 : E) 1))
             ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)))).homologyπ 0) (ULift.up 1)) := by

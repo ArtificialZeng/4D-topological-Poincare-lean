@@ -40,7 +40,7 @@ theorem exists_topcell_comparison_whole_cell_formal_input
     (h₀ : germ (hOld.reparam (ContinuousMap.const (Parameter ⦋0⦌) (0 : unitInterval))) =
       germ (regularDifferentialRepresentative (E := E) fOld))
     (h₁ : germ (hOld.reparam (ContinuousMap.const (Parameter ⦋0⦌) (1 : unitInterval))) =
-      germ (restrictRepresentative (fun _ hx => hx.1) Φ)) :
+      germ (restrictRepresentative (fun _ hx => (by exact hx.1)) Φ)) :
     ∃ c : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin 4)) E,
       c.source = univ ∧
       c '' closedBall 0 1 = (derivedNeighborhoodCell R s).space ∧
@@ -58,7 +58,7 @@ theorem exists_topcell_comparison_whole_cell_formal_input
         reparam H (ContinuousMap.const (Parameter ⦋0⦌) (1 : unitInterval)) =
           restrict sdiff_subset (germ Φ) ∧ restrict hAS H = germ hOld := by
   obtain ⟨V,hAV,hfV,hhV,hΦV,hh₀,hh₁⟩ :=
-    exists_old_agreement_neighborhood (fun _ hx => hx.1) fOld Φ hOld h₀ h₁
+    exists_old_agreement_neighborhood (fun _ hx => (by exact hx.1)) fOld Φ hOld h₀ h₁
   obtain ⟨c,hcsrc,hcball,hcsphere,_hcsmall,Ht,hcont,_hcontinv,hzero,hcell,hshell,
       ⟨K,hK,hKC,hfix⟩,⟨O,hAO,hfixO⟩⟩ :=
     DS026.topCellShellIsotopy E h4 R hR s hs hsB hcard V hAV

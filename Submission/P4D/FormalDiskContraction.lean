@@ -186,7 +186,7 @@ def contractRepresentative : BundleMapRepresentative
   section_mem_source := section_mem_contractionSource U hU h0 f F
   toFun := contractionValue U hU h0 f F
   continuousOn_toFun := by
-    have hc := F.continuousOn_toFun.comp
+    have hc := F.continuousOn_toFun.comp (s := contractionSource U hU h0 f F)
       ((continuousOn_shiftedPoint U hU h0).mono inter_subset_left)
       (fun _ hz => hz.2)
     exact hc.congr (fun z hz => contractionValue_of_mem U hU h0 f F z hz)

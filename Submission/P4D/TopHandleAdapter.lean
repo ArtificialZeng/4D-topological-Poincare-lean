@@ -43,8 +43,8 @@ private def topOriginalEmbeddingCoordinates : EdwardsKirbyTopHandle.Emb4Top ≃�
     {f : C(EdwardsKirbyTopHandle.Q4,EdwardsKirbyTopHandle.Q4) //
       embeddingProperty (ContinuousMap.id _) (fun x => x ∈ EdwardsKirbyTopHandle.boundary)
         (fun x => x ∈ EdwardsKirbyTopHandle.boundary) f} :=
-  Homeomorph.setCongr (by
-    ext f
+  Homeomorph.subtype (.refl _) (by
+    intro f
     change (Injective f ∧ EqOn f id EdwardsKirbyTopHandle.boundary) ↔
       embeddingProperty (ContinuousMap.id _) (fun x => x ∈ EdwardsKirbyTopHandle.boundary)
         (fun x => x ∈ EdwardsKirbyTopHandle.boundary) f

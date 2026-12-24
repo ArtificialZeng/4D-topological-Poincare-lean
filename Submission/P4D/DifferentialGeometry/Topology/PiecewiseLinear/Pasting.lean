@@ -67,7 +67,7 @@ theorem IsPLOn.piecewise_of_isClosed
         (StructureGroupoid.liftPropWithinAt_self_source).mp hhQ
       apply (StructureGroupoid.liftPropWithinAt_self_source).mpr
       exact ⟨hhP'.1.union hhQ'.1, hhP'.2.union hhQ'.2⟩
-    · have hset : P =ᶠ[𝓝 x] (P ∪ Q : Set E) := by
+    · have hset : P =ᶠ[𝓝 x] (P ∪ Q) := by
         filter_upwards [hQ.isOpen_compl.mem_nhds hxQ] with y hy
         exact ⟨Or.inl, fun h => h.resolve_right hy⟩
       exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hhP
@@ -75,7 +75,7 @@ theorem IsPLOn.piecewise_of_isClosed
     have hhQ : IsPLWithinAt n m h Q x :=
       piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_of_mem
         (hg x hxQ) hQg hxQ
-    have hset : Q =ᶠ[𝓝 x] (P ∪ Q : Set E) := by
+    have hset : Q =ᶠ[𝓝 x] (P ∪ Q) := by
       filter_upwards [hP.isOpen_compl.mem_nhds hxP] with y hy
       exact ⟨Or.inr, fun h => h.resolve_left hy⟩
     exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hhQ

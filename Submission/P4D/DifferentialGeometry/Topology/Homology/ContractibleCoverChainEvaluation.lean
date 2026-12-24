@@ -81,7 +81,7 @@ theorem chainComplex_liftCycles_homologyπ_congr_of_sub_eq_boundary
     rw [hsub]
     rw [chainComplex_liftCycles_homologyπ_congr n (k₁ - k₂) (w ≫ K.d (n + 2) (n + 1))
       (by rw [Preadditive.sub_comp, h₁, h₂, sub_self])
-      (by rw [Category.assoc, HomologicalComplex.d_comp_d, comp_zero]) hw]
+      (by rw [Category.assoc, HomologicalComplex.d_comp_d, CategoryTheory.Limits.comp_zero]) hw]
     exact chainComplex_liftCycles_homologyπ_boundary n w _
   have hzero' : K.liftCycles k₁ n ((ComplexShape.down ℕ).next_eq' (by rfl)) h₁ ≫ K.homologyπ (n + 1) -
       K.liftCycles k₂ n ((ComplexShape.down ℕ).next_eq' (by rfl)) h₂ ≫ K.homologyπ (n + 1) = 0 := by
@@ -132,7 +132,7 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
   let ι : integralRelativeChains (subspaceIntersection A B) ⟶ integralRelativeChains A :=
     integralRelativeChainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
   have hzA : (z ≫ πA.f (n + 2)) ≫ (integralRelativeChains A).d (n + 2) (n + 1) = 0 := by
-    rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, zero_comp]
+    rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, CategoryTheory.Limits.zero_comp]
   have hcondA :
       (integralSingularChainMap (singularSubspaceInclusion A)).f (n + 2) ≫ πA.f (n + 2) = 0 := by
     have h : ((integralSingularChainMap (singularSubspaceInclusion A) ≫
@@ -154,7 +154,7 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
       rw [HomologicalComplex.comp_f] at h
       exact h
     rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, ← ha, Category.assoc, hcondI,
-      comp_zero]
+      CategoryTheory.Limits.comp_zero]
   have hchain : (zB ≫ πI.f (n + 2)) ≫ ι.f (n + 2) = z ≫ πA.f (n + 2) := by
     have hπ : πI ≫ ι = (integralSingularChainMap (singularSubspaceInclusion B)) ≫ πA :=
       integralRelativeChainMap_π (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
@@ -170,7 +170,7 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
       rw [← hsplit]
       abel
     rw [Category.assoc, hπf, ← Category.assoc, hsplit', Preadditive.sub_comp, Category.assoc, hcondA,
-      comp_zero, sub_zero]
+      CategoryTheory.Limits.comp_zero, sub_zero]
   have h1 : (integralAbsoluteToRelativeIsoOfContractible (X := X) n A).toLinearEquiv
       (((integralSingularChains X).liftCycles z (n + 1) ((ComplexShape.down ℕ).next_eq' (by rfl)) hz ≫
         (integralSingularChains X).homologyπ (n + 2)) (ULift.up 1)) =
@@ -208,7 +208,7 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
           (integralRelativeChains A).homologyπ (n + 2)) (ULift.up 1))
       have hzι : ((zB ≫ πI.f (n + 2)) ≫ ι.f (n + 2)) ≫
           (integralRelativeChains A).d (n + 2) (n + 1) = 0 := by
-        rw [hchain, Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, zero_comp]
+        rw [hchain, Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, CategoryTheory.Limits.zero_comp]
       refine (chainComplex_homologyMap_liftCycles_apply ι (n + 1) (zB ≫ πI.f (n + 2)) hzI
         hzι).trans ?_
       exact congrArg (fun k : integralSingularCoefficients ⟶ (integralRelativeChains A).homology (n + 2) =>

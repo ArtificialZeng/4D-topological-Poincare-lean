@@ -31,8 +31,8 @@ def zeroTargetCoordinates : E4 ≃ₜ Target 0 where
 private def zeroOriginalEmbeddingCoordinates : Emb4 ≃ₜ
     {f : C(alphaCube 4,E4) // embeddingProperty
       (ContinuousMap.subtypeVal (alphaCube 4)) (fun _ => False) (fun _ => False) f} :=
-  Homeomorph.setCongr (by
-    ext f
+  Homeomorph.subtype (.refl _) (by
+    intro f
     change Injective f ↔ Injective f ∧ (∀x,False ↔ False) ∧ (∀x,False → f x = _)
     exact ⟨fun h => ⟨h,fun _ => Iff.rfl,fun _ h => h.elim⟩,And.left⟩)
 

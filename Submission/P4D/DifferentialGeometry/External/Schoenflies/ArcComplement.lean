@@ -218,8 +218,9 @@ def squareGraph (pieces : List Piece) (points : List Plane) (c : Plane) (r : ℝ
 theorem squareEdges_finite : (squareEdges pieces points c r).Finite :=
   (overlayPieces pieces points).finite_toSet.subset fun _ hQ => hQ.1
 
-theorem squareGraph_le : squareGraph pieces points c r ≤ overlayGraph pieces points :=
-  segGraph_mono fun _ hQ => (by exact hQ.1)
+theorem squareGraph_le : squareGraph pieces points c r ≤ overlayGraph pieces points := by
+  unfold squareGraph overlayGraph
+  exact segGraph_mono fun _ hQ => (by exact hQ.1)
 
 instance squareGraph_finite : Graph.Finite (squareGraph pieces points c r) :=
   segGraph_finite squareEdges_finite

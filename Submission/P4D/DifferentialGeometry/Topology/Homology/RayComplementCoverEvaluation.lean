@@ -94,7 +94,7 @@ theorem integralHomologyOneContractibleCoverEquiv_apply_functional [PathConnecte
         integralSingularHomology 0 (subspaceIntersection A B))) =
       φ (((integralSingularChains (subspaceIntersection A B)).liftCycles a 0
         ChainComplex.next_nat_zero (by rw [(integralSingularChains
-          (subspaceIntersection A B)).shape 0 0 (by simp), comp_zero]) ≫
+          (subspaceIntersection A B)).shape 0 0 (by simp), CategoryTheory.Limits.comp_zero]) ≫
         (integralSingularChains (subspaceIntersection A B)).homologyπ 0) (ULift.up 1)) := by
   rw [integralHomologyOneContractibleCoverEquiv_liftCycles_apply A B hA hB hcover z hz zA zB
     hsplit a ha]

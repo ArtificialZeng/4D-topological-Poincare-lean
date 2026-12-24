@@ -83,7 +83,7 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
       m (fun _ _ => b ⟨_, (congr_fun w.boundary_eq _).symm⟩))
  exact (i.and a).mono fun g h c =>
     ⟨h.1, (h.2
-          (c.comp continuous_subtype_val.continuousOn fun _ _ => circle_mem_closedDisk _) _ (fun _ t => t.2.elim)
+          (c.comp continuous_subtype_val.continuousOn fun _ _ => circle_mem_closedDisk _) _ (fun _ t => (by exact t.2.elim))
         ).congrNear (fun _ _ => (congr_fun w.boundary_eq _).symm) (fun _ _ => rfl)⟩
 
 variable {I : Type}[Finite I] {d : I → ambientSelfMap}
