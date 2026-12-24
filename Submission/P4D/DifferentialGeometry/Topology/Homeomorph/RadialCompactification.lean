@@ -199,7 +199,9 @@ theorem continuous_radialCompression_conjugateMap {f : E → E} (hf : Continuous
       linarith)
     have hb : Tendsto (fun y : E => 2 * C * max 0 (2 - ‖y‖)) (𝓝 x) (𝓝 0) := by
       have hc : Continuous (fun y : E => 2 * C * max 0 (2 - ‖y‖)) :=
-        continuous_const.mul (continuous_const.max (continuous_const.sub continuous_norm))
+        have hm : Continuous (fun y : E => max (0 : ℝ) (2 - ‖y‖)) :=
+          continuous_const.max (continuous_const.sub continuous_norm)
+        continuous_const.mul hm
       simpa only [ContinuousAt, max_eq_left (by linarith : 2 - ‖x‖ ≤ 0), mul_zero] using
         hc.continuousAt (x := x)
     have hz : Tendsto (fun y : E => e.symm.conjugateMap f y - y) (𝓝 x) (𝓝 0) := by

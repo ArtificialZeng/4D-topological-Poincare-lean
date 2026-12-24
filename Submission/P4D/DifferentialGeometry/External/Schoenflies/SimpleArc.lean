@@ -276,10 +276,10 @@ theorem overlayGraph_reaches (hnd : ∀ P ∈ pieces, P.Nondeg)
       ¬ (overlayGraph pieces points).Reaches a P.1}, P.seg with hT
   have hSclosed : IsClosed S :=
     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+      fun _ hP => (by exact hP.1)).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
   have hTclosed : IsClosed T :=
     ((Set.Finite.subset (overlayPieces pieces points).finite_toSet
-      fun _ hP => hP.1).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
+      fun _ hP => (by exact hP.1)).isCompact_biUnion fun P _ => isCompact_segment P.1 P.2).isClosed
   -- The two classes carry the whole union between them.
   have hunion : ∀ z ∈ cover pieces, z ∈ S ∨ z ∈ T := by
     intro z hz
@@ -477,7 +477,7 @@ theorem exists_simple_poly_of_biUnion {L : List (List Plane)}
     obtain ⟨vs, hvs, hz⟩ := hzU
     refine mem_biUnion hvs ⟨hz, fun hmem => hzC ?_⟩
     rw [hflat]
-    exact mem_biUnion hvs hmem
+    exact mem_biUnion (by exact hvs) hmem
   have hclosed : IsClosed (cover (L.flatMap segsOf)) :=
     Set.Finite.isClosed_biUnion (L.flatMap segsOf).finite_toSet fun P _ =>
       (isCompact_segment P.1 P.2).isClosed

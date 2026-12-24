@@ -29,15 +29,11 @@ private def complementPointInclusion {K : Set E} {c : E} (hc : c ∈ K) :
 private def radialExpansion (c : E) (r : ℝ) : C(unitInterval × ({c}ᶜ : Set E), E) where
   toFun p := c + (1 + (1 - p.1.val) * r / ‖p.2.val - c‖) • (p.2.val - c)
   continuous_toFun := by
-    apply Continuous.add continuous_const
-    apply Continuous.smul
-    · apply Continuous.add continuous_const
-      apply Continuous.div
-      · fun_prop
-      · fun_prop
-      · intro p
-        exact norm_ne_zero_iff.mpr (sub_ne_zero.mpr p.2.property)
-    · fun_prop
+    have h1 : Continuous fun p : unitInterval × ({c}ᶜ : Set E) => (1 - p.1.val) * r := by fun_prop
+    have h2 : Continuous fun p : unitInterval × ({c}ᶜ : Set E) => ‖p.2.val - c‖ := by fun_prop
+    have h3 : Continuous fun p : unitInterval × ({c}ᶜ : Set E) => p.2.val - c := by fun_prop
+    exact continuous_const.add ((continuous_const.add (h1.div h2 fun p =>
+      norm_ne_zero_iff.mpr (sub_ne_zero.mpr p.2.property))).smul h3)
 
 private theorem radialExpansion_norm (c : E) (r : ℝ) (hr : 0 ≤ r)
     (t : unitInterval) (x : ({c}ᶜ : Set E)) :
