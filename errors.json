@@ -61,5 +61,82 @@
 "n": 1,
 "sec": 7,
 "log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homeomorph/RadialCompactification.lean:202:29: error: Application type mismatch: The argument\n  Continuous.max continuous_const (Continuous.sub continuous_const continuous_norm)\nhas type\n  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun b ↦\n    max ?m.343 (((fun x ↦ ?m.356) - fun a ↦ ‖a‖) b)\nbut is expected to have type\n  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun y ↦\n    {\n      cauchy :=\n        Quot.lift ((fun x y ↦ ⟦(fun x1 x2 ↦ x1 ⊔ x2) x y⟧) (CauSeq.const abs 0)) ⋯ (↑2 + -(inst✝¹.toNorm.1 y).cauchy) }\nin the application\n  Continuous.mul continuous_const (Continuous.max continuous_const (Continuous.sub continuous_const continuous_norm))\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Homotopy.CoordinateSwap": {
+"sha": "6ec1f9bf2438885c133dbb8a18d559068434af9b929e3d6089c71dea226a89de",
+"ok": true,
+"n": 2,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homotopy/CoordinateSwap.lean:57:31: error: `fun_prop` was unable to prove `Continuous fun x ↦\n  { cauchy := (1 + -x.1.1.cauchy) * (↑2 * (x.2 1).1.cauchy + -1) + -(x.1.1.cauchy * (↑2 * (x.2 0).1.cauchy + -1)) }`\n\nIssues:\n  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun x0 ↦ { cauchy := x0 }`\n  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun x ↦\n  { cauchy := (1 + -x.1.1.cauchy) * (↑2 * (x.2 1).1.cauchy + -1) + -(x.1.1.cauchy * (↑2 * (x.2 0).1.cauchy + -1)) }`\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homotopy/CoordinateSwap.lean:57:31: error: `fun_prop` was unable to prove `Continuous fun x ↦\n  { cauchy := (1 + -x.1.1.cauchy) * (↑2 * (x.2 0).1.cauchy + -1) + x.1.1.cauchy * (↑2 * (x.2 1).1.cauchy + -1) }`\n\nIssues:\n  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun x0 ↦ { cauchy := x0 }`\n  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun x ↦\n  { cauchy := (1 + -x.1.1.cauchy) * (↑2 * (x.2 0).1.cauchy + -1) + x.1.1.cauchy * (↑2 * (x.2 1).1.cauchy + -1) }`\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Manifold.Orientation": {
+"sha": "1c22c716fea4fa12232845ed9031375c40036bdf5b5c42d8e304043aad857f3b",
+"ok": true,
+"n": 1,
+"sec": 16,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Manifold/Orientation.lean:391:48: error: Application type mismatch: The argument\n  hpos\nhas type\n  0 < LinearMap.det ↑↑(C x)\nbut is expected to have type\n  (fun y ↦ LinearMap.det ↑↑(C y)) x ∈ Ioi ?m.1574\nin the application\n  IsOpen.mem_nhds isOpen_Ioi hpos\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Simplex.BallCoordinates": {
+"sha": "a3db85c01c7cf8e088c8d1e42a2b3c681ee93963ecd2d2691294b371e2e63344",
+"ok": true,
+"n": 1,
+"sec": 5,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Simplex/BallCoordinates.lean:52:33: error: Application type mismatch: The argument\n  continuous_finsetSum ?m.270 fun j x ↦ Continuous.comp (continuous_apply j) continuous_subtype_val\nhas type\n  Continuous[instTopologicalSpaceSubtype, ?m.289] fun a ↦ ∑ i ∈ ?m.270, ((fun p ↦ p i) ∘ Subtype.val) a\nbut is expected to have type\n  Continuous fun a ↦\n    Quot.lift (fun l ↦ List.foldr (fun x1 x2 ↦ x1 + x2) 0 l) ⋯ (Multiset.map (fun i ↦ ↑a i) Finset.univ.val)\nin the application\n  Continuous.sub continuous_const\n    (continuous_finsetSum ?m.270 fun j x ↦ Continuous.comp (continuous_apply j) continuous_subtype_val)\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization": {
+"sha": "2df013ef65d058e264835d9503c75c49b691fb150173c4549300e17c264e20d3",
+"ok": true,
+"n": 2,
+"sec": 12,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homology/HurewiczOneAbelianization.lean:719:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Mul (Abelianization G)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homology/HurewiczOneAbelianization.lean:738:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Mul (Abelianization (HomotopyGroup (Fin 1) X x))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood": {
+"sha": "17497d2cff2db54f1e656618274687edbf2647a8831036b5cac6637bd14b303e",
+"ok": true,
+"n": 1,
+"sec": 4,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/PiecewiseLinear/RegularNeighborhood.lean:45:45: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  ht\nhas type `?m.17.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Homology.SquareSphereGenerator": {
+"sha": "0ce18494f8777a02616f1a5ced522fee6a16ab9f7f84233579cbea3389c65cb9",
+"ok": true,
+"n": 3,
+"sec": 7,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homology/SquareSphereGenerator.lean:218:0: error: declaration `_private.Submission.P4D.DifferentialGeometry.Topology.Homology.SquareSphereGenerator.0.DifferentialGeometry.Topology.squareTriangleCollapse_mapsTo` contains universe level metavariables at the expression\n  liftedCubeSphereProjection_eq_of_mem 1 squareTriangleCenter_mem_cubeInterior.{?u.23} h\nin the declaration body\n  fun ⦃t⦄ ht h ↦ ht (liftedCubeSphereProjection_eq_of_mem 1 squareTriangleCenter_mem_cubeInterior.{?u.23} h)\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homology/SquareSphereGenerator.lean:254:0: error: declaration `DifferentialGeometry.Topology.squareSphereLocalDegree` contains universe level metavariables at the expression\n  integralRelativeHomologyMap_liftedCubeSphereProjection_bijective 1 2 squareTriangleCenter\n    squareTriangleCenter_mem_cubeInterior.{?u.39}\nin the declaration body\n  SimplexDegree.standardTriangleLocalDegree ∘ₗ\n    integralRelativeHomologyMap 2 squareTriangleCoordinate squareTriangleCoordinate_mapsTo ∘ₗ\n      ↑(LinearEquiv.ofBijective (integralRelativeHomologyMap 2 liftedSquareCollapse squareTriangleCollapse_mapsTo)\n              ⋯).symm ∘ₗ\n        integralAbsoluteToRelative 2 {liftedSquareCollapse squareTriangleCenter}ᶜ\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Homology/SquareSphereGenerator.lean:264:0: error: declaration `DifferentialGeometry.Topology.squareSphereLocalDegree_squareSphereFundamentalClass` contains universe level metavariables at the expression\n  integralRelativeHomologyMap_liftedCubeSphereProjection_bijective 1 2 squareTriangleCenter\n    squareTriangleCenter_mem_cubeInterior.{?u.20}\nin the declaration body\n  let e :=\n    LinearEquiv.ofBijective (integralRelativeHomologyMap 2 liftedSquareCollapse squareTriangleCollapse_mapsTo)\n      (integralRelativeHomologyMap_liftedCubeSphereProjection_bijective 1 2 squareTriangleCenter\n        squareTriangleCenter_mem_cubeInterior.{?u.20});\n  have he := squareTriangleCollapse_localClass;\n  id\n    (id\n      (id\n        (Eq.mpr\n          (id\n            (congrArg\n              (fun _a ↦\n                SimplexDegree.standardTriangleLocalDegree\n                    ((integralRelativeHomologyMap 2 squareTriangleCoordinate squareTriangleCoordinate_mapsTo)\n                      (e.symm _a)) =\n                  1)\n              (Eq.symm he)))\n          (Eq.mpr\n            (id\n              (congrArg\n                (fun _a ↦\n                  SimplexDegree.standardTriangleLocalDegree\n                      ((integralRelativeHomologyMap 2 squareTriangleCoordinate squareTriangleCoordinate_mapsTo) _a) =\n                    1)\n                (LinearEquiv.symm_apply_apply e squareTriangleLocalClass)))\n            (Eq.mpr\n              (id\n                (congrArg (fun _a ↦ SimplexDegree.standardTriangleLocalDegree _a = 1)\n                  squareTriangleCoordinate_localClass))\n              (Eq.mpr\n                (id (congrArg (fun _a ↦ _a = 1) SimplexDegree.standardTriangleLocalDegree_standardTriangleLocalClass))\n                (Eq.refl 1)))))))\n@@DONE 3\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.Pasting": {
+"sha": "3b14865947bce6cec0fb4ec8f136d9aa0394357578b7b102067474ad241a526f",
+"ok": true,
+"n": 2,
+"sec": 4,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/PiecewiseLinear/Pasting.lean:73:83: error: Application type mismatch: The argument\n  hset\nhas type\n  (fun y ↦ y ∈ P) =ᶠ[𝓝 x] fun y ↦ y ∈ P ∪ Q\nbut is expected to have type\n  ?m.320 =ᶠ[𝓝 ?m.322] ?m.321\nin the application\n  StructureGroupoid.LocalInvariantProp.liftPropWithinAt_congr_set piecewiseAffineProperty_localInvariantProp hset\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/PiecewiseLinear/Pasting.lean:82:81: error: Application type mismatch: The argument\n  hset\nhas type\n  (fun y ↦ y ∈ Q) =ᶠ[𝓝 x] fun y ↦ y ∈ P ∪ Q\nbut is expected to have type\n  ?m.426 =ᶠ[𝓝 ?m.428] ?m.427\nin the application\n  StructureGroupoid.LocalInvariantProp.liftPropWithinAt_congr_set piecewiseAffineProperty_localInvariantProp hset\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdgeWeights": {
+"sha": "0526fed0a114a3c27e8029313a057a57c5c752112761583c54fe155f6b7cef7b",
+"ok": true,
+"n": 2,
+"sec": 7,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarEdgeWeights.lean:117:53: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hu\nhas type `?m.418.1 u` which does not have the necessary form.\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/SimplicialComplex/Stellar/StellarEdgeWeights.lean:117:71: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hu\nhas type `?m.418.1 u` which does not have the necessary form.\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision": {
+"sha": "112e8c117099007a4a300218107757316149a00774e1a3e2a0a7d57a974b2ee2",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/SimplicialComplex/Stellar/GridSubdivision.lean:35:2: error: Type mismatch\n  IsOpen.union\n    (IsOpen.inter (isOpen_lt (Continuous.comp hf continuous_fst) continuous_const)\n      (isOpen_lt continuous_const (Continuous.comp hf continuous_snd)))\n    (IsOpen.inter (isOpen_lt (Continuous.comp hf continuous_snd) continuous_const)\n      (isOpen_lt continuous_const (Continuous.comp hf continuous_fst)))\nhas type\n  IsOpen\n    ({b | (⇑f ∘ Prod.fst) b < ?m.70} ∩ {b | ?m.87 < (⇑f ∘ Prod.snd) b} ∪\n      {b | (⇑f ∘ Prod.snd) b < ?m.128} ∩ {b | ?m.145 < (⇑f ∘ Prod.fst) b})\nbut is expected to have type\n  IsOpen {p | affineCutSeparates f p.1 p.2}\n@@DONE 1\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.SimplicialPullback": {
+"sha": "1c4f3c33467aae49e10715ac22c44a39ddacf95e2b3539e71189c9cbb2479312",
+"ok": true,
+"n": 2,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/SimplicialPullback.lean:32:60: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.126.1 y` which does not have the necessary form.\n@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/PiecewiseLinear/Polyhedral/Maps/SimplicialPullback.lean:32:71: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.126.1 y` which does not have the necessary form.\n@@DONE 2\n"
+},
+"Submission.P4D.DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData": {
+"sha": "cafb0ea697b4965c5b55d5a4d9fe8ab4fd69f36635c2476804924a26fdf89c46",
+"ok": true,
+"n": 1,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/DifferentialGeometry/Topology/Engulfing/Newman/Data/NewmanLocalData.lean:97:8: error: typeclass instance problem is stuck\n  PseudoMetricSpace ?m.132\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `PseudoMetricSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.\n@@DONE 1\n"
 }
 }
