@@ -81,7 +81,8 @@ lemma GenericDiskFamily.isOpen_compl_doublePoints (b : GenericDiskFamily d A V) 
  obtain ⟨T, j, u⟩ := b.locallyFinite_doublePoints (v.mem_nhds i.1)
  exact inter_mem (v.mem_nhds i.1)
    (mem_of_superset (inter_mem j
-      (u.isClosed.isOpen_compl.mem_nhds (mt And.left i.2))) fun _ p m => p.2 ⟨m, p.1⟩)
+      (u.isClosed.isOpen_compl.mem_nhds (mt And.left i.2))) (show _ ⊆ (doublePointLocus d A)ᶜ from
+      fun _ p m => p.2 ⟨m, p.1⟩))
 
 lemma GenericDiskFamily.parametrized_doublePoints (b : GenericDiskFamily d A V) (v : IsOpen V) :
     CountablyParametrized 0 (V ∩ doublePointLocus d A) := by
