@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_CanonicalLiftModelCer
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The nonzero orientation sign of a smooth coordinate transition is
 constant on any connected subdomain. This is needed for comparing endpoint

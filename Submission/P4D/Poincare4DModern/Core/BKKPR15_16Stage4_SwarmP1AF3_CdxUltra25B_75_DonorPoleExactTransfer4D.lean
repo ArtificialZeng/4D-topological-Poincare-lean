@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact marked-point transfer from the receiving torus to a transverse
 donor on the retained Whitney sheet. The flat slide has already removed

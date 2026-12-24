@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3BoundaryIsolation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact identification of the full boundary of the framed lens with
 the two selected guide arcs. Once the strict interiors avoid *all*

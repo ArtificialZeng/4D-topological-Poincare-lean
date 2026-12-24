@@ -3,6 +3,8 @@ import Submission.P4D.AnchoredTubeGeometry
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact transport of the literal regular-ray chart and its WHOLE chart domains.
 The same-space construction already exists as ambientExtend; this extends it to

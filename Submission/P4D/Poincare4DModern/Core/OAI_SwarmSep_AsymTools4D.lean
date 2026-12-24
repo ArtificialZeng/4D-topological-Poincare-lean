@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_SelfPlumbedGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Asymmetric Contraction Orientation, Radial Zoom & Exact-Collar Gluing (`OAI_SwarmSep_AsymTools4D`)

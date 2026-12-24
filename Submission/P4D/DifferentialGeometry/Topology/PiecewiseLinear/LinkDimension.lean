@@ -7,6 +7,8 @@ import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set
 

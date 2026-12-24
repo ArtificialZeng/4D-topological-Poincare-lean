@@ -4,6 +4,8 @@ import Submission.P4D.PointRepresentativeComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Glue the actual two local point/interval germs, then retain the whole
 original representative on the old closed carrier. -/

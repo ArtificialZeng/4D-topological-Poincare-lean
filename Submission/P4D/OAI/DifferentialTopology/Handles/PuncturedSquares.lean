@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ResolveDisks
 
+noncomputable section
+
 /-! Computing meridian transport on a transverse square with a single puncture. -/
 
 namespace OAI

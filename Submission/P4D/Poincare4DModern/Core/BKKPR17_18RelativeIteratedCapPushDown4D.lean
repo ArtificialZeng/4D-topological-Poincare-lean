@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18RelativeCapArcPushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Iterate the actual relative core push-down through the target's
 finite allowed arcs. Protect other target cores even when the fixed
@@ -64,7 +66,7 @@ theorem SmoothCap4D.exists_pushDown_allSimpleCoreCrossings_avoiding_finite
         range C'.disc.core = Φ '' range C₁.disc.core ∧
         Disjoint (range C'.disc.core) T := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | _ n ih =>
       intro C₁ hC₁N hCross hn
       have hF : (Cross C₁).Finite := hCrossC.subset hCross
       by_cases hE : Cross C₁ = ∅

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AV6Attack_03
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwMultiGlue_01A2`: Pairwise-Disjoint Reserved Donor Pairs `(D_{p,+}, D_{p,-})`

@@ -5,6 +5,8 @@ import Mathlib.Topology.Order.Lattice
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Tactic.Ring
 
+noncomputable section
+
 /-!
 # Retraction of a simplex onto a horn
 

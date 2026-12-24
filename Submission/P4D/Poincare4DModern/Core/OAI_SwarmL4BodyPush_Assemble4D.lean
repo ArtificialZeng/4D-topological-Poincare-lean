@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4HeightRaise_Assemble4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 6: Raw-Cap `SwarmRouteBLevel4Only_ST` Builder, `flipV` Invariance, Gauge-Twist Geometry & Frontier #5 Reductions (`OAI_SwarmL4BodyPush_Assemble4D`)

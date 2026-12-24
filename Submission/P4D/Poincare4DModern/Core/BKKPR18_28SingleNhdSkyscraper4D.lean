@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR16_1GeometricCasson4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Single-Neighborhood BKKPR Ch. 18 & Ch. 25–28 Skyscraper Standardness & Perturbed RBC Engine

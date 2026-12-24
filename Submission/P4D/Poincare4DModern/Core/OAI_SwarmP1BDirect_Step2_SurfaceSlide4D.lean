@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SingleCrossingPushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2a: OAI `FramedSurface` Sliding & Planar Arcs (`OAI_SwarmP1BDirect_Step2_SurfaceSlide4D`)

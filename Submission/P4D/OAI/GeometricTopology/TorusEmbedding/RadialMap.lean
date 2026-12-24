@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.Conjugation
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.Model
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -5,6 +5,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual local homology is concentrated in the manifold dimension -/
 

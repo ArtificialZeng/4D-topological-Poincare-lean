@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_ExcessPairPartition5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Shared Engine: Excess Partition, Pairwise-Disjoint Whitney Collar System, and Dual-Sphere Assembly

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FramedWhitneyCarrier
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Isolation of the compact Whitney boundary neighborhoods after the
 Whitney cores are chosen. Their interiors may meet each other, but no

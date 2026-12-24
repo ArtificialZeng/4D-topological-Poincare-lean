@@ -5,6 +5,8 @@ import Submission.P4D.SSetIsoHomotopyTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact spatial union assembly of the original formal-germ simplicial sets.
 No finite or infinite common parameter-neighborhood is presumed: the uniform

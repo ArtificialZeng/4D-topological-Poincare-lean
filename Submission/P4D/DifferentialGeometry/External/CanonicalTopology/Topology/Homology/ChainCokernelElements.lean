@@ -3,6 +3,8 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Concrete representatives in the original chain-complex cokernel -/
 

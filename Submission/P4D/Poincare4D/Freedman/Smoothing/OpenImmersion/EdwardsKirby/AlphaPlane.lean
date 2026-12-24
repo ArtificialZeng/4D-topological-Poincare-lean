@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.A
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderQuotient
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderInteriorOpen
 
+noncomputable section
+
 /-! The actual adjusted planar annulus embedding. Its formula is the boundary
 of an explicitly nested rectangle. Only the original period-eight endpoint
 relation is quotiented; injectivity is proved from the concrete geometry. -/

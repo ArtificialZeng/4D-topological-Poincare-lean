@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Affine.Convex
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

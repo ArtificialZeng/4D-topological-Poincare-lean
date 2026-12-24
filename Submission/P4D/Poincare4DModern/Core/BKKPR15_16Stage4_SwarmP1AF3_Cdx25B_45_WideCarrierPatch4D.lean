@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual wide body clears the retained base without any literal-body
 conversion. Strict patches also avoid the actual local-fill grope carriers

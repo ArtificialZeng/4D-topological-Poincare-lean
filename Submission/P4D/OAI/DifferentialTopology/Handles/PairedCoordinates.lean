@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ScaleSelection
 
+noncomputable section
+
 /-! Coordinates and offset arcs in a common chart for two collars. -/
 
 namespace OAI

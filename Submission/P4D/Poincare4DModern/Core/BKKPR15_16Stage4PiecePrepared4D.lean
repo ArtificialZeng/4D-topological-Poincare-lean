@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PreparedScales4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Prepared Stage 3 at the selected Stage 4 piece scales

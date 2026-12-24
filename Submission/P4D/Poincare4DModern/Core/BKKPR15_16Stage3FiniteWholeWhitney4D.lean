@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3OuterSlotTransverse4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite full strict-interior actual hit set of the prepared mixed
 Whitney disc. Compact inner lens plus the finite explicit outer

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyRadiusBudget4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage 4 Scale & Clearance Obstructions for Prepared Handover (Helper Lane A3)

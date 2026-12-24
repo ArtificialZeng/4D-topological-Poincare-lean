@@ -3,6 +3,8 @@ import Submission.P4D.RectangularHandleGeometry
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Coordinate transport of ORIGINAL embedding spaces. This contains no
 existence assumption about a deformation. The concrete index adapters supply

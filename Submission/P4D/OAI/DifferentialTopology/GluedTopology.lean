@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.ChartCompatibleRetracts
 
+noncomputable section
+
 /-! The topology and smooth retraction on a space obtained by gluing two charts. -/
 
 namespace OAI

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexThreeConjugatedFamily
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderCentralAgreement
 
+noncomputable section
+
 /-! Actual relative circle descent of the cylinder produced from original
 Emb3. The remaining torus base has dimension zero. All three real attaching
 coordinates remain spatial outputs and may move in the interior. -/

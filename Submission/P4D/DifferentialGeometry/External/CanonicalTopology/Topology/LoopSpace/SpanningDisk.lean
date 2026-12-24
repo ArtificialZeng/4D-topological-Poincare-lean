@@ -5,6 +5,8 @@ import Mathlib.Topology.Connected.LocallyConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The parameter disk and its boundary component

@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.RadialCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine two-block compression into an arbitrary attaching neighborhood.
 The radial proof adapts the accepted p=1 source-compression mechanism to actual

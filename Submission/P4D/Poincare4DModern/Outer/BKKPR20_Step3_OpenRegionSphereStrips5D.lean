@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AnnularGuidedStrips5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite-incident regular sphere strips lying in an arbitrary proper open
 connected region of each sphere. The excluded closed regions can contain

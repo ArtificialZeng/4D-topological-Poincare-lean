@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.ParametricSard
 public import Submission.P4D.OAI.DifferentialTopology.QuadraticPerturbation
 
+noncomputable section
+
 /-! Perturbations of a map in the ambient vector space followed by retraction to the target. -/
 
 namespace OAI

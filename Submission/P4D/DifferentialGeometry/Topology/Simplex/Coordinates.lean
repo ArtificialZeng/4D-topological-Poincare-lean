@@ -8,6 +8,8 @@ import Mathlib.Topology.Algebra.Monoid.FunOnFinite
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

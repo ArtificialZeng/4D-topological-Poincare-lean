@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.RadialCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A source compression of the actual Lashof collar into an arbitrary
 neighborhood of the attaching set. The homeomorphism preserves the whole

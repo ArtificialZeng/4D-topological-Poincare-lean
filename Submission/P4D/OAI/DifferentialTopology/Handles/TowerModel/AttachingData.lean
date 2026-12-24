@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.Ends
 
+noncomputable section
+
 /-!
 Compatibility between a framed attaching circle and the parametrization of its solid torus.
 -/

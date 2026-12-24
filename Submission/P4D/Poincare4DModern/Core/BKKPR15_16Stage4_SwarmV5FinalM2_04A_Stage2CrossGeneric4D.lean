@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM2_04A1
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #69 — Frontier #2 Final M2 Module 04A: Stage 2 Cross-Generic Whitney Induction (`W₂ → W'`)

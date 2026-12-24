@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM3_05B_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Swarm V5 Final M3 Part 5: Clause-6 Cancellation & Full 30-Field Closer

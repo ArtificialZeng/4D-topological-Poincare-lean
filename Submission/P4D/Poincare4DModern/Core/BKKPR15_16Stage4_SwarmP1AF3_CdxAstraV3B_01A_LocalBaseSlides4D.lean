@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24P2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Base-meridian transport on a specified path. Clearance is tested on the
 unit normal circles along the path. Compactness supplies one positive

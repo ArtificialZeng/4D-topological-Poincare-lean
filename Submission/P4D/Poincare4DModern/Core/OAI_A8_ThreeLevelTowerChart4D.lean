@@ -10,6 +10,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.PuncturedSquares
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A8 Continuation 1 — Module 2: 3-Level Collared OAI Tower Chart & Dual-Sphere Meridian

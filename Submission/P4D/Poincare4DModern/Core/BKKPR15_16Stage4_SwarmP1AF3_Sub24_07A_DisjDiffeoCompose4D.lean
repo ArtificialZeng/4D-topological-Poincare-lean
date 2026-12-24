@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BIn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pairwise-Disjoint Localized 4D Diffeomorphism Composition & V3B-Preserving Base-Cap Push

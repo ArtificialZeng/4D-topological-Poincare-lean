@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3NarrowWhitneyFraming
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Countable well-founded selection of the entire actual mixed Whitney

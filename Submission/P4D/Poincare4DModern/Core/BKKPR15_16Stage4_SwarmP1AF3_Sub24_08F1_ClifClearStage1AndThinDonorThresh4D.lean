@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Clifford-Core-Clear Stage-1 Supply & Thin-Full-Donor Clearance Threshold (`Sub24_08F1`)

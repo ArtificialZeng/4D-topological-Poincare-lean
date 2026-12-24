@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5BaseR3_02_Un
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Frontier #2 Final M3 Top-Down Skeleton & Guaranteed Floor (`SwarmV5FinalM3_01_TopDownSkeleton4D`)

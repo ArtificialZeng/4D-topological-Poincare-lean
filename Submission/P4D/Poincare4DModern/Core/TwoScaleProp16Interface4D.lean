@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_28UnconditionalLocalTowerToD
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Shared Multi-Scale Prop. 16.1–16.2 / Ch. 17–28 Interface (`TwoScaleProp16Interface4D`)

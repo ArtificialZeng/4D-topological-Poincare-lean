@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Exterior Meridian-Contraction Balanced Tubing & `±1` Self-Intersection Balancing

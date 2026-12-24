@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B1
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step C — Module 04A1: Radial `.localFill` 4-Ball Clearing & Generic Chart Hit Meridian Cap

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4BodyPush_Assemble4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2B (V2) — 4D Rodrigues Splice Map, Normal Block & Transverse Hits

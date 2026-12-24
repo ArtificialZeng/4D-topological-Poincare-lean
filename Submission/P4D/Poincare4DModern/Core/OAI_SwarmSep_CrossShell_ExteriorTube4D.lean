@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_CrossShell_SingleGrope4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Cross-Shell Separation Engine (Part 2) — Balanced Exterior Crossing Elimination & Diffeomorphism Push Invariance

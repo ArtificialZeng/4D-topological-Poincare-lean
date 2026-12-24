@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.ControlRadiusArithmetic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 4D Asymmetric Capped Gropes, Height Raising, Sequential Contraction, `π₁`-Null 1-Storey Towers & BKKPR Prop. 16.1–16.2 Pipeline

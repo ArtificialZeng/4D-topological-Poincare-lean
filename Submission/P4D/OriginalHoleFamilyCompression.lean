@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.ClosedCover
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Simultaneous compression of the SAME original closed holes. Forward and
 inverse maps are actually pasted on a locally finite closed cover. -/

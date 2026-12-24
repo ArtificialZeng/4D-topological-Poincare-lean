@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_Close2_01B_Psi2AndCollarE
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 04G — Unconditional `SwarmW04FCollarData` and `Stage3CleanDualOutput`

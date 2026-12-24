@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHorn
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 
+noncomputable section
+
 /-!
 # The singular simplicial set is a Kan complex
 

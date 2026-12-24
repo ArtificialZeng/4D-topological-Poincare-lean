@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_SelfPlumbedGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The exact first-layer target for the OAI route (BKKPR 17.3,
 17.7). Core separation plus the full attaching regions suffices:

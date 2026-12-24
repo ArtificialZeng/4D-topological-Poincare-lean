@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.AlternatingCross
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Lemma 3.10: the utility graph is not planar, and Corollary 3.11 for its subdivisions

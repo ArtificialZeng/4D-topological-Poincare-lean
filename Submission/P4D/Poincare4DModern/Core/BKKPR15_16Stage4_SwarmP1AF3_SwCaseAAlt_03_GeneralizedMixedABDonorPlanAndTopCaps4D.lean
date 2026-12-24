@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_07B
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwCaseAAlt_03`: Generalized Mixed A/B Two-Donor Prop. 16.2 Bank, Both-Sides Top Caps & Polymorphic-`Inv2` `hP1A_v3` Wiring

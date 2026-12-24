@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney14_Fast
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #66 — Frontier #2 Consolidated Base Upgrade (Module 01A): Double-Fine Clean Cross Family

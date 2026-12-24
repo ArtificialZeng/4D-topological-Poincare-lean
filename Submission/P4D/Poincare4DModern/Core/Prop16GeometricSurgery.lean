@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothSurfaceSurgery4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Smooth BKKPR Proposition 16.1 Multi-Dual Tubing & Global Local Finiteness

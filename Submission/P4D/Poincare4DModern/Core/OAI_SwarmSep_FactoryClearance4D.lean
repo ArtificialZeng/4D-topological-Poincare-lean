@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3RegularLatitudeProducer4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Clearance actually available from the full V3 geometry and the
 transverse-copy factory. It separates the meridional guide frames from

@@ -6,6 +6,8 @@ import Mathlib.Logic.Small.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Typed obligations only. These are not proved theorems or axioms. -/
 universe u

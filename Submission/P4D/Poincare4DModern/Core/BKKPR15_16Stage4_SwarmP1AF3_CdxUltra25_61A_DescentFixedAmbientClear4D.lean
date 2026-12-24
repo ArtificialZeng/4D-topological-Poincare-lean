@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A preselectable normal-radius ceiling on each actual Stage-1
 torus ensures the entire new tapered descent band is in its Voronoi

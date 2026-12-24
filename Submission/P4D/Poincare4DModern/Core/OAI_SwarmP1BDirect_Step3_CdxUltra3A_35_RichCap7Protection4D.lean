@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Retagged positive cap protection facts for the local kernel

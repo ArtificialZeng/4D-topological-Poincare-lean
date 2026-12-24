@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3DiscAvoidingArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` — Module 06C1: Convex-Disc Avoiding Paths & Generalized Stage-1 Base Meridian-Cap Builder

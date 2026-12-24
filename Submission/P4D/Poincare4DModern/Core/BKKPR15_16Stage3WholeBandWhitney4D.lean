@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyDiscGlueBandM
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Whole transition-band refinement for the actual mixed Whitney discs.
 The shrunk collar exactly captures the two participating original sheets.

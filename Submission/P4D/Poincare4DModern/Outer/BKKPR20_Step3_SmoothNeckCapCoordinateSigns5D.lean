@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_EndpointDeterminants5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact orientation factors of the three cap coordinates and of the
 four normal-fiber maps that occur in the actual exact strip formulas. -/

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.CubicalShelling.Attachment
 public import Submission.P4D.OAI.GeometricTopology.CubeModels
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

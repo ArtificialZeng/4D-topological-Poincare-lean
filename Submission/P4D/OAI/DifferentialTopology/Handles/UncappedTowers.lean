@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ParallelHeights
 
+noncomputable section
+
 /-! Height translations on towers with partially capped outgoing circles. -/
 
 namespace OAI

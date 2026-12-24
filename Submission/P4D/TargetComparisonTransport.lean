@@ -4,6 +4,8 @@ import Submission.P4D.TargetDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual target homeomorphism transports the original strict relative
 comparison, preserving the exact original source pair and complete homotopy. -/

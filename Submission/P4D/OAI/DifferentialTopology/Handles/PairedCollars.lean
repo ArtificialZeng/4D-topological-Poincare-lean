@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SeamCrossing
 
+noncomputable section
+
 /-! Pairs of attaching collars in a common torus chart. -/
 
 namespace OAI

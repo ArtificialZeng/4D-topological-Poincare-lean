@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_AsymBalance4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 1B — Stage `7 → 6 → 5` Contraction & Full Target Closure

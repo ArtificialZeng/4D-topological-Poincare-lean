@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RegularEndpoints
 
+noncomputable section
+
 /-! The punctured torus retracts onto the union of its two coordinate circles. -/
 
 namespace OAI

@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane
 
+noncomputable section
+
 /-! The actual four-dimensional Edwards--Kirby alpha, obtained by three
 insertions of the proved planar map. Its source and target retain their
 original product topologies; no alpha-chart certificate is an input. -/

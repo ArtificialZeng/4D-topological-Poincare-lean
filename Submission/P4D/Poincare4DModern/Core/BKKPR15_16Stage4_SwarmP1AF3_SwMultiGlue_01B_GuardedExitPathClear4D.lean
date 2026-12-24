@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothCInfDET
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwMultiGlue_01B`: Guarded Local-Exit & Convex Patch Path-Connectivity (`hPath_clear`)

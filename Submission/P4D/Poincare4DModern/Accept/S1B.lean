@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Accept.A5e
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 theorem Poincare4DModern.Accept.step1B_closed
     (hTrade : Poincare4DModern.Outer.W2PreparedLeveledTrade5D) :

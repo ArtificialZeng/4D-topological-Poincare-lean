@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Towers
 
+noncomputable section
+
 /-! Grafting compatible towers onto the outgoing circles of a finite tower. -/
 
 namespace OAI

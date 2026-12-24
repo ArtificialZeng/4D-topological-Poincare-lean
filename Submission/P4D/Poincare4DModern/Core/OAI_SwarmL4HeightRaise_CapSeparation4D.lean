@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Seam_CrossIndexSep4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Local Capped-Grope Height-Raising Route — Module 3: `Z_prot` Trapping Obstruction, Ordered No-Ping-Pong Dual Separation & Helix Framing-Shift Algebra (`OAI_SwarmL4HeightRaise_CapSeparation4D`)

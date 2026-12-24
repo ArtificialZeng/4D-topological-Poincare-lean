@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.HandleHomologyAndSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Middle-Level 4D Handle-Slide Assembly, Automatic Excess Local Finiteness & `C^∞` 5D Cancellation

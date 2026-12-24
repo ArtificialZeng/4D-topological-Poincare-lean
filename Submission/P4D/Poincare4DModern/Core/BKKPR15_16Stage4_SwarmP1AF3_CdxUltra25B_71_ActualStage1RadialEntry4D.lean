@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContractGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The target's extended zero-sheet actually enters the solid
 Stage-1 torus across its attaching circle. The sign is the negative

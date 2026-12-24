@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_ObligationReductionV2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact regularization with preservation of slab control and the marked
 cobordism's geometric intersection matrix. -/

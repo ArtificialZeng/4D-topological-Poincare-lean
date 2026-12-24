@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.GenericParameters
 
+noncomputable section
+
 /-! A parameterized form of Sard's theorem for the zero level of a family of maps. -/
 
 namespace OAI

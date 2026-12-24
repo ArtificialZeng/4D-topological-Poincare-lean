@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05G_LocalBi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact integral-curve passages through the full outer birth annuli,
 and through the untouched strip fibers immediately before/after them. -/

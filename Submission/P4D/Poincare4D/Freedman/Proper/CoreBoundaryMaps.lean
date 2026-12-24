@@ -3,6 +3,8 @@ import Mathlib.Topology.TietzeExtension
 import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.Retraction
 import Mathlib.Topology.Homotopy.Affine
 
+noncomputable section
+
 /-!
 TARGET: proper homotopy equivalence of the original puncture with Euclidean4.
 This file constructs the two actual compact-core maps with their prescribed

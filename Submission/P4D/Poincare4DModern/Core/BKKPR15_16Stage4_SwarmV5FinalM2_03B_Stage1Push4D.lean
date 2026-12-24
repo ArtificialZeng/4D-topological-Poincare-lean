@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Par
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #69 — Frontier #2 Final M2 Module 03B: Stage 1 Multi-Sphere Ribbon Push-Off (`W₁ → W₂`)

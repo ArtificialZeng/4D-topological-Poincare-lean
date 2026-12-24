@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Local.ChartTranspor
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits
 

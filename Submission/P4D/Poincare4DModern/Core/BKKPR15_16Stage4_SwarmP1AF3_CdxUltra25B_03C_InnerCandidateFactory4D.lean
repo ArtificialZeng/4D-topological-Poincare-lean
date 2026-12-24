@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Connect the concrete relative inner-half cap replacement to the
 existential Sub2.4/Sub2.5 handoff without imposing a condition on the

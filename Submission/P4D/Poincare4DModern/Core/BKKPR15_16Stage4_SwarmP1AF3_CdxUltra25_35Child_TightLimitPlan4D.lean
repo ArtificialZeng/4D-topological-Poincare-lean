@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! Actual literal wide Case-A bodies under a local contact guard only on
 the compact unit-normal limit loci of the selected target tori. -/
 set_option autoImplicit false

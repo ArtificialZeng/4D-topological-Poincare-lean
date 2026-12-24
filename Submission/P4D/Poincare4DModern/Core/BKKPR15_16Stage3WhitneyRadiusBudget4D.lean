@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyCircleControl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact radius arithmetic for the mixed Whitney boundary, neighborhood
 and collar-filling construction. These are prerequisites for the actual

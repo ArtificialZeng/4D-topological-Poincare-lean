@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CapArcCorePushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite, triple-free preparation of smooth framed caps. The two
 existing controlled normal-bundle perturbations are performed only on

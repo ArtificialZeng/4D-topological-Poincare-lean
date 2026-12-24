@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.ActualMilnorConsumer
 
+noncomputable section
+
 /-! Actual formal immersion data from a trivial tangent germ.
 
 This produces a representative on a genuine open neighbourhood of the entire

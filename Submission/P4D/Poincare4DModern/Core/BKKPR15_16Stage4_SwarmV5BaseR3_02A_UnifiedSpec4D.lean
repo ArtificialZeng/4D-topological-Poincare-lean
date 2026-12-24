@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5Seal_03A_M3S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm V5 Base R3 — Module 02A: Final Consolidated Strictly-Linear Frontier #2 Specification

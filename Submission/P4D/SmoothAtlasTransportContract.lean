@@ -3,6 +3,8 @@ import Submission.P4D.ActualPunctureSmoothing
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 /-! Precise transport obligation, no axiom or proof supplied. -/
 universe u v
 open Poincare4D

@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 
+noncomputable section
+
 /-!
 # Pointed horns and multiplication witnesses
 

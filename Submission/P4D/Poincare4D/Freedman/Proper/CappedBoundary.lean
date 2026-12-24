@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Proper.CappedMaps
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
+noncomputable section
+
 /-! Manifold and exact boundary of the literal Freedman capped cylinder.
 Smoothness is conditional on an existing compatible smooth structure on X;
 no smoothing theorem, proper equivalence or product recognition is assumed

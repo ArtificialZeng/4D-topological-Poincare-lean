@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.InitialFamily
 
+noncomputable section
+
 /-! Crossing charts for transverse intersections of attached disks. -/
 
 namespace OAI

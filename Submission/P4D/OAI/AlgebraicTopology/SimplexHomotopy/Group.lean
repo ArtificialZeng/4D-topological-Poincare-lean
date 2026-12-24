@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexHomotopy.FaceRelations
 public import Mathlib.Tactic.IntervalCases
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

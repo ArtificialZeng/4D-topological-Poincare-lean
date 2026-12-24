@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SmoothFlow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The thick rectangular Whitney collar can be squeezed into an arbitrarily thin
 neighborhood of the parabolic Whitney-circle boundary, preserving both complete

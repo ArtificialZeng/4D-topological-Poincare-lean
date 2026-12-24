@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final Endgame — Group C (`SwFinal_GroupC`): Outgoing Pole-to-Donor Tube Ledger Fields (`#26–#35` + `#41`)

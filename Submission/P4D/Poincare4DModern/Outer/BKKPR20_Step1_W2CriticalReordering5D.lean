@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local same-index reorderings, retaining all critical points and their
 indices. The earlier self-indexing engine allows the weak index inequality

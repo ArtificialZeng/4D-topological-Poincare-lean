@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ExactCollarCapture4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Closed obstacle made from the complements of actual open source
 patches. Local finiteness implies closedness of the union even for an

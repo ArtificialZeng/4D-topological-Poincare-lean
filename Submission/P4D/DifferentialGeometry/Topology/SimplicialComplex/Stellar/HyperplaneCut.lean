@@ -3,6 +3,8 @@ import Mathlib.Data.Set.Card
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -102,7 +104,7 @@ theorem exists_subdivision_respects_affineHyperplane (K : SimplicialComplex ℝ 
   classical
   generalize hcount : (crossingEdges K f).ncard = N
   induction N using Nat.strong_induction_on generalizing K with
-  | h N ih =>
+  | _ N ih =>
     by_cases hempty : crossingEdges K f = ∅
     · exact ⟨K, hK, rfl, simplicialRefines.refl K,
         respectsAffineHyperplane_of_crossingEdges_empty K f hempty, hd⟩

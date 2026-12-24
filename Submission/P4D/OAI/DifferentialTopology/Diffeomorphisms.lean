@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothApproximation
 
+noncomputable section
+
 /-! Global diffeomorphisms of smooth retracts. -/
 
 namespace OAI

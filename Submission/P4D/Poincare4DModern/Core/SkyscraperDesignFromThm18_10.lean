@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.Smooth4DKirbyTowers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR §§28.4–28.5 Two-Sided Uniform Endpoint Extension & Skyscraper Standardness Assembly

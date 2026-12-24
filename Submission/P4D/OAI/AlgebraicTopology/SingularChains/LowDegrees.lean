@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Prism
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Cone
 public import Mathlib.Tactic.Abel
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

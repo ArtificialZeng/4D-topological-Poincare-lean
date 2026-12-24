@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CrossingRelations
 
+noncomputable section
+
 /-! Transport data at intersections of two sheets. -/
 
 namespace OAI

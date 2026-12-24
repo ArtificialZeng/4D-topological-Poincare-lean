@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyExtraProbes4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact source-tagged local exterior patches for a locally finite
 family of foreign Whitney cores. A closed exclusion set consists of

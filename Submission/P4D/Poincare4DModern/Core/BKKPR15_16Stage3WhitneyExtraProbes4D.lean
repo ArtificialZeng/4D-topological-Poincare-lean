@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyBoundaryCore4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite globally smooth probe charts for the genuine compact
 Whitney lens. Any previously selected Whitney system can therefore be

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS1_01_Pr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global far-torus thinning for Step 1

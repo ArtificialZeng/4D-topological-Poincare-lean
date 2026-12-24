@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_02_T
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Helper — Module 03D1A: `C⁰`-Close Inner Generic Disc & Thin Collar Gluing

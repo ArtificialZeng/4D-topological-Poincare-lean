@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_AsymTools4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Exterior Collar Model & Collar-Standardization Engine (`OAI_SwarmSep_ExteriorCollar4D`)

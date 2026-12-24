@@ -4,6 +4,8 @@ import Mathlib.Tactic.Ring
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Finset
 

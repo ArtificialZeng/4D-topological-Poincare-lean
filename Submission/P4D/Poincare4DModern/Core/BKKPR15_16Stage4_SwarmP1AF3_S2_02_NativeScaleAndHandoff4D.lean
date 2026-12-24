@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AExtra_03_St
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 Sub2 — Module 02: Native Scale Fill Budget, Handoff Assembly & Stage-4 Bridge

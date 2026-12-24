@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Reduction5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A locally finite sequence of individual critical-point eliminations.
 A bound on the radius of each compact move, not on the number of moves

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! In a compact Morse strip the forward limit of a trapped ascent trajectory
 is exactly one critical point, even if several critical points have the same

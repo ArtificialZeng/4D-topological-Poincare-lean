@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.SimplexCoherence
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubePrescribedNullhomotopy
 import Submission.P4D.PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularCycles
 
+noncomputable section
+
 /-!
 # Coherent compression of singular simplices
 

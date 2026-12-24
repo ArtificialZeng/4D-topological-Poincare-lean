@@ -5,6 +5,8 @@ import Submission.P4D.NormalizedHandleExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A preselected factorization chart accepts later, smaller front domains and
 germs. The chart itself is not reselected after spatial compression. -/

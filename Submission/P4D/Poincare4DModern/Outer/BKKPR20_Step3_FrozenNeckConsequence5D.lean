@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_ActiveEndToEndBridge5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Consequences of the singular-framing obstruction, using the actual
 compiled disc and Clifford sphere producers. -/

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Directed clopen incidence sweep on the actual capped cylinder. In
 particular the reflected index-one cores detect original index-four
@@ -464,7 +466,7 @@ theorem w2_directed_sweep_only_min_or_merging_core_gap
     H _ a ha hab hreg_a C hC hOnly le_rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | _ m ih =>
     intro a' ha' hab' hreg_a' C' hC' hOnly' hN
     let T := w2DirectedSlabCriticalValues S A n R a' b
     by_cases hne : T.Nonempty

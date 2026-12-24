@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! On the explicit Euclidean handoff, the source rims of both actual
 self-crossings can be chosen after the exterior tubes and full donor caps.

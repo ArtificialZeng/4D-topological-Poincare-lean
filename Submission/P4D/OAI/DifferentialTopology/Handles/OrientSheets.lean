@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StableTransport
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TrivialTransport
 
+noncomputable section
+
 /-! Consistency of meridian orientations on a regular sheet. -/
 
 namespace OAI

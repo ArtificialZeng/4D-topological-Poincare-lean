@@ -8,6 +8,8 @@ import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

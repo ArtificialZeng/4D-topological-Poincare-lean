@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.KupkaSmaleTransversality5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage 4 `Sub3.2` Step D (`FinWhitney`) — Ambient Transversality & Finite-Set Postcomposition Engine

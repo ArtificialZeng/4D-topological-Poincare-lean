@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2UpperGrounded5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A controlled actual bottom-collar path from sufficiently low height
 on each compact radial region. -/

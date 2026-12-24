@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleImageConstancy
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CompactEmbeddingFamily
 
+noncomputable section
+
 /-! Actual source homeomorphisms of a fixed-boundary compact-disk isotopy.
 Its image constancy is derived first; the inverse is taken only on the
 actual compact-family image. Neither onto nor reparametrization is input. -/

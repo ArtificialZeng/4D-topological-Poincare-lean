@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAndTube4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 17–18 — Multi-Puncture Cap Gluing & Arbitrary Torus Seam-Collar Smoothing

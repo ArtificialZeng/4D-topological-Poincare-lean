@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An exact full-framed inward collar on the free-puncture construction:
 enlarge the deleted disk by one unit in its product stereographic chart

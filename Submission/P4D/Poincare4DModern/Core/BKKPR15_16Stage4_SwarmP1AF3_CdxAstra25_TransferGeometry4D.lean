@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Parallel copies of the transverse surface at the base of a partner cap,
 indexed by the actual selected crossings of stage-one caps. -/

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.RadialCompression
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.RootModel
 
+noncomputable section
+
 /-! Radial changes of coordinates for normalizing the collar radii. -/
 
 namespace OAI

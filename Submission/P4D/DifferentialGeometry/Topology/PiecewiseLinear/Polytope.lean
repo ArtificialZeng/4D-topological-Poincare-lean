@@ -8,6 +8,8 @@ import Mathlib.Analysis.Convex.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

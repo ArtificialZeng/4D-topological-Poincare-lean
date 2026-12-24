@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedComplex.Homotopy
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.BigOperators.Fin
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

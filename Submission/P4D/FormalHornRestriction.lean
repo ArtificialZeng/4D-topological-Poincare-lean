@@ -4,6 +4,8 @@ import Submission.P4D.LocalGermRestrictionLifting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual formal restriction lifting on the SAME coordinate simplices
 and horns used by the regular/formal simplicial germ objects. -/

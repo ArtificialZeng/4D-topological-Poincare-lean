@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxUltra3A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # End-to-End Sublemma Tracking Baseline (`Frontier_Swarm_V15` — Obstruction-Free `SpecV3` Witness-Chain Pillar 1A Baseline! Retires Refuted `R2BSub25ChildAShellSpecV2`, Wires Compiled `R2B_09D1B` `SpecV3` `ChildA` `k = 0`, ZERO Pillar 1B Assumptions!)

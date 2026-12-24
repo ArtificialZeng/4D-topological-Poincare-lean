@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.IntervalLocalTriviality
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.HalfIntervalTriviality
 
+noncomputable section
+
 /-! Actual finite gluing along the time subdivision from the local microbundle charts. -/
 
 noncomputable section

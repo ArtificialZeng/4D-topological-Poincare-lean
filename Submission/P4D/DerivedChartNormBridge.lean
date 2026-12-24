@@ -4,6 +4,8 @@ import Submission.P4D.CompressedProtectedChart
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual expanded derived charts in the round physical models. The original
 compressed chart has free radius 1/2, so a REAL ambient half-scaling is included. -/

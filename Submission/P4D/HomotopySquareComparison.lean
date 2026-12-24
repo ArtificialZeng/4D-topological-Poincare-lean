@@ -3,6 +3,8 @@ import Submission.P4D.SSetIsoHomotopyTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! An actual inverse for the fourth side of a commuting square, built from
 three actual homotopy inverses. Only existing genuine simplicial interval

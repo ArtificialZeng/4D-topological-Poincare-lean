@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step34_CliffordDualsAndDET5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A4 Compiled Refutation of `P1AWhitneyCompletionHyp_prepared` and `P1AWhitneyCompletionHyp_fineTorus`

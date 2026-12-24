@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final Endgame — Module `SwFinal_01`: Room-Containment Disjointness Engine (`join_of_rooms`)

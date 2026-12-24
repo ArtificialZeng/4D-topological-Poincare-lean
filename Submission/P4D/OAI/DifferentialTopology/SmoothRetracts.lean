@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Tactic.FunProp
 
+noncomputable section
+
 /-! A smooth structure is represented by an embedding into a finite-dimensional real vector space and a smooth neighborhood retraction. Maps are extended to the ambient vector spaces before taking derivatives. -/
 
 namespace OAI

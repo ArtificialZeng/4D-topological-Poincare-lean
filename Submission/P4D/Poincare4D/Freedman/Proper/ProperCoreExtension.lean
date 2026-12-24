@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.PunctureContractibility
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
+noncomputable section
+
 /-!
 TARGET (still open here): for the actual Hausdorff topological four-manifold
 M and h : M ≃ₕ Sphere4, construct a proper homotopy equivalence

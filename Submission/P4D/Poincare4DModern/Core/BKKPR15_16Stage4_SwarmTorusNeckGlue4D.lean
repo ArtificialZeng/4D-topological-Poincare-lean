@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SeamCollarAndGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage-1 Multi-Strip 2D Routing, Transverse Germ Pullback & Glued `modelPuncturedTorus4D` Neck Engine

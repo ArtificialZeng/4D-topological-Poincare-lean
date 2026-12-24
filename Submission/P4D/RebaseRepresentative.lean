@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.MicrobundlePullb
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Public commuting-base pullback of actual bundle-map representatives.
 This exposes the real source/value construction used privately in

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney04D_Smo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Genuine 4D Geometric Producer — Module 02: Manifold Outward A-Cap Collar Re-Bend

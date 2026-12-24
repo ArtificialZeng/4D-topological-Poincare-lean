@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.PunctureOneConnected4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Faithful Multi-Scale `C^∞` Controlled Disc Embedding Interface & Punctured `IsDeltaEtaOneConnected`

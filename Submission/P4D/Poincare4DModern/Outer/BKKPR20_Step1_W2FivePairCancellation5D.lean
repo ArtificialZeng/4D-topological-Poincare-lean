@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ReverseWallSafeCanc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Cancel the actual prepared original maximum and index-four saddle in
 reflected height. The actual connector reverses to the original positive

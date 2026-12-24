@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The unmoved low-normal part can be reserved too. Its projection
 on the Stage-1 torus avoids both central attaching curves by the

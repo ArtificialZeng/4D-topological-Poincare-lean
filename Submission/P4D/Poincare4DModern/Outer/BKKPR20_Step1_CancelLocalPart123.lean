@@ -3,6 +3,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR20 Step 1 — Local & Simultaneous 5D Milnor Handle Cancellation (`Part 4B`)

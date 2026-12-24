@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual framed smooth terminal offset disks on the wide carrier
 body, with uniform control and signed pairings. Their boundary is the

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3OuterSlotTransverse4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Full original-sheet genericity of an actual selected mixed Whitney disc,
 including the previously uncovered transition band and the explicit

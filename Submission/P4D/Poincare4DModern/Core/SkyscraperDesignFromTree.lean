@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.RedBloodCell
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # General Topological Red-Blood-Cell Holes⁺ Design & BKKPR §28.5 Standard Handle Assembly

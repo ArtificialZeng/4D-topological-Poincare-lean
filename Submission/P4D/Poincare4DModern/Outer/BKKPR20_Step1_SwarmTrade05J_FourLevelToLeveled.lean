@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05I_Survivo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #6 Final Seal — Four-Level to Exact Leveled Survivors (`05J_FourLevelToLeveled`)

@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homotopy.CubeCompactificatio
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Simplicial Topology

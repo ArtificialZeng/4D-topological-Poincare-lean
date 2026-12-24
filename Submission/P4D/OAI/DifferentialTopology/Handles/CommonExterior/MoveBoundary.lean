@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.Radii
 
+noncomputable section
+
 /-!
 Normalizing the attaching collar and transporting a disk filling back to the original
 coordinates.

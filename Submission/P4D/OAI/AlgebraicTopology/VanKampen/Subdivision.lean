@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

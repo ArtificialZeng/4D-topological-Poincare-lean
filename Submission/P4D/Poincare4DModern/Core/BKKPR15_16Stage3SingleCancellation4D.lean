@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalCancellationRed
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Cancellation of one excess pair and the finite inner iteration.
 The local rule no longer has to remove all excess crossings of a given
@@ -95,7 +97,7 @@ theorem Stage3SingleMixedCancellation.cancelPair
   let μ (S : Stage2BalancedDETData P δ) := (S.excessMixed p.1.1 p.1.2).ncard
   generalize heq : μ S = n
   induction n using Nat.strong_induction_on generalizing S with
-  | h n ih =>
+  | _ n ih =>
     by_cases hclean : S.pairClean p.1.1 p.1.2
     · exact ⟨S, hS,hclean,fun _ _ h => h,fun _ _ => ⟨rfl,rfl⟩⟩
     obtain ⟨T,hT,hlt,hpres,hfix⟩ := Q.cancelOne p S hS hclean

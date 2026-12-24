@@ -8,6 +8,8 @@ set_option maxHeartbeats 2500000
 
 noncomputable section
 
+noncomputable section
+
 namespace Poincare4DModern.Core.CdxAstraV3B
 open Set Metric Topology Function Filter
 open Poincare4DModern.Core Poincare4DModern.DiffTop Sub32Asm

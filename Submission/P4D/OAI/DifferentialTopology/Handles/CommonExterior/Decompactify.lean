@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.MovingPoints
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.AngularCoordinates
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+noncomputable section
+
 /-! Moving the point at infinity by a homeomorphism fixed on a prescribed region. -/
 
 namespace OAI

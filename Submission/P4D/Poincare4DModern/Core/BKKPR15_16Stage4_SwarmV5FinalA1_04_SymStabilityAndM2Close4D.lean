@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM2_04A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #70 — Unconditional Amendment **A1** Small-`ε` Stability & Full M2_A1 Assembly (`SwarmV5FinalA1_04_SymStabilityAndM2Close4D`)

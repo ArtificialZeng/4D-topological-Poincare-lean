@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.AmbientIsotopy.Basic
 public import Mathlib.Topology.Piecewise
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

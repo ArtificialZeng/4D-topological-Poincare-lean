@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3OrientedStripCollars
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transport Euclidean model transversality through a locally smooth
 regular collar map and through the actual selected sphere coordinates. -/

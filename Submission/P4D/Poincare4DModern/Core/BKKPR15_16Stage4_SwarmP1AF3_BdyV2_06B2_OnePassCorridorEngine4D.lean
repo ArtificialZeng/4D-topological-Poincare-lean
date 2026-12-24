@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03A_O
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step C — Module BdyV2_06B2: Generic Multi-Stage One-Pass Vertical-Corridor Push-Down Engine

@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.Basis.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Finite support and intersections for the original singular chains -/
 

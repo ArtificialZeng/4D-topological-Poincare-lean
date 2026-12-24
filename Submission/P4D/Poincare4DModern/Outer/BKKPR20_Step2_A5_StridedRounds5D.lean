@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_StridedMatrixSchedule
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # W2-A5 Part 2B-2: Locally finite separated rounds and multi-color strided block driver
 

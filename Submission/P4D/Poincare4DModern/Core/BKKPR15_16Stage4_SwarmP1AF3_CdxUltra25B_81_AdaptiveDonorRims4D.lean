@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reserve an angular shell rather than a fixed collection of offset bands.
 After the actual Stage-1 handoff and separator have been chosen, the donors

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.RegularSheets
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AdditiveContour
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MarkedPoints
 
+noncomputable section
+
 /-! Inessential neighborhoods of a surface from conditions at its boundary circles. -/
 
 namespace OAI

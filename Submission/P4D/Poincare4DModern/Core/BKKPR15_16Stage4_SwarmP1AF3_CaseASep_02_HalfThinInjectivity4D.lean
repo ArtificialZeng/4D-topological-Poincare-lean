@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusTwoRoundS
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CaseASep Module 02: Outer-Half-Collar-Preserving Thinning for Global Framing Injectivity

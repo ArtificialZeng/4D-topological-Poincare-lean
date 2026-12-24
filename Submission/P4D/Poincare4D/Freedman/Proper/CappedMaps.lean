@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.StandardCapEnds
 
+noncomputable section
+
 /-! Actual cap-preserving maps lift to the literal W. Exact inverse-image
 control at the deleted face is essential and is never replaced by ordinary
 homotopy information. -/

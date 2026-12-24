@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3NormalReparam4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Constant normal thinning of a punctured cap, including its boundary.
 The global smooth core function is unchanged, not merely its values on

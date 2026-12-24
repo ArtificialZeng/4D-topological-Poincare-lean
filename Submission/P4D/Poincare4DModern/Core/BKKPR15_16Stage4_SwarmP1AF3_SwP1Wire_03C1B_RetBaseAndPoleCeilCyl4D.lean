@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Avoid-Disc Retained-Base Annulus & Wide Pole-Ceiling Cylinder (`SwP1Wire_03C1B`)

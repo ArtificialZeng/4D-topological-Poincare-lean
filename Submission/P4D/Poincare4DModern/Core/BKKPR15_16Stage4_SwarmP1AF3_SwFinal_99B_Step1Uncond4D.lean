@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Step 1 Unconditional Closer (`SwFinal_99B_Step1Uncond4D`, `CLAUDE-CMD-54`)

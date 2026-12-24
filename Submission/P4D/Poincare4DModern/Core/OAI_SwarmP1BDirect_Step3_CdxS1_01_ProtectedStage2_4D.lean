@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniEng_P181
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1: compact Stage-2 data protected by the Stage-6 graft

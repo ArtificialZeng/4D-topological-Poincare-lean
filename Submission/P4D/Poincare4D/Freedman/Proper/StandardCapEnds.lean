@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.StandardCappedCylinder
 
+noncomputable section
+
 /-! Both end inclusions of the repaired Euclidean model have actual proper
 inverses and uniform proper inverse homotopies. -/
 noncomputable section

@@ -4,6 +4,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The interval time determined by a simplex of the simplicial interval.
 It is the second barycentric coordinate after the canonical coordinate map. -/

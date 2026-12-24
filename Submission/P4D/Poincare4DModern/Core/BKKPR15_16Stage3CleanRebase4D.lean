@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3TriplePoints4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Rebase a regular framed Whitney map after the verified local

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldTransversality4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Purely Interior Boundary-Free Morse Handle Filtration, Automatic `∂² = 0`, & Six-Degree Embedded 2-Spheres on `M_{5/2}`

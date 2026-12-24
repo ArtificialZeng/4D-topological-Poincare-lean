@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.MilnorMorseBoundaryFormula5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # 4D Annular Pontryagin–Thom Intersection Degree & 5D `Regular23HandleCobordism5D` Handle Collapse

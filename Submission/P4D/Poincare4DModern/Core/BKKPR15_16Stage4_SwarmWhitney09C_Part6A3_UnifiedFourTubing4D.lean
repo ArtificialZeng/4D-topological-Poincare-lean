@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney12_Thin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09C (Part 6A3) — Unified `S.κ × Fin 4` Confined Meridian Tubing & Symmetric Spheres

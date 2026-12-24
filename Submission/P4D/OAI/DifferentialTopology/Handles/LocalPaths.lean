@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RegularPatches
 
+noncomputable section
+
 /-! Triviality of loop transport in small neighborhoods of a sheet junction. -/
 
 namespace OAI

@@ -5,6 +5,8 @@ import Mathlib.Analysis.Normed.Operator.Banach
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #56 — Phase-B2 Adversarial Attack Findings on `OAI_SwarmP1BDirect_SkeletonV2_4D`

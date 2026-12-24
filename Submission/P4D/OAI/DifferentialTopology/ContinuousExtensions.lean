@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Homotopies
 public import Mathlib.Topology.TietzeExtension
 
+noncomputable section
+
 /-! Extension of continuous maps and homotopies from closed subsets. -/
 
 namespace OAI

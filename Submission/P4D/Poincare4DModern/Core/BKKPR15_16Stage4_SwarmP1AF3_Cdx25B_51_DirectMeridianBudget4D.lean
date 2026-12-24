@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Control budget for joined direct meridian segments. Distinct native
 rooms may be used, provided that adjacent compact sets meet along

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Protection of the actual pending source strips under supported edits.
 All source germs and forbidden-point conditions needed by the rebased

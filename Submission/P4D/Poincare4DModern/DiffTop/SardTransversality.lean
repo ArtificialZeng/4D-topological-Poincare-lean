@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sard's Theorem, Transversality, Morse Perturbations, and 4D Generic Immersions

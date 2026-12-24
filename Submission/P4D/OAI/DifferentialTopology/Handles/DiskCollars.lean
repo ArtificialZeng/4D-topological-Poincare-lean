@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RadialDomains
 public import Submission.P4D.OAI.DifferentialTopology.UnitSphere
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

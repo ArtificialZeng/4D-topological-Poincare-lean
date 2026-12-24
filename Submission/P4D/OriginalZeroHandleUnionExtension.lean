@@ -5,6 +5,8 @@ import Submission.P4D.OriginalModelChartInstances
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The original zero-handle model on an actual M-chart, then across an actual
 closed old domain. The source norm, core and attaching set remain unchanged. -/

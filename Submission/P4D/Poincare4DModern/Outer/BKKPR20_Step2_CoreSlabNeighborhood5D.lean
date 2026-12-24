@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled block paths avoiding inactive cores. The enlargement only
 depends on the prescribed shell constant, not on the widths of inactive

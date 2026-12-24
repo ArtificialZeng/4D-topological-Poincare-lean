@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 17: Smooth Symmetric Contraction Gluing (`BKKPR17_18SymContractGlue4D`)

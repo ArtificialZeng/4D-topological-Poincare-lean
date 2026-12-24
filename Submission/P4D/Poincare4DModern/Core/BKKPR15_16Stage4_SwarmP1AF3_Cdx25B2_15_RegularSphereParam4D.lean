@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Regularity of an arbitrary immersed spherical parameter chart. In
 particular the parameter need only be smooth on an enlarged disk, not

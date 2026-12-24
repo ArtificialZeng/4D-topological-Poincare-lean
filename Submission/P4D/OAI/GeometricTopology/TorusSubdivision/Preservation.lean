@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.AnnularCharts
 public import Mathlib.Topology.Separation.Lemmas
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

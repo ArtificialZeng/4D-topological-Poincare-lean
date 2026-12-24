@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.IntervalTriviality
 import Mathlib.Topology.Algebra.Support
 
+noncomputable section
+
 /-! Actual supported lifts of interval-raising maps, obtained by the closed
 two-piece lift-and-paste theorem, with no preassigned global lift. -/
 

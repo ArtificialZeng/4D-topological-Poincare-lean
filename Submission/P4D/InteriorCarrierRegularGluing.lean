@@ -4,6 +4,8 @@ import Submission.P4D.WholeAgreementGerms
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Glue actual regular germs on the interiors of increasing carriers.
 This uses the existing total-regular open-cover gluing theorem. -/

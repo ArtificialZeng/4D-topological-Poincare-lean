@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18ControlledGropeContraction
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Local Capped-Grope Height-Raising Route — Module 2: Isolated Local Transverse Copies, Controlled Contractions & Standard `.partiallyCapped` Model Boxes (`OAI_SwarmL4HeightRaise_LocalDuals4D`)

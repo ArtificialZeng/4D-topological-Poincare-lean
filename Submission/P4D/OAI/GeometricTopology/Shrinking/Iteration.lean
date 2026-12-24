@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.NullFamily
 public import Mathlib.Topology.MetricSpace.Thickening
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

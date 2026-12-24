@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SmoothFlow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step C — Module S31C_02C1: Parallel-Torus `b_B` Wall Necessity, `C^∞` Strip-Clearing Flow & Good-Arc Path

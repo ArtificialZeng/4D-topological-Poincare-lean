@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Public import point for the upward incidence-preserving critical
 value rearrangement. The proof resides with its private dual state. -/

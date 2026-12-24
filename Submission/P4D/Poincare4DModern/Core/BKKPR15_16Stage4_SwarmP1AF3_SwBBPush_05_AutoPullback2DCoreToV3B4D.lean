@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # SwBBPush Module 05: Pure-2D-Core Auto-Pullback, Global Ball Angle Lift, and Full-Contact-Segment `V3B` Bridge (`GPT-V3B-40`)

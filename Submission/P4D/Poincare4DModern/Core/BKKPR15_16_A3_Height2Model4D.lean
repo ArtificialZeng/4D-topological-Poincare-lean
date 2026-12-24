@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Embedded-Cap Height-1 Upgrade and Concrete Euclidean Height-2 Model Grope

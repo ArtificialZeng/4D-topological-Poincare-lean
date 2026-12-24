@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4D Seam-Gluing, Linking Annuli, Diffeomorphism Push-Forwards & Multi-Puncture Stages

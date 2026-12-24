@@ -14,6 +14,8 @@ import Mathlib.Topology.Baire.Lemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology Metric
 open scoped Manifold

@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Module.Convex
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual affine singular simplices and their original faces -/
 

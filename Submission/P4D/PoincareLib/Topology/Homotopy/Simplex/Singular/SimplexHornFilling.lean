@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHorn
 import Mathlib.Topology.Separation.Hausdorff
 
+noncomputable section
+
 /-!
 # Filling compatible simplex faces
 

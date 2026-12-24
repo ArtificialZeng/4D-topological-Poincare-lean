@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FinalRegularization5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Remove final all-normal-parameter regularity and exact half-radius
 normalization from the geometric block-operation residual by a proved

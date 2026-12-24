@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.VanKampen.Subdivision
 public import Submission.P4D.OAI.AlgebraicTopology.VanKampen.Winding
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

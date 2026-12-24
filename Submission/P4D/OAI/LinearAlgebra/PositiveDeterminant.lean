@@ -6,6 +6,8 @@ public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Transvection.Basic
 
+noncomputable section
+
 /-!
 # Paths in the positive determinant locus
 

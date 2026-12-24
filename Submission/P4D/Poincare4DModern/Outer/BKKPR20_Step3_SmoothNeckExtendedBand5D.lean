@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckSourceBound
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact overlap identities exclude extra intersections of the neck core
 with the adjacent, retained strips. The exclusion uses injectivity of

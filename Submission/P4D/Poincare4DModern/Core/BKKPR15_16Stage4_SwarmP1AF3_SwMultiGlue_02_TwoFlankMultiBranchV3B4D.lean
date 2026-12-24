@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwMultiGlue_02`: 2-Flank Within-Ball Sub-Layout, Global Self-Injectivity, Multi-Branch Body Disjointness & 1-Call `Sub24_07B` → `CdxAstraV3BStagePaths` Assembler

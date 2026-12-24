@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.SurgeryTraces
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FinitePieces
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ConeExtension
 
+noncomputable section
+
 /-! Comparison of traces assembled from attachment pieces and an exterior cylinder. -/
 
 namespace OAI

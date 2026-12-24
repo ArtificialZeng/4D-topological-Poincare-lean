@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A5 Module 1: Multi-Core Same-Height Wall-Trapped Swap Tube (5D)

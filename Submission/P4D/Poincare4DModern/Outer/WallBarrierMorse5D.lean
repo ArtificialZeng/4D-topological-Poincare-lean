@@ -4,6 +4,8 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Simultaneous Regular Slab Walls, Genuine Proper End Collars & Wall-Barrier Trapping on `CappedCylinder U`

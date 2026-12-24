@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_07
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwCaseAAlt_05`: Real Corner-Chart Pullback of Signed-Wall Framing, Full `ClosedD2` `hFiber_iff` Against `v6StepDKbB`, and `Sub24_07A` / `3/4` Outer-Collar Gluing

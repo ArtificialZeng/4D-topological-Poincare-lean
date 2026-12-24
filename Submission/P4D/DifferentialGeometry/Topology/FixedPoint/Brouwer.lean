@@ -9,6 +9,8 @@ import Submission.P4D.DifferentialGeometry.External.ClassificationOfSurfaces.Top
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.FixedPoint
 

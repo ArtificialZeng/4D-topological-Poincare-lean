@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Stabilization
 public import Mathlib.Analysis.Quaternion
 
+noncomputable section
+
 /-! Deformation of a matrix family to one fixing the first coordinate vector. -/
 
 namespace OAI

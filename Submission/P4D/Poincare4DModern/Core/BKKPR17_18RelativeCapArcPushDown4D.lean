@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CapArcCorePushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Relative single cap push-down when the fixed target itself meets
 the protected closed set, at a finite set of bad parameters. The

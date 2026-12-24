@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR16_17UnconditionalPipeline4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Pillar 2B: Smooth 4D Handle-Slide Push-Offs, Excess Whitney Discs &

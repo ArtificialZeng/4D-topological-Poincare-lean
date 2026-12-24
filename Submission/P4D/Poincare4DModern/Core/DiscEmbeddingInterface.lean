@@ -7,6 +7,8 @@ import Mathlib.Topology.Instances.RealVectorSpace
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled Simply-Connected Disc Embedding Interface (FQ Theorem 5.8 / BKKPR §11.4)

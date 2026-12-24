@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_Stage1DualG
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2d3: Single-Hit & Sign-Preserving Paired Stage-1 Tubing (`OAI_SwarmP1BDirect_Step2_Stage1Tubing_Pair4D`)

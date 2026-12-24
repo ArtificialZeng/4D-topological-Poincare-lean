@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIControlledMeridianFills4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Route (b) consumer of manifold-side second-layer outlet disks.
 The input retains the actual root collar and separated model and manifold

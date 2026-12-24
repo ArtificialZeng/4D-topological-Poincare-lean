@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Rich Piece 1: simultaneous Stage-2 normal thinning

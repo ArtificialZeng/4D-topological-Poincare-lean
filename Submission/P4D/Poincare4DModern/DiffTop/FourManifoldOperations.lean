@@ -8,6 +8,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Explicit 4-Manifold Surface Operations in `ℝ⁴` (BKKPR Ch. 15.1–15.2)

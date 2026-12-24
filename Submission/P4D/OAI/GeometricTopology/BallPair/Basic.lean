@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.CompactGraph.Basic
 public import Submission.P4D.OAI.GeometricTopology.CubeModels
 public import Mathlib.Analysis.Convex.GaugeRescale
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

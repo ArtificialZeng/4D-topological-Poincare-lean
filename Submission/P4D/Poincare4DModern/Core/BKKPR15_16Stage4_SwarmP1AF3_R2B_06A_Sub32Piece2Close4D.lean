@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32V2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` V3 — Module R2B_06A: Unconditional Closure of `Sub32Piece2_Pass1Stage1Clear` (`k: 3 → 2`)

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual wide family under the stronger closed-local-fill input, selecting
 all additional external-obstacle margins before choosing shell radii. -/

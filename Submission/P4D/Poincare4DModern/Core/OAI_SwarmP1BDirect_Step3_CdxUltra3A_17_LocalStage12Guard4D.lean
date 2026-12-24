@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS1_17_Ha
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Parent model disks and guarded Stage-1/2 tubes

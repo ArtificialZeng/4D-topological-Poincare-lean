@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.LocallyPolygonal
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Joining accessible boundary points

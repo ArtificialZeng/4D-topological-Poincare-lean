@@ -3,6 +3,8 @@ import Submission.P4D.SquareIncomingFaces
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Successive bends in one cube coordinate and the time coordinate give the
 actual incoming-face pair homeomorphism for every finite set of lower facets. -/

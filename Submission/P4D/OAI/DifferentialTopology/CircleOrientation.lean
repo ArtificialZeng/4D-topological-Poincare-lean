@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.PlaneRotations
 
+noncomputable section
+
 /-! A tangent frame and orientation on the unit circle. -/
 
 namespace OAI

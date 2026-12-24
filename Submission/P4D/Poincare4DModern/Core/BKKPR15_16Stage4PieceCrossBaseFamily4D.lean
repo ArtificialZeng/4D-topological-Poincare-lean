@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4PieceCrossBaseThinni
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Use the free effective band threshold in the original actual
 chart constructor, retaining all regularity, injectivity, seam,

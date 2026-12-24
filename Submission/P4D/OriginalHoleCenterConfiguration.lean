@@ -3,6 +3,8 @@ import Submission.P4D.PunctureClosedMargin
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The ORIGINAL carrier geometry supplies center injectivity and local finiteness;
 these are not extra hypotheses on a newly selected family of points. -/

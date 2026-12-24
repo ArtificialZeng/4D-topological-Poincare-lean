@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous actual sphere, native seam transition, fixed-obstacle
 product room, and budgeted regular base exit on one literal wide

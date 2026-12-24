@@ -5,6 +5,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.Existence
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # OAI A8 Kinky-Disc Layer Chart Lemma (`OAI_A8_KinkyLayerChart4D`)

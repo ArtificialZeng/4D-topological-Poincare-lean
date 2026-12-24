@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CollarChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 `SwarmL4Seam` — Module 1: Balanced Closed Dual Sphere, Body-Clear Tubing & Framing Adjustment

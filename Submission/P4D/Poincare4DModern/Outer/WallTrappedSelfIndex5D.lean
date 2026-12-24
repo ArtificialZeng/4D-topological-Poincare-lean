@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.SlabMorseComplex5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Global Wall-Trapped Self-Indexing & Bounded-Spread Handle Complex on `CappedCylinder U`
@@ -7365,7 +7367,7 @@ private theorem move_single_crit_down_wallTrapped
         (∀ q ∈ critSet, q ≠ p_i → st'.F q.1 = st0.F q.1) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | _ n ih =>
       intro st0 hpi_lo0 hidx0 hcard
       by_cases hlt_hi : st0.F p_i.1 < hi
       · exact ⟨st0, ∅, ∅, isCompact_empty, Set.empty_subset _, isCompact_empty, Set.empty_subset _,

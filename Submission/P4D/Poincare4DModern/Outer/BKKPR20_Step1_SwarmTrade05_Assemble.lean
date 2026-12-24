@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05F_Prepare
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm trade assembly: preparation of the shared middle level

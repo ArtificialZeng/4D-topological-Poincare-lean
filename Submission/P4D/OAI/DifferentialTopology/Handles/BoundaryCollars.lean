@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Towers
 
+noncomputable section
+
 /-! Models for a sheet with boundary in a framed circle chart. -/
 
 namespace OAI

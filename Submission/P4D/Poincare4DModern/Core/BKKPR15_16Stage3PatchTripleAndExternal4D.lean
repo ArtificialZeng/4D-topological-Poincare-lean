@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SphereModelBalance4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact external-source coverage and the three local no-triple clauses
 of the two-scale move imply global no-triple and signed GG replacement.

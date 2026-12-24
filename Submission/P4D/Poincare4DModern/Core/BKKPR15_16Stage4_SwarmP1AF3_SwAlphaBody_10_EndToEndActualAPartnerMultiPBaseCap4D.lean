@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwAlphaB
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Regular A-Partner Docking Charts, Open Collar Entry & Seam Diffeos (`SwAlphaBody_10`)

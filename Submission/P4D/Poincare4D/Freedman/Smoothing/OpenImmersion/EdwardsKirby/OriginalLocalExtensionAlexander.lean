@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricAlexander
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.OriginalLocalExtension
 
+noncomputable section
+
 /-! An actual real-time Alexander family for the original supported local
 extension. This consumer preserves its exact embedding parameter space and
 its exhibited inclusion parameter. No displacement estimate or isotopy is

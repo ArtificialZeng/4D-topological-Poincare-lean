@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.AffineRealization
 public import Submission.P4D.OAI.AlgebraicTopology.FaceSystem.TupleHomotopy
 
+noncomputable section
+
 namespace OAI
 open OAI.AlgebraicTopology.SimplexGeometry
 

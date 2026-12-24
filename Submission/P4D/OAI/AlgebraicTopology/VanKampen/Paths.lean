@@ -3,6 +3,8 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.Tactic.Group
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

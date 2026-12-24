@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_CancelLocalPart4C
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR20 Step 1 — Forward Exit Transit Avoiding Spine (`Part 4D`)

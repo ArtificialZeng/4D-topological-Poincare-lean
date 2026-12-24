@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_6
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The exit turn can be located entirely in the identity germ of the
 relative graph transport at its *outgoing face*. The native base frame

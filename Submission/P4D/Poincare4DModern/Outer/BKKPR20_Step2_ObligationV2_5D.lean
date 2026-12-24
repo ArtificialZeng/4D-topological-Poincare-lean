@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SlabConnectivityAndPa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The V2 Step 2 interface retains the prescribed control map and adds
 controlled shell paths in the actual regular middle level. -/

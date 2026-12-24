@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HT
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Localize different pushes to disjoint source disks, including disks on a
 self-intersecting cap. Compactness of each annulus of the original core supplies

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwV3BSub
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global Simultaneous `#235` Exit-Rim → Donor-Pole Direct Splice (`SwP1Wire_03`)

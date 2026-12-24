@@ -3,6 +3,8 @@ import Submission.P4D.InteriorCarrierRegularGluing
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual original-stage input: whole-old representative retention
 already supplies the regular germ agreements needed by interior gluing. -/

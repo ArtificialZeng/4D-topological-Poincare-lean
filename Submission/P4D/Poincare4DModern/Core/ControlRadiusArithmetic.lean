@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.Prop16GeometricSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Variable-Scale Control-Radius Arithmetic & Disjoint Controlled Neighborhoods

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusInsertion.Assembly
 public import Submission.P4D.OAI.GeometricTopology.ExitCollar.Extension
 
+noncomputable section
+
 /-! Normal coordinates on a thin neighborhood of a framed surface. -/
 
 namespace OAI

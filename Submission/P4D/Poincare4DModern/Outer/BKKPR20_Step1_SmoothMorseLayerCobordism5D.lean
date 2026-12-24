@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.Regular23HandleHomologyToSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1 (Part H) — Complete Unconditional Pure-2/3 Regular Cobordism & Slab-Control Assembly

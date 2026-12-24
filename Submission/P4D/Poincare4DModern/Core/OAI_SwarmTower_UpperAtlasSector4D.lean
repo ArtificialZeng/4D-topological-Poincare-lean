@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_RerootedThreeLevel4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Strengthen the existing Stage-2 construction with an exact base-plane
 image classification. The original hot module and its interface are

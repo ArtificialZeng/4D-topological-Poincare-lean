@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A self-puncture is moved into the precise retained pole of its
 designated transverse donor, by a continuation fixing the retained

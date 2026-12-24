@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DiskMarks
 public import Submission.P4D.OAI.DifferentialTopology.Handles.OrientSheets
 
+noncomputable section
+
 /-! Marked points in the charts of a punctured surface. -/
 
 namespace OAI

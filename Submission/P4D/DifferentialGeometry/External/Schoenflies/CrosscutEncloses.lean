@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.CombinatorialInv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `thm:polygonal-crosscut` at the level of sets, and the geometric half of the outer-chain descent

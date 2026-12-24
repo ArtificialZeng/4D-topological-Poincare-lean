@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4GropeNoSphere4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The remaining smooth tubing and attachment geometry at fixed fine-scale
 Proposition 16.1 data. The neighbourhood and height-two output clauses are

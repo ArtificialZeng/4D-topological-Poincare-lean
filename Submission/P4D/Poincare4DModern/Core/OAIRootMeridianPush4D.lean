@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIRootMeridianCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Remove spurious interior contacts with the root's attaching
 meridian from an exterior disk while fixing the prescribed boundary. -/

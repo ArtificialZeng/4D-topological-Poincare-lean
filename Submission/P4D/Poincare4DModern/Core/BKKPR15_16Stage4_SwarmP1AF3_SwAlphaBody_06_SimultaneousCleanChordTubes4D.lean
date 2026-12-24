@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Simultaneous Pairwise-Disjoint Clean-Chord 4D Tubular Charts (`SwAlphaBody_06`)

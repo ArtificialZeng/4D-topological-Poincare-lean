@@ -3,6 +3,8 @@ import Submission.P4D.FormalGermSSet
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Normalized extension of the actual formal zero germ to an arbitrary
 spatial subset of the original model. There is no compact-parameter premise. -/

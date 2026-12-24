@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_IntrinsicStageGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 1A-0 (Part 1): Stage-1 Core Atlas Construction (`OAI_SwarmP1BDirect_Step2_Stage1CoreAtlas_Part1`)

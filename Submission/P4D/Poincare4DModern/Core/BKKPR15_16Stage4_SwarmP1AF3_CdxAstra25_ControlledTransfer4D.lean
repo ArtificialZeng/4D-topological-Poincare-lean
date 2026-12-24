@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Source charts for Figure 16.12 on the complement of the whole donor
 family. Compactness on each receiving chart permits simultaneous choice

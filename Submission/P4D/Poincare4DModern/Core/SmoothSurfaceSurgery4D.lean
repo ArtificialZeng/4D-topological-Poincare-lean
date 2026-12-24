@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SurfaceImmersions4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Concrete Smooth 4D Surface Surgery, Capped Grope Hierarchy & Kirby Unification

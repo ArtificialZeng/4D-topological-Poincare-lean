@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.AmbientIsotopies
 
+noncomputable section
+
 /-! Compactly supported deformation starting at identity. -/
 
 namespace OAI

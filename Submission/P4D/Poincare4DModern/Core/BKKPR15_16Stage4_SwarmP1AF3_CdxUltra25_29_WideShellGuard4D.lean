@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A further closed obstacle may be included in the wide shell plan as
 soon as it is disjoint from the exposed compact Stage-1 torus. In particular

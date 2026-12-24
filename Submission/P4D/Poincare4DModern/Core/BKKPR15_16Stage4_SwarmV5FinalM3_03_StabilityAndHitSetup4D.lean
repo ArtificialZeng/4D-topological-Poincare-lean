@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5Seal_03B2_M3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Frontier #2 Final M3 Part 03: Stability, Hit-List Finiteness, Collar Clearance & 2D Segment-Dodging (`SwarmV5FinalM3_03_StabilityAndHitSetup4D`)

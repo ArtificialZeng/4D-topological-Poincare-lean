@@ -7,6 +7,8 @@ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Brouwer Fixed Point Theorem & Invariance of Domain (All Finite Dimensions, Including 4D)

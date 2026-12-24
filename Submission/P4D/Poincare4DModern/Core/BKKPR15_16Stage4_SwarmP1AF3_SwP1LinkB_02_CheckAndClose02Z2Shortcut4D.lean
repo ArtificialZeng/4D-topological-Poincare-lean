@@ -11,6 +11,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFPatch
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwP1LinkB_02`: Importable Native Exterior Gate & `GPT-V3B-42` `02S6` Real-B Single-Flank Two-Sided Seam Splice

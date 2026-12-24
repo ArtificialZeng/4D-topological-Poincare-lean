@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Singular
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Tactic.Linarith
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

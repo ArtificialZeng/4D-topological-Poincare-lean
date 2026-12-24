@@ -6,6 +6,8 @@ import Submission.P4D.LowIndexCut
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Finite comparison on the original ordered chart-image cells. The actual
 old/new attaching equality is proved, not an input to this finite consumer.

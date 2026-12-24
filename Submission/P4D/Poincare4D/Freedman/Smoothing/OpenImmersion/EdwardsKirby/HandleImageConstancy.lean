@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.ParametricOpenEm
 import Mathlib.Topology.CompactOpen
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-! The fixed entire boundary of an actual compact disk isotopy forces
 its complete image to be constant. Openness of the parameter/image relation
 is proved using the accepted parametric invariance-of-domain theorem. -/

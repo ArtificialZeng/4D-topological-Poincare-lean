@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.BingCriterion
 
+noncomputable section
+
 /-! Local shrinking and collapse maps with control of the other sets in a null family. -/
 
 namespace OAI

@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The literal affine parameters of abstract boundary simplices land in the
 geometric whole boundary. This is the parameter bridge for the regular-germ

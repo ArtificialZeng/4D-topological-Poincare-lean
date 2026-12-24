@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseComplex5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Relative Singular Homology, Milnor §7 Filtered Handle Acyclicity &

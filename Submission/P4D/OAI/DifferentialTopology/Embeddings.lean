@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Families
 
+noncomputable section
+
 /-! Smooth embeddings and local diffeomorphisms along subsets. -/
 
 namespace OAI

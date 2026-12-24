@@ -10,6 +10,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha (`SwPosGenus_02`): Non-Circular Two-Bank Donor Package (Both-Sides Thinned Top Caps + Variable-Width Receiving Collars + Pairwise-Disjoint Exterior Tubes)

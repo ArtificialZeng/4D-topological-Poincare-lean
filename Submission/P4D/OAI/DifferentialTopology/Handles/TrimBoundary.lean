@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ReplaceBase
 
+noncomputable section
+
 /-! Restriction of a tower along a smaller attaching circle. -/
 
 namespace OAI

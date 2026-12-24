@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3ProperMeridians4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual finite family of top caps of a height-two grope, with
 their dependent attaching boundaries, and simultaneous relative

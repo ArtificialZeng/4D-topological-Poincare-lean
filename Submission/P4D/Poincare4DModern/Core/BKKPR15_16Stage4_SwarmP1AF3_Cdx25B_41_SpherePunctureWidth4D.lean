@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The punctured sphere has an arbitrarily small positive attaching
 normal width. Use the existing exact affine subcap at zero offset;

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_BasisPush4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 (Part 5d): Shared Depth-1 Family & Base-Hit Utilities

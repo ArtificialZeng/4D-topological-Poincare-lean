@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.GPTLead29MixedHitPuncture4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Fix the already constructed ChildA and its literal body, then
 take the new budgeted base endpoint and shorten the native shell

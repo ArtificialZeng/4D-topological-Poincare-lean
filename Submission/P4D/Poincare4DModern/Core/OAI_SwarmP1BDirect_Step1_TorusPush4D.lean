@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SingleCrossingPushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 (Part 4b): Simultaneous Push Off All Torus Cores & Flat-Base Transversality
@@ -871,7 +873,7 @@ theorem step1_push_closed_off_all_torusCores
           (∀ x ∈ step1_surfaceBasisCoreSet S_B, Φ x = x) ∧ MapsTo Φ V V ∧
           Disjoint (Φ '' A₁) (T l) := by
       intro n; induction n using Nat.strong_induction_on with
-      | h n ih =>
+      | _ n ih =>
         intro A₁ hA₁c hA₁b hF₁ hNS₁ hn
         by_cases hE : A₁ ∩ T l = ∅
         · exact ⟨SmoothDiffeo4D.refl M, fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl, fun _ h => h,

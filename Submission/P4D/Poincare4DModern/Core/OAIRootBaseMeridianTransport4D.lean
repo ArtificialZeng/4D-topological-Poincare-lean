@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIRootMeridianCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Meridian transport along clear points of the actual root punctured
 base. The annulus stays in the old root thickening, but avoids its core

@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.K33Closed
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `lem:k33` and `cor:k33-subdivision`, with nothing assumed

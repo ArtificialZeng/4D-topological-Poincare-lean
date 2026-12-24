@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.PuncturedSurface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The native puncture centers determine OAI HandleSites after halving the
 radius. The factor two is important: OAI requires disjoint *closed doubled*

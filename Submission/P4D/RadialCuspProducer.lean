@@ -10,6 +10,8 @@ import Mathlib.Tactic.FieldSimp
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! An explicit cusp with proper restriction to the whole closed halfspace.
 The permitted square-root radial formula reuses Mathlib's actual unit-ball map.

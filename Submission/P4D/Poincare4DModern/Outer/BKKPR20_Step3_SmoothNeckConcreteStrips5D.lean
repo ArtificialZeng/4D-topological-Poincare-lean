@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckRemovedCaps
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact flat strip equations for the concrete A6 witness, preserving the
 same witness required for actual cap clearance. The local chart argument is

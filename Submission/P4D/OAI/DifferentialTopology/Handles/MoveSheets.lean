@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AccessibleNeighborhoods
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TwoSheetMove
 
+noncomputable section
+
 /-! Relative perturbations of selected sheets in a disk system. -/
 
 namespace OAI

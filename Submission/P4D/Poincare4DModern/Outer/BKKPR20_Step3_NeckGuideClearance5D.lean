@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_GuideEndpointGeometry
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Two guide arcs per excess: from positive partner to north L cap,
 and from south L cap to negative partner. Exact only-hit statements for

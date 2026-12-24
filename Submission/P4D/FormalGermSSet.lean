@@ -4,6 +4,8 @@ import Submission.P4D.RegularGermSSet
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual simplicial set of formal spatial germs, using the same original
 coordinate simplices and parameter maps as the regular-family simplicial set.

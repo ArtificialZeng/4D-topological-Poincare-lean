@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3A_RouteB_03C
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 (Prop. 18.1 Step 3) — Part 2A: Inductive Mode-II Core-Avoiding Lift (`d = 0 → 1 → 2 → 3`)

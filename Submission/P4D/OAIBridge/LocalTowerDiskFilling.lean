@@ -5,6 +5,8 @@ import Submission.P4D.OAIBridge.EuclideanCompat
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Topology.MetricSpace.Thickening
 
+noncomputable section
+
 /-! Transport OAI's disk filling to a chart, with an actual open framed neighborhood.
 The inward filling domain excludes the attaching circle; the chart domain must contain
 both the inward domain and the attaching circle. No compactness of the ambient is needed. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_BlockMatrixActions5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A finite scheduler for the locally finite strided block rounds of Step 2.
 

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FingerHeight
 public import Submission.P4D.OAI.DifferentialTopology.Handles.NormalCrossings
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

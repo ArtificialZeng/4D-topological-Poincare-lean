@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.SumFamilies
 public import Submission.P4D.OAI.DifferentialTopology.AmbientTransversality
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ResizeTrace
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual horn filling for the simplicial set of regular-family spatial
 germs. Compatible ordinary faces first give a germ on the whole geometric

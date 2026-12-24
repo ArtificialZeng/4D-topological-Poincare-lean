@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexTwoConjugatedFamily
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderCentralAgreement
 
+noncomputable section
+
 /-! The actual relative whole-torus family from original Emb1 inputs.
 No relative torus map, inverse, or spatial-side certificate is an input. -/
 noncomputable section

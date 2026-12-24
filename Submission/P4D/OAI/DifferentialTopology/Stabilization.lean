@@ -7,6 +7,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Orientations
 public import Submission.P4D.OAI.DifferentialTopology.ContinuousExtensions
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

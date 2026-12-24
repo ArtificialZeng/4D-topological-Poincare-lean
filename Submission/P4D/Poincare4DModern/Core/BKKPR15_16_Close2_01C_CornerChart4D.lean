@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.FourManifoldOperations
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Close-2 Part 01C: Exact `C^∞` Parabola Corner Chart `close2CornerEmbedUnit`

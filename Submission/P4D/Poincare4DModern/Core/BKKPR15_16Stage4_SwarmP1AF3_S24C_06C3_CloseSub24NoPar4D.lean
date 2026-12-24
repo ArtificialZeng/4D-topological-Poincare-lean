@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_06C
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` — Module 06C3: Unconditional Closure of `V0Sub2_4_Round1CapSeparation_V3_ClosedLoc_NoPar`

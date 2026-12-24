@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AExtra_05E_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A new direct Stage-2 assembler preserving exact children, with actual
 local-fill grope carrier avoidance in place of avoidance of the entire

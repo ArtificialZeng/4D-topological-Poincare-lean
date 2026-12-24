@@ -3,6 +3,8 @@ import Mathlib.Topology.MetricSpace.Lipschitz
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Analysis.Calculus
 

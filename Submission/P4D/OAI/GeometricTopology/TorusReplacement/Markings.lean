@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.CoreParametrization.Compressi
 public import Submission.P4D.OAI.GeometricTopology.AngleCompression.Coordinates
 public import Submission.P4D.OAI.GeometricTopology.CompactGraph.Evaluation
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

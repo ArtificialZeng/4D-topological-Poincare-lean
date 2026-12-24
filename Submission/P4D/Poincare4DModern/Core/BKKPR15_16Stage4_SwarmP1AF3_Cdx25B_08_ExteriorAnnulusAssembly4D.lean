@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S31C_04B
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Shape-independent smooth annulus assembly for ChildB. In particular,
 this interface does not require the S2B pinched shell expression and can

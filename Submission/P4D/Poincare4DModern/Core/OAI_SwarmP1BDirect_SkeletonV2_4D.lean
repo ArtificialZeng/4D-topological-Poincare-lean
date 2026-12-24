@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Attack_Findings4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Repaired 3-Step Direct Pillar 1B Skeleton (`OAI_SwarmP1BDirect_SkeletonV2_4D`)

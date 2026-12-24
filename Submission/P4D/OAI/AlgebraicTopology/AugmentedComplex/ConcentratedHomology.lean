@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.Excision
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 
+noncomputable section
+
 /-! Rank-one homology concentrated in a single degree and its behavior under suspension. -/
 
 namespace OAI

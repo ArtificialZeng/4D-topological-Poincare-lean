@@ -6,6 +6,8 @@ import Submission.P4D.KanHomotopyJoin
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual two-sided simplicial homotopy equivalence of formal germs over
 an entire compact convex set and the original center germ. -/

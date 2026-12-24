@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A smooth change of the normal-disc parameter makes a product
 meridian in the original chart have the exact product patch in the

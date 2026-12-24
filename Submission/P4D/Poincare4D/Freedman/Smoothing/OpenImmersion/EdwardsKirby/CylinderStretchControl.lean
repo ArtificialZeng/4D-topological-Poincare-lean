@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderStretch
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+noncomputable section
+
 /-! Quantitative control of the actual Edwards--Kirby PL stretch.
 The global Lipschitz constant is one, including both break points. -/
 

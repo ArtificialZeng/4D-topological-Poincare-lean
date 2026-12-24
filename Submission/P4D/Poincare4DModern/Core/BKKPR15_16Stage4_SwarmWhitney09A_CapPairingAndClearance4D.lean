@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney06C_Exp
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09A — Frontier #2 v4 Integration Bridge: Geometric Cap Pairing, Homotopy Filling Discs, Clearances & Canonical Assembly

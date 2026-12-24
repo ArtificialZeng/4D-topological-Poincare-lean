@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3RegularLatitudeProducer4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A fixed inward extension of the actual frozen collar. The old inner
 half must be moved to the far part of a NEW collar whose outer boundary

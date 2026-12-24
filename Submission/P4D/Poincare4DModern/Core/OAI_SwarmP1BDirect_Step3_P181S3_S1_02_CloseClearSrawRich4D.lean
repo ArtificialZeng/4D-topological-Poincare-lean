@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS1_12_Ri
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Prop. 18.1 Step 1 — Unconditional Closure of `P1BStep3P181S3_S1_ClearSrawRich` (`k = 3 → 2`)

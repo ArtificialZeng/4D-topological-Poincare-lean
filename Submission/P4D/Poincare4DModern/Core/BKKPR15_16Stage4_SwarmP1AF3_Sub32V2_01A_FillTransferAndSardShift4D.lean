@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` V2 — Module 01A: Close-Loop Fill Transfer, Quantitative Transverse Stability & Local Sard Shift

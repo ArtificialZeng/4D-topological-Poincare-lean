@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Wire
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Single-Index 3-Annulus Assembly Core (`SwP1Wire_03C2B`)

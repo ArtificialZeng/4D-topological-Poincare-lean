@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3RegularLatitudeProducer4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Manifold-side Level 4: local resolution in arbitrarily small chart rooms,
 and the normal-plane transition law in a common system of collar coordinates.

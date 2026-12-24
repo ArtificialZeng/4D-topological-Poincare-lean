@@ -1,0 +1,173 @@
+# Diagnostic run: list all 4.35 -> 4.36 porting errors in one pass. Logs go to the leaneval-logs branch.
+name: port-errors
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: [ci/discover-trigger]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: port-errors
+  cancel-in-progress: true
+jobs:
+  scan1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - id: resume
+        run: if [ -s ci/discover-resume.txt ]; then echo "run=$(cat ci/discover-resume.txt)" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.resume.outputs.run
+        uses: actions/download-artifact@v8
+        with:
+          pattern: scan-*
+          path: /tmp/all
+          run-id: ${{ steps.resume.outputs.run }}
+          github-token: ${{ github.token }}
+      - if: steps.resume.outputs.run
+        run: mkdir -p /tmp/disc && tar --zstd -xf "$(ls -d /tmp/all/*/ | sort -V | tail -1)/disc.tar.zst" -C /tmp/disc && rm -rf /tmp/all
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-1
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5
+  scan2:
+    needs: scan1
+    if: needs.scan1.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-1
+          path: /tmp/in
+      - run: mkdir -p /tmp/disc && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/disc && rm -rf /tmp/in
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-2
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5
+  scan3:
+    needs: scan2
+    if: needs.scan2.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-2
+          path: /tmp/in
+      - run: mkdir -p /tmp/disc && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/disc && rm -rf /tmp/in
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-3
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5
+  scan4:
+    needs: scan3
+    if: needs.scan3.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-3
+          path: /tmp/in
+      - run: mkdir -p /tmp/disc && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/disc && rm -rf /tmp/in
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-4
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5
+  scan5:
+    needs: scan4
+    if: needs.scan4.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-4
+          path: /tmp/in
+      - run: mkdir -p /tmp/disc && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/disc && rm -rf /tmp/in
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-5
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5
+  scan6:
+    needs: scan5
+    if: needs.scan5.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.scan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-5
+          path: /tmp/in
+      - run: mkdir -p /tmp/disc && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/disc && rm -rf /tmp/in
+      - id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/ci.sh discover
+      - run: tar --zstd -cf /tmp/disc.tar.zst -C /tmp/disc .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scan-6
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 5

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2_05A_E
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 Sub2 — Module 05B: Unconditional Native-Scale `Slab`-Cleared Fill & Stage-1 Exact-Dual Clearance

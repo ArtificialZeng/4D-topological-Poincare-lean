@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.PluggedTorus
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.Intervals
 
+noncomputable section
+
 /-! The attaching region, perforated bands and plug templates used in one refinement. -/
 
 namespace OAI

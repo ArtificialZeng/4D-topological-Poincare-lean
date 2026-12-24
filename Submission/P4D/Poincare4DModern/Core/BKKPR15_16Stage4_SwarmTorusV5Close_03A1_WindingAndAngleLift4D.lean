@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Residua
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #63 — Frontier #3 `v5_canon` Obstruction 8 — Module 03A1: Discrete Winding & Angle Lifting

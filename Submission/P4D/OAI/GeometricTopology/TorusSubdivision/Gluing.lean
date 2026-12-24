@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.Compatibility
 
+noncomputable section
+
 /-! Simultaneous gluing of the refinements in disjoint height intervals. -/
 
 namespace OAI

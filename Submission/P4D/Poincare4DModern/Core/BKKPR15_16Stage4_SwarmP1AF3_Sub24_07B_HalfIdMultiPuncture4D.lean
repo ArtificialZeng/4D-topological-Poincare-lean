@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Fixed-Outer-Annulus 2D Multi-Disc Moving, Multi-Puncture Stage Constructor & V3B Transport

@@ -6,6 +6,8 @@ import Submission.P4D.ParameterBaseChange
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A compact parameter cube gives a genuine common embedded neighborhood of
 an original point. The proved Theorem C extends that family in the Euclidean

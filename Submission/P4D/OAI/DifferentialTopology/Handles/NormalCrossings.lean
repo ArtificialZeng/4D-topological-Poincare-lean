@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StableTransport
 
+noncomputable section
+
 /-! Loop transport in the complement of two transverse coordinate planes has abelian holonomy. -/
 
 namespace OAI

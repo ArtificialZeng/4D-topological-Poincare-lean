@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ExteriorCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 (Part 2b): Fixed-`r_thin` Tube, Straightening & Stage Standardization

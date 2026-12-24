@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32V2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The literal model entry in the original opposite cap coordinates.
 The parent map is the same smooth parallel-subcap map used by the

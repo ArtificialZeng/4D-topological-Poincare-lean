@@ -7,6 +7,8 @@ import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

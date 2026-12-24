@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckCoordinatePush4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Direct compactly supported smooth point push along a guiding arc and first
 intersection on the north normal ray. The ray is defined on all of ℝ, avoiding

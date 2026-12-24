@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.HandleHomologyAndSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Chain-Homotopy Invariance, Finite-Window Acyclicity & Handle-Operation Stability

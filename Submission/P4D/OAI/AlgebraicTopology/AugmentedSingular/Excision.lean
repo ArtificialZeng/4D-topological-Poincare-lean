@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.SmallChains
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedComplex.SmallChains
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

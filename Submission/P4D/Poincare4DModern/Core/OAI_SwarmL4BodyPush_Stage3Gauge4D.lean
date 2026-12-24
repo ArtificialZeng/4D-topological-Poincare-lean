@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_PushDownAndKinks4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 1: Stage-3 Parent Normal-Gauge Twisting (`OAI_SwarmL4BodyPush_Stage3Gauge4D`)

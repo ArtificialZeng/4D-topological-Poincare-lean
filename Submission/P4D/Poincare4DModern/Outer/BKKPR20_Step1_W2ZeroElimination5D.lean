@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2WallTrappedIteratio
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual bounded-width 0/1 cancellation from the cap-free capped
 cylinder, followed by a locally finite wall-preserving iteration. -/

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyMove4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The explicit boundary-twist slot intersection is an actual transverse
 intersection with the selected original sphere, and not merely a hit in

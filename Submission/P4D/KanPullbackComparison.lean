@@ -4,6 +4,8 @@ import Submission.P4D.PullbackHomotopyReflection
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Strict pullback descent for actual simplicial homotopy equivalences.
 This uses only the proved Kan comparison and exact edge-lifting machinery.

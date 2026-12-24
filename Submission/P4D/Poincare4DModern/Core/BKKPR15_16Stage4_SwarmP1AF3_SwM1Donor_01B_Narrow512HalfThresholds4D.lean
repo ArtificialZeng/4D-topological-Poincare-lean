@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_03A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwM1Donor_01B`: Parametric `c`-Shell & Arbitrary `Z_ext` Half-Offset Thresholds

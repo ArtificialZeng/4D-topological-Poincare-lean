@@ -1,6 +1,8 @@
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-! The max-subordinate functions used in Milnor, Microbundles I, Lemma 6.9
 (printed page 68). The family is produced from an arbitrary open cover using
 native paracompact refinement, shrinking and Urysohn bump coverings. -/

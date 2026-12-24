@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FramedSurface
 
+noncomputable section
+
 /-! Local changes of the normal frame with prescribed support. -/
 
 namespace OAI

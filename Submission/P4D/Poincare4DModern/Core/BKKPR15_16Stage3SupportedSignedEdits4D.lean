@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SingleCancellation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Signed effects of compactly supported sheet edits, including exact
 mixed-label preservation for the stationary-disc clearance moves. -/

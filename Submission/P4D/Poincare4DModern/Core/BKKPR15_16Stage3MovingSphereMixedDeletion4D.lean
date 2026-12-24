@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingPairBookkeepi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! From the genuine local sphere patch to exact deletion of its two
 mixed source labels. Stationary discs are kept fixed; retained signs

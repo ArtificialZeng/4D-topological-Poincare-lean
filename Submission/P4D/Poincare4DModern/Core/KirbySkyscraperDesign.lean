@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.EndpointCompactification
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Kirby Skyscraper Design & Closing GAP A (BKKPR Chapters 25, 26, 27, 28)

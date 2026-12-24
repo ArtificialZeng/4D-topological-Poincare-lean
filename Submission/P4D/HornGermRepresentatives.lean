@@ -4,6 +4,8 @@ import Submission.P4D.RegularHornFacePasting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Compatible ordinary standard-face germs have one actual regular horn
 representative on a common spatial neighborhood (Lashof printed pp292,294). -/

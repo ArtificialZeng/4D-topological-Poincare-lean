@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.GeneralPosition
 public import Submission.P4D.OAI.DifferentialTopology.IsotopyExtension
 public import Submission.P4D.OAI.DifferentialTopology.Homotopies
 
+noncomputable section
+
 /-!
 Perturbing a homotopy to obtain a family of embeddings and extending the isotopy to the ambient
 space.

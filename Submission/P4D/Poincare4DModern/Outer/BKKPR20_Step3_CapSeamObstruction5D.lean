@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedNeckWitness5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The north-cap seam obstruction in the original annular neck contract

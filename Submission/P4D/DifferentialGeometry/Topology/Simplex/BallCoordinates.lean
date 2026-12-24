@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open Set Metric Topology
 open scoped BigOperators
 

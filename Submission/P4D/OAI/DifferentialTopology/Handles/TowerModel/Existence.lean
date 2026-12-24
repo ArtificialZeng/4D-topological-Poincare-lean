@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.Realization
 
+noncomputable section
+
 /-! The surface compression criterion gives torus cuts of arbitrarily large depth. -/
 
 namespace OAI

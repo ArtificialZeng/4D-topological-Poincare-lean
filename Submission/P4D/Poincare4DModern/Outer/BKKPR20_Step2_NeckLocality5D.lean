@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact locality of the already defined upper-half reparametrization, shrink
 and slide operations. This isolates the locality proofs from the Euclidean

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reserve the *whole compact* tapered descent before choosing the
 body. A single pre-shell-size ceiling controls the fixed obstacles,

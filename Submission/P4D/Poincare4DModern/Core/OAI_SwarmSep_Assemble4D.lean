@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ShellBatch4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite-range assembly for the adaptive shell cover. This module only
 assembles actual cap families; it does not assume or assert that the geometric

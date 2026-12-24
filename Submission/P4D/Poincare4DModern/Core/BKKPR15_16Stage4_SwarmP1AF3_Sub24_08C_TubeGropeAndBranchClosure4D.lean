@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `Sub24_08C`: 1-Call Tube-Absorbed Height-1 Grope Builder (`GPT-V3B-38` Fiber-Image + Convex Exit + Zero Seam-Germ Assumption)

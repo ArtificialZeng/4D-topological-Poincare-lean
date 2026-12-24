@@ -1,5 +1,7 @@
 import Submission.P4D.OAIBridge.LocalTowerDiskFilling
 
+noncomputable section
+
 /-! A uniform thin closed handle on an OAI filled disk, with inward-side
 control and a whole annular band of agreement with the specified germ. -/
 open Set Function Filter Topology Metric

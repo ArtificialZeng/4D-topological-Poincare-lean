@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame B–C Exact Pole-Seam Alignment (`SwFinal_SeamBC`): Fields `#26 hSeam`, `#27 hRim_out`, & `#36 hIn_open_ownOut`

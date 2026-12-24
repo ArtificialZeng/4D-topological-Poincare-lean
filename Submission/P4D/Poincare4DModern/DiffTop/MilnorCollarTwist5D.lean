@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MilnorGradientFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Milnor Lemmas 4.6–4.7 (4D Collar Isotopy Twisting) & Unconditional Theorem 4.8 Self-Indexing
@@ -5588,7 +5590,7 @@ theorem milnor_self_index_in_slab_5d
           ∀ y ∈ φ.target, g₂ (φ.symm y) = g₂ (p i) + morseQuad (idx i).1 5 y) := by
     intro c
     induction c using Nat.strong_induction_on with
-    | h c ih =>
+    | _ c ih =>
       intro g₁ hg₁_sm hg₁_morse hg₁_Ioo hg₁_cpt hg₁_crit hg₁_crit_in hg₁_inj hg₁_charts hcard
       by_cases hne : (indexInversionSet idxNat (fun i => g₁ (p i))).Nonempty
       · -- Choose a value-adjacent inversion `(i, j)` minimizing critical points strictly between `g₁(p j)` and `g₁(p i)`!

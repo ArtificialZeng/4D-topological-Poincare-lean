@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Stage 3 Helpers — 2D Point-Moving Diffeos, Disjoint Whitney Arcs, `Δω = ±1` Boundary Twist, & Fig. 15.9 Push-Off

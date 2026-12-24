@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Incidence-preserving downward critical-value rearrangements.
 In addition to the existing shift invariants, the new strict sublevel at the
@@ -434,7 +436,7 @@ private theorem w2_move_single_crit_down_incidence
           fun w => st0.F w.1 + (st'.F p_i.1 - st0.F p_i.1)) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | _ n ih =>
       intro st0 hpi_lo0 hidx0 hcard
       by_cases hlt_hi : st0.F p_i.1 < hi
       · exact ⟨st0, ∅, ∅, isCompact_empty, Set.empty_subset _, isCompact_empty, Set.empty_subset _,

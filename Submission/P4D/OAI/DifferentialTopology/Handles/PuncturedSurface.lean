@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ScaledCircles
 
+noncomputable section
+
 /-! The punctured disk in the model surface. -/
 
 namespace OAI

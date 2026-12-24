@@ -5,6 +5,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Spheres.SphereTopol
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits HomologicalComplex AlgebraicTopology
 open scoped ContinuousMap

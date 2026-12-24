@@ -4,6 +4,8 @@ import Submission.P4D.IntervalCoordinateMaps
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Enlarge only the spatial carrier of existing representatives, using the
 actual open endpoint-agreement witnesses. Their domains/maps are unchanged. -/

@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.PointedHorn
 import Mathlib.Algebra.Group.Basic
 
+noncomputable section
+
 /-!
 # Multiplication at every pointed-simplex index
 

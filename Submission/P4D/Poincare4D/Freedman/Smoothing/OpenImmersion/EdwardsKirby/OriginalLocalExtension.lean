@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.O
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SmallTorusLift
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricRadialCompactification
 
+noncomputable section
+
 /-! A genuine local supported extension operator on an open neighborhood of
 the original four-cube inclusion. All lifts and support modifications are
 constructed from the original embedding. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2DirectedSlabRegular
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Directed geometric core attachment on the actual capped cylinder,
 allowing either original or reflected Morse height. The local Milnor

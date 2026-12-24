@@ -4,6 +4,8 @@ import Submission.P4D.ActualPointGermInverse
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! An actual local inverse on the original uniform ZERO fibre. The input
 has only its original open domain; no global base map over E is assumed. -/

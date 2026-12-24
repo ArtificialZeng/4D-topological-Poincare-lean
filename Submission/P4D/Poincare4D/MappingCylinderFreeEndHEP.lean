@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.ChildOuterCollarAbsorption
 import Submission.P4D.DifferentialGeometry.Topology.Homotopy.BallPrism
 import Submission.P4D.DifferentialGeometry.Topology.ClosedCover
 
+noncomputable section
+
 /-! Explicit prism retraction and homotopy extension at the free end of an
 actual mapping cylinder. The actual child outer marking inherits this HEP
 through its already constructed relative collar-absorption homeomorphism. -/

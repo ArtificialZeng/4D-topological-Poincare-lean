@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.Embeddings
 public import Submission.P4D.OAI.GeometricTopology.BallPair.Basic
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

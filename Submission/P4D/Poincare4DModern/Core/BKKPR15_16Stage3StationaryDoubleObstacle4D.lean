@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CleanActualLocalGuid
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual whole old FF double-point locus is a closed obstacle for
 the next local stationary branch push. All selected guide boundaries

@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Manifold.PuncturedConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 open Set

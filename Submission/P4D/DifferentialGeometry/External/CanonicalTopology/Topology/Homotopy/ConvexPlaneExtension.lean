@@ -4,6 +4,8 @@ import Mathlib.Analysis.Convex.GaugeRescale
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual extension of planar convex-boundary maps in a simply connected target -/
 

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.SkyscraperStandard
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Framed Controlled 5D Proper h-Cobordism & End-to-End Reduction to 3 Geometric Realizations

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseSmaleUnconditional5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 A compactly supported smooth ambient diffeomorphism changes the actual

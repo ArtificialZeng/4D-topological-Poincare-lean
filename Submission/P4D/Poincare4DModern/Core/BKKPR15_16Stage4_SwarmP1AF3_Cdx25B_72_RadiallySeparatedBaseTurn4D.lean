@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retain the lower normal-radius bound of the narrow model, and
 its full certified product support. The extra radial gap is reserved

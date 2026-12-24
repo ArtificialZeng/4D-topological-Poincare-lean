@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2WallSafeCancellatio
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Wall-safe local cancellation along arbitrary stable and unstable rays

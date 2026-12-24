@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.H
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual five local constructions are consumed by the already accepted
 image-constancy/joint-inverse theorem, with one canonical module identity. -/

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_05_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CLI_F3_SUB3_2 — `R2B_05B4B2`: Pass-1 `b_B`-Free Stage-1 Clearing (Obstruction-14 Free)

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4GropeNoSphere4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Reinforcement — Stage-2 Dual-Branch Surgery & `Prop16_2GropePieceControl`

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_03B_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` V3 — Module 03: Assembly-First Master Reduction (`sub32V3_of_pieces`, `k = 3`)

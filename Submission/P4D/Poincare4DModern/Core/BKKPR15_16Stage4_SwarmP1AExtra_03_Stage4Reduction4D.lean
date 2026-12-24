@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Geom_01
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Top-Down Stage-4 Reduction (`BKKPR15_16Stage4_SwarmP1AExtra_03_Stage4Reduction4D`)

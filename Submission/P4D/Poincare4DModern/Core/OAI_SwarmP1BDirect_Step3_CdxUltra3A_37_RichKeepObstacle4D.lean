@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Closed keep obstacle for a rich single-handle clearing induction

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_SeamRoomObstruction4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Correct seam-relative assembly: choose separated ambient neighborhoods
 of compact carriers, then restrict only the open chart/disk room to the

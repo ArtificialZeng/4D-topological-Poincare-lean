@@ -5,6 +5,8 @@ import Submission.P4D.FiniteOrderedRepresentatives
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Original finite manifold selection and actual representative extension.
 The old carrier is D throughout the final contract, even though the finite

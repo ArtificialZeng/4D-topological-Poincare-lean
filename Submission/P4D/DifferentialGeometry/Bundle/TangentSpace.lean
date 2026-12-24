@@ -3,6 +3,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry
 

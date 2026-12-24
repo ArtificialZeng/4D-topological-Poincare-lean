@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CapArcCorePushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Active-package reproduction of the existing balanced-kink local
 insertion proof. Only the pure Euclidean kink model is imported from the

@@ -3,6 +3,8 @@ import Mathlib.Topology.MetricSpace.Thickening
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Proper-control compact envelopes for locally finite editing. 
 The envelopes contain every point whose control coordinate is within a fixed

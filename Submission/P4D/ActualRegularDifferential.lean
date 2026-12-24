@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.SubordinateMaxFu
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof, printed p293: the actual differential of a regular parameter family.
 The representative is defined near the entire diagonal section. Local total

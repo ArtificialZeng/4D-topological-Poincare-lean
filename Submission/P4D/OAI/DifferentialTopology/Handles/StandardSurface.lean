@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Inversion
 
+noncomputable section
+
 /-! The closed oriented surface obtained by gluing punctured tori to a punctured sphere. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.UnitSphere
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

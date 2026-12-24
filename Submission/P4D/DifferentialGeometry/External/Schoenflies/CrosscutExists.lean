@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.OuterChain
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Building the crosscut of the outer-chain descent

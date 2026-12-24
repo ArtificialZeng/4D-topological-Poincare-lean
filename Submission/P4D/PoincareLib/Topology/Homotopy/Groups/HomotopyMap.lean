@@ -1,6 +1,8 @@
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
 import Mathlib.Topology.Homotopy.HomotopyGroup
 
+noncomputable section
+
 /-!
 # Based postcomposition on homotopy classes
 

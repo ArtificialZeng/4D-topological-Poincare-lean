@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckCapIsolatio
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Strengthening the A6 blend existence theorem so the actual witness
 is stated as D.Φ_final, needed for the previously established cap isolation.

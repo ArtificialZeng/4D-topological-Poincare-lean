@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingGeometry4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The closed current nonincident disc obstacle used when preparing
 one active Whitney disc for the stationary F branch pushes. It is a

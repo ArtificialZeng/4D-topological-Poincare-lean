@@ -6,6 +6,8 @@ import Submission.P4D.RestrictionFibration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof's comparison, now instantiated on the actual one-handle core and
 its entire original attaching trace. The input chosen attaching homotopy is

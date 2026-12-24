@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SeamCollarAndGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Two local compactness operations needed by the V2 sphere output:
 (1) injective thickening of an embedded outer-half core;

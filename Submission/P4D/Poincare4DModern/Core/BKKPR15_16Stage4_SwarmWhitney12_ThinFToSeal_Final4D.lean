@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney12_Thin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #41 — Frontier #2 (`P1AWhitneyCompletionHyp_v4_canon`) Final Assembly, Formal Obstructions, Minimal Residual, and Repaired `v5` Interface

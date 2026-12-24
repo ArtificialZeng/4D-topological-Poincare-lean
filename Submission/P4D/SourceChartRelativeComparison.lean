@@ -6,6 +6,8 @@ import Submission.P4D.OriginalThreeHandleComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Strict local relative comparison on the original images of the core and
 entire attaching trace under a genuine source chart. No model comparison or

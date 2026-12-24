@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Helpers & Stage-1 Seam-Crossing Exterior Room (`SwP1Wire_03A1`)

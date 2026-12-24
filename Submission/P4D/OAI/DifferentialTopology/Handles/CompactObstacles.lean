@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Meridians
 
+noncomputable section
+
 /-! Compact neighborhoods supporting meridians and their behavior under changes of the sheet. -/
 
 namespace OAI

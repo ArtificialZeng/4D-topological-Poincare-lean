@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_Round14D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The even-round scheduling reduction.
 

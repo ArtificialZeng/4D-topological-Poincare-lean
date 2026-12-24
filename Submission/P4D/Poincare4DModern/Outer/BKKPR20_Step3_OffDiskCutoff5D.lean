@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_UnconditionalStep3Bri
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A modification of an annular sphere's chosen extension outside the closed
 normal disk preserves the framing and all local framing differential data. -/

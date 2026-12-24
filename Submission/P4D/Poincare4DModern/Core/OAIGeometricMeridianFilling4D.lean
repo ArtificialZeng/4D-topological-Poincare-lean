@@ -4,6 +4,8 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Punctured geometric transverse sphere fillings, with the actual
 parametrized normal meridian and the V3 avoidance conditions. -/

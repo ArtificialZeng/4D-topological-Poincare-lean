@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_Assemble4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Joint triple-free preparation of arbitrary finite batches of selected
 V3 top caps, including multiple grope labels in one shell and its neighbors.

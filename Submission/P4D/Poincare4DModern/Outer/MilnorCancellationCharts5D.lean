@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Milnor Theorem 5.4 Exterior Gradient Flow Gluing & Locally Finite 5D 2/3-Handle Cancellation Charts

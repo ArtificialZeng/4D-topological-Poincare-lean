@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AxisRetraction
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FramedCaps
 
+noncomputable section
+
 /-! Framed attaching circles and their normal coordinates. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A direct child-entry construction on the actual positive-genus wide
 body. Neither a closed local-fill ball guard nor an open-chart external

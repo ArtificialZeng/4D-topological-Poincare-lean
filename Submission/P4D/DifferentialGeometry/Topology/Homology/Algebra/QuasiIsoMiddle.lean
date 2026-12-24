@@ -4,6 +4,8 @@ set_option maxSynthPendingDepth 3
 
 
 set_option autoImplicit false
+
+noncomputable section
 open CategoryTheory ComposableArrows Abelian
 open _root_.HomologicalComplex _root_.HomologicalComplex.HomologySequence
 noncomputable section

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M2Push_02A_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #64 — Frontier #2 M2 Prover (Module 2): Unconditional Multi-Sphere Ribbon Push-Off (`SwarmV5M2Stage1Push`)

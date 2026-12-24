@@ -4,6 +4,8 @@ import Submission.P4D.OriginalPerforatedCarrier
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual selected manifold carrier: all geometric trace inputs of the
 finite shell induction are discharged by the original order and low cut. -/

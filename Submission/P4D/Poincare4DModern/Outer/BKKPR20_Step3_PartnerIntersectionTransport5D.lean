@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_Prelims5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact transport of algebraic intersection counts from the two
 partner caps to the attached double tube. -/

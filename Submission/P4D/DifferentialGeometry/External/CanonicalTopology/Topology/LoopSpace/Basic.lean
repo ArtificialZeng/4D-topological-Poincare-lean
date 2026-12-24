@@ -3,6 +3,8 @@ import Mathlib.Topology.Instances.AddCircle.Real
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Parametrized continuous loops

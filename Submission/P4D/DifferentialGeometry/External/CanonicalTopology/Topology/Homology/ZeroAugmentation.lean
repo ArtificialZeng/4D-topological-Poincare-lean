@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Finsupp.Pi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The normalized augmentation of actual integral H0 -/
 

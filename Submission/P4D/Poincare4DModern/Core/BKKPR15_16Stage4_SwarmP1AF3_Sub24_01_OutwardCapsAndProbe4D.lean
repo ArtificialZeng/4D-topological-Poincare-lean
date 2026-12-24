@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AExtra_05B_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 `Sub2.4` — Module 01: Strengthened Outward Caps, Stage-4 Obstacle, Foreign-Base Probe & Tight Slab-Cleared Fills

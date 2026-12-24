@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CrossingPaths
 
+noncomputable section
+
 /-! Parallel displacement of the capped attaching circles in a collar pair. -/
 
 namespace OAI

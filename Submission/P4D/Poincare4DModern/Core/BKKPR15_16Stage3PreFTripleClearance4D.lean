@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3NarrowWhitneyFraming
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Clean the actual active Whitney disc before the stationary F branch
 pushes. The other pending Whitney maps are fixed; every actual old and

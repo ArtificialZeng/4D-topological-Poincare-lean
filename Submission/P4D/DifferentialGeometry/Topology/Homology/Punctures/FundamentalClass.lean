@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Punctures.Punctured
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits
 open scoped ContinuousMap

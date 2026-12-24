@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderQuotient
 
+noncomputable section
+
 /-! Exact identity normalization of the actual pasted and descended families.
 Identity of the original family at a parameter is preserved pointwise. -/
 

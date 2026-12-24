@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS2P2_08_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Core-level clearance of the protected Stage-2 chart data

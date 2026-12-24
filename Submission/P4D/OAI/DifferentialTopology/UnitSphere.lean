@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.SmoothNorm
 public import Submission.P4D.OAI.DifferentialTopology.Embeddings
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

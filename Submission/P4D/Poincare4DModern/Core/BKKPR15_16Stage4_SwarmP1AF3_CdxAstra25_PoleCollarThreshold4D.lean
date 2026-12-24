@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact closed-collar clearance radii for the retained base, including the
 dependence on the width of the normal disk in the assigned donor chart. -/

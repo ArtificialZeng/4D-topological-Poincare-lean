@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` V2 — Module 01B1: Top-Cap Preparation, Pairing Transfer & Single-Cap Clean Step

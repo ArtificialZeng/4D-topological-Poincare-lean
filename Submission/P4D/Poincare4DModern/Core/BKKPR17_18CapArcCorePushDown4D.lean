@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! From a smooth immersed cap, finite bad points and actual open room,
 construct the chart for a single-crossing push-down. The chart follows

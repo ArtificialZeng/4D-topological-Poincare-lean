@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.PolygonalCarrier
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Local polygonal connectedness, in the form brick B7 consumes

@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Sphere.SphereHigherConnectiv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology
 

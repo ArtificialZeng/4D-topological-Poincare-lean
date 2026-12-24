@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.BallFace.Product
 public import Submission.P4D.OAI.GeometricTopology.CubicalShelling.Sets
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

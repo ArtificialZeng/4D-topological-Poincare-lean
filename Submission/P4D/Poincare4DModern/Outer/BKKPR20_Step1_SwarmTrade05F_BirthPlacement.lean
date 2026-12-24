@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeRadialSchedule
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Birth placement retaining the certified transit data. -/
 set_option autoImplicit false

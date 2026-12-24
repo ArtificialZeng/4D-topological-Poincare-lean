@@ -4,6 +4,8 @@ import Submission.P4D.OrderedCellTrace
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The original Euclidean attaching equality, transported through the actual
 injective chart source and adjoined to the actual old manifold domain. -/

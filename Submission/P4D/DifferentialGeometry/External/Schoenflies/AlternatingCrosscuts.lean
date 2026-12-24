@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Subarc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Corollary 2.9: alternating crosscuts intersect

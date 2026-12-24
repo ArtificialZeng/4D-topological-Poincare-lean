@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The literal inward cut of the old root in the frozen disk
 reparametrization. All handles stay on the inward side and the full

@@ -8,6 +8,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Locally Finite Parallel Homeomorphism Pasting & 5D Handle Cancellation Models

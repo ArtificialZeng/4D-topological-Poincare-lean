@@ -10,6 +10,8 @@ import Mathlib.Topology.Connected.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

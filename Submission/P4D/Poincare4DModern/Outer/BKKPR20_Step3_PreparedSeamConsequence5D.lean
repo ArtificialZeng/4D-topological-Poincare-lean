@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 namespace Poincare4DModern.Outer
 
 open Set Metric Topology Filter Function

@@ -4,6 +4,8 @@ import Mathlib.CategoryTheory.EqToHom
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The categorical core of the comparison argument in Lashof, printed p.306.
 

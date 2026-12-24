@@ -5,6 +5,8 @@ import Mathlib.Data.ZMod.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 open scoped Simplicial

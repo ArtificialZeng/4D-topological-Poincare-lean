@@ -10,6 +10,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` — Module `08E`: Manifold-Level Whitney Pole Chart, 4D Pole Transversality & Simultaneous Two-Bank Spliced Handles

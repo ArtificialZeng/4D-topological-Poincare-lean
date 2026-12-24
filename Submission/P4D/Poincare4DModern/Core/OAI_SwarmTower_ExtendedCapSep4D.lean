@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_ThreeLevelActual4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Signed terminal torus sectors and their compact closures. The strict
 sector is the one occupied by the cap extension, not an arbitrary

@@ -16,6 +16,8 @@ import Submission.P4D.Poincare4DModern.Core.TransverseChartAndFramedDisc4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global `C^∞` Normal Framing, `CInfFramedDisc` Builder & Whitney Generic Immersions on Smooth 4-Manifolds

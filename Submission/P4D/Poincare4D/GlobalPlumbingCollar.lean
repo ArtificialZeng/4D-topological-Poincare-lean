@@ -3,6 +3,8 @@ import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
+noncomputable section
+
 /-!
 An actual product collar of the retained outer marking in the compact global
 self-plumbing quotient. Its image contains an open neighborhood of the whole

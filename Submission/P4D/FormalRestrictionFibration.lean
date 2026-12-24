@@ -6,6 +6,8 @@ import Submission.P4D.CompatibleFaceFibration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The formal-germ restriction is a genuine Quillen Kan fibration over a
 closed spatial subset. Both the whole-horn data and its compatibility are

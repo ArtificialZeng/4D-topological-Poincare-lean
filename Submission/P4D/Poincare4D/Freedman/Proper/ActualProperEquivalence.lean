@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.ProperEquivalence
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualCoreRelative
 
+noncomputable section
+
 /-!
 TARGET ACHIEVED IN THIS MODULE: the actual puncture of the original Hausdorff
 topological homotopy four-sphere is proper-homotopy equivalent to Euclidean4.

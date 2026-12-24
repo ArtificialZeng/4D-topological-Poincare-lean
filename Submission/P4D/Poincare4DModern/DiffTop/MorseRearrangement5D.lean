@@ -12,6 +12,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Milnor Chapter 4 Morse Rearrangement & Controlled Sard Slab Cutting
@@ -1016,7 +1018,7 @@ theorem exists_index_ordering_swaps {m : ℕ} (idx : Fin m → ℕ) (val : Fin m
         ∀ i j : Fin m, idx i < idx j → chain (Fin.last N) i < chain (Fin.last N) j := by
     intro c
     induction c using Nat.strong_induction_on with
-    | h c ih =>
+    | _ c ih =>
       intro v hv_inj hcard
       by_cases hne : (indexInversionSet idx v).Nonempty
       · -- Choose an inversion `(p, q)` minimizing the number of values strictly between `v q` and `v p`

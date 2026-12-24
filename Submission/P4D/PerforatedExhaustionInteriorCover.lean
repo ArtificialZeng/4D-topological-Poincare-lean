@@ -4,6 +4,8 @@ import Mathlib.Topology.Compactness.SigmaCompact
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Finite closed holes give actual interior neighborhoods in a covered
 exhaustion stage. No global local finiteness is needed for this implication. -/

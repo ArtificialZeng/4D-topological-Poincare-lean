@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Count the Whitney labels of the Euclidean two-disc input using its
 actual core maps and the pairwise disjoint outer collars. -/

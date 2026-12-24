@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Keep the full source patch localization and the native body-radius
 budget during continuation of the real hit to a prescribed donor pole.

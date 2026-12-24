@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.CapSeparationAndHeightRaising4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 18 & Ch. 26–28: Arbitrary-Branching Perturbed RBCs, Two-Sided Truncation/Tail

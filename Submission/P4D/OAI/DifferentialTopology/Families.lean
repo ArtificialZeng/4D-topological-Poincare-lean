@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.LocalDiffeomorphisms
 
+noncomputable section
+
 /-! Differentials of parameterized maps and their restrictions to slices. -/
 
 namespace OAI

@@ -6,6 +6,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
+
+noncomputable section
 noncomputable section
 namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter

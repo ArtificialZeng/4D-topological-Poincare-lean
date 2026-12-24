@@ -1,6 +1,8 @@
 import Submission.P4D.DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import Mathlib.Topology.Connected.Clopen
 
+noncomputable section
+
 /-! Milnor's parametric openness lemma (Microbundles I, Lemma 6.4).
 The parameter space is arbitrary. Compact-ball boundary separation and
 connectedness supply the stable image coverage; openness is not assumed. -/

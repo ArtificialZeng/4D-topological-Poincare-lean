@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step C — Module BdyV2_06A: Obstruction-14-Free Stage-2 Caps, Radial Collar Lifts & Transverse Corridor Square Caps

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.D
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 noncomputable section
 set_option autoImplicit false

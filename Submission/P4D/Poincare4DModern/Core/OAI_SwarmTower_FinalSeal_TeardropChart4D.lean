@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_FinalSeal_TeardropSli
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Final Seal — Module 4: Exact Symmetric Kink-Resolution Product Chart & Star-Shaped Rounded Teardrop (`OAI_SwarmTower_FinalSeal_TeardropChart4D`)

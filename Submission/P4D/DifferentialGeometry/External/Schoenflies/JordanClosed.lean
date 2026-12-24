@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Jordan
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Part I, with nothing assumed

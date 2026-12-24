@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.TwoSideDoubling
 
+noncomputable section
+
 /-! A literal spatial double of all three attaching coordinates. The inside
 map may mix every coordinate. Ordinary IoD is used only after these actual
 closed sides have been extended to real coordinates. -/

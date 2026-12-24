@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.SplitBatch
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Reframe
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DisjointAttachments
 
+noncomputable section
+
 /-! Presentation of a compact trace by framed handle attachments. -/
 
 namespace OAI

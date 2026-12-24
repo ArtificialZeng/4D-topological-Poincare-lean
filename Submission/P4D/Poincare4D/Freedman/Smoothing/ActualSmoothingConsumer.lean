@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.SmoothingDependency
 
+noncomputable section
+
 /-! A literal call to the existing actual-puncture endpoint. Both smoothing
 implications and the original bare proper-product input remain explicit. -/
 noncomputable section

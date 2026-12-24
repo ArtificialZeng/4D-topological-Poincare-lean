@@ -4,6 +4,8 @@ import Submission.P4D.ThreeHandleCollarCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Actual arbitrary attaching-germ transport on the original three-handle

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ZeroFiveClosure5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A1 Standalone Statement: Exact Wall-Trapped Same-Level Rearrangement (`Step 1B`)

@@ -5,6 +5,8 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Exact Same-Scale `(δ, 1)`-Connectedness of Punctured 4-Manifolds

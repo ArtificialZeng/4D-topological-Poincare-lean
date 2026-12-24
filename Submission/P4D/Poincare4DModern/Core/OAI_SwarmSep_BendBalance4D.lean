@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_AsymTools4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Balanced Smooth Asymmetric Contraction (`OAI_SwarmSep_AsymBalance4D`)

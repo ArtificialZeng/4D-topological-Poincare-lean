@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Manifold lifting of a regular Euclidean turn model. The model
 image must lie in the *certified* complete strip band and arrival

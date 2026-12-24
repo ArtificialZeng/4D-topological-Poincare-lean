@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Concrete positive-genus body construction with interior corridor
 reservation and simultaneous full framed meridian exit room. The

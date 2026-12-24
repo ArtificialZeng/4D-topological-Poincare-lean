@@ -5,6 +5,8 @@ import Mathlib.Topology.UnitInterval
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set Topology Function
 

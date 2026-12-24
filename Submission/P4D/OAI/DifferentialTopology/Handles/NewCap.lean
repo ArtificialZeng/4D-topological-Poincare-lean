@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PuncturedSquares
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendCore
 
+noncomputable section
+
 /-! Constructing framed caps from a tower of prescribed depth. -/
 
 namespace OAI

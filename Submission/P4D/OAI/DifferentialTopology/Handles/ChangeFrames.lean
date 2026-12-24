@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Resizing
 
+noncomputable section
+
 /-! Changing the attaching frames of a surgery. -/
 
 namespace OAI

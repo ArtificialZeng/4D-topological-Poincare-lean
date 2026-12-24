@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_SixLevelRer
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 2B-3: Rim-Separated 6-Level Body Realization (`OAI_SwarmP1BDirect_Step2_SixLevelRim4D`)

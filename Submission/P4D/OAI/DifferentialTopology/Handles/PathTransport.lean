@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Cylinders
 
+noncomputable section
+
 /-! A path transport assigns group elements to continuous paths and satisfies a compatibility law on squares. -/
 
 namespace OAI

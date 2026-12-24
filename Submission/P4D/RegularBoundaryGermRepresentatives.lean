@@ -4,6 +4,8 @@ import Submission.P4D.LocalStandardFaceLifting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Ordinary compatible boundary classes produce one actual regular boundary
 representative and its uniform agreement with the original bottom simplex. -/

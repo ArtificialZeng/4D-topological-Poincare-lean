@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothApproximation
 
+noncomputable section
+
 /-! Quadratic perturbations with independent values at distinct points. -/
 
 namespace OAI

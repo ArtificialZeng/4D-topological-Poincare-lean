@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiG
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha Multi-Crossing Glue Module 05: Unified A+B Single-Branch Zero-Wall Punctured Base & `2n` `#235` Quarter-Bends (`SwMultiGlue_05`)

@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SingularHomo
 import Submission.P4D.PoincareLib.Topology.Homotopy.Groups.HomotopyAddition
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SimplicialHomologyDetection
 
+noncomputable section
+
 /-!
 # Homology detects normalized pointed singular classes
 

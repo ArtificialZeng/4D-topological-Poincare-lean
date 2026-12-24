@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_TubularBlending4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # OAI A8 Self-Plumbed Immersion Normalization and Gluing in 4D
@@ -603,7 +605,7 @@ lemma exists_unordered_pairs_finset_A8 {α : Type*} [DecidableEq α] :
         (∀ x y, (x, y) ∈ S ↔ ∃ i : Fin k, (x = a i ∧ y = b i) ∨ (x = b i ∧ y = a i)) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | _ n ih =>
     intro S hcard hirr hsym hnt
     by_cases hemp : S = ∅
     · subst hemp

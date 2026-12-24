@@ -2,6 +2,8 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

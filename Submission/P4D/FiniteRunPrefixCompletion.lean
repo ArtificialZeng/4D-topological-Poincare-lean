@@ -3,6 +3,8 @@ import Submission.P4D.FiniteRunGrouping
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Prefix identities for the existing literal DS061 EntryAt relation.
 The actual three single-step ledgers are imported unchanged from DS061. -/

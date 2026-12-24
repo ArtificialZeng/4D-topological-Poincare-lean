@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.Annuli
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RelativeTransversality
 public import Mathlib.LinearAlgebra.Complex.Determinant
 
+noncomputable section
+
 /-! Completion of a framed disk relative to an annular collar. -/
 
 namespace OAI

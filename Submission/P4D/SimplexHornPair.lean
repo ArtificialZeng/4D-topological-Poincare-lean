@@ -4,6 +4,8 @@ import Submission.P4D.CubeParameters
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual cube-front / simplex-horn pair, in every dimension including zero. -/
 noncomputable section

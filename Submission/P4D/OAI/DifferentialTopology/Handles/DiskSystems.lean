@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Transversality
 public import Submission.P4D.OAI.DifferentialTopology.CircleCoordinates
 public import Submission.P4D.OAI.DifferentialTopology.DimensionBounds
 
+noncomputable section
+
 /-! Generic disk systems, their transverse double points and relative perturbations. -/
 
 namespace OAI

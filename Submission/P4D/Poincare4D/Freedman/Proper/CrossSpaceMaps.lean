@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.TailInversion
 
+noncomputable section
+
 /-! Actual cross-space maps for proper recognition. Every tail formula uses
 native inversion in the original chart; no homeomorphism of the puncture is
 assumed. -/

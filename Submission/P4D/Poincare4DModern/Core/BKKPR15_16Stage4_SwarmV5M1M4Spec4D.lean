@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_GropeHeightRaisingAndContrac
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 `v5_canon` Frozen M1–M4 Typed Sublemma Checklist & Diffeomorphism Transport Lemma

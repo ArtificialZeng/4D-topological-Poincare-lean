@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TerminalDisks
 
+noncomputable section
+
 /-! The regular locus of a sheet and local coordinates at an attaching point. -/
 
 namespace OAI

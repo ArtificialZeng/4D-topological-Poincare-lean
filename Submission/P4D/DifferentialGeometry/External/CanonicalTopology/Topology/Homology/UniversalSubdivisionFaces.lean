@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.H
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Exact ordered faces of the universal subdivided simplex chains -/
 

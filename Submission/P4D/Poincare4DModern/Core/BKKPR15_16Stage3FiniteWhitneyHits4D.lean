@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FiniteProbes4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite actual source-labelled hit sets on a compact Whitney part.
 There is no duplication of the actual sphere source at overlapping

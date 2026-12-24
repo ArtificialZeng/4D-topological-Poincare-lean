@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapRepresentatives
 
+noncomputable section
+
 /-! Actual ordered composition and gluing of map representatives. Inactive
 factors are removed only at points where their representatives are defined.
 No global composite or common open section neighbourhood is assumed. -/

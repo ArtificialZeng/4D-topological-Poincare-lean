@@ -4,6 +4,8 @@ import Submission.P4D.ContractibleEnclosingCore
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! # DS-005: the full actual-H assembly for the contractible-cell engulfing
 

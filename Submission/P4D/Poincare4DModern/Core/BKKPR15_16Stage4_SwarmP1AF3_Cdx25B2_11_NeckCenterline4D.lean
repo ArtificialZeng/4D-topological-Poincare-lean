@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S31S_00C
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A localized shifted sphere supplies the V2 arrival-centerline
 clearance directly from its neck chart and the fact that all hits

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual matched wide Case-A raw chart family under the exact input-core
 separation condition on B caps. In particular all mixed and A-side double

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FiniteCommutators
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TransportTests
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2CriticalReordering5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Sequentially composed compact Morse edits with no new critical points.
 The support family is locally finite in the capped cylinder. Taking the

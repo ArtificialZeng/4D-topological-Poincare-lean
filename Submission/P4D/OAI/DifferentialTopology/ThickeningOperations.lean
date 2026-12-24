@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Thickenings
 public import Submission.P4D.OAI.DifferentialTopology.Homotopies
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

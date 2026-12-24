@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.AngularCoordin
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.RadiusControl
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Displacement
 
+noncomputable section
+
 /-! A supported replacement identifies a perforated band with its image and prescribes boundary coordinates. -/
 
 namespace OAI

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Geom_02
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 Sub2 — Module 05A: Unconditional `ExtraFull` Outward Caps (`CanonicalInv2`-Aligned)

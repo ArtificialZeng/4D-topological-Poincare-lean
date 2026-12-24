@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_10A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Uniform compact normal corridors, independent of the precise selected
 longitude angle. A single core-free positive horizontal floor and a

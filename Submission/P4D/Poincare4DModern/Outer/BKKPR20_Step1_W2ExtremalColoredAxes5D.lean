@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalPairTransit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual opposite incoming Morse rays after a downward height shift, and
 compact backwards trapping with a marked minimum color. -/

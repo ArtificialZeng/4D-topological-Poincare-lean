@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18AsymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Explicit normal transport annuli from the zero-section axes of a
 smooth model torus to its two disjoint offset attaching circles.

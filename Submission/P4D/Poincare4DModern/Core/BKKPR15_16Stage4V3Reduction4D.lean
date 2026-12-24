@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleProp16InterfaceV3_4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual V3 handoff uses the selected final grope and fresh
 geometrically transverse spheres. Their controlled neighborhoods are

@@ -3,6 +3,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.RegularSheets
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The controlled complement-filling field implies relative OAI path-transport
 inessentiality for the entire open interior of each admissible grope

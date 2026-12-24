@@ -3,6 +3,8 @@ import Submission.P4D.RegularDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Initial protected carriers must be chosen inside an actual common germ
 neighborhood. This constructs that neighborhood from the original endpoint

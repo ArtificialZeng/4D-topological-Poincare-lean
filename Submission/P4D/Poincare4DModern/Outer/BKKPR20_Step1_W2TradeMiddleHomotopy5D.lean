@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.MiddleLevelCInfAndCancelUncondition
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled circle contractions on the actual leveled source's
 middle level. The disk fills supplied by the genuine proper control

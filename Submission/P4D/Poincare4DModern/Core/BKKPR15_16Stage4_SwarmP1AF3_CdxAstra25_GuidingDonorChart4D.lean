@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A smooth four-dimensional guiding chart from a physical crossing
 to its transverse donor, clear of every third generic sheet. -/

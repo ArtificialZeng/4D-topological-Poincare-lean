@@ -8,6 +8,8 @@ import Mathlib.Basic.Sign.Defs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Steps 1–2: Universal 5D Birth-Death Surgery, Traded 6-Layer Product Absorption,

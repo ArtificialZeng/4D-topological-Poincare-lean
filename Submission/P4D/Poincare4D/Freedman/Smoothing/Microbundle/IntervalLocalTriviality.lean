@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.MicrobundlePullback
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-! Finite interval subdivisions obtained from the actual local microbundle charts. -/
 
 noncomputable section

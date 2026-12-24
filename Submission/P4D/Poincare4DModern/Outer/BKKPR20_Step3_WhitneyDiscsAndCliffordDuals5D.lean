@@ -6,6 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — Constructive Inner Whitney Discs, Thin Superellipsoid Linking Duals,

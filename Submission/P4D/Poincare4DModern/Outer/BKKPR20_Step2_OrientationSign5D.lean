@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The geometric sign generator for Step 2

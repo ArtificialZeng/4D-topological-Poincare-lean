@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CleanRebase4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step D — Module 03D2B1: General Vertical-Corridor `L_safe` Triple-Point Barrier & Collar-Contained Rebase

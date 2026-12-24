@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SequentialWhitneyFam
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 The compact transverse Whitney family selected in natural-number order

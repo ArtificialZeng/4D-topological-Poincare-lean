@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SequentialPendingCan
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Stage 4 on actual pairwise-separated retained base charts. The free
 thinning threshold is selected only after the protected half bands and

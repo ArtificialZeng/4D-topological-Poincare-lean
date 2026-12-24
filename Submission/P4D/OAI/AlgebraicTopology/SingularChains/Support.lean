@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Subcomplex
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Singular
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

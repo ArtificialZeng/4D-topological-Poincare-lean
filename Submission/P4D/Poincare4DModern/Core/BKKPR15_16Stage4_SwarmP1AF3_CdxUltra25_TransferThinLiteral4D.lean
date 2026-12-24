@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ThinBodyModel4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 A literal positive-width parametrization of the transfer donor. The full-width

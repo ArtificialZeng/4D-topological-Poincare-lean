@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.GPTLead29MixedHitPuncture4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # ChildALead Module 02A: Prop. 16.2 Usable Parallel Transverse-Surface Copies & Intersection Tagging

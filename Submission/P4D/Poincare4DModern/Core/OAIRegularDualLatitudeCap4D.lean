@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A genuine regular smooth cap cut from the V3 transverse sphere
 at a small standard stereographic latitude. This is a framed

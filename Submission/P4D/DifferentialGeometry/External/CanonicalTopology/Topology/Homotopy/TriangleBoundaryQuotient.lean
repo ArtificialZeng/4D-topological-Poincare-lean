@@ -3,6 +3,8 @@ import Mathlib.Topology.ContinuousMap.Compact
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The actual triangle frontier as a quotient of its three ordered edges -/
 

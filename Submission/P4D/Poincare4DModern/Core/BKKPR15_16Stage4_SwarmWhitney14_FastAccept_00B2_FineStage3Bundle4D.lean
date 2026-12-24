@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney04H2_Cl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # SwarmWhitney14 FastAccept 00B2: CrossGeneric Fine-Scale Stage 3 Bundle (`S3` + `slipChart`)

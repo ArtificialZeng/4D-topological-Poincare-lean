@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Explicit Affine Straight-Chord 4D Tubular Chart on Actual Partner Cap `G.C y` (`SwAlphaBody_05`)

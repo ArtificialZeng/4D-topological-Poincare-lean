@@ -6,6 +6,8 @@ import Submission.P4D.CompatibleFaceOverlap
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual Kan fibrations for the four original local handle pairs. We consume
 the existing geometric standard-face lift on the literal germ quotient; no

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Group A0C7C: Manifold-Level Back-Arc Swap Diffeomorphism Family (`swA0C7C_backSwap_diffeo_family`)

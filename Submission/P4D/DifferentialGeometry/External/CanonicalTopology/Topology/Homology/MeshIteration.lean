@@ -3,6 +3,8 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Finite original chains and iterated geometric mesh shrinking -/
 

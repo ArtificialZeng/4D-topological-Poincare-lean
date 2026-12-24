@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.GPTLead29MixedHitPuncture4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! On the fixed selected body, the physical mixed hit pins the original
 puncture, the actual paired sphere, the budgeted base exit, and the

@@ -6,6 +6,8 @@ public import Mathlib.Topology.MetricSpace.Kuratowski
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Metrizable.Urysohn
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

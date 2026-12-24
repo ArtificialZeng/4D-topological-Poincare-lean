@@ -6,6 +6,8 @@ import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits HomologicalComplex
 

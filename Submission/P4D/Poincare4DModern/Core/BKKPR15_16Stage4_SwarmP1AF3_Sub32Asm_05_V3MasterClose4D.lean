@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` V3 Dedicated Closer — Module 05: Unconditional `F3-Sub3` (`V3`) & 2-Leaf `hP1A_v3` Master Closure!

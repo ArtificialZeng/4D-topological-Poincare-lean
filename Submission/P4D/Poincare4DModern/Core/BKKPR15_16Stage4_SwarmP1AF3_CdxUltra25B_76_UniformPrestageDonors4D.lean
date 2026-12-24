@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reserve finitely many literal donors at every Stage-0 receiver before
 Stage-1 selection. All actual later Stage-1 pieces avoid the same

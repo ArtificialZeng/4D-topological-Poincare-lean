@@ -9,6 +9,8 @@ set_option maxSynthPendingDepth 3
 
 
 set_option autoImplicit false
+
+noncomputable section
 noncomputable section
 open CategoryTheory Simplicial Opposite
 open Convexity.StdSimplex (coordinateHomeomorph)

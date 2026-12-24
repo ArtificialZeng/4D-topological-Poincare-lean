@@ -7,6 +7,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 namespace DifferentialGeometry.Topology
 
 theorem eq_of_no_update_between

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothWitnessRecontro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A single locally finite prepared geometric smooth neck witness suffices:
 new controls may be chosen at every DET scale without changing any geometry.

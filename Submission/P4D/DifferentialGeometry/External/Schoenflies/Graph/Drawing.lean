@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.Degree
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Plane graphs

@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Bounded
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The polygonal Jordan curve theorem

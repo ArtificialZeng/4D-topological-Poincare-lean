@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The fixed neck point is a separate finite obstacle, not a round hole
 that could overlap a puncture. The strip is smooth with uniform width. -/

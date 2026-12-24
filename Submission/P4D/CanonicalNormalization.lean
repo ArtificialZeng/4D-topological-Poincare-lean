@@ -7,6 +7,8 @@ import Submission.P4D.LocalPointInverse
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Two actual formal homotopies from arbitrary original point-germ data
 meet at the same normalized endpoint. The regular germ is produced, not input. -/

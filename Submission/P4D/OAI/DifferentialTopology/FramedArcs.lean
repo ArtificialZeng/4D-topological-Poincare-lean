@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.FramedHandles
 public import Submission.P4D.OAI.DifferentialTopology.GeneralPosition
 public import Submission.P4D.OAI.DifferentialTopology.Homotheties
 
+noncomputable section
+
 /-! Thickening an arc with prescribed germs at its endpoints. -/
 
 namespace OAI

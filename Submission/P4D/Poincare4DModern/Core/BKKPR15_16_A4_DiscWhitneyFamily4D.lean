@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4PiecePrepared4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Disc–Disc Whitney Pairing, Simultaneous Strips, Oriented Collars, and Framed Whitney Discs

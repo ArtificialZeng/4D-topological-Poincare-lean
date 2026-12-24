@@ -11,6 +11,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothDETInterface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Skyscrapers Are Standard (BKKPR Theorem 27.1 & Chapter 28.6)

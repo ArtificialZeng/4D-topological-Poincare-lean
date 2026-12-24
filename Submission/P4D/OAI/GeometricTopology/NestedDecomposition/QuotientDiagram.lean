@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.NestedDecomposition.Pockets
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Collapse
 
+noncomputable section
+
 /-! Approximation of two quotient maps by a homeomorphism relative to a prescribed region. -/
 
 namespace OAI

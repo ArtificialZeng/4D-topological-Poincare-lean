@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.RelativeHomotopies
 
+noncomputable section
+
 /-! Finite embedded graphs in an open set with trivial loop transport. -/
 
 namespace OAI

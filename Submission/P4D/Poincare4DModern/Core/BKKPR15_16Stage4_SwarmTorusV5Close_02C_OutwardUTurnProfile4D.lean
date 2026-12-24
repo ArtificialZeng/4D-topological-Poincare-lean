@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusGeom2B_01
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #63 — Frontier #3 `v5_canon` Closer — Module 02C: Localized Outward A-Cap U-Turn Core Curve

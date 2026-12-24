@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_Sub2L17_4Pr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1A — **Full Unconditional BKKPR Lemma 17.4** (`Sub2 + Sub3` Combined Closure!)

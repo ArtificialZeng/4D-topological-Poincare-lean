@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedSmoothGeometr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Recontrol the actual same geometric collar and prepared smooth neck
 witness. Only diameter certificates depend on the control function and

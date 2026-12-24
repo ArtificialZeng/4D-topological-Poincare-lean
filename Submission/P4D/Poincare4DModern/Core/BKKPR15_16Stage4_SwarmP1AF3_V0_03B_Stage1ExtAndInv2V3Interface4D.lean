@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_02
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 V3 Interface — Module 03B: `V0Stage1ExtClear`, `V0CanonicalInv2V3`, `BdyV2_02` Wiring & Direct `hP1A_v3` Reduction

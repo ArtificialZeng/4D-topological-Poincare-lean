@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Protective Route — Module 04C: Chord-to-Angle Seam Identity & Anisotropic `#235` Exit-Rim Rescaler

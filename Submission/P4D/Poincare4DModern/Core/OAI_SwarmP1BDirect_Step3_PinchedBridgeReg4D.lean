@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_IntrinsicStage4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 4B1: Signed Pinched Torus Regularity, Collar Twist & Exit Bounds

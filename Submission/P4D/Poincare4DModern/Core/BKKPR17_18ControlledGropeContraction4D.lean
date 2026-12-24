@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContractSurface4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual two-stage symmetric contraction with control of the full
 framed image. This yields immersed smooth caps, not disjoint embedded

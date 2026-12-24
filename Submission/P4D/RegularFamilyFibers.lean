@@ -3,6 +3,8 @@ import Mathlib.Topology.IsLocalHomeomorph
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A genuine parameter-preserving total local homeomorphism has local
 homeomorphism fibers. Joint continuity alone is not used as regularity. -/

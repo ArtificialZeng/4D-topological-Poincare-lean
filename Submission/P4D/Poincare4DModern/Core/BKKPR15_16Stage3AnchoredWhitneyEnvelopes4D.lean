@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalCancellationRed
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Fixed, incident Whitney-carrier envelopes for the global Casson stage.
 The Whitney carriers may meet one another; neither their interiors nor the

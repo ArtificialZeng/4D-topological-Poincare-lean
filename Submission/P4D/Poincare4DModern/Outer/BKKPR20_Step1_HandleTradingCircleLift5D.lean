@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — 4D Smooth Circle Isotopy (`2 < 4`, `3 < 4`) & 5D Collar-Twist Lifting

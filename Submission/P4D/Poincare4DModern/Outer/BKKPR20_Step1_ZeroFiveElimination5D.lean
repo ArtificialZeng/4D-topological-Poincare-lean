@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseSmaleUnconditional5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D `0/5`-Handle Elimination (`WallTrappedZeroFiveEliminationHyp5D`)
@@ -4195,7 +4197,7 @@ private theorem move_single_crit_down_zf
         (∀ q ∈ critSet, q ≠ p_i → st'.F q.1 = st0.F q.1) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | _ n ih =>
       intro st0 hpi_lo0 hidx0 hcard
       by_cases hlt_hi : st0.F p_i.1 < hi
       · exact ⟨st0, ∅, ∅, isCompact_empty, Set.empty_subset _, isCompact_empty, Set.empty_subset _,

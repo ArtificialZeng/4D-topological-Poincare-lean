@@ -5,6 +5,8 @@ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # DS-010: a relatively compact open Euclidean cell through finitely many original points

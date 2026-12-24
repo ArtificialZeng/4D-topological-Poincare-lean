@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SelectedActualWhitne
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The remaining single move is on the selected actual Whitney family
 with its certified inner genericity, not an arbitrary abstract collar

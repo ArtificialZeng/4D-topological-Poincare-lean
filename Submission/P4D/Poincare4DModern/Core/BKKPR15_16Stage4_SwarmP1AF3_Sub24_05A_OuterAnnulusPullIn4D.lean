@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AmbientWhitneyPostco
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step E.1 — Module 05A: Simultaneous Outer-Annulus Pull-In (`Sub24_05A_OuterAnnulusPullIn4D`)

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09A_Cap
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09B1 — Engine 1: Collar-Preserving Normal Shears, Simultaneous `CrossGeneric_v4`, and Central-Supported Cap General Position

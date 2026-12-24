@@ -1,6 +1,8 @@
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.FoldCubeCoordinates
 
+noncomputable section
+
 /-!
 # Simplex faces and cube concatenation
 

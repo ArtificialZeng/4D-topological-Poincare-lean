@@ -5,6 +5,8 @@ import Submission.P4D.CubeExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 The actual initial collar family, retaining the real correction support T and

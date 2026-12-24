@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Diameter
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

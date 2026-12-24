@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.Commutators
 public import Submission.P4D.OAI.DifferentialTopology.IsotopyConjugation
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FingerCoordinates
 
+noncomputable section
+
 /-! The displacement of the moving sheet in the height coordinate of a finger chart. -/
 
 namespace OAI

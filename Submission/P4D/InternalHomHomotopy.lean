@@ -4,6 +4,8 @@ import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine simplicial homotopies are preserved by each internal-hom functor. -/
 

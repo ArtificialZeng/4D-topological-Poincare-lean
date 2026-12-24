@@ -16,6 +16,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 open Metric Module Set
 open scoped RealInnerProductSpace
 

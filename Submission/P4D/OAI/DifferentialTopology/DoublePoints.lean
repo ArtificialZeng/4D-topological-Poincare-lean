@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.GenericImmersions
 
+noncomputable section
+
 /-! Transversality of the coincidence equation for maps with a common parameter. -/
 
 namespace OAI

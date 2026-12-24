@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.PolyPath
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Polygonal connectedness over a carrier

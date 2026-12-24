@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.DimensionBounds
 
+noncomputable section
+
 /-! Relative perturbations into general position. -/
 
 namespace OAI

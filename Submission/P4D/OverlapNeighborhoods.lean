@@ -4,6 +4,8 @@ import Mathlib.Topology.Sets.Opens
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 noncomputable section
 open Set Topology Filter

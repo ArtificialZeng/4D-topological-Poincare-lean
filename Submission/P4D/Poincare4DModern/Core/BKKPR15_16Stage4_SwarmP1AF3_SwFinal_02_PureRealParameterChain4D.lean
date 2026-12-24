@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Link
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final Endgame Pure-Real Quantitative Parameter Chain (`SwFinal_02`)

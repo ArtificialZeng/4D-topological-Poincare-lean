@@ -6,6 +6,8 @@ import Mathlib.Data.Fintype.EquivFin
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual coordinate moves and their original-space extension. The full original
 producer still has to construct this precompact cell using the separate DS010 proof. -/

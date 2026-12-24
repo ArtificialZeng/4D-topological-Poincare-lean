@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.HornRepresentati
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Finite closed-cover pasting of actual bundle-map representatives. The
 domains are genuine open section neighborhoods. Compatibility is required only

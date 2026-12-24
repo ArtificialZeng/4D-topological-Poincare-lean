@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ChangeFrames
 public import Submission.P4D.OAI.DifferentialTopology.GluedTopology
 
+noncomputable section
+
 /-! Construction of the result of surgery and its smooth retraction. -/
 
 namespace OAI

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderInteriorOpen
 
+noncomputable section
+
 /-! Actual spatial doubling in the fixed attaching-side coordinate. The map
 on the inside may mix every coordinate; no side-preserving product-family
 assumption is used. The extension by identity is constructed and proved

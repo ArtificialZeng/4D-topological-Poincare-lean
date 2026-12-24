@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothFramedDET
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Elimination, Chain Folding, Parallel Slides & 2/3-Handle Cancellation

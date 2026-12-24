@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AssembleSurface
 
+noncomputable section
+
 /-! A single framed stage with optional caps at the outgoing circles. -/
 
 namespace OAI

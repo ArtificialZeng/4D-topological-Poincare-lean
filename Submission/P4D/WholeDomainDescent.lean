@@ -4,6 +4,8 @@ import Submission.P4D.FormalDiskNeighborhood
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The contraction on genuine compact convex spatial germs. All choices
 are proved independent using a convex neighborhood of the entire set. -/

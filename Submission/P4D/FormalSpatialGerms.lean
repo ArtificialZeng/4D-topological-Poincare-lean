@@ -3,6 +3,8 @@ import Submission.P4D.RebaseRepresentative
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual formal spatial germs. Both the domain and the base map are genuine
 data. Agreement uses one spatial neighborhood uniformly in the parameter,

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_DepthTree4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1A — Sublemma 1A.6: 2-Color Adaptive `r`-Shell Separation (`9 → 7`)

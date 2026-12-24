@@ -4,6 +4,8 @@ import Mathlib.Analysis.Normed.Module.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 open scoped Simplicial

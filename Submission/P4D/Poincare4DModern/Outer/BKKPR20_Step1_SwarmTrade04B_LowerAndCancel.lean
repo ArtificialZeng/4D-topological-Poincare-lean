@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeRadialSchedule
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Trade 04B — Directed Lower-and-Cancel Engine

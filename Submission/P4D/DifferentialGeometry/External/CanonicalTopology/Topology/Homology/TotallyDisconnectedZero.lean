@@ -3,6 +3,8 @@ import Mathlib.Topology.Connected.TotallyDisconnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual degree-zero homology of a totally disconnected space -/
 

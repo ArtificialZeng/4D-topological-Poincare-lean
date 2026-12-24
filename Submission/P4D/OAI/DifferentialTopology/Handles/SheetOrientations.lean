@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PatchNeighborhoods
 public import Submission.P4D.OAI.DifferentialTopology.Handles.LocalPathsInPatches
 
+noncomputable section
+
 /-! Local meridian values along a sheet with a defining submersion. -/
 
 namespace OAI

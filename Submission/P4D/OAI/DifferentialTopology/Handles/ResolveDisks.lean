@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.UniformRadius
 
+noncomputable section
+
 /-! Replacing intersecting disks by disjoint towers using meridian supports. -/
 
 namespace OAI

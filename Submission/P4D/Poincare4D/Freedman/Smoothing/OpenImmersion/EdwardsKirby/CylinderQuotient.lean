@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderPasting
 import Mathlib.Topology.Instances.AddCircle.Defs
 
+noncomputable section
+
 /-! Descend the actual pasted cylinder to the actual period-eight circle product.
 The quotient relation is the native AddCircle relation, not a kernel defined
 from the desired output. Joint parameter continuity is retained. -/

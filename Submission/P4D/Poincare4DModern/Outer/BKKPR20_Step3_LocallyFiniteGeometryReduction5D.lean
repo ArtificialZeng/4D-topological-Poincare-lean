@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_LocallyFiniteControlC
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Refine the geometry reduction: no uniform original-radius spread is needed
 if the geometric families have a locally finite compact carrier cover. -/

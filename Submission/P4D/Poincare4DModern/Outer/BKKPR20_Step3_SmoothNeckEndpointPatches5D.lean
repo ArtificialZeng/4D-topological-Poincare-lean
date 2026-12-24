@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckCapInverse5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Fixed old endpoint-coordinate patches. These are selected before the
 neck scale and have compact complement in the old sphere. -/

@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_9
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Root Integration Adapters (`SwRootWire_01_EndgameRootAdapters4D`)

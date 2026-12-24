@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.MorseHandleFiltration5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global Wall-Barrier Potential, Wall-Avoiding Regular Cuts & Multi-Chamber Global Self-Indexing

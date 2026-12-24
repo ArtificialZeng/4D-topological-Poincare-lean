@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.NestedDecomposition.QuotientDiagram
 public import Submission.P4D.OAI.GeometricTopology.BallPair.Shrinking
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

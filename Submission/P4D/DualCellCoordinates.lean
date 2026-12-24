@@ -4,6 +4,8 @@ import Submission.P4D.BarycentricCoordinates
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set Classical
 open DifferentialGeometry.Topology

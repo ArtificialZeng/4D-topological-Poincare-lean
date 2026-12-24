@@ -2,6 +2,8 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+noncomputable section
+
 /-! Chain complexes in nonnegative degrees, their homology, and the induced maps. -/
 
 namespace OAI

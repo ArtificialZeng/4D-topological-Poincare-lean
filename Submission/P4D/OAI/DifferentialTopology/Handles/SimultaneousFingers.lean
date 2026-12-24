@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AxisChords
 
+noncomputable section
+
 /-! Performing a finite family of prescribed finger moves simultaneously. -/
 
 namespace OAI

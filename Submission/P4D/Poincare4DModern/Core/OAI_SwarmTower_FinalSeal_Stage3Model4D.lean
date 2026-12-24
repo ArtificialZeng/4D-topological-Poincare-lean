@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.ResolveCrossing
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Final Seal — Module 1: Explicit Stage-3 1-Kink Teardrop Model & Embedded `.second` Outlet Disk Geometry (`OAI_SwarmTower_FinalSeal_Stage3Model4D`)

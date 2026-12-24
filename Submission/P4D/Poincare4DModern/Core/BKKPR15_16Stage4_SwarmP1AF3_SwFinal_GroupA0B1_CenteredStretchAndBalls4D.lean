@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Link
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group A0B1: Centered Coordinate-1 Stretch & Two-Ball Wall Enclosure (`SwFinal_GroupA0B1`)

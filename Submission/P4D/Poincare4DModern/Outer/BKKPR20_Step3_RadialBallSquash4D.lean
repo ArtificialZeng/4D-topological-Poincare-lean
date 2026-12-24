@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldNormalFramingAndGeneric4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Four-dimensional radial squash for extending a local neck map
 

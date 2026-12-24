@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwFinal_InstC_01A`: Delayed-`r_exp` Donor Width-and-Expand Collar (`#521` Catch #3)

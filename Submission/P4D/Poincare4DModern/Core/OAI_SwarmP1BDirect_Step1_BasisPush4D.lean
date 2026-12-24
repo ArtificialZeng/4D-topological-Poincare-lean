@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_BasisPushPr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 — Zero-Hop Push-Off From `step1_surfaceBasisCoreSet S_B`

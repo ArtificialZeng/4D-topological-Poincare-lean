@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Preserve the local distinct-critical-value invariant of the actual
 cap-free initial self-indexing construction, for subsequent same-index moves. -/

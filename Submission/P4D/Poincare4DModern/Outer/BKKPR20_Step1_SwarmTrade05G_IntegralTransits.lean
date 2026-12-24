@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite exact transit pieces through regular regions: turn a
 height-parametrized positive-collinear segment into a genuine integral

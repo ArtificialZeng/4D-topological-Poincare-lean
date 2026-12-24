@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyDiscGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Additive margin refinement of the already compiled band-clearance
 gluing theorem. The two strict numerical margins on the boundary-twist

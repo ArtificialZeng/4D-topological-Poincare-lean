@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The compact inward product guard can be made small enough that
 its entire outer rim misses the old model interior support. -/

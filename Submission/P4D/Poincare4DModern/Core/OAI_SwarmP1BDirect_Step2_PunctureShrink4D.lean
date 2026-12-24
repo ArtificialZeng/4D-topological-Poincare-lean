@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 1A-0 (Puncture Shrink): Smooth Multi-Puncture Collar Compression (`OAI_SwarmP1BDirect_Step2_PunctureShrink4D`)

@@ -4,6 +4,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The literal simplicial set of spatial germs of regular parameter families.
 The parameters are the existing coordinate simplices; equality remains uniform

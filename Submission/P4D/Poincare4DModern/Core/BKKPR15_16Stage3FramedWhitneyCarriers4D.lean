@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AnchoredWhitneyEnvel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact controlled carriers of the actual framed mixed Whitney discs.
 Unlike an arbitrary control-small filling, these carriers contain the

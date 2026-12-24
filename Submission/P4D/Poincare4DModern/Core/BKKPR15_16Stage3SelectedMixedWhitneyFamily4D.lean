@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PreparedScales4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual orientation-normalized, simultaneously selected mixed Whitney
 discs at the finer initial scale. Their compact carriers are anchored to

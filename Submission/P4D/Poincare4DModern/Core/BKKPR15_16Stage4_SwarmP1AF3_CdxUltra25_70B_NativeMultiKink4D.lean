@@ -4,6 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The pure Euclidean part of the vendored A8_MultiKinkStage model,
 adapted to the active Lean package without its unregistered OAI

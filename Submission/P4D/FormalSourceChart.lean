@@ -3,6 +3,8 @@ import Submission.P4D.FormalGermSSet
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual contravariant transport of the original ambient formal germs
 through an open partial homeomorphism of source manifolds. -/

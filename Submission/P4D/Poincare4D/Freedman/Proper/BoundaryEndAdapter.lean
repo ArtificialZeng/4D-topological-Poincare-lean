@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualProductConsumer
 import Submission.P4D.DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
+noncomputable section
+
 /-! The unmarked-product adapter, immediately specialized to the literal capped
 cobordism. Boundary preservation is topological: the any-chart invariance-of-
 domain theorem is applied to a target chart composed with a homeomorphism.

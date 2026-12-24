@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Topology.Homeomorph.Lemmas
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

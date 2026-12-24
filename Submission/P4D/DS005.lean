@@ -5,6 +5,8 @@ import Submission.P4D.Assembly
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! # DS-005: the public contractible-cell engulfing theorem
 

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `C^∞` Transverse Crossing Straightening Charts & Global `CInfFramedDisc` Builder on Smooth 4-Manifolds

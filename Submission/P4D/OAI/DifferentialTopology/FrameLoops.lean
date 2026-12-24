@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.LinearGroupComponents
 
+noncomputable section
+
 /-! Homotopies and pointwise operations on loops of linear isomorphisms. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ShellBatch4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Level-4 Outlet Disks — Module 3: Cross-Index Separation & Frontier #5 Route (b) Assembly

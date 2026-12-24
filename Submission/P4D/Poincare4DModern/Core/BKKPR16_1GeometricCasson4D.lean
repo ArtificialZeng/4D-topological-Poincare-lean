@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Outer.ControlledHandleSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 16 Geometric Casson Pipeline & Controlled Simultaneous 4D Whitney Move

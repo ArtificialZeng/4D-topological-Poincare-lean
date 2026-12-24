@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.BasicTopology
 import Submission.P4D.DifferentialGeometry.Topology.Homology.HurewiczTwo
 import Submission.P4D.DifferentialGeometry.Topology.Homology.HurewiczThree
 
+noncomputable section
+
 /-!
 # Low homotopy groups of a punctured homotopy four-sphere
 

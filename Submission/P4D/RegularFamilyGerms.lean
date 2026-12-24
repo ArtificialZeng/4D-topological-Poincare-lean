@@ -3,6 +3,8 @@ import Submission.P4D.ParameterBaseChange
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof, Aarhus1970 p292: regular parameter families on neighborhoods of
 X, identified on one common open neighborhood, uniformly in the parameter.

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.StageCuts
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DiskFillingCriterion
 
+noncomputable section
+
 /-! The normal neighborhood near the incoming and outgoing circles of a surface. -/
 
 namespace OAI

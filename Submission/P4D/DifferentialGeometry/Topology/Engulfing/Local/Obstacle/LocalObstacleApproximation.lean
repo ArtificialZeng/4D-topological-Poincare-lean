@@ -4,6 +4,8 @@ import Mathlib.Topology.TietzeExtension
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

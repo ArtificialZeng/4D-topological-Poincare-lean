@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_CollarNeighborhoods5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Physical compact Whitney circles from the finite incident spherical strips.
 All forbidden point sets are forced by the actual original spheres and their

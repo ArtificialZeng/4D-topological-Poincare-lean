@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09B1_Cr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #64 — Frontier #2 M2 Prover (Module 3A): Fixed-Compact Smooth Cutoff & Self-Transversality Engine

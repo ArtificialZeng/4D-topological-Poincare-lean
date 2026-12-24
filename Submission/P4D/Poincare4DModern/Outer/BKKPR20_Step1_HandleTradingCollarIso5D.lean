@@ -6,6 +6,8 @@ import Mathlib.LinearAlgebra.Matrix.Block
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — `GL^+(n)` Smooth Path-Connectedness & General 5D Collar-Twist Engine

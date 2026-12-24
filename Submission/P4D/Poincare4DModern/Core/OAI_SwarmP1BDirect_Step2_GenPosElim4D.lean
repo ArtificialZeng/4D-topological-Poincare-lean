@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4C-1a: Collar-Preserving Triple/Bad-DP Elimination & Smooth Cap Lift (`OAI_SwarmP1BDirect_Step2_GenPosElim4D`)

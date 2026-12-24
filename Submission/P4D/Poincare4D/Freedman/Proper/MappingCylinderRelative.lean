@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.MappingCylinderFreeEndHEP
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
+noncomputable section
+
 /-!
 Immediate consumer: boundary-relative core inverse homotopy after transporting
 through an actual collar-absorption homeomorphism. On a mapping cylinder this

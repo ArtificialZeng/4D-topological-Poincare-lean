@@ -4,6 +4,8 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology
 

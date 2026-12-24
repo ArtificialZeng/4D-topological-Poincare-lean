@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4DualElim_ThimbleTorusMode
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Dual Elimination — Module 3: 1-Hop Star Control, Re-Rooted Initial Level-4 Caps, Dual Slices & Body-Clear Disk Families (`OAI_SwarmL4DualElim_BodyClearCaps4D`)

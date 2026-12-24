@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_FactoryDual_SeamHelpers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Localize the wide Case-A clearance requirement to the compact unit-normal
 limit locus of the bumped charts, instead of the entire exposed thick torus

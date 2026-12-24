@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual wide-body sphere-to-base annulus with radial separation
 and arbitrary exit-center proximity to the chosen Stage-1 seam.

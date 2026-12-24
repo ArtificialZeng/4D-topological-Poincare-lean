@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Subarc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The utility graph `K(3,3)` inside a plane graph

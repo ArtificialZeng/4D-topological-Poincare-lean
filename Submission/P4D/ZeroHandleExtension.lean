@@ -4,6 +4,8 @@ import Mathlib.Tactic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The genuine zero-handle case in Lashof's p<n reduction (Aarhus1970,
 pp312–313). The attaching part is proved empty from the literal D⁰×D⁴ model.

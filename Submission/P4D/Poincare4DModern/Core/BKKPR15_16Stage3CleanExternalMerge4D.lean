@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3TriplePoints4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Merge an actual prepared original-sheet external family with the
 finite compatible foreign-Whitney source patches. The Whitney framing,

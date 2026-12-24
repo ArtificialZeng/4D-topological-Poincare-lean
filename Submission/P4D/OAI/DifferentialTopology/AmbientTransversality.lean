@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.IsotopyExtension
 public import Submission.P4D.OAI.DifferentialTopology.GeneralPosition
 
+noncomputable section
+
 /-! Small ambient isotopies that put two maps in general position. -/
 
 namespace OAI

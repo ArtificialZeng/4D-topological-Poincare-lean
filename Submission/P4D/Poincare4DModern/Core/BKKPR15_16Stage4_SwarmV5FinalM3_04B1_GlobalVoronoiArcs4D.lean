@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM3_03B_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Frontier #2 Final M3 Part 04B1: Global Pushoff Offsets, Disjoint Arcs & Voronoi Open Separation (`SwarmV5FinalM3_04B1_GlobalVoronoiArcs4D`)

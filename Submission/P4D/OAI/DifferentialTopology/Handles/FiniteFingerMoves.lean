@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StableCommutators
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PropagateRelation
 
+noncomputable section
+
 /-! Reduction to a finite family of finger moves. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CollarCapture4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Capture the two actual local sheet patches in the selected collar chart
 by shrinking its width. The capture is proved by compactness and explicit

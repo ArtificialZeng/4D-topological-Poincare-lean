@@ -4,6 +4,8 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual singular chains become small for every open cover -/
 

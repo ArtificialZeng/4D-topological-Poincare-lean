@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Global BKKPR Chapters 15–16 over `TwoScaleProp16Interface4D` (Pillar 1A)

@@ -12,6 +12,8 @@ import Mathlib.Data.Bundle
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 section
 open Filter Module Set

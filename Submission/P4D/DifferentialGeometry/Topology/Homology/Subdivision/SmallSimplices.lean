@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Subdivision.Diamete
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 open scoped Simplicial

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.SimultaneousPlugs
 
+noncomputable section
+
 /-! Each subdivision stage records the identified closed sets and the remaining cells. -/
 
 namespace OAI

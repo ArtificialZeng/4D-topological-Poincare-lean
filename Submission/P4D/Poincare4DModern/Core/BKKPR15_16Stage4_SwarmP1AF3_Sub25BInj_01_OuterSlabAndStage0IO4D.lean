@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_03
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sub25BInj Module 01: Outer B-Collar Slab, Stage-0 `sub24_parCap0` `hIO`, and Inner-Half `M_B1` Reduction

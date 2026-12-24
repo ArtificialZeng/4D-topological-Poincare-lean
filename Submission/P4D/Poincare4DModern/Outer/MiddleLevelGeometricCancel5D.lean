@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MilnorCollarTwist5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Middle-Level 4D Geometric Handle-Slide Systems, Cobordism Collar-Twist Equivalence &

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleBoundedLift
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SupportedSlabFamily
 
+noncomputable section
+
 /-! # Deforming the original relative handle embedding
 
 The homeomorphism family is supplied by the actual relative torus lift,

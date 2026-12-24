@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SingularSimplexLoops
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SingularSimplexDescent
 
+noncomputable section
+
 /-!
 # Homotopy classes of pointed singular simplices
 

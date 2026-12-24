@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 A joint construction, not a theorem for an already frozen arbitrary Stage-1.

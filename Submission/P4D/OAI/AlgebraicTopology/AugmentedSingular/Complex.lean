@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.FaceSystem.Support
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexGeometry.Coordinates
 public import Mathlib.Topology.ContinuousMap.Basic
 
+noncomputable section
+
 /-! The augmented singular complex uses simplices with n vertices in degree n. -/
 
 namespace OAI

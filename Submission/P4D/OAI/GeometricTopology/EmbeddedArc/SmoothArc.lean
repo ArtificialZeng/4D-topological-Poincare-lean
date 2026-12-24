@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.ClosedSets
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

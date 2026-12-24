@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Pushout
 
+noncomputable section
+
 /-! Construction of a compact Hausdorff pushout for two embeddings. -/
 
 namespace OAI

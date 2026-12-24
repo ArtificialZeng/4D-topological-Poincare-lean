@@ -4,6 +4,8 @@ import Submission.P4D.BufferedFiniteManifoldComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! From the original D representatives to all selected actual closed shells.
 The produced data expose the exact sets, charts and finite order for the

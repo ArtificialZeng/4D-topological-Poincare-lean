@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled paths through the regular upper cobordism and unit-step block operations. -/
 

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_V2Assembly_LocalPert4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A relative Whitney-family replacement keeps the actual Stage-3 disc,
 dual and transverse-torus data fixed. The certificate below describes only

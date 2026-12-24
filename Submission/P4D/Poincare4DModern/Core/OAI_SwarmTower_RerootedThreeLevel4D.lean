@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_Level4CoreCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual terminal-sector separation for the recovered two-level chart.
 This keeps the signed classification, which the first cap-family wrapper

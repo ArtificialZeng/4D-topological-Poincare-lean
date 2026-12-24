@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Reduction5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Step 1B strengthened output for the Step 2 prescribed-control-map shell
 input. The geometric plan hypotheses are unchanged. -/

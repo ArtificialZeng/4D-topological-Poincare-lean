@@ -4,6 +4,8 @@ import Submission.P4D.ShrinkFormalDomain
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Ambient contraction respects the original uniform spatial germ relation.
 The common agreement source is pulled back over a real convex ball, uniformly

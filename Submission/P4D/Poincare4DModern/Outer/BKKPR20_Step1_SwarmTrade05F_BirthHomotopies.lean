@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05F_Schedul
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Genuine parameterized homotopies to the born attaching circles.
 They use the small protected chart balls chosen before the birth edits. -/

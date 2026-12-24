@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SphereExteriorSigns4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Recover actual current source transversality and no-double-point
 properties of a triple-cleaned Whitney core from its exact external

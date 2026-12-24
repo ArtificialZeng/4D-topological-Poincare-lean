@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothGropeSurgeryAndKirby13_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # SwBBPush Module 03: Universal 4D Local Normal-Bundle Re-Framing (`SmoothCap4D b` → Exact Local Chart)

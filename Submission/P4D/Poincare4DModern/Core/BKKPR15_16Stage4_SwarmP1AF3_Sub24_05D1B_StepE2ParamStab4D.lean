@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step E.2c (Parametric `K_par`) — Module 05D1B: Countable `Nat.rec` Stabilization (`M_0 → M_1`)

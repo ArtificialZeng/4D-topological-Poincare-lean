@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Explicit radial compression of the inward half of an annulus and
 normal-fiber thinning, fixed on the far outward collar. -/

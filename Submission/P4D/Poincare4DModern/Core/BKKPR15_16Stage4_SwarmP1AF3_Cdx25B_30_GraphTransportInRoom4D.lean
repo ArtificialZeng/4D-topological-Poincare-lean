@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A smooth graph taking its values in an arbitrary open planar room over
 a compact normal disk can be straightened relative to the complement.

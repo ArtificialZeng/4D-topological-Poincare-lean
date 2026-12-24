@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32Asm
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The compact image of the input disc only uses safe normal fibres.
 The source normal coordinate and its pushed position may vary independently. -/

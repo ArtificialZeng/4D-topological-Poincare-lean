@@ -8,6 +8,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.FramedSurface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Part (b) Module 1 — Coordinate Dictionary, 2D Torus Bridge & OAI-Aligned Framed Basis Transport (`OAI_A9_SeamAndTorusBridge4D`)

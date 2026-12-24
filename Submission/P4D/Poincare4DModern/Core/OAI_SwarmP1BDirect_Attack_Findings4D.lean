@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_RouteB4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #51 — Phase-B Adversarial Attack & Machine-Checked Verification on `OAI_SwarmP1BDirect_Skeleton4D`

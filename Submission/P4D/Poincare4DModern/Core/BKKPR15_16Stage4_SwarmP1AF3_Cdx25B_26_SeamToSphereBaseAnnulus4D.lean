@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! The regular base annulus begins arbitrarily close to the chosen
 Stage-1 seam and ends at the actual localized sphere hit. -/
 set_option autoImplicit false

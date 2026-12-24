@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Orientations
 public import Submission.P4D.OAI.DifferentialTopology.ThickeningOperations
 public import Submission.P4D.OAI.DifferentialTopology.ContinuousExtensions
 
+noncomputable section
+
 /-! Extending the framings at the ends of a handle. -/
 
 namespace OAI

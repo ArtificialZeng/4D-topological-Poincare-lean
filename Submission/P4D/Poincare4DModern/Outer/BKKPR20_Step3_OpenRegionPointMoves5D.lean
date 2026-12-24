@@ -3,6 +3,8 @@ import Mathlib.Topology.Connected.Clopen
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Point motion by smooth plane diffeomorphisms supported in an arbitrary
 open connected region. Unlike the basic ball lemma, this retains clearance

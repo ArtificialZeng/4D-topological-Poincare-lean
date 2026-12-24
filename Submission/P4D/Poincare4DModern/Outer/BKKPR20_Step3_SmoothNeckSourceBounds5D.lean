@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A6_EuclideanNeckPrimi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Control of the whole source neck and overlap strips in the cylinder of
 the Euclidean ambient blend. These are width-uniform, so the normal radius

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pointwise assembly: keep the frozen witness and all three data packages,
 but consume a single jointly chosen body and its two cap families. -/

@@ -3,6 +3,8 @@ import Submission.P4D.LashofHandleContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual closed rectangular-grid cells and their entire incoming overlaps.
 The ordering is time first, then spatial coordinates, with no compatibility input. -/

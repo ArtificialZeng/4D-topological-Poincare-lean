@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1B_Level4DualResolve4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Route (b) last-level separation in the actual manifold, using the
 A8 local stage construction independently at each selected .second

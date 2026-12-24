@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Single-Index `#235` Exit-Rim → Donor-Pole Direct Splice (`SwP1Wire_03A`)

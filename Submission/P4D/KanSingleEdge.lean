@@ -4,6 +4,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual edge representatives for fundamental-groupoid arrows in Kan complexes.
 The outer horn supplies an inverse edge; the inner horn composes two edges.

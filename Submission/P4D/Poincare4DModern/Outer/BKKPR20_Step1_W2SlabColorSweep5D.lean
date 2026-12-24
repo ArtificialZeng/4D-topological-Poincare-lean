@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2SlabColor5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite-height sweep of clopen colors in a downward-trapping radial
 chamber. The actual critical-level Morse attachments are used, not an
@@ -256,7 +258,7 @@ theorem w2_sweep_slab_colors_or_merging_core
     H _ a ha hab hreg_a C hC le_rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | _ m ih =>
     intro a' ha' hab' hreg_a' C' hC' hN
     let T := w2SlabCriticalValues S n R a' b
     by_cases hne : T.Nonempty

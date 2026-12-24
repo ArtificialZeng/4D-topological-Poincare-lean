@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney12_Thin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #41 — Clean Guiding-Arc and Disc-Avoiding Pipe Tubing (`SwarmWhitney12_ThinFToSeal_CleanPipe4D`)

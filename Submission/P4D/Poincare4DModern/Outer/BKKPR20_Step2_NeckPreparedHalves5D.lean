@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SeamLocality5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Opaque witnesses of the two preparatory regular upper-half operations.
 The constituent geometric operations are already proved. The existential

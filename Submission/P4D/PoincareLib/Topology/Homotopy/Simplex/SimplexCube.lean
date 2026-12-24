@@ -4,6 +4,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeSphere
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Topology.Homeomorph.Lemmas
 
+noncomputable section
+
 /-!
 # Closed simplex and cube pairs
 

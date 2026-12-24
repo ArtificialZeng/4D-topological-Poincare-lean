@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group C (`SwFinal_InstC`, Part B): Catch #2 Post-`S1` Cylinder Clearance (`ε_post`)

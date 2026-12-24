@@ -32,6 +32,8 @@ import Mathlib.Tactic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 noncomputable section
 

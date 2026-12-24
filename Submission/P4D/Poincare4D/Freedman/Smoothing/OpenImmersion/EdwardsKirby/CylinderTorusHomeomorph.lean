@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.C
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderQuotient
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderIdentity
 
+noncomputable section
+
 /-! Actual torus homeomorphisms obtained from the quantitative cylinder map.
 The original map supplies all data: source-interior openness is derived,
 quotient injection is already proved, and compact manifold IoD gives onto.

@@ -7,6 +7,8 @@ import Submission.P4D.EmptySpatialGermExt
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual zero-handle is D⁰ × D⁴. Its existing absolute differential
 comparison and literal empty attaching carrier supply strict relative data. -/

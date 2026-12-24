@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.Smooth4DSurgeryMoves
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4D Guiding-Arc Tubular Charts & Generic Embedded Arcs Avoiding 2D Traces

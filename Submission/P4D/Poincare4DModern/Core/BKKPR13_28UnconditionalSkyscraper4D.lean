@@ -7,6 +7,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 13, 18, 26–28: Unconditional Skyscraper Quotient, Automatic Design Package & Concrete Kirby-Tower Exhaustion

@@ -5,6 +5,8 @@ import Submission.P4D.ThreeHandleGeometry
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual original product-norm higher-handle cores. Neither product is
 asserted to have a norm-compatible inner product. The original core and

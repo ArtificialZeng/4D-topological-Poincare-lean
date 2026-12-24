@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CapArcCorePushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual regular cap extension past its attaching circle enters
 the interior of the parent torus. We compare its germ with the

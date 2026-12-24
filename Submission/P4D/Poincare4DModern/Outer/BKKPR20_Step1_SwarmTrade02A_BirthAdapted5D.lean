@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Trade 02A — `morseGrad2`-Adapted Simultaneous 5D `(2, 3)` Birth

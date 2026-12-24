@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The localized ambient sphere now exists from the actual frozen
 inputs. The only remaining input for the independent V2 construction

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.PeriodicCurve.Parametrization
 import Mathlib.Order.Interval.Set.IsoIoo
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

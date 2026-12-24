@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothRetracts
 
+noncomputable section
+
 /-!
 The differential of a map between smooth retracts is taken in their ambient vector spaces.
 Tangent projections give its restriction to the tangent spaces.

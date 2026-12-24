@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BIn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `Sub25BInj_08C1`: Parallel-Subcap Framing, Outer-Collar & Neck/Slab Primitives

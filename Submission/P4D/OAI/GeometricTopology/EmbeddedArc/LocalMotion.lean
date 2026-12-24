@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Approximation
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Transport
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

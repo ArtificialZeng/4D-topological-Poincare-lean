@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_SignedPipe_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2c2: Signed Clean Guiding-Arc Pipe Data (`OAI_SwarmP1BDirect_Step2_SignedPipe4D`)

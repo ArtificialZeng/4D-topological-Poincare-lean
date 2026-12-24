@@ -9,6 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 namespace Poincare4DModern.Core
 
 open Set Metric Topology Function Filter

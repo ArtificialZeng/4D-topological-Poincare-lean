@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Keep the Euclidean separator and unused width in the actual
 carrier base turn. The narrower strip lies strictly inside the existing

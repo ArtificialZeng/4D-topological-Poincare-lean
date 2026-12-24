@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyCircleControl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The regular strip maps of the selected mixed Whitney arcs. -/
 set_option autoImplicit false

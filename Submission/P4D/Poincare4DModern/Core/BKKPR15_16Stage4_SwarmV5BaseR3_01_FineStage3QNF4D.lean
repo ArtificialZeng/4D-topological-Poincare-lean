@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5BaseR3_01C_F
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm V5 Base R3 — Module 01: Unconditional Fine Stage 3 QNF Bundle (`SwarmV5FineStage3QNF`)

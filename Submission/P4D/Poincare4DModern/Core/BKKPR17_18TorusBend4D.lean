@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18ContractionAndPushOff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 17–18 — Smooth `w₀`-Subcaps & 90°-Bend Torus Neck (`BKKPR17_18TorusBend4D`)

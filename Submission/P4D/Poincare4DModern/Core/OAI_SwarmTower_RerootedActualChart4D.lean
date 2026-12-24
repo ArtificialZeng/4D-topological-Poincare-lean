@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_RimGuard4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual re-rooted local three-level chart with the full fixed-collar
 product guard. The chart image is ambient open and entirely in the

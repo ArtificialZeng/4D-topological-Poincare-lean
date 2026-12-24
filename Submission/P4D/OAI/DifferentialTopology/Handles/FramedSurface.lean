@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AttachingCircle
 
+noncomputable section
+
 /-! A surface with handles is equipped with a thickening and a framing along each outgoing circle. -/
 
 namespace OAI

@@ -11,6 +11,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 open CategoryTheory CategoryTheory.Limits Set
 
 universe u v

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingProtectedReba
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual ambient guide strips of the rebased pending arc data agree
 with the preselected original guide strips throughout their fixed

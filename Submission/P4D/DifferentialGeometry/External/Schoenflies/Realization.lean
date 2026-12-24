@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.TwoArcs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Realizing a polygonal Jordan curve as a `ClosedPolygon`

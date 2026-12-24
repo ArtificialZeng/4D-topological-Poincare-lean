@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_TightTubeExtension5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Dual lower-handle control and tight extension of the actual regular 2/3 cobordism -/
 

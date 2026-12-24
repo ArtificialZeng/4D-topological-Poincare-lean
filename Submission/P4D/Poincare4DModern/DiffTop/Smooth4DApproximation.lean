@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.ControlRadiusArithmetic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Hirsch–Whitney Relative Smooth `C^∞` Approximation on Smooth Manifolds & Controlled 4D Spanning Discs

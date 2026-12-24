@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TraceComparison
 public import Submission.P4D.OAI.DifferentialTopology.StereographicCharts
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18RelativeCapArcPushDown4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual distinct-sheet push-down on the selected parallel family,
 rather than a cap perturbation inside the former framing range. The

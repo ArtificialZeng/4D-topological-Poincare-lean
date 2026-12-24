@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_ShrinkLowerSlabContro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Initial transverse perturbation with slab control on both actual cobordisms -/
 

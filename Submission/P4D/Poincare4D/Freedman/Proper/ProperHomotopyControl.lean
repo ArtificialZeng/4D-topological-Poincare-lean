@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.CappedMaps
 
+noncomputable section
+
 /-! Minimal proper-homotopy operations consumed immediately by the actual
 capped-cobordism end construction. -/
 noncomputable section

@@ -12,6 +12,8 @@ import Mathlib.Topology.MetricSpace.Thickening
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The plane, and the compactness toolkit

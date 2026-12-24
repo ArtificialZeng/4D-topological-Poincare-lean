@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerHandl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1 (Part F) — Pure 3-Handle Smooth Morse Layer Package via Exact `-F` Duality

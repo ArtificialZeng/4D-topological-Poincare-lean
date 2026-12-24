@@ -5,6 +5,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Compression of an entire ORIGINAL closed chart ball, inside its actual partial
 chart source. No fitted homeomorphism is supplied. -/

@@ -5,6 +5,8 @@ import Mathlib.Topology.UnitInterval
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

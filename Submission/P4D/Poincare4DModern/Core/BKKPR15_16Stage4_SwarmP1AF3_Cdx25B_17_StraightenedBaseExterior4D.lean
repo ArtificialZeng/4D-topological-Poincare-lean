@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The straightening in the punctured-sphere interface preserves the
 entire retained-base set and its normal radial exterior. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite-family relative cap perturbation. This isolates and repairs the
 first induction of the previously unbuilt BKKPR17_18PushOffApply4D file;

@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Open-Torus Upper Seam Link & Retained-Base Factory (`SwP1Wire_03B2`)

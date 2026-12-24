@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.MicrobundleGerms
 import Submission.P4D.Poincare4D.PunctureContractibility
 import Mathlib.Geometry.Manifold.HasGroupoid
 
+noncomputable section
+
 /-! The actual puncture, with its existing subtype topology and the open
 submanifold atlas induced from the original topological manifold atlas. -/
 noncomputable section

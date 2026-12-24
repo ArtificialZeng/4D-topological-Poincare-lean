@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Groups.HomotopyMap
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.SimplexCube
 import Submission.P4D.PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularHomologyClass
 
+noncomputable section
+
 /-!
 # Homotopy classes mapped to singular homology
 

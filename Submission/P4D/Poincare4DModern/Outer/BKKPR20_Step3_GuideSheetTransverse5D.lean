@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_EndpointDeterminants5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An exact sheet capture gives an invertible transition from any regular
 actual sheet parametrization into the vertical coordinate plane of the

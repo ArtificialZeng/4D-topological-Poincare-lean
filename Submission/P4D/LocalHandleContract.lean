@@ -3,6 +3,8 @@ import Submission.P4D.EmbeddingCoordinates
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! One common output contract. Its existence will be proved by five actual
 index adapters; it is not an assumption of the final original-map consumer. -/

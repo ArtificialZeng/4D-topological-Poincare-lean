@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact annular cutoff flows retain both radial spread and one-direction
 wall trapping. These cutoffs are in genuinely bounded radial bands, not

@@ -3,6 +3,8 @@ import Mathlib.Topology.Homotopy.Contractible
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual homology under homotopy equivalences and contractions -/
 

@@ -5,6 +5,8 @@ import Mathlib.Geometry.Manifold.Metrizable
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual stage construction on the original puncture. Both the global formal
 seed and a genuine compact exhaustion are produced from the original hypothesis.

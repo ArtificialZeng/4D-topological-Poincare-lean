@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4PieceV3Handoff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A single pending-label cancellation on the actual selected, globally
 compatible Whitney geometry. Full genericity and the global pairing and

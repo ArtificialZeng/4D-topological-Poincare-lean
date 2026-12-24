@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_1
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Paths along the actual stage-one torus core and retained Whitney sheet. -/
 set_option autoImplicit false

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Convex real-wall footprints to enriched controlled supply

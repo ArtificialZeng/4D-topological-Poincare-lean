@@ -6,6 +6,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! # Anchored normal-tube geometry (DS-001, new scope)
 

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth embedded arcs in dimension five avoiding closed countable smooth two-dimensional traces.
 The proof uses local chart perturbations with the Sard dimension inequalities

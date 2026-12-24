@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24P2_
 set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
+
+noncomputable section
 noncomputable section
 namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter

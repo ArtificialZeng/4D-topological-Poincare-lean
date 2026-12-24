@@ -9,6 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open CategoryTheory Opposite Simplicial
 open Convexity.StdSimplex
 

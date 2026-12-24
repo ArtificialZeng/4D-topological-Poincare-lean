@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.GluingCriterion
 
+noncomputable section
+
 /-!
 Realizing a tower as an iterated torus cut by fitting its successors in disjoint neighborhoods.
 -/

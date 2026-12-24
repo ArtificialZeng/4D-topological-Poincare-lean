@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1E_03A_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 (Prop. 18.1 Step 3) — Part 1A: 4-Band Detour Collar, Real-Normal Stage-6 Tube & Height-2 Horizontal Slice

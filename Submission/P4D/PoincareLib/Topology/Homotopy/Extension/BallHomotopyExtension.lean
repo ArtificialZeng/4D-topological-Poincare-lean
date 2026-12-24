@@ -4,6 +4,8 @@ import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homotopy.Affine
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-!
 # Homotopy extension over a normed ball
 

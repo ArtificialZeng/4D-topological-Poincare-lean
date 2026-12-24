@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CapExitParent4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Body-relative surgery interface audit.
 

@@ -5,6 +5,8 @@ import Submission.P4D.NeighborhoodLiftTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The four literal local handles now accept any source neighborhood of
 the core and any original attaching germ. Compression is proved, not assumed. -/

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.BallMaps
 
+noncomputable section
+
 /-! A relative form of Bing's shrinking criterion. -/
 
 namespace OAI

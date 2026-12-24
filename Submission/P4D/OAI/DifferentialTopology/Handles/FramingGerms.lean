@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.FourFrameLoops
 public import Submission.P4D.OAI.DifferentialTopology.FixingAVector
 public import Submission.P4D.OAI.DifferentialTopology.MatchingFrames
 
+noncomputable section
+
 /-! Homotopy classes of loops of frames and their invariance under equality of germs. -/
 
 namespace OAI

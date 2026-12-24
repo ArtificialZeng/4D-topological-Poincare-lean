@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_CancelLocalPart123
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace Poincare4DModern.Outer
 

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxUltra3A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Source-chart private model domains

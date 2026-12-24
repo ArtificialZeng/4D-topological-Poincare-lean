@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18TripleFreeCaps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # V2Assembly — Smooth Arc Concatenation, Uniform Thinning & Triple-Free External Prep

@@ -4,6 +4,8 @@ import Submission.P4D.PhysicalCoreCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact whole-ambient threshold matching for the four real handle models. -/
 noncomputable section

@@ -5,6 +5,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+noncomputable section
+
 /-!
 # A signed local plumbing with an actual Hausdorff realization
 

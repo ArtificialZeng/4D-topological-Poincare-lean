@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Spheres.SphereTopol
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Metric Set unitInterval
 open scoped ContinuousMap

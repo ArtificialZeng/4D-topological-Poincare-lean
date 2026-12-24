@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_21
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.5` Direct Seal — Module 02A: `NoPar` Witness, Exact Frozen-Seam Equivalence & Pure `K_par = ∅` `Sub2` Closure

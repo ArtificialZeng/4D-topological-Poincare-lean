@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Sphere.SphereDiskExtension
 import Submission.P4D.DifferentialGeometry.Topology.ClosedCover
 import Submission.P4D.Poincare4D.BasicTopology
 
+noncomputable section
+
 /-! Closed-disk pasting for actual chart disks; the source is the reference
 library's literal Euclidean closed unit disk. -/
 noncomputable section

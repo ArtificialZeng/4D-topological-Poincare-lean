@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Frames
 public import Submission.P4D.OAI.DifferentialTopology.Gluing
 
+noncomputable section
+
 /-! Prescribing an orientation locally and gluing compatible orientations. -/
 
 namespace OAI

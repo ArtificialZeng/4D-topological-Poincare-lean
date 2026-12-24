@@ -5,6 +5,8 @@ import Submission.P4D.ShrinkFormalDomain
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Restriction of the actual normalized extension is the SAME previously
 constructed point normalizer, with its original ambient tangent pairs. -/

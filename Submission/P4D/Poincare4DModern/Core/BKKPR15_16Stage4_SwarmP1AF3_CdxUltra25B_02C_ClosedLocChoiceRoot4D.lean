@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An actual Stage-1 witness with closed local-fill clearance suffices.
 Use it to construct the tight selected body and consume only its

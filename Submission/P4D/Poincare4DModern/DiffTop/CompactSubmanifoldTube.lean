@@ -15,6 +15,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth Compact-Neighborhood Euclidean Embedding & Canonical `C^∞` Normal Tubular Retraction

@@ -11,6 +11,8 @@ import Mathlib.Analysis.Convex.PathConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Polygonal paths

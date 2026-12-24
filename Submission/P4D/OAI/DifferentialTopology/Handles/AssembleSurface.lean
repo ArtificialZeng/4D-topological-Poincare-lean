@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.GluingValues
 
+noncomputable section
+
 /-! Inserting framed surfaces into the punctures of a larger disk. -/
 
 namespace OAI

@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — Linked Prop. 18.1 Step 1 Piece-1 Interface & Dual-Room Splitter

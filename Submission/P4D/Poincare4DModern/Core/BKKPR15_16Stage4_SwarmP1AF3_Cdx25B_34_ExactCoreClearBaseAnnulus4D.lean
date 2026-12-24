@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Instantiate the relative annulus at an actual Stage-1 seam and actual
 V2 sphere. All Round-1 exact dual cores, including the own neck/slab,

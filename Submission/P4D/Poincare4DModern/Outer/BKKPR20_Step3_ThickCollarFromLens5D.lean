@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_ThickLensComposition5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A thin ambient Whitney-circle chart on two embedded original sheets
 produces a thick Whitney collar of the required rectangular model, by exact

@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.DiscEmbeddingInterface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # 5D Controlled Handlebody Cancellation, Simultaneous Whitney Isotopies & Product Gluing

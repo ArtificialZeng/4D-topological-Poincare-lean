@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05G_BirthOu
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Join the untouched approach/departure strip, the blended annulus,
 and the inner attaching sphere into a single exact integral transit. -/

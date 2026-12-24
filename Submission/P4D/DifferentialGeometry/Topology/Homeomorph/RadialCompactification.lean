@@ -9,6 +9,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.Composition
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Metric Filter Topology
 

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05G_Regular
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #6 Final Seal — Level-Shift & Equi-Height Separation Engine (`05J_LevelShiftEngine`)

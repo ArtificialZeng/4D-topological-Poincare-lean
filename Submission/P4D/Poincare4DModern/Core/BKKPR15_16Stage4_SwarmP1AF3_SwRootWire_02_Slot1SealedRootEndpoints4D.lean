@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S24C_07_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Root Integration — Module 02: Unconditional Slot-1 (`Sub2.4`) Closure into Frozen `hP1A_v3`

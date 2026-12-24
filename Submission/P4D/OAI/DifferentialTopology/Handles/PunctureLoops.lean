@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RectangleBoundary
 public import Submission.P4D.OAI.DifferentialTopology.LinearGroupComponents
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

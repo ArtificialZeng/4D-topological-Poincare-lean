@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A closed obstacle may meet the actual attaching boundary of a child.
 This does not obstruct normal thinning on its open disk: an open-end

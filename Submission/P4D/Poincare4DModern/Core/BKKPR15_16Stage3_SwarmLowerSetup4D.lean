@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SphereStripPatchTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual source isolation, boundary-in-guide recovery, disc-strip sign
 transport, and closed obstacles for the stationary lower-side Casson Fig. 15.9

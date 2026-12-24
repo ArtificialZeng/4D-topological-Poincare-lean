@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIControlledTransverseFactory4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The V3 assembly residual after actual meridian properness,
 controlled generic top-cap perturbation and the parallel transverse

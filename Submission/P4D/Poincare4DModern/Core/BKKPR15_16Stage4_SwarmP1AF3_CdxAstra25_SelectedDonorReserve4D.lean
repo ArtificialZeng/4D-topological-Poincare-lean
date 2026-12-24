@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Real punctured donors indexed by the actual selected cap crossings
 of one separated Stage-1 handoff. Each donor uses a normal strip below

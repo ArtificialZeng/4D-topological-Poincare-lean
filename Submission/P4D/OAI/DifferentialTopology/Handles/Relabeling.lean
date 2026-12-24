@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AttachTrace
 public import Submission.P4D.OAI.DifferentialTopology.AmbientIsotopies
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

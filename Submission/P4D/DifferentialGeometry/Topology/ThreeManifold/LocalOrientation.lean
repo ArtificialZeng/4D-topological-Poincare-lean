@@ -20,6 +20,8 @@ import Mathlib.Analysis.Normed.Group.Bounded
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

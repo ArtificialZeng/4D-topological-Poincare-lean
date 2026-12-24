@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeSimplexCoordinates
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Separation.Hausdorff
 
+noncomputable section
+
 /-!
 # Descent along cube coordinates
 

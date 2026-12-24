@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIControlledInessential4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled simultaneous disk fills on arbitrary families of loops
 anchored to the same grope carrier. This supplies the diameter bound

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.KirbyGropeModel4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Full BKKPR Proposition 16.1 Multi-Crossing Resolution & Proposition 16.2 Disjoint Isolation

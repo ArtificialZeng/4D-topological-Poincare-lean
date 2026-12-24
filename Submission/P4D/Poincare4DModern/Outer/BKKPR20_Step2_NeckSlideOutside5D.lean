@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckLiftEndpoint5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Outside locality of the individual actual upper-half operations. These
 lemmas compose without reducing the nested geometric half constructions. -/

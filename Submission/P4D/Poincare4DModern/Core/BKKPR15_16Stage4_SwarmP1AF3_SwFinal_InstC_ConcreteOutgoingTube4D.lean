@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group C (`SwFinal_InstC`): 4-Zone → `hOut_sub` + 9-Field `SwFinalInstCPack` + `SwFinal_OutEnv`

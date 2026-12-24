@@ -5,6 +5,8 @@ import Mathlib.CategoryTheory.Equivalence
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 A genuine simplicial homotopy induces a natural isomorphism on fundamental groupoids.

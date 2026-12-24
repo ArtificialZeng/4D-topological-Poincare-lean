@@ -4,6 +4,8 @@ import Submission.P4D.FiniteAnnularIteration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Construct the actual countable sequence by repeatedly executing the proved
 finite compact-chart construction. Each link retains its literal finite history.

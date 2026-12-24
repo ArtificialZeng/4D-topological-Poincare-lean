@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexThreeSupportedFamily
 
+noncomputable section
+
 /-! Actual original-index-three deformation. The bounded producer, full
 radial/Alexander family, same-original-e composition and arbitrary compact-time
 neighbourhood control are all constructed here with no output certificate input. -/

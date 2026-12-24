@@ -4,6 +4,8 @@ import Submission.P4D.LocalDeformationComposition
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual all-index handle correction supplies the accepted finite
 composition operator. No deformation/endpoint certificate is a caller input.

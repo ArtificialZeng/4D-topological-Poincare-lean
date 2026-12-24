@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.MovingPoints
 
+noncomputable section
+
 /-! Smooth paths avoiding a set of small dimension. -/
 
 namespace OAI

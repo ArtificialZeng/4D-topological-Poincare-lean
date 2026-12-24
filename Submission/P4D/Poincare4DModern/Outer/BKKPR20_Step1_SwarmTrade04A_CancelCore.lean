@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Trade 04A — Core Building Blocks for Directed Lower-and-Cancel

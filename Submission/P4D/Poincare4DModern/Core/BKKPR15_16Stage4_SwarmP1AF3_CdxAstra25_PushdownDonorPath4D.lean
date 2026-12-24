@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Paths from selected cap crossings to the assigned transverse surfaces.
 The paths pass through the receiving Stage 1 and have positive clearance

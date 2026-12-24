@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM3_03_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Frontier #2 Final M3 Part 03B: Elementary 2D Segment-Dodging & Thinned 30-Field Assembly (`SwarmV5FinalM3_03B_SegmentDodging2D`)

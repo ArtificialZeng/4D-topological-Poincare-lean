@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.Smooth4DApproximation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — 4D Smooth Circle Isotopy Avoiding 1D Obstacles & 5D Collar-Twist Lifting

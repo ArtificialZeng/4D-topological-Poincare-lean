@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.FourManifoldOperations
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 4D Gropes, Capped Towers, Squeezing, Skyscraper Embeddings, and Controlled Assembly

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingBirthLif
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 20 Step 2C (Part 2) — Upper-Half Reparametrization, Extended Belt Chart, & Local Straightening

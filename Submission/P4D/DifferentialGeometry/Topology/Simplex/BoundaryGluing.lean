@@ -7,6 +7,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

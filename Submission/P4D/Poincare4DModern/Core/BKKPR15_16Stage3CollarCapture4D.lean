@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AmbientWhitneyArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local collar capture from the actual ambient guiding arcs and the
 locally finite original core family. Every core point in a sufficiently

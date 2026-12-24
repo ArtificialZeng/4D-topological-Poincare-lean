@@ -3,6 +3,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Abstract Skyscraper Standardness Assembly (BKKPR 2021, Chapter 27, Theorem 27.1)

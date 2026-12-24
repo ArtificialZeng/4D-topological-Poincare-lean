@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckSourceBound
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transfer of a regular Euclidean source neck through a smooth ambient
 map regular on the neck. The manifold local-injectivity field follows from

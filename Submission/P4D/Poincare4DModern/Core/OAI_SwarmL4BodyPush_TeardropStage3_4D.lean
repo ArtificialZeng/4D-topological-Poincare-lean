@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4BodyPush_StarDisk4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 4: Unconditional Multi-Kink `TowerStage .partiallyCapped` with Embedded Framed `.second` Teardrop Outlet Disks (`OAI_SwarmL4BodyPush_TeardropStage3_4D`)

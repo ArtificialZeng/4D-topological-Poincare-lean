@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 3: Quantitative `OG.one_connected_compl_eta` Controlled Fills, Two-Sided Smooth Relative Caps & `3`-Hop `p1bEps1` Scale Budget (`OAI_SwarmP1BDirect_Step2_InitialCaps4D`)

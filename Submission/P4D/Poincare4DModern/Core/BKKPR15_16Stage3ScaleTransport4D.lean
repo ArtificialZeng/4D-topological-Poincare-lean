@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalCancellationRed
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Choose the initial scale with headroom for both Whitney families, while
 retaining the existing prepared output structure. Radius enlargement does

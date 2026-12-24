@@ -4,6 +4,8 @@ import Submission.P4D.FormalReparam
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Convex-domain contraction in the original ambient tangent microbundle.
 The physical second point is in E, not in the domain subtype U. -/

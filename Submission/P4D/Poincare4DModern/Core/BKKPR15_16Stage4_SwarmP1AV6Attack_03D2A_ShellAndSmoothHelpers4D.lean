@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CleanRebase4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step D — Module 03D2A: Parametric `(c, L)`-Shell Band-Margin Re-Smoothing & Smooth Cover / Twist-Slot Helpers

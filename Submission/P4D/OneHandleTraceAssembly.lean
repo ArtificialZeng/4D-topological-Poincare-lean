@@ -4,6 +4,8 @@ import Submission.P4D.OneHandleTraces
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual original index-one attaching trace: the geometrically proved two
 closed disks of DS042, assembled with the original uniform regular germs.

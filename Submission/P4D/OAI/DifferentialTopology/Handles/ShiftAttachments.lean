@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.UncappedTowers
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ThickenFillings
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PairedFamilies
 
+noncomputable section
+
 /-! Crossing paths for translated attaching circles. -/
 
 namespace OAI

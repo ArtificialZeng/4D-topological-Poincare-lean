@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Assemble the unchanged V3 witness from the actual wide body directly.
 The full local-fill puncture-ball guard was an artefact of the old

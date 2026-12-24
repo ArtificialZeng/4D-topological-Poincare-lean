@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Full framed annular seam composition with a prescribed smoothing room.
 Both original boundary maps are preserved, with no framing-radius loss. -/

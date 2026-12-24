@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SupportedSignedEdits
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual spherical moving strip is a global smooth coordinate
 change on the punctured sphere. Local signed pairs arising in the

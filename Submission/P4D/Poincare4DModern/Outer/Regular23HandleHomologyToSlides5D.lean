@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.ControlledSingularHomology5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Self-Certifying Regular 2/3-Handle Homology, Pontryagin–Thom Boundary Formula, and Controlled Handle Slides

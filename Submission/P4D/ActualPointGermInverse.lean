@@ -4,6 +4,8 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof, printed p300: the fixed-point formal germ is recovered by the
 actual derivative of its produced local regular family. The original formal

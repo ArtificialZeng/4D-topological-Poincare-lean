@@ -12,6 +12,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRSplic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group A4: Unified A/B (`isB : Bool`) Per-Crossing Torus-Dock, Spiral-Routing & `#235` Exit-Rim Supply Pack

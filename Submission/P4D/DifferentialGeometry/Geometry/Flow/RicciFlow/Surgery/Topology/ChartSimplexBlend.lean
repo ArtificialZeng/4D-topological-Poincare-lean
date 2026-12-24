@@ -7,6 +7,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 noncomputable section

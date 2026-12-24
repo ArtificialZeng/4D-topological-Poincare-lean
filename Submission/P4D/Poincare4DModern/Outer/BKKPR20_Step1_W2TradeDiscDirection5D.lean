@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.MiddleLevelOneConnectedAndCollar5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The positive direction of an index-one crossing arc can be chosen so
 the entire arc misses a specified countable smooth two-dimensional trace.

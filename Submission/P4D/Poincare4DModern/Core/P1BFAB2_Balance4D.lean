@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16UnconditionalProp16_1And16
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # FAB2 — the algebraic balance of a first-layer cap (G4's `cap_balance`)

@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+noncomputable section
+
 /-! Normed ball and sphere models for the cubical constructions. -/
 
 namespace OAI

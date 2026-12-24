@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingManifold
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local 2/3 births in a prescribed regular region of the actual
 bounded-spread source. The intermediate raw edit is not forced

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRootWi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Direct Bridge from `Sub24_07C` Pre-Built V3B Stage-2 Branches to `CdxAstraV3BControlledSupply → hP1A_v3`

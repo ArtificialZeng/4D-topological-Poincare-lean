@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.CoordinateBalls
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.NullFamily
 
+noncomputable section
+
 /-! Simple connectivity of complements of nested shrinking families of coordinate balls. -/
 
 namespace OAI

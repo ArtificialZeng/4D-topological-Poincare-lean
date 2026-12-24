@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CaseASep Module 01: Unconditional Outer-Collar Collective Injectivity of Initial B-Side Caps

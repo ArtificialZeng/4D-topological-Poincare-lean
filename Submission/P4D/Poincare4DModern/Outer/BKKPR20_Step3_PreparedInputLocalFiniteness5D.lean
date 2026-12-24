@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_FixedRawGeometry5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The fixed raw geometry can be supplied with locally finite prepared
 Whitney discs. A proper intermediate control is essential: zero control

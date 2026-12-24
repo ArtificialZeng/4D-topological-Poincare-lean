@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Reduction5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual ascent-field projection of bounded-height, bounded-radius
 sets past low-index critical points, excluding a closed smooth trace.

@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersionPullback
 
+noncomputable section
+
 /-! The reverse formal-input bridge for Lees' theorem. A genuine equivalence
 to the target pullback gives a microbundle-map representative over the original
 base map. This constructs no immersion of the original base. -/

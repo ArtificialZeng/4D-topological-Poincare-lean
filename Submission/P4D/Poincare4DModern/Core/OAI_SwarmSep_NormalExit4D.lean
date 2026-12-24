@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_FiniteBodySurgery4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Strengthening of the body-relative route obstruction from the zero
 sheet to every normal fiber of the native full framed cap. -/

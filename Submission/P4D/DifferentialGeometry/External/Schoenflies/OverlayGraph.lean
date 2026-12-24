@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Overlay
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The polygonal overlay, assembled into a plane graph

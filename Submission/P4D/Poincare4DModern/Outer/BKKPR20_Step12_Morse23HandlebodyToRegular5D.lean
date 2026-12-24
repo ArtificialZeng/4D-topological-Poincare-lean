@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_WhitneyDiscsAndCliffo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Theorem 20.1 Steps 1–2 Bridge: Automatic `LocalC1TransversePairData` from `CInfFramedSphere`s,

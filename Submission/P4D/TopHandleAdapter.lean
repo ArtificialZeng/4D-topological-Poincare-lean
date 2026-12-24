@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.T
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The full top handle has no free coordinates: core is the complete source.
 Original surjectivity/homeomorphisms are obtained by the accepted theorem. -/

@@ -3,6 +3,8 @@ import Submission.P4D.IntervalCoordinateMaps
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Consume the point comparison in the original regular/formal germ
 quotients, retaining the entire given homotopy on its original interval. -/

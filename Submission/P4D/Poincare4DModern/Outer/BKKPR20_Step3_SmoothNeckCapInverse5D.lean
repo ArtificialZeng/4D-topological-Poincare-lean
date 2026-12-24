@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeAlgeb
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Inverse cap chart coordinates and exact reconstruction of the stretched
 spherical caps from the Euclidean blend's horizontal variables. -/

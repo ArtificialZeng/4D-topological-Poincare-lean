@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth change of the Whitney base parameter from the protected radius to
 a raised band. The normal disk and all parameters of radius at least one half

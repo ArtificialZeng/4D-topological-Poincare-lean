@@ -4,6 +4,8 @@ import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Order.Lattice
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! An explicit parameter-only horn deformation, spatially cut off by an
 actual Urysohn function. The parameter simplex is the native StdSimplex, not
 a new abstract carrier with a retraction certificate. Positive dimensions are

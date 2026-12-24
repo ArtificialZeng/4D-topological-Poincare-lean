@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.TangentMicrobundle
 
+noncomputable section
+
 /-! Isomorphisms are germs near the entire section. Their charts need not
 extend to homeomorphisms of the entire representative total spaces. -/
 noncomputable section

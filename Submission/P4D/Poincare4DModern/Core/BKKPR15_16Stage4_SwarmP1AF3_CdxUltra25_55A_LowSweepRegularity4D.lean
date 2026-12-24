@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact smooth local inverse for the positive-thickness low sweep map.
 The regularity proof uses the literal model and does not impose a new

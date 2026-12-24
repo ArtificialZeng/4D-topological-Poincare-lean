@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A6_EuclideanNeckModel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! ## Uniform cap isolation for an actual smooth neck blend
 

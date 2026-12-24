@@ -13,6 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open Filter Set
 open scoped Topology
 

@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Orientation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Bundle
 open scoped Topology

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney07_Piec
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #41 — Dual-Sphere Pushoffs, Clean Single-Meridian Tubing, and Inner-Cap Sign Transfer

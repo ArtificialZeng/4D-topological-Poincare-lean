@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.CompactGraph.Evaluation
 public import Submission.P4D.OAI.GeometricTopology.RadialCoordinates.Scaling
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.ManifoldPoints
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

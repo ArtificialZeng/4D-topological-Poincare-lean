@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.PunctureCoreRetraction
 import Submission.P4D.Poincare4D.RetractionModelContractibility
 
+noncomputable section
+
 /-! Contractibility of the puncture of the original homotopy four-sphere.
 Every hypothesis is one of the benchmark hypotheses. The chart disk, its
 boundary filling, and the whole-manifold retraction are constructed by the

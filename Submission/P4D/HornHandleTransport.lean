@@ -4,6 +4,8 @@ import Submission.P4D.ParameterBaseChange
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof p313: actual simplex-horn transport of relative regular-family
 lifting. The geometric pair homeomorphism is constructed by the imported

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03B
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Canonical indexing of all replacement stages by positive handles

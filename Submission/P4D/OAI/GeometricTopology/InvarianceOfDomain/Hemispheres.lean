@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.PuncturedEu
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.FinCases
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

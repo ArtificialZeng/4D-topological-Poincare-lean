@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual selected wide geometry, with the compact selected limit guard
 and all the tight parameters needed for longitude entries. Unlike the

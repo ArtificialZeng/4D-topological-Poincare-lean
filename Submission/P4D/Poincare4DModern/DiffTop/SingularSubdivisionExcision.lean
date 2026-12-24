@@ -14,6 +14,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Singular Barycentric Subdivision, Small-Chains Equivalence, Excision & Mayer–Vietoris (Mathlib 4.35.0)

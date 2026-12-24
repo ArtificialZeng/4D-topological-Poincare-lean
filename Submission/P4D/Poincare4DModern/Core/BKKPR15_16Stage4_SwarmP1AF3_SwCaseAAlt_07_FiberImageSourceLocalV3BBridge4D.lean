@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRootWi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwCaseAAlt_07`: Weakened Fiber-Image (`∀ v, ∃ n : ClosedD2`) Source-Local & Convex `V3B` StagePaths Bridge

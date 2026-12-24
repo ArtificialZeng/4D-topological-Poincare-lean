@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.PolarCoord
 public import Submission.P4D.OAI.AlgebraicTopology.HomotopySphere.PuncturedManifold
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

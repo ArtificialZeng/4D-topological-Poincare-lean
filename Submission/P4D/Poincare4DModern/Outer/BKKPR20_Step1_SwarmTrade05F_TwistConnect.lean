@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05F_BeltBir
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transfer the exact original strip to a regular height window of the
 born field and realize the scheduled parameter-preserving twists there. -/

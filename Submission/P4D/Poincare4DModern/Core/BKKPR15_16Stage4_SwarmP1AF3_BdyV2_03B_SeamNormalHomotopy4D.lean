@@ -8,6 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open scoped Manifold ContDiff InnerProductSpace Classical
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop

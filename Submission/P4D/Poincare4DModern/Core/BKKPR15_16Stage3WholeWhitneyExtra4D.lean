@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FiniteWholeWhitney4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Generic relative Whitney filling with a compact preselected collection

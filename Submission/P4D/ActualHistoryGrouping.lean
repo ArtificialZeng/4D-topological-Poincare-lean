@@ -5,6 +5,8 @@ import Submission.P4D.FiniteRunGrouping
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Global placement of the same original holes, extracted from the literal
 finite histories of the actual annular sequence. During assembly the two

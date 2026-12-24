@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.InvarianceOfDomain4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A fixed re-rooted collar whose complete normal disk agrees with
 the recovered incoming product guard. The full normal width of the

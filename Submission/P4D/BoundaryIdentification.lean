@@ -5,6 +5,8 @@ import Submission.P4D.EmptyParameterGerm
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! DS039 working template: exact original boundary/Yoneda identification.
 First three identification proofs by Codex. DS039 bounded worker stopped without a proof edit; root delegated completion to Codex in this isolated scope. -/

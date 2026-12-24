@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.LinearIsomorphisms
 public import Submission.P4D.OAI.DifferentialTopology.Embeddings
 
+noncomputable section
+
 /-!
 A thickening extends an immersion to a chart in the normal directions. Differentiating in those
 directions gives the normal frame and its transition maps.

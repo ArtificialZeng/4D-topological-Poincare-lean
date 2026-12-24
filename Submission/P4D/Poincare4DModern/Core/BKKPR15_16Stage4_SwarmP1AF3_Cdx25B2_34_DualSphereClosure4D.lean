@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S31S_00E
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The master stereo construction supplies the exact profile for the
 independently verified relative-frame puncturing construction. -/

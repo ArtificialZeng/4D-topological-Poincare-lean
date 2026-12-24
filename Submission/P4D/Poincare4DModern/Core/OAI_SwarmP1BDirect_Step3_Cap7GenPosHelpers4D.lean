@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAndTube4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 3A: Terminal Disjointness, Thinning & Bad Self-DP Removal

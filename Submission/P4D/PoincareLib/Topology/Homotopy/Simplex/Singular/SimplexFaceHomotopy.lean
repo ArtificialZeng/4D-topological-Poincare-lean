@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SingularKan
 import Mathlib.Topology.Homotopy.Affine
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 
+noncomputable section
+
 /-!
 # Adjacent simplex faces and relative homotopies
 

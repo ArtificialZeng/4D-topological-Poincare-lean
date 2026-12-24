@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusClose3_04
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CLI_F3_SUB3_2 — Module 02: Tight-Scale Round-2 Whitney Smoothing, Voronoi Collar Separation & Re-Smoothing

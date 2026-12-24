@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendStage
 
+noncomputable section
+
 /-! Meridian supports and disk fillings at a torus attachment. -/
 
 namespace OAI

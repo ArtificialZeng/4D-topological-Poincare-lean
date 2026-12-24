@@ -7,6 +7,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual chart inside an original punctured radial corridor. -/
 noncomputable section

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothGropeSurgeryAndKirby13_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Parallel Punctured Shifted Clifford Torus Copies (`SwarmTorusParallelCopy4D`)

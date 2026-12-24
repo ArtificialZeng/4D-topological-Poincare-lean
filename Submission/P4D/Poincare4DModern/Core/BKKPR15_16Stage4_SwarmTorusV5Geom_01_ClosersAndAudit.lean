@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAcrossCaps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `v5_canon` Geometric Closer — Module 01: V5 Co-Import Seal, Outward A-Cap V5 Clearance & Obstruction-6/7A-Free V5 Closers

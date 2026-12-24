@@ -4,6 +4,8 @@ import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 
+noncomputable section
+
 /-!
 # Disk fillings from vanishing homotopy groups
 

@@ -5,6 +5,8 @@ import Mathlib.Topology.Compactness.Compact
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Starlike Sets and the Starlike Shrinking Lemma

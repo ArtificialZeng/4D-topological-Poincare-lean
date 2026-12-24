@@ -3,6 +3,8 @@ import Mathlib.Geometry.Euclidean.Inversion.Calculus
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth height-two gropes and transverse dual spheres for Proposition 16.2

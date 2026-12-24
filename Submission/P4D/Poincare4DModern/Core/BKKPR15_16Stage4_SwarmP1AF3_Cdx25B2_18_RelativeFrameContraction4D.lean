@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A relative full-framing transition can be contracted over the base
 disk, rather than interpolating two arbitrary normal matrices in a

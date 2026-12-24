@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.MatchGerms
 
+noncomputable section
+
 /-! Supported isotopies of homotheties on star-convex sets. -/
 
 namespace OAI

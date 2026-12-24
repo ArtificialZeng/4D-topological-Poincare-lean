@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `Sub25BInj_08B`: Frozen-V3 Stage-2 Top Caps on Thinned Reserved Prop. 16.2 Parallel Donors

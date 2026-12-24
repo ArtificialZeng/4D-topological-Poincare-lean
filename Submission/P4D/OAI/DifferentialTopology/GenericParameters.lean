@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.SmoothApproximation
 public import Mathlib.MeasureTheory.Function.Jacobian
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

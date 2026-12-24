@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Core-only reduction for Piece 3-pre

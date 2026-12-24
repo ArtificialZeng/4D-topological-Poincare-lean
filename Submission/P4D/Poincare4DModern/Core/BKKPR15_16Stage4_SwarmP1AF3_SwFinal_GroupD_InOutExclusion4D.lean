@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Wire
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group D — In/Out Tube Exclusion (`SwFinal_GroupD`): Supply Ledger Fields `#36–#37`

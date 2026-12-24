@@ -4,6 +4,8 @@ import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! The actual first step of Edwards--Kirby Lemma 4.1, k=1,n=3.
 The input may mix the side and spatial coordinates. The inner conjugation
 uses the width at the actual output spatial point, not the input point. -/

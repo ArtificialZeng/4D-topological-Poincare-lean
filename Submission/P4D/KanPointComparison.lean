@@ -7,6 +7,8 @@ import Submission.P4D.SimplicialHomotopyGroupoid
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The point case of the actual simplicial comparison. First construct a
 comparison in the fundamental groupoids, then correct its representative by

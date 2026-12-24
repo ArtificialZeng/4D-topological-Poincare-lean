@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.SmoothNorm
 public import Submission.P4D.OAI.DifferentialTopology.Homotheties
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+noncomputable section
+
 /-! Extension of strictly increasing smooth maps of the real line. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ import Submission.P4D.OriginalModelChartInstances
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual index-two and index-three chart-handle comparison on the original
 four-manifold source, with the original Euclidean4 target and formal model.

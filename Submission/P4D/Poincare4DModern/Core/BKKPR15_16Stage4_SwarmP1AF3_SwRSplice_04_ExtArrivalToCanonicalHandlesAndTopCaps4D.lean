@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwM1Dono
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Canonical Single-Instance Link-B Closure: Exterior Arrival Tubes → `SwV3BSub32P1Good`, `SwV3BSub32P2Good` & `CdxAstraV3BControlledInvariant` (`SwRSplice_04`)

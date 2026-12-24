@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Low-index forward flow obstructions have countable smooth
 two-dimensional carriers. Regular hitting times are continuous even with

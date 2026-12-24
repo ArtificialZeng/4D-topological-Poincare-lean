@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TorusCoordinates
 
+noncomputable section
+
 /-! Local coordinates for the two circles at a corner. -/
 
 namespace OAI

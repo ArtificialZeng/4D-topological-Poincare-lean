@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TerminalModels
 
+noncomputable section
+
 /-! Propagating a local condition across regular sheets and their junctions. -/
 
 namespace OAI

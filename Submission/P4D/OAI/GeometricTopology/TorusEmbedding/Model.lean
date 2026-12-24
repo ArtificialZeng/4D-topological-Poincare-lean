@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.SupportedMotion
 public import Mathlib.Analysis.Complex.Basic
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

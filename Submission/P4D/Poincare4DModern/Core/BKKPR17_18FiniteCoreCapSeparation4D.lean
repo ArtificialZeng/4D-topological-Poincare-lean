@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAcrossCaps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local finite actual core separation by successive ambient slides.
 A processed cap is fixed when processing every later one. The

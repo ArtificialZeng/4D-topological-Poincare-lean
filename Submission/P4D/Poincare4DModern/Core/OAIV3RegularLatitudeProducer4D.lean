@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIRegularDualLatitudeCap4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Produce a genuine smooth regular framed complementary latitude disk
 from the V3 geometric transverse sphere. Its boundary is the actual

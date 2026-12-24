@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Compactly Supported Smooth Flows, Ambient Isotopies, Finger Moves, and Whitney Moves

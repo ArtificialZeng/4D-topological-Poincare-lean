@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckGuideBlend5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The four exact all-normal cap matches between the old endpoint charts
 and the stretched, normally narrowed spheres used in the final neck.

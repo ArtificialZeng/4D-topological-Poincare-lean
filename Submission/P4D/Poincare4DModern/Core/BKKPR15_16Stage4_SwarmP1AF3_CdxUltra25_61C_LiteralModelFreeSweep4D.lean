@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The angular pinch extends over a full open four-dimensional torus
 neighborhood with smooth local inverse. Consequently an actual free

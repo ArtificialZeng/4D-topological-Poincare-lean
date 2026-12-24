@@ -5,6 +5,8 @@ import Submission.P4D.OriginalHoleFamilyCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual fitting for the SAME original holes: the family and the compressing
 homeomorphism are produced, not supplied as premises. This is the intermediate

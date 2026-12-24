@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Covering.Sections
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

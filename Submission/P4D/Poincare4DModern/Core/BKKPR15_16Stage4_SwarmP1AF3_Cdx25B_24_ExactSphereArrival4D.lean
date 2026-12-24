@@ -6,6 +6,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact 4D framed arrival at the dual sphere, using the V2
 vertical-cylinder clearance rather than an assumed annulus. -/

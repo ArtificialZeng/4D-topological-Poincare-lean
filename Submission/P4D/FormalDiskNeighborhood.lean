@@ -3,6 +3,8 @@ import Submission.P4D.ShrinkFormalDomain
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine convex neighborhoods and representative domains containing the
 WHOLE compact convex spatial set. No point-only ball shrinking is used. -/

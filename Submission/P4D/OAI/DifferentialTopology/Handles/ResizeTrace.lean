@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.Resizing
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Relabeling
 public import Submission.P4D.OAI.DifferentialTopology.LocalIsotopies
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

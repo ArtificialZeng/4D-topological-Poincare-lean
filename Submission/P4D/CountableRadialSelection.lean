@@ -3,6 +3,8 @@ import Submission.P4D.SegmentAvoidance
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual radial-direction selection in the original nonempty open neighborhoods.
 Uses the already accepted finite proper-affine-span avoidance lemma; no chosen

@@ -3,6 +3,8 @@ import Mathlib.Analysis.Convex.StdSimplex
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

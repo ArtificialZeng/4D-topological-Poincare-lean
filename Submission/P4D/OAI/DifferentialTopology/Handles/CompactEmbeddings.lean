@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

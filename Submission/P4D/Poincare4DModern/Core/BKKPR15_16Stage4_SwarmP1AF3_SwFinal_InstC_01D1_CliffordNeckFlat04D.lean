@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwFinal_InstC_01D1`: Graph-Straightening `Φ_str` & Clifford Neck Patch (`α = 0`)

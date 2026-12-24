@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldNormalFramingAndGeneric4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 03 — transverse corner charts at every Whitney corner

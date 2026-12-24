@@ -3,6 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2B — Closed-Form 4D Rodrigues Upper-Hemisphere Boundary-Twist Model

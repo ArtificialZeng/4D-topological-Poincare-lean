@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_UnconditionalGeomData
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — Annular Framed Sphere Pushoffs, Symmetric Double-Tubed Framed Necks,

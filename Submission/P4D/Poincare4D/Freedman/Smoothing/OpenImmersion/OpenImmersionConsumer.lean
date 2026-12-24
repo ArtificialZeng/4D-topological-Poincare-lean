@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersionPullback
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.LocalHomeomorphSmoothing
 
+noncomputable section
+
 /-! Existence-only consumer for the equal-dimensional open immersion theorem.
 The actual formal germ is constructed and the resulting local homeomorphism
 supplies a smooth atlas on the same topology. The realization principle itself

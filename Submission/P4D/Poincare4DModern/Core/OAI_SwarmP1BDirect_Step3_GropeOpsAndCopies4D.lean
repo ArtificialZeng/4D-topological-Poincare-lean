@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_CrossShell_IterElim4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 5B2: Grope Operations, Lemma 18.2 Copies & Handle Dual Oracles

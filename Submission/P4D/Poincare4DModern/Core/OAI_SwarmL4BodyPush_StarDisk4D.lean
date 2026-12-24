@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_FinalSeal_TeardropCha
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 2B-1: Star-Shaped Planar Disk Builder, Collar Blending & Convex Resolution Cylinder (`OAI_SwarmL4BodyPush_StarDisk4D`)

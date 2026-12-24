@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.GlueStages
 
+noncomputable section
+
 /-! Simultaneous displacement of outgoing attaching circles. -/
 
 namespace OAI

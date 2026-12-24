@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ExteriorCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Positive affine radial changes of coordinates preserve the full framing disk.
 These are used to normalize two adjoining annular pieces to the same seam. -/

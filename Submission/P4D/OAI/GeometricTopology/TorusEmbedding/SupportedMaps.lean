@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.SimultaneousReplacement
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

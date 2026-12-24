@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwV3BGlu
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Simultaneous All-Crossings Monotone Polar-Spiral Dock Routing (`Sub24Seal_10`)

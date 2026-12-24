@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4CrossNoPingPong_Shells4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 5: Unconditional Embedded Framed `.second` Outlet Disks on Rerooted Three-Level Tower Charts (`OAI_SwarmL4BodyPush_RerootedOutlets4D`)

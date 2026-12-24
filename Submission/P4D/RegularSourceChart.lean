@@ -4,6 +4,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.Composition
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Source-chart transport of the original regular spatial germs.
 The family is precomposed on a true open source; total regularity follows

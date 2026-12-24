@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalSphereTrans
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact slab and critical-height inputs of the directed cancellation engine. -/
 set_option autoImplicit false

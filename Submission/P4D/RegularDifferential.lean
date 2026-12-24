@@ -7,6 +7,8 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual differential on uniform spatial germs. The internal differential
 has tangent fibre U × U. Its ambient adapter below retains M × M and restricts

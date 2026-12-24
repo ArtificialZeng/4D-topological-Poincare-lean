@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.ThickeningOperations
 public import Submission.P4D.OAI.DifferentialTopology.IsotopyExtension
 
+noncomputable section
+
 /-! Matching embedding germs along a compact subset with a prescribed normal framing. -/
 
 namespace OAI

@@ -7,6 +7,8 @@ import Submission.P4D.KanHomotopyJoin
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual inverse data for the original formal/regular point germ complexes. -/
 noncomputable section

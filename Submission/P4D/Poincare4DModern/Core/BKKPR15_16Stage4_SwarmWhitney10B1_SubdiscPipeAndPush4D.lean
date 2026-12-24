@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3DiscAvoidingArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Direct Fast-Path (`SwarmWhitney10B1`): Disc-Avoiding Sub-Disc Pipe Engine, Strip-Ellipse Collar Covers, Inner Thinning, & 2D Diffeomorphism Reparametrization

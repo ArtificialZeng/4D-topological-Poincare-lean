@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.UniversalChain
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Support
 public import Mathlib.Analysis.Normed.Module.Convex
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

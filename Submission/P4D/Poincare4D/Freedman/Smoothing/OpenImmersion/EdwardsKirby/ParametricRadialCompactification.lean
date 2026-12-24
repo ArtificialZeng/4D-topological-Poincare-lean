@@ -5,6 +5,8 @@ No new extension or choice of parameterwise isotopies is an input.
 -/
 import Submission.P4D.DifferentialGeometry.Topology.Homeomorph.RadialCompactification
 
+noncomputable section
+
 open Set Metric Filter Topology
 
 namespace OpenPartialHomeomorph

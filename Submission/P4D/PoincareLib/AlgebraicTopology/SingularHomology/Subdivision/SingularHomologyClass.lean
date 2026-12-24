@@ -1,6 +1,8 @@
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
 import Submission.P4D.PoincareLib.AlgebraicTopology.SingularHomology.Subdivision.SingularPrism
 
+noncomputable section
+
 /-!
 # Homology classes of constant-boundary singular simplices
 

@@ -5,6 +5,8 @@ import Mathlib.Topology.Compactification.OnePoint.Sphere
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+noncomputable section
+
 /-!
 # Sphere representatives of cubical loops
 

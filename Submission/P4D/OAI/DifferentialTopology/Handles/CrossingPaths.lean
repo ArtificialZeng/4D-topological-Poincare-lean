@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PairedCollars
 
+noncomputable section
+
 /-! Paths and transverse squares across a pair of attaching collars. -/
 
 namespace OAI

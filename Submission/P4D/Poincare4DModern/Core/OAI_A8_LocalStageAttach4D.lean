@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.TowerCoordinates
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A8 Continuation 1 (Module 1): Squeezed Kinky-Disc Stage Inside Any Local Framed Outlet Disk

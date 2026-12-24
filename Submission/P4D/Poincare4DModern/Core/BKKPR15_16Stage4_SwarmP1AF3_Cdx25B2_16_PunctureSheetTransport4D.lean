@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transport of the two localized polar sheets through an injective
 puncture parametrization. The entire inner-double-point statement and

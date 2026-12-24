@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.CoreBoundaryMaps
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 
+noncomputable section
+
 /-! Target: actual puncture ≃ proper-homotopy Euclidean4.
 Exact chart-tail coordinates; no recognition or smoothing assumption. -/
 noncomputable section

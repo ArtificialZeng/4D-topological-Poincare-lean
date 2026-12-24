@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleProp16InterfaceV2_4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Refined Stage 4 handover: the actual selected collar in the Stage 3
 producer satisfies inner clearance. The old universal tubing residual

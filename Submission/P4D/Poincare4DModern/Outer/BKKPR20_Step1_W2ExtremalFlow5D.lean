@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Reduction5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Auxiliary flow existence and compact limit arguments for extremal cancellation.
 Compact cutoff flows, and convergence of trapped positive ascent trajectories,

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney12_Thin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 12 — Step 1: Shrunk Collar, Corner, Strip-Ellipse & Pre-Clifford Filling Setup

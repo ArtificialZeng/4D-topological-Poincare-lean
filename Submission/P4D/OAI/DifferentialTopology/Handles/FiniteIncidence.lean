@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ChordDomains
 public import Mathlib.Order.Interval.Set.Infinite
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

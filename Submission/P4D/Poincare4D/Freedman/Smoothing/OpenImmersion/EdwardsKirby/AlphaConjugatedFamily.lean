@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaFour
 import Mathlib.Topology.CompactOpen
 
+noncomputable section
+
 /-! The actual alpha-conjugated family from an open neighborhood of the
 original cube inclusion. Range membership and uniform height control are
 produced by compact-open neighborhoods, not supplied as certificates. -/

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Rational angular pinching of the literal model torus, preserving
 both complete essential circles and their normal fibers. A sufficiently

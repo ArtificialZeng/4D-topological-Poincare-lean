@@ -12,6 +12,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_03A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Protective Route — Module 04A: Exterior Normal-Shell Seam-Crossing & Retained-Base Bridge

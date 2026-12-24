@@ -3,6 +3,8 @@ import Mathlib.CategoryTheory.Abelian.CommSq
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits Simplicial Opposite HomologicalComplex
 

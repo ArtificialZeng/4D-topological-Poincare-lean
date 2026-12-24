@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyBoundaryCore4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Construction of the entire actual mixed Whitney system with genericity
 on the full strict interior of each Whitney disk, including the

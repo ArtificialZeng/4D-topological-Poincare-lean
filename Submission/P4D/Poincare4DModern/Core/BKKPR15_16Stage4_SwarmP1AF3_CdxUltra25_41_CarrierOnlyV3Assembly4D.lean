@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Direct frozen V3 assembly from carrier-only Stage-2 branch geometry.
 The selected child certificate includes precisely the final top-cap

@@ -3,6 +3,8 @@ import Submission.P4D.FlatSourceOpenTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Transport a cubical lifting property from one model open set to arbitrary
 neighbourhoods using actual source compressions. The geometric compression

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3DiscAvoidingArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth planar strips in the actual retained base, not merely paths of circles.
 The existing closed-disc avoidance theorem handles arbitrarily sized disjoint

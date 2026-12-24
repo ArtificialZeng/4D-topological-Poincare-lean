@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusTube4D_Ar
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #31 — Module 04A: Smooth Cap Patch Move, Filled-Collar Builder & Lower Fig. 15.9 Cap Push-Off

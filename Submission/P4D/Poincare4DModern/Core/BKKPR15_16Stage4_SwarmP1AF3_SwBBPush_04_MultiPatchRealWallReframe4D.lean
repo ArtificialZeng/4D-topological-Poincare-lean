@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRootWi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # SwBBPush Module 04: Multi-Patch Real-Wall Normal-Bundle Re-Framing & `SwAlphaBody_03` / `V3B` Bridge

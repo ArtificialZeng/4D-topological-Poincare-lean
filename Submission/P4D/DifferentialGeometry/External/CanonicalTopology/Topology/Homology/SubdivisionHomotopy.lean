@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.H
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The original affine subdivision homotopy and its carriers -/
 

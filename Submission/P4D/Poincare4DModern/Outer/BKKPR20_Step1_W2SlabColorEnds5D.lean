@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerExt5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact chamber endpoint geometry for the clopen sweep: vertical
 clamping near the upper collar is a continuous map within the same radial

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Slot 4 of the V14 witness chain. The selected body is retained
 literally, including all its dependent seam and target data. Only

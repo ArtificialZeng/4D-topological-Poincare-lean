@@ -9,6 +9,8 @@ set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 set_option linter.dupNamespace false
 
+noncomputable section
+
 namespace Poincare4DModern.Decomposition
 
 /-!

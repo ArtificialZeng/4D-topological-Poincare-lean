@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BIn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha Link A — `SwP1LinkA_01A`: Master Real-Wall Chart Embedding & Pre-Wall `z₁`-Stretch

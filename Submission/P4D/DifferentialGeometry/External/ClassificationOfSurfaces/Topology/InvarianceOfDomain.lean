@@ -12,6 +12,8 @@ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Invariance of domain

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Concrete framed middle segment for the merger with a shell-side
 annulus and the smooth sphere-side frame turn. The two whole boundary

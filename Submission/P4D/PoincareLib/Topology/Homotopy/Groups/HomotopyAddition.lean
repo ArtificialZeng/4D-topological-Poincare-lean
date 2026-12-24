@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.KanMultiplication
 import Mathlib.Algebra.BigOperators.Fin
 
+noncomputable section
+
 /-!
 # Homotopy addition for pointed faces
 

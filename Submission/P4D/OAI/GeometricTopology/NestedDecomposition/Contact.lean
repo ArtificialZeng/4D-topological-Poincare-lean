@@ -7,6 +7,8 @@ public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.UrysohnsLemma
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Diagram
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

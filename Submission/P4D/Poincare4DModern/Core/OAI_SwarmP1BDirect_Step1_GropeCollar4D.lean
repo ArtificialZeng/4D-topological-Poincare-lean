@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_V2Assembly_SymPrep4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 (Part 1a): Embedded Cap Upgrade & Grope Outer-Collar Engine

@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The ordinary isofibration input to the categorical comparison is produced
 from actual Kan edge lifts. Arbitrary fundamental-groupoid arrows are handled

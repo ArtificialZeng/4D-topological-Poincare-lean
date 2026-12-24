@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_A5_SingleCritToLevel5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A5 Same-Level Closure: Unconditional Proof of `W2WallTrappedSameLevel5D_A5`

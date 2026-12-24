@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Own-Puncture-Box-Clear Top Caps & Full Canonical `04A + Gap2 + Gap3` Package (`Sub24_08F2`)

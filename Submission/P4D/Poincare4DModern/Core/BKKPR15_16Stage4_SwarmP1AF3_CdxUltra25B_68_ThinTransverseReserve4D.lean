@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusTwoRoundS
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Prop. 16.2 transverse-copy reserve with genuine positive normal
 width. The inherited full-width attaching regions meet the original

@@ -15,6 +15,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 5-Manifold Structure, Morse Cobordism Functions, Regular Levels, and Handle Charts on `CappedCylinder U`

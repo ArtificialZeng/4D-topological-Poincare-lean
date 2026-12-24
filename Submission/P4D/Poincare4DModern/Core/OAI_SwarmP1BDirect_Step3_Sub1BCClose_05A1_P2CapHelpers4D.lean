@@ -6,6 +6,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Step 2 Piece 2 Helpers (`OAI_SwarmP1BDirect_Step3_Sub1BCClose_05A1_P2CapHelpers4D`)

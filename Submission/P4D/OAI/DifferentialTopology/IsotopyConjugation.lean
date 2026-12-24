@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.IsotopyExtension
 public import Submission.P4D.OAI.DifferentialTopology.IncreasingExtensions
 
+noncomputable section
+
 /-! Conjugating isotopies by changes of smooth coordinates. -/
 
 namespace OAI

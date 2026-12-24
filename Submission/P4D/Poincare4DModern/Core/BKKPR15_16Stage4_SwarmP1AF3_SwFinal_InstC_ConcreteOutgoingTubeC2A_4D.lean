@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group C (`SwFinal_InstC`, Part C2A): Pre-`99B` Step 3 Geometry & Shell Helpers

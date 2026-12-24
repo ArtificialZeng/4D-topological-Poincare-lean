@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_CollarSpinTwistBuild5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Scale-independent geometric inputs and their controlled Step 3 assembly.
 These inputs are residual data, not a construction of the finger moves or Whitney collars. -/

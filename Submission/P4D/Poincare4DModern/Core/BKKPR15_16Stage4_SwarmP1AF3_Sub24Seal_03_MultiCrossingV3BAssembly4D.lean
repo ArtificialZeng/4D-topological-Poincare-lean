@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha `V3B` — `Sub24Seal_03`: Multi-Crossing Star Rooms, Pre-Puncture Compression, Local-Patch Gluing & `V0Round1WitnessV2`+`V3B` Assembly

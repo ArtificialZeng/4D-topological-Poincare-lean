@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_7
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Propagate the displacement-dependent radius cap to the actual
 turn-ready native chart. The same chosen source and sphere are

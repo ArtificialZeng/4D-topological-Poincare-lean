@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.DiscEmbeddingInterface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global 4-Manifold Transversality, Embedded Arcs, and Controlled Whitney Discs

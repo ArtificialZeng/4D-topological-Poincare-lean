@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.NestedLimit
 public import Submission.P4D.OAI.GeometricTopology.NestedDecomposition.Relative
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

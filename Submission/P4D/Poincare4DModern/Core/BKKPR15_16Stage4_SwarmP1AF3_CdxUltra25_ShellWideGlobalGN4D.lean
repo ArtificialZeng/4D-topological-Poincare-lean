@@ -6,6 +6,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Simultaneous actual wide Case-A glued neck and fixed outer-shell assembly.

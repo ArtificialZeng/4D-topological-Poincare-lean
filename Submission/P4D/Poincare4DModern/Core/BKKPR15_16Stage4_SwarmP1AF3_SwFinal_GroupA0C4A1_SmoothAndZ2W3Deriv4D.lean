@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Group A0C4A1: Shared Cartesian Neck Curves, `smoothTransition` Derivative & `z₂/w₃` Bounds

@@ -2,6 +2,8 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Concrete cycle classes in the original categorical module homology -/
 

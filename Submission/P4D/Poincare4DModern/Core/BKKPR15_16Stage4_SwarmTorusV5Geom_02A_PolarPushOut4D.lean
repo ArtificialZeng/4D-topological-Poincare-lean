@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.Smooth4DApproximation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `v5_canon` Geometric Closer — Module 02A: Euclidean Clifford Radial Push-Out & Model Thickening Geometry

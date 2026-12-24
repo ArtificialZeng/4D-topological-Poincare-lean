@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CoreFixedNormalThinning4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Genericity of a regular latitude cap in a prescribed open clearance
 room. The actual boundary map is retained. This is not a closed-sphere

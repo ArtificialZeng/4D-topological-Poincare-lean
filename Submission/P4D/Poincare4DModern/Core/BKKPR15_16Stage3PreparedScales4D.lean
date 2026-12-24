@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AnchoredWhitneyEnvel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The initial Casson move supports are prepared much finer than the
 second Whitney family. Both three-link carrier-envelope enlargements and

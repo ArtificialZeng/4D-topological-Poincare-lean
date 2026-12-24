@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TraceEquivalence
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurgeryDisks
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -4,6 +4,8 @@ import Submission.P4D.FiniteParameterFamilyPasting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof, printed p294: compatible standard regular simplex faces give a
 whole-horn regular family on the SAME physical source. Total regularity is

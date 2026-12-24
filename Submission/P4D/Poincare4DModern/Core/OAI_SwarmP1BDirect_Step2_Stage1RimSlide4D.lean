@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_FramedSurfa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2e1: Stage-1 Rim-Bounded Sliding & Flat Patch Target (`OAI_SwarmP1BDirect_Step2_Stage1Target4D`)

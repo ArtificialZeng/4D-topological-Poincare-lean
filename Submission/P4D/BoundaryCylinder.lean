@@ -6,6 +6,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual simplicial cylinder of a geometric regular-family boundary homotopy.
 Template and producer interfaces: Codex. Initial proof draft: DeepSeek777965f1.

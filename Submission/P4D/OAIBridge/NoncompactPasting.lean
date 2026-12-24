@@ -3,6 +3,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+noncomputable section
+
 /-! Disjoint locally finite ambient edits, without compactness or countability of the ambient space. -/
 
 open Set Function Filter Topology

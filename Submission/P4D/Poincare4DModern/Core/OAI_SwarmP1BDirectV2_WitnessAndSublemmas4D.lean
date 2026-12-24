@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirectV2_Attack_Findings
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 — Witness-Chain Reduction & Step 1 / 2 / 3 Top-Down Sublemma Reductions

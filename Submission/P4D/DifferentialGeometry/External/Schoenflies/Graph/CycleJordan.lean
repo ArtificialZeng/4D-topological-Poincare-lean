@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Polygonal
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The realisation of a cycle is a Jordan curve

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18TMinus4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled parallel punctured transverse gropes, constructed from the
 actual height-two smooth model by the existing Fig. 17.2 operation.

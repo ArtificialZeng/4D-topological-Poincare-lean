@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The original strip projection separates the vertical line through
 an outer birth circle from the compact edited region before entry (or

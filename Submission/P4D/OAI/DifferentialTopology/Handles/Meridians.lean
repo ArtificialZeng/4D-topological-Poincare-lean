@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.LocalPaths
 
+noncomputable section
+
 /-! Propagation of trivial meridian transport along the regular locus. -/
 
 namespace OAI

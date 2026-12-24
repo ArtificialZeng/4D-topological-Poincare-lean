@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleTorusFamily
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SmallTorusLift
 
+noncomputable section
+
 /-! Actual bounded lifts of the relative torus family produced from Emb1.
 Only the three spatial coordinates are covered; the side is an actual
 spatial output, and may change in the interior. -/

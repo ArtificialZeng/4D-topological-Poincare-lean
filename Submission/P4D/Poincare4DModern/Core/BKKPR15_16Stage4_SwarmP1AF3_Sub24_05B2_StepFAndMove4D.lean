@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AV6Attack_03
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step F — Module 05B2: Sequential Parallel-Subcap Whitney Moves & `Extra05Round1SeparatedCapsV2` Packaging

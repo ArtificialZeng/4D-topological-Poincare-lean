@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualCapControl
 import Submission.P4D.Poincare4D.Freedman.Proper.ProperHomotopyControl
 
+noncomputable section
+
 /-! Transfer the explicit repaired standard radial geometry into the REAL
 capped subspace. Inputs are the already proved puncture maps with exact cap
 control, never the desired proper end inclusions. -/

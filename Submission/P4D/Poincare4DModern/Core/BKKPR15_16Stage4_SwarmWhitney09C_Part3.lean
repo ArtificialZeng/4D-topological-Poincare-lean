@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Par
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09C (Part 3) — Global Sphere Reparametrization Recovery, Constant-Sign Transfer & Simultaneous Constant-Pushoff Stability

@@ -3,6 +3,8 @@ import Submission.P4D.SampleCollarRegions
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A fixed precompact model source for parameter-local factorization.
 The imported D₂ is the original SampleCollarRegions object used by CX-001;

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeHeightSchedule
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Spread through isolated compact surgery supports. Radial gaps are not
 needed if the original field has no segment connecting distinct supports.

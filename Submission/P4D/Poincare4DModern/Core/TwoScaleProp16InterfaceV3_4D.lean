@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleProp16InterfaceV2_4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! V3 cross-pillar contract: genuine transverse spheres of the selected
 final height-two grope, with their full local product patches, and

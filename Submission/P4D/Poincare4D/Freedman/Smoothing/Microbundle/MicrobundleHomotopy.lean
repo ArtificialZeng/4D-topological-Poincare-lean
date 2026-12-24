@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.GlobalIntervalLift
 
+noncomputable section
+
 /-! Milnor, Microbundles I, Theorem 3.1 and Corollary 3.2, for finite-dimensional
 real normed fibres and paracompact Hausdorff bases. These results use the actual
 interval lift producer, without a residual homotopy-lifting hypothesis. -/

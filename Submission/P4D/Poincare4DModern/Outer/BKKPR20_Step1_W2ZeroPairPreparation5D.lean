@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2PairCharts5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual compact preparation for a single index-zero cancellation:
 raise the marked minimum above all nearby minima, find a genuine merging

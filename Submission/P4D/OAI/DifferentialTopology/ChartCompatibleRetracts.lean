@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.RetractionGerms
 
+noncomputable section
+
 /-! Construction of a smooth retraction from compatible local charts. -/
 
 namespace OAI

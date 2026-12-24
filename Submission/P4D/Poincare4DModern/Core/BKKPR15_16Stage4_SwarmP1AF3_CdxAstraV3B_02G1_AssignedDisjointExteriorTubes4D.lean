@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolUl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pairwise disjoint exterior tubes for both flanks of all selected crossings. -/
 set_option autoImplicit false

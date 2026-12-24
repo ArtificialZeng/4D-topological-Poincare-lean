@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Outer.TopologicalHandleCancel5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Double-Scale Middle-Level `1`-Connectedness, Automatic Punctured Whitney Discs &

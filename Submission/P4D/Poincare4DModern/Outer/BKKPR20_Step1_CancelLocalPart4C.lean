@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_CancelLocalPart4B
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR20 Step 1 — Local 5D Milnor Cancellation Setup (`Part 4C`)

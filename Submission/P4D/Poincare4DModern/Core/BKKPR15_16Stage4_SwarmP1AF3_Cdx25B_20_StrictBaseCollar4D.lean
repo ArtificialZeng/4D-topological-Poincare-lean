@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Uniform exterior room over compact strictly retained base patches. -/
 set_option autoImplicit false

@@ -4,6 +4,8 @@ import Submission.P4D.ParametricManifoldEmbedding
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual canonical fixed-fibre local realization is TOTAL-regular,
 with exactly the same map, original representative source and values. -/

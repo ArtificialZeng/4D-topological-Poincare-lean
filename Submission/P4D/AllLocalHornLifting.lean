@@ -7,6 +7,8 @@ import Submission.P4D.ZeroHandleExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof pp312–317, p<n=4. Every actual local handle index has a proved
 whole-horn lifting property, into any Hausdorff target. General-source spatial

@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.SimplexCompression
 import Submission.P4D.PoincareLib.Topology.Homotopy.Hurewicz.HurewiczMap
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.SingularHomologyDetection
 
+noncomputable section
+
 /-!
 Reviewed Hurewicz injectivity construction for the M02 homology bridge.
 The proof is independent of the M02 entry; its reviewed M01 support remains

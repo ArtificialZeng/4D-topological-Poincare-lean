@@ -6,6 +6,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Rich Top-Down Assembly for BKKPR Prop. 18.1 Step 1 (`k = 3 → 0`)

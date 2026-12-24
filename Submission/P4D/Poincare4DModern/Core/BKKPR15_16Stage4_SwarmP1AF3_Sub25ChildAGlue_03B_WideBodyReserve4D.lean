@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sub2.5 Concrete Case-A `ChildA` Gluing — Module 03B: Corridor-Reserved Wide Body Family

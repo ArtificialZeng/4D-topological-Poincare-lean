@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RadialDomains
 public import Submission.P4D.OAI.DifferentialTopology.Handles.VariableCylinders
 
+noncomputable section
+
 /-! A symmetric cylinder of variable height over a compact space. -/
 
 namespace OAI

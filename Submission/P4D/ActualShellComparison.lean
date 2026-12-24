@@ -4,6 +4,8 @@ import Submission.P4D.OriginalChartShell
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The original punctured top-cell point comparison. The formal input is
 explicitly defined near the whole actual cell, as in the finite S2 consumer.

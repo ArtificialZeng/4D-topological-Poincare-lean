@@ -6,6 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # 4D Surface Immersions, General Position, Model Kinks, Symmetric Contraction, and Whitney Circles

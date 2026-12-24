@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_SeamRelativeAssembly4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The remaining preparation is now entirely Level-4 disk data on
 the actual re-rooted three-level chart. It does not ask for Item 1

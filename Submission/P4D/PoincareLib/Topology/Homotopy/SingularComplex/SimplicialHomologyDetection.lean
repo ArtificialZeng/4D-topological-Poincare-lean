@@ -5,6 +5,8 @@ import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Module.ULift
 import Mathlib.LinearAlgebra.Span.Basic
 
+noncomputable section
+
 /-!
 # Detecting simplex values through integral homology
 

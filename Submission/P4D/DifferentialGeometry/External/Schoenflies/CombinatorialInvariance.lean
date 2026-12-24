@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.TwoConnect
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Combinatorial invariance

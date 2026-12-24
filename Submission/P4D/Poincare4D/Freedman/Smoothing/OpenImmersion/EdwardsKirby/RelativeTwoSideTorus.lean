@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.TwoSideDoubling
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph
 
+noncomputable section
+
 /-! Relative E-K periodization on the actual two-side square times a torus.
 Both side coordinates are spatial, may be mixed by the input, and are fixed
 throughout the actual construction. Openness and surjectivity are proved,

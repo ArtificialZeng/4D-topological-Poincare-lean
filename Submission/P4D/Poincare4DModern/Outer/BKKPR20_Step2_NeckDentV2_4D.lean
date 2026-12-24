@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Corrected combined dent-and-expand geometry. The dent support extends past
 the expansion-only radius 99/64, so the combined support uses 7/4. Transition

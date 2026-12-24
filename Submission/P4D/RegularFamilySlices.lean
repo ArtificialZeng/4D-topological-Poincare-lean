@@ -4,6 +4,8 @@ import Submission.P4D.ParameterBaseChange
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine fixed-parameter local homeomorphisms of total regular families.
 The existing continuous base-change theorem is used, not slice regularity as

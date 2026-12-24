@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.FixedPoint
 

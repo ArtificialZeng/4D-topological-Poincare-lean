@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleProp16Interface4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Revised two-pillar interface. N3: one extra chain-3 loss before the Prop. 16.1
 output radius. A4: the separate clean transverse sphere is not an input to the

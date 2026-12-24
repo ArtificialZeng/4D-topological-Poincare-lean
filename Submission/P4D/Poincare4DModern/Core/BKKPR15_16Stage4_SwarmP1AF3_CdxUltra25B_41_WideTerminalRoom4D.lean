@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_10A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A common terminal normal tube on the actual carrier-only wide
 body. The former closed local-fill puncture-ball clearance and the

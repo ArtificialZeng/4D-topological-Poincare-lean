@@ -2,6 +2,8 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Manifold
 

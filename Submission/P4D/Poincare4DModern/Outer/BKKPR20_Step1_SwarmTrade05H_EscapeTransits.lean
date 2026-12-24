@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade04B_LowerAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact escape to a prescribed regular height by compact backward
 descent, rather than assuming an arbitrary escape endpoint is low enough. -/

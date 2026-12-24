@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Path-specific correction of the obstructed R2B V2 interface.
 Reuse the actual analytic construction and maps of R2B_09B/09C, but

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AnnularGuidedStrips5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The normalized thin collar of the actual compact Whitney circle formed
 by the two finite-incident spherical strips. The chart identifies the two

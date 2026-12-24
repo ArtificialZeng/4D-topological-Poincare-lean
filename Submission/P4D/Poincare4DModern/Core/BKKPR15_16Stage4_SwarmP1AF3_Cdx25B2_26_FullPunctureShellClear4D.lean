@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Upgrade the raw graph-crossing clearance to the full framed
 puncture, preserving the exact attaching boundary. The closed shell

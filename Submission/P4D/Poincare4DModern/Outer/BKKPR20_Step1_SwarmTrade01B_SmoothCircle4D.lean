@@ -4,6 +4,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Trade 01B — Smooth Embedded Circle Completion in 4-Manifolds

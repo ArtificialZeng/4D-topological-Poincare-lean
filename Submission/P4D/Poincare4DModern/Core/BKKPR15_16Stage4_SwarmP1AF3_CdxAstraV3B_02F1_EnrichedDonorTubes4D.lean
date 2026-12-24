@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwM1Dono
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Preserving narrow-shell and parked-main-cap compatibility in both donor banks. -/
 set_option autoImplicit false

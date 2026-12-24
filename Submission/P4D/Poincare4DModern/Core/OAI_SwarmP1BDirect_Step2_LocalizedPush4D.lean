@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-1a: Localized Radial Collar Push (`OAI_SwarmP1BDirect_Step2_LocalizedPush4D`)

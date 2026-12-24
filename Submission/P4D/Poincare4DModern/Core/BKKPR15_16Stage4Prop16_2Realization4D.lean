@@ -4,6 +4,8 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth realization lemmas for Proposition 16.2

@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Stronger than truncation: the A and B attaching regions on a
 thickened punctured torus are separated in the normal direction.

@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 

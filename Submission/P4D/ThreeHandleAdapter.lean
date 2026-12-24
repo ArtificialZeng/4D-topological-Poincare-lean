@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.O
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual k3 coordinates and the already constructed original deformation.
 This file is compiled only after the canonical promotion is accepted. -/

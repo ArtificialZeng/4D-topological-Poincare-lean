@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4HeightRaise_CapSeparation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Local Capped-Grope Height-Raising Route — Module 4: Structured-Seam Frontier #5 Assembly & Flagship Exports (`OAI_SwarmL4HeightRaise_Assemble4D`)

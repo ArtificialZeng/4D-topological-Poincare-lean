@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! A complete literal positive-genus body construction in the selected
 all-Case-A regime with only the selected compact unit-normal limit guard. This is not the universal P1 factory,
 and does not construct the two families of top caps. -/

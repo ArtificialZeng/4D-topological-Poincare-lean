@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.TrivialTransport
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendTransport
 public import Submission.P4D.OAI.DifferentialTopology.AvoidancePaths
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

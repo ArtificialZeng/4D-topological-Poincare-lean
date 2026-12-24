@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Upgrade an actual localized punctured cap to the V2 interface by
 uniform normal thinning. A clear compact center fiber suffices for

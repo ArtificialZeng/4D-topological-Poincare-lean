@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CompactEmbeddingFamily
 
+noncomputable section
+
 /-! The actual compact-image conjugation in the cylinder construction,
 pasted with identity on a prescribed domain. The frontier condition is
 explicit: its geometric verification for the Edwards--Kirby cylinder is

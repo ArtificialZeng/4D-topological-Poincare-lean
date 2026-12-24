@@ -7,6 +7,8 @@ import Submission.P4D.OAIBridge.A8_MultiKinkStage
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Final Seal — Module 2: Teardrop-Aligned `SlitCompactification` & Explicit 1-Kink Resolution (`OAI_SwarmTower_FinalSeal_TeardropSlit4D`)

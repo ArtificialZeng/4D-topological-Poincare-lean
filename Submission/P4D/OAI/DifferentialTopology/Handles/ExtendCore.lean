@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TrimBoundary
 
+noncomputable section
+
 /-! Extending the core of a tower through an annular collar. -/
 
 namespace OAI

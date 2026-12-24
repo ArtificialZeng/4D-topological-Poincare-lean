@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialClosedGluing
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Assemble a proved local relative comparison with the original data on a
 closed old domain. The original whole prescribed homotopy is retained on

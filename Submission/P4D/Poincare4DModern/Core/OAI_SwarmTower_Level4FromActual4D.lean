@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_ActualThreeLevelContr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Relative Level-4 generic cores from any actual controlled chart,
 without demanding an A8 packet with an unavailable full-width guard. -/

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.BallPair.Basic
 public import Submission.P4D.OAI.GeometricTopology.RelativeProduct.Boundary
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

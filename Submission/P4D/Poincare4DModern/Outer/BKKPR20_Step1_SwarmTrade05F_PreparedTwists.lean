@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05F_DualTwi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Instantiation of the two scheduled collar twists on the actual
 simultaneously born pair from the two directed belt-circle families. -/

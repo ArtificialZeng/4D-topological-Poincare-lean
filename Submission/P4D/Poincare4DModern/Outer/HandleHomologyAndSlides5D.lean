@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.ControlRadiusArithmetic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Chamber-Trapped Spread-1 Handle Homology & Geometric Middle-Level Slide Realization

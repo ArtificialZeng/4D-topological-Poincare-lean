@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P1Graft_03_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global actual ready-graft environments via the modular P1Graft API

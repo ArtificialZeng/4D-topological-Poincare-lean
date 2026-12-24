@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5Seal_03B2_M3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #20 v5 — Frontier #2 Final M1 Extra Clearances Witness (`Part6C2a_FinalM1ExtraWitness4D`)

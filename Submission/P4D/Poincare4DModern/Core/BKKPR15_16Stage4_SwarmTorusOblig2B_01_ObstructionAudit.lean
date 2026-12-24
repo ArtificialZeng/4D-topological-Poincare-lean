@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Obligation 2B — Module 01: Formal Obstruction Audit of `SwarmRound2RoutedStage2Spec`, `SwarmTwoRoundBranchResolution`, & `SwarmRound2ExactCoreUpdateData`

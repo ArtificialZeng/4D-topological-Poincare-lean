@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.NormalCoordinates
 
+noncomputable section
+
 /-! Construction of the torus cut corresponding to a single framed stage. -/
 
 namespace OAI

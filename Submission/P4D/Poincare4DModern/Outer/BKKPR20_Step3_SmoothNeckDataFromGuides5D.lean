@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckCapFrameMat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local assembly of the actual two blended necks, with a common arbitrary
 small width and cap scale. This constructs every field of the smooth neck

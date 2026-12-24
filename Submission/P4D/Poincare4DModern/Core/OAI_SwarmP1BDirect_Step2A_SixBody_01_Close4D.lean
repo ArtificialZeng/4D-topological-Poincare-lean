@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_SixLevelRim
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 — Step 2A Unconditional Closure (`OAI_SwarmP1BDirect_Step2A_SixBody_01_Close4D`)

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.ExteriorCondition
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AccessPaths
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TransverseSquare
 
+noncomputable section
+
 /-! Local complements of regular sheets and triviality of meridian transport. -/
 
 namespace OAI

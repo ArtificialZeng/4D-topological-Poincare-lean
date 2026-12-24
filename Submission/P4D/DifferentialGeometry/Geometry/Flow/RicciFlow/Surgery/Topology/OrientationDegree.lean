@@ -4,6 +4,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology

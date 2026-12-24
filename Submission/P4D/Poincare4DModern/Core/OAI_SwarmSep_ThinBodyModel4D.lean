@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18AsymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Body-Thinning Model for Height-2 Smooth Gropes (`OAI_SwarmSep_ThinBodyModel4D`)

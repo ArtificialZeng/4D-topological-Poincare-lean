@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M2Push_02A_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #69 — Frontier #2 Final M2 Module 03A: Stage 1 Local Setup (`SwarmV5FinalStage1LocalSetup`)

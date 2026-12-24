@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SymContract4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 18 → Ch. 28 Skyscraper Exhaustion Bridge & Pillar 1B Outer-Collar Assembly

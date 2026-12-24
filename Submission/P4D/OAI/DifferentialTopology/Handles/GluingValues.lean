@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceGluing
 
+noncomputable section
+
 /-! Agreement of the maps on the overlaps of an assembled surface. -/
 
 namespace OAI

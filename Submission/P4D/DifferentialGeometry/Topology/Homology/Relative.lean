@@ -6,6 +6,8 @@ set_option maxSynthPendingDepth 3
 
 
 set_option autoImplicit false
+
+noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 noncomputable section
 universe u

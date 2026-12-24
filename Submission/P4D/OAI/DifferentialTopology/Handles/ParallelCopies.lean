@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ShiftAttachments
 
+noncomputable section
+
 /-! Disjoint meridian supports obtained from parallel copies of a collared tower. -/
 
 namespace OAI

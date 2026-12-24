@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Proper.CappedBoundary
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Submission.P4D.Poincare4D.Endpoints
 
+noncomputable section
+
 /-! The SAME actual W and actual U from round three, now with their derived
 contractibility, simple connectivity and SCI. These are conclusions from the
 original h,p, not additional geometric certificate fields. -/

@@ -6,6 +6,8 @@ import Mathlib.Topology.Compactness.Compact
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

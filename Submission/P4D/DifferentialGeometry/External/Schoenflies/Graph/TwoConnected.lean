@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.Walk
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Vertex deletion and 2-connectivity

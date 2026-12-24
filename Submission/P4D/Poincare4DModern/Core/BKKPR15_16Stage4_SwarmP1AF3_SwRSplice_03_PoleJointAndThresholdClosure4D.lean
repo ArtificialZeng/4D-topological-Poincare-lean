@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Link-B Pole-Joint & Two-Bank Handle Closure (`SwRSplice_03`)

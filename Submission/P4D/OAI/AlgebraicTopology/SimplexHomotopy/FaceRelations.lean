@@ -4,6 +4,8 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.GroupTheory.FreeGroup.Basic
 
+noncomputable section
+
 /-! A face relation with unique horn fillers gives compatible relations on a simplex boundary. -/
 
 namespace OAI

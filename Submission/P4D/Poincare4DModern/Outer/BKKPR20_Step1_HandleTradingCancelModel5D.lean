@@ -4,6 +4,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — Milnor First Cancellation Local Model & Flow-Time Height Reconstruction

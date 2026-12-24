@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FingerPath
 
+noncomputable section
+
 /-! Transport relations for chords joining the coordinate axes. -/
 
 namespace OAI

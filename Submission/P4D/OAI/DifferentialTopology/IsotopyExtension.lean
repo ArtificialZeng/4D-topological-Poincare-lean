@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.LocalIsotopies
 
+noncomputable section
+
 /-! Extension of a smooth family of embedding germs to an ambient isotopy. -/
 
 namespace OAI

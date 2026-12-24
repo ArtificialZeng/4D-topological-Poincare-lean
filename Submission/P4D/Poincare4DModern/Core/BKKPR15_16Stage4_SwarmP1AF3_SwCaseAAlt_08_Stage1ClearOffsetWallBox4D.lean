@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwCaseAAlt_08`: Universal Stage-1 + `LocalFill` + `P₁`/`P₂` Obstacle-Clear Offset Real-Wall Box

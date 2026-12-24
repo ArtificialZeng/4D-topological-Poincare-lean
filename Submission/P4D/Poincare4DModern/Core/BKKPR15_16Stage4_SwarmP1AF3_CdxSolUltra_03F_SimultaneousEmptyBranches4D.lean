@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_07
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 For a mixed actual selection, do not put the zero-puncture branches

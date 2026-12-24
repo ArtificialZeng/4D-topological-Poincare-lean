@@ -12,6 +12,8 @@ import Mathlib.Data.Set.Finite.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # A path presented as a graph

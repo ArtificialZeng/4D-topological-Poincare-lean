@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+noncomputable section
+
 /-! The circle parametrized by turns and its local inverse. -/
 
 namespace OAI

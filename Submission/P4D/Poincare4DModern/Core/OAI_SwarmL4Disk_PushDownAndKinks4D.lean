@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Core.P1BFAB2_SignSumInvariant4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Level-4 Outlet Disks — Module 2: Body Push-Down, Dual Tubing, `±1` Kink Balancing & Relative Normal Euler Trivialization

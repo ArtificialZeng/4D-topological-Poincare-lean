@@ -6,6 +6,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2a: Stage-1 Flat Patch Disc & Single-Hit Tubing (`OAI_SwarmP1BDirect_Step2_Stage1PatchTube4D`)

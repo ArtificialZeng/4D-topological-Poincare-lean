@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseSurgery
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1 (Part A) — Wall-Trapped Regular Cobordism Product Theorem & Smooth Level Diffeomorphisms

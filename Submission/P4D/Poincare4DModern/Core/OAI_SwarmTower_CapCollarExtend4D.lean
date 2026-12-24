@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_KinkyLayerChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Cap Collar Extension Across the Torus-Outlet Seam (`OAI_SwarmTower_CapCollarExtend4D`)

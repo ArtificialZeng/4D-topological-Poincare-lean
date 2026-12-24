@@ -26,6 +26,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set
 open scoped Convex

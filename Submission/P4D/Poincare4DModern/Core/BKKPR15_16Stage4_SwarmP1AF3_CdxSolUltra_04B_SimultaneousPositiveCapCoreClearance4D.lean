@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolUl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 The global top-cap avoidance from the positive branch bodies and the

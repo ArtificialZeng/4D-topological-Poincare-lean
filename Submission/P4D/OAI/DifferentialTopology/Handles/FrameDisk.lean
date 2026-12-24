@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AdjustOutlets
 public import Submission.P4D.OAI.DifferentialTopology.FramedHandles
 
+noncomputable section
+
 /-! Extension of a disk framing from a collar of its boundary. -/
 
 namespace OAI

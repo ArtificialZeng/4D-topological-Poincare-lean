@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.CircleHomeomorphism.Isotopy
 public import Submission.P4D.OAI.GeometricTopology.SquareCircle.Angles
 public import Submission.P4D.OAI.GeometricTopology.TorusCompression.Reduction
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

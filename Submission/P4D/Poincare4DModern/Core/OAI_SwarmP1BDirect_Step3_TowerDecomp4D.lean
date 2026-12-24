@@ -3,6 +3,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.StackTowers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 2A: 6-Level Tower Decomposition & `(-)`-Side Stage-6 Replacement

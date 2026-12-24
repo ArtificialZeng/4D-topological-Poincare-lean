@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldAmbientOperations
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — Controlled Finger Moves, Cobordism Isotopy Lift,

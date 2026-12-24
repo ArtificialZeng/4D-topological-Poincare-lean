@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.P
 import Mathlib.Topology.Piecewise
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-! Actual identity extension from a finite-coordinate closed rectangular
 block in the native four-dimensional sup-norm space. This supplies the
 common operator for index-two and index-three attaching sides. The bounded

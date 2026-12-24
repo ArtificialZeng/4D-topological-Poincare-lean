@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_OutCor_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 A large radial meridian gives an actual low-radius Case-B sweep in the

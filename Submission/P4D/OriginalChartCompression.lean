@@ -3,6 +3,8 @@ import Submission.P4D.OriginalCenterCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # DS-018 OriginalChartCompression

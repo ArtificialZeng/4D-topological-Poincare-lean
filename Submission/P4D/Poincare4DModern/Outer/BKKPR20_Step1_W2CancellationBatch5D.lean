@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_Step1BBarrierAssembly
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # W2 Step 1B cancellation certificates
 

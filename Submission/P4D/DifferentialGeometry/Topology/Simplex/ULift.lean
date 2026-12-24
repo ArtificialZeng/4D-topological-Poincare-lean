@@ -9,6 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 universe u v
 
 open Convexity.StdSimplex

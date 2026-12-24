@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_02
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage 4 `Sub3.2` Step D (`FinWhitney`) — Obstruction-12-Free Master Step C → `BdyV2Round2TubedWhitneyFamily` Package

@@ -11,6 +11,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` B-Partner Two-Patch Finger Push, Empty-Band Docking & `SwBBPush_04` Reframing (`SwV3BGlue_05`)

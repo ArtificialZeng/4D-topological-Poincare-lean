@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.FaceSystem.TupleChains
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.Complex
 public import Mathlib.Analysis.Normed.Module.Basic
 
+noncomputable section
+
 namespace OAI
 open OAI.AlgebraicTopology.SimplexGeometry
 

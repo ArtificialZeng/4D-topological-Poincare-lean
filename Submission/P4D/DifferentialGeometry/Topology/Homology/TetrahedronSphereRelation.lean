@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Simplex.FourSimplexHomotopyR
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

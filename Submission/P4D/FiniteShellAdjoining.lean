@@ -3,6 +3,8 @@ import Submission.P4D.WholeAgreementGerms
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Finite adjoining of the actual chosen closed shells. Charts already
 chosen at earlier steps remain unchanged; all of the original base path is

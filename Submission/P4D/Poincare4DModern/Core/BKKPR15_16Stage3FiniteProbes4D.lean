@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3MixedStripCollars4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite generic-immersion probes extracted from the actual locally finite
 sheet and Whitney-arc families on a predetermined compact control carrier.

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The realized two-level body avoids the strict terminal collar sectors.
 The original realization's global gluing is unchanged; we retain the

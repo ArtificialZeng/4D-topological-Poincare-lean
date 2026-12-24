@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S31C_04B
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A joint existential interface for the frozen V3 target. Neither ChildA nor
 ChildB is required to exist for a body not chosen by the construction. -/

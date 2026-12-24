@@ -5,6 +5,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homeomorph.CompactSupportExt
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A supported outward move of the actual punctured unit ball. The original
 outer sphere and a whole open neighborhood of it are fixed. -/

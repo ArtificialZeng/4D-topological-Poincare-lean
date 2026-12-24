@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09B2_Co
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09B — Contraction Unique Hit, `W ∩ G'` Sliding, Simultaneous `CrossGeneric_v4`, and Parallel-Sheet Homotopy Pairings

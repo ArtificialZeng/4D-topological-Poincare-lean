@@ -7,6 +7,8 @@ import Submission.P4D.FormalRestrictionFibration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual point-parameter shell comparison from the already-constructed
 source isotopy and an original formal datum on the whole cell. -/

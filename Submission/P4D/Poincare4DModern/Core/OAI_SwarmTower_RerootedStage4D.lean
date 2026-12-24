@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Rebuild the actual first surface at the inward seam using the
 literal radial cut. The torus maps and all attaching-region maps are

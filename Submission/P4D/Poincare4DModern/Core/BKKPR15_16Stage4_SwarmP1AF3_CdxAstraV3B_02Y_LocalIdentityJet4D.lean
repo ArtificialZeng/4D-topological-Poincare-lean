@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Localize the nonlinear part of a framed source coordinate change.
 The derivative estimate is the four-dimensional version of the radial cutoff

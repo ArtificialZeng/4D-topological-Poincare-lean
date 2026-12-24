@@ -4,6 +4,8 @@ import Submission.P4D.NormalizedFormalExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Ambient contraction over an entire prescribed spatial set.
 The common convex neighborhood must contain that whole set, not only zero. -/

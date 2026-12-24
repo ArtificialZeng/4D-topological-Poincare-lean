@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Par
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 14 — Module 00B1: Strip+Corner Covers, Sub-Lens Pullback/Splice, & Single Sub-Disc Cleaning

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 3 Swarm Module 2: Generic Paired Partner Spheres (`BKKPR20_Step3_Swarm_GenericPartners5D`)

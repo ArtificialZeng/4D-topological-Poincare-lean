@@ -8,6 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open Convexity.StdSimplex
 
 namespace DifferentialGeometry.Simplex

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MilnorCollarTwist5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Manifold Kupka–Smale / Complementary-Dimension Transversality via `C^1`-Small Bump-Translation Flows

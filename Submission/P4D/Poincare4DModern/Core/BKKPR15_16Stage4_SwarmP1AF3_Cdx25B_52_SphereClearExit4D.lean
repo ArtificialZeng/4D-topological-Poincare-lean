@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact extra obstacles can be added to the actual wide departure
 after the sphere is selected. Positive-time body clearance and full

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_7
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Lift a regular seam model into the native base domain, obtaining
 global cross-piece separation from the radial certificate. This

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SupportedSignedEdits
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact source-labelled pending Whitney pairs. Removing one whole original
 opposite-sign pair does not require a new pairing of the remaining mixed

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A regular, fully framed receiving annulus on the actual retained
 transverse donor. In contrast to the deleted pole (which meets the

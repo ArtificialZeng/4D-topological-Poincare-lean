@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexTwoBoundedLift
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.MultiCoordinateSupportedFamily
 
+noncomputable section
+
 /-! The actual index-two deformation of the original mixed-coordinate Emb2.
 The complete terminal Alexander specification is consumed, including its
 central two-norm law, exterior support, initial value and identity parameter. -/

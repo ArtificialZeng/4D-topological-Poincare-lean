@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolV3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Source-local supported pushes with an explicit full framed-disc identity, and
 full-size target dock enlargement from a compatible small chart germ. -/

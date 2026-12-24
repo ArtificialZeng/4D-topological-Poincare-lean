@@ -15,6 +15,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.UniformBound
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Scaffolding for the arc-complement theorem

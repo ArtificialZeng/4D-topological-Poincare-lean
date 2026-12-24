@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final Endgame — Module `SwFinal_98B`: `V3B` Interior-Wall Master Assembly Contract (`#515` / `#524` #1)

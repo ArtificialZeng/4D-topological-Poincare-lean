@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Subarc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Face cycles: the base cycle, and the faces of a plane graph that grows by ears

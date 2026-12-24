@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.MiddleLevelUnconditionalCancel5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — Exact Oriented Transverse Signs, Bounding 3-Ball,

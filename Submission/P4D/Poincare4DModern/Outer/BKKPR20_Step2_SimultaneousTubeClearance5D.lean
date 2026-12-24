@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_CoreSlabNeighborhood5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous positive normal shrinking in a locally finite collection
 of prescribed block neighborhoods. Only finitely many compact block zones

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Par
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 `v5_canon` Revised Frozen M1–M4 Spec (`R2`) — Single Strengthened Base + Closed Seam Audit

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolV3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Expand a small donor germ beyond the assigned receiving face, within a region
 that avoids Stage 3 and both prepared attaching walls. -/

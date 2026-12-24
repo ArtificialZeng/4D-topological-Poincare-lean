@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `P₁` Flank-Rim Unifier (`SwP1Wire_01`): Unified A/B-Partner Quarter-Bend to `#235` Exit Rim & Half-Offset Contact

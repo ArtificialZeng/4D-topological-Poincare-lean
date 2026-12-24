@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `[0, ∞)` 3-Color Slab Partition & Smooth 4D Frenet C-Curve Tubing (`BKKPR17_18SlabAndTube4D`)

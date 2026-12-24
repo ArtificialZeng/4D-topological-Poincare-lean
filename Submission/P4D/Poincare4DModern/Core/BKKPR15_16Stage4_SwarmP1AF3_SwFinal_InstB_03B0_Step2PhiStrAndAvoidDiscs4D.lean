@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 2 Wide `Φ_str` & Same-Base Avoid-Disc Helpers (`SwFinal_InstB_03B0`)

@@ -3,6 +3,8 @@ import Mathlib.Topology.Path
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Gluing the same three prescribed paths on the actual triangle frontier -/
 

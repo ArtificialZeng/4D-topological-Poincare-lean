@@ -3,6 +3,8 @@ import Submission.P4D.ClosedParameterRepresentatives
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Equality of actual formal germs descends along a finite closed parameter
 cover. The proof constructs a single open spatial neighborhood and a single

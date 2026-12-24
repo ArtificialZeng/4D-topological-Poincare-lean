@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Phase A of the Euclidean seam bridge (`Cdx25B2_52A_SeamBridgePhaseA4D`):
 pure base-coordinate affine-fiber radial descent `Φ_A` connecting

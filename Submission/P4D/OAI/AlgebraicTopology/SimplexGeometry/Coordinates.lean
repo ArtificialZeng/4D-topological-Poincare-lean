@@ -9,6 +9,8 @@ module
 
 public import Mathlib.Analysis.Convex.StdSimplex
 
+noncomputable section
+
 /-! The coordinate realization of a finite real simplex inherits the ambient sup metric.
 We use this realization to estimate the diameters of singular simplices under subdivision. -/
 

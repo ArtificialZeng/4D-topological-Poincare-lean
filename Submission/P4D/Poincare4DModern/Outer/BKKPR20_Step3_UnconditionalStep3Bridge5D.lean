@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerAnnul
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 3 — Unconditional Top-Level Step 2 → Step 3–5 Bridge:

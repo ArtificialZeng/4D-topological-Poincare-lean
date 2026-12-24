@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! All actual finger arcs avoid the external obstacle of the punctured
 source branch, even when the unpunctured partner has a different label.

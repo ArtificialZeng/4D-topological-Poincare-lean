@@ -5,6 +5,8 @@ import Mathlib.Tactic.FinCases
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The original barycentric triangle as a planar convex body -/
 

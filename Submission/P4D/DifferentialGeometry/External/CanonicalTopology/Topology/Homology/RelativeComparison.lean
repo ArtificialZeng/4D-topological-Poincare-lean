@@ -3,6 +3,8 @@ import Mathlib.Algebra.Homology.Opposite
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory CategoryTheory.Limits
 

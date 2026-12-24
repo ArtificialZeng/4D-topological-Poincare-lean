@@ -14,6 +14,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.K33Land
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The Jordan curve theorem

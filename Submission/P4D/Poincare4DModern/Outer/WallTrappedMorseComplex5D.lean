@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Wall-Trapped 5D Morse–Smale Complex, Localized Kupka–Smale Transversality & Pillar 2 Product Assembly

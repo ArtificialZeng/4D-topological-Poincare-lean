@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — Module `SwP1MidJ_02D`: Uniform Safe Split-Ramp & Full Pole-to-Donor Splice (`#456`/`#457` Gap 1)

@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Control of the entire carrier of a donor guide, with a positive ambient margin. -/
 set_option autoImplicit false

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_Stage1Clear
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4B-1a: Flat Seam Push-Off Helpers (`OAI_SwarmP1BDirect_Step2_PushDownHelpers4D`)

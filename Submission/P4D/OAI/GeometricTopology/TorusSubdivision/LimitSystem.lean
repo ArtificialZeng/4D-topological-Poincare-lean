@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.Iteration
 
+noncomputable section
+
 /-! The limiting graph of compatible stages identifies the two nested decompositions. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHorn
 import Mathlib.Topology.Homotopy.Affine
 import Mathlib.Topology.Order.Lattice
 
+noncomputable section
+
 /-!
 # A fold across three simplex faces
 

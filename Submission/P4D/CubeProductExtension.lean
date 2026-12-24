@@ -5,6 +5,8 @@ import Submission.P4D.ParametricNormalization
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 noncomputable section
 set_option autoImplicit false

@@ -3,6 +3,8 @@ import Submission.P4D.CompactConvexCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Recenter the actual compact-convex comparison by a real ambient translation
 and transport the produced regular families back to the original carrier.

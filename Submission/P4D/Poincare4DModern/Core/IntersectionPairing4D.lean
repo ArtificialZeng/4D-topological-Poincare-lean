@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.DiscEmbeddingInterface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # 4D Algebraic Intersection Calculus, Whitney Pairing, Symmetric Contraction, and Controlled `[0, ∞)` Tower Propagation

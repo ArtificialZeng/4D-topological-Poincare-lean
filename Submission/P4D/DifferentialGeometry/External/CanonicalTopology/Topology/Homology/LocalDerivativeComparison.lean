@@ -11,6 +11,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

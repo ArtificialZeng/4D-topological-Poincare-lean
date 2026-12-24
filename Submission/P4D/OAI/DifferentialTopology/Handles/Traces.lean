@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ConstructPushout
 
+noncomputable section
+
 /-! A trace is a compact Hausdorff cospan of injections up to homeomorphism fixing the two ends. Traces compose by gluing along the common end. -/
 
 namespace OAI

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4D.BasicTopology
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Compose two genuine strict relative comparisons without concatenating
 time. The final homotopy restricts to the entire original given homotopy.

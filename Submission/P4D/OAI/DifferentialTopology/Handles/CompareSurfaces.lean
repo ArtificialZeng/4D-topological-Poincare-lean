@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CrossSeam
 
+noncomputable section
+
 /-! Comparing two surfaces assembled from disks and punctured tori. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.H
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual H0 maps depend only on the original path components -/
 

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_P1C_AmbientGenericCores4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Bridge from the actual terminal-circle controlled continuous fills
 to relative smooth generic cores. No full framing, balancing, or

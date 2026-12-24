@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18WholeCapThinning4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # V2 Assembly — Symmetric Contraction with Exterior Push-Off (`OAI_SwarmSep_V2Assembly_SymPushOff4D`)

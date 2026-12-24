@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedNeckWitness5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Adapt the actual chosen Clifford models to north/south pole hit
 coordinates, allowing an arbitrary polar cap shrink and an arbitrarily thin

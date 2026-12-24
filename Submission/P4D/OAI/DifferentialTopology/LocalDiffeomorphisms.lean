@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.TangentSpaces
 
+noncomputable section
+
 /-!
 Local inverses of smooth maps between retracts. An injective differential gives a local left
 inverse, and equal dimensions give a local diffeomorphism.

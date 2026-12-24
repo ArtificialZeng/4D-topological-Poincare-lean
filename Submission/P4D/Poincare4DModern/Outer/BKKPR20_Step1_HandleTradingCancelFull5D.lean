@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.RiemannianGradientFlow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Milnor First Cancellation in 5D — Full Local & Simultaneous Cancellation (`HandleTradingCancelFull5D`)

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Link
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha Link A — `SwP1LinkA_03`: Unified Multi-`p` Quantitative Radius/Spacing Chain, Finite Disjoint Diffeo Composition & Zero-Wall Exterior-Gate Bridge to `Sub24_08D`

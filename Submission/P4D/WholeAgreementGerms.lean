@@ -3,6 +3,8 @@ import Submission.P4D.OriginalShellAdjoining
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Recover the actual restriction equations from the full original
 representative agreement, so that finite adjoining really composes. -/

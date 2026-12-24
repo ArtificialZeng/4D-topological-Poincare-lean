@@ -18,6 +18,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 /-!
 # Tubular Neighborhoods, the Morse Lemma, and Regular-Interval Morse Flows
 

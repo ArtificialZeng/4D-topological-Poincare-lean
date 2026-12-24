@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SardTransversality
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional 5D Wall-Trapped Middle Collar (`CobordismMiddleCollar`), 5D General-Position

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.C
 import Submission.P4D.DifferentialGeometry.Topology.InvarianceOfDomainManifold
 import Mathlib.Topology.Connected.Clopen
 
+noncomputable section
+
 /-! The actual index-four handle: compact-open deformation of the original
 boundary-fixed cube embeddings. Surjectivity is proved, never assumed. -/
 noncomputable section

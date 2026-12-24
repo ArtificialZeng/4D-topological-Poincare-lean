@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Realize a regular change of source coordinates in a prescribed support.
 A single reflection of the last normal coordinate suffices for either

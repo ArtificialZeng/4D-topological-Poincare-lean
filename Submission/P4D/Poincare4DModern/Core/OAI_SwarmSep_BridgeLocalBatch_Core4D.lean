@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_AsymTools4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Bridge Local Batch (Part 1) — Algebraic Sign-Sum Additivity, Self-Disjoint Exterior Dual Contraction,

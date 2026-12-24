@@ -7,6 +7,8 @@ import Mathlib.Topology.Maps.Proper.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Transport through an actual punctured chart with a common closed-ball margin.
 An arbitrary open chart is not claimed proper: properness is supplied by its

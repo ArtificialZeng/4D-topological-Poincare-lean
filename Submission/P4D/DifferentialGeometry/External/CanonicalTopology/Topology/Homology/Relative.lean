@@ -5,6 +5,8 @@ import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual relative integral singular chains and the homology sequence
 

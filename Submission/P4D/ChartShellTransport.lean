@@ -4,6 +4,8 @@ import Submission.P4D.SourceChartDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Transport actual local shell germs back through the original chart.
 All spatial and interval carriers remain literal original sets. -/

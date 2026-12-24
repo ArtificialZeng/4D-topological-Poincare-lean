@@ -3,6 +3,8 @@ import Submission.P4D.FormalReparam
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual formal germ quotient over an empty parameter is subsingleton.
 Its spatial set may be nonempty; the two actual neighborhoods are intersected. -/

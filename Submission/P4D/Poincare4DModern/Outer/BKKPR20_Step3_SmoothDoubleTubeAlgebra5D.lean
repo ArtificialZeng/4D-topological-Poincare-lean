@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeModel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — `S²` Diffeomorphisms, Framing Bijectivity, Algebraic Duality, and Immersed Self-Intersection Cancellation

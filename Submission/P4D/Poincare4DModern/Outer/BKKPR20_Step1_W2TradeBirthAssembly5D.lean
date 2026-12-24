@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Final normalization of a compact raw index-one trade. The intermediate
 birth and cancellation need not be self-indexed: the surviving index-three

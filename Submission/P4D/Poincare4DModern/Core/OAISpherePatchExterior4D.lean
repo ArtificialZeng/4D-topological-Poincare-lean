@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.InvarianceOfDomain4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retract the punctured sphere away from the open dual patch. This
 strengthens the geometric meridian nullhomotopy to one supported in the

@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The relative chart provides a genuine regular annulus whose full
 image clears the old own-label neck/slab, in addition to the obstacles

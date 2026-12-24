@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.5` `ChildA` Lead — Module 03: Unconditional Closure of V15 Slot 3 (`V0D04CaseABodyWithR2BChildASpecV3`)

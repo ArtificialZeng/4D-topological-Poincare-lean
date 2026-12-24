@@ -4,6 +4,8 @@ import Submission.P4D.ClosedExtensionFamily
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual source reparametrization and identity extension for all five
 constructed local models. This consumes the five concrete adapters; the

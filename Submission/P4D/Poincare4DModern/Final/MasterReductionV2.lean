@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedSmoothPipelin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Reduction of the 4D topological Poincaré conjecture to the V2 Chapter 20 pipeline

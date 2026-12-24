@@ -3,6 +3,8 @@ import Submission.P4D.AmbientFormalContraction
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A uniform equality on the original zero fibre becomes equality of the
 whole normalized spatial germ after both actual ambient contractions. -/

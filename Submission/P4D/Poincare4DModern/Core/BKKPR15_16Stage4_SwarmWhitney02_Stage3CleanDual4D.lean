@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_A4_DiscWhitneyFamily4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 02 — `Stage3CleanDualOutput` from Casson data and Whitney disc data

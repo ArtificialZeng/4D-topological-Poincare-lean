@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexThreeModel
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeThreeSideTorus
 
+noncomputable section
+
 /-! Actual original Emb3 inputs produce the relative cylinder map. Uniform
 range, height and central-image conditions are open neighbourhoods derived
 at the actual inclusion; the transverse compression is used literally. -/

@@ -3,6 +3,8 @@ import Mathlib.Topology.Maps.Proper.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

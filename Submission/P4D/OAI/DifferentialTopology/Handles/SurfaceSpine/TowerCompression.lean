@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.ImmersionImages
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.Realization
 
+noncomputable section
+
 /-! Reduction of the tower compression criterion to the surfaces and their attaching collars. -/
 
 namespace OAI

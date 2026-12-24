@@ -5,6 +5,8 @@ import Mathlib.Topology.UnitInterval
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The Collar Adding Lemma (BKKPR Chapter 25: Lemmas 25.1, 25.2, 25.3 = Lemma 26.11)

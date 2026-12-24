@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25BIn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sub25BInj Module 04B: Exact Global `b_B`-Bridge 2-Cycle Classification Against Frozen `V0Round1WitnessV3Gen`

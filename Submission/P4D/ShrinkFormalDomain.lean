@@ -5,6 +5,8 @@ import Mathlib.Geometry.Manifold.HasGroupoid
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Restrict an actual ambient formal representative to one real open
 neighborhood without changing its germ. The ball producer supplies a common

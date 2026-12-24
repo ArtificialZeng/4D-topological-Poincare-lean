@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18CoreFixedNormalThinning4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The selected finite V3 cap family can be made triple-free by the
 compiled controlled perturbations, followed by core-fixed strict normal

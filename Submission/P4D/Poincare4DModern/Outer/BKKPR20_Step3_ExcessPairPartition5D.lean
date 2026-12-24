@@ -5,6 +5,8 @@ import Mathlib.Basic.Finite.Sigma
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The excess pairing of the Step 2 embedded sphere families at a prescribed
 positive diagonal, strengthened to injective tagged endpoints, finite incident

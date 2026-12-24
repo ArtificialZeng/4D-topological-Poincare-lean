@@ -4,6 +4,8 @@ import Submission.P4D.TwoHandleFixedFactorizationChartExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Extension in a fixed factorization chart from the entire actual incoming
 lower-facet union. All source and parameter changes are restored. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step C — Module BdyV2_05B: Unconditional Stage-2 `GA` (`b_B`-Free) & `GB` (Vertical-Corridor) Anchor Caps

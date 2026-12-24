@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Link
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Endgame — Group E1 (`SwFinal_GroupE1`): Canonical Donor Closure & Ledger Fields `#38` (`hD_disj_allBase`) + `#42` (`hD_N`)

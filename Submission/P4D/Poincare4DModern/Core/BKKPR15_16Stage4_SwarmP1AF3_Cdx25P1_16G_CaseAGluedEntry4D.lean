@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The fixed-band entry is compatible with the chosen Voronoi chart
 and with the actual glued-family exterior part. -/

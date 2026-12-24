@@ -3,6 +3,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The actual unit sphere of a one-dimensional real inner product space -/
 

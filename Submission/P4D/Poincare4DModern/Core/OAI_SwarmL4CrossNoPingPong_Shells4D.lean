@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_OddBatch4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Cross-Index No-Ping-Pong Separation — Module 1: Disjoint 3-Level Charts, Single-Index Interface, 3-Color Chromatic `r`-Shells & Collar-Preserving Push-Down

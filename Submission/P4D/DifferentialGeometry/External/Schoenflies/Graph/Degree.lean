@@ -12,6 +12,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Degree and the handshake lemma

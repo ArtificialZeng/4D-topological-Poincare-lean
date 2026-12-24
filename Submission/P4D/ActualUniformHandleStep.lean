@@ -4,6 +4,8 @@ import Submission.P4D.UniformHandleAddition
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The all-indices original-map consumer. Raw local embeddings are made
 inside their actual neighborhoods from the same original h. -/

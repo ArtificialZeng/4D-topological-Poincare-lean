@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3OrientedStripCollars
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Select one compact smooth external source patch per actual source
 point meeting the strict interior of a Whitney disc. The selected

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_FingerMoveDuals5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The slab control of the reindexed regular 2/3-cobordism survives an
 upper-half isotopy when its upper bottom-collar twist is uniformly controlled

@@ -6,6 +6,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PushoutProduct
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact comparison lifting for an arbitrary original parameter simplicial set.
 The chosen base homotopy is preserved as a map, rather than only up to homotopy.

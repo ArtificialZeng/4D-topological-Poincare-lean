@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

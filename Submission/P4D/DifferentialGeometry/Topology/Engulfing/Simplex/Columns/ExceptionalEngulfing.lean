@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEng
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

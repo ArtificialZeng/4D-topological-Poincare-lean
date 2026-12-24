@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleProp16Interface4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwBBPush_01`: Zero-ODE 4D Model 2-Hit Finger-Push, Quarter-Circle Exterior Bend & Exact `↔` Fiber-Constant Wall Framing

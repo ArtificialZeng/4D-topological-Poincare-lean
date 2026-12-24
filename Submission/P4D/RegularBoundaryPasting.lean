@@ -4,6 +4,8 @@ import Submission.P4D.FiniteParameterFamilyPasting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual regular-family pasting on every face of a coordinate simplex.
 The parameter is the literal whole boundary; total regularity is supplied by

@@ -3,6 +3,8 @@ import Submission.P4D.BoundaryCylinder
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Package the actual boundary cylinder with its original endpoints and prove
 stationarity over an arbitrary restricted spatial germ. -/

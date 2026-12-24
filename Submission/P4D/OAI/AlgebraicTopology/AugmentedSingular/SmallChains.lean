@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.Subdivision
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.Diameter
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+noncomputable section
+
 /-! Iterated barycentric subdivision makes chains subordinate to a cover. -/
 
 namespace OAI

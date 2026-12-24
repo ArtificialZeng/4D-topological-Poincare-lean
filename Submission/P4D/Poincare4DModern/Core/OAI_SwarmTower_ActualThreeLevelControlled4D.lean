@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_Level3ControlledGraft
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual cap family, recovered body, and compact scaled product guard
 give a three-level chart at the original attaching circle without any

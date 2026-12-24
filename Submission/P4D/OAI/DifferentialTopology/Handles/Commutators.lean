@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FingerData
 public import Submission.P4D.OAI.DifferentialTopology.FramedArcs
 
+noncomputable section
+
 /-! Path transport and commutation relations obtained by moving an arc. -/
 
 namespace OAI

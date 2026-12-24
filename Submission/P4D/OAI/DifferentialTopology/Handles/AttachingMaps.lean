@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurgeryPieces
 
+noncomputable section
+
 /-! Conditions on the family of attaching maps for a surgery. -/
 
 namespace OAI

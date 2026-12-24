@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact local preparations for extremal cancellation: isolation from
 all other critical values in a finite radial window, and exact gradient

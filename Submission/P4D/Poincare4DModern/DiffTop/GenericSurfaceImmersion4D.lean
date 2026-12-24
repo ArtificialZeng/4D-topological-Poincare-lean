@@ -4,6 +4,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Whitney's 4D Generic Surface Immersion & Self-Transverse Double-Point Theorem

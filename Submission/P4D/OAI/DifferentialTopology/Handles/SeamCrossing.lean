@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PairedCoordinates
 
+noncomputable section
+
 /-! Transverse squares at the seam of two attaching collars. -/
 
 namespace OAI

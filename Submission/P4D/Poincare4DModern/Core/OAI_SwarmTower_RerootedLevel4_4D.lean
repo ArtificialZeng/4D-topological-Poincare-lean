@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_Level4FromActual4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Direct all-terminal Level-4 relative generic cores attached to the
 actual re-rooted full-guard three-level chart. No geometric chart premise

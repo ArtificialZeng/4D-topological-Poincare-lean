@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SignedDeletion4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reconstruction of the Stage 2 invariant after a local geometric
 Casson edit. Exact signed deletions/insertions suffice; the move need

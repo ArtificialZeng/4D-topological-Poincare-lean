@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.RelativeTransversa
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FreeLoops
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PunctureLoops
 
+noncomputable section
+
 /-! Disk fillings imply trivial transport along meridians. -/
 
 namespace OAI

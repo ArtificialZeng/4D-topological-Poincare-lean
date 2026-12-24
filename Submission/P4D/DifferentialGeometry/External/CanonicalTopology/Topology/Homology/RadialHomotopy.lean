@@ -4,6 +4,8 @@ import Mathlib.Analysis.Convex.Contractible
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The original punctured normed space and its same unit sphere -/
 

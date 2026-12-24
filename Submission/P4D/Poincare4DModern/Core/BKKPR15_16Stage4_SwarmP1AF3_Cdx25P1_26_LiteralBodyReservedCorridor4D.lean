@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Build the actual selected literal body with an additional reserved
 closed ChildA corridor. Only existing shell, neck and body constructors

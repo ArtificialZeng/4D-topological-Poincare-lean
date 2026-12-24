@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The continuous selected meridian exit is exactly the regular
 four-dimensional annular exit. Consequently the entire positive-time

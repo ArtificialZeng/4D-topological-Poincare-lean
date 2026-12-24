@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09B2_Co
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Final Seal (Part 03B1) — 2-Parameter Constant-Offset Disc Stability, Sym-Cap Orientation Signs, & Pushoff Ribbon Homotopies

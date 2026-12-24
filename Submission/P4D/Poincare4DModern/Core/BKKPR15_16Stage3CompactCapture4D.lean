@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3TriplePoints4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A compactness estimate for capturing new Whitney intersections in a
 prescribed union of open local charts. -/

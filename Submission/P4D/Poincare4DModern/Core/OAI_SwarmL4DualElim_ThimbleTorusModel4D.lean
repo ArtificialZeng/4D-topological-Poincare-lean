@@ -3,6 +3,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.TorusCharts
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Dual Elimination — Module 2: 4D Thimble-Torus Crossing Resolution Model (`OAI_SwarmL4DualElim_ThimbleTorusModel4D`)

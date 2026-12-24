@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Plane
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # One positive bound for finitely many

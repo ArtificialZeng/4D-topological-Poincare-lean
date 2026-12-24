@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RegularDisks
 
+noncomputable section
+
 /-! Access to the regular locus from the collars in a tower family. -/
 
 namespace OAI

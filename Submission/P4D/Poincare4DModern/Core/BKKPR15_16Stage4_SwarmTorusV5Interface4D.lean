@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV4Canon4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar A Internal `v5` Stage 3 → Stage 4 Interface (`SwarmTorusV5Interface4D`)

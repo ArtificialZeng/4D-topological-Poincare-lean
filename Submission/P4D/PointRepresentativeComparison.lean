@@ -3,6 +3,8 @@ import Submission.P4D.PointIntervalGermComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual representatives for the point-parameter comparison. The old data
 are retained on one common open spatial neighborhood and one open neighborhood

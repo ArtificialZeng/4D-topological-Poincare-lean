@@ -4,6 +4,8 @@ import Submission.P4D.RestrictionFibration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A real horn filler from neighborhood-cofinal thick model pairs. The
 geometric cofinality is stated separately from the model lifting theorem;

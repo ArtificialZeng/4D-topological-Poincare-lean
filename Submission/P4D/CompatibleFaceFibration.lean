@@ -3,6 +3,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.CategoryWithFibrations
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Fibrations from compatible face lifting

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2GroundedChambers5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Convert a detected merging Morse core to two parameterized arms with
 opposite colors on the strict critical sublevel in the actual interior.

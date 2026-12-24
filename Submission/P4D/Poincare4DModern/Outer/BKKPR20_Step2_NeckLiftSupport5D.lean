@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckLiftEndpoint5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact support exclusion for the lifted belt isotopy. -/
 set_option autoImplicit false

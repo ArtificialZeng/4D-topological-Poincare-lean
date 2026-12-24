@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolUl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transfer the original selected centers to their assigned donor poles on
 one cap per branch. Every retained preimage keeps its entire normal fiber. -/

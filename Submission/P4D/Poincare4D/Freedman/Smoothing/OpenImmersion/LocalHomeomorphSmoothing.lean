@@ -1,5 +1,7 @@
 import Submission.P4D.DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
+noncomputable section
+
 /-! A local homeomorphism into a smooth manifold induces a smooth atlas on
 its original source topology. The existing covering-atlas construction only
 assumes a local homeomorphism, not a covering, surjection, or global injection.

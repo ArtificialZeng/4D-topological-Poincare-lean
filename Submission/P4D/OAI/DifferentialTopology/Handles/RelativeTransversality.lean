@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.GeneralPosition
 public import Submission.P4D.OAI.DifferentialTopology.DiscreteSources
 public import Submission.P4D.OAI.DifferentialTopology.NormalProjections
 
+noncomputable section
+
 /-! Perturbations into general position with fixed boundary data. -/
 
 namespace OAI

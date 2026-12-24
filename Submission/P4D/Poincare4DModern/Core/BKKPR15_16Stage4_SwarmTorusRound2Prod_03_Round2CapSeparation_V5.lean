@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAndTube4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Obligation 2B — Module 03: Round-2 Ambient Diffeomorphism Cap Separation & Exact-Dual Clearance

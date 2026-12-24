@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32Asm
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` `Sub3.2` Adapter — Module 01A: `V3B` Stage Push-Down Engines (`GA` & One-Pass `GB`)

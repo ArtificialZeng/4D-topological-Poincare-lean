@@ -3,6 +3,8 @@ import Submission.P4D.RegularDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Germs at an empty spatial carrier, unlike their representatives, agree
 on the actual empty spatial neighborhood. Parameters remain arbitrary. -/

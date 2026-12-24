@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An actual smooth change of base coordinates from the OAI smaller
 puncture sites to the native model's puncture sites. -/

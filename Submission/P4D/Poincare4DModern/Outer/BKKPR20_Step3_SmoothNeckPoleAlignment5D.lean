@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeAlgeb
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Adapted pole alignment of the two transverse hits, followed by a
 uniform thin framing on a compact retained region. -/

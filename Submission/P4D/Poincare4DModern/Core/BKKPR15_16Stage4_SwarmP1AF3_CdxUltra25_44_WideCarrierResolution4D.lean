@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Construct a carrier-only resolution from the actual internal wide
 body and the selected child caps. No full local-fill ball contact guard. -/

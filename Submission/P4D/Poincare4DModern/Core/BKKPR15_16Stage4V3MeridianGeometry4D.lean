@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ModelMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local geometry of the V3 transverse dual. A genuine closed-up
 meridian through the selected smooth model root gives the exact singleton

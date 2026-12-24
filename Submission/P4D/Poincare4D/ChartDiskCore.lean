@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.GeneralPunctureHomotopy
 import Submission.P4D.DifferentialGeometry.Topology.Homology.Punctures.ChartDiskRetract
 
+noncomputable section
+
 /-! Use the reference's actual chart-disk annulus deformation, rather than
 re-proving it. Positive-dimensional sphere-map nullity transports from the
 puncture to the outside of the chart disk. This does not itself assert that

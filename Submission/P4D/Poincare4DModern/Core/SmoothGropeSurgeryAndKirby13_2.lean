@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR13_18TowerToSkyscraper4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth Grope Surgery, BKKPR Ch. 17–18 Height Raising & Squeezing, and Ch. 13.2 Kirby Identification

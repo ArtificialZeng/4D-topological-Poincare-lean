@@ -14,6 +14,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sphere Homology, Disk-Pair Homology, Topological Mayer–Vietoris, Disjoint Clopen

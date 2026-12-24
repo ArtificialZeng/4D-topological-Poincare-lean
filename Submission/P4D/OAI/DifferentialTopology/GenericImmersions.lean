@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothPerturbations
 
+noncomputable section
+
 /-! Sard's theorem gives generic parameters for which the perturbed map is immersive. -/
 
 namespace OAI

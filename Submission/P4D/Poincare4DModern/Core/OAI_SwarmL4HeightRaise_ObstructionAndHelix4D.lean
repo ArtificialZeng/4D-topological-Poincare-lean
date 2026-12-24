@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.NewCap
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Independent Local Capped-Grope Height-Raising Route — Module 1:

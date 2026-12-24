@@ -4,6 +4,8 @@ import Mathlib.Analysis.Normed.Module.Connected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The degree-one sphere computation uses actual reduced H0 -/
 

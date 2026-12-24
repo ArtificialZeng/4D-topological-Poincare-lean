@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexFaceHomotopy
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexCubeConcatenation
 
+noncomputable section
+
 /-!
 # Singular pointed simplices as generalized loops
 

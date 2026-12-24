@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingActiveWhitney
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transfer the complete actual current strict-interior genericity
 of one pending Whitney after the reciprocal ambient clearance. The

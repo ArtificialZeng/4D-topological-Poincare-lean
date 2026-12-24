@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAndTube4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Explicit Euclidean Basis-A Cap and Embedded Height-1 / Height-2 Model Gropes (Helper Lane A3)

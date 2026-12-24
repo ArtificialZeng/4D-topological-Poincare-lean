@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TrivialTransport
 
+noncomputable section
+
 /-! Local product charts for a sheet and the transport around a transverse meridian. -/
 
 namespace OAI

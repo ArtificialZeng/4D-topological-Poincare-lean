@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_FingerIsotopyBase5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Module 3c: Fig. 15.9 Ambient `GlobalIsotopy` Push-Off on a Framed Whitney Disc

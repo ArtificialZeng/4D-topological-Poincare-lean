@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_03A1
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous replacement of a finite collection of disjoint disks in the
 source of one framed cap. Different sheets may have equal image points. The

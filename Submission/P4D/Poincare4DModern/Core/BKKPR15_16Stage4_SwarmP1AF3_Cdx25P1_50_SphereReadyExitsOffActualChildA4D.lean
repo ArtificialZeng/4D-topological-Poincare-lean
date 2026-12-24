@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact native sphere-ready departure widths can be chosen in
 prescribed meridian rooms on the unchanged selected wide body.

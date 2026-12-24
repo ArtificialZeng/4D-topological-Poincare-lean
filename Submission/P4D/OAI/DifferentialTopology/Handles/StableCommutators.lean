@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RemoveCodimensionThree
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SimultaneousFingers
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

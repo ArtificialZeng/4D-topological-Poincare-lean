@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3GuideTaggedSources4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! External branch carriers of an actual Whitney disc can be kept
 separate from both full guiding strips, including the moving source

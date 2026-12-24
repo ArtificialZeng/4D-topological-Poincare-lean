@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.LocalFraming
 
+noncomputable section
+
 /-! Independent changes of the framing at the outgoing circles. -/
 
 namespace OAI

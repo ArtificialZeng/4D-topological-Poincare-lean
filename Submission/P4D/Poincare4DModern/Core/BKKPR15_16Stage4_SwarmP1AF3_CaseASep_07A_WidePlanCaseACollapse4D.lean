@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.InvarianceOfDomain4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CaseASep Module 07A: Unconditional All-Case-A Collapse of `CdxUltra25WideGlobalPlanGen`

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingArcRebase4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! After finitely many stationary F source pushes, the original
 protected rectangle of the ACTIVE guide need not remain free of new

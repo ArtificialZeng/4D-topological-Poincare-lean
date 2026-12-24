@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney07_Piec
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09C (Part 1) — Aligned Tubed-Caps Package, Canonical `v4_canon` Assembly, Dual-Sphere Balance Transfer, Stage-3 Whitney Sliding & Contraction Lift Adapter

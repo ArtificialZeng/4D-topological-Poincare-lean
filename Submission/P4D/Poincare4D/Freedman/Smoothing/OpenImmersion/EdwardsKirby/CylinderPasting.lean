@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.P
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderStretchControl
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderOrbitFibers
 
+noncomputable section
+
 /-! Quantitative control of the actual total-family relative frontier in
 the Edwards--Kirby cylinder construction. The strip is derived from the
 original cylinder map; it is not a range-containment certificate. -/

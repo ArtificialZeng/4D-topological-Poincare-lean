@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS1_12_Ri
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Rich P3: finite protected handle clearance and exact assembly

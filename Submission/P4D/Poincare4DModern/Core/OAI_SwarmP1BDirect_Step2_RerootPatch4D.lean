@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_RerootStage
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 2A: Patch-Clearing Root Collar, Torus-Preserving Stage-1 Re-Rooting & Height-5 Rebasing (`OAI_SwarmP1BDirect_Step2_RerootPatch4D`)

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeAlgeb
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The explicit canonical construction retaining its exact unrotated
 model maps for the oriented arch-sign proof. The original compiled

@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.UniformBound
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The plane minus finitely many open squares is locally polygonally connected

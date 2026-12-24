@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Lift the full Euclidean framing turn on the carrier-only wide body
 route. In addition to exact-core avoidance, export all actual local-fill

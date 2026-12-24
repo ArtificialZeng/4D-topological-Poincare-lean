@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.GlobalMorseGradientFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `C^∞` Dependence of Smooth ODE Flows, Smooth Manifold Vector Fields & Global Gradient-Like Flows

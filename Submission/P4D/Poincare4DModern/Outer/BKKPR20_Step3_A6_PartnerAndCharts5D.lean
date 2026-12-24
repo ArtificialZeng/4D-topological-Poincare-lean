@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckAmbientTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A6 Non-Vacuity Module 3a — Interior-`t` Exact Neck Blend, Global Partner Sphere `G`, and Polar Charts

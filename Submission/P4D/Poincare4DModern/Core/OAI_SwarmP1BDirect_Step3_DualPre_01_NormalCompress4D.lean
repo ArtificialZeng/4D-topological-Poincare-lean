@@ -3,6 +3,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — Germ-Preserving Normal Compression (`OAI_SwarmP1BDirect_Step3_DualPre_01_NormalCompress4D`)

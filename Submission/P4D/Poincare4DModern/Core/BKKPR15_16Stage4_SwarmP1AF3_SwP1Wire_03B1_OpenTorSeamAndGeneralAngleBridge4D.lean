@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Wire
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Open-Torus Seam Room & Generalized Angle Bridge (`SwP1Wire_03B1`)

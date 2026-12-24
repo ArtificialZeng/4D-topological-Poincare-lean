@@ -2,6 +2,8 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

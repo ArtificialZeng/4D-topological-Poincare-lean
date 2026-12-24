@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Relative.DeltaIso
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits Metric
 open scoped ContinuousMap

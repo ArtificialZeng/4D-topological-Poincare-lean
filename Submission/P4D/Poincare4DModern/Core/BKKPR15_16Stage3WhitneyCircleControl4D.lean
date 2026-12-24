@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyDiscGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The control radii and neighborhoods of the actual mixed Whitney circles.
 The radius budget accounts separately for loop filling, the two enlargement

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Guard-free carrier-only endgame. The wide body on a selected
 Case-A family exists with the frozen V3 Stage-1 assumptions. Its two

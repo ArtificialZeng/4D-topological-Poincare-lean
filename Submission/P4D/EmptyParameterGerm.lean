@@ -3,6 +3,8 @@ import Submission.P4D.RegularFamilyGerms
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Empty parameter domains make actual regular germs unique. The spatial
 set X may be nonempty: source neighborhoods are genuinely intersected. -/

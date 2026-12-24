@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transport absolute top shell paths through the pure upper 3-handle layer,
 then through the actual regular-level homeomorphism. The radii are from the

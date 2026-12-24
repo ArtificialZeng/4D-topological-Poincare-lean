@@ -3,6 +3,8 @@ import Submission.P4D.FormalSpatialGerms
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Continuous parameter pullback of actual formal spatial germs. The ambient
 tangent microbundle and the physical fibre point are unchanged. Sources are

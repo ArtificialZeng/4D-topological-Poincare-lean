@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StableTransport
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PatchNeighborhoods
 
+noncomputable section
+
 /-! Detecting commutation by path transport on local patches. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ import Mathlib.Topology.Order
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
+noncomputable section
+
 /-!
 # A compact global self-plumbing space with a retained outer marking
 

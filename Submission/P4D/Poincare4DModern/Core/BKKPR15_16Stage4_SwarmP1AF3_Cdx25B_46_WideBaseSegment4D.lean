@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual Stage-1 seam to paired sphere on the direct wide-body route.
 Only actual local-fill carriers are excluded; no closed local-fill

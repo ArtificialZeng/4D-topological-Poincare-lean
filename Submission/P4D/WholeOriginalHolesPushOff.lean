@@ -4,6 +4,8 @@ import Submission.P4D.PushOffConjugation
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! An actual push-off omitting the SAME original whole closed holes.
 The anchored family, ambient fitting and isotopy are all produced; none is

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_03_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Arbitrarily small translations of the full explicit low sweep
 make its intersection with an arbitrary smooth compact two-dimensional

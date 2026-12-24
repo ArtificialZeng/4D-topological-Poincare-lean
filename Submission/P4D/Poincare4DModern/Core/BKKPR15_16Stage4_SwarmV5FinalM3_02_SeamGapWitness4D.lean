@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM3_01_T
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #68 — Frontier #2 Final M3 Seam Gap Witness & Minimal 2-Line Repaired M2 Fill Predicate (`SwarmV5FinalM3_02_SeamGapWitness4D`)

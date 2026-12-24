@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolV3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous local coordinates in one selected sheet at the signed wall
 and the two assigned puncture poles. -/

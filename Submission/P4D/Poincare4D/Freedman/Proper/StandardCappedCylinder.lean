@@ -3,6 +3,8 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! Essential control geometry for Freedman's actual capped cobordism.
 The native projection is not used. Standard radial coordinates send every
 missing top-face point to infinity. This is only the Euclidean model; the

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SlabConnectivityAndPa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 20 Step 2 — Parallel Disjoint-Block Cobordism Pasting & Handle Reindexing

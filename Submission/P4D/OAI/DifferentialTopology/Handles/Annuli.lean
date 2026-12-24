@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FramingGerms
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MeridianDisks
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexTwoModel
 
+noncomputable section
+
 /-! Original general Emb2 inputs produce the actual relative cylinder map.
 Every range, uniform-height and central-image condition is an open
 neighborhood actually obtained from the original inclusion2. -/

@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeSimplexDescent
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexFaceHomotopy
 import Submission.P4D.PoincareLib.Topology.Homotopy.SingularComplex.PointedHorn
 
+noncomputable section
+
 /-!
 # Pointed singular simplices representing cube loops
 

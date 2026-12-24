@@ -10,6 +10,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final Endgame — Module `SwFinal_OutEnv`: Static Zero-Circularity Pole/Box Envelope (`Z_out_env`)

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 /-! Actual positive-genus Case-A body construction with simultaneous

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.HandleHomologyAndSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Geometric 5D Handle-Filtration Layers, Multi-Chamber Compact Self-Indexing &

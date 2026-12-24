@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActualLocalCancellat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The adopted V3 producer uses the finer true Whitney input scale and
 the actual selected torus model. All previous prepared-output declarations

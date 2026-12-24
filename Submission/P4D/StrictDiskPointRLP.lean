@@ -5,6 +5,8 @@ import Submission.P4D.BoundaryIdentification
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual regular disk-to-origin restriction has the right lifting
 property for every full simplex boundary. The maps and all boundary values

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleCollarStraightening
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane
 
+noncomputable section
+
 /-! Actual three-dimensional alpha from two planar insertions, and its
 product with the spatial attaching-side interval. -/
 noncomputable section

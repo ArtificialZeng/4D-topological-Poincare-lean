@@ -7,6 +7,8 @@ import Mathlib.Tactic.Linarith
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual bounded point moves. The open-orbit argument is adapted from the
 reference AmbientPointMove, with a new explicit Lipschitz bump replacing its PL

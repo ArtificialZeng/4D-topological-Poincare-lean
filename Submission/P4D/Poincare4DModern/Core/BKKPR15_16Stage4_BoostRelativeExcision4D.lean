@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CollarChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Genuine Transverse Hopf-Link Model Excision & Parabola Collar Homeomorphism (`Boost`)

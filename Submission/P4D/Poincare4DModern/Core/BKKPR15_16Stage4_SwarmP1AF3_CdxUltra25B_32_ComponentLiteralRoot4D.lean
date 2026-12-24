@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24_12
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Combine the componentwise inner B construction and the two
 literal child leaves at the actual closed-local-fill Stage-1 root. -/

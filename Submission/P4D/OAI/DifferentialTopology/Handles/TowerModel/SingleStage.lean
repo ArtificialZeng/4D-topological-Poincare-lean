@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.AttachingData
 
+noncomputable section
+
 /-! Preparing the successor towers for realization at a single stage. -/
 
 namespace OAI

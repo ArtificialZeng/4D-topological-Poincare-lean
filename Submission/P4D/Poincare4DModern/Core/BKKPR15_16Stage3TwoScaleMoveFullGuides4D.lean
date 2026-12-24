@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FullGuideEnvelope4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The complete local Whitney move with full compact guide-strip
 control, rather than only its final thin cancellation substrip. -/

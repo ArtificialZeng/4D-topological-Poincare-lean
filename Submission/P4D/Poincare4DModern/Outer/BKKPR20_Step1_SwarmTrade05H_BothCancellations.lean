@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05H_BeltCan
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pairwise directed cancellations on the common edited function.
 The second input is transported without changing any of its curves. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AV6Attack_03
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step D — Module 03D1B: `C⁰`-Close `(c, L)`-Shell Re-Smoothing & Radial `SmoothCap4D` Compression

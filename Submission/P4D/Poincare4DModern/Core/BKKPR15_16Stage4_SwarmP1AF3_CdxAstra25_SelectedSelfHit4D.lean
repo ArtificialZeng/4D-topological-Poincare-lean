@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A prescribed self-intersection has only two preimages. Every puncture
 selection removes exactly one and retains the other as its actual partner. -/

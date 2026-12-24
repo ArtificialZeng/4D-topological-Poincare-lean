@@ -15,6 +15,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.FaceCyclesProof
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 
@@ -1263,7 +1265,7 @@ theorem isPLBall_space_of_triangulation_closure_inside
             by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | _ N ih =>
       intro L hLfin hcount C hC hLC hCL
       have : Finite L.faces := hLfin
       rcases isPLBall_or_exists_isCrosscut_of_triangulation L hC hLC hCL with

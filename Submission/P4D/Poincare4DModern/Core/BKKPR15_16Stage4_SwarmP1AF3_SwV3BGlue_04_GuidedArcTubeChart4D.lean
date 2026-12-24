@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Guided-Arc Tube Chart & Zero-ODE Two-Patch Real-Wall Finger Docking (`SwV3BGlue_04`)

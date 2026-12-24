@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.MicrobundlePullback
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapRepresentatives
 
+noncomputable section
+
 /-! Actual pullbacks of fibrewise map representatives along commuting base squares. -/
 
 noncomputable section

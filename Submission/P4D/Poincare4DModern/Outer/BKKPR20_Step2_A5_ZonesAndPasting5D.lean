@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_ObligationV2_5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # W2-A5 Part 2B-1: Compatible zones, controlled pasting, middle radii & separated block zones
 

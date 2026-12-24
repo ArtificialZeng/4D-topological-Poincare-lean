@@ -3,6 +3,8 @@ import Mathlib.Data.Fin.Tuple.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Original affine chains and the ordered cone boundary -/
 

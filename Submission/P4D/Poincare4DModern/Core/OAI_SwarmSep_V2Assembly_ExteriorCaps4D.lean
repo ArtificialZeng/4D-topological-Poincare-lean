@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18WholeCapThinning4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # V2 Assembly — Exterior Core Body, Collar Standardization & Balanced Dual Contraction (`OAI_SwarmSep_V2Assembly_ExteriorCaps4D`)

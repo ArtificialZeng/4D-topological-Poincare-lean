@@ -3,6 +3,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! The explicit piecewise-linear cylinder stretch from Edwards--Kirby §8.
 Both the stretch and its inverse are constructed. The second inverse
 translation in B is retained. No periodization or frontier estimate is assumed. -/

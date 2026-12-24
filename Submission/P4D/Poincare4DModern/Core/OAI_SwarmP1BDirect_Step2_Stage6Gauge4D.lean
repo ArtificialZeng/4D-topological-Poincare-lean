@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2B — Sublemmas 2B.2 & 2B.4 (`OAI_SwarmP1BDirect_Step2_Stage6Gauge4D`)

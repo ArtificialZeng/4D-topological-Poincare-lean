@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeBirthMorseSphe
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Trade 02B — Trajectory-Invariant Tube Bumps & Simultaneous Height Shifts

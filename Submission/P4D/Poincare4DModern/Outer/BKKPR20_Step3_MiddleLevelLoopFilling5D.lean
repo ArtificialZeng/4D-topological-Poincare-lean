@@ -4,6 +4,8 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Proper rescaling and controlled fillings for the regular middle level. -/
 

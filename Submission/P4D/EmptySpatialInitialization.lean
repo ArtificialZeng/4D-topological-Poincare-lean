@@ -3,6 +3,8 @@ import Submission.P4D.EmptySpatialGermExt
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The zero stage of spatial exhaustion: actual regular and formal
 representatives on the empty OPEN spatial domain, with the full parameter

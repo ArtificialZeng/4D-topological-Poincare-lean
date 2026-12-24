@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Combine the actual seam-safe widened Case-A angular regular embedding with the
 uniform exterior clearance for closed fixed obstacles. This establishes a

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Perturbation
 public import Mathlib.Topology.Algebra.Module.Cardinality
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

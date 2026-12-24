@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.Loc
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.CompressSurface
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.Assembly
 
+noncomputable section
+
 /-! The standard attaching torus in the open exterior. -/
 
 namespace OAI

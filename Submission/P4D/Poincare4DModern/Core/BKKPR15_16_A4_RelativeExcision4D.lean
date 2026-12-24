@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4RelativeCollarExcisi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Explicit Model Strong Deformation Retraction & `P1ARelativeCollarExcision` Builder

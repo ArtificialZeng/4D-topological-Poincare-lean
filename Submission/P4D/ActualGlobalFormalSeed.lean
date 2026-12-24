@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersio
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual global formal seed, with the original physical tangent data.
 This changes parameter/source bookkeeping only: it does not realize a formal

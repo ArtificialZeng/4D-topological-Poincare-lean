@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ParallelCopies
 
+noncomputable section
+
 /-! Height translations produce disjoint copies of compact meridian supports. -/
 
 namespace OAI

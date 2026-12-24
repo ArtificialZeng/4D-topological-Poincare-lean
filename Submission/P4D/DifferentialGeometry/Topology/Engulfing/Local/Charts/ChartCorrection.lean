@@ -3,6 +3,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

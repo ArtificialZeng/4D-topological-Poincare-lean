@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M2Push_03B_F
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 `Sub2.5` — Module 03: Distinct Stage-1 Offsets, Obstacle-Parametric Generic Transversality & Canonical Puncture Selection

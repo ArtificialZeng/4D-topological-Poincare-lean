@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4Prop16_1Builder4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Stage 4 Whitney charts with fixed outer-collar coordinates -/
 

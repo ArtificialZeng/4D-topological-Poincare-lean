@@ -5,6 +5,8 @@ import Mathlib.Tactic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology
 

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.Shrinking.Support
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.UniformLimit
 public import Submission.P4D.OAI.GeometricTopology.BallPair.Faces
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

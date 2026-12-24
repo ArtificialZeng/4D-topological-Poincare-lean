@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Fixed obstacles at the full closed seam disk. The only excluded
 carrier is the own Stage-1 thickening, which meets the seam itself. -/

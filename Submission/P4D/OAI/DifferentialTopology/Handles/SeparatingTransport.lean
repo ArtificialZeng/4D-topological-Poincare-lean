@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PathTransport
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
+noncomputable section
+
 /-! Based path classes detect endpoint-preserving homotopies through their associated path transport. -/
 
 namespace OAI

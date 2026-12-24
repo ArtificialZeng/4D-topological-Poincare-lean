@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR13_28UnconditionalSkyscraper4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Faithful Positive-Genus & Ambient-`π₁`-Null BKKPR Ch. 16–28 Controlled DET Architecture

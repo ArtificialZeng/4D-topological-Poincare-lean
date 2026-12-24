@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActiveAxisSourceGerm
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The new clean active widths and exact raw core germ agreement imply
 precisely the old Whitney collar strip equations for the rebased

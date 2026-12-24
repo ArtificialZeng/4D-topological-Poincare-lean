@@ -4,6 +4,8 @@ import Submission.P4D.OAIBridge.A8_MultiKinkStage
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Full-framing boundary test for the concrete kink models.
 The zero slice is fixed for every signed kink count, but equality of

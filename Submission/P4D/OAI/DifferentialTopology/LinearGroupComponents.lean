@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.LinearIsomorphisms
 public import Submission.P4D.OAI.DifferentialTopology.Homotopies
 public import Submission.P4D.OAI.LinearAlgebra.PositiveDeterminant
 
+noncomputable section
+
 /-! Paths between linear isomorphisms with the same determinant sign. -/
 
 namespace OAI

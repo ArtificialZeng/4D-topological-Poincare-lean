@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SeparateTowers
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AccessibleNeighborhoods
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

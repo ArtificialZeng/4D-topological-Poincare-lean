@@ -4,6 +4,8 @@ import Mathlib.Topology.MetricSpace.Thickening
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Product neighborhoods of the actual root normal meridian: the full
 thickening has an exact half-collar description, not just its core. -/

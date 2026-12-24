@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.StripLocal
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Two-sided collars along a simple polygonal arc

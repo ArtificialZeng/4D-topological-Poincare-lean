@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwPosGen
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — Module `SwP1MidJ_02D1`: 1-Parameter `A = id` Collar, Monotone Donor Expand & Split-Ramp Building Blocks

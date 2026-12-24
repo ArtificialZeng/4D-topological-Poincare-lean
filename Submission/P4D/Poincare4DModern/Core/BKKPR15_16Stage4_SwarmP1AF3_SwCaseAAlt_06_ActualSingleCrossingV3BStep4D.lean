@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolUl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `SwCaseAAlt_06`: Narrow-`1/512` Shell `P₁`/`P₂` Obstacle Clearance for `swCaseAAltRealWallChart` & Self-Hit-Safe Source-Local `V3B` Wall-Patch Assembly

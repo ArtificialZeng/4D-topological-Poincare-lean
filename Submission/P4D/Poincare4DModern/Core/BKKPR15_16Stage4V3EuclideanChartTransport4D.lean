@@ -3,6 +3,8 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transfer a regular framed meridian sphere through a Euclidean local
 chart, extending the chart smoothly only where its values are not used.

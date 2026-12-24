@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.SegmentCut
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Along one segment: the distance from an end as a coordinate

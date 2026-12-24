@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.ControlledHandleElimination5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Rebinning, finite elementary operations and the exact blockwise matrix action
 for the two geometric rounds of Step 2. The indices are kept in the original

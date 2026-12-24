@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AlignedPartnerPoleHit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Independent orientation choices on a regular annular partner: reversing
 the sphere at the south pole changes the core crossing sign, while reversing

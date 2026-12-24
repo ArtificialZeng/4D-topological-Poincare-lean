@@ -1,5 +1,7 @@
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 
+noncomputable section
+
 /-!
 # A conditional endpoint for the four-dimensional topological Poincaré problem
 

@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.FreeModule.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The actual singular simplices form a basis of the actual chain groups -/
 

@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18WholeCapThinning4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Cross-Shell Separation Engine (Part 1) — Single-Grope Balanced Caps, Simultaneous Exterior Collars & Full-Clear Round-1 Rooms

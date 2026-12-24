@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_Assemble4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Topological part of the second round: once the first geometric
 round produces mutually disjoint compact odd-shell carriers, local

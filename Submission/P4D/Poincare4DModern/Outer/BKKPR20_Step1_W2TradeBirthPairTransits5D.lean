@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalPairTransit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The four sphere-transit conditions of a Milnor cancellation follow
 from a genuinely unique connecting orbit in an isolated compact height

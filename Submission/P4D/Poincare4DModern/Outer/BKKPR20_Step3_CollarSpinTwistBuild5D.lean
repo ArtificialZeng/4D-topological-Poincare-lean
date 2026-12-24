@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SpinParityAndCollarTw
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 20 Step 3 — `SO(5)` Gram–Schmidt Collar Spin Parity & Explicit Smooth Collar Twist

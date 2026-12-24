@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundaryCollarAndPure
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1B — Bounded-Spread 1/4-Handle Trading & Exact Same-Leveling in 5D

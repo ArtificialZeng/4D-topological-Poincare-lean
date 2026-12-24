@@ -3,6 +3,8 @@ import Submission.P4D.SourceChartDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A source homeomorphism fixed on an actual open trace neighborhood retains
 both the original regular germ and the original formal physical-pair germ. -/

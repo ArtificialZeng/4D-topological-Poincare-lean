@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxS1_20_Ke
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global source-chart graft from resolved handle packets

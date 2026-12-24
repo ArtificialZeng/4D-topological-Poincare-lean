@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05G_Integra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact cutoff realization and composition of exact finite flow
 segments, including endpoint-only agreement and reversal. -/

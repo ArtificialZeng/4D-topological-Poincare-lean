@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_GropeStdCol
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A (Route B) — Part 3C1: `extCollar` Core-Avoiding Lift, `K_proj` Disjointness & Polar Collar Homeomorphism

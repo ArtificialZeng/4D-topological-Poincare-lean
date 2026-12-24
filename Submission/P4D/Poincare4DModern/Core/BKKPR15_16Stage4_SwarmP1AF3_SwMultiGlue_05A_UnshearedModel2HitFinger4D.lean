@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwBBPush
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha Multi-Crossing Glue Module 05A: Flank-Safe Unsheared Conformal 2-Hit Finger (`SwMultiGlue_05A`)

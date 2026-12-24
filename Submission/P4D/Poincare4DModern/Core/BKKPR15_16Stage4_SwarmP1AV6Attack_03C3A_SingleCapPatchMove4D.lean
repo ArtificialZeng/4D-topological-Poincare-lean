@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ThinCleanSupport4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.3` Engine — Part 3A: Single-Cap Whitney Move Preserving `doublePoints.Finite` & Future Discs

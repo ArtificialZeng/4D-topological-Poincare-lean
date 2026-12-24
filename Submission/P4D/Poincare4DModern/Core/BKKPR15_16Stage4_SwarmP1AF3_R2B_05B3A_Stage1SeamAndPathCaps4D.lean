@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_06A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # R2B_05B3A — Unconditional Stage-1 Seam, Along-Path, and `b_B`-Free Ortho Meridian Caps (4D)

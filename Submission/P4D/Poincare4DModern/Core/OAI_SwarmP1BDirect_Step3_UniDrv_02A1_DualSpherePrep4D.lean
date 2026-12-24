@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — Stage-2 Immersed Dual Sphere Preparation (Part 2A1)

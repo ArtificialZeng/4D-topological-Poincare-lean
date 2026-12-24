@@ -3,6 +3,8 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! One smooth disk in the parameter torus can contain an arbitrary
 finite collision set.  Choose two poles off the coordinate projections

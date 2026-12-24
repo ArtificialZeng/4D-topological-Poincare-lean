@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2_02_St
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.5` `ChildA` — Module R2B_08C: Unconditional Closure of `ChildA` Piece 2 (`CapFromModelTaper`)

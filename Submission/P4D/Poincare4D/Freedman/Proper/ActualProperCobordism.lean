@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.CappedEndTransfer
 
+noncomputable section
+
 /-!
 Actual topological proper-homotopy bridge in Freedman Corollary 1.2.
 The REAL subspace W=(P×[0,1))∪(U×{1}) has both end inclusions proper

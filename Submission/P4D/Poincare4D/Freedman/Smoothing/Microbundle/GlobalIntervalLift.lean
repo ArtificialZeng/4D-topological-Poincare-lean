@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.LocallyFiniteLif
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.LocallyFiniteControlCover
 import Mathlib.Order.RelClasses
 
+noncomputable section
+
 /-! Milnor's interval-retraction lift: ordered locally finite composition of
 actual supported lifts. All covers, functions and representatives are produced
 from local interval triviality; a global lift is not an input. -/

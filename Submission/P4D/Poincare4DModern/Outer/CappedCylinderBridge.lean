@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.DiscEmbeddingInterface
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Capped Cylinder Bridge to Controlled Proper Maps (Layer A ↔ Layer D)

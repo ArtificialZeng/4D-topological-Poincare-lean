@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TerminalDisks
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendFamily
 
+noncomputable section
+
 /-! The exterior condition for capping a family of towers away from an obstacle. -/
 
 namespace OAI

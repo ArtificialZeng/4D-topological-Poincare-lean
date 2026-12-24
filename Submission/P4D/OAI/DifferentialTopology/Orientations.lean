@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Frames
 
+noncomputable section
+
 /-! Orientations of tangent frames, their products and their transformation rules. -/
 
 namespace OAI

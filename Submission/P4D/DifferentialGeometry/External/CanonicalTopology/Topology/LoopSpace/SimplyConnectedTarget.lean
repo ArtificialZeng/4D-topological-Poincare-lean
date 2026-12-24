@@ -3,6 +3,8 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Continuous circle loops in a simply connected target
 

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WholeBandWhitney4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual post-stationary-F-push local Whitney move. The original
 sphere and foreign pending Whitney probes are selected from exact

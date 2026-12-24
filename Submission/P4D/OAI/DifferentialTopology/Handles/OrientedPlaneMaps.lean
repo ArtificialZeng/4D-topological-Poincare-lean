@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FramedCaps
 
+noncomputable section
+
 /-! Smooth plane maps with positive orientation. -/
 
 namespace OAI

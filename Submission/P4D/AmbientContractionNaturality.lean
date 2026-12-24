@@ -3,6 +3,8 @@ import Submission.P4D.AmbientContractionDescent
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Naturality of the actual point-germ contraction for arbitrary continuous
 parameter maps. The equality is in the original whole-time spatial quotient. -/

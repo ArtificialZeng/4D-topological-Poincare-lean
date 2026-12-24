@@ -11,6 +11,8 @@ import Mathlib.Topology.Connected.LocallyConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Topology of the plane: the gaps Mathlib leaves

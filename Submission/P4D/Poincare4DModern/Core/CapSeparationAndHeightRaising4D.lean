@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.SkyscraperDesignFromTree
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4D Multi-Chart Push-Down Composition, Inductive Grope Height Raising & Symmetric Contraction

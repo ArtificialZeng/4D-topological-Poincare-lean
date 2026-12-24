@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Close_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The quantitative parameters of the seam model from the actual
 disc-wide torus-to-base transition and a genuine smooth cutoff bound. -/

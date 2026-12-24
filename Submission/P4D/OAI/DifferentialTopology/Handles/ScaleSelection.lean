@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DisjointCopies
 
+noncomputable section
+
 /-! Selection of scales for disjoint translates of meridian supports. -/
 
 namespace OAI

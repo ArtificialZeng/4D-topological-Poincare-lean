@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIRootBaseMeridianTransport4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A smooth globally embedded arc from any strict punctured-base
 point to any clear point of the original attaching circle. The arc

@@ -3,6 +3,8 @@ import Submission.P4D.KanPathLifting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The specialized strictification needed after the existing DS027 isotopy:
 two paths with a common target, the second stationary after restriction. The

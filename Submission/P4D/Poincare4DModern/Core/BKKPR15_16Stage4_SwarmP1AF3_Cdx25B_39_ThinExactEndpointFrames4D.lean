@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3NormalReparam4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Uniformly narrow a genuine thickened annulus so that both complete
 framing disks, not merely the central circles, lie in the prescribed

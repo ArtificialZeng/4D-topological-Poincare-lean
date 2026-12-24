@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleDETInterface4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Canonical Annular `C^∞` Normally Framed Immersed 2-Spheres (`AnnularCInfFramedSphere`)

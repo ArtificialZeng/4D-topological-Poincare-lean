@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualWPackage
 
+noncomputable section
+
 /-!
 SINGLE ACTUAL CONSUMER for the literal W already constructed from h,p.
 The smoothing and proper-product inputs below are explicit function

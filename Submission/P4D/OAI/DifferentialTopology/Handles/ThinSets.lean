@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PunctureLoops
 public import Submission.P4D.OAI.DifferentialTopology.GeneralPosition
 
+noncomputable section
+
 /-! Transverse intersections with sets covered by codimension-two patches. -/
 
 namespace OAI

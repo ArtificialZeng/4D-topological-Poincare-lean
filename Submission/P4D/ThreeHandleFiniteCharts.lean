@@ -4,6 +4,8 @@ import Submission.P4D.ThreeHandleGeometry
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 Finite centered source-factorization charts for the actual index-three collar.

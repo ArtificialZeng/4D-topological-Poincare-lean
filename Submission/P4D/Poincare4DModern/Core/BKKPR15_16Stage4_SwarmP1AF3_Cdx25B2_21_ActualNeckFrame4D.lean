@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Extract the actual raw-sphere chart on the neck disk; no global
 injectivity of the immersed sphere is needed. The target chart has

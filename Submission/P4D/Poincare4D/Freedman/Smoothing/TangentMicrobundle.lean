@@ -1,6 +1,8 @@
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Topology.Algebra.Group.Basic
 
+noncomputable section
+
 /-!+# Microbundles as neighbourhood data, and the actual tangent microbundle
 
 Only neighbourhoods of the section are trivialized. A chart target is an open

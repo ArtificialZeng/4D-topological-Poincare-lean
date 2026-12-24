@@ -6,6 +6,8 @@ import Mathlib.Topology.Instances.Real.Lemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

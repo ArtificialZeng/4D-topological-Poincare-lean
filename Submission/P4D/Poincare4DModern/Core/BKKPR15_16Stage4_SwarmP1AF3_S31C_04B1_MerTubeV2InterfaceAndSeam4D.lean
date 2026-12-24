@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.5` `ChildB` — Module S31C_04B1: V2 Meridian-Tube Interface & Annulus-Gluing Engine

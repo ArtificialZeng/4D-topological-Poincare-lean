@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.InvarianceOfDomain4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A degree-one projection test for the arbitrary-body interface.
 A local collar and a local diffeomorphism do not by themselves fill a

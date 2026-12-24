@@ -4,6 +4,8 @@ import Submission.P4D.PointRepresentativeComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual representatives for the entire original low-index finite prefix.
 The comparison is supplied by the proved finite geometric construction. -/

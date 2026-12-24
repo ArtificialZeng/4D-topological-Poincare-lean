@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalA1_01_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm V5 Seal — Module 03B2b: `SwarmV5FinalM2Core` Body-Disc & Hit-Bound Helpers

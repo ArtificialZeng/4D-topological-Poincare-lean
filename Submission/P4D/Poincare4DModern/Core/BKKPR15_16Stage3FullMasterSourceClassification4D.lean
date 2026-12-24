@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3TwoScaleMoveFullGuid
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact interpretation of the full-guide Whitney master output on
 the actual current source sheets. No original disc can be hit; every

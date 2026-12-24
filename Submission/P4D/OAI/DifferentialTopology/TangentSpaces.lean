@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Calculus
 
+noncomputable section
+
 /-!
 The tangent space of a smooth retract is the image of the differential of its retraction. Rank
 conditions can be tested on this subspace.

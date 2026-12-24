@@ -6,6 +6,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Relative.PairVanish
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits Set
 open scoped ContinuousMap

@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Global body family on the actual wide Case-A glued-neck interface. The

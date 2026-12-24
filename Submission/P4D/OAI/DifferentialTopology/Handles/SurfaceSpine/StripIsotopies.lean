@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.TowerCompression
 
+noncomputable section
+
 /-! Isotopies supported in strips. -/
 
 namespace OAI

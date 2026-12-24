@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Euclidean neck primitives: planar rotations and radial swirls,
 strictly increasing height reparametrization, and cap blowup maps with

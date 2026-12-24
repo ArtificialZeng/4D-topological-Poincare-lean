@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAISpherePatchExterior4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retain the support of the parallel-meridian witness in the actual
 dual framing. This support information is needed on Route (b) before

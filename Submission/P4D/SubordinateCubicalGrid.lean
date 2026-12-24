@@ -3,6 +3,8 @@ import Submission.P4D.GridCellParameterization
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A closed cubical grid actually subordinate to an arbitrary open cover of
 the whole parameter cube. The mesh and cover assignment are constructed. -/

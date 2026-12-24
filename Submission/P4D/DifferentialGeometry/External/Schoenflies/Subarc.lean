@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Curve
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Subarcs, open arcs, and the subarc basis

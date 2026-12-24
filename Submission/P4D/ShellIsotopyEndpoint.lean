@@ -4,6 +4,8 @@ import Submission.P4D.SourceChartDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Endpoint identification of DeepSeek's existing original formal source isotopy.
 No isotopy or radial geometry is reconstructed here. -/

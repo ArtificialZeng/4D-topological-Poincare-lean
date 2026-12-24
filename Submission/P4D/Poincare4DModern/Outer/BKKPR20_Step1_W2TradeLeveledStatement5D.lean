@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_A1_SameLevelStatement
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The fixed-wall obstruction is avoided by using exact same-leveling
 before trading and allowing non-wall-trapped intermediate and final fields.

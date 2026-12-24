@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade04B_LowerAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Directed cancellation certificates and their transport across the
 opposite half of the cobordism. -/

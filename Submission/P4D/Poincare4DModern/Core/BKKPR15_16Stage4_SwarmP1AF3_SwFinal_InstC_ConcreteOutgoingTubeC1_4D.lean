@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group C (`SwFinal_InstC`, Part C1): Straightened `W_str` Collar Taper & Own-Low Disjointness

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.SubordinateMaxFunctions
 import Mathlib.Data.Finset.Sort
 
+noncomputable section
+
 /-! Closed control covers for locally finite compositions. The finite controlling
 index sets are produced from local finiteness, rather than assumed as extra data. -/
 

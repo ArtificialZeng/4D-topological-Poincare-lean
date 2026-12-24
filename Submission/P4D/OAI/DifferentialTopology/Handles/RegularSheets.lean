@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PatchMeridians
 public import Submission.P4D.OAI.DifferentialTopology.MovingPoints
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

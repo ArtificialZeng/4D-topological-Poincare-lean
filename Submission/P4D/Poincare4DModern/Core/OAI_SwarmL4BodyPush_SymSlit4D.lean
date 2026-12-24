@@ -5,6 +5,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.ResolvedStage
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Single-Index Body-Push Engine — Module 2A: Symmetric Slit Compactification, Convex Resolution Profile & `.second`-Outlet-Disk Stage Builder (`OAI_SwarmL4BodyPush_SymSlit4D`)

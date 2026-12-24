@@ -4,6 +4,8 @@ import Submission.P4D.OAIBridge.EuclideanCompat
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+noncomputable section
+
 /-!
 # Explicit `C^∞` Local Framed 1-Kink Model in `ℂ × ℂ` (`A8_LocalKinkModel`)
 

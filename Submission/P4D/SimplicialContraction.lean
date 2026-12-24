@@ -6,6 +6,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A genuine simplicial-interval homotopy on the original formal point
 germ simplicial set, obtained from the actual natural ambient contraction. -/

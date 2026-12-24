@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Strip
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # A crosscut cuts a region into at most two pieces

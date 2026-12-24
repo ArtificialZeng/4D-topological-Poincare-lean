@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Engulfing.Local.Obstacle.Loc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

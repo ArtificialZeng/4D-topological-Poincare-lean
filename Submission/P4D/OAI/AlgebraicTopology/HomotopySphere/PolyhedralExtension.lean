@@ -5,6 +5,8 @@ public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Data.Finset.Sort
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

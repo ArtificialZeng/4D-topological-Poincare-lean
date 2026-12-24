@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.DiskSystems
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TransportTests
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SheetOrientations
 
+noncomputable section
+
 /-! Neighborhoods of the attaching circles accessible through the complement. -/
 
 namespace OAI

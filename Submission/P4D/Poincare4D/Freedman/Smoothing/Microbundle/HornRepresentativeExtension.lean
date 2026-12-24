@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.HornSpatialDeformation
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersionReverse
 
+noncomputable section
+
 /-! Actual representatives on a horn and a spatial neighbourhood are glued
 on the closed endpoint region, then pulled back by the explicit same-spatial
 endpoint. No global representative on that region is input. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4PieceV3Handoff4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pairwise disjoint retained bases, by choosing the actual thinning
 threshold after compact separation of the protected inner collars and

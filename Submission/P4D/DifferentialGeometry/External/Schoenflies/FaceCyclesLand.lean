@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.PrePolygonArc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `lem:face-cycles`, with nothing assumed

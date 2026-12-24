@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 2 `Z_slot_extra` Definition, Closure, LowBand, `hOwnAbove`, and Corridor Bridge (`Step2ZslotExtraA_4D`)

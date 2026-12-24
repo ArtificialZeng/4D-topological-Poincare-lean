@@ -10,6 +10,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set Metric Topology
 

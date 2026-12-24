@@ -6,6 +6,8 @@ import Mathlib.RingTheory.OrzechProperty
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional 5D Milnor Morse Boundary Formula, Canonical Handle Basis, & `WallTrappedMorseSmaleData`

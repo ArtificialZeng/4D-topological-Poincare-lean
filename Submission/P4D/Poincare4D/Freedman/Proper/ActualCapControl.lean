@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualProperEquivalence
 import Submission.P4D.Poincare4D.Freedman.Proper.CappedMaps
 
+noncomputable section
+
 /-! Select a real open chart ball of the actual puncture, disjoint from its
 compact core. The round-two maps and the core-supported inverse homotopy
 preserve the cap exactly; this supplies the deleted-face control for W. -/

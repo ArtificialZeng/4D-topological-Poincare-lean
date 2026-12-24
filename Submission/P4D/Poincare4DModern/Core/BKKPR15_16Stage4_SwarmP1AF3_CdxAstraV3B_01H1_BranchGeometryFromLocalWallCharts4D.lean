@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A finite family of wall charts on the punctured base gives the path and fiber
 conditions used by Pass 2. The wall in each chart can be a proper subset of its

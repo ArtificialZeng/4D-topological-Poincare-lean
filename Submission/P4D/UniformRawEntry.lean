@@ -3,6 +3,8 @@ import Submission.P4D.LocalHandleContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine raw local restrictions for every index. All four coordinates of
 an original h:U→X may mix. The proper-boundary condition is manufactured by

@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A5 Module 2: Moving Any Single Saddle Critical Point (`1 ≤ k ≤ 4`) to Exact Height `k`
@@ -561,7 +563,7 @@ private theorem move_single_crit_down_to_exact_A5
         (∀ q ∈ critSet, q ≠ p_i → st'.F q.1 = st0.F q.1) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | _ n ih =>
       intro st0 hpi_gt0 hidx0 hcard
       by_cases hne_bet : (S_between st0).Nonempty
       · -- Inductive step: move `p_i` strictly below the highest intervening critical height `c`!

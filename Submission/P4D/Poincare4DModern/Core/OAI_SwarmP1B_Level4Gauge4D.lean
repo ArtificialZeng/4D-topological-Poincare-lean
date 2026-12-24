@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.IsolateCollars
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A domain-side normal-frame adjustment, independent of spin or of an
 ambient Euclidean chart. The relative normal Euler-number comparison for

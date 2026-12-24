@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ThreeSideDoubling
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph
 
+noncomputable section
+
 /-! Relative E-K periodization on the actual three-side cube times a torus.
 All three side coordinates are spatial, may be mixed by the input, and are fixed
 throughout the actual construction. Openness and surjectivity are proved,

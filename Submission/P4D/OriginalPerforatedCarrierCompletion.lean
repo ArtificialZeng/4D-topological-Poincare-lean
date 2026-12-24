@@ -3,6 +3,8 @@ import Submission.P4D.OriginalPerforatedCarrier
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Completion of DS057's original seven-conclusion carrier contract.
 The three proven original terminals and TopFaces are imported unchanged.

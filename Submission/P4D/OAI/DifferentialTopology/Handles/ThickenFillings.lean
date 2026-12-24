@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SimultaneousFillings
 
+noncomputable section
+
 /-! Thickening a compact filling to allow auxiliary disks. -/
 
 namespace OAI

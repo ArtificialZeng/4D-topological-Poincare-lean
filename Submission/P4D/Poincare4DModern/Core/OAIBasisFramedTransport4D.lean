@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOffCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth full-width basis transport in a model torus. Unlike a polar
 normal map, the rectangle map is nonsingular at zero normal radius.

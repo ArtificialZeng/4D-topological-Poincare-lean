@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.P
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.ParametricAlexander
 import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 /-!+# The actual full-dimensional compactification on a closed handle slab
 
 The input is the bounded whole-space extension of the relative torus lift.

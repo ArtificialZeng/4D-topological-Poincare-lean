@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homotopy.CubeConcatenation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

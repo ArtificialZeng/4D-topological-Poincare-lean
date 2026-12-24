@@ -4,6 +4,8 @@ import Submission.P4D.ProtectedFaceComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set Metric Classical Topology
 open DifferentialGeometry.Topology

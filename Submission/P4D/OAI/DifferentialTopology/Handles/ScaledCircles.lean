@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.Annuli
 public import Submission.P4D.OAI.DifferentialTopology.OrientedSphereCharts
 public import Submission.P4D.OAI.DifferentialTopology.GluedOrientation
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

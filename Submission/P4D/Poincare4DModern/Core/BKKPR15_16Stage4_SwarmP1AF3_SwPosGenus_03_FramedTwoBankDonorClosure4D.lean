@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha (`SwPosGenus_03`): Full-Framed 4D Non-Circular Two-Bank Donor Package (`SwPosGenus_02` + `Sub24Prot_04D` + `CdxSolUltra_02B`)

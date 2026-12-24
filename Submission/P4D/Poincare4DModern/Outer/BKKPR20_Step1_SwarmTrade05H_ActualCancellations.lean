@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05H_Survivo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual simultaneous belt-birth-twist data supplied to both 04B calls. -/
 set_option autoImplicit false

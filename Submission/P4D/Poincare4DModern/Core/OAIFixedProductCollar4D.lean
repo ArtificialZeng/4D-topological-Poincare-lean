@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIThinAnnularCoordinates4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Construct the arbitrarily thin annular adapter family from a single
 product collar crossing an inward parallel seam. -/

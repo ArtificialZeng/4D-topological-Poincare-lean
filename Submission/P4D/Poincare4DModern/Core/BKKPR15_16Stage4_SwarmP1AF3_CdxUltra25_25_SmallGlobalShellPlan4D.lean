@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_04B2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Refine the concrete global shell plan by an arbitrary positive,
 torus-indexed normal-expansion ceiling. Preserve all original Plan fields and

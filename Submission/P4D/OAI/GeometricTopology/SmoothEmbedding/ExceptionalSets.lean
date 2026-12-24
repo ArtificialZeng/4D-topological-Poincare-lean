@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.ClosedSets
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

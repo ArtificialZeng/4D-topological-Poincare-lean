@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A local Milnor height shift with no strict wall signs. When the
 trajectory-invariant bump has been produced, the vector field itself

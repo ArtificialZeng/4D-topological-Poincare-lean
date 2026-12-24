@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.Metrizable
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The exact original puncture consumer. Metric, compactness and puncture
 contractibility are derived from the original homotopy-sphere input. -/

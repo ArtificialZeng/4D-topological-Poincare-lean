@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The compact carrier chosen for a Whitney disc contains an ambient
 open neighborhood of its full core, not merely a closed image of it.

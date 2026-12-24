@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.CrossSpaceMaps
 
+noncomputable section
+
 /-! Exact compositions on the real core and on both full closed tails. -/
 noncomputable section
 set_option autoImplicit false

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FramedNeckSlidePart2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact upper belt seam membership used in the neck-slide lift. -/
 set_option autoImplicit false

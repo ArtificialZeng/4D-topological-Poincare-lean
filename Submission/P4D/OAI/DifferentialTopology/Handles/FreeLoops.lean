@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.SeparatingTranspor
 public import Submission.P4D.OAI.DifferentialTopology.CircleCoordinates
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DiskCriterion
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -12,6 +12,8 @@ import Mathlib.Data.ZMod.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Two-sided polygonal strips

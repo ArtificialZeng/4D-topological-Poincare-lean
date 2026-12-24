@@ -1,6 +1,8 @@
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterface
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 
+noncomputable section
+
 /-!
 # Constant-boundary singular cycles
 

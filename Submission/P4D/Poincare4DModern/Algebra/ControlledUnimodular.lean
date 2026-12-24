@@ -12,6 +12,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 namespace Poincare4DModern.Algebra
 
 /-!
@@ -280,7 +282,7 @@ private lemma exists_reduce_col_zero_strong {n : ℕ} :
         IsElemOrSign E ∧ (E * M) 0 0 = 1 ∧ ∀ k : Fin n, (E * M) k.succ 0 = 0 := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | _ m ih =>
     intro M hM ⟨i, hi_ne, hi_abs⟩
     by_cases hdiv : ∀ j : Fin (n + 1), M i 0 ∣ M j 0
     · have hdvd_det : M i 0 ∣ M.det := dvd_det_of_dvd_col_zero M (M i 0) hdiv

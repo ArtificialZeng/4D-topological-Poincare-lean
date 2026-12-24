@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FiniteFingerMoves
 public import Submission.P4D.OAI.DifferentialTopology.Handles.LoadedIntersections
 
+noncomputable section
+
 /-! A finger move between two distinguished sheets of a system. -/
 
 namespace OAI

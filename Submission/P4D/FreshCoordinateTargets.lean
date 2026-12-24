@@ -5,6 +5,8 @@ import Mathlib.Data.Set.Finite.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual distinct fresh coordinate targets, produced inside the given open set. -/
 noncomputable section

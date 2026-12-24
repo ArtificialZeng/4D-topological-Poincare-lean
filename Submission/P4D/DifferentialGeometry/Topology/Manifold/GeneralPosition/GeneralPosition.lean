@@ -6,6 +6,8 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology
 

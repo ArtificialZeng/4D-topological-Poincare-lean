@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR18_28SingleNhdSkyscraper4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 13.2 + Ch. 18 → Ch. 25–28 Non-Contractible Slice-Disc Kirby Stage Homeomorphisms

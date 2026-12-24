@@ -5,6 +5,8 @@ import Mathlib.Topology.Order.OrderClosed
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The finite interval-pasting operation in Lashof, Aarhus 1970, pp.320–321.
 The local families are actual homeomorphisms, produced by the recentered local

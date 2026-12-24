@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexHomotopy.Retracts
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

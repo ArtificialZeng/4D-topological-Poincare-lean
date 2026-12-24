@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_Close2_03A_PolarSheetFram
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 04H ThinF Part 1 — Collar Interface & Per-Strip Polar Normal Reframing

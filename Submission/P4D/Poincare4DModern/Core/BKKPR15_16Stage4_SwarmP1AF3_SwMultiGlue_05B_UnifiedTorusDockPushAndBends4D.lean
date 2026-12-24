@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Link
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha Multi-Crossing Glue Module 05B: Unified A+B Torus-Dock Push & Lifted `#235` Quarter-Bends (`SwMultiGlue_05B`)

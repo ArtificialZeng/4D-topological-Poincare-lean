@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFPatch
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group A5: Local Core Fields `#9` (`hC_inj`), `#10` (`hC_punc_lower`), `#11` (`hZeroWall`)

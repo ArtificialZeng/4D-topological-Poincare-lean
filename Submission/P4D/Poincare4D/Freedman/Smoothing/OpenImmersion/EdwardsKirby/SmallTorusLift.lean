@@ -3,6 +3,8 @@ import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Tactic
 
+noncomputable section
+
 /-!
 # Actual small lifts of families of period-eight four-torus homeomorphisms
 

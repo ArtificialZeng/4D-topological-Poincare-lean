@@ -2,6 +2,8 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! The strictly nested literal planar rectangles used to construct the
 Edwards--Kirby alpha chart. These are explicit functions, not input data. -/
 

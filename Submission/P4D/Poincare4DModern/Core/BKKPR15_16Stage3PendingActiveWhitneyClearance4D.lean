@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActiveWhitneyRecipro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Dynamic reciprocal clearance for the actual active Whitney core
 against ONLY the other currently pending selected Whitney cores. The

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SimultaneousTubeClear
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Uniform control on an arbitrary upper half and its replacements -/
 

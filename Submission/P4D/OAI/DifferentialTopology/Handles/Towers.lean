@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerStage
 
+noncomputable section
+
 /-! Finite rooted trees record successive surface attachments. The terminal indices describe the circles available for further attachments. -/
 
 namespace OAI

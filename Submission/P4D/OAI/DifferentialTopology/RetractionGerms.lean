@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothOn
 
+noncomputable section
+
 /-! Construction and compatibility of local smooth retractions. -/
 
 namespace OAI

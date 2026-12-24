@@ -5,6 +5,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 set_option maxRecDepth 4096
+
+noncomputable section
 noncomputable section
 namespace Poincare4DModern.Core
 namespace SwarmV5

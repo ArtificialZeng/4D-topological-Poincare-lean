@@ -4,6 +4,8 @@ import Mathlib.Topology.Compactness.Compact
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Injective neighbourhoods of compact sets for local homeomorphisms

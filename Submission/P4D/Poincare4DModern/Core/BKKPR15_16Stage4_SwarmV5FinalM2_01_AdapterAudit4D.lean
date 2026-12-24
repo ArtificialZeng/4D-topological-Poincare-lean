@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M2Push_04_Fi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #69 — Frontier #2 Final M2 Module 01: Adapter Audit (`SwarmV5FinalM2Sublemmas`)

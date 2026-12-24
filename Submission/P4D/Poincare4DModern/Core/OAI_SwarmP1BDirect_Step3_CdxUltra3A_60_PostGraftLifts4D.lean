@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_R1_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Actual fresh graft and simultaneous post-graft lifts

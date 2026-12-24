@@ -3,6 +3,8 @@ import Submission.P4D.DS031Section
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Complete the genuine endpoint-cylinder lift from DeepSeek's actual
 section. No Kan or full-model-category assumption is used. -/

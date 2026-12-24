@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ZeroFiveClosure5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The trade input is the prepared cap-free strict-wall source after extremal
 elimination. The conclusion retains the exact radial control and collar,

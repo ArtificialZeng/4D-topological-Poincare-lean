@@ -4,6 +4,8 @@ import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

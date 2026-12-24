@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_ObligationReduction5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # W2-A5 Part 1: Slab-control transfer through simultaneous tube shrinking
 

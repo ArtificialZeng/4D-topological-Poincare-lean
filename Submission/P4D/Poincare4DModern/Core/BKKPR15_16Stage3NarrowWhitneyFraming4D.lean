@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CarrierInterior4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Restrict the positive normal and top-strip widths of an existing
 framed Whitney disk, without altering its whole core, framing map,

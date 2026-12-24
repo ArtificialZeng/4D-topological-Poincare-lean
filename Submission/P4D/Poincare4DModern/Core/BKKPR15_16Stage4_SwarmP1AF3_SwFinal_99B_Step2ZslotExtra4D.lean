@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 2 `Z_slot_extra` `RetHalfAvoid` Clearance (`Step2ZslotExtra4D`)

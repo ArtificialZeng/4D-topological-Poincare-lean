@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Seam_CrossIndexSep4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Dual Elimination — Module 1: Stage-Level Seam-Relative Assembly & Formal Obstructions (`OAI_SwarmL4DualElim_SeamAndObstructions4D`)

@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A complete literal positive-genus body construction in the selected
 all-Case-A regime, with the full closed-local-fill Stage-1 guard. Both

@@ -3,6 +3,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 Restriction of a supported total homeomorphism to an ambient subset.

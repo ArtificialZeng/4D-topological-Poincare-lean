@@ -5,6 +5,8 @@ import Submission.P4D.RegularDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual differential commutes with source-chart transport on the
 original spatial germ carriers. Independently chosen differential sources

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1 Slice A3c: Cap Core Lift & Strictly Negative `r`-Derivative (`SwFinal_99B_Step1SigmaGraphC_4D`)

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_TubularBlending4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Level-4 Outlet Disks — Module 1: Smooth Relative Regularization, Joint Triple-Freeness & Collar Blending

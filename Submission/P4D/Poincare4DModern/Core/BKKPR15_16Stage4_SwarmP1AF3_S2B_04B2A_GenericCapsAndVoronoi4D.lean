@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_BoostFramingThinnin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 `Sub2.5` — S2B Module 04B2A: Generic Caps, Stage-1 Clearances & Torus Voronoi

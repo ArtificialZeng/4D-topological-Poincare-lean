@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MilnorGradientFlow5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Oscillating Wall-Trapped Proper-Collar Smooth Morse Function & Global Compact 3-Slab Gradient Trapping on `CappedCylinder U`

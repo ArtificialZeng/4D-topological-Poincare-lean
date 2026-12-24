@@ -4,6 +4,8 @@ import Submission.P4D.FormalGermSSet
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual canonical point inverse as a morphism of the EXISTING
 simplicial germ carriers. No inverse/naturality certificate is an input. -/

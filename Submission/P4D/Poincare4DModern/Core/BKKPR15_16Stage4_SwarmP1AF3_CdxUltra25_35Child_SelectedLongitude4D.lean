@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The selected wide body is not an arbitrary abstract Body. Its actual
 glued longitude has the required opposite-cap framing containment, under

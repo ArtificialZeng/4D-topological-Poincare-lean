@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2WallSafeCancelRotat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A compact cancellation whose height support may cross walls assembles to
 a full wall-trapped Morse structure provided its field support avoids the

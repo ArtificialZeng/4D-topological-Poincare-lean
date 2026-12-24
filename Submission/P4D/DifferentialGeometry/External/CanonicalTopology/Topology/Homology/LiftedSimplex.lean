@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The actual standard simplex in the singular chain universe -/
 

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_A4_CliffordModel4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Shifted Twisted Clifford Torus Model & `v4` Clause 1 Puncture Regularity

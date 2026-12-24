@@ -4,6 +4,8 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Native Mathlib extraction of the supplied vendored
 `OAIBridge/A8_LocalKinkModel.lean`, retaining the explicit formulas,

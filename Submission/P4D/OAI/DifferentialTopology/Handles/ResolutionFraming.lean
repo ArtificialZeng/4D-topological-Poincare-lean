@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.NormalFraming
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MatchPreimages
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

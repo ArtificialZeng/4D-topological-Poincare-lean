@@ -6,6 +6,8 @@ import Submission.P4D.PunctureClosedMargin
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual regular-ray and anchored families at the ORIGINAL centers.
 DeepSeek's ambient radialization and arbitrary-index corridor producer are

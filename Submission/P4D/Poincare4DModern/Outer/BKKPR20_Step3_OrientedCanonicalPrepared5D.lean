@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_CanonicalPrepared5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Selected canonical prepared Clifford input with the actual opposite
 oriented arch intersections (needed to orient the two partner caps). -/

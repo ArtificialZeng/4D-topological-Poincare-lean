@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_IntrinsicStage4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Part (b) Module 2B — Global Intrinsic OAI Stage Embedding & Chart-Cancellation Bridge (`OAI_A9_IntrinsicStageGlue4D`)

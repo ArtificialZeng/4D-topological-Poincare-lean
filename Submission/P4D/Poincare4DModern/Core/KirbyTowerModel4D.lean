@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.Smooth4DKirbyTowers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # General Red-Blood-Cell Skyscraper Models, BKKPR Prop. 26.7 Slice-Disc Complements, and §28.4 Word-Design Gluing

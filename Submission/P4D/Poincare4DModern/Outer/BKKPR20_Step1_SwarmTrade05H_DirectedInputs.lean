@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05H_Twisted
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Directed original input transits at the actual twist sections. -/
 set_option autoImplicit false

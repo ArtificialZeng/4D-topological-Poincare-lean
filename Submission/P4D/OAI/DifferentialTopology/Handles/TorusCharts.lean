@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PuncturedSurface
 public import Submission.P4D.OAI.DifferentialTopology.CircleOrientation
 
+noncomputable section
+
 /-! Parametrization of the torus by two angular coordinates. -/
 
 namespace OAI

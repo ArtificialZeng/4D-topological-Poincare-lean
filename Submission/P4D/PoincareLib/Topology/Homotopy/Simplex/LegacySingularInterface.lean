@@ -1,6 +1,8 @@
 import Submission.P4D.DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 
+noncomputable section
+
 /-! Official Lean 4.35 coordinate transport for the 4.33 singular-simplex API.
 The actual singular simplicial set and singular homology are unchanged.
 The coordinate homeomorphism is the already verified reference API, and its

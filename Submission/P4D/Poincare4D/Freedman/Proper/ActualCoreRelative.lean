@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.Freedman.Proper.CoreCollarAbsorption
 import Submission.P4D.Poincare4D.Freedman.Proper.CoreBoundaryMaps
 import Submission.P4D.DifferentialGeometry.Topology.Homotopy.EquivUnder
 
+noncomputable section
+
 /-!
 The original puncture's actual compact core is homotopy equivalent to D4
 UNDER its complete chart sphere. Both inverse homotopies are relative to the

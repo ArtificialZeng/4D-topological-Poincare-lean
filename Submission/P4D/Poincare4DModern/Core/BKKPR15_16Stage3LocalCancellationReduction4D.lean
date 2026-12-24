@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ControlEnvelopes4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Monotone mixed-intersection cleanup: the only scheduled pairs are the
 originally nonclean disc/sphere pairs. The initial active-pair support

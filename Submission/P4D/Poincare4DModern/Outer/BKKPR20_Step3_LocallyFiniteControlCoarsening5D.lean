@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_MiddleLevelLoopFillin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Slowly coarsening a proper control function for a locally finite compact family.
 The proof uses the piecewise-linear grid construction from

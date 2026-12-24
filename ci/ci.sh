@@ -27,6 +27,11 @@ build)
   esac ;;
 save)
   tar --zstd -cf /tmp/oleans.tar.zst -C "$WS" .lake/build && ls -lh /tmp/oleans.tar.zst ;;
+discover)
+  rm -rf /tmp/logs; git clone -q --depth 1 --branch leaneval-logs "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" /tmp/logs 2>/dev/null \
+    || { git init -q -b leaneval-logs /tmp/logs; git -C /tmp/logs remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"; }
+  git -C /tmp/logs config user.name "github-actions[bot]"; git -C /tmp/logs config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  LEAN_PATH=$(lake env printenv LEAN_PATH) python3 ci/discover.py 300 4 ;;
 judge)
   sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
   sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_SeamGluing4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Part (b) Module 2A — Intrinsic OAI Stage Embedding for Any `SmoothModelSurfaceStage4D` (`OAI_A9_IntrinsicStage4D`)

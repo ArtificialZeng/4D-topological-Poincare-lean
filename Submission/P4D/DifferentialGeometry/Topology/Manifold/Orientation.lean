@@ -8,6 +8,8 @@ import Submission.P4D.DifferentialGeometry.Bundle.Orientation.Section
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

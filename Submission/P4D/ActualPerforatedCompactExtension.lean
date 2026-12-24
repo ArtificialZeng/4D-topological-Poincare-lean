@@ -4,6 +4,8 @@ import Submission.P4D.OriginalPerforatedCarrierCompletion
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Original finite perforated compact extension: actual representatives,
 exact coverage and the very same normalized hole family. -/

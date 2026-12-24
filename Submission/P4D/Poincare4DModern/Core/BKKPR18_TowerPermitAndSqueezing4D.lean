@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldTransversality4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 18: Tower Building Permit, 1-Complex Spine Isotopy, Tower Squeezing & Tower Embedding Theorem

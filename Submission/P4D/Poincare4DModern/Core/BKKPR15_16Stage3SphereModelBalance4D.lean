@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyMove4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact transport of the model two-scale move's balanced self and external
 sets to the actual spherical source labels. This uses the smooth patch

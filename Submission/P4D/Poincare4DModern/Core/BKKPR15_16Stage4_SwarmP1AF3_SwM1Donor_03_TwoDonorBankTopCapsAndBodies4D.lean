@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwM1Donor_03`: Two-Donor Bank Top Caps, Full `openCapsAvoidAllBodies` & `hTor_clear`

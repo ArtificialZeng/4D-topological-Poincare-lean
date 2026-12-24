@@ -6,6 +6,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global `C^∞` Orthonormal Normal Framing & Immersed Tubular Neighborhoods of 2-Discs in `ℝ⁴`

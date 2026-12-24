@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.HandleExcisionAndMorseSmaleUncondit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Recover geometric core attachment from the wall-trapped Milnor
 critical-level construction. The homology proof in the imported module

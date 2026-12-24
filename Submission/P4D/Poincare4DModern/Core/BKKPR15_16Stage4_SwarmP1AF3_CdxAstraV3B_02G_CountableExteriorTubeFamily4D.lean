@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SequentialWhitneyFam
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous selection of disjoint regular exterior annuli. Each new
 closed annulus is separated from each earlier one by passing the finite

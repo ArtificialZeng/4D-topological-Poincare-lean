@@ -3,6 +3,8 @@ import Submission.P4D.RegularFamilySpatialGluing
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual union of two open spatial domains, retaining both entire
 original families and total local-homeomorphism regularity. -/

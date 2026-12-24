@@ -4,6 +4,8 @@ import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 
 

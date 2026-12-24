@@ -4,6 +4,8 @@ import Mathlib.Algebra.Module.Submodule.Equiv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Reduced H0 as the kernel of the actual normalized augmentation -/
 

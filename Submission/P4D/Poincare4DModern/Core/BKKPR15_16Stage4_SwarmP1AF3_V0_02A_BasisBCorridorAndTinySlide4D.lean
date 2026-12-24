@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_01C_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Step C & `Sub3.1` V2 Helper — Module 02A: `basisB` Commutator Corridor & Tiny Boundary-Slide Diffeomorphism

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 A strengthened Fig.15.9 lower push-off that avoids the full stationary

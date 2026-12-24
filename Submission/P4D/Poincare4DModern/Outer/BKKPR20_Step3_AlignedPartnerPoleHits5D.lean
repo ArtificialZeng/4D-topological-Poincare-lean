@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AlignedPartner5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Uniform thin-neighborhood control of all offset pole hits of an aligned
 partner, including preservation of the local transverse intersection sign. -/

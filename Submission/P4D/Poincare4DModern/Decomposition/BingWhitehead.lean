@@ -14,6 +14,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 open scoped Topology BigOperators
 
 namespace Poincare4DModern.Decomposition

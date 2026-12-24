@@ -9,6 +9,8 @@ set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 
 noncomputable section
+
+noncomputable section
 namespace Poincare4DModern.Outer
 open Set Metric Topology Filter Function Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped Manifold InnerProductSpace

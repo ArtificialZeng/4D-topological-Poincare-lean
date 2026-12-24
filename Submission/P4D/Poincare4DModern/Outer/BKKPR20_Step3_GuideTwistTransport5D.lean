@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_EndpointSchur5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transport a previously constructed guide chart by its compact endpoint
 swirls, and turn a positive Schur determinant into the exact positive

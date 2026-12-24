@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — Module `SwP1MidJ_01B`: Extended Angular Reserve Shell & `ρ_user`-Capped Enriched Supply

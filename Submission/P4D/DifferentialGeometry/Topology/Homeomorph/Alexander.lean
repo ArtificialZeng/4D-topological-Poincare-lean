@@ -8,6 +8,8 @@ import Mathlib.Topology.Algebra.ConstMulAction
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Filter Topology
 

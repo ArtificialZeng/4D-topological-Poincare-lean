@@ -9,6 +9,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Canonical `Qv`-Only Parameters & Shared Per-Slot Pole Data (`SwFinal_03`)

@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step C — Module V0_03D_02B: Unconditional Closed-`.localFill` Stage-1 + Obstruction-17A-Free Step-C Driver

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual three-level graft at the original root, retaining a compact
 incoming product guard and the exact controlled Stage-3 interior.

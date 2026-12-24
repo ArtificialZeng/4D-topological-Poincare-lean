@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.Annulus
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

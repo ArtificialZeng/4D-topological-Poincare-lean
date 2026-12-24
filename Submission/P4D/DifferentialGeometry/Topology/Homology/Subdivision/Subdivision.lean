@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.Subdivision.AffineC
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 

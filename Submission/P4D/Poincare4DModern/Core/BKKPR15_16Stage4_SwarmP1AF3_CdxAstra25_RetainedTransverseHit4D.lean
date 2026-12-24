@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Small parallel copies of the transverse surface hit the strict
 retained Whitney sheet, for the actual sizes in the Stage-1 handoff. -/

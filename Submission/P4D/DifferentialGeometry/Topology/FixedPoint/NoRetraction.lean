@@ -9,6 +9,8 @@ import Mathlib.Topology.Connected.TotallyDisconnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Metric Module
 

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The only local meridian-tube input remaining after smooth gluing and
 pairing transfer is the actual framed annulus in the chosen geometry. -/

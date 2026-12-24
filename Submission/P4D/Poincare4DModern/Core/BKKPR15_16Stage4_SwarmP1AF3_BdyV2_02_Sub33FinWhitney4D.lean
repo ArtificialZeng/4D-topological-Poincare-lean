@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_01C_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.3` — Module BdyV2_02: Obstruction-12-Free `Sub3.3` (`hDisc_fin_whitney`) & Direct `F3-Sub3` Reduction

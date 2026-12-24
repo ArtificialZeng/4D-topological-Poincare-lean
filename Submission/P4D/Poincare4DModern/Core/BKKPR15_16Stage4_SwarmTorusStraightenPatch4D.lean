@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStraighte
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Local Transverse Product Straightening of Regular Framed Spheres (`SwarmTorusStraightenPatch4D`)

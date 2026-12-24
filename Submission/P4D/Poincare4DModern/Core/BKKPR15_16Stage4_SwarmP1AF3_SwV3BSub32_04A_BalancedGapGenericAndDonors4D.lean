@@ -10,6 +10,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Unconditional Balanced-Locus Gap, Canonical `(S1, sep, G, Sel)` & Literal `d = 1/2` Two-Bank Capped Donors (`SwV3BSub32_04A`)

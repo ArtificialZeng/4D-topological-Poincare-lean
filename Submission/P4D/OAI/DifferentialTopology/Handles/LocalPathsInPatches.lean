@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfacePatches
 
+noncomputable section
+
 /-! Transport around loops in a product patch and its smaller neighborhoods. -/
 
 namespace OAI

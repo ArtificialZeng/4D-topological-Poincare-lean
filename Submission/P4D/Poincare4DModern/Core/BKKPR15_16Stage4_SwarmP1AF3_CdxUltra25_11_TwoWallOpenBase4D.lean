@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S24C_06A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous relative clearance of the two full attaching walls on
 Stage-2 open bases. The radial-derivative collar argument from Ultra25_02

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ExternalSourceHits4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual prepared local Whitney state using only arbitrarily narrow exact current guide strips:
 the two broad compact guide rectangles miss all finite compact external

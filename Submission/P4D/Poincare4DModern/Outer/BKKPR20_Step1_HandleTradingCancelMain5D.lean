@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingCancelMo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — Parts 3 & 4 of Milnor's First Cancellation Theorem (`CancelMain5D`)

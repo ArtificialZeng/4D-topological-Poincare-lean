@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_06
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha (`SwPosGenus_01A`): Parallel-Subcap Primitives, Static Obstacle, V3B Donor Clearance, Double-Point Transport & Multi-Donor Control Diameter

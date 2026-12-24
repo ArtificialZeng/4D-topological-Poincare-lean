@@ -7,6 +7,8 @@ import Submission.P4D.GroupedStagesSmoothingConsumer
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual smoothing on the original puncture, with the formal seed, compact
 exhaustion, infinite stages, enumeration, placement and exact closed-hole ledger

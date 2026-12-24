@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.Smooth4DApproximation
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Manifold-side fallback: actual selected continuous loop fillings
 can be smoothed and made generic relative to a prescribed regular

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Isotopy
 public import Submission.P4D.OAI.DifferentialTopology.Handles.RegularSheets
 
+noncomputable section
+
 /-! Homotopies with prescribed values at marked points. -/
 
 namespace OAI

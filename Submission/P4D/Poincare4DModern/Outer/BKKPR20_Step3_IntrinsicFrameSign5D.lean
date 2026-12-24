@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_UnconditionalStep3Bri
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The intrinsic oriented sign of a nonsingular annular framing is constant
 over the whole sphere and closed normal disk. Hemisphere transitions are

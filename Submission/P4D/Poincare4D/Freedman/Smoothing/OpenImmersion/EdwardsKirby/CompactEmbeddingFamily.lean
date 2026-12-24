@@ -2,6 +2,8 @@ import Mathlib.Topology.CompactOpen
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Maps.Proper.Basic
 
+noncomputable section
+
 /-! Joint inversion on the actual images of a compact family of embeddings.
 The parameter space need not be compact. This supplies the inverse used in
 the Edwards--Kirby cylinder conjugation; it does not supply the cylinder

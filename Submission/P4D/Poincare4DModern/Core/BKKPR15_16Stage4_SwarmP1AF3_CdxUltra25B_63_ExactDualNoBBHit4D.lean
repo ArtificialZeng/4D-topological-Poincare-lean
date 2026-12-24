@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact-dual clearance is not geometric duality to the B cap sheets.
 In a legal post-separation generic family the entire exact dual carrier

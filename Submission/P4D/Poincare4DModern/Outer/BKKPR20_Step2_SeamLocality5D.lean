@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckLocality5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The seam of an actual regular upper handle in its top collar is
 characterized by its belt marking. This separates seam locality and

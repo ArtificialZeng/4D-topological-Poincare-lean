@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Closed local-fill disks and the required collar pieces can touch the boundary
 of the retained base. They are nevertheless absent from strict base

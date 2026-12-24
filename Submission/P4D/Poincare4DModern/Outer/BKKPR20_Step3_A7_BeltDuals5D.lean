@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_FingerIsotopy5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Module 3g (Module 11): Globally Controlled Belt Duals via Disjoint Finger Moves

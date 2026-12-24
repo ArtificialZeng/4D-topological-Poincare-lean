@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PathTransport
 
+noncomputable section
+
 /-! Transport values along paths between two fixed endpoints. -/
 
 namespace OAI

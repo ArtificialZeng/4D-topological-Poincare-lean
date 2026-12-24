@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AttachingMaps
 
+noncomputable section
+
 /-! A framed surgery identifies the complements of two families of core spheres. The identification interchanges radial coordinates near each attaching region. -/
 
 namespace OAI

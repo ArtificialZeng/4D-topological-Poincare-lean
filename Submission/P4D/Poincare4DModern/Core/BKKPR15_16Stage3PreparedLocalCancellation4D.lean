@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SingleCancellation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual selected mixed Whitney supports and their fixed compact envelopes.
 Only an individual localized cancellation rule, on states prepared for this

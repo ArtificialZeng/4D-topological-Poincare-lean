@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.AlgebraicTopology.FaceSystem.TupleChains
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaConjugatedFamily
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderCentralAgreement
 
+noncomputable section
+
 /-! The actual whole-torus family produced from the original small four-cube
 embeddings, retaining literal central agreement after the native covering. -/
 

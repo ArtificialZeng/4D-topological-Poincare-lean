@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2B_BdyTwist_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar B Step 2B (V2) — Module 02: Unconditional Closure of `Sub3a`, `P1B-2B`, and `P1BDirectV2Step2`

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedSeamConsequen
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Candidate replacement consumer, preserving the adopted V2 Step 1B, Step 2, DET and conclusion. -/
 

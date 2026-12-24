@@ -6,6 +6,8 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 open CategoryTheory AlgebraicTopology ContinuousMap

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_Close2_01A_ModelPrimitive
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Close-2 Part 01B: 2D Parabolic Lens Map `close2Psi2` & Full 4D Collar Embedding `close2CollarEmbed`

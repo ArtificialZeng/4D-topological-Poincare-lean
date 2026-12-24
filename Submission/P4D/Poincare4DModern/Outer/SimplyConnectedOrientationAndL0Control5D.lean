@@ -6,6 +6,8 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Orientability of Simply-Connected Manifolds & Simultaneous `L₀`-Controlled Wall-Trapped Morse Structures

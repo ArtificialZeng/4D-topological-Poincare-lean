@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage2Int
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Obligation 2B — Module 02: Model-Collar Obstruction 5, Positive B-Cap Clearance & Sharpened First Spheres

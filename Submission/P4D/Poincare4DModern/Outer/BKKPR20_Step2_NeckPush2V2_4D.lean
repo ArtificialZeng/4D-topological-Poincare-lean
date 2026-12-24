@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckDropV2_4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact disk positioning and exhaustive classification over the corrected dent support.
 The combined dent/expansion cutoff is 7/4, not the 99/64 cutoff of its expansion part. -/

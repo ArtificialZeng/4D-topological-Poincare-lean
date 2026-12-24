@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_GenPosElim4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4C-2a: Global Smooth Covers (`OAI_SwarmP1BDirect_Step2_GenPosCover4D`)

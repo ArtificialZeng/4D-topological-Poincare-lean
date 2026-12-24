@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingCollarIs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — Simultaneous 4D Circle Isotopy & 5D Collar-Twist Lifting (`CircleEmb5D`)

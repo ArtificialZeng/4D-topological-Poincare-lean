@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! Extend the punctured sphere down to any prescribed smaller exterior
 radius, with exact boundary, finite double points and preserved pairings. -/
 set_option autoImplicit false

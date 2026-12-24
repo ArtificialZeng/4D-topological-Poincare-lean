@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SphereStripPatchTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sphere-patch signed bookkeeping

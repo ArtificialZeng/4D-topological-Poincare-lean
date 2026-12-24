@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.TwoScaleDETInterface4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # 4D Smooth Tubular Blending & Transverse Double-Point Product Charts (`OAI_A8_TubularBlending4D`)

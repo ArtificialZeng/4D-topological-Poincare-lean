@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_7
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retain native-coordinate supports for both actual turn pieces.
 The entire open composite must sit above the next seam bridge's

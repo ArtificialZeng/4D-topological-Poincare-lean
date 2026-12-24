@@ -3,6 +3,8 @@ import Submission.P4D.ClosedUnionRelativeComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Original closed-domain extension across actual index-two and index-three
 chart handles, with standard Euclidean4 target and formal model. The exact

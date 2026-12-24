@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4CrossNoPingPong_Shells4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Cross-Index No-Ping-Pong Separation — Module 2: Global 3-Color Chromatic Engine, Seam-Relative Open Rooms & `swarm_level4_only_assembly`

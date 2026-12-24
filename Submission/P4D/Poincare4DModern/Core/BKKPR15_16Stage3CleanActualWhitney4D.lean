@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FramedWhitneyCarrier
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual prepared mixed Whitney filling supplies the exact
 CleanWhitneyState consumed by the compiled triple-point elimination:

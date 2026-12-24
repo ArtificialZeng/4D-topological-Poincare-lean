@@ -3,6 +3,8 @@ import Submission.P4D.PointHomotopyCoordinates
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact original interval/coordinate-simplex parameter maps. -/
 noncomputable section

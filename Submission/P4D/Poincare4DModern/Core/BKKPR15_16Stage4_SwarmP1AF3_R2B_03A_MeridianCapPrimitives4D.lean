@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_02_T
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # CLI_F3_SUB3_2 — Module 03A: Continuous Meridian Cap, Torus Contraction & Seam-Taylor Primitives

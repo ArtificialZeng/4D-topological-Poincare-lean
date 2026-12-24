@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HT
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #64 — Frontier #2 M2 Prover (Module 1): Formal Seam Audit of `SwarmW13M2Hyp` & Stage 1 Helpers

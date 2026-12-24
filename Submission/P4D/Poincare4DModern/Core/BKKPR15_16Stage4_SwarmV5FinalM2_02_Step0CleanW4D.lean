@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5FinalM2_01_A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #69 — Frontier #2 Final M2 Module 02: Step 0 Clean Whitney Discs (`W₀ → W₁`)

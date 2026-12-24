@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3FiniteProbes4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual, rather than abstract, probe conditions on the certified inner
 part of a mixed Whitney filling. The finite lists are selected before

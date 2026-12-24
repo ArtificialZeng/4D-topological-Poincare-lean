@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Par
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Final Seal (Part 03A) — Top-Down M3 Skeleton, Seam Audit on `SwarmV5PreparedBase_R2` + `Part2A`, & `Part6A3` Supply Verification

@@ -9,6 +9,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Filter Topology
 

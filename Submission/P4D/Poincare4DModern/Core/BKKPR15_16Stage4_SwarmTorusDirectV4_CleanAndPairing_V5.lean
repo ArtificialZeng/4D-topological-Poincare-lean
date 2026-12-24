@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusGuide4D_F
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Direct V4 Torus Assembly — Module 1: Clean-Whitney Closure, Global Puncture Pairing & Model-Quarter Hit Localization (`SwarmTorusDirectV4_CleanAndPairing`)

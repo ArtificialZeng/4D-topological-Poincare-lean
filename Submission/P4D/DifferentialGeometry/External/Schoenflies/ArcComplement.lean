@@ -14,6 +14,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.AccessibleJoin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # A simple arc does not separate the plane

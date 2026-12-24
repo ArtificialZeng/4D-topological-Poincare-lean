@@ -5,6 +5,8 @@ import Submission.P4D.ActualPunctureStageSmoothing
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Consume actual stage coverage and an exact grouped original-hole ledger.
 Only the grouped placement and cross-layer ledger identification remain input;

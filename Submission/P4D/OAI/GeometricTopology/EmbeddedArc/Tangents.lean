@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.ExceptionalSets
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.SmoothArc
 
+noncomputable section
+
 /-! Small perturbations of a family of arcs avoid an exceptional set, singular derivatives and double points. -/
 
 namespace OAI

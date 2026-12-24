@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_EndpointSchur5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact determinants for the cap derivative blocks and the transverse
 horizontal block in the adapted guide coordinate split. -/

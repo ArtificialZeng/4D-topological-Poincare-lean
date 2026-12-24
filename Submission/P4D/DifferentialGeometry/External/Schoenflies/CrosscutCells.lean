@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Topology
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Separating curves, absorption, and the two cells of a crosscut

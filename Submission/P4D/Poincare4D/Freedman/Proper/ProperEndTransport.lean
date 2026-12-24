@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.EndNeighborhoods
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
+noncomputable section
+
 /-! Proper homotopy domination transports the actual loop-avoidance definition
 of simple connectivity at infinity. Intended consumer: the two ends of the
 actual Freedman cobordism. This theorem does not construct that cobordism. -/

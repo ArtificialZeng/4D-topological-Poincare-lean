@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexThreeBoundedLift
 
+noncomputable section
+
 /-! The actual original-Emb3 bounded producer is transported through the
 proved isometric block coordinates and consumed by the complete accepted
 parametric Alexander specification, including both central norm bounds. -/

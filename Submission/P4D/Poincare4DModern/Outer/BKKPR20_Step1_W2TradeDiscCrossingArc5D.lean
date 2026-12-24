@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_CancelLocalPart4A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An exact transverse upper-level arc in an index-one Morse chart:
 only its central point has backward limit the designated critical point.

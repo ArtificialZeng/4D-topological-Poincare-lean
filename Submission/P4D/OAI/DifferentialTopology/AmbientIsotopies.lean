@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Diffeomorphisms
 
+noncomputable section
+
 /-! Ambient isotopies and their action on germs of maps. -/
 
 namespace OAI

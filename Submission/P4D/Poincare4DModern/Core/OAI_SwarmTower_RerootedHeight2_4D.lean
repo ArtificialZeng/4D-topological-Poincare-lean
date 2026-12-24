@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_RerootedStage4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retag the actual height-two grope at its rebuilt root. Only the
 first-stage base is cut; all upper surfaces and cap maps are retained

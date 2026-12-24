@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reverse-height form of wall-safe cancellation assembly. The end manifolds are
 unchanged; only the height and its vector field are reflected. -/

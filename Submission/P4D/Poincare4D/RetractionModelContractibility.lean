@@ -1,5 +1,7 @@
 import Mathlib.Topology.Homotopy.Contractible
 
+noncomputable section
+
 /-! An actual retract of a space homotopy equivalent to a model is contractible
 if every map from the model to the retract is nullhomotopic. The retraction and
 nullhomotopies are explicit hypotheses of this general lemma. Their construction

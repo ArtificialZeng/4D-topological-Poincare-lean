@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -4,6 +4,8 @@ import Mathlib.Topology.MetricSpace.HausdorffDistance
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! CX010: the width is produced from the original open neighborhood. -/
 noncomputable section

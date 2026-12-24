@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeLeveledStateme
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #6 Final Seal — Unconditional Proof of Frozen `W2PreparedLeveledTrade5D` (`05J_FinalAssemble`)

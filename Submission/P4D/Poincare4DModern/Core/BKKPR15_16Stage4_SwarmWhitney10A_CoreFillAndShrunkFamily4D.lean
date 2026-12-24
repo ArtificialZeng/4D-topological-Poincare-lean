@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09A_Cap
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Direct Fast-Path (`SwarmWhitney10A`): Custom-Bounded `Close2CollarCornerFamily`, Pre-Clifford `G'–G'` Core Filling Discs, & Normal-Bundle Collar Homotopy Upgrade

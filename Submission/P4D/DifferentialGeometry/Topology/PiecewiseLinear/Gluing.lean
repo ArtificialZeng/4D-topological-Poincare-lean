@@ -8,6 +8,8 @@ import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.RelativeDeri
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

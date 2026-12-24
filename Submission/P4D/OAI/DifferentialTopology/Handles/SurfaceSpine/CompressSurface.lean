@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.RadialArcs
 
+noncomputable section
+
 /-! Compression of a surface toward a finite graph of radial arcs and circles. -/
 
 namespace OAI

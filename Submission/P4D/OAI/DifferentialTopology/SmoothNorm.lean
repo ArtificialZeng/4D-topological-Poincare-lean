@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
+noncomputable section
+
 /-! Smoothness of the norm away from zero and differential formulas for scalar operations. -/
 
 namespace OAI

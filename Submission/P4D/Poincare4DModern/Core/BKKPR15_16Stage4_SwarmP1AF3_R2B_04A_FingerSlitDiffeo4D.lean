@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AmbientWhitneyPostco
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` — Module R2B_04A: 4D Finger-Slit Push Diffeomorphism Engine (Obstruction 12 Resolver)

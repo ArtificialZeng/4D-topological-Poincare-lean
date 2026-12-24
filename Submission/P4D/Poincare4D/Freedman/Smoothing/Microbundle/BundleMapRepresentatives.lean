@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.MicrobundleGerms
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.LocallyFiniteGermPasting
 
+noncomputable section
+
 /-! Actual representatives of Milnor's bundle map-germs. A representative is
 defined near the entire section, covers a specified base map, and is injective
 within each fibre. It is not assumed to be a local homeomorphism. -/

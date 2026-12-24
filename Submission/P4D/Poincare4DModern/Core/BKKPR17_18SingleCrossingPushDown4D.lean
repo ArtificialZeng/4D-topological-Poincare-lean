@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18AmbientTransv4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The single-crossing push-down calculation for the flat fiber arc-slide.
 The target sheet is held fixed as a chosen set; the diffeomorphism is

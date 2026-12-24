@@ -3,6 +3,8 @@ import Submission.P4D.ActualPunctureStageOpenImmersion
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual stage data supply the original existence-only open-immersion input
 and hence the existing smooth-atlas consumer, on the unchanged topology. -/

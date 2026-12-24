@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.KirbyTowerModel4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 13, 18, 26–28: Single-Neighborhood `OneStoreyCappedTower` → `GeneralKirbySkyscraper`

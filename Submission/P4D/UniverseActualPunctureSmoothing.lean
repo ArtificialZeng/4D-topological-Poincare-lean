@@ -5,6 +5,8 @@ import Submission.P4D.SmoothAtlasTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Universe-polymorphic original puncture smoothing, using a Type0
 homeomorphic representative and returning to the original topology. -/

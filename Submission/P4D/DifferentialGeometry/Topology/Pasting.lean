@@ -9,6 +9,8 @@ import Mathlib.Data.Set.Piecewise
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 

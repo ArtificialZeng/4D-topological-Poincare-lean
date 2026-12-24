@@ -8,6 +8,8 @@ import Mathlib.Topology.Maps.Basic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Disjoint locally finite corridors around a locally finite closed family

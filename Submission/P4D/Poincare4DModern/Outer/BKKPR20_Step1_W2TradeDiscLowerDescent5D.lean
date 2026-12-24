@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeDiscProjection
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Descending actual trajectories from below a locally lowest index-one
 saddle to the genuine bottom collar, with bounded radial displacement. -/

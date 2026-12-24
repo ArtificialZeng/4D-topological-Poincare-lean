@@ -3,6 +3,8 @@ import Submission.P4D.ThreeHandleCollarRegions
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A fixed precompact model source for parameter-local factorization.
 The imported D₂ is the original physical p3 ThreeHandleCollarRegions object;

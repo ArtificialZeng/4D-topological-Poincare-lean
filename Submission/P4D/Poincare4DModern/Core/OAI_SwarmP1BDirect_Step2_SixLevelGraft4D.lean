@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 2B-1: Depth-`d` Rim-Clear Incoming Guard & Pattern-Polymorphic Outlet Grafting (`OAI_SwarmP1BDirect_Step2_SixLevelGraft4D`)

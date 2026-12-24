@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24P2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A protected prepared Euclidean two-disc example with a genuine
 Whitney self-intersection. Its protected selected Stage-1 handoff has

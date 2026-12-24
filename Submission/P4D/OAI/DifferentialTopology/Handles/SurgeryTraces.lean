@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Cylinders
 
+noncomputable section
+
 /-! Traces induced by replacing an attaching region while identifying the exteriors. -/
 
 namespace OAI

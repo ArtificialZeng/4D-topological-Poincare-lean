@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwCaseAA
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # SwBBPush Module 06: Generalized Affine Real-Wall Pure-2D-Core Upgrade, `SwV3BGlue_04` Two-Patch Fit & Actual-Branch `P₁` Base Closure

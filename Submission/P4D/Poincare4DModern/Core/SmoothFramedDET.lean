@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.IntersectionPairing4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Exact Smooth Framed Controlled Disc Embedding Theorem (BKKPR Thm. 11.1 / FQ Thm. 5.8)

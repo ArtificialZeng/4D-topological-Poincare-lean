@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAITowerWhitneyBridge4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The residual geometric producer for Pillar 1B. It produces separated
 chart/tower models and annular adapters, not locally flat disks or Whitney

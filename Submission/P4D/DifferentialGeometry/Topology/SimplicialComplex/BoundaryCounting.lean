@@ -3,6 +3,8 @@ import Mathlib.Tactic.Linarith
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Finset
 

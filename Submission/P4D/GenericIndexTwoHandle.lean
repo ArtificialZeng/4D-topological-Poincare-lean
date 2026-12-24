@@ -4,6 +4,8 @@ import Submission.P4D.TwoHandleFiniteGridAssembly
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual original p2 lifting into arbitrary Hausdorff Q.
 Only the old physical-target specialization was narrow; all actual source

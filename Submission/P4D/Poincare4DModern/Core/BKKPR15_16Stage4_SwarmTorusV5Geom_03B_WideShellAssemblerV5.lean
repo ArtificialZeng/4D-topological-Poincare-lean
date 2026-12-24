@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusGeom2B_03
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Frontier #3 `v5_canon` — Module 03B: V5 Global Wide-Shell Assembler & Round-2 Exact-Dual Closure -/
 set_option autoImplicit false

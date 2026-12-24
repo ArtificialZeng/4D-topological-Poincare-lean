@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_AsymBalance4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Cross-Shell Separation Engine (Part 3) — V3 Self-Disjoint Dual Contraction, Balanced Crossing Elimination & Iteration

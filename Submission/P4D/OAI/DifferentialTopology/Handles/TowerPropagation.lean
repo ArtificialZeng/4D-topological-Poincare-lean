@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.PathPropagation
 
+noncomputable section
+
 /-! Propagation through a tower built by attaching smaller towers. -/
 
 namespace OAI

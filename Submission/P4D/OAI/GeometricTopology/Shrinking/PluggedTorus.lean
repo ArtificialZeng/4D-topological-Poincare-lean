@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.GeneralPositionFamily
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

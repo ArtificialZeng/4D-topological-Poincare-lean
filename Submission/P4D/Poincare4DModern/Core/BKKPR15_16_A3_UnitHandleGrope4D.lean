@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_A3_EuclideanHeight2Model4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Explicit Embedded Height-1 Model Grope Inside `StandardHandle` (Helper Lane A3)

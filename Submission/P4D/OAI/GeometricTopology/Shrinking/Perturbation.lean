@@ -5,6 +5,8 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

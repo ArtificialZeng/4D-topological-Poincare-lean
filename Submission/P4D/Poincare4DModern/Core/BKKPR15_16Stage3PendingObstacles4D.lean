@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3MovingSphereMixedDel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Fixed, isolated protected guide neighborhoods for the entire selected
 system. Their locally finite union over foreign pending labels is closed;

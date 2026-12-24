@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.SlabMorseComplex5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global 5D Morse Gradient Flow, `C^∞` Regular Flowboxes, Descending/Ascending Spheres &
@@ -988,7 +990,7 @@ theorem milnor_self_index_by_adjacent_swaps
         (∀ i j : Fin m, idx i < idx j → g_ord (p i) < g_ord (p j)) := by
     intro c
     induction c using Nat.strong_induction_on with
-    | h c ih =>
+    | _ c ih =>
       intro g hg hgc hg_inj hcard
       by_cases hne : (indexInversionSet (fun k => (idx k).1) (fun k => g (p k))).Nonempty
       · -- Pick an adjacent inversion `(i, j)` minimizing intermediate critical values (same as

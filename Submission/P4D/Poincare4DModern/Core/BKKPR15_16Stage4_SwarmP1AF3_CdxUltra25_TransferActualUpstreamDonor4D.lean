@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Assumption-free witness on the concrete A4 Euclidean input: the same
 legal Stage-1 handoff is selected with a genuine positive-width

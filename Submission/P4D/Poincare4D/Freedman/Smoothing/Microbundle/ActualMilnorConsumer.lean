@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.MicrobundleHomotopy
 import Submission.P4D.Poincare4D.Freedman.Smoothing.ActualSmoothingConsumer
 
+noncomputable section
+
 /-! The literal puncture tangent germ is trivial by the proved Milnor theorem.
 Noncompact rank-four smoothing and the actual proper-product theorem remain
 explicit inputs; the original Poincare theorem is not claimed here. -/

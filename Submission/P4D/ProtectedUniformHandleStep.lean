@@ -4,6 +4,8 @@ import Submission.P4D.ProtectedHandleNeighborhood
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The finite-gluing invariant: the new endpoint fixes an actual OPEN
 neighborhood of the old protected region and the new handle. The endpoint

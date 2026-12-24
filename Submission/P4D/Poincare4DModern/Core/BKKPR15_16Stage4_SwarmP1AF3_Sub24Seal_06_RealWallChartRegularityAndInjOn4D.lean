@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `Sub24Seal_06`: Full-Box Regularity (`bij_fderiv`), Global `InjOn`, and Embedded Real Corner-Chart Theorem for `SwCaseAAlt_05.swCaseAAltRealWallChart`

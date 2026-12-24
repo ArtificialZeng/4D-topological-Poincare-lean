@@ -15,6 +15,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.SegmentOrder
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # A Jordan curve separates the plane

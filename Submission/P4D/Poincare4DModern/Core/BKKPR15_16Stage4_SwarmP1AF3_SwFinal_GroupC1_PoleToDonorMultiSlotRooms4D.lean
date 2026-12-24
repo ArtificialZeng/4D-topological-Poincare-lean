@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Endgame — Group C1 (`SwFinal_GroupC1`): Pole-to-Donor Multi-Slot Open Rooms & 7-Field Closer (`#28/#29/#31/#33/#34/#35/#41`)

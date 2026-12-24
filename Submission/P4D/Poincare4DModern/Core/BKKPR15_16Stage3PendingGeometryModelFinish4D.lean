@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActualMasterForeignG
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The local full-guide master consequences on all remaining pending
 Whitney cores. At a foreign W the stationary disc support is absent.

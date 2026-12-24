@@ -4,6 +4,8 @@ import Submission.P4D.ParameterFibers
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Uniform local time extension over a compact additional parameter

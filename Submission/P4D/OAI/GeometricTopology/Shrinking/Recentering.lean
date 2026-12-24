@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Diagram
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

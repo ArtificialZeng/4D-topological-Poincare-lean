@@ -3,6 +3,8 @@ import Submission.P4D.RelativeComparisonContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Transport the original strict relative comparison across four actual
 simplicial isomorphisms. No Kan or fibration assumptions are introduced.

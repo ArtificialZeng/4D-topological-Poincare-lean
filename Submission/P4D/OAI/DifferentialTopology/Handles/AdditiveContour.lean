@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SheetOrientations
 
+noncomputable section
+
 /-!
 For abelian path transport, the value on the boundary of a rectangle is the product of the local
 meridian values at its punctures.

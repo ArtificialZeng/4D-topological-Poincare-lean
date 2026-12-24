@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapLocalEq
 import Mathlib.Topology.UnitInterval
 
 noncomputable section
+
+noncomputable section
 set_option autoImplicit false
 open Set Topology Function
 open scoped ContinuousMap unitInterval

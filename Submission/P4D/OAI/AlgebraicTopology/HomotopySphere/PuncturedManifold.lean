@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.VanKampen.UniversalProperty
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Submission.P4D.OAI.AlgebraicTopology.NestedSubspaces
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

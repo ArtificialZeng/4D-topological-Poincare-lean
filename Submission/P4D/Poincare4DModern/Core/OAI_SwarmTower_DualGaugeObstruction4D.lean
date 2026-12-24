@@ -5,6 +5,8 @@ import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An ordinary normal rotation extending over the closed local disk cannot
 compensate the nonzero integer boundary turn of the concrete multi-kink.

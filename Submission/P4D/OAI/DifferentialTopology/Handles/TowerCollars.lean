@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.BoundaryCollars
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StackTowers
 
+noncomputable section
+
 /-! Attaching an exterior collar to the incoming circle of a tower. -/
 
 namespace OAI

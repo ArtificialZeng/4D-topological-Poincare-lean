@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.Regular23HandleHomologyToSlides5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 2 — Tube Shrinking, All-`v` Framing Bijectivity, and Initial Transversality Isotopy

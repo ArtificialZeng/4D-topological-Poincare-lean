@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.MicrobundleGerms
 
+noncomputable section
+
 /-! Actual pullbacks of microbundles, with the inherited subtype topology. -/
 
 noncomputable section

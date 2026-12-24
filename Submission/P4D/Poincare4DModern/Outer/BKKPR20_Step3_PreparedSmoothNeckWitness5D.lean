@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeFamil
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Candidate corrected prepared witness. Use the smooth-compatible double tube
 family rather than the intrinsically inconsistent cap seam of the old one. -/

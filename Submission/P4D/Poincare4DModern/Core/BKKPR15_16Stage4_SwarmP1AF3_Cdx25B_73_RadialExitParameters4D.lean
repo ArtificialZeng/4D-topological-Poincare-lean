@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_7
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reserve a strict radial gap and arbitrary positional margin at the
 native exit. The earlier choice R-3δ is insufficient for the model's

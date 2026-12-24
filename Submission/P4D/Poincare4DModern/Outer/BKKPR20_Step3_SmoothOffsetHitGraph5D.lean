@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_OffDiskCutoff5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth normal-offset graph through a transverse partner hit. Unlike
 mere persistence, the solution parameter is jointly smooth in the chosen

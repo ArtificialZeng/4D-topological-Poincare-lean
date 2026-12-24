@@ -5,6 +5,8 @@ import Submission.P4D.OneHandleDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The differential on the complete original attaching trace. Both original
 thin components are assembled on the literal attaching set, using actual

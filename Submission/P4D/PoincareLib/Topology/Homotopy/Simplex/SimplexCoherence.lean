@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.SimplexFaceHomotopy
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 
+noncomputable section
+
 /-!
 # Coherence of ordered simplex faces
 

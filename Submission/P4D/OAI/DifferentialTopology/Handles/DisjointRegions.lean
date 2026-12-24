@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AttachmentCharts
 
+noncomputable section
+
 /-! Choosing pairwise disjoint open neighborhoods of compact meridian supports. -/
 
 namespace OAI

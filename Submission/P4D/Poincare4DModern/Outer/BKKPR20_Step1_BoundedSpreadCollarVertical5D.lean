@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # N8: vertical collars and cap spread
 The additional condition is on the original field, not on its trajectories after extension.

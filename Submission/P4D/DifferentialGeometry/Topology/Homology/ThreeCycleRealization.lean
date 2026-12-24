@@ -5,6 +5,8 @@ set_option maxSynthPendingDepth 3
 
 noncomputable section
 
+noncomputable section
+
 open CategoryTheory AlgebraicTopology ContinuousMap Module
 open Convexity.StdSimplex (coordinateSet coordinateEquiv coordinateHomeomorph coordinateMap)
 open scoped Simplicial Topology

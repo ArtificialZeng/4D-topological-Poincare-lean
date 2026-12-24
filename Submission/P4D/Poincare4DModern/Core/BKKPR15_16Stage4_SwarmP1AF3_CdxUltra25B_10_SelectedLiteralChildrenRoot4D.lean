@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25P1_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Literal ChildA and ChildB on the same selected tight body feed the
 carrier-only assembly. This retains both framed attaching maps, not

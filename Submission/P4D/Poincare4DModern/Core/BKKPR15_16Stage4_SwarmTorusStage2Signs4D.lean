@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage2Cap
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Genuine signs of sufficiently small parallel cap offsets

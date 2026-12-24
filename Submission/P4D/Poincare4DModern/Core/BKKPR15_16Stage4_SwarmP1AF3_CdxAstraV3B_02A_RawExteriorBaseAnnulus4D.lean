@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Regular annuli over a compact strip in the unstraightened retained base.
 All Stage-1 bodies are avoided, including the receiving label. The exterior

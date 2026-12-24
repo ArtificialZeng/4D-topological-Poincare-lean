@@ -5,6 +5,8 @@ import Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.H
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Actual singular triangle fillings from simple connectivity -/
 

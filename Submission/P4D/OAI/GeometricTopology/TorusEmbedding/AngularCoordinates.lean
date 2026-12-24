@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.Model
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.Preservation
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

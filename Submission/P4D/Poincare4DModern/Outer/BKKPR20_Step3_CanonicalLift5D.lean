@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothDoubleTubeAlgeb
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The lifted Clifford model with the exact two arch-core parameters and no
 other core hazards. The same model yields the unique equatorial disc hit. -/

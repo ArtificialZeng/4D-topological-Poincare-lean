@@ -5,6 +5,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.FrameDisk
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 6A-1: Minimal Collar & Embedded Stage-6 Model Disks

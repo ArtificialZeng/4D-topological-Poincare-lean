@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusEmbedding.SupportedMaps
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+noncomputable section
+
 /-! Supported disjoint replacements supply a refinement of the corresponding attaching region. -/
 
 namespace OAI

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5Seal_03B1_M3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Final Seal (Part 03B2) — Voronoi Separation, Central Fiber Thinning, Exact Own-Body `EmbeddedDisc2D`, & Pre-Chosen-Ellipse Clean Piping

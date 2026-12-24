@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_A5_Step2V2OfSingleSli
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The concrete geometry discharges the single-slide interface and realizes
 the complete controlled block product on the prepared marked cobordism. -/

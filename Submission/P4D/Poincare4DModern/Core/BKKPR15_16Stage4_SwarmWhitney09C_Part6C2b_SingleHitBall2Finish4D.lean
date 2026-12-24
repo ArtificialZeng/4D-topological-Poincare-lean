@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HT
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #20 v5 — Frontier #2 Stage 2 Single-Hit Open-Ball-2 Ribbon Finish (`Part6C2b_SingleHitBall2Finish4D`)

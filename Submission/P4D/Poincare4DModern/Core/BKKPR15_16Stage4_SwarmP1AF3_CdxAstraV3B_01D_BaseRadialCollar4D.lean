@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A base chart may meet the B-attaching wall. The input disc is compact, and wall membership is constant on each retained
 normal disk. These conditions yield a buffer for the full radial pushout box. Around each transverse hit we

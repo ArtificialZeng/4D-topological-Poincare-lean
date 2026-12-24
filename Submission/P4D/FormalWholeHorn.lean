@@ -7,6 +7,8 @@ import Submission.P4D.LocalGermRestrictionLifting
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Whole-horn extension and the actual categorical-to-geometric overlap
 equations for formal germs. No face assembler or Kan conclusion is assumed. -/

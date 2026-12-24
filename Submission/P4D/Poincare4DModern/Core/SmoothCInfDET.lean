@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldTransversality4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Concrete `C^∞` Smooth Framed Controlled DET & BKKPR Prop. 16.1–16.2 Surgery Realization

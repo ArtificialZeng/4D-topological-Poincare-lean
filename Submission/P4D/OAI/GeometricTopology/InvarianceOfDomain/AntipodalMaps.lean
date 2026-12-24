@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.HemisphereInduction
 
+noncomputable section
+
 /-! The antipodal involution acts on hemispherical singular chains with coefficients modulo two. -/
 
 namespace OAI

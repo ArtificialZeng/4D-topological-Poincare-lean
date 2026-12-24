@@ -3,6 +3,8 @@ import Submission.P4D.LashofHandleContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A concrete square self-homeomorphism taking the bottom edge to the
 bottom-and-left edges. Its radial extension is constructed explicitly. -/

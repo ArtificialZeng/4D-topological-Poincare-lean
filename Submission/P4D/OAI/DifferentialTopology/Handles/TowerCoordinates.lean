@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.StackTowers
 
+noncomputable section
+
 /-! Changes of ambient coordinates for a finite tower. -/
 
 namespace OAI

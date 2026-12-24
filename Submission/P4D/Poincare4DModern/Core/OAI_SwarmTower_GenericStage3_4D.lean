@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_RerootedHeight2_4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The signed cap extension and third-level graft depend only on the
 actual height-two body and its balanced cap family, not on the original

@@ -7,6 +7,8 @@ import Mathlib.Topology.UnitInterval
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Binary Tree of Nested Collared Skyscrapers, Scholium 28.5, Lemma 28.6, and Gap⁺ Nullity

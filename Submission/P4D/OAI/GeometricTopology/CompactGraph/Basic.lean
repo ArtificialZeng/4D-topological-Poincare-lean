@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Hausdorff
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

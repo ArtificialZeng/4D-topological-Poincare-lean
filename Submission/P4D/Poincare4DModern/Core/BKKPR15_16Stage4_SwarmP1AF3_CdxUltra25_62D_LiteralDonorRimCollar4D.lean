@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The literal donor can retain a positive inward annular band at its
 standard puncture. The whole collar uses the canonical chord coordinates

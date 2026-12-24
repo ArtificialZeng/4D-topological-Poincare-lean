@@ -5,6 +5,8 @@ set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
 
+noncomputable section
+
 open scoped Manifold ContDiff
 
 theorem Poincare4DModern.Accept.step3PreparedSmoothNeckWitness_nonvacuous :

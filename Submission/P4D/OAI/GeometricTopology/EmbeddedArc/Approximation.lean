@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Tangents
 public import Mathlib.Geometry.Manifold.SmoothApprox
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

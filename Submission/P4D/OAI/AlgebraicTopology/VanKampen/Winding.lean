@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

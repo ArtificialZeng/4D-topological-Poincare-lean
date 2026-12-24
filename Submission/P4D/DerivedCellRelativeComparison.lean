@@ -5,6 +5,8 @@ import Submission.P4D.DerivedChartNormBridge
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual derived cells in an original four-manifold chart consume the proved
 relative comparisons. All PL data belong to the local Euclidean complex;

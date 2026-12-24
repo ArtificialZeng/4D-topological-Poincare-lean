@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalJoiningArcs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled loop filling in the open capped-cylinder interior, retaining
 its boundary and avoiding any specified countable smooth two-dimensional trace. -/

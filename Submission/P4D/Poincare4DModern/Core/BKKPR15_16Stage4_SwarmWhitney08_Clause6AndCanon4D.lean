@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney08A_Can
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 08 — Clause 6 Upgrade (`cap_inter_central`, Signed Cap-Loop Fillings Avoiding `bodyObstacle_v4`) & `SwarmCliffordModelLiftEq` Canonical Witness

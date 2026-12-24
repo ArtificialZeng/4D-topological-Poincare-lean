@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRootWi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Final-Mile Upstream Splice (`SwRSplice_01`): Flank Exit Rims & `02F1` Exterior Tubes → Donor Handles & Top Caps

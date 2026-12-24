@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Algebra.ControlledChainFolding
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Morse Handle-Filtration Homology, Local-Acyclicity Contraction & Sublevel Self-Indexing

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3RelImmersion4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 15–16 Stage 3/4 — Framed Immersed Whitney Disc Builder on a Collar Chart

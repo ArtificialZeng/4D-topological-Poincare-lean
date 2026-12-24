@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeHomotopyExtension
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
+noncomputable section
+
 /-!
 # Preserving endpoints while adjusting a cubical boundary trace
 

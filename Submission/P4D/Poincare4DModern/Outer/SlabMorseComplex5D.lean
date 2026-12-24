@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MorseRearrangement5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional 5D Smooth Controlled Slab-Morse Structure on `CappedCylinder U`

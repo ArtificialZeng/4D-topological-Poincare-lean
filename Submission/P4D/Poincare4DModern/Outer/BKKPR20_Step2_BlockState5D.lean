@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SlabConnectivityAndPa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! State and locality relation for geometric elementary generators in one block.
 All sphere realizations refer to the same actual updated upper handle structure. -/

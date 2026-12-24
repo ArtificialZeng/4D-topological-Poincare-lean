@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Module.Convex
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 

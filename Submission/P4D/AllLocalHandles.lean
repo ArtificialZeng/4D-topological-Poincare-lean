@@ -7,6 +7,8 @@ import Submission.P4D.TopHandleAdapter
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual five index results produce one common contract. Neither a
 wanted deformation nor a local standardness certificate is a caller input. -/

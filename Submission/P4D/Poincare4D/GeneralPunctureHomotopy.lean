@@ -1,6 +1,8 @@
 import Submission.P4D.PoincareLib.Topology.Homotopy.Hurewicz.HurewiczInjectivity
 import Submission.P4D.Poincare4D.PunctureLowHomotopy
 
+noncomputable section
+
 /-!
 # All positive homotopy groups of a punctured homotopy four-sphere
 
@@ -39,7 +41,7 @@ theorem homotopyGroup_subsingleton_of_simplyConnected_acyclic
     (x : X) (n : ℕ) (hn : 1 ≤ n) :
     Subsingleton (HomotopyGroup.Pi n X x) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | _ n ih =>
     by_cases hn1 : n = 1
     · subst n
       exact HomotopyGroup.pi1EquivFundamentalGroup.injective.subsingleton

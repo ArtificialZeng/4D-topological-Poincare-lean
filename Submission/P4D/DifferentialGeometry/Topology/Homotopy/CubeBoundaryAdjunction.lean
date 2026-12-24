@@ -5,6 +5,8 @@ import Mathlib.Logic.Equiv.Fin.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

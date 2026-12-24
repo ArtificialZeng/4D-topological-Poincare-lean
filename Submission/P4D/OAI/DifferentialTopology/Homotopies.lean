@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothApproximation
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

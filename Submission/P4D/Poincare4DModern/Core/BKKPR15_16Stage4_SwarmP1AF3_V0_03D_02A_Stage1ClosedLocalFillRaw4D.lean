@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage2Int
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 V3 `Sub1` + `Sub2.4` Step-C Support — Module 03D_02A: Closed-`.localFill` Stage-1 Export

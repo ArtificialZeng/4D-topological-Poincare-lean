@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2SlabCoreAttachment5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Clopen coloring of compact core attachments. A high-index attaching
 sphere is connected, so it cannot merge two components with different

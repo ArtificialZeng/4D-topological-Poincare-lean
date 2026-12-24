@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldNormalFramingAndGeneric4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 17.1–17.2: Concrete 4D Cap Separation, Fibonacci Grope Height Raising & Sequential Contraction

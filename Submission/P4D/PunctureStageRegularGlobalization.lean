@@ -4,6 +4,8 @@ import Submission.P4D.OriginalPunctureWholeHoles
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Consume the original whole-hole push-off after actual carrier-interior
 gluing. The endpoint has a genuine open-embedding corestriction into Omega. -/

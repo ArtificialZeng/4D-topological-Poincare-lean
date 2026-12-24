@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.AffineReali
 public import Submission.P4D.OAI.AlgebraicTopology.FaceSystem.TupleHomotopy
 public import Mathlib.Topology.Homotopy.Equiv
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

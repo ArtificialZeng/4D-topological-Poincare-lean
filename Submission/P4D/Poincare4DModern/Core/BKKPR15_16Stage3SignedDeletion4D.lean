@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SingleCancellation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Signed bookkeeping for an actual local Casson move. Deleting an
 opposite-sign pair need not preserve a previously chosen opposite-sign

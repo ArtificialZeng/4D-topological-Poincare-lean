@@ -4,6 +4,8 @@ import Mathlib.Topology.Algebra.Monoid.FunOnFinite
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The same original face maps on lifted simplex bodies -/
 

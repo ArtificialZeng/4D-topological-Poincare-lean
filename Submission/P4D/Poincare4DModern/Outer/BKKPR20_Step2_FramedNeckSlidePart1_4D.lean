@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AnnularTubingAndNullh
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 20 Step 2C — Smooth 4D Framed Handle-Slide Diffeotopy (`BKKPR20_Step2_FramedNeckSlide4D`)

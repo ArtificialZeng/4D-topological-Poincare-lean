@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Closed angular reserve without a universal positive offset floor.
 The angular clearance of the puncture is independent of the offset.

@@ -4,6 +4,8 @@ import Mathlib.Topology.Constructions.SumProd
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Jointly continuous identity extension across a fixed closed carrier.
 This is the parameter-family gluing step used after an actual handle isotopy

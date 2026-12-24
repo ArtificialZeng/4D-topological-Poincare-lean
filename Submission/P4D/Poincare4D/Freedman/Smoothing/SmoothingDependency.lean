@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.ActualPunctureTangent
 import Submission.P4D.Poincare4D.Freedman.Proper.ActualBareProductConsumer
 import Mathlib.Geometry.Manifold.Metrizable
 
+noncomputable section
+
 /-!+# The exact remaining smoothing dependency
 
 Freedman (1982), printed p.366, Corollary 1.2 uses an UNSTABLE rank-n

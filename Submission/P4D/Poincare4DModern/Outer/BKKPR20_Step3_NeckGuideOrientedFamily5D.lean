@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_GuideSheetSigns5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Oriented guide tubes with one common chart multiplier at both actual
 endpoints. This is the signed version of the closed-obstacle guide producer. -/

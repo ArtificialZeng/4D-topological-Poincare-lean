@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ClearGuidingStrips4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Tagged-source uniqueness on the whole chosen guide rectangles,
 including the short axial extensions beyond the paired endpoints. -/

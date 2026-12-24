@@ -4,6 +4,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 17–18 — Smooth 4D Plateau Shifts & Torus Push-Off Diffeomorphisms (`BKKPR17_18PushOffCore4D`)

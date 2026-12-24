@@ -14,6 +14,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusTwoRoundS
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Actual A-Partner Torus 2-Hit Finger Push, `#235` Exit Rims & Mixed A+B 3-Radius Source-Local Assembly (`SwAlphaBody_07`)

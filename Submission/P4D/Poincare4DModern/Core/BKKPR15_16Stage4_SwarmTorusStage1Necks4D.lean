@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Pre
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional Stage-1 Ambient Neck Insertion (`BKKPR15_16Stage4_SwarmTorusStage1Necks4D`)

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.Prism
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.BarycentricSubdivision
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.RelativeChains
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

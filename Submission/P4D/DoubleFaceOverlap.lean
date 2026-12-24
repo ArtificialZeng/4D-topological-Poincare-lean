@@ -3,6 +3,8 @@ import Submission.P4D.HornFaceCoordinates
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Ordinary double cofaces parameterize the actual intersection of two horn
 faces. The inverse deletes both zero barycentric coordinates. -/

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_03B_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Moving-centre graph transport. The support lies in the prescribed open
 base region, rather than a fixed box which might include an obstacle. -/

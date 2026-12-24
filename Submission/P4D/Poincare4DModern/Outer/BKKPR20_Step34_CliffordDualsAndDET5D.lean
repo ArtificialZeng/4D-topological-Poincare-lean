@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Outer.UnconditionalCappedCylinderProduct5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Theorem 20.1 Steps 3–4: Codimension-3 Collar Avoidance, Framed `π₁`-Negligible Duals,

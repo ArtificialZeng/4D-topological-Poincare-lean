@@ -12,6 +12,8 @@ import Mathlib.Data.List.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Walks and paths in a multigraph

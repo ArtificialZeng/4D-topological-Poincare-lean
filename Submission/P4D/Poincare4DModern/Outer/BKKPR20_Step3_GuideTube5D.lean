@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3LocalMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A regular sheet-adapted ambient chart along a compact guide arc on an
 embedded annularly framed sphere. The chart can be made to lie in any

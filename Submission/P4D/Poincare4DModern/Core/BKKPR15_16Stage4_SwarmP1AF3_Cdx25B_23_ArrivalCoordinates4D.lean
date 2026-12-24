@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Full 4D radial/normal exchange at the punctured dual sphere.
 The full two-dimensional framing disc is matched, including its boundary. -/

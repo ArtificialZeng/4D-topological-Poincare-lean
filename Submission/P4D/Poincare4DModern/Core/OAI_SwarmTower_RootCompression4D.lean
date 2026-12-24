@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3DiscAvoidingArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A global smooth radial contraction of the disk that is identically
 the identity on the compact puncture region and linear near the new root.

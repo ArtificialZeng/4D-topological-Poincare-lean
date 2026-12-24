@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.RadialCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine index-three compression in the actual Side3 × Free1 four-space.
 The full radial/tube proof is adapted from the independently checked

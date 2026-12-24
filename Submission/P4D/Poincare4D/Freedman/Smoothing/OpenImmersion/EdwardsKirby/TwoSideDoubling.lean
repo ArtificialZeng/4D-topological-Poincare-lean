@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SideDoubling
 
+noncomputable section
+
 /-! Actual extension across two attaching coordinates. Both real side
 coordinates are spatial and the input may mix all coordinates. The whole
 boundary of the square is fixed, and the extension is identity outside it. -/

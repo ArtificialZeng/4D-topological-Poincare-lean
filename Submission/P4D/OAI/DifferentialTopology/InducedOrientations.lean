@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Orientations
 
+noncomputable section
+
 /-! Orientation of an immersion induced by a framing of its normal directions. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ import Mathlib.Topology.Compactness.LocallyCompact
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual compact coordinate pieces covering a compact manifold region.
 The pieces stay inside a prescribed open region. This supplies the finite

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.SingleStage
 public import Submission.P4D.OAI.GeometricTopology.TorusCompression.Iteration
 
+noncomputable section
+
 /-!
 Composition of compatible cuts increases depth while preserving a specified subset of the
 ambient space.

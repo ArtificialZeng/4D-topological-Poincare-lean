@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.RedBloodCell
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Explicit Standard 2-Handle Design and Red-Blood-Cell Holes⁺ Decomposition (BKKPR §§28.1, 28.4–28.6)

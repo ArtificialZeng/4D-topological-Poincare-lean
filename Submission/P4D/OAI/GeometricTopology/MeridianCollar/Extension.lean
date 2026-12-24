@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.CompactGraph.SlabGluing
 public import Submission.P4D.OAI.GeometricTopology.TorusReplacement.Markings
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TorusCircles
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

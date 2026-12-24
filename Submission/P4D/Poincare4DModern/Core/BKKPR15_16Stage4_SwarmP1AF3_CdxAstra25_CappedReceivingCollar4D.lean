@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An expanding receiving annulus on an occupied donor clears all chosen top-cap framings. -/
 set_option autoImplicit false

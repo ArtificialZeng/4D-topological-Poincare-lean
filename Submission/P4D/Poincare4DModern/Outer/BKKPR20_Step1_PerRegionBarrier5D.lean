@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_OneFourTradingAndSame
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # N9/O2: finite-layer per-region barriers
 Local finiteness and disjoint height intervals alone do not give a uniform count:
@@ -43,7 +45,7 @@ theorem finite_region_endpoint_spread
     exact H A.card A rfl a b le_rfl le_rfl hab hcover
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | _ n ih =>
     intro A hcard s t hs ht hst hc
     let K := Icc s t ∩ ⋃ i ∈ A, T i
     have hK : IsCompact K := isCompact_Icc.of_isClosed_subset

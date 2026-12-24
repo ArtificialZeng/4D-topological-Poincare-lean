@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney10B1_Su
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The puncture left by a localized self-crossing transfer admits a
 uniform, obstacle-clear framed rim on the actual transferred disc.

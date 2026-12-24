@@ -7,6 +7,8 @@ set_option maxSynthPendingDepth 3
 
 
 set_option autoImplicit false
+
+noncomputable section
 noncomputable section
 open Convexity.StdSimplex
 

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The stage-one route can detour around the private point of the
 Whitney sheet and avoid all the frozen exact necks and slabs. -/

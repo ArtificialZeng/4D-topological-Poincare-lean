@@ -5,6 +5,8 @@ import Mathlib.Tactic
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A true global radial change of norm, including the zero-dimensional case.
 The output norm equals the original norm at EVERY radius. -/

@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.RadialCoordinates.Scaling
 public import Submission.P4D.OAI.GeometricTopology.TorusSubdivision.BeltCoordinates
 public import Submission.P4D.OAI.GeometricTopology.BallPair.Basic
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.PullbackBundleMa
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapLocalEquivalence
 import Mathlib.Topology.Homotopy.Contractible
 
+noncomputable section
+
 /-! The actual consumer of Milnor's interval-retraction lift (Lemma 6.9).
 The lift is still an explicit input. Endpoint equivalence is constructed from
 it, using the proved local equivalence theorem and actual subtype pullbacks.

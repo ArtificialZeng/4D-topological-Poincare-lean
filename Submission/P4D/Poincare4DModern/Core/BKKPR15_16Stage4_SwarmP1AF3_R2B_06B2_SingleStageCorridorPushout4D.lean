@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_04_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub3.2` Pass 2B — Module R2B_06B2: Single-Stage `SmoothModelSurfaceStage4D` Vertical-Corridor Pushout & Square Caps

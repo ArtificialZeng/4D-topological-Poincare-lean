@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reflect the clopen sweep toward the actual top boundary. The original
 bottom is clamped into its collar; no interchange of the two different

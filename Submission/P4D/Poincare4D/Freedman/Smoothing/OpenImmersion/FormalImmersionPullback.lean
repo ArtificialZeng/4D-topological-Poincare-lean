@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersio
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.PullbackBundleMaps
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapLocalEquivalence
 
+noncomputable section
+
 /-! Microbundle-map representatives give actual isomorphisms to the target
 pullback. The local isomorphism is produced by Milnor 6.4, not assumed.
 This is the formal input to the equal-dimensional open immersion theorem;

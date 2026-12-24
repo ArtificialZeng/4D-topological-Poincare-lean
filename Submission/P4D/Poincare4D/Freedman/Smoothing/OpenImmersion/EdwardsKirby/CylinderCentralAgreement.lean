@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.CylinderTorusHomeomorph
 
+noncomputable section
+
 /-! The actual pasted and descended maps agree with the original cylinder
 embedding on the central slab. This is literal equality, not an estimate. -/
 

@@ -12,6 +12,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Realization
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Realizing a simple polygonal arc as a `PolyArc`

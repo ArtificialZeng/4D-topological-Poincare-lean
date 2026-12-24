@@ -4,6 +4,8 @@ import Submission.P4D.ModelDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Model independence transports the actual strict comparison. Every model
 transport map is the proven map on the original physical microbundle germs. -/

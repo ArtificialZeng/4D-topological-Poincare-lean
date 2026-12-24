@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3MixedStripCollars4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Regularity and orientation transport for both guiding strips in annular
 sphere framings. We isolate the A7 local stereographic and sign calculations

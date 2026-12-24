@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIFixedProductCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The geometric producer remaining after the proved controlled upper
 contraction, cross-body avoidance, local finiteness, relative exterior

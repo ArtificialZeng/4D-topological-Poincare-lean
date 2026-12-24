@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmShiftedCliffor
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar A Internal `v4` Stage 3 → Stage 4 Interface (Decision 4 Repair)

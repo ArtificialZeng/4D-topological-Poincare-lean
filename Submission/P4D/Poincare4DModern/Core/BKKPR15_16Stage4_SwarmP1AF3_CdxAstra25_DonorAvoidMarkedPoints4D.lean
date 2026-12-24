@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Separation of the original ambient crossing points from their assigned
 full donor tori. Each receiver has finitely many marked sources. -/

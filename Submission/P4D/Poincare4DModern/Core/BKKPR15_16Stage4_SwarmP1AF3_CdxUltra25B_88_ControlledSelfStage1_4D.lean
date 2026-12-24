@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled push-down of a selected self-hit, keeping the moving
 domain local and preserving the entire framing in a native body-radius

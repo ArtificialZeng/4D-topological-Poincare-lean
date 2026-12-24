@@ -3,6 +3,8 @@ import Submission.P4D.SourceReparametrization
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual base-slice normalization used in Lashof's cube induction.
 The ambient base-path family is supplied by the one-parameter extension step;

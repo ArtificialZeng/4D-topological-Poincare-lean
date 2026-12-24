@@ -15,6 +15,8 @@ set_option maxHeartbeats 8000000
 
 set_option autoImplicit false
 
+noncomputable section
+
 /-!
 # Pasting homeomorphisms along locally finite closed covers
 

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.NullFamily
 public import Mathlib.Topology.Metrizable.Urysohn
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

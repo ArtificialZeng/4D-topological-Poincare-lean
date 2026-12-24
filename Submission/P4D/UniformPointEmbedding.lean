@@ -4,6 +4,8 @@ import Submission.P4D.LashofHandleContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A regular family over compact parameters is simultaneously injective on
 one actual open spatial neighborhood of any specified source point. -/

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MultipleDisks
 
+noncomputable section
+
 /-! Maximal sets of regular points admitting finite disjoint families of meridian supports. -/
 
 namespace OAI

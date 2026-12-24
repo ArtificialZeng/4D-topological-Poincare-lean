@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SheetJunctions
 
+noncomputable section
+
 /-! Finite families of distinct regular points with disjoint meridian supports. -/
 
 namespace OAI

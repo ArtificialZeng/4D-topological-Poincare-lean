@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Choose the Stage-1 source point first, then shrink the allowed
 normal radius by an arbitrary positive function of its displacement.

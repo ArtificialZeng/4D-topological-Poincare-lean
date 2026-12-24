@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2WallSafeCancelChart
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Local cancellation setup with chart inside a prescribed open neighborhood

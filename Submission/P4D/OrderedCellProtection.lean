@@ -4,6 +4,8 @@ import Submission.P4D.RelativeFaceOrder
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set
 open DifferentialGeometry.Topology.PiecewiseLinear

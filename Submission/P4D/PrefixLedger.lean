@@ -3,6 +3,8 @@ import Submission.P4D.FiniteAnnularIteration
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The exact finite-prefix ledger used for the original countable annular
 construction. The recurrence adds a complete layer without renumbering it. -/

@@ -6,6 +6,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.Towers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Standard Arbitrary-Genus & Arbitrary-Depth `.uncapped` OAI Body Towers (`OAI_SwarmTower_StandardBodyTower4D`)

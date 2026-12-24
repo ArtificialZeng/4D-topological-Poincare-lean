@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reserve a closed ChildA corridor before the selected wide shell
 parameters are chosen. The existing wide-plan high-band guard can be

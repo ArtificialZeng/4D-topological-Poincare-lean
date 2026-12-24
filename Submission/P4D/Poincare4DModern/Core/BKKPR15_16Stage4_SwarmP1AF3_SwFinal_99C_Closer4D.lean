@@ -14,6 +14,8 @@ set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 set_option linter.unusedVariables true
 
+noncomputable section
+
 namespace Poincare4DModern.Core
 
 /-- Unconditional closure of `hP1A_v3` via the 4-step static-envelope DAG (`SwFinal_99B`). -/

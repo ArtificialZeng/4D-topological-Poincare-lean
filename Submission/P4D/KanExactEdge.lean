@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A prescribed base edge is lifted EXACTLY from equality of fundamental
 -groupoid classes. We first map the free-groupoid construction to the actual

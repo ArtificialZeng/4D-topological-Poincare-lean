@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Restriction
 public import Mathlib.Analysis.Convex.Contractible
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

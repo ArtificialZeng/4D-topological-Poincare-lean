@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckFlatStripAs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual Euclidean blend transported by an embedded guide tube.
 The global map is smooth; all source and flat strip points map inside

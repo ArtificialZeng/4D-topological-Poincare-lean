@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfacePatches
 public import Submission.P4D.OAI.DifferentialTopology.AvoidancePaths
 
+noncomputable section
+
 /-! Paths and neighborhoods in product patches around a codimension-two sheet. -/
 
 namespace OAI

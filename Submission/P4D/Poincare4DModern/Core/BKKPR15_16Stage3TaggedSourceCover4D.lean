@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3GuideTaggedSources4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Closed exclusion obstacle for a Whitney disc against the actual
 original sheets, leaving only its own arbitrarily narrow guide strips

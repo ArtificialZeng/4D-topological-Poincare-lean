@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S31S_00D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pointwise raw sphere and two-dimensional puncture parameter inputs.
 The raw record mirrors the S31S localized-sphere bundle, so the

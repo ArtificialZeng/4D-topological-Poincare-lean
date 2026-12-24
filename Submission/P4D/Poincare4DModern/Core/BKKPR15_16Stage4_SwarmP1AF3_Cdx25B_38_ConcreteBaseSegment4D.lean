@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub25Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact retained-base segment interface on the two concrete body
 certificates. The construction uses the actual target puncture, the

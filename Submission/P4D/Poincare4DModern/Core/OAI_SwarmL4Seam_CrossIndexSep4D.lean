@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_FinitePush4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #5 Core-Surgery Seam — Module 2: Seam-Relative Split Assembly & Adaptive Cross-Index Separation

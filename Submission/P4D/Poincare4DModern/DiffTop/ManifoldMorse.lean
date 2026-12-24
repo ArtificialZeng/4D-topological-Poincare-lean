@@ -18,6 +18,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SmoothFlow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Global Smooth Manifold Differential Topology, Morse Approximation, and Gradient-Like Flows

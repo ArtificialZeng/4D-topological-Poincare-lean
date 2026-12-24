@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ModelMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 15–16 — Stage 3 Parabola-Lens Collar Chart, `S¹ → SO(2)` Winding, & Variable-Width Whitney Move

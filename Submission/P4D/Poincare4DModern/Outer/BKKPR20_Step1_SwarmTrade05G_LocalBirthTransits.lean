@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05G_BirthSt
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Parameter-preserving finite passages inside an adapted birth box.
 The forward path is truncated strictly before its critical limit;

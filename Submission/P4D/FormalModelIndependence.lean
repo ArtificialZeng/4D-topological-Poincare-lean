@@ -3,6 +3,8 @@ import Submission.P4D.FormalGermSSet
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Model independence of the actual physical formal germs. Both atlases are
 valid inputs, but no coordinate map or formal comparison is assumed. The

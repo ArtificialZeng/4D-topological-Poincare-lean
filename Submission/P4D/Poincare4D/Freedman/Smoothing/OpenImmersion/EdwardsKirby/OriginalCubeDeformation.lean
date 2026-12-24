@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.O
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.CompactOpen
 
+noncomputable section
+
 /-! The actual k=0 deformation of embeddings of the original closed four-cube.
 The original embedding parameter and its entire source are retained. The
 boundary margin is derived from a uniform compact-open neighbourhood. -/

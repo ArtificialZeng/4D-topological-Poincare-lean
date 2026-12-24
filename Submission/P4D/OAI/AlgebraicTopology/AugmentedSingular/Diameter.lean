@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.AugmentedSingular.BarycentricSubdivision
 public import Mathlib.Analysis.Normed.Module.Convex
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

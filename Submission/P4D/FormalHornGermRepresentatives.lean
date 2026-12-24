@@ -4,6 +4,8 @@ import Submission.P4D.DoubleFaceOverlap
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual formal representatives on a whole coordinate horn, produced from
 ordinary double-face equality in the original uniform spatial germ quotient. -/

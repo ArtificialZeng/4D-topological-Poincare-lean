@@ -3,6 +3,8 @@ import Submission.P4D.Targets
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Exact remaining second-coordinate targets. These definitions/type checks
 are a task specification, not claimed proofs of the three-equator comparison. -/

@@ -4,6 +4,8 @@ import Submission.P4D.HornGermRepresentatives
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Ordinary double-face equality of formal germs yields a single spatial
 neighborhood and actual open source/value agreement for every double face. -/

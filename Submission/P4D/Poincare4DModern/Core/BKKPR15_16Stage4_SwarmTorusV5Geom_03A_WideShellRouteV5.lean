@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `v5_canon` Geometric Closer — Module 03A: V5 Obstruction-6-Free Wide-Shell Puncture Route Engine

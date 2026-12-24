@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3NormalizationWitne
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Fresh Dual Straightening & Product Meridian Assembly (`SwarmTorusFreshDual4D`)

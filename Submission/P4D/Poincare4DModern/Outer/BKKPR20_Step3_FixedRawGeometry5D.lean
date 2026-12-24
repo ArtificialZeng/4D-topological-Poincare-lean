@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_FixedSmoothWitnessAll
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Prepare the actual fixed, spin-corrected raw collar geometry under
 constant control, before making any disc or double tube. -/

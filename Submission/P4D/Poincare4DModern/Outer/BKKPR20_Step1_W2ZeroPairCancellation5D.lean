@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2WallSafeCancelAssem
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Cancel the prepared actual minimum-saddle pair. Both signed saddle rays
 are allowed. The compact annular transit neighborhood may cross radial

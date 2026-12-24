@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.SurfaceImmersions4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Concrete 4D Kirby Calculus: Slice-Disc Carving, Bing/Whitehead Tubes & `k`-Storey Tower Models

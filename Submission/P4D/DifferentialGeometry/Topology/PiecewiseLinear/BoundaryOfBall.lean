@@ -10,6 +10,8 @@ import Submission.P4D.DifferentialGeometry.Topology.SimplicialComplex.GeometricC
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set
 

@@ -8,6 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u
@@ -40,11 +42,11 @@ theorem finite_cell_induction (P : _root_.SSet.{u} → Prop)
     exact this d X inferInstance hd
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | _ d ih =>
     intro Y hY hd
     generalize hn : Nat.card Y.N = n
     induction n using Nat.strong_induction_on generalizing Y with
-    | h n ihn =>
+    | _ n ihn =>
       cases isEmpty_or_nonempty Y.N with
       | inl he =>
         have : IsEmpty Y.N := he

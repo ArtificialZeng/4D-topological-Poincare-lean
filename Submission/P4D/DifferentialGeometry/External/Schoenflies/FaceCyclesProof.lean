@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Realization
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Face cycles: the proof

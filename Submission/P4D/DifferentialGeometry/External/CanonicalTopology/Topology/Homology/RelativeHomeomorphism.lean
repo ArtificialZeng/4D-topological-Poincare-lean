@@ -4,6 +4,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Original relative and local homology under the same homeomorphism -/
 

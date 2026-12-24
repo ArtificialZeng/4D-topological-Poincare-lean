@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1B_Contract75
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1A — 2nd-Level Top-Down Reduction for `P1BDirectV2Step1Sub1_Raise2To7`

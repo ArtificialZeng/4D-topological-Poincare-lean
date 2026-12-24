@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusReplacement.Composition
 public import Submission.P4D.OAI.GeometricTopology.TorusInsertion.Scales
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

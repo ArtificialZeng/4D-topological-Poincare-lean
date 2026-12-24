@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_Close2_03A_PolarSheetFram
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Close-2 Part 03B: Rectangular Sheet Pullbacks, Per-Strip Polar Normal Patches & Polar Reframed Discs

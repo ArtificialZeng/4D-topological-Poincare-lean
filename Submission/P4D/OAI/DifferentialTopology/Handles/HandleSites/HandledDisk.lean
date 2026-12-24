@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.RadialProfile
 
+noncomputable section
+
 /-! Coordinates for a disk with handles near its attaching circles. -/
 
 namespace OAI

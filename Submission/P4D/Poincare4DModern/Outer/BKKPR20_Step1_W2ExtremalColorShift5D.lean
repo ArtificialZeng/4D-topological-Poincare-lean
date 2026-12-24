@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingCancelMa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Clopen component incidence is preserved under a downward critical-value
 shift because the new strict lower sublevel is a subset of the old one. -/

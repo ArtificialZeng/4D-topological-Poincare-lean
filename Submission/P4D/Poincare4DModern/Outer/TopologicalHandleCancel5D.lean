@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.ControlledHandleElimination5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Topological 5D 2/3-Handle Cancellation Across a Topological Middle-Level Whitney Isotopy

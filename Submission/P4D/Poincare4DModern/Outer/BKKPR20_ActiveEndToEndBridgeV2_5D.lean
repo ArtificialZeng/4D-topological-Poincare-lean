@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedGeometryResid
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The active Chapter 20 capped-cylinder product reduction at the V2 outer
 interfaces. The shell-path output of Step 1B is passed to Step 2 without

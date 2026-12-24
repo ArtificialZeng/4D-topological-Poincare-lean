@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homeomorph.Alexander
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Tactic
 
+noncomputable section
+
 /-!
 # Joint parameter-and-time continuity of the actual Alexander rescaling
 

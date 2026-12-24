@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Cylinders
 
+noncomputable section
+
 /-! Traces of cylinders whose height varies over the base. -/
 
 namespace OAI

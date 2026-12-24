@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalDirectedAnn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An actual local directed 0/1 connecting orbit and its other incoming branch in the
 shifted wall-trapped structure. The compact cutoff is produced in a uniformly

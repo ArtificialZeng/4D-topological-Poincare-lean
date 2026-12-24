@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CompareSurfaces
 
+noncomputable section
+
 /-! Gluing framed surfaces along their attaching circles. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ import Mathlib.Analysis.Convex.Intrinsic
 import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 import Mathlib.Logic.Equiv.PartialEquiv
 
+noncomputable section
+
 /-!
 # Geometric simplices as characteristic cells
 

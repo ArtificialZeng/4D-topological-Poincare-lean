@@ -3,6 +3,8 @@ import Mathlib.Topology.Compactness.LocallyFinite
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage 3: locally finite iteration and passage to finalized families

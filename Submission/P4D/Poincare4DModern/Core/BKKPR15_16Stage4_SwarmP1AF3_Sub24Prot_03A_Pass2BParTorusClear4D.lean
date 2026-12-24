@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_06
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Sub2.4 Pass 2B: Clearing `.parallelTorus` Stage-1 Necks (`< 7/20 * R → < 2/5 * R`)

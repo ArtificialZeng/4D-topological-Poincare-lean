@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_BoostRelativeExcisi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Close2 Step 1D: Exact 2-Step Polar Excision Homeomorphism for `close2CollarEmbed`

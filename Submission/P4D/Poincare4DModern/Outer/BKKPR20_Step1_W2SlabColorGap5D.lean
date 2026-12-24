@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retain the critical-free half-open band below a merging one-handle,
 as well as the marked color's lower height bound. These facts allow actual
@@ -156,7 +158,7 @@ theorem w2_sweep_only_min_or_merging_core_gap
     H _ a ha hab hreg_a C hC hOnly le_rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | _ m ih =>
     intro a' ha' hab' hreg_a' C' hC' hOnly' hN
     let T := w2SlabCriticalValues S n R a' b
     by_cases hne : T.Nonempty

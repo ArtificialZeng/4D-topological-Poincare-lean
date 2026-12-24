@@ -15,6 +15,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_FinalNeckLocalFiniten
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 3 Smooth Double-Tube Neck Family Assembly & Frontier #7 Closure

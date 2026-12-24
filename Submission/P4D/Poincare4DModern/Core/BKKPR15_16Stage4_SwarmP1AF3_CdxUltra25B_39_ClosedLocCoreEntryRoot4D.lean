@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Start from the already constructed NoPar separation at the actual
 closed-local-fill Stage-1 witness. Restore and repair only one chosen

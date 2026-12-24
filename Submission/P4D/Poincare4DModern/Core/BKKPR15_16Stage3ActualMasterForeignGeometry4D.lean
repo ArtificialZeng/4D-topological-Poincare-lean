@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SphereStripPatchTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual master output prevents every new mixed sheet/Whitney
 triple at a moved sphere source. Its local signed external pair is

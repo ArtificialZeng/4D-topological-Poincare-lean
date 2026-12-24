@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Two exact clearance adapters for the constructive path witness:
 compact normal reservation to uniform tube width, and the actual

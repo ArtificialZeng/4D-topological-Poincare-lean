@@ -3,6 +3,8 @@ import Submission.P4D.CubicalGridIncoming
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual affine homeomorphism of the unit cube onto each closed grid
 cell, and its precise incoming preimage in the original Cube k×I parameters. -/

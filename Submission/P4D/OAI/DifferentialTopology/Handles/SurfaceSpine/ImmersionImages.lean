@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.CompressUnions
 
+noncomputable section
+
 /-! Compact subsets of images of immersions. -/
 
 namespace OAI

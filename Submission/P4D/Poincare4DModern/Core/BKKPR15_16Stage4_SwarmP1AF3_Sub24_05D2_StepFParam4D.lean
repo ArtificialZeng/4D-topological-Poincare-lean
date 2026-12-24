@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.4` Step F (Parametric `K_par`) — Module 05D2: `Extra05Round1SeparatedCapsV2_NoPar` & End-to-End Reduction to `V0Sub24ParTorStepEmpty`

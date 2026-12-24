@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_FixedCollarReindex4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The frozen V2 output rooms are not required to be ambient open.
 Requiring an ambient-open preparation room containing the entire fixed

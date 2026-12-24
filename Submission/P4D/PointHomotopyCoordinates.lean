@@ -4,6 +4,8 @@ import Submission.P4D.SimplexIntervalTime
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual edge of a simplicial homotopy with the point as parameter.
 No realization of a general simplicial set or prism triangulation is used. -/

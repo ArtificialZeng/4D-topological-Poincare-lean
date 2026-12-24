@@ -3,6 +3,8 @@ import Submission.P4D.UniformRawEntry
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The strict core margin produces an OPEN new fixed region. Removing the
 closed annulus freeSize≥1 is essential; removing only freeSize>1 would not

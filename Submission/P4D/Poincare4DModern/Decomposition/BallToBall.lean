@@ -5,6 +5,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The Ball to Ball Theorem (BKKPR Chapter 10, Theorem 10.1 = Theorem 26.5)

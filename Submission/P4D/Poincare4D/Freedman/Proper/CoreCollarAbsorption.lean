@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4D.DiskEmbeddingRetraction
 import Submission.P4D.Poincare4D.MappingCylinderFreeEndHEP
 import Submission.P4D.DifferentialGeometry.Topology.Collar.Attachment
 
+noncomputable section
+
 /-! A real annulus of two concentric chart disks collars the boundary of the
 smaller disk exterior. Its mapping cylinder is absorbed with the entire free
 sphere fixed pointwise. No contractibility, smoothness or recognition input. -/

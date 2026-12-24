@@ -4,6 +4,8 @@ import Submission.P4D.EmptySpatialInitialization
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The actual empty ledger, followed by an exhaustion with two initial empty
 sets. No regular map on the original whole manifold is assumed. -/

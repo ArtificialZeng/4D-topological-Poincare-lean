@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FingerCoordinates
 
+noncomputable section
+
 /-! A path for a finger move with prescribed endpoint data. -/
 
 namespace OAI

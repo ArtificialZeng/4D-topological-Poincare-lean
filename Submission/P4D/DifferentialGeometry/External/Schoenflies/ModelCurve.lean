@@ -14,6 +14,8 @@ import Mathlib.Topology.Maps.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The model curve, and the parametrization of a Jordan curve by it

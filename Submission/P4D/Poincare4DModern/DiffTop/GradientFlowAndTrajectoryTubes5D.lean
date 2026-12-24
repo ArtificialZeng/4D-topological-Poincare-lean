@@ -4,6 +4,8 @@ import Mathlib.Analysis.Calculus.BumpFunction.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `C^∞` Morse Lemma, Hyperbolic Flow-Invariant Bumps & Height-Localized Milnor Shifting

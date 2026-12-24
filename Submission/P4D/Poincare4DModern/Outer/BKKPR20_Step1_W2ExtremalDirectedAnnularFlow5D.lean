@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Direction-independent annular cutoff and chamber trapping. The reverse
 height and negative vector field are on the same capped cylinder. -/

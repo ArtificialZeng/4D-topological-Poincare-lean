@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.AuxiliaryDisks
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MeridianDisks
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExteriorLoops
 
+noncomputable section
+
 /-! Simultaneous disk fillings disjoint from the other prescribed compact sets. -/
 
 namespace OAI

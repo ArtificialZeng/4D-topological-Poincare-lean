@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.BasicTopology
 import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
 
+noncomputable section
+
 /-!
 # Simply connected neighborhoods of the end of a punctured 4-manifold
 

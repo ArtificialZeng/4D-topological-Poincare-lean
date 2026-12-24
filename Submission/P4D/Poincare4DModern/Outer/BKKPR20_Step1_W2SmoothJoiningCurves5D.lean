@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ControlledJoiningPa
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Smooth joining curves in the actual 5-dimensional interior. -/
 

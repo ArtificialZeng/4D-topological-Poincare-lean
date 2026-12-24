@@ -12,6 +12,8 @@ import Submission.P4D.Poincare4DModern.Core.IntersectionPairing4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The 5-Dimensional Controlled Proper h-Cobordism Theorem (BKKPR Thm 20.1, FQ §§7.6–7.7)

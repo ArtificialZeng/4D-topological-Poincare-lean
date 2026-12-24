@@ -4,6 +4,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 namespace DifferentialGeometry.Topology.Engulfing
 

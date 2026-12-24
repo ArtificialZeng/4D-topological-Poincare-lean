@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.VanKampen.SubspacePaths
 public import Submission.P4D.OAI.AlgebraicTopology.VanKampen.UniversalProperty
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

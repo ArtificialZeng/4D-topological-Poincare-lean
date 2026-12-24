@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! One-way thick-wall trapping implies that a connector whose critical
 endpoints are in the same primary slab never meets any thick wall.

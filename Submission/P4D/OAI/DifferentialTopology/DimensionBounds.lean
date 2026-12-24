@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.TriplePoints
 
+noncomputable section
+
 /-! Dimension bounds for sets covered by countably many parametrized images. -/
 
 namespace OAI

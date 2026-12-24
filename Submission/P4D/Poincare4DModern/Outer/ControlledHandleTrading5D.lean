@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Milnor Theorem 8.1 Handle Trading, Smooth 2/3-Handle Cobordism Models,

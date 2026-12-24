@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActiveAxisStripAgree
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Single-step stationary Fig. 15.9 disc push-off with exact FF signed
 bookkeeping (handling both `i ≠ i_bot` and the self-intersection case `i = i_bot`),

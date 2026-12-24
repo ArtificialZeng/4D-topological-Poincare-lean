@@ -6,6 +6,8 @@ import Mathlib.Topology.MetricSpace.Contracting
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handle Trading — Milnor's First Cancellation Theorem (`Cancel5D`) for All `k : Fin 5`

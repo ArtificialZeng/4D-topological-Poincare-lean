@@ -8,6 +8,8 @@ import Mathlib.Geometry.Manifold.HasGroupoid
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Lashof, printed pp298–300: actual representative-level formal disk contraction.
 The base contraction is not an immersion; only its translated tangent fibres

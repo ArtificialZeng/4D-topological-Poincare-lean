@@ -3,6 +3,8 @@ import Submission.P4D.SimplexHornPair
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! A genuine continuous retraction onto the whole coordinate horn, obtained
 by transporting the projection onto the cube's front through the existing

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.KupkaSmaleTransversality5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 17: Ambient `SmoothDiffeo4D` Transversality, Local Fiber Straightening & Arc Sliding

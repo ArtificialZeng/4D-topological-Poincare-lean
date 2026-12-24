@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.SmoothOn
 
+noncomputable section
+
 /-! Smooth approximation in a compact-open neighborhood, with a prescribed germ. -/
 
 namespace OAI

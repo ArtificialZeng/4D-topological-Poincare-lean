@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendStage
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Direct Pillar 1B Phase-A Architecture & Compiled Skeleton (`OAI_SwarmP1BDirect_Skeleton4D`)

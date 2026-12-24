@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2UpperIncidence5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual compact upper-dual preparation for a single original index-five
 cancellation. Lower the original maximum below other nearby maxima;

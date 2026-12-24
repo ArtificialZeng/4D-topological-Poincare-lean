@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.MovingPoints
 public import Submission.P4D.OAI.DifferentialTopology.Orientations
 public import Submission.P4D.OAI.DifferentialTopology.DiscreteSources
 
+noncomputable section
+
 /-! Matching oriented germs at points by ambient isotopies. -/
 
 namespace OAI

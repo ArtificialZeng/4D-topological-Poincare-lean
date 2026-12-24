@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.InvarianceOfDomain.ManifoldPoints
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

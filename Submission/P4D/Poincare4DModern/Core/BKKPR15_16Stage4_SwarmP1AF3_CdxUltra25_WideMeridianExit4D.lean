@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_1
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Relative meridian shell exit at the actual wide Case-A B boundary

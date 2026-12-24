@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32V2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The corrected shell's actual entrance immersion in the mandatory
 opposite Round-1 cap coordinates. This includes the strict negative

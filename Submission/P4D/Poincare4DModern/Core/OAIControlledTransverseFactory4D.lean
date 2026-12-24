@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3ControlledCapPerturbation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Existence of the controlled transverse-copy factory on every selected
 height-two grope simultaneously, with a closed foreign-body exclusion

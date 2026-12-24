@@ -4,6 +4,8 @@ import Submission.P4D.GroupedAnnularHoles
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The original state holes, with their unchanged radii, provide the precise
 closed-hole prefix needed by the global consumer after shifting stage n to n+1. -/

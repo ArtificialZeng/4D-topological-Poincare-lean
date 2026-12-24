@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18FiniteCoreCapSeparation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite actual push-down of a jointly prepared cross-grope batch.
 The protection here is the prescribed open working set and attaching

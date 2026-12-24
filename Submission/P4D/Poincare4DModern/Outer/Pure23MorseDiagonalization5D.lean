@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.UnconditionalCappedCylinderProduct5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pure Index-2/3 Wall-Trapped 5D Morse Diagonalization (`Pure23MorseDiagonalization5D`)

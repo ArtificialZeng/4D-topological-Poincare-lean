@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckAmbientTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Assemble smooth double tube data using end-strip cap matching. Both
 local-injectivity certificates and all four overlaps follow from the

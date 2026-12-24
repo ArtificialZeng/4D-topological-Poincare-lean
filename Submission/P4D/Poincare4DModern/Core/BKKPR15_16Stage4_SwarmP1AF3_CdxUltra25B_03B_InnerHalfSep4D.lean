@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CaseASep
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact relative B-side replacement interface. The base-cap Whitney pairing
 and every A-side parallel cap can be retained from an existing Sub2.4

@@ -3,6 +3,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.TowerStage
 import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.Existence
 import Submission.P4D.OAIBridge.A8_LocalKinkModel
 
+noncomputable section
+
 /-!
 # Multi-Kink Framed Model & OAI `TowerStage .partiallyCapped` Realization (`A8_MultiKinkStage`)
 

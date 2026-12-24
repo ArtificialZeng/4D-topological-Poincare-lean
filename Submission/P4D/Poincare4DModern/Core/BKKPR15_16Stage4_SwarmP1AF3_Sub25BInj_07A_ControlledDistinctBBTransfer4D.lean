@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `Sub25BInj_07A`: Controlled-Diameter, Stage-1-Avoiding Distinct-Branch B–B Transfer

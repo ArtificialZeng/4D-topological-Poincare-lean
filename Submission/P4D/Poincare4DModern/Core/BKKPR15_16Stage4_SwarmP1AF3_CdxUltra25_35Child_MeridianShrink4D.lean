@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! Exact compact shrinking of an actual wide framed meridian exit,
 preserving the fixed attaching region and excluding any additional
 closed obstacle already missing that boundary. -/

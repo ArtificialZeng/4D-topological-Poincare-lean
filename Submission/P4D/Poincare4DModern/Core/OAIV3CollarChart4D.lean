@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothGropeSurgeryAndKirby13_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual open smooth extension of the closed V3 Whitney collar. -/
 set_option autoImplicit false

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Regularity of the stereographic framing on the entire spherical arc chart.
 The proof works at every parameter whose normal coordinate is in the prescribed

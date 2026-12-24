@@ -4,6 +4,8 @@ import Mathlib.Topology.Homeomorph.Defs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set
 

@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Lift the full-dimensional regular annular base segment into the
 straightened Stage-1 chart with actual obstacle clearance. -/

@@ -8,6 +8,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4Prop16_2Realization4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Local Embedded Puncture Handle + Height-2 Stage-2 Upgrade Engine (Swarm Stage 4)

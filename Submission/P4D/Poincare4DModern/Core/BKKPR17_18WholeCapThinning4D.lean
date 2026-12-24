@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.Smooth4DSurgeryMoves
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A cap with compact core and entire attaching region in an open
 neighborhood admits an arbitrarily thin regular framed representative

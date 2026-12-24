@@ -9,6 +9,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolUl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwP1LinkB_03`: Punctured-Base Mixed A+B Upgrade, Exact Puncture-Collar Restoration & Canonical `Sub24_08D` Bridge

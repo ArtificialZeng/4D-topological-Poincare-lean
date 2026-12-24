@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ClearGuidingStrips4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Stable, fixed narrow guide rectangles on the actually selected original

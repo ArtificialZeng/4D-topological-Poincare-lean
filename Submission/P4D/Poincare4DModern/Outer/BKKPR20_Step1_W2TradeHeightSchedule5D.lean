@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_OneFourTradingAndSame
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite height scheduling for handle-trading twists. The bound for
 one height layer uses the original field, even if other layers have

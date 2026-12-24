@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite compact raw edits assembled with an actual spread estimate.
 No strict wall sign hypothesis on the edited field is used. -/

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S32C_08A
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 `Sub2.5` Direct Seal — Module 01: Concrete-Body Top-Down Assembly of `V0Sub2_5_Stage2GropeResolution_V3`

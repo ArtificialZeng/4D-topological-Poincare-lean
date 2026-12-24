@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.StripConnected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The local two-sidedness assertion of Lemma 1.8

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeHeightSchedule
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Step 1B Swarm Escape — 5D Codimension-2 Separating Flow Perturbation in a Regular Height Band

@@ -3,6 +3,8 @@ import Mathlib.Topology.UnitInterval
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Function Topology
 set_option autoImplicit false

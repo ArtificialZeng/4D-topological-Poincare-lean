@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HT
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09C (Part 6A1) — `7/16`-Scaled Symmetric-Contraction Chart Geometry & QNF-Exposed Stage 3 Bundle

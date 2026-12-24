@@ -5,6 +5,8 @@ import Mathlib.Topology.Order.IntermediateValue
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Proper Control Map for Single-End Simply-Connected 5D h-Cobordisms (FQ Lemma 7.7.1)

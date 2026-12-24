@@ -11,6 +11,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Concatenate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Two points cut a Jordan curve into two arcs

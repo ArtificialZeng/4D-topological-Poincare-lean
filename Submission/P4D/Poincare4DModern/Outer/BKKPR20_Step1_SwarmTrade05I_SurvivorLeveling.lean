@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05B_CollarF
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Inputs and output certificates for the remaining global survivor shifts.
 This module does not postulate the escape of any stable or unstable sphere. -/

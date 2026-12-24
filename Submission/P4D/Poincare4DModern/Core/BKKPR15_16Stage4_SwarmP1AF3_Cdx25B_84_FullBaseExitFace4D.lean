@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_8
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The complete outgoing frame, including the normal-disk edge,
 fits into any prescribed seam-center neighborhood. The sphere-side

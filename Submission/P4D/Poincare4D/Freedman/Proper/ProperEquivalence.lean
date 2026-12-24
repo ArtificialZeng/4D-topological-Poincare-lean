@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.EuclideanHomotopyExtension
 
+noncomputable section
+
 /-! Actual proper equivalence assembly. The sole geometric input in the
 conditional assembly is the boundary-relative core inverse homotopy; a
 separate final consumer obtains it from the checked actual collar argument. -/

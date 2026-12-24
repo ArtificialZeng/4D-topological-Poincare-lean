@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ExteriorSphere4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2c1: Signed Pipe Tubing Setup (`OAI_SwarmP1BDirect_Step2_SignedPipe_Part1`)
 Steps 1–7 of `swarmW12_exists_clean_pipeData_along_arc` + exact `flip_b` orientation identity.

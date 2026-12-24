@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Iteration
 public import Mathlib.Topology.UnitInterval
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

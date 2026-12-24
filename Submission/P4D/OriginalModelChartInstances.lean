@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.ChartedSpace
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Concrete original handle-model instances for general-source comparison.
 All constructions reuse existing mathlib equivalences and chart composition;

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05F_BirthHo
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The two actual scheduled twist windows are disjoint from the birth
 windows and from each other. Each direction lists both endpoint families

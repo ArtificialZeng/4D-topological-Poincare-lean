@@ -4,6 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth Normal-Bundle Re-Framing, Thinning, Angle Lifting, and `Stage3FramingPushoutTubes`

@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExtendFramedGerm
 public import Submission.P4D.OAI.DifferentialTopology.IncreasingExtensions
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

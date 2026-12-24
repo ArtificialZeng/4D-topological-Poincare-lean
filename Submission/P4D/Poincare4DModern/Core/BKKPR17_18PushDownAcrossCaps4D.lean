@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18RelativeIteratedCapPushDow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! One moving cap is pushed off all members of a finite fixed cap
 family, keeping every unprocessed intersection set and every protected

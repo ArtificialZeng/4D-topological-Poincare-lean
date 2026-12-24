@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CleanRebase4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual prepared local Whitney state with a full closed excluded
 source obstacle. Both broad compact guide rectangles are selected

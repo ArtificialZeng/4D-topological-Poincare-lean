@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_Level4FromActual4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A reindexed fixed collar defined directly in the actual root base
 coordinates, including its full normal fibers. Unlike an arbitrary

@@ -4,6 +4,8 @@ import Submission.P4D.SubordinateCubicalGrid
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual finite extension of an entire original model family. The fixed chart
 cover and subordinate mesh are produced before the finite source-shrinking fold. -/

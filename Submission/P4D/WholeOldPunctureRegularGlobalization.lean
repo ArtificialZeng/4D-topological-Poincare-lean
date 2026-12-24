@@ -3,6 +3,8 @@ import Submission.P4D.PunctureStageRegularGlobalization
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Direct actual-stage adapter. No additional mathematical input is inserted:
 whole-old representative equality supplies the required regular germ equation. -/

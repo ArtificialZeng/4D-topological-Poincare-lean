@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.MilnorCollarTwist5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Opposite lower-sublevel colors force an isolated connecting trajectory
 from the marked minimum and a lower transit for the other saddle branch. -/

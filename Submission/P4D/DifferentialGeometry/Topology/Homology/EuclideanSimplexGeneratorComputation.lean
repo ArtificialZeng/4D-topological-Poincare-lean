@@ -3,6 +3,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.HurewiczTwoMultipli
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Metric Set Module

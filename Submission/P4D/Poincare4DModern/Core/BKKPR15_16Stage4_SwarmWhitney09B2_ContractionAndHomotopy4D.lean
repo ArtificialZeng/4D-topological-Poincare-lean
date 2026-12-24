@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AmbientWhitneyPostco
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 09B2 — Engine 2: `W ∩ G'` Dual-Disc Sliding, `contraction_unique_hit`, and Explicit Parallel-Sheet / Contraction-Neck Segment Homotopies

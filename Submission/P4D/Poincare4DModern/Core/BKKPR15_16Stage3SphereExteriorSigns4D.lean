@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3MovingSphereGGBookke
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual external sphere charts use standard oriented stereographic
 coordinates. Even when a small source patch crosses the equator, its

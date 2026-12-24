@@ -3,6 +3,8 @@ import Submission.P4D.SourceChartDifferential
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Restrictions of the actual regular/formal germs commute with the same
 source chart. Used by the chart-handle relative comparison, retaining the

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_SeamAndTorusBridge4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Part (b) Module 1B — Outer Radial Stretch, Universal 4D Seam Gluing & Circle Diffeomorphism Collar Isotopy (`OAI_A9_SeamGluing4D`)

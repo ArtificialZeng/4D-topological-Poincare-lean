@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_NeckLocality5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Abstract the outcome of the actual slide construction behind its full
 locality and tube equalities. The caller can eliminate the existential without

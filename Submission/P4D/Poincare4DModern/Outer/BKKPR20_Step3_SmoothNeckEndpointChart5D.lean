@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_EndpointSchur5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Every transverse regular endpoint chart pulls back along the sheet-adapted
 guide tube to a genuine Euclidean cap chart. Transversality to the vertical

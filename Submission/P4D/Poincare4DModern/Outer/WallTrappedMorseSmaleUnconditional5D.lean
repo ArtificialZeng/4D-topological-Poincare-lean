@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseComplex5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional 5D Wall-Trapped Morse–Smale Orientations, Sphere Transport & Global Spread-2 Transversality

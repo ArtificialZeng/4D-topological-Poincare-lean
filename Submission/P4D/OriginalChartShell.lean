@@ -3,6 +3,8 @@ import Submission.P4D.SupportedShellCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The supported shell move in one actual globally sourced partial chart.
 The chart image, outer attaching sphere, and small hole all use the same `c`. -/

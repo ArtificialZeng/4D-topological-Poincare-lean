@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A9_IntrinsicStageGlue4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Tower Module 1 — Stage-1-to-Stage-2 Collar Gluing & Reusable Intrinsic Stage Atlas

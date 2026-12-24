@@ -10,6 +10,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingGeometryModel
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Full closure of Frontier #1 (`P1ACassonSequentialPendingHyp`):
 wires fixed guide protection, pending rebase, active reciprocal clearance,

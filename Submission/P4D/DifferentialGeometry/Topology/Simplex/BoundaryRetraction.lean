@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+noncomputable section
+
 open scoped BigOperators
 
 open Convexity.StdSimplex

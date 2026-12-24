@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedSmoothNeckWit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A6 Continuation 1/2 Module 3b: Complete Non-Vacuity Witness for `Step3PreparedSmoothNeckWitness5D`

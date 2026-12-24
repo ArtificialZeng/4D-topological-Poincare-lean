@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Two actual selected self-pairs on the A and B cap of the same
 positive-genus Euclidean handle, with a literal separator. -/

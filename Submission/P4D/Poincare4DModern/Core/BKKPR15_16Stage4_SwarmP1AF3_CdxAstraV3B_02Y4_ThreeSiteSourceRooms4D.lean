@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxSolV3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Separate the three actual parameter sites of each source transfer,
 including from every retained partner on the same branch. -/

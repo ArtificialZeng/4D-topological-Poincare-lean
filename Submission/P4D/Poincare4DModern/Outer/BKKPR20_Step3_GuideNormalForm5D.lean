@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_GuideTwistTransport5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Independent global horizontal and arch reflections preserve the guide
 axis exactly, normalize both compatible determinant signs, and combine

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxUltra3A_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The actual compiled single-outlet resolution, with the guarded private
 model rooms and global retained-body clearance, over every positive handle. -/

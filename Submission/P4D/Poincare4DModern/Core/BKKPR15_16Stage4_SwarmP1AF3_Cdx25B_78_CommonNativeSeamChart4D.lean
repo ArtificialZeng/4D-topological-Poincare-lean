@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_7
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Embed the existing full seam transition in the *same* native
 injective base chart used by the actual sphere-to-base annulus.

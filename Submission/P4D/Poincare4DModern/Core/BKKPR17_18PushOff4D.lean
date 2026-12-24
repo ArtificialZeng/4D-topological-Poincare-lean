@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushOffCore4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 17–18 — Cap Transversality, Arc-Tube Embedding & Symmetric Contraction Push-Off (`BKKPR17_18PushOff4D`)

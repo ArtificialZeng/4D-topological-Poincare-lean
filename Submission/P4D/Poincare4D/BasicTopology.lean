@@ -1,6 +1,8 @@
 import Submission.P4D.DifferentialGeometry.Topology.Homology.Spheres.HomotopySphereCompactness
 import Submission.P4D.DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
 
+noncomputable section
+
 /-!
 # Consequences of the exact topological 4-sphere benchmark hypotheses
 

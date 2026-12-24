@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MaximalFamily
 
+noncomputable section
+
 /-! Propagation of meridian supports near a junction of three sheets. -/
 
 namespace OAI

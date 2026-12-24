@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.CompactOpen
 public import Submission.P4D.OAI.GeometricTopology.SmoothEmbedding.ClosedSets
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
+noncomputable section
+
 /-! Smooth interpolation and extension preserving a prescribed germ on a closed set. -/
 
 namespace OAI

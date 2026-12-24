@@ -1,6 +1,8 @@
 import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.ContinuousMap.Basic
 
+noncomputable section
+
 /-!
 # Pasting representatives near a section
 

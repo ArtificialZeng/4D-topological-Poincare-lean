@@ -4,6 +4,8 @@ import Mathlib.Order.WellFounded
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 namespace Convexity.StdSimplex
 
 variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]

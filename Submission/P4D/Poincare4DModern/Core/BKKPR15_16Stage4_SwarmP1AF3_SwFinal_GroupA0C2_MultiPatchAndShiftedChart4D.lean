@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Sea
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Group A0C2: Multi-Patch Reframing & Constant-`(θ, θ₀, e)` Shifted Real-Wall Chart

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.ParametricOpenEmbedding
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapRepresentatives
 
+noncomputable section
+
 /-! Milnor 6.4 for actual microbundle representatives. A representative is
 only shrunk near the entire section; no chart or openness away from that
 section is silently assumed. -/

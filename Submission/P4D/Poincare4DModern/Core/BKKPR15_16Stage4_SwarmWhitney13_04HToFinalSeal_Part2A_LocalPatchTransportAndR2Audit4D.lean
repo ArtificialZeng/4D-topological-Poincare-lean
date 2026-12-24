@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M1M4Spec4D_R
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Final Seal — Part 2A: Sphere Thinning, Local-Patch Stage 3 Transport & Top-Down `R2` Seam Audit

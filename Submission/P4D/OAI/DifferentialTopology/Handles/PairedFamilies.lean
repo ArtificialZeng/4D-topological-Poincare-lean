@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.NewCap
 
+noncomputable section
+
 /-! Paired boundary data for constructing disjoint capped towers. -/
 
 namespace OAI

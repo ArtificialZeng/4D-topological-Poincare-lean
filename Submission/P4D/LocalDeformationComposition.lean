@@ -4,6 +4,8 @@ import Mathlib.Topology.Sets.Opens
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Composition of actual local deformations with changing spaces of fixed maps.
 The local deformations are inputs supplied by the handle theorems; this module

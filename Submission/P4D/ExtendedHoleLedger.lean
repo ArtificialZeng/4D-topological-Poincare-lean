@@ -4,6 +4,8 @@ import Submission.P4D.CrossBatchHoles
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The original hole ledger after adjoining one actual generated batch.
 Old charts and radii are unchanged; new charts are the unnormalized original

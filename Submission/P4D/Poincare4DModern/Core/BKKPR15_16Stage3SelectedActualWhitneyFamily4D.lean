@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActualWhitneyProbes4
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous genuine mixed Whitney system whose prescribed finite
 probes are the actual original sheets, their old intersections and their

@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.BoundaryCompatibil
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ClosedAttachments
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SitePushout
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

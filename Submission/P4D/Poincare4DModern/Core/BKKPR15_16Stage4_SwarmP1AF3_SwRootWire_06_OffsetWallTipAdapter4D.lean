@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRootWi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Root Integration Module 06 (`SwRootWire_06`): Half-Offset Wall-Tip & Own-Boundary Exclusion Adapter (`GPT-V3B-39`)

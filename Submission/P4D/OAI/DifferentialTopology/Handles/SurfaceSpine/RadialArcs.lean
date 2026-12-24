@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.HandleSites.HandledDisk
 
+noncomputable section
+
 /-! Parametrization of radial arcs in the surface. -/
 
 namespace OAI

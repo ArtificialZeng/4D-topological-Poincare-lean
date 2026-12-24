@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.FormalImmersionReverse
 import Submission.P4D.DifferentialGeometry.Topology.InvarianceOfDomainManifold
 
+noncomputable section
+
 /-! The fixed tangent fibre of a genuine formal representative is realized
 on an actual common neighbourhood, uniformly over compact parameters.
 This is the point-germ step in Lees' disc argument, not a global realization

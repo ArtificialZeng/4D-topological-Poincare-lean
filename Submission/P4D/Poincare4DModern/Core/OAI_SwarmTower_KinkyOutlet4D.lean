@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_LocalStageAttach4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Route (b) local assembly of a Level-3 outlet. The torus-collar
 extension is performed before invoking the A8 local stage construction;

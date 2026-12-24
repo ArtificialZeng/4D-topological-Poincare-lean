@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney07B_Pip
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 12 — Step 3B: Orientation-Absorbing Sphere Matcher (Exposing `flip_b` Core Formula)

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.Commutators
 
+noncomputable section
+
 /-! Local coordinates for a finger move on two sheets. -/
 
 namespace OAI

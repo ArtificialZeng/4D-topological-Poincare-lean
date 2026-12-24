@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.GeometricTopology.TorusCompression.Composition
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

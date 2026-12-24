@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Analysis.Normed.Operator.LinearIsometry
 import Mathlib.Topology.Piecewise
 
+noncomputable section
+
 /-!
 # Parametric identity extension from the closed four-dimensional handle slab
 

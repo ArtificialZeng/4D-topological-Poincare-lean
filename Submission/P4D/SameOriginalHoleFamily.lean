@@ -4,6 +4,8 @@ import Submission.P4D.OriginalTopcellHoleFamily
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Normalize exactly the charts produced by actual shell extension. -/
 noncomputable section

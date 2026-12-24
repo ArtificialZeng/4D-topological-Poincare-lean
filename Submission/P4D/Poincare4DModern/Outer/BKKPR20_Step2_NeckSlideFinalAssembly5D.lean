@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_FinalRegularization5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Final reparametrization and exact local output assembly for one neck slide.
 All upper halves are abstract variables; the proof does not unfold the nested

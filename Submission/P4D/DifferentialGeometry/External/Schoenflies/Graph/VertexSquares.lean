@@ -13,6 +13,8 @@ import Submission.P4D.DifferentialGeometry.External.Schoenflies.Graph.Drawing
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # The vertex squares, the last parameter inside a closed set, and the cores

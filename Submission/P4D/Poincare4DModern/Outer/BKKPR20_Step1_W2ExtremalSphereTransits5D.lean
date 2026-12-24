@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalAnnularFlow
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The four Milnor sphere-transit requirements at an isolated 0/1 pair
 follow from the one actual joining trajectory and the other incoming branch

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ModelMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite-incident Whitney arcs on the embedded Step 2 sphere families.
 The stereographic strip construction is performed on each finite incident

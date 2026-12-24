@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3PendingPairBookkeepi
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Finite clearing of the stationary F sheets on ONE prepared active
 Whitney map, with exact support and signed-source accounting. An actual

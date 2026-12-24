@@ -4,6 +4,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Genuine endpoint-duality for the compact sublevel retraction. Rather
 than swapping the non-homeomorphic boundary manifolds, reverse the

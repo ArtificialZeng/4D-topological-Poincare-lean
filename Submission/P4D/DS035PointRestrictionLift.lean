@@ -6,6 +6,8 @@ import Submission.P4D.RegularDiskBoundaryCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual lifting of a point germ while preserving an entire cubical front.
 The target is the same four-dimensional Euclidean space. This is not a claim

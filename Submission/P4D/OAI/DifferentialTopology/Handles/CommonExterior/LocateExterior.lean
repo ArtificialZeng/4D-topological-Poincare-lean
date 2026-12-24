@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.Dec
 public import Submission.P4D.OAI.DifferentialTopology.AvoidancePaths
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerModel.AttachingData
 
+noncomputable section
+
 /-!
 An exterior region disjoint from the tower with connected complement after compactification.
 -/

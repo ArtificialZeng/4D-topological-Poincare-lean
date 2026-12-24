@@ -6,6 +6,8 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
+noncomputable section
+
 /-! Coordinate normalization and the open-set local diffeomorphism criterion. -/
 
 open Set Function Filter Topology

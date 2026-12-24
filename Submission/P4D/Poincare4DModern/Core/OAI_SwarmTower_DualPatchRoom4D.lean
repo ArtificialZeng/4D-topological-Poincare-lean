@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3RegularLatitudeProducer4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Root-relative surgery rooms from the actual frozen V3 patch. The
 full normal-framing patch, not just its singleton core hit, is protected.

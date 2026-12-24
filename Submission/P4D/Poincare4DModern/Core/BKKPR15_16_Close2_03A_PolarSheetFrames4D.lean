@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.TubularAndMorse
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Close-2 Part 03A: Exact Polar Normal Frames, Local-to-Global Normal Reframing & Twisted-Model Margins

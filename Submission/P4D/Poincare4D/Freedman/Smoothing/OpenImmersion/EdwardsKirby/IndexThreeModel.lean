@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.T
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.MultiCoordinateSupportedFamily
 
+noncomputable section
+
 /-! The actual original index-three embedding space, nonvacuous inclusion,
 one-dimensional open compression, and native four-dimensional coordinates. -/
 noncomputable section

@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Wide Graph-Straightened Base Chart & Avoid-Disc Half-Disc (`SwP1Wire_03C0`)

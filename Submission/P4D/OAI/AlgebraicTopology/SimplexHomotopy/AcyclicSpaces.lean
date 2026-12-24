@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexHomotopy.Skeleton
 
+noncomputable section
+
 /-! Every based simplex of a simply connected acyclic space is null-homotopic relative to its boundary. -/
 
 namespace OAI
@@ -77,7 +79,7 @@ end Base
 variable (x : X) (k : ∀ i, Subsingleton (Homology ℤ X (i+1)))
 include k
 lemma nullHomotopic_all_dimensions : ∀ i, NullHomotopicRelBoundary x i := by
- intro n; induction n using Nat.strong_induction_on with | h n ih =>
+ intro n; induction n using Nat.strong_induction_on with | _ n ih =>
    cases n with
    | zero => exact Base.nullHomotopic_zero
    | succ n =>

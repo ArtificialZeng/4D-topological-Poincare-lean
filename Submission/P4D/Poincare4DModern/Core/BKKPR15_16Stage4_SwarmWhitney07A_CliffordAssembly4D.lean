@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_BoostFramingThinnin
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Whitney 07A — Clifford Torus Data, Meridian Regularity, Enhanced Clean Corner Charts, and Canonical Clifford Assembly

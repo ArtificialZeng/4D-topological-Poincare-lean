@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PushoutProduct
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Genuine simplicial homotopies to a common endpoint can be joined when
 only the target is Kan. The actual mapping-space outer and inner horns

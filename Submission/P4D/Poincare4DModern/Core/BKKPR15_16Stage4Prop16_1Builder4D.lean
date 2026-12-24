@@ -5,6 +5,8 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Stage 4 assembly for Proposition 16.1

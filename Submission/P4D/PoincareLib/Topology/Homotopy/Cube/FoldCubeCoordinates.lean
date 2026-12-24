@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeSimplexCoordinates
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.ThreeFaceFold
 
+noncomputable section
+
 /-!
 # The two cube halves of the three-face fold
 

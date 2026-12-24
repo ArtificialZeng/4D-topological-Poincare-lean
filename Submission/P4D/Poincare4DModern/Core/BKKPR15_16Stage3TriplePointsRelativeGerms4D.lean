@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3TriplePointsAvoiding
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Relative triple-point elimination preserving a supplementary closed
 ambient set that need only avoid the triple sites themselves. It may

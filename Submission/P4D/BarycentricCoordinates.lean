@@ -11,6 +11,8 @@ import Submission.P4D.DerivedHandleLink
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 open Set Topology
 open DifferentialGeometry.Topology

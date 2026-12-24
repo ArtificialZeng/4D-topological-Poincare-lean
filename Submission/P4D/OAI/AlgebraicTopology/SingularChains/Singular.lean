@@ -11,6 +11,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.Complex
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexGeometry.Coordinates
 
+noncomputable section
+
 /-! Singular chains on the standard simplices, with the alternating face differential. -/
 
 namespace OAI

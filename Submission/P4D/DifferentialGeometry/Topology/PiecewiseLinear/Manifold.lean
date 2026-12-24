@@ -8,6 +8,8 @@ import Mathlib.Geometry.Manifold.LocalInvariantProperties
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Set Topology
 open scoped Manifold

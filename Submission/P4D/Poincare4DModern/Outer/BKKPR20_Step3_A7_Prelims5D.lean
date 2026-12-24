@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_AnnularTubingAndNullh
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Preliminaries: Tube Rescaling, Upper-Collar Thinning, Controlled Diffeotopy Transport,

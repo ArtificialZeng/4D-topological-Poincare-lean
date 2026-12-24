@@ -4,6 +4,8 @@ import Submission.P4D.ActualShellComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Adjoin one actual top-cell shell to the original closed manifold carrier.
 The local shell theorem is supplied by the actual DS026/27 producer chain;

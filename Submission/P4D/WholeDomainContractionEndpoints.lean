@@ -4,6 +4,8 @@ import Submission.P4D.NormalizedFormalExtension
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Two actual representative-level interfaces for whole-domain contraction:
 arbitrary parameter naturality and its true normalized endpoint near ALL K. -/

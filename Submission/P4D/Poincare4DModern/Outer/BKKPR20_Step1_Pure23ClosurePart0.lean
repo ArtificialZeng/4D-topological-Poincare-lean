@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.SimplyConnectedOrientationAndL0Cont
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1B — End-Path Controlled Proper Control Map (`Pure23ClosurePart0`)

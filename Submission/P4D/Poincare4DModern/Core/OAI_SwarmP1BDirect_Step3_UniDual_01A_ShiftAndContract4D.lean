@@ -4,6 +4,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.TrimBoundary
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — UniDual Part 1A: Obstruction Certificates, Diagonal Normal Shift & Embedded Shifted Surface Contraction

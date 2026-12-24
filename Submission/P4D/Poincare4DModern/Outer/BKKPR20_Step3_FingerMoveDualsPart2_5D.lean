@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.TransverseChartAndFramedDisc4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapter 20 Step 3 — Framed Immersed Whitney Move and Automatic `AnnularSphereCollarDualSystem`

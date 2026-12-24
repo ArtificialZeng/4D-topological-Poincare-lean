@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldTransversality4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 The mixed intersection pairing together with simultaneous smooth parameter

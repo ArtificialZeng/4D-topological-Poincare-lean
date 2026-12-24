@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_GuideTube5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact guide clearance gives an honest ambient box, uniformly clear
 of fixed closed obstacles. A smooth saturation additionally extends maps

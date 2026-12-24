@@ -2,6 +2,8 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic
 
+noncomputable section
+
 /-! An explicit period-eight parametrization of a rectangle boundary.
 Only the two endpoints of the original closed phase interval are identified.
 No quotient embedding or injectivity certificate is an input. -/

@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Carrier-only middle annulus. The wide direct body has a closed carrier
 and retained-base clearance, without the older literal-body fields.

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.MiddleLevelOneConnectedAndCollar5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Ch. 20 Step 5 — Purely Topological 5D Geometric 2/3-Handle Cancellation to Product

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Algebra.ControlledUnimodular
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Controlled 5D Handlebody Chain-Complex Folding & Coarse-Graining to Spread-1

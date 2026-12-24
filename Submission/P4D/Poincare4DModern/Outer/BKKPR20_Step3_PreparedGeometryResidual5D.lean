@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedNeckWitness5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Prepared-output residual: the raw geometry producer chooses A', collars and
 geometric duals. The control and spin assembly is performed by a theorem.

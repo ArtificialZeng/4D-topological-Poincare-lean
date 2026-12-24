@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.BoundaryEndAdapter
 
+noncomputable section
+
 /-! The original endpoint through the SAME actual U,W. The only open inputs
 are compatible smoothing and the BARE unmarked proper-product theorem.
 End matching is derived by the proved round-five topological adapter. -/

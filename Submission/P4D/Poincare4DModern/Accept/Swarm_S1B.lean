@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05J_FinalAs
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Step 1B Acceptance Target (Frontier #6 Closure — Seals ALL of Layer 3!)

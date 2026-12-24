@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18ControlledGropeContraction
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Local finiteness of the actual controlled grope neighborhoods and
 simultaneous upper contraction avoiding every other root/upper body.

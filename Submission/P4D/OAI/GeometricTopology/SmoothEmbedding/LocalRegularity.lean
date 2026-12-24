@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
+noncomputable section
+
 /-! Smooth maps with invertible derivative extend to open partial homeomorphisms near a compact set of injectivity. -/
 
 namespace OAI

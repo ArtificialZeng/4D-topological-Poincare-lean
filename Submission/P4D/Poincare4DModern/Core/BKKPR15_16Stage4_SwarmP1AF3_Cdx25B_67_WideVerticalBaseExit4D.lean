@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildBAn
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Instantiate both regular turns on the actual partner puncture of
 the selected wide body, and smooth their shared horizontal frame.

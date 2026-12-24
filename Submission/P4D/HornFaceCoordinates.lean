@@ -4,6 +4,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.Singular.SimplexHorn
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual standard faces of the existing simplex horn, including the empty
 zero-vertex simplex needed for the lowest-dimensional double-face condition. -/

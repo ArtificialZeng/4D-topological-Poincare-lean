@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_08B_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Pointwise sphere inputs and joint annulus assembly for the frozen V3 goal. -/
 set_option autoImplicit false

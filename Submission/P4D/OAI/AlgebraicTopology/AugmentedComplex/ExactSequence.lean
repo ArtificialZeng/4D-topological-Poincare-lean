@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.AlgebraicTopology.AugmentedComplex.Basic
 public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Tactic.Abel
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

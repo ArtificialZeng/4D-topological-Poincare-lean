@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TorusDisks
 
+noncomputable section
+
 /-! A criterion for constructing disjoint towers from the paired collars on corner tori. -/
 
 namespace OAI

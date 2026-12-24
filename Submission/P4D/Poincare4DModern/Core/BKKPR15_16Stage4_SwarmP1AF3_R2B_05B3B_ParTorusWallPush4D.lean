@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B3
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # R2B_05B3B — 100% `b_B`-Free Parallel-Torus Wall Push & Punctured-Cylinder Path (4D)

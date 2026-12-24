@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_FingerIsotopyBase5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Module 3f: Locally Finite Clean Bump-Shift Isotopy Off Whitney Disc Double Points

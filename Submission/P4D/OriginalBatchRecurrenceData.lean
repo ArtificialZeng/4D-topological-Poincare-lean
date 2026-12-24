@@ -4,6 +4,8 @@ import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Original, unnormalized top-cell charts for the next annular-buffer step.
 These charts are definitionally the existing cell charts followed by the actual

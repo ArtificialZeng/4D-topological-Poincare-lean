@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR16_17UnconditionalPipeline4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # BKKPR Chapters 13, 16–18, 25–28: Unconditional Local Grope-to-Tower-to-Skyscraper Pipeline & Pillar 1B Plug-In

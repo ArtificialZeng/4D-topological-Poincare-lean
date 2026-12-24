@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact projected attaching circles of the simultaneous birth edit.
 The same angular parameter is used at every height in the outer transit. -/

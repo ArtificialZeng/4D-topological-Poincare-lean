@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIBasisFramedTransport4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct Step 1 — Zero-Hop Push-Off From `step1_surfaceBasisCoreSet S_B`

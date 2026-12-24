@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_A8_ThreeLevelTowerChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Route (b): finite attachment-germ gluing for genuine manifold-side
 Level-3 stages (specialized to a two-level old body). The base chart is preserved on an arbitrary protected compact

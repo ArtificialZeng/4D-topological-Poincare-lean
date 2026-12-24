@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ObligationV2_5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Elimination of both extremal indices from the actual cap-free initial
 Morse source, preserving all radial walls until the final verticalization.

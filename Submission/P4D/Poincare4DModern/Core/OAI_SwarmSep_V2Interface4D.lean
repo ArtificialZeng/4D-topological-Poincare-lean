@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3BalancedCapSeparation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Repaired Pillar B V3 internal split (`V3BalancedCoreCaps_v2`,
 `P1BHeight2CoreCapSeparationV3_v2`, `P1BSeparatedGeometricTowerAssemblyV3_v2`)

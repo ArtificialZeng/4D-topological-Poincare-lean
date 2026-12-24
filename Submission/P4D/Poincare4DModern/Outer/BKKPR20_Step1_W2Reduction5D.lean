@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2SurgeryPlan5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Reduction of Step 1B to the geometric construction of local surgery plans.
 The plans contain no hypothesis asserting global post-edit spread, the regular

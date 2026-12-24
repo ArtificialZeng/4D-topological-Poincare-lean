@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.StereographicCharts
 public import Submission.P4D.OAI.DifferentialTopology.InducedOrientations
 
+noncomputable section
+
 /-! Orientation signs of the polar and stereographic charts. -/
 
 namespace OAI

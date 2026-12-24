@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusParallelL
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Authorized canonical-lift internal Pillar A interface

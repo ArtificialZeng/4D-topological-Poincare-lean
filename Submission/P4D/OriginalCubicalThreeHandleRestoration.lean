@@ -3,6 +3,8 @@ import Submission.P4D.ThreeHandleGermTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Conditional restoration to the literal original p3 cubical contract

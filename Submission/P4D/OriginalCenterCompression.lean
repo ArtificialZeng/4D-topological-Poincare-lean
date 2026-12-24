@@ -4,6 +4,8 @@ import Submission.P4D.FinitePointCell
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Compression of the original locally finite centers. The precompact cell is
 produced by DS-010; it is not an input to the terminal theorem. -/

@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.HandleAlphaThree
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeCylinderTorus
 
+noncomputable section
+
 /-! Original general Emb1 inputs produce the actual relative cylinder map.
 Every range, uniform-height and central-image condition is an open
 neighborhood actually obtained from the original inclusion. -/

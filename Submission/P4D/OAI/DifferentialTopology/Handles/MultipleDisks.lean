@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CompactObstacles
 
+noncomputable section
+
 /-! Moving meridian supports past finitely many obstacles. -/
 
 namespace OAI

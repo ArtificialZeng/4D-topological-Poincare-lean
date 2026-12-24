@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — `SwM1Donor_01A`: Enriched `M_A1` / Narrow-`1/512` Supply from `Sub24Prot_03A/03B`

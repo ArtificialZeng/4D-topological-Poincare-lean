@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_A5_SameLevelClosure5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A5 Acceptance File (Continuation 3 — Decision 14 / 14a Same-Level Theorem)

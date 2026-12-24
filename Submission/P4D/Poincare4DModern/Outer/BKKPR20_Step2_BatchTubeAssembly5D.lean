@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_AnnularSlidesCore
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A batch-level interface for carrying transverse annular column data through
 the existing topological locally finite disjoint-block paste. -/

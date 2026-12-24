@@ -6,6 +6,8 @@ import Mathlib.Topology.Separation.Hausdorff
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Grope Height Schedules and Endpoint Compactifications of Squeezed Infinite Towers

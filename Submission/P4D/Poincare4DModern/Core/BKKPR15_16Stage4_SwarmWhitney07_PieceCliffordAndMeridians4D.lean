@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney08_Clau
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #2 Module 07 — Complete Piece-Level Clifford Torus, Regular Meridian Dual Tubing, & `v4` Bridge

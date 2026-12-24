@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3MeridianGeometry4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! An exact product meridian with an arbitrary continuous embedded
 patch is sufficient. Transversality follows from the regular framed

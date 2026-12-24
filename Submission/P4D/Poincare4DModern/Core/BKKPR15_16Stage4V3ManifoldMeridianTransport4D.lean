@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3EuclideanChartTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The explicit Euclidean meridian can also be used in a selected
 ambient manifold chart with convex source. A smooth compression into

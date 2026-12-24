@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HT
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 /-! Push-down on one retained sheet of a cap while excluding the moving source disk from its chart. -/
 set_option autoImplicit false
 set_option maxHeartbeats 3000000

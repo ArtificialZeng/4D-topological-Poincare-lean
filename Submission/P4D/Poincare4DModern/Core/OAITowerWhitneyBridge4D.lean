@@ -3,6 +3,8 @@ import Submission.P4D.OAIBridge.PrescribedCollarTube
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled passage from OAI towers to the full prescribed Whitney framing.
 The remaining geometric data are separated tower neighborhoods and annular

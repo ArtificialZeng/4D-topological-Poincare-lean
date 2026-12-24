@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2_01_Sk
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY_F3_R2 — Frontier #3 Stage-4 Sub3: Round-2 Exact Core Update Existence & Slab Avoidance

@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.InducedOrientations
 public import Submission.P4D.OAI.DifferentialTopology.Embeddings
 public import Submission.P4D.OAI.DifferentialTopology.ChartCompatibleRetracts
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

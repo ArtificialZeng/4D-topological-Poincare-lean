@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.ClosedBall.RadialCompression
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Compression of the two precompact sample windows, preserving the whole
 expanded source and collar. Only the original flat sample identities are used. -/

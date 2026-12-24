@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_S1_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 The exact Step-1 conclusion does not depend on the supplied Step-0 witness.

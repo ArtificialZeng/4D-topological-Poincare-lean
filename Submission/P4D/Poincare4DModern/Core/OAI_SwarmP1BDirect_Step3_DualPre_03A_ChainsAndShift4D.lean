@@ -5,6 +5,8 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — Chain Arithmetic & OAI Parallel Tower Shift

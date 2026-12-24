@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.IncomingChart
 
+noncomputable section
+
 /-! Height translations compatible with the incoming and outgoing circle charts. -/
 
 namespace OAI

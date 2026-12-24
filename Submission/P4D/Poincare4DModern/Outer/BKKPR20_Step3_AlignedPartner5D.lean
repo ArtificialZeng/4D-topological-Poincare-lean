@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_OffsetReparam5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact offset straightening of the partner sphere: every small parallel
 pushoff hits the attaching sphere at the same chosen south-pole parameter,

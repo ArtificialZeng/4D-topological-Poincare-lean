@@ -3,6 +3,8 @@ import Mathlib.Data.Nat.Choose.Sum
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 open Finset
 

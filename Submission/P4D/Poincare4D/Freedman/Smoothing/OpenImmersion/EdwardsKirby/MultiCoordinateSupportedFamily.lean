@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.MultiCoordinateBlock
 
+noncomputable section
+
 /-! The actual full-dimensional 2/3--radial--3/2 construction and Alexander
 family on the same finite-coordinate block. This consumes the constructed
 identity extension and the accepted radial and joint-family operators. -/

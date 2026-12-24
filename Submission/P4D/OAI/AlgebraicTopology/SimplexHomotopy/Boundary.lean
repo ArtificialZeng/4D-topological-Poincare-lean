@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.AlgebraicTopology.SimplexHomotopy.AlternatingSum
 public import Submission.P4D.OAI.AlgebraicTopology.SingularChains.LowDegrees
 
+noncomputable section
+
 namespace OAI
 
 open AlgebraicTopology.SimplexGeometry

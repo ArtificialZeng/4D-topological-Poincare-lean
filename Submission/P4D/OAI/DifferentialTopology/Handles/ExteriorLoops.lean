@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.MoveSheets
 
+noncomputable section
+
 /-! Trivializing transport around a prescribed finite family of loops in the exterior. -/
 
 namespace OAI

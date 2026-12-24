@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4A-2b1: Relative Sphere Triple-Point Elimination & Double Collar-Shear Lift (`OAI_SwarmP1BDirect_Step2_DualTripleElim4D`)

@@ -5,6 +5,8 @@ public import Submission.P4D.OAI.DifferentialTopology.UnitSphere
 public import Submission.P4D.OAI.DifferentialTopology.InducedOrientations
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
+noncomputable section
+
 /-! Smooth radial rescaling with fixed values outside a ball. -/
 
 namespace OAI

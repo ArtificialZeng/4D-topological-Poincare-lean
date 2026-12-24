@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_V2Assembly_SymPrepExt4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # V2Assembly — Full Exterior Symmetric Contraction with External Cap Push-Off

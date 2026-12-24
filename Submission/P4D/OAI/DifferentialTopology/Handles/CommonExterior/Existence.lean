@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.CommonExterior.MoveBoundary
 
+noncomputable section
+
 /-! Construct a topological disk filling inside the prescribed tower neighborhood, relative to the attaching circle. -/
 
 namespace OAI

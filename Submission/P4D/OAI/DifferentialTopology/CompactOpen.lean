@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Embeddings
 
+noncomputable section
+
 /-! Neighborhoods of a map for the compact-open topology on a subset. -/
 
 namespace OAI

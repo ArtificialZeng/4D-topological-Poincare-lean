@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3AmbientWhitneyArcs4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Both sides of every actual disc-disc Whitney pair are routed at once
 on their respective parametrizing discs. This includes both sides of a

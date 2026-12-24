@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05H_ActualC
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #6 Final Seal — Pre-Cancellation Exact Survivor Equalizer (`05J_PreCancelEqualize`)

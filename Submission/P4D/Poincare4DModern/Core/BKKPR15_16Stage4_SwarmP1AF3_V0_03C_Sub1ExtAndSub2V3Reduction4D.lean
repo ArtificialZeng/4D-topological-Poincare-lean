@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AExtra_05E_0
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Stage-4 Unified V3 Reduction — Module 03C: Unconditional `Sub1Ext`, `Sub2_V3` Reduction & 3-Leaf `hP1A_v3` Wiring

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_CollarNeighborhoods5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Locally finite disjoint tubes on the actual original sphere system.
 The guides and tubes respect arbitrary additional open clearance and the

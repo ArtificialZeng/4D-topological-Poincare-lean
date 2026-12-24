@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Controlled and localized distinct-sheet push-down. The entire moving
 framing, not just the marked core point, stays in a single native body-radius

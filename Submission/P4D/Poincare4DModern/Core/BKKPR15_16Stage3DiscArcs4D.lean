@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ModelMoves4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual disjoint Whitney endpoints for both sides of every same-family pair. -/
 

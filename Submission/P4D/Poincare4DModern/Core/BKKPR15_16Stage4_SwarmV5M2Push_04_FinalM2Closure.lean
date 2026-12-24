@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5M2Push_04A_S
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #64 — Frontier #2 M2 Prover (Module 4): Final M2 Closure (`SwarmW13M2PushedWhitney`)

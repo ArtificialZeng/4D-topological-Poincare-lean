@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiG
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Group A0B2A: Wide-`z₃` (`[19/16, 5/4]` Fade) Model 2-Hit Finger Setup (`SwFinal_GroupA0B2A`)

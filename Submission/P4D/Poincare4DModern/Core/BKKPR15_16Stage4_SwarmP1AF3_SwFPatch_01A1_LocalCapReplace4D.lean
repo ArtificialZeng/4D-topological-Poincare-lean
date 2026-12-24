@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.SmoothGropeSurgeryAndKirby13_2
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Source-Local Regular Map Replacement & Radial Inner Thinning (`SwFPatch_01A1`)

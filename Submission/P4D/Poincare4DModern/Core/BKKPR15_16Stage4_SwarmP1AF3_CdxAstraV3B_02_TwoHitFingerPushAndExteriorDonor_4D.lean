@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Two disjoint donor bands per actual selected puncture. The second band lies
 below every first band at the same receiving label, including bands belonging

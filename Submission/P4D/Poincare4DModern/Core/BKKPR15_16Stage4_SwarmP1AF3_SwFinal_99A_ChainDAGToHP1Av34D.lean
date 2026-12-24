@@ -12,6 +12,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Endgame Master 4-Step Non-Circular Static-Envelope DAG → `Poincare4DModern.Core.hP1A_v3` (`SwFinal_99A`)

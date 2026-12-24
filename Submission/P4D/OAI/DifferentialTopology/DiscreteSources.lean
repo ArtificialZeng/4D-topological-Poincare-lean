@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.LocalDiffeomorphisms
 
+noncomputable section
+
 /-! Countable discrete spaces as smooth retracts of dimension zero. -/
 
 namespace OAI

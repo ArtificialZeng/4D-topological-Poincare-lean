@@ -4,6 +4,8 @@ public import Submission.P4D.OAI.GeometricTopology.Shrinking.Stars
 public import Submission.P4D.OAI.GeometricTopology.Shrinking.Layers
 public import Submission.P4D.OAI.GeometricTopology.AmbientIsotopy.CompactSupport
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

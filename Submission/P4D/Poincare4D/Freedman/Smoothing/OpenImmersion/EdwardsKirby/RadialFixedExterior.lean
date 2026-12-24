@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homeomorph.RadialCompactific
 import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Tactic
 
+noncomputable section
+
 /-!
 # Fixed exteriors in the actual radial and Alexander constructions
 

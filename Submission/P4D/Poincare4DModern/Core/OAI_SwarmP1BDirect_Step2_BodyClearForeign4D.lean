@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_BodyClearHe
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2B — Module 4C-5b: Complete Body-Clear & Balanced Level-7 Caps (`OAI_SwarmP1BDirect_Step2_BodyClear4D`)

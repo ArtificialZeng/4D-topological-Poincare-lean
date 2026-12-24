@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_InitialControlledTran
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The selected transverse cobordism is both slab-controlled and equipped
 with the exact annular tubes. This rules out arbitrary unrelated controlled

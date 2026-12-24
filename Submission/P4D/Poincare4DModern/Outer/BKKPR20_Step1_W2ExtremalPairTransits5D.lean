@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalFiniteTrap5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Forward transit lemmas for an isolated 0/1 pair, reducing nonconnecting
 sphere transit to the two actual incoming saddle branches. -/

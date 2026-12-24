@@ -11,6 +11,8 @@ import Mathlib.Tactic.NormNum
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! An actual puncture half-space chart, with only primitive Mathlib inputs. -/
 noncomputable section

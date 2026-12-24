@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldTransversality4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Unconditional 5D Morse Handle Excision, Automatic `∂² = 0`, Acyclic Retraction, & Six-Degree Middle-Level Embedded 2-Spheres → `WallTrappedMorseSmaleData`

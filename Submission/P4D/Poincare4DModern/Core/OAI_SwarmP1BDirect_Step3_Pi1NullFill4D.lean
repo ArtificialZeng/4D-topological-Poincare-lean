@@ -6,6 +6,8 @@ import Submission.P4D.OAI.DifferentialTopology.Handles.Towers
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 — Module 6B: Intrinsic Tower `π₁`-Nullity & Stage-6 Gauge Framing

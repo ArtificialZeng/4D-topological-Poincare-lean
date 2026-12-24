@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ResolvedStage
 public import Submission.P4D.OAI.DifferentialTopology.Handles.AssembleSurface
 
+noncomputable section
+
 /-! Construction of a framed stage from a complementary disk. -/
 
 namespace OAI

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ExteriorCollar4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # V2 Assembly — Local Ball Normal Thinning, Sub-Cap Self-Transversality & Graph-Straightening Diffeomorphism (`OAI_SwarmSep_V2Assembly_LocalPert4D`)

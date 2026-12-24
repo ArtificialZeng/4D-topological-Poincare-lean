@@ -7,6 +7,8 @@ import Submission.P4D.LashofHandleContract
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Local source-ambient factorization of an actual regular family

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusGeom2B_04
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # AGY #63 — Frontier #3 `v5_canon` Closer — Module 01A: Obstruction-8-Free V5 Wide-Shell Route & Branch Push-Forward

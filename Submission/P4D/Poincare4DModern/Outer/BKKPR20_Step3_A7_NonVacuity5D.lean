@@ -3,6 +3,8 @@ import Mathlib.Geometry.Manifold.Instances.Sphere
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Non-Vacuity Witness (`step3GeometricDualPackage_A7_nonvacuous`)

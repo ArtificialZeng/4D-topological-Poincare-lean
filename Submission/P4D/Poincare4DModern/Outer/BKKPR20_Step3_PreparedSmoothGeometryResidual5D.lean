@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PreparedSmoothNeckWit
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Candidate corrected selected-output contract; existing scale and prepared-input producers are reused. -/
 set_option autoImplicit false

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_WhitneyDiscInCompl
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A7 Module 4b: Inductive Pairwise-Transverse Whitney Disc Family in `M_mid \ S`

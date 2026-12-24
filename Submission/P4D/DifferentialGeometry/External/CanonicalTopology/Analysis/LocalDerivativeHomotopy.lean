@@ -6,6 +6,8 @@ import Mathlib.Tactic.NormNum
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-
 Adapted from plby/HopfProblem, Solution.lean, commit

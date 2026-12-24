@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.GlobalPlumbingCollar
 import Submission.P4D.DifferentialGeometry.Topology.Collar.Attachment
 
+noncomputable section
+
 /-! The actual child outer collar absorbs an actual mapping cylinder. The
 free cylinder end is identified pointwise with the actual original outer
 mark. This is a concrete relative homeomorphism, not an assumed homotopy

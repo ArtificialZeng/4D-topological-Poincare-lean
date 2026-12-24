@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # `Sub25BInj_07B`: Controlled-Diameter Single-Branch Self-Hit Transfer (`x = y`) & Frontier Distinction

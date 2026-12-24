@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18PushDownAndTube4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! A compactly supported smooth chart correction interpolating an actual
 smooth germ tangent to the identity. The support may be arbitrarily small;

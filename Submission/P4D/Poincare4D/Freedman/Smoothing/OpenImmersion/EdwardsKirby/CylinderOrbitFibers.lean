@@ -1,6 +1,8 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
+noncomputable section
+
 /-! Exact period-eight fibres of a cylinder with actual endpoint collars.
 No topology, quotient injectivity, or desired fibre classification is assumed. -/
 

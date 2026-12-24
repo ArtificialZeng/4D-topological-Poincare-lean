@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SingleCancellation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! V3's fresh final dual is taken on the actual chosen model grope. The
 closed inward collar and the controlled ambient neighborhoods are derived

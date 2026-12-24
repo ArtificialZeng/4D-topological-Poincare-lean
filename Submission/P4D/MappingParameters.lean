@@ -4,6 +4,8 @@ import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The literal mapping simplicial set represents maps and their specified
 homotopies, including equality of the projected homotopy itself. -/

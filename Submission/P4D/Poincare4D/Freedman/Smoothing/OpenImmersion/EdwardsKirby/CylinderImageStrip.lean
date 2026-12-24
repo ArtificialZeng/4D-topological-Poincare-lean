@@ -5,6 +5,8 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
 
+noncomputable section
+
 /-! An actual uniformly covered strip in a compact cylinder image.
 The open image of the source interior is an explicit geometric premise;
 no range-containment or inverse certificate is assumed. In the intended

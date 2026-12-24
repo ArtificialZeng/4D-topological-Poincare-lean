@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade05H_Directe
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Simultaneous cancellation approaches: concatenate the verified
 original inputs, scheduled twists, and genuine attaching legs. -/

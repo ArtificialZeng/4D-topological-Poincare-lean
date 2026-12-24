@@ -5,6 +5,8 @@ import Mathlib.Topology.Instances.Nat
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Binary Words, Ternary Cantor Set, and Design Combinatorics (BKKPR Ch. 28.1 & 28.6)

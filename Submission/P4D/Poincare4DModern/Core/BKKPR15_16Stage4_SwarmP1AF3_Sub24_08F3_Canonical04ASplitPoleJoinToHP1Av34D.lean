@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwRSplic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Canonical `04A + Gap2 + Gap3` Split-Pole Regular-Tube Consumer → `Poincare4DModern.Core.hP1A_v3` (`Sub24_08F3`)

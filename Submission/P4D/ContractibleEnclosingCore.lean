@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Manifold.GeneralPosition.Pun
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Contractible-ambient enclosing core. The actual radius/half-disk construction
 below is reused from CellEngulfing.exists_enclosing_core_with_connectivity.

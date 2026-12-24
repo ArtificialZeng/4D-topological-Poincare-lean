@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.DiskEmbeddingRetraction
 import Submission.P4D.Poincare4D.ChartDiskCore
 
+noncomputable section
+
 /-! Under the exact homotopy-four-sphere manifold assumptions, the actual
 chart sphere is filled in the disk exterior and then pasted to its identity
 there. No filling, CW type, or whole-manifold retraction is a hypothesis. -/

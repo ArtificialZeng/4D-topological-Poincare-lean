@@ -12,6 +12,8 @@ import Mathlib.Tactic.NormNum
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Genuine arbitrary-index punctured chart family in `E⁴`

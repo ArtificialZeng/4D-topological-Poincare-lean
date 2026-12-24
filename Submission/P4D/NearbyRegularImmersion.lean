@@ -5,6 +5,8 @@ import Mathlib.Topology.Homeomorph.Lemmas
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-!
 # Nearby regular immersions over an actual compact-source neighbourhood

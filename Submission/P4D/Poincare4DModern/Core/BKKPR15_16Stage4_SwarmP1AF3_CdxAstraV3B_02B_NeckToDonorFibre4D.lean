@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Transport of a normal meridian from an actual halfway-neck chart to
 a prescribed strictly retained fibre in the same Stage-1 base. -/

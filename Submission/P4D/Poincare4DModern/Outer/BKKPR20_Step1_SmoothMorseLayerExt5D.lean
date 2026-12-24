@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerRegul
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 2B Step 1 (Part G) — Boundaryless Smooth Extension `CappedExt U` & Wall-Trapped VF Extension

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.DisjointRegions
 
+noncomputable section
+
 /-! A common radius for punctures around finitely many disk intersections. -/
 
 namespace OAI

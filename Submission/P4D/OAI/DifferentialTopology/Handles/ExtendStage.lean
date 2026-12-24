@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ExteriorCollar
 
+noncomputable section
+
 /-! Choosing disjoint neighborhoods for the pairs of outgoing circles of a stage. -/
 
 namespace OAI

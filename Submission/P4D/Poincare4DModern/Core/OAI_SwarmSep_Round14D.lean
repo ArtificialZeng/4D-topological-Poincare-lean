@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_OddBatch4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Compact interior packets for body-relative shell scheduling.
 Full cap ranges cannot themselves be the compacta passed to an open

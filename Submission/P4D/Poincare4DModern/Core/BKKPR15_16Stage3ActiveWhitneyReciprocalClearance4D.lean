@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3CleanRebase4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Prepare one active Whitney disc for actual local moves: remove

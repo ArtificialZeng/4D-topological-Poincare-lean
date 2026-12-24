@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Proper.CrossCompositions
 
+noncomputable section
+
 /-! Uniform proper extension of the proved disk-side relative homotopy
 across the full Euclidean exterior. -/
 noncomputable section

@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.GeometricTopology.PeriodicCurve.Parametrization
 
+noncomputable section
+
 /-! Paths of circle homeomorphisms obtained by interpolation of angle lifts. -/
 
 namespace OAI

@@ -5,6 +5,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Exact regular all-body-cleared annular exit on the direct wide branch.
 The positive time in the previously constructed collar is exactly

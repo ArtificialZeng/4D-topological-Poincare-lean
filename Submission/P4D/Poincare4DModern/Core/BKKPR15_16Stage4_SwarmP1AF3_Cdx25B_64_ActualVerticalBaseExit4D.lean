@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_6
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Carrier-only instantiation of the exact Euclidean exit-turn model.
 The model proof is a separate lane; the local input below isolates its

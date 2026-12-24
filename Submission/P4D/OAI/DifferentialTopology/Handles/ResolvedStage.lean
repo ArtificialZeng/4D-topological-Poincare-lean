@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ResolutionFraming
 
+noncomputable section
+
 /-! A framed stage obtained by resolving transverse double points. -/
 
 namespace OAI

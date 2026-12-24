@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3StripGeometry4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Orientation transport for the actual sphere strip coordinates. The
 reflected northern stereographic chart is a fixed linear reparametrization

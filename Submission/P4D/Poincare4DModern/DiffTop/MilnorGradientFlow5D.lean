@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.GeometricHandleComplex5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Milnor Gradient-Like Vector Fields, Regular Cobordism Diffeomorphisms & Unconditional Theorem 4.1 Trajectory Tubes

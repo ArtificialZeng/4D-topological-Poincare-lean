@@ -5,6 +5,8 @@ import Submission.P4D.HornHandleTransport
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Actual local germ restriction lifting. Representatives may have arbitrary
 open source domains; their existence is obtained from the actual quotient.

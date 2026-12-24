@@ -8,6 +8,8 @@ import Mathlib.Geometry.Manifold.HasGroupoid
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Push off the same original whole closed holes in the original puncture.
 The chart at p, countability, normalization and bounded-end coordinates are all

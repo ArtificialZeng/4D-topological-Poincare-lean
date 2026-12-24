@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_GuideTubeFamily5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The orientation factor of a chosen sheet parameter plane, and of the
 vertical guide chart relative to that plane, is constant on the whole

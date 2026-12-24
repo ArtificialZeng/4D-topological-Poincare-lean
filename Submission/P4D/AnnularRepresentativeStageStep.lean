@@ -3,6 +3,8 @@ import Submission.P4D.ExtendedHoleLedger
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! One actual annular stage, including representatives and their complete
 original time interval. DS059 chooses exactly one finite batch. DS058 is used

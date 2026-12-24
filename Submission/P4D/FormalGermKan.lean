@@ -5,6 +5,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! Kan filling for the actual formal spatial germ simplicial set. The
 whole-horn representative is produced from ordinary double-face equality. -/

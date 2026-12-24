@@ -5,6 +5,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Topology.Homotopy.HomotopyGroup
 
+noncomputable section
+
 /-!
 # Cube coordinates on the standard simplex
 

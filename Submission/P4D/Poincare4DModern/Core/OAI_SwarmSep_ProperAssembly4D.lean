@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ProperThin4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Final body-relative assembly after interior-core surgery. The full
 open-base clearance required by v2 follows from core clearance and an

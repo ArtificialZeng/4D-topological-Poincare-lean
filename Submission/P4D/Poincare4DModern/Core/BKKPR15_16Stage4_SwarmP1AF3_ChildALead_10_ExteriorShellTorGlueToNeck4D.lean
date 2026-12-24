@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — Module `ChildALead_10`: Seamless Exterior-Shell Torus Connector (`#235` Exit Rim ↔ `02C/02F1` `torusChordMap` Neck Entry Circle) & Stage-1 Torus Exterior Room

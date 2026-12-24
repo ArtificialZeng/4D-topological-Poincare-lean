@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3 (Prop. 18.1 Step 3) — Part 3B: Global `G₇⁻` General Position & Private Handle Rooms

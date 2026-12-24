@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.PerturbTwoMaps
 
+noncomputable section
+
 /-! Generic perturbations avoiding triple coincidences. -/
 
 namespace OAI

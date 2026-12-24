@@ -16,6 +16,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.ManifoldAmbientOperations
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4-Manifold Local Surgery Moves, Geometric Capped Gropes, & BKKPR Ch. 15–17 Control

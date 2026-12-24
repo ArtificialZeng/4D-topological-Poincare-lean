@@ -5,6 +5,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Homology.SphereHurewicz
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 open CategoryTheory AlgebraicTopology ContinuousMap

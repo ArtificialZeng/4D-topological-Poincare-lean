@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.ThinSets
 public import Submission.P4D.OAI.DifferentialTopology.Handles.FreeLoops
 
+noncomputable section
+
 /-! Conjugated transport around a rectangle is controlled by the meridians of its punctures. -/
 
 namespace OAI

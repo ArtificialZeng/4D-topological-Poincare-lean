@@ -3,6 +3,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.SimplexRepresentativ
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubePrescribedNullhomotopy
 import Mathlib.Topology.CompactOpen
 
+noncomputable section
+
 /-!
 # Compatible homotopies on the whole simplex boundary
 

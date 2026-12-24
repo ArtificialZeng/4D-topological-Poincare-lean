@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18AmbientTransv4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 Transversality-preserving point avoidance with a restricted open

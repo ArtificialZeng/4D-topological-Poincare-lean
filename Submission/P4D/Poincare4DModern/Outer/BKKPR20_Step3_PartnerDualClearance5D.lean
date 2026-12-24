@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_ImmersedPushoffAndArc
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Use the actual A7 geometric dual to the incident attaching sphere.
 Align its unique hit to the excised south pole and shrink only the normal

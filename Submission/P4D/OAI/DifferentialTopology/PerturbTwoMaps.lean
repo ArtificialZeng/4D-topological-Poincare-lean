@@ -2,6 +2,8 @@ module
 
 public import Submission.P4D.OAI.DifferentialTopology.Transversality
 
+noncomputable section
+
 /-! Transversality of two maps after perturbation. -/
 
 namespace OAI

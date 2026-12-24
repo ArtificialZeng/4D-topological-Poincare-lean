@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.TowerCollars
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SheetPaths
 
+noncomputable section
+
 /-! Extending a family of towers by attaching new towers at their outgoing circles. -/
 
 namespace OAI

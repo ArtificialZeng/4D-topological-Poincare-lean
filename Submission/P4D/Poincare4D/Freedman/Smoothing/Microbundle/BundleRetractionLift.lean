@@ -1,5 +1,7 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.BundleMapRepresentatives
 
+noncomputable section
+
 /-! A base map lifts in a trivial microbundle germ after an actual shrinking of
 its representative source. The chart target is only a neighbourhood of the
 section; it is never assumed to be the whole product. -/

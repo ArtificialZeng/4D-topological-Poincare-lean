@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 3A — Core-Avoiding Mode-I Polar Lifts (`OAI_SwarmP1BDirect_Step3_FPlus_01A_CoreAvoidLift4D`)

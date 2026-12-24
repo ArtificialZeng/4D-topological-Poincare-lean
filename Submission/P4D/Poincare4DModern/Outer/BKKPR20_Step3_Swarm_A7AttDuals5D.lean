@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Steps345_EndToEndProduct5D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Swarm Step 3 — Closing `Step3FingerMoveProducer_A7` (Attaching Duals + Regularity Certificate)

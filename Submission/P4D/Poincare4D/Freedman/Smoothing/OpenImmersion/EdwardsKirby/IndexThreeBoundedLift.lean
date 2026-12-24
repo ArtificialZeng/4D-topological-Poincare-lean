@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.IndexThreeTorusFamily
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.SmallTorusLift
 
+noncomputable section
+
 /-! Actual bounded lifts of the circle family produced from original Emb3.
 Only the transverse real coordinate is covered; all three attaching
 coordinates are genuine spatial outputs. -/

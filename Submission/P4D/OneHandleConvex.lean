@@ -6,6 +6,8 @@ set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
 noncomputable section
+
+noncomputable section
 set_option autoImplicit false
 open Set Poincare4D LashofHandleContract DS042OneHandleTrace
 namespace DS043OneHandleConvex

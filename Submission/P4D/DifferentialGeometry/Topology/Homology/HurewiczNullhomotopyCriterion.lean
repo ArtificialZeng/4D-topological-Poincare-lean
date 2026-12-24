@@ -3,6 +3,8 @@ import Mathlib.Analysis.Normed.Module.Connected
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 noncomputable section
 

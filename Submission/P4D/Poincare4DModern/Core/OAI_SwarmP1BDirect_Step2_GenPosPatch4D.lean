@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4C-2b: Local Regular-Interior Framed Discs (`OAI_SwarmP1BDirect_Step2_GenPosPatch4D`)

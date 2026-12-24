@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIRootMeridianPush4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual V3 meridians can be made proper relative to the whole grope
 body, with safe open room chosen from the locally finite carrier

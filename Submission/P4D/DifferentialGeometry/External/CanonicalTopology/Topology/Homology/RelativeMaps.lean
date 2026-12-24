@@ -4,6 +4,8 @@ import Mathlib.Algebra.Exact.Basic
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Naturality for the original pairs and their actual singular complexes -/
 

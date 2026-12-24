@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_6
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The full adjusted horizontal face determines a positive extension
 width in the actual base chart. Any regular exit-turn model with the

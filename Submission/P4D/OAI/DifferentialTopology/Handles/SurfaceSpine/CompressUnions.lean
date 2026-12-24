@@ -3,6 +3,8 @@ module
 public import Submission.P4D.OAI.DifferentialTopology.Handles.SurfaceSpine.EmbeddedGraphs
 public import Submission.P4D.OAI.GeometricTopology.EmbeddedArc.Displacement
 
+noncomputable section
+
 /-! Simultaneous compression onto a union of graphs. -/
 
 namespace OAI

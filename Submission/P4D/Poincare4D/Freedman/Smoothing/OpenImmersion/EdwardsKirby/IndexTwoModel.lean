@@ -1,6 +1,8 @@
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.RelativeTwoSideTorus
 import Submission.P4D.Poincare4D.Freedman.Smoothing.OpenImmersion.EdwardsKirby.AlphaPlane
 
+noncomputable section
+
 /-! The original index-two embedding space, actual spatial alpha-plane and
 coordinate isometry into the four-dimensional two-side block. -/
 noncomputable section

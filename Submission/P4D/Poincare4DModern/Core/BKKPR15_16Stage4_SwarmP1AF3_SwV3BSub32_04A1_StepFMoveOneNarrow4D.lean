@@ -7,6 +7,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` Step-F Parallel Subcap Move with Exported `K_par` Clearance (`SwV3BSub32_04A1`)

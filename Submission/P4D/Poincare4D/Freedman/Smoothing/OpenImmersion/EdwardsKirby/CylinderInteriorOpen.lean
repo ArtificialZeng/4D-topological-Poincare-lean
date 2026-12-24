@@ -4,6 +4,8 @@ import Submission.P4D.DifferentialGeometry.Topology.Manifold.ModelTransport
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
+noncomputable section
+
 /-! The actual source-interior image of a continuous injective compact-cylinder
 map is open, by the existing manifold invariance-of-domain theorem.
 The model of X is a finite-dimensional normed real vector space itself,

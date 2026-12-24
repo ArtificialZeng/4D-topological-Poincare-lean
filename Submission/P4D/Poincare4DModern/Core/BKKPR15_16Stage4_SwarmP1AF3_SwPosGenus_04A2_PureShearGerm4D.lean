@@ -6,6 +6,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwPosGen
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Positive-Genus Link B Engine (`SwPosGenus_04A2`): Pure-Shear Straightening Germ & Tail Linearization

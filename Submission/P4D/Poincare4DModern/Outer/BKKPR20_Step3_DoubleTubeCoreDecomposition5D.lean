@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PartnerIntersectionTr
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Set-level decomposition of the actual double-tubed core, with
 explicit retained partner cores rather than their whole framing. -/

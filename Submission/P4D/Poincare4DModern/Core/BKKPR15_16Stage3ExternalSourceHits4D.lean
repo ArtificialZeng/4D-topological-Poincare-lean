@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActualHitPatches4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Select only those actual source patches with a genuine strict
 Whitney hit at their center. Filtering the finite enumerated source

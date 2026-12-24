@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1Wire
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Path Alpha `V3B` B-Partner Actual Stage-1 Torus Zero-Wall-Hit 2-Hit Finger Push & `#235` Exit Rims (`SwV3BGlue_06`)

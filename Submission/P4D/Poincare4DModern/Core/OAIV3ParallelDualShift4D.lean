@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3MeridianGeometry4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual transverse parallel shifts of the V3 dual. A regular framed
 sphere's exact normal-fiber agreement with the root core is sufficient

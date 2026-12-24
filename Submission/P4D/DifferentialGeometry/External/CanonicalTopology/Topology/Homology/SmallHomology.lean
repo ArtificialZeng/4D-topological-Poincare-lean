@@ -4,6 +4,8 @@ import Mathlib.Algebra.Homology.QuasiIso
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # The original small-chain inclusion induces the actual homology isomorphism -/
 

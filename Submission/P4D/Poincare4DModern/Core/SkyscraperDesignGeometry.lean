@@ -8,6 +8,8 @@ import Mathlib.Topology.UnitInterval
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Skyscraper Design Geometry, Perturbed Radii, and Point-Set Core (BKKPR Ch. 28, §§28.1–28.6.3)

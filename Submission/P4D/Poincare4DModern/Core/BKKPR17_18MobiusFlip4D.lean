@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4D Punctured Sphere-Like Grope `T_minus` & Parallel Copies (`BKKPR17_18TMinus4D`)

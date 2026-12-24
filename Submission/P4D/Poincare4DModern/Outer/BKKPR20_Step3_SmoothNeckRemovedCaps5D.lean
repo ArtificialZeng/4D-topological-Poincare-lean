@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckCapInverse5
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Source core bounds at the original neck bands, and the exact excluded
 caps in the original spheres. In particular the enlarged blend cylinder

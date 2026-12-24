@@ -6,6 +6,8 @@ import Mathlib.Algebra.Module.ULift
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! # Integral singular homology on the pinned actual chain complex
 

@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Algebra.Exact.Basic
 
+noncomputable section
+
 namespace OAI
 
 @[expose] public section

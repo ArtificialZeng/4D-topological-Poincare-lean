@@ -2,6 +2,8 @@ import Submission.P4D.DifferentialGeometry.External.CanonicalTopology.Topology.L
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Continuous disks from nullhomotopies

@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_SmoothNeckCapCoordina
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # W2-A6 Non-Vacuity Module 2 — Concrete `Step3PreparedNeckInput5D` on `S² × S²`

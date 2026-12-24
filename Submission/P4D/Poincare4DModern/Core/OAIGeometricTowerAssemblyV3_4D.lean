@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.OAIV3CollarChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! The adopted V3 residual is the geometric assembly after the proved
 parallel meridian exterior fillers, regular collar chart, controlled

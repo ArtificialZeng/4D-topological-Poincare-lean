@@ -8,6 +8,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Empty-Band Real-Wall 4D Dock Boxes Clearing ALL Stage-1 Thickenings, Donors, `P₁`/`P₂` Obstacles & Pairwise Crossings (`Sub24Seal_07`)

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Actual separated MA1 AND MB1 core clearance, over all labels,
 for a regular full-thickness low sweep with one freely chosen puncture.

@@ -3,6 +3,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3StripOrientation4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Normalize the actual Whitney-strip coordinates by reversing the disc's
 transverse coordinate if necessary. The two guide arcs and their physical

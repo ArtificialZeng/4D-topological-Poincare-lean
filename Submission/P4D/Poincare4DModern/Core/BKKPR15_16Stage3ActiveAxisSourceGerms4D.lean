@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3ActiveCleanAxisRebas
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Source-local protection through finite stationary disc moves. The
 ambient edit support can touch the bottom guiding sheet, yet its

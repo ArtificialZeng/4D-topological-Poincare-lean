@@ -4,6 +4,8 @@ import Submission.P4D.OriginalOneHandleComparison
 set_option autoImplicit true
 set_option maxHeartbeats 8000000
 
+noncomputable section
+
 
 /-! The already-proved original index-one comparison on an actual M-chart,
 then across an actual closed old domain. No model geometry is reproved. -/

@@ -2,6 +2,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_6
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! Retain the native base support and normal-preserving transport
 that are needed to separate a subsequent seam bridge from the base turn. -/

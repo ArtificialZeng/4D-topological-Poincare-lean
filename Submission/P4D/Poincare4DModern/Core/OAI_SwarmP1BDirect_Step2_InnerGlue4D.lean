@@ -3,6 +3,8 @@ import Batteries.Tactic.OpenPrivate
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Pillar 1B Direct V2 Step 2 — Module 4C-4a: Inner Sub-Cap Restriction & Smooth Gluing (`OAI_SwarmP1BDirect_Step2_InnerGlue4D`)

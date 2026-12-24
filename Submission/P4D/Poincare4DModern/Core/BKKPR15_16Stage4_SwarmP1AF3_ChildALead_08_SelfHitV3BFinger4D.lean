@@ -7,6 +7,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B2_
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Frontier #3 Path Alpha — Module `ChildALead_08`: Exact `#235` Exit-Rim Regular Annulus, `#229` `rotAngle2D` Fiber-Constancy (`hFiber_iff`), & Single-Branch Self-Hit / Multi-Crossing Localized Finger-Push Engine

@@ -4,6 +4,8 @@ import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Pro
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-! On the actual controlled transferred cap, excise a small source disc.
 Its retained inner collar admits a full regular annulus of positive

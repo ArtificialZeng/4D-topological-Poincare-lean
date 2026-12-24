@@ -5,6 +5,8 @@ import Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D
 
 set_option maxSynthPendingDepth 3
 
+noncomputable section
+
 
 /-!
 # Smooth 4D Guiding-Arc Push-Downs, Multi-Neck 4D Tubing, & Ambient Bump Diffeomorphisms

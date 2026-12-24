@@ -2,6 +2,8 @@ import Submission.P4D.PoincareLib.Topology.Homotopy.Simplex.LegacySingularInterf
 import Submission.P4D.PoincareLib.Topology.Homotopy.Extension.BallHomotopyExtension
 import Submission.P4D.PoincareLib.Topology.Homotopy.Cube.CubeSphere
 
+noncomputable section
+
 /-!
 # Homotopy extension for a finite cube
 
