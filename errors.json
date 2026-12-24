@@ -138,5 +138,89 @@
 "n": 2,
 "sec": 8,
 "log": "@@ERR\nSubmission/P4D/ActualShellComparison.lean:43:48: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.220.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/ActualShellComparison.lean:61:51: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.537.1 x✝` which does not have the necessary form.\n@@DONE 2\n"
+},
+"Submission.P4D.CrossBatchHoles": {
+"sha": "fe3df48217cb54393d3ddef6c73e2a0717d026a3438a1bd5c4f3b6743b2158e5",
+"ok": true,
+"n": 3,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/CrossBatchHoles.lean:204:23: error: Type mismatch\n  fun n ↦ (T n ∩ u).Nonempty\nhas type\n  ℕ → Prop\nbut is expected to have type\n  Set ℕ\n@@ERR\nSubmission/P4D/CrossBatchHoles.lean:205:30: error: Type mismatch\n  hfin\nhas type\n  {i | (T i ∩ u).Nonempty}.Finite\nbut is expected to have type\n  Bad.Finite\n@@ERR\nSubmission/P4D/CrossBatchHoles.lean:213:9: error: Invalid `⟨...⟩` notation: The expected type `Bad.1 n` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@DONE 3\n"
+},
+"Submission.P4D.GroupedAnnularHoles": {
+"sha": "e8b1647ecf2950ac0eb0b56bdc6459a24dd6204cc0bebd12cda7e05cbaffe0a6",
+"ok": true,
+"n": 3,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:145:23: error: Type mismatch\n  fun n ↦ (T n ∩ u).Nonempty\nhas type\n  ℕ → Prop\nbut is expected to have type\n  Set ℕ\n@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:146:30: error: Type mismatch\n  hfin\nhas type\n  {i | (T i ∩ u).Nonempty}.Finite\nbut is expected to have type\n  Bad.Finite\n@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:153:56: error: Invalid `⟨...⟩` notation: The expected type `Bad.1 n` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@DONE 3\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Homotopies": {
+"sha": "a48c8487da74f1fab88db6ab88f30aabe67f976bc0e8ab3dd72115c2327be485",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Homotopies.lean:172:6: error: Application type mismatch: The argument\n  image_subset_iff.mpr d\nhas type\n  f ∘ v '' C ⊆ V\nbut is expected to have type\n  MapsTo f (v '' C) V\nin the application\n  compactOpenNhds_open (IsCompact.image_of_continuousOn w (ContinuousOn.mono c t))\n    (image_subset_iff.mpr (MapsTo.mono_left i t)) o (image_subset_iff.mpr d)\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.IsotopyExtension": {
+"sha": "cacce4a8d90e64ea2199aeeee1d1d606071c0131a215fc595b55ffbf0a16338e",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/IsotopyExtension.lean:97:90: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.66.1 x✝.2` which does not have the necessary form.\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Handles.ResizeTrace": {
+"sha": "7faded86c5d55e105425a50a05528cbea1b5b3480791d9a393763614d65caff4",
+"ok": true,
+"n": 1,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/ResizeTrace.lean:129:6: error: Tactic `apply` failed: could not unify the conclusion of `@IsOpen.eventually_mem`\n  ∀ᶠ (x : ?X) in 𝓝 ?x, x ∈ ?s\nwith the goal\n  ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n\nNote: The full type of `@IsOpen.eventually_mem` is\n  ∀ {X : Type ?u.219} [inst : TopologicalSpace X] {x : X} {s : Set X}, IsOpen s → x ∈ s → ∀ᶠ (x : X) in 𝓝 x, x ∈ s\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  nhds ↦ 26\n\nX Y : Type\ninst✝⁷ : TopologicalSpace X\ninst✝⁶ : SmoothRetract X\ninst✝⁵ : CompactSpace X\ninst✝⁴ : TopologicalSpace Y\ninst✝³ : SmoothRetract Y\ninst✝² : CompactSpace Y\ninst✝¹ : Nonempty X\nI : Type\ninst✝ : Finite I\nk h : I → ℕ\nf : AttachingMaps k h X\ng : AttachingMaps h k Y\nc : X → Y\na : FramedSurgery f g c\nu : ℝ × X → X\nd : LocalDeformation u 1 (range (attachingMap f)) ∅\nh0 : ∀ (t : ℝ) (i : I) (z : attachingChartDomain (k i) (h i)), ‖z.2‖ ≤ 1 → u (t, f i z) = f i (rescaleNormal t z)\np : ℝ × X → X\nB : Set X\nn : B ⊆ univ\nl : CompactDeformation p 1 B\nj : ∀ᶠ (x : X) in 𝓝ˢ (range (attachingMap f)), ∀ (t : ℝ), p (t, x) = u (t, x)\nz : ∀ (t : ℝ) (i : I) (v : attachingChartDomain (k i) (h i)), ‖v.2‖ ≤ 1 → p (t, f i v) = resized t f i v\nr : Y → X\na' : FramedSurgery g f r\niv : LeftInvOn r c (openExterior f)\niv' : LeftInvOn c r (openExterior g)\nq : ℝ × Y → Y := fun s ↦ if s.2 ∈ openExterior g then c (p (s.1, r s.2)) else s.2\nqe : ∀ (y : Y), q (1, y) = y\nqw :\n  ∀ (t : ℝ),\n    0 < t →\n      ∀ (i : I) (v : attachingChartDomain (h i) (k i)),\n        ‖v.2‖ ≤ 1 → t * ‖v.2‖ ≤ 1 ∨ FramedSurgery (resized t f) (resized t g) c → q (t, g i v) = resized t g i v\ni : I\nv : unitEuclideanSphere (h i)\nt : coreSphere g i v ∉ openExterior g\nm : LocalDiffeoAt (g i) (v, 0)\n⊢ ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.ProjectionTransport": {
+"sha": "cee324dc11881730dfe73485a9faaa15eed4e84a6e2e473638adc372d1006da7",
+"ok": true,
+"n": 1,
+"sec": 7,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/ProjectionTransport.lean:117:50: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.359.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Handles.AuxiliaryDisks": {
+"sha": "a377d3d104cc616806c0e665dc3f46c12a891954b79ebd848a2e63a38851b0ac",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AuxiliaryDisks.lean:33:56: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.60.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Handles.PatchNeighborhoods": {
+"sha": "50eae1da7cad6a1085a1f14cbaf5cccb6bd9321c920b0c73cf22a322d05bd76d",
+"ok": true,
+"n": 2,
+"sec": 5,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:37:30: error: Application type mismatch: The argument\n  ProductPatch.image n\nhas type\n  MapsTo f (puncturedProduct A B) (patchExterior f A B U)\nbut is expected to have type\n  puncturedProduct A B ⊆ f ⁻¹' ?m.226\nin the application\n  image_subset_iff.mpr (ProductPatch.image n)\n@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:26:27: error: unsolved goals\nX : Type\ninst✝¹ : TopologicalSpace X\ninst✝ : SmoothRetract X\nU : Set X\nx y : X\nA B : Set coordinatePlane\nf : coordinatePlane × coordinatePlane → X\nn : ProductPatch f U A B\na : x ∈ U ∩ f '' A ×ˢ B\nb : y ∈ U ∩ f '' A ×ˢ B\nq : X → coordinatePlane × coordinatePlane\np : PatchInverse f U A B q\nt : q x ∈ puncturedProduct A B\nv : q y ∈ puncturedProduct A B\nw : IsPathConnected (puncturedProduct A B)\n⊢ JoinedIn (U ∩ f '' A ×ˢ B) x y\n@@DONE 2\n"
+},
+"Submission.P4D.OAI.GeometricTopology.TorusCompression.Cutting": {
+"sha": "acbd0d98179e2835e289e882a776fdf9f1f5076ab0be399d9c630d04fd6d8a16",
+"ok": true,
+"n": 2,
+"sec": 5,
+"log": "@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Cutting.lean:80:50: error: Application type mismatch: The argument\n  boundaryParametrization q d\nhas type\n  ComplexPlanePair → Prop\nbut is expected to have type\n  Set ComplexPlanePair\nin the application\n  Mathlib.Meta.SetNotationForOrder.SubsetElabAux (patch ∩ attachingImage q) (boundaryParametrization q d)\n@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Cutting.lean:81:62: error: Application type mismatch: The argument\n  boundaryParametrization (a.childEmbeddings i) d\nhas type\n  ComplexPlanePair → Prop\nbut is expected to have type\n  Set ComplexPlanePair\nin the application\n  Mathlib.Meta.SetNotationForOrder.SubsetElabAux (patch ∩ attachingImage (a.childEmbeddings i))\n    (boundaryParametrization (a.childEmbeddings i) d)\n@@DONE 2\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Handles.AccessibleNeighborhoods": {
+"sha": "95fce6803a607f491acd97492a523f5604aea9d26df54b2b272421a306aafbd6",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AccessibleNeighborhoods.lean:84:60: error: Application type mismatch: The argument\n  fun x p m ↦ p.right ⟨m, p.left⟩\nhas type\n  ∀ x ∈ T ∩ (doublePointLocus d A ∩ T)ᶜ, x ∈ doublePointLocus d A → False\nbut is expected to have type\n  T ∩ (doublePointLocus d A ∩ T)ᶜ ⊆ ?m.60\nin the application\n  mem_of_superset (inter_mem j (IsOpen.mem_nhds IsClosed.isOpen_compl (mt And.left i.right))) fun x p m ↦\n    p.right ⟨m, p.left⟩\n@@DONE 1\n"
+},
+"Submission.P4D.OAI.GeometricTopology.TorusCompression.Refinement": {
+"sha": "3075e56365a5c4adef5238aaab18d8130fdd3316a6b9ed7e5867e6a7d3233085",
+"ok": true,
+"n": 2,
+"sec": 7,
+"log": "@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Refinement.lean:37:130: error: Invalid `⟨...⟩` notation: The expected type `?m.421.1 ?m.422 ?m.423` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusCompression/Refinement.lean:37:110: error: Type mismatch\n  this\nhas type\n  ?m.423 ∈ ?m.431 ∩ ?m.432\nbut is expected to have type\n  x.1 ∈ C.drilledTorus ∩ Series.childRegion C D i\n@@DONE 2\n"
+},
+"Submission.P4D.OAI.DifferentialTopology.Handles.ThickenFillings": {
+"sha": "cc21d2d393a0baebf13abbaa14638c54e0438c0f79b9b7d161287055b5b31e10",
+"ok": true,
+"n": 1,
+"sec": 6,
+"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/ThickenFillings.lean:86:104: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  t.right\nhas type `?m.191.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
 }
 }
