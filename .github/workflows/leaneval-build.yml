@@ -1,0 +1,237 @@
+# Builds this LeanEval submission from source on GitHub-hosted machines and judges it with
+# Lean's official `lake comparator --paranoid`.
+name: leaneval-build
+on:
+  push:
+    branches: [leaneval-4.36]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: leaneval-build
+  cancel-in-progress: true
+jobs:
+  build1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - id: resume
+        run: if [ -s ci/resume-run.txt ]; then echo "run=$(cat ci/resume-run.txt)" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.resume.outputs.run
+        uses: actions/download-artifact@v8
+        with:
+          pattern: oleans-latest-*
+          path: /tmp/all
+          run-id: ${{ steps.resume.outputs.run }}
+          github-token: ${{ github.token }}
+      - if: steps.resume.outputs.run
+        run: mkdir -p /tmp/in && mv "$(ls -d /tmp/all/*/ | sort -V | tail -1)"/* /tmp/in/ && bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-1
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-1' || 'oleans-latest-1' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  build2:
+    needs: build1
+    if: needs.build1.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: oleans-1
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-2
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-2' || 'oleans-latest-2' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  build3:
+    needs: build2
+    if: needs.build2.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: oleans-2
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-3
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-3' || 'oleans-latest-3' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  build4:
+    needs: build3
+    if: needs.build3.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: oleans-3
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-4
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-4' || 'oleans-latest-4' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  build5:
+    needs: build4
+    if: needs.build4.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: oleans-4
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-5
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-5' || 'oleans-latest-5' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  build6:
+    needs: build5
+    if: needs.build5.outputs.state == 'partial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      state: ${{ steps.build.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          name: oleans-5
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - id: build
+        run: bash ci/ci.sh build
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log-6
+          path: /tmp/build.log
+      - run: bash ci/ci.sh save
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.state == 'partial' && 'oleans-6' || 'oleans-latest-6' }}
+          path: /tmp/oleans.tar.zst
+          compression-level: 0
+          retention-days: 7
+      - if: steps.build.outputs.state == 'failed'
+        run: exit 1
+  judge:
+    needs: [build1, build2, build3, build4, build5, build6]
+    if: ${{ !cancelled() && (needs.build1.outputs.state == 'done' || needs.build2.outputs.state == 'done' || needs.build3.outputs.state == 'done' || needs.build4.outputs.state == 'done' || needs.build5.outputs.state == 'done' || needs.build6.outputs.state == 'done') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: oleans-latest-*
+          merge-multiple: true
+          path: /tmp/in
+      - run: bash ci/ci.sh restore
+      - run: bash ci/ci.sh judge
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: comparator-verdict
+          path: /tmp/comparator.log

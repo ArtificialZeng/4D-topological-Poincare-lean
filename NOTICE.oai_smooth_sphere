@@ -1,0 +1,19 @@
+OAI smooth sphere recognition — vendored Lean source
+Upstream: https://github.com/openai/math
+Commit: 231fff3d84657fd4e36282e32c099d048bbe6b68
+License: Apache License, Version 2.0 (see LICENSE).
+Scope: the 579-module transitive OAI closure of
+OAI.GeometricTopology.SphereRecognition.SmoothSphere, as verified in the
+Lean 4.35.0 Wave 1 port. OAIBridge is separately authored integration code.
+
+Modified for Lean 4.35.0 / Mathlib compatibility:
+1. VanKampen/Paths: explicit FundamentalGroup.fromPath and toPath conversions.
+2. VanKampen/SubspacePaths: import FundamentalGroupoid.InducedMaps.
+3. Handles/CommonExterior/Decompactify: import Complex.FiniteDimensional.
+4. Handles/MorsePerturbation: import Dual.Lemmas and use Subspace.dual_finrank_eq.
+5. Stabilization: import InnerProductSpace.EuclideanDist.
+6. LocalCharts: import Order.Interval.Set.IsoIoo.
+7. TorusCompression/Reduction: drop redundant div_self after field_simp.
+8. TorusEmbedding/Assembly: import Complex.FiniteDimensional.
+9. TorusEmbedding/SupportedMaps: import Complex.FiniteDimensional.
+Exact patch: PORT_PATCHES.diff.

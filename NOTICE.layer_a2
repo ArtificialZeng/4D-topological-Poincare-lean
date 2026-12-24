@@ -1,0 +1,81 @@
+vendor/layer_a2: sources and attribution
+
+This directory has 1,518 Lean files (258,640 lines) from several origins.
+THIRD_PARTY_FILES.tsv lists every third-party file. SOURCES.md lists all files
+with their hashes.
+
+1. Project files: 597 files, 79,904 lines
+   Poincare4D/ (127 files) and 470 of the 472 top-level files.
+   Copyright 2026 Zijian Zeng. Apache License 2.0.
+
+2. DifferentialGeometry: 883 files, 172,367 lines
+   https://github.com/qinz1yang/differential-geometry
+   Reference revision: 1b535dd102b94cc42b107cca27059687888f08b3
+   Apache License 2.0. It includes work with these further origins:
+     - External/Schoenflies: Álvaro Begué,
+       https://github.com/alonamaloh/schoenflies-lean
+     - External/CanonicalTopology: the canonical-topology project by
+       Ayush Khaitan and its contributors
+     - External/ClassificationOfSurfaces: the ClassificationOfSurfaces
+       contributors, https://github.com/mccorvie/classification-of-surfaces
+   Authors named in file headers include Bennett Chow, Yuan Liao,
+   Álvaro Begué, Steven Sivek and Kai Lam, OpenAI, and authors of Mathlib.
+
+3. PoincareLib: 36 files, 5,920 lines
+   https://github.com/frenzymath/PoincareConjecture
+   Revision: 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+
+4. Two top-level files adapted from DifferentialGeometry: 449 lines
+     - BarycentricCoordinates.lean (DifferentialGeometry contributors)
+     - RadialTubeCompression.lean (Yuan Liao; adapted for this project)
+
+CHANGES. Most third-party files here differ from the upstream revisions they
+were compared with. The differences include changes needed for Lean 4.35.0 and
+the pinned Mathlib; some may come from a different upstream revision. The
+"status" column of THIRD_PARTY_FILES.tsv marks each file. This list serves as
+the notice of changes. The .lean files themselves are left untouched because
+the proof manifest fixes their hashes.
+
+---- Upstream NOTICE: DifferentialGeometry ----
+
+DifferentialGeometry
+Copyright 2026 The DifferentialGeometry contributors
+
+---- Upstream NOTICE: frenzymath/PoincareConjecture ----
+
+Third-party notices
+===================
+
+The Lean sources include adaptations of code from Mathlib,
+ClassificationOfSurfaces, DifferentialGeometry, PoincareLib, Archon Horizon,
+AxelWorkspace, and Tau Ceti. The following existing notices apply to those
+contributions:
+
+Copyright (c) 2025 A Tucker. All rights reserved.
+Copyright (c) 2026 Archon Horizon. All rights reserved.
+Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
+Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2026 The DifferentialGeometry contributors.
+Copyright (c) 2026 The PoincareLib contributors.
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Copyright 2026 Scott Armstrong and Julia Kempe.
+Copyright (c) 2025 Yizheng Zhu. All rights reserved.
+Copyright (c) 2025 Sébastien Gouëzel. All rights reserved.
+
+Additional author notices: Kim Morrison; ClassificationOfSurfaces contributors;
+The Tau Ceti contributors.
+
+DifferentialGeometry
+Copyright 2026 The DifferentialGeometry contributors
+
+The Apache License, Version 2.0, applicable to the contributions that specify
+that license is reproduced in LICENSES/Apache-2.0.txt. These notices do not
+assign a license to other material in this repository.
+
+Adaptations include changes to module paths, namespaces, imports, theorem
+interfaces, proof organization, and comments. The delivery source tree uses
+the PoincareConjecture and PoincareLib module prefixes.
+
+DeGiorgi material was incorporated through DifferentialGeometry's adapted
+version. File-level notices and MODIFICATIONS.md identify the source files,
+comparison revisions, and scope of the adaptations, including partial reuse.
