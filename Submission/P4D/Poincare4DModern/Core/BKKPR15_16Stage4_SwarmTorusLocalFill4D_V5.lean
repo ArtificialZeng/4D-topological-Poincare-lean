@@ -1,6 +1,7 @@
 -- AUTO-GENERATED W4 V5 PORT from `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusLocalFill4D.lean`
 -- by AGY #60 (`../tmp/port_torus_v5.py`). Targets `P1AStage4TorusAttachments_v5_canon`.
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Canon4D
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16_A3_Height2Model4D
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4V3ManifoldMeridianTransport4D

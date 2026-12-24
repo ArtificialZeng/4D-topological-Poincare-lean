@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the reference LICENSE.
 The construction generalizes the radius-two radialCompression in the read-only
 DifferentialGeometry.Topology.Homeomorph.RadialCompactification reference.
 -/
+import Submission.P4D.Port436
 import Submission.P4D.AllIndexDerivedPair
 import Mathlib.Topology.OpenPartialHomeomorph.Basic
 

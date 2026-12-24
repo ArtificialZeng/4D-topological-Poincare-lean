@@ -3,6 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Submission.P4D.Port436
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
@@ -3614,7 +3615,7 @@ theorem exists_small_vertexMap_transverse_off_fixed {F : Type*} [NormedAddCommGr
       obtain ⟨φ, hfix, hclose, hgood⟩ := ih hUA'
       let I := {s : Finset E // s ∈ K.faces ∧ v ∈ s ∧
         (s.erase v : Set E) ⊆ A ∪ (U : Set E)}
-      have : Finite I := ((Set.toFinite K.faces).subset (fun _ hs => hs.1)).to_subtype
+      have : Finite I := ((Set.toFinite K.faces).subset (fun _ hs => (by exact hs.1))).to_subtype
       have hold : ∀ s : I, good φ (s.val.erase v) := by
         intro s
         by_cases hne : (s.val.erase v).Nonempty

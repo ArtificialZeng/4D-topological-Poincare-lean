@@ -28,6 +28,7 @@ original `p`, and countability of the original index type.  Empty and `Fin 2`
 specialisations are included.  No properness, chart-family transport, radial
 family or `Ψ` object is created here.
 -/
+import Submission.P4D.Port436
 import Submission.P4D.PunctureRaySeedPrimitive
 import Submission.P4D.EndCenterControl
 import Mathlib.Topology.Compactness.SigmaCompact

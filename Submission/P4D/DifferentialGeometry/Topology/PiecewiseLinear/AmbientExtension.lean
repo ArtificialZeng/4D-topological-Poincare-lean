@@ -3,6 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Submission.P4D.Port436
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
@@ -243,7 +244,7 @@ theorem IsPLHomeomorphOn.exists_extension_on_polyhedron [FiniteDimensional ℝ E
   have hfront : C ∩ Q ⊆ frontier C := by
     rintro x ⟨hxC, hxQ⟩
     rw [frontier_eq_closure_inter_closure]
-    exact ⟨subset_closure hxC, closure_mono (fun _ hx => hx.2) hxQ⟩
+    exact ⟨subset_closure hxC, closure_mono (fun _ hx => (by exact hx.2)) hxQ⟩
   have hfixQ : EqOn f id (C ∩ Q) := fun _ hx => hfix ⟨hfront hx, hQU hx.2⟩
   have hQId : IsPLHomeomorphOn (id : E → E) Q Q :=
     isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hQ

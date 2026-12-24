@@ -26,6 +26,7 @@ empty index, an arbitrary finite index, and a genuine two-center configuration
 in the original chart with one center outside the small end; in the last case
 the produced `H` really moves that bad center.
 -/
+import Submission.P4D.Port436
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace

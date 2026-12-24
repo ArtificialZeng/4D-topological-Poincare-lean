@@ -10,6 +10,7 @@ on `D_fin := ![C.disc, F]`:
 - Exact linear product patch around `Q'.hitSphere k` with positive normal radius `r_p ≤ Q'.patchRadius k`.
 -/
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step2_DualTripleElim4D
 import Batteries.Tactic.OpenPrivate
 

@@ -3,6 +3,7 @@ Joint continuity of the existing radial compactification for uniformly bounded f
 The consumer is ACTUAL_ALPHA_SPEC.md, section 4, step 5.
 No new extension or choice of parameterwise isotopies is an input.
 -/
+import Submission.P4D.Port436
 import Submission.P4D.DifferentialGeometry.Topology.Homeomorph.RadialCompactification
 
 noncomputable section

@@ -1,6 +1,7 @@
 -- AUTO-GENERATED W4 V5 PORT from `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusOblig2B_04A_RepairedClosers.lean`
 -- by AGY #60 (`../tmp/port_torus_v5.py`). Targets `P1AStage4TorusAttachments_v5_canon`.
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusOblig2B_03B_RepairedAssembler_V5
 
 set_option maxSynthPendingDepth 3

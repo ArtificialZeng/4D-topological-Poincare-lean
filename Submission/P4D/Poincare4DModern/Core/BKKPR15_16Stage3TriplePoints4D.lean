@@ -7,6 +7,7 @@ Released under Apache 2.0 license.
 Local normal shifts and the finite triple-point iteration.
 -/
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3WhitneyMove4D
 
 set_option maxSynthPendingDepth 3

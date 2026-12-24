@@ -22,6 +22,7 @@ desired homeomorphism or tube family is used.  The puncture map below is a
 local elementary definition from injectivity; it does not import the moving
 root `PunctureClosedMargin` module.
 -/
+import Submission.P4D.Port436
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace

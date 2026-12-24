@@ -6,6 +6,7 @@ lines 17–319. The reference's unrelated fundamental-group tail fails at line 6
 under Lean 4.35. The coordinate bodies are copied and checked in this namespace;
 this file does not import or assume an object from that failed module.
 -/
+import Submission.P4D.Port436
 import Submission.P4D.DerivedHandleLink
 
 set_option autoImplicit true

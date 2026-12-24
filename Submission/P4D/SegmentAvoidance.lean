@@ -18,6 +18,7 @@ The parameterized injective two-piece path is deliberately NOT constructed in
 this file; the exact open statement is recorded in `NEXT_TARGET.md` and
 `REPORT.md`.
 -/
+import Submission.P4D.Port436
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional

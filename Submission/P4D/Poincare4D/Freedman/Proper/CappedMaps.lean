@@ -1,3 +1,4 @@
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4D.Freedman.Proper.StandardCapEnds
 
 noncomputable section
@@ -14,7 +15,7 @@ universe u v
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 theorem isOpen_capped {U : Set X} (hU : IsOpen U) : IsOpen (CappedCylinder U) :=
-  (isOpen_Iio.preimage continuous_snd).union (hU.preimage continuous_fst)
+  ((isOpen_Iio (a := (1 : unitInterval))).preimage continuous_snd).union (hU.preimage continuous_fst)
 
 /-- Exact cap-preimage identity makes the map proper at the deleted face. -/
 def capLift {U : Set X} {V : Set Y} (f : C(X, Y))

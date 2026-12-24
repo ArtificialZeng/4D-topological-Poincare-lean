@@ -2,6 +2,7 @@
 Copyright (c) 2026 DeepSeek Lean proof engineer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Submission.P4D.Port436
 import Submission.P4D.PureEndCorridor
 import Submission.P4D.DS003CorridorsReview
 import Mathlib.Analysis.InnerProductSpace.PiL2

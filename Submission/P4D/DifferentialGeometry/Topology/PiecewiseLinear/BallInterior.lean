@@ -3,6 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
+import Submission.P4D.Port436
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 import Submission.P4D.DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
@@ -23,7 +24,7 @@ theorem IsPLHomeomorphOn.image_openSimplex_stdVertices {n : ℕ} {P : Set E}
     f '' openSimplex (stdVertices n) = P \ f '' stdSimplexBoundary (n + 1) := by
   rw [openSimplex_eq_sdiff_simplexBoundary (stdVertices n) (stdVertices_affineIndependent n),
     convexHull_stdVertices, simplexBoundary_stdVertices_space,
-    hf.bijOn.injOn.image_sdiff_subset (fun _ hx => hx.1), hf.image_eq]
+    hf.bijOn.injOn.image_sdiff_subset (fun _ hx => (by exact hx.1)), hf.image_eq]
 
 theorem IsPLHomeomorphOn.closure_sdiff_image_stdSimplexBoundary {n : ℕ} {P : Set E}
     {f : (Fin (n + 2) → ℝ) → E} (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :

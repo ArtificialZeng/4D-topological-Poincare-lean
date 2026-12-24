@@ -1,6 +1,7 @@
 -- AUTO-GENERATED W4 V5 PORT from `Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusRound2Prod_04_PureStage1Closer.lean`
 -- by AGY #60 (`../tmp/port_torus_v5.py`). Targets `P1AStage4TorusAttachments_v5_canon`.
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Prod_03_Round2CapSeparation_V5
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusDirectV4_CleanAndPairing_V5
 

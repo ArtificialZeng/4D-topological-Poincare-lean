@@ -43,7 +43,7 @@ with ThreadPoolExecutor(jobs) as ex:
         for f in fin:
             m, rc, log, dt = f.result(); n = log.count("@@ERR")
             state[m] = dict(sha=sha[m], ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(dt), log=log[-60000:] if n or rc else "")
-            if rc == 0: done.add(m)
+            if rc == 0 and not (n and m.endswith('.Port436')): done.add(m)
             print(f"{len(done)}/{len(mods)} rc={rc} err={n} {dt:.0f}s {m}", flush=True)
         if time.time() - last > 480: publish(); last = time.time()
 publish()

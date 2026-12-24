@@ -1,3 +1,4 @@
+import Submission.P4D.Port436
 import Submission.P4D.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalClassRealizationLocality
 
 set_option maxSynthPendingDepth 3
@@ -74,7 +75,7 @@ theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTrans
     exact ⟨e, hex, hhom, localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
 def realizationSet (o : TangentOrientationSection M) (z : IntegralHomology M 3) : Set M :=
-  fun x => absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
+  {x | absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x}
 
 theorem localClassRealizationLocallyConstant_iff_forall_isClopen
     (o : TangentOrientationSection M) :
@@ -93,7 +94,7 @@ theorem localClassRealizationLocallyConstant_iff_forall_isClopen
       obtain ⟨U, hU, hxU, hconst⟩ := h z x
       exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy => (hconst y hy).mpr hx
   · intro h z x
-    by_cases hx : (realizationSet o z) x
+    by_cases hx : x ∈ realizationSet o z
     · exact ⟨realizationSet o z, (h z).2, hx, fun y hy => ⟨fun _ => hx, fun _ => hy⟩⟩
     · exact ⟨(realizationSet o z)ᶜ, (h z).1.isOpen_compl, hx,
         fun y hy => ⟨fun hy' => absurd hy' hy, fun hxc => absurd hxc hx⟩⟩

@@ -1,3 +1,4 @@
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4D.BasicTopology
 import Submission.P4D.Poincare4D.Freedman.Smoothing.Microbundle.ParametricOpenEmbedding
 import Mathlib.Topology.IsLocalHomeomorph
@@ -187,7 +188,8 @@ def outerAttaching : Set Euclidean4 := {x | 1 < |x 0| ∧ x ∈ expanded}
 /-- The actual sample open collar on p.313, specialized to p=1,n=4. -/
 def collar : TopologicalSpace.Opens Euclidean4 :=
   ⟨{x | (1 / 2 : ℝ) < |x 0| ∧ x ∈ expanded},
-    (isOpen_lt continuous_const ((PiLp.continuous_apply 2 _ 0).abs)).inter expanded.isOpen⟩
+    ((isOpen_lt continuous_const ((PiLp.continuous_apply 2 _ 0).abs) :
+      IsOpen {x : Euclidean4 | (1 / 2 : ℝ) < |x 0|})).inter expanded.isOpen⟩
 
 theorem core_subset_expanded : handleCore ⊆ expanded := by
   intro x hx

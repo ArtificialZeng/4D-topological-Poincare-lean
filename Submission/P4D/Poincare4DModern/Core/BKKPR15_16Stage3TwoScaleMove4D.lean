@@ -10,6 +10,7 @@ remaining local proof failures and heartbeat exhaustion. No compiled theorem
 from this module is used by the W2-P1A acceptance reduction.
 -/
 
+import Submission.P4D.Port436
 import Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage3SecondWidth4D
 
 set_option maxSynthPendingDepth 3
