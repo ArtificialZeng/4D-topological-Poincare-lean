@@ -576,8 +576,7 @@ theorem independence_of_interior [HasInvarianceOfDomain E] {x : M}
   have hg'Cont : ContinuousOn g' U₀ := by
     apply ContinuousOn.mono ?_ <| show U₀ ⊆ g.source by exact inter_subset_right
     apply ContinuousOn.comp ?_ g.continuousOn g.mapsTo
-    apply ContinuousOn.mono ?_ (fun _ _ ↦ (by trivial))
-    exact continuousOn_univ.mpr <| I.continuous
+    exact I.continuous.continuousOn
   let φ : PartialEquiv E E := f'.symm.trans g'
   have hφCont : ContinuousOn φ U := by
     simp only [PartialEquiv.coe_trans, φ]

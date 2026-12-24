@@ -478,7 +478,7 @@ theorem exists_simple_poly_of_biUnion {L : List (List Plane)}
     obtain ⟨vs, hvs, hz⟩ := hzU
     refine mem_biUnion hvs ⟨hz, fun hmem => hzC ?_⟩
     rw [hflat]
-    exact mem_biUnion (by exact hvs) hmem
+    exact mem_iUnion₂.mpr ⟨vs, hvs, hmem⟩
   have hclosed : IsClosed (cover (L.flatMap segsOf)) :=
     Set.Finite.isClosed_biUnion (L.flatMap segsOf).finite_toSet fun P _ =>
       (isCompact_segment P.1 P.2).isClosed

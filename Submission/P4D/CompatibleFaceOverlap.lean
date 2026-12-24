@@ -27,9 +27,9 @@ theorem stdSimplex_δ_comp_δ_succAbove {n : ℕ}
     (a : Fin (n + 3)) (b : Fin (n + 2)) :
     stdSimplex.{u}.δ b ≫ stdSimplex.δ a =
       stdSimplex.δ (b.predAbove a) ≫ stdSimplex.δ (a.succAbove b) := by
-  change stdSimplex.map (SimplexCategory.δ b) ≫ stdSimplex.map (SimplexCategory.δ a) =
-    stdSimplex.map (SimplexCategory.δ (b.predAbove a)) ≫
-      stdSimplex.map (SimplexCategory.δ (a.succAbove b))
+  change SSet.stdSimplex.map (SimplexCategory.δ b) ≫ SSet.stdSimplex.map (SimplexCategory.δ a) =
+    SSet.stdSimplex.map (SimplexCategory.δ (b.predAbove a)) ≫
+      SSet.stdSimplex.map (SimplexCategory.δ (a.succAbove b))
   rw [← stdSimplex.map_comp, ← stdSimplex.map_comp]
   congr 1
   ext k
