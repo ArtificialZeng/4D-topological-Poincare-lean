@@ -147,7 +147,6 @@ theorem s32c_P4_pass2BGBOnePassClear_uncond : Sub32AsmP4_Pass2BGBOnePassClear :=
   let B_dom : Fin MB_fin.card → Set (Euc 2) := fun _ => Set.univ
   let B_map : Fin MB_fin.card → Euc 2 → M := fun k => discCoreMap4D (W3.toV2.M_B (eMB k).1).disc
   -- Stage-2 `GB` vertical-corridor cap bundles via compiled `BdyV2_06A.bdyV2_stage2_GB_all_corridor_data_str`!
-  let W3_sph := sub32Asm_witnessV3_to_sphereRadius W3
   have hGB_cor_all : ∀ a : Fin GB_fin.card,
       (∀ u₀ : Euc 2, ‖u₀‖ < 1 →
         (∀ j₂ : Fin (st a).toThickened.genus,
@@ -184,7 +183,7 @@ theorem s32c_P4_pass2BGBOnePassClear_uncond : Sub32AsmP4_Pass2BGBOnePassClear :=
     let U_sh : Set M := {y : M | dist (r p₀) (r y) < (9 / 20 : ℝ) * R}
     have hUsh_open : IsOpen U_sh := isOpen_lt (continuous_const.dist P.continuous_r) continuous_const
     have hCor_raw := bdyV2_stage2_GB_all_corridor_data_str Qv hLift hCorner_pw ownProbe S1 hS1_own hKind hExt
-      S2_r1 W3_sph S'.toV0SecondSphereFamilyGen hCapClear hS2_lf l (idx a).2
+      S2_r1 (sub32Asm_witnessV3_to_sphereRadius W3) S'.toV0SecondSphereFamilyGen hCapClear hS2_lf l (idx a).2
       hKext_cl hUsh_open
       (Disjoint.union_right (sub32Asm_sphere_avoid_obs_and_forS1 Qv hLift S1 S2_r1 S' l).1
         (Set.disjoint_iUnion_right.mpr fun m => (sub32Asm_sphere_avoid_obs_and_forS1 Qv hLift S1 S2_r1 S' l).2 m.1 m.2))
@@ -206,6 +205,7 @@ theorem s32c_P4_pass2BGBOnePassClear_uncond : Sub32AsmP4_Pass2BGBOnePassClear :=
       (Disjoint.union_right (sub32Asm_stage2_body_avoid_obs_and_KMB Qv hLift S1 S2_r1 W3.toV2 l (jIdx a) true).1
         (Set.disjoint_iUnion_right.mpr fun m => S2_r1.branchBodyDisjointForeignStage1 l m.1 m.2.symm (Sum.inr (jIdx a))))
       (fun y hy => (hNearShell a).1 y hy)
+    rw [sub32Asm_witnessV3_to_sphereRadius_M_B] at hCor_raw
     have hBad_sub : K_keep ∪ ⋃ a' : Fin GB_fin.card, (st a').toThickened.thickening ⊆
         K_ext ∪ (S1.T l).stage.toThickened.thickening ∪
           ⋃ m : Qv.Q.S.κ, ⋃ j'' : Fin (S1.T m).stage.toThickened.genus,

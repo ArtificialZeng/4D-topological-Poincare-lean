@@ -719,6 +719,34 @@ private lemma swP1MidJ_02D1_normReparam_fderiv_zero {w_don : ℝ} (hw0 : 0 < w_d
     rw [hasFDerivAt_pi]; intro i; fin_cases i <;> [simpa using hc0; simpa using hc1]
   exact ((EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearMap.hasFDerivAt.comp (0 : Euc 2) hpi).fderiv
 
+/-- Postcomposition of a regular annulus map with a chart. For arbitrary maps `H` and `F`: for explicit ones the kernel
+would compare the two differently bracketed compositions factor by factor. -/
+private lemma swP1MidJ_02D1_postcompose
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {U V : Set Euc4} {F : Euc4 → Euc4} {H : Euc4 → M}
+    (hU : IsOpen U) (hSub : cdx25B_annulus ⊆ U) (hF : ContDiffOn ℝ ∞ F U)
+    (hFbij : ∀ z ∈ U, Function.Bijective (fderiv ℝ F z))
+    (hV : IsOpen V) (hH : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ H V)
+    (hHbij : ∀ z ∈ V, Function.Bijective (fderiv ℝ (chartAt Euc4 (H z) ∘ H) z))
+    (hmap : ∀ z ∈ cdx25B_annulus, F z ∈ V)
+    (hinj : ∀ z₁ ∈ cdx25B_annulus, ∀ z₂ ∈ cdx25B_annulus, H (F z₁) = H (F z₂) → z₁ = z₂) :
+    ∃ A : Cdx25B2RegularAnnulus M, ∀ z, A.F z = H (F z) :=
+  ⟨{ U := U ∩ F ⁻¹' V
+     F := fun z => H (F z)
+     hU := hF.continuousOn.isOpen_inter_preimage hU hV
+     hSub := fun z hz => ⟨hSub hz, hmap z hz⟩
+     hcd := fun z hz => ((hH.contMDiffAt (hV.mem_nhds hz.2)).comp z
+       ((contMDiffOn_iff_contDiffOn.mpr hF).contMDiffAt (hU.mem_nhds hz.1))).contMDiffWithinAt
+     hbij := fun z hz => by
+       have h1 := hHbij (F z) hz.2; have h2 := hFbij z hz.1
+       have hd1 : DifferentiableAt ℝ (chartAt Euc4 (H (F z)) ∘ H) (F z) :=
+         (contMDiffAt_iff_contDiffAt.mp ((contMDiffAt_extChartAt (x := H (F z))).comp (F z)
+           (hH.contMDiffAt (hV.mem_nhds hz.2)))).differentiableAt (by simp)
+       have hd2 : DifferentiableAt ℝ F z := (hF.contDiffAt (hU.mem_nhds hz.1)).differentiableAt (by simp)
+       change Function.Bijective (fderiv ℝ ((chartAt Euc4 (H (F z)) ∘ H) ∘ F) z)
+       rw [fderiv_comp z hd1 hd2]; exact h1.comp h2
+     hinj := fun z₁ hz₁ z₂ hz₂ hEq => hinj z₁ hz₁ z₂ hz₂ hEq }, fun _ => rfl⟩
+
 /-- **Single Strictly-Monotone Donor Width-Reparam + Expansion Annulus (`swP1MidJ_02D1_donor_width_and_expand_annulus`)**:
 Replaces `A_w + A_exp` with ONE explicit `Cdx25B2RegularAnnulus M` on `T_don` (`r_1 → 1/4`, **zero `δ_box` dip**):
 - `s = 1`: `H_ref (r_1 • tgReflX2D b_q θ, ρ_w • tgReflX2D b_w ξ)`
@@ -1120,24 +1148,11 @@ theorem swP1MidJ_02D1_donor_width_and_expand_annulus
     have ho1 : 1 ≤ ‖euc4FstCLM z‖ := ho.1
     have ho2 : ‖euc4FstCLM z‖ < 3 / 2 := ho.2.1
     rw [hnorm1]; dsimp only [rFn]; exact ⟨by nlinarith only [ho1, hr1_lt], by nlinarith only [ho2, hr1_lt]⟩
-  let A_M : Cdx25B2RegularAnnulus M := {
-    U := A_euc.U ∩ F_e ⁻¹' U₁
-    F := H_don ∘ F_e
-    hU := (contMDiffOn_iff_contDiffOn.mp A_euc.hcd).continuousOn.isOpen_inter_preimage A_euc.hU hU₁
-    hSub := fun z hz => ⟨A_euc.hSub hz, (hmem_U₁ (F_e z) (hFe_box z hz).2.1 (hFe_box z hz).2.2.1).1⟩
-    hcd := fun z hz => (hHcd.contMDiffAt (hU₁.mem_nhds hz.2)).comp z
-      (A_euc.hcd.contMDiffAt (A_euc.hU.mem_nhds hz.1)) |>.contMDiffWithinAt
-    hbij := fun z hz => by
-      have h1 := hHbij (F_e z) hz.2; have h2 := hFe_bij z hz.1
-      have hd1 : DifferentiableAt ℝ (chartAt Euc4 (H_don (F_e z)) ∘ H_don) (F_e z) :=
-        (contMDiffAt_iff_contDiffAt.mp ((contMDiffAt_extChartAt (x := H_don (F_e z))).comp (F_e z)
-          (hHcd.contMDiffAt (hU₁.mem_nhds hz.2)))).differentiableAt (by simp)
-      have hd2 : DifferentiableAt ℝ F_e z := (hFe_cd.contDiffAt (hUe_open.mem_nhds hz.1)).differentiableAt (by simp)
-      change Function.Bijective (fderiv ℝ ((chartAt Euc4 (H_don (F_e z)) ∘ H_don) ∘ F_e) z)
-      rw [fderiv_comp z hd1 hd2]; exact h1.comp h2
-    hinj := fun z₁ hz₁ z₂ hz₂ hEq =>
-      A_euc.hinj hz₁ hz₂ (hH_inj ⟨(hFe_box z₁ hz₁).2.1, (hFe_box z₁ hz₁).2.2.1⟩
-        ⟨(hFe_box z₂ hz₂).2.1, (hFe_box z₂ hz₂).2.2.1⟩ hEq) }
+  obtain ⟨A_M, hA_M⟩ := swP1MidJ_02D1_postcompose (F := F_e) (H := H_don) hUe_open hSubUe hFe_cd hFe_bij
+    hU₁ hHcd hHbij (fun z hz => (hmem_U₁ (F_e z) (hFe_box z hz).2.1 (hFe_box z hz).2.2.1).1)
+    (fun z₁ hz₁ z₂ hz₂ hEq =>
+      hFe_inj (hSubUe hz₁) (hSubUe hz₂) (hH_inj ⟨(hFe_box z₁ hz₁).2.1, (hFe_box z₁ hz₁).2.2.1⟩
+        ⟨(hFe_box z₂ hz₂).2.1, (hFe_box z₂ hz₂).2.2.1⟩ hEq))
   refine ⟨A_M, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro q
     have hq1 : ‖euc4FstCLM (handleToEuc4 q.1)‖ = 1 := by
@@ -1149,7 +1164,7 @@ theorem swP1MidJ_02D1_donor_width_and_expand_annulus
       change (euc4ToEuc2Prod (euc2ProdToEuc4 (q.1.1.1, q.1.2.1))).2 = _; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
     have hσ0 : σFn 1 = 0 := Real.smoothTransition.zero_of_nonpos (by norm_num)
     have hr0' : rFn 1 = r_1 := by dsimp only [rFn]; ring
-    change H_don (F_e (handleToEuc4 q.1)) = _
+    rw [hA_M]
     dsimp only [F_e, g_hom]; rw [hq1, hq1_e, hq2_e, hσ0, hr0', div_one, sub_zero, one_smul, zero_smul, add_zero]
     exact swP1MidJ_parTorus_chord_eq_unitWidth T_don T_ref
       (by rw [norm_smul, Real.norm_of_nonneg hr1_pos.le, tgReflX2D_norm, mem_sphere_zero_iff_norm.mp q.2, mul_one]; exact hr1_lt8)
@@ -1165,20 +1180,24 @@ theorem swP1MidJ_02D1_donor_width_and_expand_annulus
       change (euc4ToEuc2Prod (euc2ProdToEuc4 _)).2 = _; rw [euc4ToEuc2Prod_euc2ProdToEuc4]
     have hσ1 : σFn (3 / 2) = 1 := Real.smoothTransition.one_of_one_le (by norm_num)
     have hr32 : rFn (3 / 2) = 1 / 4 := by dsimp only [rFn]; ring
-    change H_don (F_e _) = _
+    rw [hA_M]
     dsimp only [F_e, g_hom]
     rw [hq1, hq1_e, hq2_e, hσ1, hr32, sub_self, zero_smul, zero_add, one_smul, map_smul, smul_smul]
     norm_num
   · rintro _ ⟨z, hz, rfl⟩
+    rw [hA_M]
     exact ⟨F_e z, ⟨(hFe_box z hz).1, (hFe_box z hz).2.1, (hFe_box z hz).2.2.1⟩, rfl⟩
   · rintro _ ⟨z, hz, rfl⟩
     have hz_a : z ∈ cdx25B_annulus := ⟨hz.1, hz.2.1.le, hz.2.2⟩
     have ho := (hFe_box z hz_a).2.2.2 hz
+    rw [hA_M]
     exact ⟨F_e z, ⟨ho.1, ho.2, (hFe_box z hz_a).2.2.1⟩, rfl⟩
   · rintro _ ⟨z, hz, rfl⟩
+    rw [hA_M]
     exact ⟨torusNormalScale (1 / 2) (torusChordMap (F_e z)),
       hHalf (hmem_U₁ (F_e z) (hFe_box z hz).2.1 (hFe_box z hz).2.2.1).2, rfl⟩
   · rw [Set.disjoint_left]; rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, hEq⟩
+    rw [hA_M] at hEq
     have hz_a : z ∈ cdx25B_annulus := ⟨hz.1, hz.2.1.le, hz.2.2⟩
     have ho := (hFe_box z hz_a).2.2.2 hz
     have hf1 := (hmem_U₁ (F_e z) (hFe_box z hz_a).2.1 (hFe_box z hz_a).2.2.1).2
