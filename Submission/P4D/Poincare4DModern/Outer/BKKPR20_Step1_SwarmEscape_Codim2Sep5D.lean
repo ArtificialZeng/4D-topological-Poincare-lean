@@ -621,7 +621,7 @@ def w2SwarmEscapeProductChart
   have hinv_cont : ContinuousOn invF tgt :=
     strip.hΨ_sm.continuousOn.comp
       ((e.continuousOn_symm.comp (continuous_fst.comp (splitLastEuc 4).continuous).continuousOn
-          fun _ hz => hz.1).prodMk (continuous_snd.comp (splitLastEuc 4).continuous).continuousOn)
+          fun _ hz => (by exact hz.1)).prodMk (continuous_snd.comp (splitLastEuc 4).continuous).continuousOn)
       fun _ hz => ⟨Set.mem_univ _, hz.2⟩
   exact {
     toFun := toF
@@ -693,7 +693,7 @@ lemma w2SwarmEscapeProductChart_props
     let fst5 : Euc5 →L[ℝ] Euc4 := (ContinuousLinearMap.fst ℝ Euc4 ℝ).comp (splitLastEuc 4).toContinuousLinearMap
     let snd5 : Euc5 →L[ℝ] ℝ := (ContinuousLinearMap.snd ℝ Euc4 ℝ).comp (splitLastEuc 4).toContinuousLinearMap
     exact strip.hΨ_sm.comp
-      ((hes_sm.comp fst5.contDiff.contMDiff.contMDiffOn fun _ hz => hz.1).prodMk
+      ((hes_sm.comp fst5.contDiff.contMDiff.contMDiffOn fun _ hz => (by exact hz.1)).prodMk
         snd5.contDiff.contMDiff.contMDiffOn)
       fun _ hz => ⟨Set.mem_univ _, hz.2⟩
   have hma : e_box ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc5)) ∞ M :=

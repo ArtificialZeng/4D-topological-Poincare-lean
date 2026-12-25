@@ -2837,6 +2837,7 @@ lemma swarmParTorusMap_mem_whitneyQuarter_iff (sgnV1 : Bool) {α ρ : ℝ}
     exact ⟨by simp [euc2ProdToEuc4, torusBaseE0, hp1.le], by simp [euc2ProdToEuc4, torusBaseE0],
            by simp [euc2ProdToEuc4, torusBaseE0, hp2.le], by simp [euc2ProdToEuc4, torusBaseE0]⟩
 
+set_option maxHeartbeats 1600000 in
 lemma swarmParTorusMap_disjoint_whitneyQuarter (sgnV1 : Bool) {α ρ : ℝ}
     (hα : |α| ≤ 1 / 16) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 32) :
     Disjoint (swarmParTorusMap sgnV1 α ρ '' modelPuncturedTorus4D) DiffTop.ModelWhitneyQuarter := by

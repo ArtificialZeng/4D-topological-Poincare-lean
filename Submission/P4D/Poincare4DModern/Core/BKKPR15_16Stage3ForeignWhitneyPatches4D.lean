@@ -114,12 +114,12 @@ theorem stage3_exists_foreign_whitney_exact_patches
     have hi : i ∈ J := ⟨α p,⟨q,hq,he.symm⟩,⟨p,hp,rfl⟩⟩
     exact Set.mem_iUnion₂.mpr ⟨i,hi,⟨(p,q),⟨hp,hq,he⟩,rfl⟩⟩
   let Z (a : τ × Euc 2) := Prod.snd '' {b ∈ T | b.2 ≠ a.2}
-  have hZ (a : τ × Euc 2) : (Z a).Finite := (hT.subset (fun _ h => h.1)).image _
+  have hZ (a : τ × Euc 2) : (Z a).Finite := (hT.subset (fun _ h => (by exact h.1))).image _
   let V (a : τ × Euc 2) := U a.1 ∩ parabLensInt2D ∩ (Z a)ᶜ ∩ (β a.1) ⁻¹' Bᶜ
   have hV (a : τ × Euc 2) : IsOpen (V a) := by
     have hO : IsOpen (U a.1 ∩ parabLensInt2D ∩ (Z a)ᶜ) :=
       ((hU a.1).inter isOpen_parabLensInt2D).inter (hZ a).isClosed.isOpen_compl
-    exact ((hβ a.1).continuousOn.mono (fun _ h => h.1.1)).isOpen_inter_preimage hO hB.isOpen_compl
+    exact ((hβ a.1).continuousOn.mono (fun _ h => (by exact h.1.1))).isOpen_inter_preimage hO hB.isOpen_compl
   have hcen (a : T) : a.1.2 ∈ V a.1 := by
     obtain ⟨p,hp,hq,he⟩ := a.2
     refine ⟨⟨⟨hLU a.1.1 hq,(hint p hp a.1.1 a.1.2 hq he).2⟩,?_⟩,?_⟩

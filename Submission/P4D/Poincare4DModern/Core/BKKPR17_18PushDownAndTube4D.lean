@@ -1191,7 +1191,7 @@ theorem smooth_cap_tube_into_gropes
           LinearMap.ext fun x => eqv.symm_apply_apply x⟩, rfl⟩
       exact ((LinearMap.isUnit_iff_isUnit_det _).mp hunit).ne_zero
     have hFneck_cd : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ F_neck U_nk :=
-      (hφ_cd k).comp ((hcd0.mono fun _ hz => hz.1.1).contMDiffOn) (fun _ hz => hz.1.2)
+      (hφ_cd k).comp ((hcd0.mono fun _ hz => (by exact hz.1.1)).contMDiffOn) (fun _ hz => hz.1.2)
     have hFneck_bij : ∀ z ∈ U_nk, Function.Bijective (fderiv ℝ (chartAt Euc4 (F_neck z) ∘ F_neck) z) := fun z hz => by
       let e := chartAt Euc4 (F_neck z)
       have hφ_at : ContDiffAt ℝ ∞ (e ∘ φ_tube k) (tubeNeck4D 1 (L k) (wScale k) z) :=
@@ -1200,7 +1200,7 @@ theorem smooth_cap_tube_into_gropes
             (e.open_source.mem_nhds (mem_chart_source Euc4 _))).comp (tubeNeck4D 1 (L k) (wScale k) z)
             ((hφ_cd k).contMDiffAt ((hUtube_open k).mem_nhds hz.1.2)))
       have ht_at : ContDiffAt ℝ ∞ (tubeNeck4D 1 (L k) (wScale k)) z :=
-        (hcd0.mono fun _ hw => hw.1.1).contDiffAt (hUnk_open.mem_nhds hz)
+        (hcd0.mono fun _ hw => (by exact hw.1.1)).contDiffAt (hUnk_open.mem_nhds hz)
       have h1 := hφ_bij k (tubeNeck4D 1 (L k) (wScale k) z) hz.1.2
       obtain ⟨u, hu⟩ := (LinearMap.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hz.2)
       have h2_inj : Function.Injective (fderiv ℝ (tubeNeck4D 1 (L k) (wScale k)) z) := fun a b hab => by

@@ -1041,10 +1041,13 @@ private lemma w2_swarm_stepB_lower_q_5d
     Metric.closedBall_subset_closedBall (by linarith [hr0_pos i, hr0_lt i]) hz.1
   have hDq_cpt : ∀ i, IsCompact (D_q_z i) := fun i =>
     (isCompact_closedBall (0 : Euc5) (r_0 i)).of_isClosed_subset
-      (Metric.isClosed_closedBall.inter
-        ((isClosed_eq (EuclideanSpace.proj (2 : Fin 5)).continuous continuous_const).inter
-          ((isClosed_eq (EuclideanSpace.proj (3 : Fin 5)).continuous continuous_const).inter
-            (isClosed_eq (EuclideanSpace.proj (4 : Fin 5)).continuous continuous_const))))
+      (IsClosed.inter (s₁ := Metric.closedBall (0 : Euc5) (r_0 i))
+        (s₂ := {z : Euc5 | z 2 = 0 ∧ z 3 = 0 ∧ z 4 = 0}) Metric.isClosed_closedBall
+        (IsClosed.inter (s₁ := {z : Euc5 | z 2 = 0}) (s₂ := {z : Euc5 | z 3 = 0 ∧ z 4 = 0})
+          (isClosed_eq (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 5)).continuous continuous_const)
+          (IsClosed.inter (s₁ := {z : Euc5 | z 3 = 0}) (s₂ := {z : Euc5 | z 4 = 0})
+            (isClosed_eq (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 5)).continuous continuous_const)
+            (isClosed_eq (EuclideanSpace.proj (𝕜 := ℝ) (4 : Fin 5)).continuous continuous_const))))
       (fun _ hz => hz.1)
   have hDq_fl_pos : ∀ i, ∀ z ∈ D_q_z i, ∀ u ≥ 0,
       Φ_i i u ((φ_q i).symm z) = (φ_q i).symm (Real.exp (-2 * u) • z) ∧

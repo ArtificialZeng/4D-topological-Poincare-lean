@@ -38,9 +38,9 @@ theorem integralZeroAugmentation_vertex (x : X) :
   change integralPointZeroEquiv (integralSingularHomologyMap 0 (.const X PUnit.unit)
     (integralZeroChainClass (integralVertexChain x))) = _
   rw [integralZeroChainClass_map, integralVertexChain_map]
-  change Finsupp.uniqueLinearEquiv ℤ ℤ PUnit.unit
+  change Finsupp.uniqueLinearEquiv ℤ ℤ (PUnit.unit : PUnit.{u + 1})
     (integralTotallyDisconnectedZeroEquiv (integralZeroChainClass
-      (integralVertexChain PUnit.unit))) = _
+      (integralVertexChain (PUnit.unit : PUnit.{u + 1})))) = _
   rw [integralTotallyDisconnectedZeroEquiv_vertex]
   simp [Finsupp.uniqueLinearEquiv]
 

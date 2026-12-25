@@ -227,6 +227,7 @@ structure W2SwarmBeltCircleData5D
         a_low ≤ Dg.F_self (Φ t (γ θ).1).1 ∧
         Dg.F_self (Φ t (γ θ).1).1 ≤ 5 / 2)
 
+set_option maxHeartbeats 1600000 in
 /-- Unified directed construction of a single smooth embedded belt-crossing circle in `M_{5/2}`
 for a directed index-1 critical point `p`, avoiding any finite family `C_avoid` of smooth
 `2π`-periodic circles in `M_{5/2}`. -/
@@ -1127,7 +1128,7 @@ theorem w2_swarm_belt_circle_family_5d
   -- Countable enumeration of `I_all := I₁ ⊕ I₄` into `ℕ`:
   let I_all := I₁ ⊕ I₄
   have hI₁_cnt : Countable I₁ :=
-    (S.toBoundedSpread.crit_countable.mono fun w hw => hw.1).to_subtype
+    (S.toBoundedSpread.crit_countable.mono fun w hw => (by exact hw.1)).to_subtype
   have hI₄_cnt : Countable I₄ :=
     (S.toBoundedSpread.crit_countable.mono fun w hw => hw.1).to_subtype
   haveI : Countable I_all := instCountableSum

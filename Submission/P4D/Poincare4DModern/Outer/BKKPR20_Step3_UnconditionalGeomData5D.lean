@@ -2305,8 +2305,8 @@ theorem exists_rel_generic_immersion_fixing_annulus_4d
     by_cases hne : P_mid.Nonempty
     · have hd_c : ContinuousOn (fun q : Euc 2 × Euc 2 => dist (g₁ q.1) (g₁ q.2)) P_mid :=
         continuous_dist.comp_continuousOn
-          (((hg₁_sm.continuousOn.mono hD2_V).comp continuousOn_fst (fun _ hq => mem_closedBall_zero_iff.mpr hq.1.1.2)).prodMk
-            ((hg₁_sm.continuousOn.mono hD2_V).comp continuousOn_snd (fun _ hq => mem_closedBall_zero_iff.mpr hq.1.2.2)))
+          (((hg₁_sm.continuousOn.mono hD2_V).comp continuousOn_fst (fun _ hq => mem_closedBall_zero_iff.mpr (by exact hq.1.1.2))).prodMk
+            ((hg₁_sm.continuousOn.mono hD2_V).comp continuousOn_snd (fun _ hq => mem_closedBall_zero_iff.mpr (by exact hq.1.2.2))))
       obtain ⟨q₀, hq₀, hq₀_min⟩ := hPmid_cpt.exists_isMinOn hne hd_c
       have hpos : 0 < dist (g₁ q₀.1) (g₁ q₀.2) := dist_pos.mpr fun hEq => by
         rw [hg₁_fix q₀.1 hq₀.1.1.1, hg₁_fix q₀.2 hq₀.1.2.1] at hEq

@@ -1261,7 +1261,7 @@ lemma isOpen_boostParabOpen (r₀ δ : ℝ) : IsOpen (boostParabOpen r₀ δ) :=
   have hopenR : IsOpen {x : Euc4 | 0 < boostParabRadius x} := isOpen_lt continuous_const hR
   have hInv : ContinuousOn (fun x : Euc4 => |1 - (boostParabRadius x)⁻¹|)
       {x : Euc4 | 0 < boostParabRadius x} :=
-    (continuousOn_const.sub (hR.continuousOn.inv₀ fun x hx => hx.ne')).abs
+    (continuousOn_const.sub (hR.continuousOn.inv₀ fun x hx => (by exact hx.ne'))).abs
   have h3_open : IsOpen ({x : Euc4 | 0 < boostParabRadius x} ∩
       {x : Euc4 | |1 - (boostParabRadius x)⁻¹| < (1 + δ) * (r₀ / 2)}) :=
     hInv.isOpen_inter_preimage hopenR isOpen_Iio

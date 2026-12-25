@@ -1606,6 +1606,7 @@ lemma swarmBlendNeckShifted_hitPole (η : ℝ) :
   ext i; fin_cases i <;>
     simp [DiffTop.cliffordParam, euc2ProdToEuc4, rotAngle2D, torusBaseE0]
 
+set_option maxHeartbeats 1600000 in
 lemma swarmBlendNeckShifted_inter_whitneyQuarter_iff (η : ℝ) {x : SphereS2}
     (hx : x ∈ swarmContractionNeck) :
     swarmBlendNeckShifted η (x.1, 0) ∈ DiffTop.ModelWhitneyQuarter ↔ x = swarmContractionHitPole := by

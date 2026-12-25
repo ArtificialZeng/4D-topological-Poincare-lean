@@ -97,9 +97,17 @@ def rnd(i):
         if x["shard"] == 0: commit = x["commit"]
     if i < 0: return jsave(B / "state.json", state)
     if commit: subprocess.run(f"git fetch -q origin {commit} && git checkout -q {commit} -- Submission", shell=True)
-    # These two runs passed on only one of the output files of each file that uses `module`.
-    state = {m: s for m, s in state.items() if not (s.get("run") in ("51723073343", "51727371495") and src(m).exists() and re.search(r"^module\b", src(m).read_text(), re.M))}
-    mods, dep, sha, size = graph(); cur = {m: s for m, s in state.items() if m in sha and s["sha"] == sha[m]}
+    mods, dep, sha, size = graph()
+    # A file that uses `module` stores addresses into the output of its imports: redo it when one of those was redone.
+    ismod = {m for m in mods if re.search(r"^module\b", src(m).read_text(), re.M)}; drop = set(); T = lambda m: state[m].get("t", 0)
+    old = {"51723073343", "51727371495"} # passed on only one of the output files of such a file
+    for m in mods:
+        if m in ismod and m in state and (state[m].get("run") in old or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
+    newest = max([T(m) for m in ismod if m in state], default=0)
+    drop |= {m for m, s in state.items() if not s["ok"] and ("region_reader" in s["log"] and T(m) < newest or s.get("run") != RUN)}
+    if drop: print(f"to redo because of their imports: {len(drop)}")
+    state = {m: s for m, s in state.items() if m not in drop}
+    cur = {m: s for m, s in state.items() if m in sha and s["sha"] == sha[m]}
     done = {m for m, s in cur.items() if s["ok"] and (not s["n"] or s.get("run") == RUN)}; bad = {m for m, s in cur.items() if not s["ok"] and s.get("run") == RUN}
     cost = {m: (size[m] / 1e6 * 780 + 9) / (20 if os.environ.get("SWARM_TEST") else 1) for m in mods}
     for m, s in cur.items():
@@ -115,7 +123,7 @@ def rnd(i):
     # my own fresh results that have been merged are no longer needed as separate files
     for p in RES.glob("*.json"):
         s = json.loads(p.read_text()); m = p.name[:-5]
-        if m in sha and s["sha"] != sha[m] or m in done: p.unlink(missing_ok=True)
+        if m in sha and s["sha"] != sha[m] or m in done or m in drop: p.unlink(missing_ok=True)
     have = [m for m in avail if olean(m).exists()]
     jsave(B / "queue.json", dict(mods=mine, have=have, redo=[m for m in have if m not in done], dep={m: dep[m] for m in mine})); (B / "reserved.json").unlink(missing_ok=True); jsave(B / "state.json", state)
     left = len(mods) - len(done); end = T0 + (i + 1) * DT

@@ -2065,8 +2065,8 @@ private lemma compose_box_morse_chart_5d
   have hφ_src_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ φ.source :=
     (hφ_sm.mono (t := φ_r.source) fun _ hy => (by exact hy.1)).contMDiffOn.comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
   have hφ_tgt_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ.symm φ.target :=
-    (hes_sm.mono (t := φ_r.source) fun _ hy => hcb_R (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith) (by exact hy.2)))).comp
-      (hφs_sm.mono fun _ hz => hz.1.1).contMDiffOn fun _ hz => φ_r.map_target hz.1
+    (hes_sm.mono (t := φ_r.source) fun _ hy => hcb_R (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith : R / 2 ≤ R) (by exact hy.2)))).comp
+      (hφs_sm.mono (t := φ.target) fun _ hz => (by exact hz.1.1)).contMDiffOn fun _ hz => φ_r.map_target hz.1
   have hφ_ma : φ ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc5)) ∞ M :=
     mem_maximalAtlas_of_contMDiffOn φ hφ_src_sm hφ_tgt_sm
   have hcb_tgt : Metric.closedBall (0 : Euc5) r_m ⊆ φ.target := fun z hz => by

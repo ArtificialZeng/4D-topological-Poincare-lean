@@ -3173,7 +3173,7 @@ theorem exists_torus_seam_collar_4d
         (isOpen_lt (continuous_norm.comp euc4SndCLM.continuous) continuous_const))
   have hliftZ_cd : ContDiffOn ℝ ∞ liftZ U_col :=
     euc2ProdToEuc4CLM.contDiff.comp_contDiffOn
-      ((hZ_cd.comp euc4FstCLM.contDiff.contDiffOn fun _ hz => ⟨hz.1, hz.2.1⟩).prodMk
+      ((hZ_cd.comp euc4FstCLM.contDiff.contDiffOn fun _ hz => ⟨(by exact hz.1), (by exact hz.2.1)⟩).prodMk
         euc4SndCLM.contDiff.contDiffOn)
   have hliftZ_mem_Upol : ∀ z ∈ U_col, liftZ z ∈ U_pol := fun z hz => by
     have hbn := hZ_norm (euc4ToEuc2Prod z).1 ⟨hz.1, hz.2.1⟩

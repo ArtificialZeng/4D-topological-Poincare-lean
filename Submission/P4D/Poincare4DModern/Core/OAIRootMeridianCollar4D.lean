@@ -92,7 +92,10 @@ theorem SmoothModelSurfaceStage4D.exists_normalMeridianBand
       S.contMDiffOn_baseMap.continuousOn.comp contDiff_euc2ProdToEuc4.continuous.continuousOn
         (fun _ hz => hWU hz)
     have h := hcd.isOpen_inter_preimage hWpre (hV.sdiff hT.isClosed)
-    refine h.inter ((isOpen_lt continuous_fst.norm continuous_const).inter ?_)
+    refine h.inter (IsOpen.inter (s := {z : Euc2 × Euc2 | ‖z.1‖ < 1})
+      (t := {z : Euc2 × Euc2 | ∀ j : Fin S.toThickened.genus,
+        punctureRadius S.toThickened.genus < ‖z.1 - punctureCenter S.toThickened.genus j‖})
+      (isOpen_lt continuous_fst.norm continuous_const) ?_)
     have heq : {z : Euc2 × Euc2 | ∀ j : Fin S.toThickened.genus,
       punctureRadius S.toThickened.genus < ‖z.1 - punctureCenter S.toThickened.genus j‖} =
       ⋂ j : Fin S.toThickened.genus, {z | punctureRadius S.toThickened.genus <

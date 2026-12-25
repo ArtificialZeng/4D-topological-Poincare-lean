@@ -752,7 +752,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           (hrγ.mono (Set.Icc_subset_Icc hs₁.1 (hu₂_mem.1.2.trans hs₂.2))) ⟨by linarith, hgt.le⟩
         have hc_lt : c < u₂ := lt_of_le_of_ne hc.2 fun hEq => by rw [hEq] at hceq; linarith
         have hc_mem : c ∈ S_hi := ⟨⟨hc.1, hc.2.trans hu₂_mem.1.2⟩, by linarith⟩
-        exact not_lt.mpr (csInf_le ⟨s₁, fun _ h => h.1.1⟩ hc_mem) hc_lt
+        exact not_lt.mpr (csInf_le ⟨s₁, fun _ h => (by exact h.1.1)⟩ hc_mem) hc_lt
       let S_lo : Set ℝ := {s ∈ Set.Icc s₁ u₂ | r_sm (γ s) ≤ b_sh m}
       have hSlo_ne : S_lo.Nonempty := ⟨s₁, ⟨le_rfl, hu₂_mem.1.1⟩, hr₁⟩
       have hSlo_cl : IsClosed S_lo :=
@@ -770,7 +770,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           ⟨hlt.le, by rw [hu₂_eq]; linarith⟩
         have hc_gt : u₁ < c := lt_of_le_of_ne hc.1 fun hEq => by rw [← hEq] at hceq; linarith
         have hc_mem : c ∈ S_lo := ⟨⟨hu₁_mem.1.1.trans hc.1, hc.2⟩, by linarith⟩
-        exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => h.1.2⟩ hc_mem) hc_gt
+        exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => (by exact h.1.2)⟩ hc_mem) hc_gt
       have hX_seg : IsPosCollinearCurve X γ u₁ u₂ := by
         refine ⟨hγ.1.mono (Set.Icc_subset_Icc (hs₁.1.trans hu₁_mem.1.1) (hu₂_mem.1.2.trans hs₂.2)),
           fun t ht => ?_⟩
@@ -779,11 +779,11 @@ theorem w2_swarm_escape_moat_shell_spread_5d
         have hgt_b : b_sh m < r_sm (γ t) := by
           by_contra hle; push Not at hle
           have : t ∈ S_lo := ⟨⟨hu₁_mem.1.1.trans ht.1.le, ht.2.le⟩, hle⟩
-          exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => h.1.2⟩ this) ht.1
+          exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => (by exact h.1.2)⟩ this) ht.1
         have hlt_a : r_sm (γ t) < a_sh (m + 1) := by
           by_contra hge; push Not at hge
           have : t ∈ S_hi := ⟨⟨hu₁_mem.1.1.trans ht.1.le, ht.2.le.trans hu₂_mem.1.2⟩, hge⟩
-          exact not_lt.mpr (csInf_le ⟨s₁, fun _ h => h.1.1⟩ this) ht.2
+          exact not_lt.mpr (csInf_le ⟨s₁, fun _ h => (by exact h.1.1)⟩ this) ht.2
         obtain ⟨c, hc_pos, hd⟩ := hγ.2 t ht_oo
         refine ⟨c, hc_pos, fun e he hsrc => ?_⟩
         have hcv : chartVec e X_new.toFun (e (γ t)) = chartVec e X.toFun (e (γ t)) := by
@@ -807,7 +807,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           (hrγ.mono (Set.Icc_subset_Icc hs₂.1 (hu₂_mem.1.2.trans hs₁.2))) ⟨hlt.le, by linarith⟩
         have hc_lt : c < u₂ := lt_of_le_of_ne hc.2 fun hEq => by rw [hEq] at hceq; linarith
         have hc_mem : c ∈ S_lo := ⟨⟨hc.1, hc.2.trans hu₂_mem.1.2⟩, by linarith⟩
-        exact not_lt.mpr (csInf_le ⟨s₂, fun _ h => h.1.1⟩ hc_mem) hc_lt
+        exact not_lt.mpr (csInf_le ⟨s₂, fun _ h => (by exact h.1.1)⟩ hc_mem) hc_lt
       let S_hi : Set ℝ := {s ∈ Set.Icc s₂ u₂ | a_sh (m + 1) ≤ r_sm (γ s)}
       have hShi_ne : S_hi.Nonempty := ⟨s₂, ⟨le_rfl, hu₂_mem.1.1⟩, hr₂⟩
       have hShi_cl : IsClosed S_hi :=
@@ -825,7 +825,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           ⟨by rw [hu₂_eq]; linarith, hgt.le⟩
         have hc_gt : u₁ < c := lt_of_le_of_ne hc.1 fun hEq => by rw [← hEq] at hceq; linarith
         have hc_mem : c ∈ S_hi := ⟨⟨hu₁_mem.1.1.trans hc.1, hc.2⟩, by linarith⟩
-        exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => h.1.2⟩ hc_mem) hc_gt
+        exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => (by exact h.1.2)⟩ hc_mem) hc_gt
       have hX_seg : IsPosCollinearCurve X γ u₁ u₂ := by
         refine ⟨hγ.1.mono (Set.Icc_subset_Icc (hs₂.1.trans hu₁_mem.1.1) (hu₂_mem.1.2.trans hs₁.2)),
           fun t ht => ?_⟩
@@ -834,11 +834,11 @@ theorem w2_swarm_escape_moat_shell_spread_5d
         have hgt_b : b_sh m < r_sm (γ t) := by
           by_contra hle; push Not at hle
           have : t ∈ S_lo := ⟨⟨hu₁_mem.1.1.trans ht.1.le, ht.2.le.trans hu₂_mem.1.2⟩, hle⟩
-          exact not_lt.mpr (csInf_le ⟨s₂, fun _ h => h.1.1⟩ this) ht.2
+          exact not_lt.mpr (csInf_le ⟨s₂, fun _ h => (by exact h.1.1)⟩ this) ht.2
         have hlt_a : r_sm (γ t) < a_sh (m + 1) := by
           by_contra hge; push Not at hge
           have : t ∈ S_hi := ⟨⟨hu₁_mem.1.1.trans ht.1.le, ht.2.le⟩, hge⟩
-          exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => h.1.2⟩ this) ht.1
+          exact not_lt.mpr (le_csSup ⟨u₂, fun _ h => (by exact h.1.2)⟩ this) ht.1
         obtain ⟨c, hc_pos, hd⟩ := hγ.2 t ht_oo
         refine ⟨c, hc_pos, fun e he hsrc => ?_⟩
         have hcv : chartVec e X_new.toFun (e (γ t)) = chartVec e X.toFun (e (γ t)) := by
@@ -877,7 +877,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           by_cases hkm : k = m
           · subst hkm
             have : t ∈ E := ⟨Set.Ioo_subset_Icc_self ht_oo, hk.1.le, hk.2.le⟩
-            exact not_lt.mpr (csInf_le ⟨t₁, fun _ h => h.1.1⟩ this) ht.2
+            exact not_lt.mpr (csInf_le ⟨t₁, fun _ h => (by exact h.1.1)⟩ this) ht.2
           · exact hunique k hkm t (Set.Ioo_subset_Icc_self ht_oo) hk
         have hcv : chartVec e X_new.toFun (e (γ t)) = chartVec e X.toFun (e (γ t)) := by
           unfold chartVec; rw [e.left_inv hsrc, hX_out (γ t) hout]
@@ -893,7 +893,7 @@ theorem w2_swarm_escape_moat_shell_spread_5d
           by_cases hkm : k = m
           · subst hkm
             have : t ∈ E := ⟨Set.Ioo_subset_Icc_self ht_oo, hk.1.le, hk.2.le⟩
-            exact not_lt.mpr (le_csSup ⟨t₂, fun _ h => h.1.2⟩ this) ht.1
+            exact not_lt.mpr (le_csSup ⟨t₂, fun _ h => (by exact h.1.2)⟩ this) ht.1
           · exact hunique k hkm t (Set.Ioo_subset_Icc_self ht_oo) hk
         have hcv : chartVec e X_new.toFun (e (γ t)) = chartVec e X.toFun (e (γ t)) := by
           unfold chartVec; rw [e.left_inv hsrc, hX_out (γ t) hout]

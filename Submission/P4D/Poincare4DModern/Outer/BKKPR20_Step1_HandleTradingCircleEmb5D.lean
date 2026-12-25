@@ -1399,7 +1399,10 @@ private lemma push_timeDep_vf_5d
             have heq : (ContinuousLinearMap.id ℝ Euc4).prod (0 : Euc4 →L[ℝ] ℝ) = ContinuousLinearMap.inl ℝ Euc4 ℝ := by
               ext u <;> simp
             rwa [heq] at h1
-          exact mfderiv_eq_fderiv.trans (hdiff_ψ.hasFDerivAt.comp (e₄ (π_M4 x)) hinl).fderiv
+          have hcompF : HasFDerivAt (fun u : Euc4 => ψ_loc (u, F x))
+              ((fderiv ℝ ψ_loc (e₄ (π_M4 x), F x)).comp (ContinuousLinearMap.inl ℝ Euc4 ℝ)) (e₄ (π_M4 x)) :=
+            hdiff_ψ.hasFDerivAt.comp (e₄ (π_M4 x)) hinl
+          exact (HasFDerivAt.hasMFDerivAt hcompF).mfderiv
         rw [hfd_slice]
         change fderiv ℝ ψ_loc (e₄ (π_M4 x), F x) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ (π_M4 x) v, 0) = _
         have hcv4 : mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ (π_M4 x) v =
@@ -1637,9 +1640,9 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
     dsimp only [Ω] at hxi hxj
     simp only [hZi_ne, hZj_ne, ↓reduceIte] at hxi hxj
     have h1 : Metric.infDist x (Z_other i) ≤ Metric.infDist x (Γ j) :=
-      Metric.infDist_le_infDist_of_subset (Set.subset_biUnion_of_mem hij.symm) (hΓ_ne j)
+      Metric.infDist_le_infDist_of_subset (fun _ hx => Set.mem_iUnion₂.mpr ⟨j, hij.symm, hx⟩) (hΓ_ne j)
     have h2 : Metric.infDist x (Z_other j) ≤ Metric.infDist x (Γ i) :=
-      Metric.infDist_le_infDist_of_subset (Set.subset_biUnion_of_mem hij) (hΓ_ne i)
+      Metric.infDist_le_infDist_of_subset (fun _ hx => Set.mem_iUnion₂.mpr ⟨i, hij, hx⟩) (hΓ_ne i)
     have hxi2 : Metric.infDist x (Γ i) < Metric.infDist x (Z_other i) := hxi.2
     have hxj2 : Metric.infDist x (Γ j) < Metric.infDist x (Z_other j) := hxj.2
     linarith
@@ -1873,7 +1876,10 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
           have heq : (ContinuousLinearMap.id ℝ Euc4).prod (0 : Euc4 →L[ℝ] ℝ) = ContinuousLinearMap.inl ℝ Euc4 ℝ := by
             ext u <;> simp
           rwa [heq] at h1
-        exact mfderiv_eq_fderiv.trans (hψloc_diff.hasFDerivAt.comp (e₄ y₀) hinl).fderiv
+        have hcompF : HasFDerivAt (fun u : Euc4 => ψ_loc (u, s))
+            ((fderiv ℝ ψ_loc (e₄ y₀, s)).comp (ContinuousLinearMap.inl ℝ Euc4 ℝ)) (e₄ y₀) :=
+          hψloc_diff.hasFDerivAt.comp (e₄ y₀) hinl
+        exact (HasFDerivAt.hasMFDerivAt hcompF).mfderiv
       rw [hfd_slice]
       change fderiv ℝ ψ_loc (e₄ y₀, s) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ y₀ v, 0) = _
       have hcv4 : mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ y₀ v = chartVec e₄ (V i t₀).toFun (e₄ y₀) := by

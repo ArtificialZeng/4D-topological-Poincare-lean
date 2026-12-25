@@ -1051,6 +1051,7 @@ private lemma swarmModelStage_baseMap_apply (w v : Euc 2) :
     swarmModelStage.baseMap (euc2ProdToEuc4 (w, v)) =
       swarmPsiShift (a4ModelStage.baseMap (euc2ProdToEuc4 (w, v))) := rfl
 
+set_option maxHeartbeats 1600000 in
 /-- Radial-inversion seam matching `swarmModelPunctureExt (u, v)` with `swarmModelStage.baseMap`
 on the collar `1/2 < ‖u‖ ≤ 1, ‖v‖ ≤ 1`! -/
 lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
