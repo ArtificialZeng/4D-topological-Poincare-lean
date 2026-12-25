@@ -67,10 +67,10 @@ index d340c75d..81f9f9e3 100644
  
  /-- Continuous linear equivalence between continuous linear functions `𝕜ⁿ → E` and `Eⁿ`.
 diff --git a/Mathlib/Analysis/Normed/Operator/NNNorm.lean b/Mathlib/Analysis/Normed/Operator/NNNorm.lean
-index bf6ed36a..5a5261f2 100644
+index bf6ed36a..c994115b 100644
 --- a/Mathlib/Analysis/Normed/Operator/NNNorm.lean
 +++ b/Mathlib/Analysis/Normed/Operator/NNNorm.lean
-@@ -166,6 +166,59 @@ protected theorem lipschitzWith (e : E ≃SL[σ₁₂] F) : LipschitzWith ‖(e
+@@ -166,6 +166,60 @@ protected theorem lipschitzWith (e : E ≃SL[σ₁₂] F) : LipschitzWith ‖(e
  
  end ContinuousLinearEquiv
  
@@ -89,7 +89,8 @@ index bf6ed36a..5a5261f2 100644
 +    ∃ K' : ℝ≥0, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
 +  have hK : 0 < (K + 1)⁻¹ := by positivity
 +  refine ⟨((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, ?_⟩
-+  filter_upwards [eventually_nnNorm_sub_lt f (half_pos hK)] with g hg
++  filter_upwards [ball_mem_nhds f (NNReal.coe_pos.2 (half_pos hK))] with g hg
++  have hg : ‖g - f‖₊ < (K + 1)⁻¹ / 2 := mem_ball_iff_norm.1 hg
 +  refine ((hf.weaken le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK))).weaken ?_
 +  gcongr
 +  exact tsub_pos_of_lt (half_lt_self hK)
