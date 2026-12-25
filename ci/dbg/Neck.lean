@@ -2569,11 +2569,12 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
         rw [htm, hdom]
         -- the index is written out as in the goal, so that both sides agree literally
         have key := (BN ⟨⟨k, j⟩, h⟩).htor_ext_open_and_eq (ρ' k).2.1 (hρ'_rmax k j h)
+        dsimp only at key ⊢
         run_tac Lean.Elab.Tactic.withMainContext do
           let g ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
           let l ← Lean.instantiateMVars (← Lean.Meta.inferType (← Lean.Meta.getFVarFromUserName `key))
           dbgDiff g l
-        exact sorry
+        exact key
     · have hke : S1.kind k j = kindLoc k j h := dite_eq_right h
       rw [hke]; dsimp only [kindLoc]
       rw [Set.disjoint_left]
