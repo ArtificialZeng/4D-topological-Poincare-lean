@@ -6,13 +6,17 @@ def ms (type value : Expr) : MetaM Nat := do
   let type ← instantiateMVars type; let value ← instantiateMVars value
   let env ← getEnv
   let s := (collectLevelParams (collectLevelParams {} type) value).params.toList
+  let decl : Declaration ← if ← isProp type then pure (.thmDecl { name := `kslow_tmp, levelParams := s, type, value })
+    else pure (.opaqueDecl { name := `kslow_tmp, levelParams := s, type, value, isUnsafe := false, all := [`kslow_tmp] })
   let t0 ← IO.monoMsNow
-  let r := env.addDeclCore 100000000 100000 (.thmDecl { name := `kslow_tmp, levelParams := s, type, value }) none
+  -- The kernel compares its limit with everything this thread has used so far.
+  let hb := (← IO.getNumHeartbeats) + 25000000
+  let r := env.addDeclCore (USize.ofNat hb) 100000 decl none
   match r with
   | .ok e => if e.contains `kslow_tmp then return (← IO.monoMsNow) - t0 else return 0
   | .error .deterministicTimeout => return 999999
   | .error .deepRecursion => return 888888
-  | .error _ => return 0
+  | .error e => logInfo m!"kernel: {e.toMessageData {}}"; return 0
 def test (e : Expr) : MetaM Nat := do
   let type ← inferType e
   let lctx ← getLCtx
@@ -36,7 +40,7 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
   | .mdata _ b => go lim depth b
   | .lam .. => lambdaLetTelescope e fun _ b => go lim depth b
   | .letE n t v b nd =>
-    if (← isProof v) && (← test v) > lim then
+    if !(← isType v) && (← test v) > lim then
       logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
     withLetDecl n t v (nondep := nd) fun x => go lim depth (b.instantiate1 x)
   | _ =>
@@ -44,7 +48,7 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
     let mut hit := false
     for a in e.getAppArgs do
       if a.isApp || a.isLambda || a.isLet || a.isMData then
-        if ← (try isProof a catch _ => pure false) then
+        if ← (try return !(← isType a) catch _ => pure false) then
           let t ← test a
           if t > lim then hit := true; go lim (depth+1) a
     let f := e.getAppFn
