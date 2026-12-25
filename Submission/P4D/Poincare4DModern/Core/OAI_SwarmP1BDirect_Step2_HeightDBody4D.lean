@@ -76,10 +76,10 @@ theorem p1bStep2_realize_gropeTower_of_rootAtlas :
         | partiallyCapped => exact hMatch.elim
         | uncapped =>
           obtain ⟨hSites₁, hKid_term⟩ := hMatch
-          let siteEquiv₁ : Fin g₁ ≃ r₁.surface.sites.sites :=
-            (oaiHandleSites_scaled_A9_equiv g₁ hg₁ (1 / 8) (by norm_num) (by norm_num)).trans
-              (Equiv.subtypeEquiv (Equiv.refl ScaledDisk) (fun x => by rw [hSites₁]; rfl))
-          have hsiteEquiv₁_val (j : Fin g₁) : (siteEquiv₁ j).1 = p₁ j := rfl
+          obtain ⟨siteEquiv₁, hsiteEquiv₁_val⟩ :
+              ∃ e : Fin g₁ ≃ r₁.surface.sites.sites, ∀ j : Fin g₁, (e j).1 = p₁ j :=
+            ⟨(oaiHandleSites_scaled_A9_equiv g₁ hg₁ (1 / 8) (by norm_num) (by norm_num)).trans
+              (Equiv.subtypeEquiv (Equiv.refl ScaledDisk) (fun x => by rw [hSites₁]; rfl)), fun _ => rfl⟩
           obtain ⟨W_raw, Φ, hW_raw_o, hr₁_sub, hcd_euc, hbij_euc, hΦ_inj, hΦ_eq, hΦ_img, hΦ_att, hΦ_out⟩ :=
             pullback_by_oai_framedSurface_ST E r₁.surface hSites₁
           obtain ⟨hΦ_cd, hΦ_bij⟩ := p1bStep2_pullback_to_complexTwo hW_raw_o hcd_euc hbij_euc
@@ -164,7 +164,7 @@ theorem p1bStep2_realize_gropeTower_of_rootAtlas :
             rw [show r₁.surface.twists (oaiHandleSite_scaled_A9 g₁ hg₁ (1 / 8) (by norm_num) j) f = 1 from htw] at hraw
             have hmem_j : p₁ j ∈ r₁.surface.sites.sites := hSites₁.symm ▸ ⟨j, rfl⟩
             have hval_eq : (⟨p₁ j, hmem_j⟩ : r₁.surface.sites.sites) = p :=
-              Subtype.ext (congrArg Subtype.val (siteEquiv₁.apply_symm_apply p))
+              Subtype.ext ((hsiteEquiv₁_val j).symm.trans (congrArg Subtype.val (siteEquiv₁.apply_symm_apply p)))
             have hpair_eq : ((⟨p₁ j, hmem_j⟩ : r₁.surface.sites.sites), f) = (p, f) :=
               Prod.ext hval_eq rfl
             have hchart_eq : ((Tower.attach r₁ kid).terminalBoundary ⟨o, u⟩).chart =
