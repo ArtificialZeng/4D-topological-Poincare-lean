@@ -1051,7 +1051,8 @@ private lemma swarmModelStage_baseMap_apply (w v : Euc 2) :
     swarmModelStage.baseMap (euc2ProdToEuc4 (w, v)) =
       swarmPsiShift (a4ModelStage.baseMap (euc2ProdToEuc4 (w, v))) := rfl
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
+set_option cleanup.letToHave false in
 /-- Radial-inversion seam matching `swarmModelPunctureExt (u, v)` with `swarmModelStage.baseMap`
 on the collar `1/2 < ‖u‖ ≤ 1, ‖v‖ ≤ 1`! -/
 lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
@@ -2358,7 +2359,8 @@ private lemma swarmLift_body_eq_aux {K : Set M} (C : SmoothChart4D M K)
   rw [(hInj4.mono cliffordTorus_one_subset_closedBall4).image_sdiff, Set.inter_eq_right.mpr hsub]
   congr 1; exact (Set.image_comp C.scaledEmbed swarmModelPuncture.core _).symm
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
+set_option cleanup.letToHave false in
 /-- Universal lift of the shifted twisted Clifford model into any `SmoothChart4D M K`
 with `4 * C.scale < C.radius`. -/
 def swarmLiftCliffordModel {K Obs : Set M} (C : SmoothChart4D M K)

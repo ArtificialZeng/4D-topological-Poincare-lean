@@ -563,7 +563,8 @@ private structure S1BuiltNeck
     Disjoint G.K_neck
       ((Qv.Q.S.whitney k).core '' {x : ClosedD2 | r_H / 2 ≤ ‖(x : Euc 2) - (swarmS1Choice Qv k).u j‖})
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 400000 in
+set_option cleanup.letToHave false in
 /-- Step 8 standalone builder for a single tubed puncture `(k, j)` guided along `W_l ∘ Φ`. -/
 private theorem s1n_build_single_glued_neck
     (Qv : P1APreparedStage3Output_v4 η P) (hLift : SwarmCliffordModelLiftEq Qv)
