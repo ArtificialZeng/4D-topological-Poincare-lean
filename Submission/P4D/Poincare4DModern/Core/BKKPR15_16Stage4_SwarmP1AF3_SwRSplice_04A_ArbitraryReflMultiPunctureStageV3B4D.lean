@@ -889,8 +889,8 @@ theorem swRSplice04A_bw_positiveBranch_halfBranch_of_baseAndTubes
       subset_union_left).union_right (Set.disjoint_iUnion_right.mpr fun l => ?_)
     refine ((((hT_Zown j).mono ((union_subset_union (Set.image_subset_range _ _) (Set.image_subset_range _ _)))
       ((Set.subset_iUnion _ l).trans subset_union_right)).union_right
-      (Set.disjoint_right.mpr fun _ hV hT => hV.2 (hSubTop hT))).union_right
-      (Set.disjoint_right.mpr fun _ hV hT => hV.2 (hSubTop hT))).union_right
+      (Set.disjoint_right.mpr (by exact fun _ hV hT => hV.2 (hSubTop hT)))).union_right
+      (Set.disjoint_right.mpr (by exact fun _ hV hT => hV.2 (hSubTop hT)))).union_right
       ((hTop_open_disj_D j l).mono_left (union_subset_union (hT_openA j) (hT_openB j)))
   let G : SmoothModelGrope4D (extra05E_sub25_parBdry x) 1 :=
     smoothModelGropeOne_of_basis_caps S CA' CB'

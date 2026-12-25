@@ -587,8 +587,8 @@ theorem sub24_08E_whitney_donor_localChart_and_transversality
       e (W.extMap (Ψ_loc z)) ∈ loc_c.target ∧
       F_mod z ∈ loc_c.source ∧
       (torusNormalScale (1 / 2) (torusChordMap z)) ∈ swarmParTorusOpenDom} ∈ 𝓝 (0 : Euc4) := by
-    refine Filter.inter_mem hUΨ_nhds (Filter.inter_mem ?_ (Filter.inter_mem ?_ (Filter.inter_mem ?_
-      (Filter.inter_mem ?_ (Filter.inter_mem ?_ ?_)))))
+    refine Filter.Eventually.and hUΨ_nhds (Filter.Eventually.and ?_ (Filter.Eventually.and ?_ (Filter.Eventually.and ?_
+      (Filter.Eventually.and ?_ (Filter.Eventually.and ?_ ?_)))))
     · exact hFmod_cd0.continuousAt (hVc_open'.mem_nhds ⟨hFmod0_ball4, he_F0⟩)
     · exact (hec_cd0.comp 0 hFmod_cd0).continuousAt (loc_W.open_target.mem_nhds (by
         dsimp only [Function.comp_apply]; rw [← hW0_eq]
@@ -644,8 +644,8 @@ theorem sub24_08E_whitney_donor_localChart_and_transversality
         f_W (euc2ProdToEuc4 (u, 0)) ∈ V_c ∧
         W.extMap (euc2ProdToEuc4 (u, 0)) ∈ e.source ∧
         e (W.extMap (euc2ProdToEuc4 (u, 0))) ∈ loc_c.target} ∈ 𝓝 z_pole.1 := by
-      refine Filter.inter_mem ((isOpen_lt continuous_norm continuous_const).mem_nhds hz_open)
-        (Filter.inter_mem ?_ (Filter.inter_mem ?_ (Filter.inter_mem ?_ (Filter.inter_mem ?_ ?_))))
+      refine Filter.Eventually.and ((isOpen_lt continuous_norm continuous_const).mem_nhds hz_open)
+        (Filter.Eventually.and ?_ (Filter.Eventually.and ?_ (Filter.Eventually.and ?_ (Filter.Eventually.and ?_ ?_))))
       · exact hcont_u (Metric.isOpen_ball.mem_nhds (by change f_W z₀ ∈ Metric.ball 0 4; rw [hfW0]; exact hFmod0_ball4))
       · exact (SwarmV5Geom.continuous_cliffRhoSq.continuousAt.comp hcont_u)
           ((isOpen_lt continuous_id continuous_const).mem_nhds (by
@@ -1038,11 +1038,11 @@ theorem sub24_08E_actualTwoBank_splicedHandles_of_fourSegments
         · exact hV.1
         · exact hC_in_room (Or.inr hR))
     · refine ((h123_disjD_all i).union_left
-        (Set.disjoint_left.mpr fun _ hV hDi => hV.2 (Set.mem_iUnion.mpr ⟨i, hDi⟩)) |>.union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hDi => hV.2 (Set.mem_iUnion.mpr ⟨i, hDi⟩))) |>.union_left
         (hOwnD_4 i)).mono_left hF_open
     · intro j hji
       exact ((h123_disjD_all j).union_left
-        (Set.disjoint_left.mpr fun _ hV hDj => hV.2 (Set.mem_iUnion.mpr ⟨j, hDj⟩)) |>.union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hDj => hV.2 (Set.mem_iUnion.mpr ⟨j, hDj⟩))) |>.union_left
         ((hOtherD i j hji).mono_left subset_union_right)).mono_left hF_sub
   choose A_full hAF_in hAF_out hAF_room hAF_ownD hAF_othD using hJoin
   have hAF_pw : Pairwise (Disjoint on fun i : J => (A_full i).F '' cdx25B_annulus) := fun i j hij =>

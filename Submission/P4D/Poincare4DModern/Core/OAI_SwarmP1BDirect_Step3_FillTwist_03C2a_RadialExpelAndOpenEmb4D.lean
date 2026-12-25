@@ -1225,7 +1225,7 @@ theorem p1bStep3_exists_torus_coneExpel_A
     have hom' := (ft03c2_contDiff_rotAngle2D_const torusBaseE0).comp_contDiffOn
       ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp_contDiffOn hrc)
     exact ft03c2_contDiff_torusThickMap.comp_contDiffOn
-      (((hθc.mono fun _ h => h.1).prodMk hφ').prodMk (hvn.smul hom'))
+      (((hθc.mono (by exact fun _ h => h.1)).prodMk hφ').prodMk (hvn.smul hom'))
   have hH_cd : ContDiff ℝ ∞ H := contDiff_iff_contDiffAt.mpr fun z => by
     by_cases hzu : z ∈ U_A
     · exact (hrawH_cd.contDiffAt (hUA_o.mem_nhds hzu)).congr_of_eventuallyEq
@@ -1929,8 +1929,10 @@ lemma ft03c2_torusT2Support_isCompact {ε_r R_r δ_seam c_lo : ℝ}
         ((contDiffOn_torusUnitAngle.continuousOn.comp (hφc.continuousOn.mono (by exact fun _ h => h.1.1.1))
           fun z h => show (torusThickInvPhi z) 0 < 1 by have : (torusThickInvPhi z) 0 < 0 := h.1.2; linarith).prodMk
         (contDiffOn_torusUnitAngle.continuousOn.comp
-          (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
-              (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
+          (((hvn_c.mono (by
+            exact fun _ h => h.1.1.1)).inv₀ (by
+            exact fun z h =>
+              (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne')).smul
             (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1))).neg
           fun z h => by
             show (-(‖torusThickInvV z‖⁻¹ • torusThickInvV z)) 0 < 1
@@ -1957,8 +1959,10 @@ lemma ft03c2_torusT2Support_isCompact {ε_r R_r δ_seam c_lo : ℝ}
         ((contDiffOn_torusUnitAngle.continuousOn.comp (hθc.continuousOn.mono (by exact fun _ h => h.1.1.1))
           fun z h => show (torusThickInvTheta z) 0 < 1 by have : (torusThickInvTheta z) 0 < 0 := h.1.2; linarith).prodMk
         (contDiffOn_torusUnitAngle.continuousOn.comp
-          (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
-              (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
+          (((hvn_c.mono (by
+            exact fun _ h => h.1.1.1)).inv₀ (by
+            exact fun z h =>
+              (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne')).smul
             (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1)))
           fun z h => by
             show (‖torusThickInvV z‖⁻¹ • torusThickInvV z) 0 < 1

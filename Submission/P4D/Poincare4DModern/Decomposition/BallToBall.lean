@@ -2344,6 +2344,30 @@ private lemma admissible_elim_glue_C {n : ℕ}
     rw [he₁x, hR₁_out x.1 y (hC_notV _ hxC)]
     exact he ⟨x.1, hxC⟩ y
 
+/-- The boundary homeomorphism used in the elimination step, stated for arbitrary spaces and maps, so that the kernel
+never unfolds the explicit formulas of the ball. -/
+private lemma exists_boundary_homeo {X Y : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Y]
+    {B : Set X} (hB : IsCompact B) {r : X → X} (hr : Continuous r) (hpre : ∀ x, r x ∈ B ↔ x ∈ B)
+    (hinj : ∀ x ∈ B, ∀ y, r x = r y → x = y) (hsurj : Function.Surjective r)
+    (i : Y ≃ₜ X) (b : X ≃ₜ Y) (hib : ∀ x, i (b x) ∈ B ↔ x ∈ B) :
+    ∃ φ : B ≃ₜ B, ∀ x : B, (φ x).1 = b.symm (i.symm (r x.1)) := by
+  have : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  let f : B → B := fun x => ⟨b.symm (i.symm (r x.1)), by
+    rw [← hib, b.apply_symm_apply, i.apply_symm_apply]
+    exact (hpre x.1).2 x.2⟩
+  have hf : Continuous f :=
+    Continuous.subtype_mk (b.symm.continuous.comp (i.symm.continuous.comp (hr.comp continuous_subtype_val))) _
+  have hfi : Function.Injective f := fun x y h => by
+    have h1 : b.symm (i.symm (r x.1)) = b.symm (i.symm (r y.1)) := congrArg Subtype.val h
+    exact Subtype.ext (hinj x.1 x.2 y.1 (i.symm.injective (b.symm.injective h1)))
+  have hfs : Function.Surjective f := fun y => by
+    obtain ⟨x, hx⟩ := hsurj (i (b y.1))
+    have hxB : x ∈ B := (hpre x).1 (by rw [hx]; exact (hib y.1).2 y.2)
+    refine ⟨⟨x, hxB⟩, Subtype.ext ?_⟩
+    change b.symm (i.symm (r x)) = y.1
+    rw [hx, i.symm_apply_apply, b.symm_apply_apply]
+  exact ⟨hf.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f ⟨hfi, hfs⟩), fun _ => rfl⟩
+
 /-- Single-point elimination step of BKKPR Lemma 10.6 (incorporating Lemmas 10.7, 10.8, 10.9):
 eliminates a single point `a ∈ D.A` while keeping `r` fixed and staying inside an open
 neighborhood `Ω ⊇ D.R`. -/
@@ -2452,86 +2476,37 @@ private theorem admissible_elim_point {n : ℕ}
       D.disjoint_ballBdry_singularValues_r i hi_U hi_bdry hi_sep
   let I_r : Set (ClosedUnitBall n) := ((↑) : ↥V → ClosedUnitBall n) '' (i.symm '' SingularValues D.r)
   -- Step 5: Construct `j : Dⁿ ≃ₜ s⁻¹(V)` via the Alexander Trick.
-  let rBdryFun : BallBdry n → BallBdry n := fun x =>
-    ⟨D.r x.1, by
-      have : x.1 ∈ D.r ⁻¹' BallBdry n := D.r_preimage_bdry.symm ▸ x.2
-      exact this⟩
-  have hrBdry_cont : Continuous rBdryFun :=
-    Continuous.subtype_mk (D.r.continuous.comp continuous_subtype_val) _
-  have hrBdry_inj : Function.Injective rBdryFun := by
-    intro x₁ x₂ hEq
-    exact Subtype.ext (D.r_inj_F x₁.1 x₂.1 (congrArg Subtype.val hEq) (D.bdry_sub_F x₁.2))
-  have hrBdry_surj : Function.Surjective rBdryFun := by
-    intro y
-    obtain ⟨x, hx⟩ := D.r_surj y.1
-    have hxB : x ∈ BallBdry n := by
-      rw [← D.r_preimage_bdry]
-      exact show D.r x ∈ BallBdry n from hx ▸ y.2
-    exact ⟨⟨x, hxB⟩, Subtype.ext hx⟩
-  have : CompactSpace (BallBdry n) := isCompact_iff_compactSpace.mp (isClosed_ballBdry n).isCompact
-  let r_bdry : BallBdry n ≃ₜ BallBdry n :=
-    hrBdry_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective rBdryFun ⟨hrBdry_inj, hrBdry_surj⟩)
   -- Keep only the boundary property of the affine homeomorphism, so that the kernel never unfolds its formula.
   obtain ⟨ballHomeo, hballHomeo⟩ : ∃ b : ClosedUnitBall n ≃ₜ ↥V,
       ∀ x : ClosedUnitBall n, (b x).1 ∈ Metric.sphere a r_V ↔ x ∈ BallBdry n :=
     ⟨affineBallHomeo a hrV_pos hV_closedBall, affineBallHomeo_mem_sphere_iff a hrV_pos hV_closedBall⟩
-  let φFun : BallBdry n → BallBdry n := fun x =>
-    ⟨ballHomeo.symm (i.symm (r_bdry x).1), by
-      have hsph : (i.symm (r_bdry x).1).1 ∈ Metric.sphere a r_V := by
-        rw [← hi_bdry, i.apply_symm_apply]; exact (r_bdry x).2
-      rw [← hballHomeo]
-      simpa using hsph⟩
-  let φInv : BallBdry n → BallBdry n := fun y =>
-    r_bdry.symm ⟨i (ballHomeo y.1),
-      (hi_bdry (ballHomeo y.1)).mpr
-        ((hballHomeo y.1).mpr y.2)⟩
-  let φ : BallBdry n ≃ₜ BallBdry n :=
-    { toFun := φFun
-      invFun := φInv
-      left_inv := fun x => by
-        apply r_bdry.injective
-        change r_bdry (r_bdry.symm _) = r_bdry x
-        rw [r_bdry.apply_symm_apply]
-        apply Subtype.ext
-        simp [φFun]
-      right_inv := fun y => by
-        apply Subtype.ext
-        change ballHomeo.symm (i.symm (r_bdry (r_bdry.symm _)).1) = y.1
-        simp
-      continuous_toFun :=
-        Continuous.subtype_mk
-          (ballHomeo.symm.continuous.comp
-            (i.symm.continuous.comp (continuous_subtype_val.comp r_bdry.continuous))) _
-      continuous_invFun :=
-        r_bdry.symm.continuous.comp
-          (Continuous.subtype_mk
-            (i.continuous.comp (ballHomeo.continuous.comp continuous_subtype_val)) _) }
+  have hr_bdry_iff : ∀ x : ClosedUnitBall n, D.r x ∈ BallBdry n ↔ x ∈ BallBdry n := fun x =>
+    (Set.mem_preimage (f := D.r) (a := x) (s := BallBdry n)).symm.trans (Set.ext_iff.mp D.r_preimage_bdry x)
   obtain ⟨alex, halex⟩ : ∃ A : ClosedUnitBall n ≃ₜ ClosedUnitBall n,
-      ∀ x : BallBdry n, A x.1 = (φ x).1 := ⟨alexanderHomeo φ, alexanderHomeo_apply_ballBdry φ⟩
+      ∀ x : ClosedUnitBall n, x ∈ BallBdry n → A x = ballHomeo.symm (i.symm (D.r x)) := by
+    obtain ⟨φ, hφ⟩ := exists_boundary_homeo (r := D.r) (isClosed_ballBdry n).isCompact D.r.continuous hr_bdry_iff
+      (fun x hx y h => D.r_inj_F x y h (D.bdry_sub_F hx)) D.r_surj i ballHomeo
+      (fun x => (hi_bdry (ballHomeo x)).trans (hballHomeo x))
+    exact ⟨alexanderHomeo φ, fun x hx => (alexanderHomeo_apply_ballBdry φ ⟨x, hx⟩).trans (hφ ⟨x, hx⟩)⟩
   let j : ClosedUnitBall n ≃ₜ ↥(D.s ⁻¹' V) :=
     alex.trans (ballHomeo.trans s_V.symm)
   have hj_bdry : ∀ x : ClosedUnitBall n, x ∈ BallBdry n → D.s (j x).1 = (i.symm (D.r x)).1 := by
     intro x hx
-    have h1 : alex x = (φ ⟨x, hx⟩).1 := halex ⟨x, hx⟩
     have h2 : j x = s_V.symm (i.symm (D.r x)) := by
       change s_V.symm (ballHomeo (alex x)) = s_V.symm (i.symm (D.r x))
-      rw [h1]
-      change s_V.symm (ballHomeo (ballHomeo.symm (i.symm (r_bdry ⟨x, hx⟩).1))) =
-        s_V.symm (i.symm (D.r x))
-      rw [ballHomeo.apply_symm_apply]
-      rfl
+      rw [halex x hx, ballHomeo.apply_symm_apply]
     have h3 : s_V (j x) = i.symm (D.r x) := by rw [h2, s_V.apply_symm_apply]
     exact congrArg Subtype.val h3
   have hs1_bdry_match : ∀ y : ↥(D.s ⁻¹' V), D.s y.1 ∈ Metric.sphere a r_V →
       (i.symm (D.r (j.symm y))).1 = D.s y.1 := by
     intro y hy_sph
     have hzB : i (s_V y) ∈ BallBdry n := (hi_bdry (s_V y)).mpr hy_sph
-    let x : BallBdry n := r_bdry.symm ⟨i (s_V y), hzB⟩
-    have hrx : D.r x.1 = i (s_V y) := congrArg Subtype.val (r_bdry.apply_symm_apply ⟨i (s_V y), hzB⟩)
-    have hsjx : D.s (j x.1).1 = D.s y.1 := by
-      rw [hj_bdry x.1 x.2, hrx, i.symm_apply_apply]; rfl
-    have hjx_eq : j x.1 = y := s_V.injective (Subtype.ext hsjx)
-    have hjinv : j.symm y = x.1 := by rw [← hjx_eq, j.symm_apply_apply]
+    obtain ⟨x, hrx⟩ := D.r_surj (i (s_V y))
+    have hxB : x ∈ BallBdry n := (hr_bdry_iff x).1 (by rw [hrx]; exact hzB)
+    have hsjx : D.s (j x).1 = D.s y.1 := by
+      rw [hj_bdry x hxB, hrx, i.symm_apply_apply]; rfl
+    have hjx_eq : j x = y := s_V.injective (Subtype.ext hsjx)
+    have hjinv : j.symm y = x := by rw [← hjx_eq, j.symm_apply_apply]
     rw [hjinv, hrx, i.symm_apply_apply]; rfl
   -- Step 6: Define `s₁ : C(Dⁿ, Dⁿ)` and prove continuity.
   let s₁Fun : ClosedUnitBall n → ClosedUnitBall n := fun y =>
