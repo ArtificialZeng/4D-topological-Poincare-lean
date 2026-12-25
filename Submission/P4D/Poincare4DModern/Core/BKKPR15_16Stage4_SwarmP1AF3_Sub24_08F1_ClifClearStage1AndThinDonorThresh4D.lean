@@ -117,7 +117,8 @@ theorem sub24_08F1_cliffordCoreUnion_closed_and_clear
   · refine (hCorner_lf.subset fun l => ?_).isClosed_iUnion
       (fun l => SwarmV5Geom.v5geom_isClosed_clifford_torus Qv l)
     rw [Qv.Q.clifford_torus l]
-    exact (Set.image_mono (by exact fun z hz =>
+    exact (Set.image_mono (by
+    exact fun z hz =>
       Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
         (SwarmV5Geom.v5geom_cliffordTorus_subset_ball2 hz)))).trans
       ((Qv.Q.cornerChart l).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart l).scale_four.le)

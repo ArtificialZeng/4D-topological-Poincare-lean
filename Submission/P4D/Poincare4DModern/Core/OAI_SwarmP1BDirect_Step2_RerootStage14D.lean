@@ -405,7 +405,8 @@ theorem p1bStep2_exists_rerooted_stage1_with_torus
               fun p hp j => (hp.2 j).le))).trans subset_union_left
         · exact (iUnion_mono fun j => image_mono (show modelPuncturedTorus4DInt ⊆ modelPuncturedTorus4D from by
             rintro _ ⟨q, ⟨h1, _⟩, rfl⟩; exact ⟨q, ⟨torusPuncturedInt2D_subset h1, trivial⟩, rfl⟩)).trans subset_union_right
-        · exact (iUnion_subset fun j => image_mono (image_mono (by exact fun p hp =>
+        · exact (iUnion_subset fun j => image_mono (image_mono (by
+          exact fun p hp =>
             punctureSeam_subset_puncturedDiscBase hg j hp.1))).trans subset_union_left,
       coreSurface := coreSet', isCompact_coreSurface := hcore_cpt,
       coreSurface_subset := union_subset_union (image_mono (image_mono inter_subset_left))

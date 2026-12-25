@@ -1198,8 +1198,9 @@ theorem p1bStep3_uniDual_stage6_embedded_coreAvoid_of_outletDisks
         ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
         (fun z hz => mem_closedBall_zero_iff.mpr hz.2)
     exact hcl.image_of_continuousOn
-      (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono fun z hz =>
-        r₆.surface.sites.puncturedDisk_subset_chart (hmem_pd z hz.1 hz.2))
+      (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono (by
+      exact fun z hz =>
+        r₆.surface.sites.puncturedDisk_subset_chart (hmem_pd z hz.1 hz.2)))
   have hAbuf_sub : A_buf_surf ⊆ r₆.surface.sites.surface := by
     rintro _ ⟨z, hz, rfl⟩; exact r₆.surface.sites.plane_mem_surface (hmem_pd z hz.1 hz.2)
   have hAbuf_disj_handles : ∀ z : ℂ, r₀ - δ_buf ≤ ‖z‖ → ‖z‖ ≤ 1 →
@@ -1259,8 +1260,9 @@ theorem p1bStep3_uniDual_stage6_embedded_coreAvoid_of_outletDisks
   have hKsr2_cpt : IsCompact K_s_r2 := by
     have hpd_cl : IsClosed r₆.surface.sites.puncturedPlane := r₆.surface.sites.puncturedPlane_closed
     exact ((isCompact_closedBall (0 : ℂ) r₂).inter_right hpd_cl |>.image_of_continuousOn
-      (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono fun z hz =>
-        r₆.surface.sites.puncturedPlane_subset_chart hz.2)).union r₆.surface.sites.isCompact_handles
+      (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono (by
+      exact fun z hz =>
+        r₆.surface.sites.puncturedPlane_subset_chart hz.2))).union r₆.surface.sites.isCompact_handles
   have hKsr2_sub : K_s_r2 ⊆ r₆.surface.sites.surface := fun a ha =>
     (r₆.surface.sites.zeroSectionOver_sub hr₂_lt1.le
       (show (a, (0 : ℂ)) ∈ r₆.surface.sites.zeroSectionOver (closedDisk r₂) from ⟨ha, rfl⟩)).1
@@ -1683,8 +1685,9 @@ theorem p1bStep3_uniDual_stage6_embedded_coreAvoid_of_outletDisks
     have hf_cont : ContinuousOn f_col (closedUnitAnnulus r₀) := by
       have harg_cont : ContinuousOn (fun z : ℂ =>
           (r₆.surface.sites.planeInclusion z, uniDual_diagShift s (χ_rad ‖z‖))) (closedUnitAnnulus r₀) :=
-        (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono fun z hz =>
-          r₆.surface.sites.puncturedDisk_subset_chart (hmem_pd z (by linarith [hz.1]) hz.2)).prodMk
+        (r₆.surface.sites.diffeoOn_planeInclusion.cont.mono (by
+        exact fun z hz =>
+          r₆.surface.sites.puncturedDisk_subset_chart (hmem_pd z (by linarith [hz.1]) hz.2))).prodMk
           ((uniDual_diagShift_contDiff s).continuous.comp
             ((continuous_const.sub (Real.smoothTransition.continuous.comp
               ((continuous_norm.sub continuous_const).div_const _))))).continuousOn

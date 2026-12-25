@@ -737,7 +737,7 @@ lemma s24cNarrowParShellClUnion_sub_shell
     {η : ControlRadius} {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
     (Qv : P1APreparedStage3Output_v5 η P) :
     s24cNarrowParShellClUnion Qv ⊆ s24cParTorusShellUnion Qv :=
-  Set.iUnion_mono fun _ => Set.image_mono Set.inter_subset_left
+  Set.iUnion_mono fun _ => Set.image_mono fun _ h => h.1
 
 /-- `s24cPostStage1ShellGuard` unconditionally satisfies closedness, shell containment,
 `Cdx24FullTorProtected S1`, and exact union equivalence with `s24cParTorusShellUnion Qv`. -/

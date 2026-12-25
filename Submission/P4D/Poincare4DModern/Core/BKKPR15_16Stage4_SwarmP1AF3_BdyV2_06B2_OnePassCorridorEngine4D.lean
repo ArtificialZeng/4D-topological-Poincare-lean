@@ -2046,7 +2046,8 @@ theorem bdyV2_stage_family_onePass_corridor_pushdown
           ext p; simp [S_h]
         rw [hSeq]
         exact hP_cpt.of_isClosed_subset
-          ((((st a).contMDiffOn_torusMap j₂).continuousOn.comp hm_c.continuousOn (by exact fun p hp =>
+          ((((st a).contMDiffOn_torusMap j₂).continuousOn.comp hm_c.continuousOn (by
+          exact fun p hp =>
             (st a).torus_subset_dom j₂ ⟨p, ⟨hp.1, trivial⟩, rfl⟩)).preimage_isClosed_of_isClosed hP_cpt.isClosed hf2Krem_cpt.isClosed)
           (fun _ h => h.1)
       by_cases hne : S_h.Nonempty

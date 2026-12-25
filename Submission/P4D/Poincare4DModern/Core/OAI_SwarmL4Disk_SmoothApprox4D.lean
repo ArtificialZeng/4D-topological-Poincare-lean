@@ -1423,11 +1423,11 @@ theorem l4Disk_collar_blend_of_nullTransition
   let α₂ (u : Euc2) : ℝ := Real.smoothTransition ((‖u‖ - a₃) / (a₄ - a₃))
   have hα₁_cd : ContDiffOn ℝ ∞ α₁ {u : Euc2 | d < ‖u‖ ∧ ‖u‖ < R} :=
     Real.smoothTransition.contDiff.comp_contDiffOn
-      (((contDiffOn_norm_euc2_ne_zero.mono fun u hu => norm_pos_iff.mp (hd0.trans hu.1)).sub
+      (((contDiffOn_norm_euc2_ne_zero.mono (by exact fun u hu => norm_pos_iff.mp (hd0.trans hu.1))).sub
         contDiffOn_const).div_const _)
   have hα₂_cd : ContDiffOn ℝ ∞ α₂ {u : Euc2 | d < ‖u‖ ∧ ‖u‖ < R} :=
     Real.smoothTransition.contDiff.comp_contDiffOn
-      (((contDiffOn_norm_euc2_ne_zero.mono fun u hu => norm_pos_iff.mp (hd0.trans hu.1)).sub
+      (((contDiffOn_norm_euc2_ne_zero.mono (by exact fun u hu => norm_pos_iff.mp (hd0.trans hu.1))).sub
         contDiffOn_const).div_const _)
   let twistMap (q : Euc4) : Euc4 :=
     let uv := euc4ToEuc2Prod q

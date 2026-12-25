@@ -453,7 +453,7 @@ theorem p1bStep3_separatedCores_of_hopRad
       exact p1bStep3_symEps1Chain_mono (le_max_left _ _) (hop k t x hxt)
   have hsmall (k : OG.κ) : HasControlDiameter r (p1bEpsInt ε) (preC k) :=
     (p1bStep3_hopBall_hasControlDiam (m := max m_rad 1) (by omega)
-      ((T6' k).collar.collarMap p1bStep3_t6_anchorCollarPt)).mono (hto k)
+      ((T6' k).collar.collarMap p1bStep3_t6_anchorCollarPt)).mono (by exact fun x hx => hto k x hx)
   have hlf : LocallyFinite preC := p1bStep3_locallyFinite_of_epsInt_rooms (H5 := H5) preC hsmall
     fun k => ⟨(T6' k).collar.collarMap p1bStep3_t6_anchorCollarPt,
       Or.inl (Or.inr (mem_range_self _)), Or.inl (p1bStep3_t6_anchor_mem (T6' k)).2.2.1⟩
