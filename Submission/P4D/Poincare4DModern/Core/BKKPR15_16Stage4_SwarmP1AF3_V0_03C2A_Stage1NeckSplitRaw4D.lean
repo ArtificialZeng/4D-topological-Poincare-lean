@@ -576,6 +576,8 @@ private structure S1BuiltNeck
     Disjoint G.K_neck
       ((Qv.Q.S.whitney k).core '' {x : ClosedD2 | r_H / 2 ≤ ‖(x : Euc 2) - (swarmS1Choice Qv k).u j‖})
 
+set_option cleanup.letToHave false in
+set_option maxHeartbeats 400000 in
 /-- Step 8 standalone builder for a single tubed puncture `(k, j)` guided along `W_l ∘ Φ`. -/
 private theorem s1n_build_single_glued_neck
     (Qv : P1APreparedStage3Output_v5 η P) (hLift : SwarmCliffordModelLiftEq_v5 Qv)
@@ -741,6 +743,7 @@ private theorem s1n_build_single_glued_neck
     rw [htc0_eq]
     exact (T_end false).htor_dom_full ⟨torusBaseE0, torusBaseE0, 0,
       norm_torusBaseE0, norm_torusBaseE0, by simp, rfl⟩
+  have h0_dom : torusChordMap 0 ∈ (T_end false).torusOpenDom := Set.mem_preimage.mp h0_Utc.2
   have hUtc_open : IsOpen U_tc :=
     contDiffOn_torusChordMap.continuousOn.isOpen_inter_preimage
       (isOpen_lt euc4FstCLM.continuous.norm continuous_const) (T_end false).htor_open
@@ -750,19 +753,18 @@ private theorem s1n_build_single_glued_neck
   have hTe_bij : Function.Bijective
       (fderiv ℝ (chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘
         ((T_end false).torusMap ∘ torusChordMap)) 0) := by
-    let y0 := torusChordMap 0
-    have hTcd0 : ContDiffAt ℝ ∞ (chartAt Euc4 ((T_end false).torusMap y0) ∘ (T_end false).torusMap) y0 :=
+    have hTcd0 : ContDiffAt ℝ ∞ (chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘ (T_end false).torusMap) (torusChordMap 0) :=
       contMDiffAt_iff_contDiffAt.mp
-        (((contMDiffOn_chart (I := 𝓘(ℝ, Euc4)) (x := (T_end false).torusMap y0)).contMDiffAt
-            ((chartAt Euc4 _).open_source.mem_nhds (mem_chart_source Euc4 _))).comp y0
-          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_Utc.2)))
+        (((contMDiffOn_chart (I := 𝓘(ℝ, Euc4)) (x := (T_end false).torusMap (torusChordMap 0))).contMDiffAt
+            ((chartAt Euc4 _).open_source.mem_nhds (mem_chart_source Euc4 _))).comp (torusChordMap 0)
+          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_dom)))
     have htc_cd0 : ContDiffAt ℝ ∞ torusChordMap 0 :=
       contDiffOn_torusChordMap.contDiffAt
         ((isOpen_lt euc4FstCLM.continuous.norm continuous_const).mem_nhds h0_Utc.1)
-    change Function.Bijective (fderiv ℝ ((chartAt Euc4 ((T_end false).torusMap y0) ∘
+    change Function.Bijective (fderiv ℝ ((chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘
       (T_end false).torusMap) ∘ torusChordMap) 0)
     rw [fderiv_comp (0 : Euc4) (hTcd0.differentiableAt (by simp)) (htc_cd0.differentiableAt (by simp))]
-    exact ((T_end false).htor_bij y0 h0_Utc.2).comp
+    exact ((T_end false).htor_bij (torusChordMap 0) h0_dom).comp
       (swarmNeckGlue_torusChordMap_bijective_fderiv (w := 0) (by rw [h0_pair, norm_zero]; norm_num)
         (by rw [h0_pair, norm_zero]; norm_num))
   have hTe_eq0 : (T_end false).torusMap (torusChordMap 0) =
@@ -1712,7 +1714,10 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
       ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
         (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖}
   have hVkj_open (k : Qv.Q.S.κ) (j : Fin (swarmS1Choice Qv k).g) : IsOpen (Vkj k j) := by
-    refine (hVk_spec k).1.inter ((isOpen_lt euc4FstCLM.continuous.norm continuous_const).inter ?_)
+    refine (hVk_spec k).1.inter (IsOpen.inter (s := {z : Euc4 | ‖(euc4ToEuc2Prod z).1‖ < 1})
+      (t := {z : Euc4 | ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
+        (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖})
+      (isOpen_lt euc4FstCLM.continuous.norm continuous_const) ?_)
     have hEq : {z : Euc4 | ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
         (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖} =
         ⋂ l : {l : Fin (swarmS1Choice Qv k).g // l ≠ j},
@@ -2338,7 +2343,7 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
           rintro _ ⟨_, ⟨p, _, rfl⟩, rfl⟩ hcol
           exact ((B.base k).collarOK (ρ' k).1 (ρ' k).2.1 (ρ' k).2.2).2 m hmk.symm p hcol)
         ((B.N_small k).mono ((Set.image_mono (Set.image_mono fun p hp =>
-          hball_sub_kept k j hf hp.1.le)).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
+          hball_sub_kept k j hf (by exact hp.1.le))).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
   let kindFn (k : Qv.Q.S.κ) (j : Fin (swarmS1Choice Qv k).g) :
       SwarmStage1PunctureKind Qv (swarmS1Choice Qv k) (δ k) ((B.base k).F (ρ' k)) (tPieces k) j :=
     dite (plan.isTubed ⟨k, j⟩ = true) (kindPar k j) (kindLoc k j)
@@ -2478,10 +2483,10 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
             linarith [hp₁, hp₂, hgap, htri]
           · exact (B.N_separated hk).mono
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) hp.1.le)).trans
+                hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) (by exact hp.1.le))).trans
                 ((hKept k₁ (ρ' k₁)).2.1.trans interior_subset))
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) hp.1.le)).trans
+                hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) (by exact hp.1.le))).trans
                 ((hKept k₂ (ρ' k₂)).2.1.trans interior_subset))
       localFill_disj_foreign_stage1 := fun k m hkm j => by
         dsimp only [kindFn]
@@ -2491,7 +2496,7 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
           refine Disjoint.union_right ?_ ?_
           · exact (B.N_separated hkm).mono
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
                 ((hKept k (ρ' k)).2.1.trans interior_subset))
               ((B.base_sub m (ρ' m)).trans interior_subset)
           · rw [Set.disjoint_iUnion_right]; intro j'
@@ -2502,7 +2507,7 @@ private theorem v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw
               exact hbase_disj_foreign_tub k ⟨⟨m, j'⟩, h'⟩ hkm p hy
             · exact (B.N_separated hkm).mono
                 ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
                   ((hKept k (ρ' k)).2.1.trans interior_subset))
                 ((fillOf m j' (Bool.eq_false_iff.mpr h')).htor_sub.trans ((Set.image_mono (Set.image_mono
                   (hball_sub_kept m j' (Bool.eq_false_iff.mpr h')))).trans

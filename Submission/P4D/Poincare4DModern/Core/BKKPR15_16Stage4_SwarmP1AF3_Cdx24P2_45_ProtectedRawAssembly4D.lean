@@ -169,7 +169,7 @@ macro "cdx24P2_raw_stage_4" : tactic => `(tactic| (
             refine Disjoint.union_right ?_ ?_
             · exact (B.N_separated hkm).mono
                 ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
                   ((hKept k (ρ' k)).2.1.trans interior_subset))
                 ((B.base_sub m (ρ' m)).trans interior_subset)
             · rw [Set.disjoint_iUnion_right]; intro j'

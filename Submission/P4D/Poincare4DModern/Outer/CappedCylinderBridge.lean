@@ -42,7 +42,7 @@ def CappedCylinder (U : Set P) : Set (P × unitInterval) :=
   {z | z.2 < 1 ∨ z.1 ∈ U}
 
 lemma isOpen_cappedCylinder {U : Set P} (hU : IsOpen U) : IsOpen (CappedCylinder U) :=
-  (isOpen_Iio.preimage continuous_snd).union (hU.preimage continuous_fst)
+  ((isOpen_Iio (a := (1 : unitInterval))).preimage continuous_snd).union (hU.preimage continuous_fst)
 
 /-- Bottom boundary inclusion `P → CappedCylinder U`, `x ↦ (x, 0)`. -/
 def cappedBottom (U : Set P) : C(P, CappedCylinder U) where

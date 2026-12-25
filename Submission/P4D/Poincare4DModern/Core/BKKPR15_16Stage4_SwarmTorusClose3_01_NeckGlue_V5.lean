@@ -1061,6 +1061,7 @@ structure Close3GluedNeckTorus
       torusMap z = F_start (euc2ProdToEuc4 (u_s + r_punc • u, ρ' • v))
 
 set_option maxHeartbeats 2400000 in
+set_option cleanup.letToHave false in
 /-- **Master Width-Parameterized Neck-to-Parallel-Torus Gluing Theorem (`exists_close3_glued_parTorus_family`)**. -/
 theorem exists_close3_glued_parTorus_family
     (Qv : P1APreparedStage3Output_v5 η P) (hLift : SwarmCliffordModelLiftEq_v5 Qv)
@@ -1690,12 +1691,18 @@ theorem exists_close3_glued_parTorus_family
     htor_bij := fun _ h => h.2
     htor_inj := hInj
     hseam_glue := fun p => by
-      have hu1 := mem_sphere_zero_iff_norm.mp p.2
-      have hc := (hCollar p.1.1.1 p.1.2.1 (by linarith only [hu1]) hu1.le (mem_closedBall_zero_iff.mp p.1.2.2)).2.2
-      rw [close3SeamHomeo_torusThickMap]
+      have hu1 : ‖p.1.1.1‖ = 1 := mem_sphere_zero_iff_norm.mp p.2
+      have hc : fRaw (torusChordMap (euc2ProdToEuc4
+            ((((2 - ‖p.1.1.1‖) / 4) * ‖p.1.1.1‖⁻¹) • tgReflX2D b_q p.1.1.1, p.1.2.1))) =
+          F_start (euc2ProdToEuc4 (u_s + r_p • p.1.1.1, ρ' • p.1.2.1)) :=
+        (hCollar p.1.1.1 p.1.2.1 (by linarith only [hu1]) hu1.le (mem_closedBall_zero_iff.mp p.1.2.2)).2.2
       have hqeq : (((2 - ‖p.1.1.1‖) / 4) * ‖p.1.1.1‖⁻¹) • tgReflX2D b_q p.1.1.1 =
           (1 / 4 : ℝ) • tgReflX2D b_q p.1.1.1 := by rw [hu1]; norm_num
-      exact (hqeq ▸ hc).symm
+      rw [hqeq] at hc
+      have ht : torusThickMap (close3SeamHomeo b_q ⟨p.1.1.1, p.2⟩).1.1.1 (close3SeamHomeo b_q ⟨p.1.1.1, p.2⟩).1.2.1 p.1.2.1 =
+          torusChordMap (euc2ProdToEuc4 ((1 / 4 : ℝ) • tgReflX2D b_q p.1.1.1, p.1.2.1)) :=
+        close3SeamHomeo_torusThickMap b_q ⟨p.1.1.1, p.2⟩ p.1.2.1
+      exact hc.symm.trans (congrArg fRaw ht.symm)
     hseam_collar_eq := fun u v h1 h2 h3 =>
       let hc := hCollar u v h1 h2 h3; ⟨_, hc.1, hc.2.1, hc.2.2⟩
     hbasisA := fun p => by

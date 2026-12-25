@@ -853,7 +853,7 @@ theorem exists_swarmFreshDualPreBaseBudget
   have hAout_cpt (k : Qv.Q.S.κ) : IsCompact (A_out k) :=
     swarmGuide_isCompact_offPatch_sphere (L k) (D k).sphere (D k).regular
       zero_lt_one zero_lt_one (fun _ _ _ _ => rfl)
-      ((hK_obs k).mono_left (((L k).hW_sub.trans fun z hz => (L k).hΦ_U z hz |> hUK k) |> fun h => by
+      ((hK_obs k).mono_left (by
         rintro _ ⟨z, hz, rfl⟩; exact hUK k ((L k).hΦ_U z ((L k).hW_sub hz))))
   let K_sph (k : Qv.Q.S.κ) : Set M := (L k).Ψ '' ((D k).sphere.core '' A_out k)
   have hKsph_cpt (k : Qv.Q.S.κ) : IsCompact (K_sph k) :=

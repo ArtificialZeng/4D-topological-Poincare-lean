@@ -77,6 +77,7 @@ structure Cdx24P2BoundedBuiltNeck
       ((Qv.Q.S.whitney k).core '' {x : ClosedD2 | r_H / 2 ≤ ‖(x : Euc 2) - (swarmS1Choice Qv k).u j‖})
 
 set_option maxHeartbeats 1800000 in
+set_option cleanup.letToHave false in
 theorem cdx24P2_build_single_bounded_neck
     (Qv : P1APreparedStage3Output_v5 η P) (hLift : SwarmCliffordModelLiftEq_v5 Qv)
     {k l : Qv.Q.S.κ} (j : Fin (swarmS1Choice Qv k).g) (j_p : Fin (swarmS1Choice Qv l).g)
@@ -242,6 +243,7 @@ theorem cdx24P2_build_single_bounded_neck
     rw [htc0_eq]
     exact (T_end false).htor_dom_full ⟨torusBaseE0, torusBaseE0, 0,
       norm_torusBaseE0, norm_torusBaseE0, by simp, rfl⟩
+  have h0_dom : torusChordMap 0 ∈ (T_end false).torusOpenDom := Set.mem_preimage.mp h0_Utc.2
   have hUtc_open : IsOpen U_tc :=
     contDiffOn_torusChordMap.continuousOn.isOpen_inter_preimage
       (isOpen_lt euc4FstCLM.continuous.norm continuous_const) (T_end false).htor_open
@@ -251,19 +253,18 @@ theorem cdx24P2_build_single_bounded_neck
   have hTe_bij : Function.Bijective
       (fderiv ℝ (chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘
         ((T_end false).torusMap ∘ torusChordMap)) 0) := by
-    let y0 := torusChordMap 0
-    have hTcd0 : ContDiffAt ℝ ∞ (chartAt Euc4 ((T_end false).torusMap y0) ∘ (T_end false).torusMap) y0 :=
+    have hTcd0 : ContDiffAt ℝ ∞ (chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘ (T_end false).torusMap) (torusChordMap 0) :=
       contMDiffAt_iff_contDiffAt.mp
-        (((contMDiffOn_chart (I := 𝓘(ℝ, Euc4)) (x := (T_end false).torusMap y0)).contMDiffAt
-            ((chartAt Euc4 _).open_source.mem_nhds (mem_chart_source Euc4 _))).comp y0
-          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_Utc.2)))
+        (((contMDiffOn_chart (I := 𝓘(ℝ, Euc4)) (x := (T_end false).torusMap (torusChordMap 0))).contMDiffAt
+            ((chartAt Euc4 _).open_source.mem_nhds (mem_chart_source Euc4 _))).comp (torusChordMap 0)
+          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_dom)))
     have htc_cd0 : ContDiffAt ℝ ∞ torusChordMap 0 :=
       contDiffOn_torusChordMap.contDiffAt
         ((isOpen_lt euc4FstCLM.continuous.norm continuous_const).mem_nhds h0_Utc.1)
-    change Function.Bijective (fderiv ℝ ((chartAt Euc4 ((T_end false).torusMap y0) ∘
+    change Function.Bijective (fderiv ℝ ((chartAt Euc4 ((T_end false).torusMap (torusChordMap 0)) ∘
       (T_end false).torusMap) ∘ torusChordMap) 0)
     rw [fderiv_comp (0 : Euc4) (hTcd0.differentiableAt (by simp)) (htc_cd0.differentiableAt (by simp))]
-    exact ((T_end false).htor_bij y0 h0_Utc.2).comp
+    exact ((T_end false).htor_bij (torusChordMap 0) h0_dom).comp
       (swarmNeckGlue_torusChordMap_bijective_fderiv (w := 0) (by rw [h0_pair, norm_zero]; norm_num)
         (by rw [h0_pair, norm_zero]; norm_num))
   have hTe_eq0 : (T_end false).torusMap (torusChordMap 0) =
