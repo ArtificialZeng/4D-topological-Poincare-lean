@@ -1117,6 +1117,20 @@ lemma cube3ToDisk3Cap_on_bdry {r : ℝ} (hr0 : 0 < r) (p : unitCube 3) (hp : sup
     apply Subtype.ext; change (supNorm p.1)⁻¹ • p.1 = p.1; rw [hp, inv_one, one_smul]
   rw [hsub, hp, one_smul]
 
+/-- Stated for an arbitrary map `e`, so that the kernel never unfolds the explicit formulas of a chart. -/
+lemma continuous_mk_snd_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
+    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → β' × Subtype q} (he : Continuous e)
+    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).2.1) :
+    Continuous fun x => (⟨(e (g x)).2.1, hp x⟩ : Subtype p) :=
+  (continuous_subtype_val.comp (continuous_snd.comp (he.comp hg))).subtype_mk _
+
+/-- The same for the first component. -/
+lemma continuous_mk_fst_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
+    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → Subtype q × β'} (he : Continuous e)
+    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).1.1) :
+    Continuous fun x => (⟨(e (g x)).1.1, hp x⟩ : Subtype p) :=
+  (continuous_subtype_val.comp (continuous_fst.comp (he.comp hg))).subtype_mk _
+
 /-- **Cap-Aligned Model 2-Handle Homeomorphism `modelH2ToDiskCap r : ModelH2 ≃ₜ unitDisk 2 × unitDisk 3`**:
 Maps `ModelA2 ↔ S¹ × D³`, `ModelBelt2 ↔ D² × S²`, `beltSphereH2 ↔ {0} × S²`, and on `{z = 1/3}`
 sends `(x, y, 1/3)` literally to `(cubeToDiskFun x, gnomonicN (r • cubeToDiskFun y))`! -/
@@ -3071,20 +3085,6 @@ lemma outerCollarMid_eq_region4 (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (
     rw [hcd, smul_smul]
   · unfold outerCollarMid; dsimp only
     rw [dite_eq_right (by linarith), dite_eq_right (by linarith), dite_eq_right (not_le.mpr hzpos)]
-
-/-- Stated for an arbitrary map `e`, so that the kernel never unfolds the explicit formulas of a chart. -/
-private lemma continuous_mk_snd_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
-    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → β' × Subtype q} (he : Continuous e)
-    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).2.1) :
-    Continuous fun x => (⟨(e (g x)).2.1, hp x⟩ : Subtype p) :=
-  (continuous_subtype_val.comp (continuous_snd.comp (he.comp hg))).subtype_mk _
-
-/-- The same for the first component. -/
-private lemma continuous_mk_fst_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
-    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → Subtype q × β'} (he : Continuous e)
-    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).1.1) :
-    Continuous fun x => (⟨(e (g x)).1.1, hp x⟩ : Subtype p) :=
-  (continuous_subtype_val.comp (continuous_fst.comp (he.comp hg))).subtype_mk _
 
 set_option maxHeartbeats 4000000 in
 lemma continuous_outerCollarMid (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (i : ι) :

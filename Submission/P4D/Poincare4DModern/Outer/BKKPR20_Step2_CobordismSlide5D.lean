@@ -5820,11 +5820,12 @@ def slideUpperHalf_5d (H : RegularUpper3Half5D W_hi M_mid M₁ κ)
         (modelH3ToDiskCap_mem_ModelAttach3 (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).mpr q.2⟩,
        ⟨(modelH3ToDiskCap (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).2.1,
         mem_closedBall_zero_iff.mpr (by linarith [mem_closedBall_zero_iff.mp (modelH3ToDiskCap (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).2.2])⟩)
-    have htoQ_cont : Continuous toQ :=
-      (((continuous_subtype_val.comp (continuous_fst.comp ((modelH3ToDiskCap (H.hi_r₀_pos j)).continuous.comp
-        (continuous_subtype_val.subtype_mk _)))).subtype_mk _).prodMk
-       ((continuous_subtype_val.comp (continuous_snd.comp ((modelH3ToDiskCap (H.hi_r₀_pos j)).continuous.comp
-        (continuous_subtype_val.subtype_mk _)))).subtype_mk _))
+    have htoQ_cont : Continuous toQ := by
+      refine Continuous.prodMk ?_ ?_
+      · exact continuous_mk_fst_of_comp (e := modelH3ToDiskCap (H.hi_r₀_pos j)) (modelH3ToDiskCap (H.hi_r₀_pos j)).continuous
+          (continuous_subtype_val.subtype_mk _) _
+      · exact continuous_mk_snd_of_comp (e := modelH3ToDiskCap (H.hi_r₀_pos j)) (modelH3ToDiskCap (H.hi_r₀_pos j)).continuous
+          (continuous_subtype_val.subtype_mk _) _
     exact Continuous.homeoOfEquivCompactToT2
       (f := Equiv.ofBijective
         (fun q => ⟨T_new j (toQ q), ⟨toQ q, mem_closedBall_zero_iff.mp (modelH3ToDiskCap (H.hi_r₀_pos j) ⟨q.1, q.2.1⟩).2.2, rfl⟩⟩)

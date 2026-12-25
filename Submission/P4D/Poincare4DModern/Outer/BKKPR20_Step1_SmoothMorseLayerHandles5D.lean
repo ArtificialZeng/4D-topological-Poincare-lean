@@ -3677,12 +3677,12 @@ theorem exists_lower2HandleLayer_of_morse2Trajectories_5d
             (⟨(modelH2ToDiskCap one_pos ⟨q.1, q.2.1⟩).1.1, by
               rw [mem_closedBall_zero_iff]; linarith [mem_closedBall_zero_iff.mp (modelH2ToDiskCap one_pos ⟨q.1, q.2.1⟩).1.2]⟩,
              ⟨(modelH2ToDiskCap one_pos ⟨q.1, q.2.1⟩).2.1,
-              (modelH2ToDiskCap_mem_ModelBelt2 one_pos ⟨q.1, q.2.1⟩).mpr q.2⟩)) :=
-          (T.continuous_loTube p).comp
-            (((continuous_subtype_val.comp (continuous_fst.comp ((modelH2ToDiskCap one_pos).continuous.comp
-                (continuous_subtype_val.subtype_mk _)))).subtype_mk _).prodMk
-              ((continuous_subtype_val.comp (continuous_snd.comp ((modelH2ToDiskCap one_pos).continuous.comp
-                (continuous_subtype_val.subtype_mk _)))).subtype_mk _))
+              (modelH2ToDiskCap_mem_ModelBelt2 one_pos ⟨q.1, q.2.1⟩).mpr q.2⟩)) := by
+          refine (T.continuous_loTube p).comp (Continuous.prodMk ?_ ?_)
+          · exact continuous_mk_fst_of_comp (e := modelH2ToDiskCap one_pos) (modelH2ToDiskCap one_pos).continuous
+              (continuous_subtype_val.subtype_mk _) _
+          · exact continuous_mk_snd_of_comp (e := modelH2ToDiskCap one_pos) (modelH2ToDiskCap one_pos).continuous
+              (continuous_subtype_val.subtype_mk _) _
         exact hcont.congr fun q => (T.belt2Map_eq_loTube p q).symm
       topEmb_belt2 := fun p q => Subtype.ext (hh2_belt_val p q).symm }
   refine ⟨{
