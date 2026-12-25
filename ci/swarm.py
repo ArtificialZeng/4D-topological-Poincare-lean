@@ -31,11 +31,11 @@ def daemon():
             if rc: log += f"\n@@EXIT {rc}"
             jsave(RES / f"{m}.json", dict(sha=h, ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(time.time() - t),
                                           log=log[-60000:] if n or rc else "", t=time.time(), run=RUN)); del procs[m]
-        q = jload(B / "queue.json", dict(mods=[], have=[], dep={})); have = set(q["have"]); fin = {p.name[:-5] for p in RES.glob("*.json")}
+        q = jload(B / "queue.json", dict(mods=[], have=[], dep={})); have = set(q["have"]); redo = set(q.get("redo", [])); fin = {p.name[:-5] for p in RES.glob("*.json")}
         only = jload(B / "reserved.json", None)
         for m in q["mods"]:
             if len(procs) >= JOBS: break
-            if m in procs or m in fin or m in have or (only is not None and m not in only): continue
+            if m in procs or m in fin or (m in have and m not in redo) or (only is not None and m not in only): continue
             if all(d in have or d in fin and json.loads((RES / f"{d}.json").read_text())["ok"] for d in q["dep"][m]):
                 f = open(B / f"log-{m}", "w"); h = hashlib.sha256(src(m).read_bytes()).hexdigest()
                 procs[m] = (subprocess.Popen(["lean", "--run", "ci/Lenient.lean", str(src(m)), m, str(olean(m))], stdout=f,
@@ -43,11 +43,12 @@ def daemon():
         jsave(B / "running.json", {m: x[1] for m, x in procs.items()}); time.sleep(1)
     for x in procs.values(): x[0].kill()
 
-def plan(mods, dep, cost, done, bad, busy, shards, jobs, budget, dup=200):
+def plan(mods, dep, cost, done, avail, bad, busy, shards, jobs, budget, dup=200):
     todo = [m for m in mods if m not in done and m not in bad]; idx = {m: i for i, m in enumerate(mods)}; kids = {m: [] for m in mods}
     for m in todo:
-        for d in dep[m]: kids[d].append(m)
-    tail = {}
+        for d in dep[m]:
+            if d not in avail: kids[d].append(m)
+    tail = {}  # "avail" also holds files that must be checked again but whose earlier .olean is good enough for others
     for m in reversed(todo): tail[m] = cost[m] + max((tail[k] for k in kids[m]), default=0)
     fin = [{} for _ in range(shards)]; slots = [[0.0] * jobs for _ in range(shards)]; out = [[] for _ in range(shards)]
     for m, (s, left) in busy.items(): fin[s][m] = left; heapq.heapreplace(slots[s], slots[s][0] + left)
@@ -56,17 +57,17 @@ def plan(mods, dep, cost, done, bad, busy, shards, jobs, budget, dup=200):
         seen, st = set(), [m]
         while st:
             for d in dep[st.pop()]:
-                if d not in done and d not in fin[s] and d not in seen:
+                if d not in avail and d not in fin[s] and d not in seen:
                     if d in bad or d in busy: return None
                     seen.add(d); st.append(d)
         return sorted(seen, key=idx.get)
     def sim(ms, s, commit):
         f, sl = {}, sorted(slots[s])
         for x in ms:
-            f[x] = max([sl[0]] + [f.get(d) or fin[s].get(d, 0) for d in dep[x] if d not in done]) + cost[x]; heapq.heapreplace(sl, f[x])
+            f[x] = max([sl[0]] + [f.get(d) or fin[s].get(d, 0) for d in dep[x] if d not in avail]) + cost[x]; heapq.heapreplace(sl, f[x])
         if commit: fin[s].update(f); slots[s] = sl; out[s] += ms
         return f[ms[-1]]
-    ind = {m: sum(d not in done for d in dep[m]) for m in todo}; h = [(-tail[m], idx[m], m) for m in todo if not ind[m]]; heapq.heapify(h)
+    ind = {m: sum(d not in avail for d in dep[m]) for m in todo}; h = [(-tail[m], idx[m], m) for m in todo if not ind[m]]; heapq.heapify(h)
     while h:
         _, _, m = heapq.heappop(h)
         if m not in busy:
@@ -96,6 +97,8 @@ def rnd(i):
         if x["shard"] == 0: commit = x["commit"]
     if i < 0: return jsave(B / "state.json", state)
     if commit: subprocess.run(f"git fetch -q origin {commit} && git checkout -q {commit} -- Submission", shell=True)
+    # These two runs passed on only one of the output files of each file that uses `module`.
+    state = {m: s for m, s in state.items() if not (s.get("run") in ("51723073343", "51727371495") and src(m).exists() and re.search(r"^module\b", src(m).read_text(), re.M))}
     mods, dep, sha, size = graph(); cur = {m: s for m, s in state.items() if m in sha and s["sha"] == sha[m]}
     done = {m for m, s in cur.items() if s["ok"] and (not s["n"] or s.get("run") == RUN)}; bad = {m for m, s in cur.items() if not s["ok"] and s.get("run") == RUN}
     cost = {m: (size[m] / 1e6 * 780 + 9) / (20 if os.environ.get("SWARM_TEST") else 1) for m in mods}
@@ -107,13 +110,14 @@ def rnd(i):
     for s, x in peers.items():
         for m, st in x["running"].items():
             if m not in done and m in cost and m not in busy: busy[m] = (s, max(15, cost[m] - (now - st)))
-    out = plan(mods, dep, cost, done, bad, busy, SHARDS, JOBS, DT * 1.3); mine = [m for m, (s, _) in busy.items() if s == SHARD] + out[SHARD]
+    avail = done | {m for m, s in state.items() if m in sha and s["ok"] and "(kernel)" not in s.get("log", "")}
+    out = plan(mods, dep, cost, done, avail, bad, busy, SHARDS, JOBS, DT * 1.3); mine = [m for m, (s, _) in busy.items() if s == SHARD] + out[SHARD]
     # my own fresh results that have been merged are no longer needed as separate files
     for p in RES.glob("*.json"):
         s = json.loads(p.read_text()); m = p.name[:-5]
         if m in sha and s["sha"] != sha[m] or m in done: p.unlink(missing_ok=True)
-    have = [m for m in done if olean(m).exists()]
-    jsave(B / "queue.json", dict(mods=mine, have=have, dep={m: dep[m] for m in mine})); (B / "reserved.json").unlink(missing_ok=True); jsave(B / "state.json", state)
+    have = [m for m in avail if olean(m).exists()]
+    jsave(B / "queue.json", dict(mods=mine, have=have, redo=[m for m in have if m not in done], dep={m: dep[m] for m in mine})); (B / "reserved.json").unlink(missing_ok=True); jsave(B / "state.json", state)
     left = len(mods) - len(done); end = T0 + (i + 1) * DT
     print(f"round {i}: done {len(done)}/{len(mods)}, errors in {sum(1 for s in cur.values() if s['n'])} files, failed {len(bad)}, running {len(busy)}, "
           f"queued per runner {[len(o) for o in out]}, planning took {time.time()-t1:.0f}s, {end-time.time():.0f}s to go", flush=True)
@@ -131,7 +135,7 @@ def rnd(i):
     jsave(B / "reserved.json", nxt + list(run)); time.sleep(1.5); run = jload(B / "running.json", {})
     fin = {p.name[:-5]: json.loads(p.read_text()) for p in RES.glob("*.json")}
     new = {m: s for m, s in fin.items() if packed.get(m) != s["t"]}; o = B / "out"; subprocess.run(f"rm -rf {o}", shell=True); o.mkdir()
-    fl = [str(olean(m).relative_to(OL)) for m, s in new.items() if s["ok"] and olean(m).exists()]; (B / "list").write_text("\n".join(fl) + "\n")
+    fl = [str(f.relative_to(OL)) for m, s in new.items() if s["ok"] for f in olean(m).parent.glob(olean(m).name + "*")]; (B / "list").write_text("\n".join(fl) + "\n")
     if fl: sh(f"tar --zstd -cf {o}/oleans.tar.zst -C {OL} -T {B}/list")
     head = subprocess.run("git fetch -q origin leaneval-4.36 && git rev-parse FETCH_HEAD", shell=True, capture_output=True, text=True).stdout.strip() if SHARD == 0 else ""
     jsave(o / "part.json", dict(shard=SHARD, round=i, state=new, running={**{m: time.time() for m in nxt if m not in fin}, **run}, commit=head))

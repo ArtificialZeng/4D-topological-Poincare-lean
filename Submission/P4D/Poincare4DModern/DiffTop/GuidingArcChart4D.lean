@@ -1713,7 +1713,7 @@ private lemma pertCurve4D_regularity_and_stability
         ⟨hIoo, by simpa [Metric.mem_ball, dist_zero_right] using hv⟩
       have hadd_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => e (γ p.1) + φ p.1 • p.2)
           (Set.Ioo r₁ r₂ ×ˢ Metric.ball (0 : Euc4) ε₀) :=
-        ((heγ_cd.mono fun s hs => hIcc_O ⟨(by exact hs.1.le), (by exact hs.2.le)⟩).comp contDiff_fst.contDiffOn
+        ((heγ_cd.mono fun s hs => hIcc_O ⟨(by exact (by exact hs.1.le)), (by exact (by exact hs.2.le))⟩).comp contDiff_fst.contDiffOn
           fun _ hp => (by exact hp.1)).add
           ((hφ_cd.comp contDiff_fst).contDiffOn.smul contDiff_snd.contDiffOn)
       have hloc_sm : ContMDiffOn (𝓘(ℝ, ℝ × Euc4)) (𝓘(ℝ, Euc4)) ∞

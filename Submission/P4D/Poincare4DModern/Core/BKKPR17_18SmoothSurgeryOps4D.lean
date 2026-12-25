@@ -1746,7 +1746,7 @@ theorem attachHeightAGropesToBase
           (isClosed_le continuous_const (((continuous_subtype_val.comp continuous_fst).sub continuous_const).norm))
       have : CompactSpace ClosedD2 := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
       exact (hcl.isCompact.image isEmbedding_handleToEuc4.continuous).image_of_continuousOn
-        (hFbase_cd.continuousOn.mono ((Set.image_mono fun _ hp => hp.1).trans hFbase_dom))
+        (hFbase_cd.continuousOn.mono ((Set.image_mono fun _ hp => (by exact hp.1)).trans hFbase_dom))
     have hc2 : IsCompact (⋃ (l : Fin m) (_ : l ≠ k), SmoothModelGrope4D.bodyCarrier (G l)) :=
       isCompact_iUnion fun l => isCompact_iUnion fun _ => SmoothModelGrope4D.isCompact_bodyCarrier (G l)
     have hc3 : IsCompact (⋃ j : Fin (G k).stage.toThickened.genus, (G k).stage.torusMap j '' modelPuncturedTorus4D) :=
