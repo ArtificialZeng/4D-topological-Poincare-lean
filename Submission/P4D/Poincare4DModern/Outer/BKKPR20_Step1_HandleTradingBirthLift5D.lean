@@ -547,6 +547,21 @@ lemma localBirth23Fun_rot01 (ρ δ θ : ℝ) (y : Euc5) :
   unfold localBirth23Fun
   rw [birthRPerpSq_rot01, birthXShift_rot01]; rfl
 
+/-- `rot01` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma rot01_comb (θ : ℝ) (a b : ℝ) (u v : Euc5) :
+    a • rot01 θ u + b • rot01 θ v = rot01 θ (a • u + b • v) := by
+  apply euc5_ext <;> simp [rot01] <;> ring
+
+/-- `refl1` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma refl1_comb (a b : ℝ) (u v : Euc5) :
+    a • refl1 u + b • refl1 v = refl1 (a • u + b • v) := by
+  apply euc5_ext <;> simp [refl1] <;> ring
+
+/-- `refl34` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma refl34_comb (a b : ℝ) (u v : Euc5) :
+    a • refl34 u + b • refl34 v = refl34 (a • u + b • v) := by
+  apply euc5_ext <;> simp [refl34] <;> ring
+
 lemma birthGradVF_rot01 (ρ δ θ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (rot01 θ y) = rot01 θ (birthGradVF ρ δ y) := by
   have hcut : birthInnerCut ρ δ (rot01 θ y) = birthInnerCut ρ δ y := by
@@ -559,7 +574,7 @@ lemma birthGradVF_rot01 (ρ δ θ : ℝ) (y : Euc5) :
     apply euc5_ext <;> simp [rot01] <;> ring
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [rot01] <;> ring
+  exact rot01_comb _ _ _ _ _
 
 lemma birthGradVF_refl1 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl1 y) = refl1 (birthGradVF ρ δ y) := by
@@ -575,7 +590,7 @@ lemma birthGradVF_refl1 (ρ δ : ℝ) (y : Euc5) :
     apply euc5_ext <;> simp [refl1]
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [refl1]; ring
+  exact refl1_comb _ _ _ _
 
 lemma birthGradVF_refl34 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl34 y) = refl34 (birthGradVF ρ δ y) := by
@@ -591,7 +606,7 @@ lemma birthGradVF_refl34 (ρ δ : ℝ) (y : Euc5) :
     apply euc5_ext <;> simp [refl34]
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [refl34] <;> ring
+  exact refl34_comb _ _ _ _
 
 /-- Sign of `1 + birthDerivShift s` on `(-3/4, 3/4)` (`< 0`) and on `(3/4, ∞)` (`> 0`). -/
 private lemma one_add_birthDerivShift_neg_of_Ioo {s : ℝ} (h1 : -(3 / 4 : ℝ) < s) (h2 : s < 3 / 4) :
