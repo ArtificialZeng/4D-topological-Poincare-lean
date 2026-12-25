@@ -155,11 +155,11 @@ macro "cdx24P2_raw_stage_4" : tactic => `(tactic| (
                   _ = _ := by rw [norm_sub_rev]
               linarith [hp₁, hp₂, hgap, htri]
             · exact (B.N_separated hk).mono
-                ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) hp.1.le)).trans
+                ((Set.image_mono (Set.image_mono (by exact fun p hp =>
+                  hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) hp.1.le))).trans
                   ((hKept k₁ (ρ' k₁)).2.1.trans interior_subset))
-                ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) hp.1.le)).trans
+                ((Set.image_mono (Set.image_mono (by exact fun p hp =>
+                  hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) hp.1.le))).trans
                   ((hKept k₂ (ρ' k₂)).2.1.trans interior_subset))
         localFill_disj_foreign_stage1 := fun k m hkm j => by
           dsimp only [kindFn]
@@ -168,8 +168,8 @@ macro "cdx24P2_raw_stage_4" : tactic => `(tactic| (
           · rw [dite_eq_right h]; dsimp only [kindLoc]
             refine Disjoint.union_right ?_ ?_
             · exact (B.N_separated hkm).mono
-                ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
+                ((Set.image_mono (Set.image_mono (by exact fun p hp =>
+                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le))).trans
                   ((hKept k (ρ' k)).2.1.trans interior_subset))
                 ((B.base_sub m (ρ' m)).trans interior_subset)
             · rw [Set.disjoint_iUnion_right]; intro j'
@@ -179,8 +179,8 @@ macro "cdx24P2_raw_stage_4" : tactic => `(tactic| (
                 rintro _ ⟨_, ⟨p, _, rfl⟩, rfl⟩ hy
                 exact hbase_disj_foreign_tub k ⟨⟨m, j'⟩, h'⟩ hkm p hy
               · exact (B.N_separated hkm).mono
-                  ((Set.image_mono (Set.image_mono fun p hp =>
-                    hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                  ((Set.image_mono (Set.image_mono (by exact fun p hp =>
+                    hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le))).trans
                     ((hKept k (ρ' k)).2.1.trans interior_subset))
                   ((fillOf m j' (Bool.eq_false_iff.mpr h')).htor_sub.trans ((Set.image_mono (Set.image_mono
                     (hball_sub_kept m j' (Bool.eq_false_iff.mpr h')))).trans

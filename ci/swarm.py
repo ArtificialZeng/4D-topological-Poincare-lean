@@ -109,6 +109,7 @@ def rnd(i):
         if m in ismod and m in state and (T(m) < 1798180300 or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
     newest = max([T(m) for m in ismod if m in state], default=0)
     drop |= {m for m, s in state.items() if not s["ok"] and ("region_reader" in s["log"] and T(m) < newest or s.get("run") != RUN)}
+    if Path("ci/redo.txt").exists(): drop |= {m for m in Path("ci/redo.txt").read_text().split() if m in state and state[m].get("run") != RUN}
     if KER: drop = {m for m, s in state.items() if not s.get("k")}
     if drop: print(f"to redo because of their imports: {len(drop)}")
     state = {m: s for m, s in state.items() if m not in drop}
@@ -123,7 +124,7 @@ def rnd(i):
     for s, x in peers.items():
         for m, st in x["running"].items():
             if m not in done and m in cost and m not in busy: busy[m] = (s, max(15, cost[m] - (now - st)))
-    avail = done | {m for m, s in state.items() if m in sha and s["ok"] and "(kernel)" not in s.get("log", "")}
+    avail = done  # few changes are left, so an edited import is always compiled before the files that use it
     if KER: avail = {m for m in mods if olean(m).exists()}
     out = plan(mods, dep, cost, done, avail, bad, busy, SHARDS, JOBS, DT * 1.3); mine = [m for m, (s, _) in busy.items() if s == SHARD] + out[SHARD]
     # my own fresh results that have been merged are no longer needed as separate files

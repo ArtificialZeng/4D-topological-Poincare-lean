@@ -232,7 +232,11 @@ macro "cdx24P2_raw_stage_2" : tactic => `(tactic| (
         ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
           (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖}
     have hVkj_open (k : Qv.Q.S.κ) (j : Fin (swarmS1Choice Qv k).g) : IsOpen (Vkj k j) := by
-      refine (hVk_spec k).1.inter ((isOpen_lt euc4FstCLM.continuous.norm continuous_const).inter ?_)
+      refine IsOpen.inter (s := VkOf k) (hVk_spec k).1 (IsOpen.inter
+        (s := {z : Euc4 | ‖(euc4ToEuc2Prod z).1‖ < 1})
+        (t := {z : Euc4 | ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
+          (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖})
+        (isOpen_lt euc4FstCLM.continuous.norm continuous_const) ?_)
       have hEq : {z : Euc4 | ∀ l : Fin (swarmS1Choice Qv k).g, l ≠ j →
           (δ k).1 l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖} =
           ⋂ l : {l : Fin (swarmS1Choice Qv k).g // l ≠ j},
