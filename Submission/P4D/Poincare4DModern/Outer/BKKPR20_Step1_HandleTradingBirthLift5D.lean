@@ -562,19 +562,33 @@ private lemma refl34_comb (a b : ℝ) (u v : Euc5) :
     a • refl34 u + b • refl34 v = refl34 (a • u + b • v) := by
   apply euc5_ext <;> simp [refl34] <;> ring
 
+/-- `rot01` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma rot01_form (θ : ℝ) (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * rot01 θ y 0) (a * rot01 θ y 1) c (d * rot01 θ y 3) (d * rot01 θ y 4) =
+      rot01 θ (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [rot01] <;> ring
+
 lemma birthGradVF_rot01 (ρ δ θ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (rot01 θ y) = rot01 θ (birthGradVF ρ δ y) := by
   have hcut : birthInnerCut ρ δ (rot01 θ y) = birthInnerCut ρ δ y := by
     unfold birthInnerCut; rw [birthRPerpSq_rot01]; rfl
   have hinner : birthInnerVF δ (rot01 θ y) = rot01 θ (birthInnerVF δ y) := by
     unfold birthInnerVF; rw [birthXShift_rot01, birthRPerpSq_rot01]
-    apply euc5_ext <;> simp [rot01] <;> ring
+    exact rot01_form _ _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (rot01 θ y) = rot01 θ (gradLocalBirth23Fun ρ δ y) := by
     unfold gradLocalBirth23Fun; rw [birthRPerpSq_rot01, birthXShift_rot01]
-    apply euc5_ext <;> simp [rot01] <;> ring
+    exact rot01_form _ _ _ _ _
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
   exact rot01_comb _ _ _ _ _
+
+/-- `refl1` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma refl1_form (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * refl1 y 0) (a * refl1 y 1) c (d * refl1 y 3) (d * refl1 y 4) =
+      refl1 (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [refl1] <;> ring
 
 lemma birthGradVF_refl1 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl1 y) = refl1 (birthGradVF ρ δ y) := by
@@ -584,13 +598,20 @@ lemma birthGradVF_refl1 (ρ δ : ℝ) (y : Euc5) :
     unfold birthInnerCut; rw [hrp]; rfl
   have hinner : birthInnerVF δ (refl1 y) = refl1 (birthInnerVF δ y) := by
     unfold birthInnerVF; rw [hxs, hrp]
-    apply euc5_ext <;> simp [refl1]
+    exact refl1_form _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (refl1 y) = refl1 (gradLocalBirth23Fun ρ δ y) := by
     unfold gradLocalBirth23Fun; rw [hrp, hxs]
-    apply euc5_ext <;> simp [refl1]
+    exact refl1_form _ _ _ _
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
   exact refl1_comb _ _ _ _
+
+/-- `refl34` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma refl34_form (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * refl34 y 0) (a * refl34 y 1) c (d * refl34 y 3) (d * refl34 y 4) =
+      refl34 (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [refl34] <;> ring
 
 lemma birthGradVF_refl34 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl34 y) = refl34 (birthGradVF ρ δ y) := by
@@ -600,10 +621,10 @@ lemma birthGradVF_refl34 (ρ δ : ℝ) (y : Euc5) :
     unfold birthInnerCut; rw [hrp]; rfl
   have hinner : birthInnerVF δ (refl34 y) = refl34 (birthInnerVF δ y) := by
     unfold birthInnerVF; rw [hxs, hrp]
-    apply euc5_ext <;> simp [refl34]
+    exact refl34_form _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (refl34 y) = refl34 (gradLocalBirth23Fun ρ δ y) := by
     unfold gradLocalBirth23Fun; rw [hrp, hxs]
-    apply euc5_ext <;> simp [refl34]
+    exact refl34_form _ _ _ _
   unfold birthGradVF
   rw [hcut, hinner, hgrad]
   exact refl34_comb _ _ _ _

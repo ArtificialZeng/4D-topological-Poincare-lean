@@ -144,18 +144,42 @@ lemma localBirth23Fun_rot34 (ρ δ θ : ℝ) (y : Euc5) :
     localBirth23Fun ρ δ (rot34 θ y) = localBirth23Fun ρ δ y := by
   unfold localBirth23Fun; rw [birthRPerpSq_rot34, birthXShift_rot34]; rfl
 
+/-- `rot34` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma rot34_form (θ : ℝ) (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * rot34 θ y 0) (a * rot34 θ y 1) c (d * rot34 θ y 3) (d * rot34 θ y 4) =
+      rot34 θ (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [rot34] <;> ring
+
+/-- `rot34` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma rot34_comb (θ : ℝ) (a b : ℝ) (u v : Euc5) :
+    a • rot34 θ u + b • rot34 θ v = rot34 θ (a • u + b • v) := by
+  apply euc5_ext <;> simp [rot34] <;> ring
+
 lemma birthGradVF_rot34 (ρ δ θ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (rot34 θ y) = rot34 θ (birthGradVF ρ δ y) := by
   have hcut : birthInnerCut ρ δ (rot34 θ y) = birthInnerCut ρ δ y := by
     unfold birthInnerCut; rw [birthRPerpSq_rot34]; rfl
   have hinner : birthInnerVF δ (rot34 θ y) = rot34 θ (birthInnerVF δ y) := by
     unfold birthInnerVF; rw [birthXShift_rot34, birthRPerpSq_rot34]
-    apply euc5_ext <;> simp [rot34] <;> ring
+    exact rot34_form _ _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (rot34 θ y) = rot34 θ (gradLocalBirth23Fun ρ δ y) := by
     unfold gradLocalBirth23Fun; rw [birthRPerpSq_rot34, birthXShift_rot34]
-    apply euc5_ext <;> simp [rot34] <;> ring
+    exact rot34_form _ _ _ _ _
   unfold birthGradVF; rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [rot34] <;> ring
+  exact rot34_comb _ _ _ _ _
+
+/-- `refl4` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma refl4_form (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * refl4 y 0) (a * refl4 y 1) c (d * refl4 y 3) (d * refl4 y 4) =
+      refl4 (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [refl4] <;> ring
+
+/-- `refl4` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma refl4_comb (a b : ℝ) (u v : Euc5) :
+    a • refl4 u + b • refl4 v = refl4 (a • u + b • v) := by
+  apply euc5_ext <;> simp [refl4] <;> ring
 
 private lemma birthGradVF_refl4 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl4 y) = refl4 (birthGradVF ρ δ y) := by
@@ -164,11 +188,25 @@ private lemma birthGradVF_refl4 (ρ δ : ℝ) (y : Euc5) :
   have hcut : birthInnerCut ρ δ (refl4 y) = birthInnerCut ρ δ y := by
     unfold birthInnerCut; rw [hrp]; rfl
   have hinner : birthInnerVF δ (refl4 y) = refl4 (birthInnerVF δ y) := by
-    unfold birthInnerVF; rw [hxs, hrp]; apply euc5_ext <;> simp [refl4]
+    unfold birthInnerVF; rw [hxs, hrp]
+    exact refl4_form _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (refl4 y) = refl4 (gradLocalBirth23Fun ρ δ y) := by
-    unfold gradLocalBirth23Fun; rw [hrp, hxs]; apply euc5_ext <;> simp [refl4]
+    unfold gradLocalBirth23Fun; rw [hrp, hxs]
+    exact refl4_form _ _ _ _
   unfold birthGradVF; rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [refl4]; ring
+  exact refl4_comb _ _ _ _
+
+/-- `refl01` commutes with this shape of vector field. Stated for arbitrary coefficients, so that the kernel never
+unfolds the explicit formulas. -/
+private lemma refl01_form (a c d : ℝ) (y : Euc5) :
+    mkEuc5 (a * refl01 y 0) (a * refl01 y 1) c (d * refl01 y 3) (d * refl01 y 4) =
+      refl01 (mkEuc5 (a * y 0) (a * y 1) c (d * y 3) (d * y 4)) := by
+  apply euc5_ext <;> simp [refl01] <;> ring
+
+/-- `refl01` is linear. Stated for arbitrary vectors, so that the kernel never unfolds explicit coordinates. -/
+private lemma refl01_comb (a b : ℝ) (u v : Euc5) :
+    a • refl01 u + b • refl01 v = refl01 (a • u + b • v) := by
+  apply euc5_ext <;> simp [refl01] <;> ring
 
 private lemma birthGradVF_refl01 (ρ δ : ℝ) (y : Euc5) :
     birthGradVF ρ δ (refl01 y) = refl01 (birthGradVF ρ δ y) := by
@@ -177,11 +215,13 @@ private lemma birthGradVF_refl01 (ρ δ : ℝ) (y : Euc5) :
   have hcut : birthInnerCut ρ δ (refl01 y) = birthInnerCut ρ δ y := by
     unfold birthInnerCut; rw [hrp]; rfl
   have hinner : birthInnerVF δ (refl01 y) = refl01 (birthInnerVF δ y) := by
-    unfold birthInnerVF; rw [hxs, hrp]; apply euc5_ext <;> simp [refl01]
+    unfold birthInnerVF; rw [hxs, hrp]
+    exact refl01_form _ _ _ _
   have hgrad : gradLocalBirth23Fun ρ δ (refl01 y) = refl01 (gradLocalBirth23Fun ρ δ y) := by
-    unfold gradLocalBirth23Fun; rw [hrp, hxs]; apply euc5_ext <;> simp [refl01]
+    unfold gradLocalBirth23Fun; rw [hrp, hxs]
+    exact refl01_form _ _ _ _
   unfold birthGradVF; rw [hcut, hinner, hgrad]
-  apply euc5_ext <;> simp [refl01] <;> ring
+  exact refl01_comb _ _ _ _
 
 private def rot01CLM (θ : ℝ) : Euc5 →L[ℝ] Euc5 :=
   LinearMap.toContinuousLinearMap
@@ -397,7 +437,7 @@ private lemma exists_local_morseGrad2_tweak_one_crit {ρ δ R : ℝ}
       (hψ_sm.comp hxs_cd.contDiffOn fun _ hy => hy.2) (hc_cd 3).contDiffOn (hc_cd 4).contDiffOn
   have hbwd_cd : ContDiffOn ℝ ∞ bwd tgt0 :=
     contDiffOn_mkEuc5' (hc_cd 0).contDiffOn (hc_cd 1).contDiffOn
-      (((hψs_sm.comp (hc_cd 2).contDiffOn fun _ hz => hz.2).sub
+      (((hψs_sm.comp (hc_cd 2).contDiffOn fun _ hz => (by exact hz.2)).sub
         (((hc_cd 0).pow 2).add ((hc_cd 1).pow 2)).contDiffOn).add
         (((hc_cd 3).pow 2).add ((hc_cd 4).pow 2)).contDiffOn)
       (hc_cd 3).contDiffOn (hc_cd 4).contDiffOn
@@ -2023,9 +2063,9 @@ private lemma compose_box_morse_chart_5d
   have hes_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ e_box.symm e_box.target :=
     contMDiffOn_symm_of_mem_maximalAtlas he_ma
   have hφ_src_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ φ.source :=
-    (hφ_sm.mono fun _ hy => hy.1).contMDiffOn.comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
+    (hφ_sm.mono (t := φ_r.source) fun _ hy => (by exact hy.1)).contMDiffOn.comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
   have hφ_tgt_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ.symm φ.target :=
-    (hes_sm.mono fun _ hy => hcb_R (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith) hy.2))).comp
+    (hes_sm.mono (t := φ_r.source) fun _ hy => hcb_R (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith) (by exact hy.2)))).comp
       (hφs_sm.mono fun _ hz => hz.1.1).contMDiffOn fun _ hz => φ_r.map_target hz.1
   have hφ_ma : φ ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc5)) ∞ M :=
     mem_maximalAtlas_of_contMDiffOn φ hφ_src_sm hφ_tgt_sm

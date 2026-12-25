@@ -1,0 +1,69 @@
+import Lean
+/-! Diagnostic: find the smallest subproofs that are expensive for the kernel. -/
+open Lean Meta
+namespace KSlow
+def ms (type value : Expr) : MetaM Nat := do
+  let type ← instantiateMVars type; let value ← instantiateMVars value
+  let env ← getEnv
+  let s := (collectLevelParams (collectLevelParams {} type) value).params.toList
+  let t0 ← IO.monoMsNow
+  let r := env.addDeclCore 100000000 100000 (.thmDecl { name := `kslow_tmp, levelParams := s, type, value }) none
+  match r with
+  | .ok e => if e.contains `kslow_tmp then return (← IO.monoMsNow) - t0 else return 0
+  | .error .deterministicTimeout => return 999999
+  | .error .deepRecursion => return 888888
+  | .error _ => return 0
+def test (e : Expr) : MetaM Nat := do
+  let type ← inferType e
+  let lctx ← getLCtx
+  let fv := (lctx.getFVarIds.filter fun f => !(lctx.get! f).isAuxDecl).map Expr.fvar
+  -- keep only what is needed, closed under dependencies
+  let mut need : Std.HashSet FVarId := {}
+  let mut st := (collectFVars (collectFVars {} type) e).fvarSet
+  let mut keep : Array Expr := #[]
+  for x in fv.reverse do
+    if st.contains x.fvarId! then
+      keep := keep.push x
+      let d := lctx.get! x.fvarId!
+      let mut c := collectFVars { fvarSet := st } d.type
+      if let some v := d.value? then c := collectFVars c v
+      st := c.fvarSet
+  let _ := need
+  let xs := keep.reverse
+  ms (← mkForallFVars xs type) (← mkLambdaFVars xs e)
+partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
+  match e with
+  | .mdata _ b => go lim depth b
+  | .lam .. => lambdaLetTelescope e fun _ b => go lim depth b
+  | .letE n t v b nd =>
+    if (← isProof v) && (← test v) > lim then
+      logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
+    withLetDecl n t v (nondep := nd) fun x => go lim depth (b.instantiate1 x)
+  | _ =>
+    unless e.isApp do return
+    let mut hit := false
+    for a in e.getAppArgs do
+      if a.isApp || a.isLambda || a.isLet || a.isMData then
+        if ← (try isProof a catch _ => pure false) then
+          let t ← test a
+          if t > lim then hit := true; go lim (depth+1) a
+    let f := e.getAppFn
+    if f.isLambda then
+      hit := true; go lim depth f
+    unless hit do
+      logInfo m!"@@SLOW depth {depth}, {← test e} ms: {f}\ntype: {← inferType e}\nterm: {e}"
+def run (n : Name) (lim : Nat := 3000) : MetaM Unit := do
+  let some c := (← getEnv).find? n | throwError "no {n}"
+  let some v := c.value? (allowOpaque := true) | throwError "no value"
+  logInfo m!"{n}: total {← ms c.type v} ms"
+  go lim 0 v
+end KSlow
+namespace KSlow
+open Lean Meta
+def runS (s : String) (lim : Nat := 3000) : MetaM Unit := do
+  let mut found := #[]
+  for (n, c) in (← getEnv).constants.map₂.toList do
+    if ((privateToUserName? n).getD n).toString.endsWith s && (c.value? (allowOpaque := true)).isSome then found := found.push n
+  if found.isEmpty then logInfo m!"KSlow: {s} not found"
+  for n in found do run n lim
+end KSlow

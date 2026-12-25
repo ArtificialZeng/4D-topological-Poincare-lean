@@ -47,5 +47,14 @@ jobs:
           # The compatibility layer changes most often; rebuild it first.
           lean Submission/P4D/Port436.lean -o /tmp/disc/oleans/Submission/P4D/Port436.olean
           echo "=== $FILE"
-          time timeout 9000 lean $OPTS "Submission/P4D/$FILE.lean" 2>&1 | grep -vE 'linter|^$|Note: This' | cut -c1-600 || true
+          # "FILE#name": skip the kernel for the file, then look for the parts of that proof which are slow for the kernel.
+          G="Submission/P4D/${FILE%%#*}.lean"
+          case "$FILE" in *#*)
+            lean ci/KSlow.lean -o /tmp/disc/oleans/KSlow.olean
+            n=$(grep -n '^import ' "$G" | tail -1 | cut -d: -f1)
+            { echo 'import KSlow'; head -n "$n" "$G"; echo 'set_option debug.skipKernelTC true'; tail -n "+$((n+1))" "$G"
+              echo; echo "set_option maxHeartbeats 0 in run_meta KSlow.runS \"${FILE##*#}\" 2000"; } > /tmp/k.lean
+            G=/tmp/k.lean; OPTS="" ;;
+          esac
+          time timeout 9000 lean $OPTS "$G" 2>&1 | grep -vE 'linter|^$|Note: This' | cut -c1-1500 || true
           echo "=== end"
