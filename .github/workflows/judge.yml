@@ -1,0 +1,46 @@
+# Takes the Lake build of a finished port-scan run in "lake" mode (its run id is in ci/judge-trigger), lets Lake confirm that
+# nothing is out of date, and judges the result with Lean's official `lake comparator --paranoid`.
+name: judge
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: [ci/judge-trigger]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: judge
+  cancel-in-progress: true
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - id: r
+        run: echo "run=$(head -1 ci/judge-trigger)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-9
+          path: /tmp/in
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p .lake && rm -rf .lake/build /tmp/x && mkdir /tmp/x && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/x && rm -rf /tmp/in
+          mv /tmp/x/oleans .lake/build; df -h /; du -sh .lake/build
+      - id: build
+        run: bash ci/ci.sh build
+      - if: steps.build.outputs.state != 'done'
+        run: exit 1
+      - run: grep -c Built /tmp/build.log || true
+      - run: bash ci/ci.sh judge
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: comparator-verdict
+          path: |
+            /tmp/comparator.log
+            /tmp/build.log
