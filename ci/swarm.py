@@ -10,6 +10,9 @@ B = Path(os.environ.get("SWARM_DIR", "/tmp/swarm")); OL = B / "oleans"; RES = B 
 SHARD, SHARDS = int(os.environ["SHARD"]), int(os.environ["SHARDS"]); JOBS = int(os.environ.get("JOBS", 3))
 T0, DT = float(os.environ["T0"]), float(os.environ["DT"]); RUN = os.environ["GITHUB_RUN_ID"]
 FT = float(os.environ.get("FILE_TIMEOUT", 2700)); sh = lambda c: subprocess.run(c, shell=True, check=True)
+# "kernel" mode (ci/scan-mode): every file is compiled once more with the kernel switched on, against the .olean files
+# that exist already. Nothing depends on anything then, and the new .olean files are thrown away.
+KER = Path("ci/scan-mode").exists() and Path("ci/scan-mode").read_text().strip() == "kernel"
 def jload(p, d): return json.loads(Path(p).read_text()) if Path(p).exists() else d
 def jsave(p, x): t = Path(str(p) + ".tmp"); t.write_text(json.dumps(x)); t.rename(p)
 src = lambda m: Path(m.replace(".", "/") + ".lean"); olean = lambda m: OL / (m.replace(".", "/") + ".olean")
@@ -27,10 +30,11 @@ def daemon():
             rc = p.poll()
             if rc is None and time.time() - t > FT: subprocess.run(["pkill", "-KILL", "-P", str(p.pid)]); p.kill(); p.wait(); rc = 99
             if rc is None: continue
+            for x in Path("/tmp/junk").glob(f"{m}.olean*"): x.unlink()
             f.close(); log = (B / f"log-{m}").read_text(errors="replace"); (B / f"log-{m}").unlink(); n = log.count("@@ERR")
             if rc: log += f"\n@@EXIT {rc}"
             jsave(RES / f"{m}.json", dict(sha=h, ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(time.time() - t),
-                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN)); del procs[m]
+                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN, k=KER)); del procs[m]
         q = jload(B / "queue.json", dict(mods=[], have=[], dep={})); have = set(q["have"]); redo = set(q.get("redo", [])); fin = {p.name[:-5] for p in RES.glob("*.json")}
         only = jload(B / "reserved.json", None)
         for m in q["mods"]:
@@ -38,8 +42,8 @@ def daemon():
             if m in procs or m in fin or (m in have and m not in redo) or (only is not None and m not in only): continue
             if all(d in have or d in fin and json.loads((RES / f"{d}.json").read_text())["ok"] for d in q["dep"][m]):
                 f = open(B / f"log-{m}", "w"); h = hashlib.sha256(src(m).read_bytes()).hexdigest()
-                procs[m] = (subprocess.Popen(["bash", "ci/scan1.sh", str(src(m)), m, str(olean(m))], stdout=f,
-                            stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp)), time.time(), h, f)
+                procs[m] = (subprocess.Popen(["bash", "ci/scan1.sh", str(src(m)), m, f"/tmp/junk/{m}.olean" if KER else str(olean(m))], stdout=f,
+                            stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp, KERNEL="1" if KER else "")), time.time(), h, f)
         jsave(B / "running.json", {m: x[1] for m, x in procs.items()}); time.sleep(1)
     for x in procs.values(): x[0].kill()
 
@@ -101,10 +105,11 @@ def rnd(i):
     # A file that uses `module` stores addresses into the output of its imports: redo it when one of those was redone.
     ismod = {m for m in mods if re.search(r"^module\b", src(m).read_text(), re.M)}; drop = set(); T = lambda m: state[m].get("t", 0)
     # Results from before this time stamp may have been built against an earlier version of an import.
-    for m in mods:
+    for m in mods if not KER else []:
         if m in ismod and m in state and (T(m) < 1798180300 or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
     newest = max([T(m) for m in ismod if m in state], default=0)
     drop |= {m for m, s in state.items() if not s["ok"] and ("region_reader" in s["log"] and T(m) < newest or s.get("run") != RUN)}
+    if KER: drop = {m for m, s in state.items() if not s.get("k")}
     if drop: print(f"to redo because of their imports: {len(drop)}")
     state = {m: s for m, s in state.items() if m not in drop}
     cur = {m: s for m, s in state.items() if m in sha and s["sha"] == sha[m]}
@@ -119,6 +124,7 @@ def rnd(i):
         for m, st in x["running"].items():
             if m not in done and m in cost and m not in busy: busy[m] = (s, max(15, cost[m] - (now - st)))
     avail = done | {m for m, s in state.items() if m in sha and s["ok"] and "(kernel)" not in s.get("log", "")}
+    if KER: avail = {m for m in mods if olean(m).exists()}
     out = plan(mods, dep, cost, done, avail, bad, busy, SHARDS, JOBS, DT * 1.3); mine = [m for m, (s, _) in busy.items() if s == SHARD] + out[SHARD]
     # my own fresh results that have been merged are no longer needed as separate files
     for p in RES.glob("*.json"):
@@ -143,7 +149,7 @@ def rnd(i):
     jsave(B / "reserved.json", nxt + list(run)); time.sleep(1.5); run = jload(B / "running.json", {})
     fin = {p.name[:-5]: json.loads(p.read_text()) for p in RES.glob("*.json")}
     new = {m: s for m, s in fin.items() if packed.get(m) != s["t"]}; o = B / "out"; subprocess.run(f"rm -rf {o}", shell=True); o.mkdir()
-    fl = [str(f.relative_to(OL)) for m, s in new.items() if s["ok"] for f in olean(m).parent.glob(olean(m).name + "*")]; (B / "list").write_text("\n".join(fl) + "\n")
+    fl = [] if KER else [str(f.relative_to(OL)) for m, s in new.items() if s["ok"] for f in olean(m).parent.glob(olean(m).name + "*")]; (B / "list").write_text("\n".join(fl) + "\n")
     if fl: sh(f"tar --zstd -cf {o}/oleans.tar.zst -C {OL} -T {B}/list")
     head = subprocess.run("git fetch -q origin leaneval-4.36 && git rev-parse FETCH_HEAD", shell=True, capture_output=True, text=True).stdout.strip() if SHARD == 0 else ""
     jsave(o / "part.json", dict(shard=SHARD, round=i, state=new, running={**{m: time.time() for m in nxt if m not in fin}, **run}, commit=head))
@@ -157,6 +163,7 @@ def publish(state, cur, mods, nd, bad):
     if not L.exists(): return
     (L / "errors.json").write_text(json.dumps({m: s for m, s in state.items() if s.get("log")}, indent=0, ensure_ascii=False))
     (L / "summary.txt").write_text(f"{time.strftime('%F %T')} UTC\nchecked {len(cur)}/{len(mods)}\nfiles with errors {sum(1 for s in cur.values() if s['n'])}\n"
-        f"errors {sum(s['n'] for s in cur.values())}\nfailed {sorted(bad)}\n")
+        f"errors {sum(s['n'] for s in cur.values())}\nfailed {sorted(bad)}\nkernel {KER}, CPU hours {sum(s['sec'] for s in cur.values())/3600:.1f}\n"
+        + "".join(f"{s['sec']} {m}\n" for m, s in sorted(cur.items(), key=lambda x: -x[1]["sec"])[:150]))
     subprocess.run("cd /tmp/logs && git add -A && git commit -qm log && git push -q origin HEAD:leaneval-logs", shell=True)
 if __name__ == "__main__": daemon() if sys.argv[1] == "daemon" else rnd(int(sys.argv[2]) if sys.argv[1] == "round" else -1)
