@@ -1,0 +1,1032 @@
+# Diagnostic: the 4.35 -> 4.36 error scan on several runners (see ci/swarm.py).
+name: port-scan
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: [ci/scan-trigger]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: port-errors
+  cancel-in-progress: true
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    outputs:
+      t0: ${{ steps.t.outputs.t0 }}
+    steps:
+      - id: t
+        run: echo "t0=$(( $(date +%s) + 420 ))" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: start
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    env:
+      SHARD: ${{ matrix.shard }}
+      SHARDS: 10
+      JOBS: 3
+      DT: 480
+      T0: ${{ needs.start.outputs.t0 }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
+      - run: bash ci/ci.sh prepare
+      - id: resume
+        run: if [ -s ci/discover-resume.txt ]; then echo "run=$(cat ci/discover-resume.txt)" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.resume.outputs.run
+        uses: actions/download-artifact@v8
+        with:
+          pattern: scan-*
+          path: /tmp/all
+          run-id: ${{ steps.resume.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p /tmp/swarm/oleans /tmp/in
+          f=$(find /tmp/all -name disc.tar.zst 2>/dev/null | sort -V | tail -1); if [ -n "$f" ]; then tar --zstd -xf "$f" -C /tmp/swarm; fi; rm -rf /tmp/all
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"; export PATH="$HOME/.elan/bin:$PATH"
+          LEAN_PATH=$(lake env printenv LEAN_PATH) nohup python3 ci/swarm.py daemon > /tmp/daemon.log 2>&1 &
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 0
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-0-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-0-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 1
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-1-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-1-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-0-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 2
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-2-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-2-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-1-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 3
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-3-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-3-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-2-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 4
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-4-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-4-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-3-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 5
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-5-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-5-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-4-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 6
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-6-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-6-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-5-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 7
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-7-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-7-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-6-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 8
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-8-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-8-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-7-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 9
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-9-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-9-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-8-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 10
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-10-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-10-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-9-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 11
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-11-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-11-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-10-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 12
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-12-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-12-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-11-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 13
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-13-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-13-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-12-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 14
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-14-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-14-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-13-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 15
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-15-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-15-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-14-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 16
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-16-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-16-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-15-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 17
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-17-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-17-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-16-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 18
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-18-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-18-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-17-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 19
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-19-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-19-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-18-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 20
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-20-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-20-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-19-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 21
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-21-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-21-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-20-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 22
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-22-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-22-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-21-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 23
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-23-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-23-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-22-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 24
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-24-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-24-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-23-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 25
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-25-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-25-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-24-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 26
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-26-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-26-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-25-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 27
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-27-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-27-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-26-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 28
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-28-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-28-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-27-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 29
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-29-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-29-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-28-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 30
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-30-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-30-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-29-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 31
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-31-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-31-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-30-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 32
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-32-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-32-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-31-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 33
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-33-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-33-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-32-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 34
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-34-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-34-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-33-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 35
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-35-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-35-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-34-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 36
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-36-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-36-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-35-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 37
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-37-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-37-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-36-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        run: python3 ci/swarm.py round 38
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: d-38-${{ matrix.shard }}
+          path: /tmp/swarm/out/
+          compression-level: 0
+          retention-days: 1
+      - if: env.FIN != '1'
+        run: sleep 20; rm -rf /tmp/in/*
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-38-*
+          path: /tmp/in
+      - if: env.FIN != '1'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: d-37-*
+          path: /tmp/in
+      - if: always() && matrix.shard == 0
+        run: python3 ci/swarm.py merge; touch /tmp/swarm/stop; cat /tmp/daemon.log; tar --zstd -cf /tmp/disc.tar.zst -C /tmp/swarm oleans state.json
+      - if: always() && matrix.shard == 0
+        uses: actions/upload-artifact@v7
+        with:
+          name: scan-9
+          path: /tmp/disc.tar.zst
+          compression-level: 0
+          retention-days: 7
