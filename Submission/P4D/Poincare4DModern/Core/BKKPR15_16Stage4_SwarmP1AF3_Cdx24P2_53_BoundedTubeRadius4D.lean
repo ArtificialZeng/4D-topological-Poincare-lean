@@ -534,7 +534,11 @@ theorem cdx24P2_build_single_bounded_neck
       have hT : T_end Gext.toBase.sgnV1 = swarmLiftParTorus Qv hLift l Gext.toBase.sgnV1 hα hρ0 hρ := rfl
       have hG : Gext.toBase = G := rfl
       rw [hT, hG] at h
-      exact fun {ρ'} h0 h1 => h ρ' h0 h1
+      -- The two sides still differ in the names of local abbreviations. Compare the sets and the maps themselves:
+      -- comparing memberships would unfold all the formulas.
+      intro ρ' h0 h1 z hz h7
+      have r := h ρ' h0 h1 z ⟨hz.1, Set.mem_of_mem_of_subset hz.2 (Eq.subset rfl)⟩ h7
+      exact ⟨Set.mem_of_mem_of_subset r.1 (Eq.subset rfl), r.2.trans (congrFun rfl z)⟩
     himg_split_516 := Gext.himg_split_516
     hr_le_cap := hGr_le.trans (min_le_right _ _)
     hr_le_half_rad := hGr_le.trans (min_le_left _ _)
