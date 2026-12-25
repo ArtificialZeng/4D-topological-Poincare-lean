@@ -475,6 +475,8 @@ theorem sub24_parTorus_has_arbitrarily_small_pos_quarterDefect
   refine lt_of_le_of_ne (cdx24QuarterDefect_nonneg _) ?_
   intro heq
   have hQ := (cdx24QuarterDefect_eq_zero_iff _).mp heq.symm
+  have hzt : z t₀ = torusThickMap (rotAngle2D t₀ torusBaseE0) torusBaseE0 0 := rfl
+  rw [hzt] at hQ
   have hθ : ‖rotAngle2D t₀ torusBaseE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusBaseE0]
   have hrot_eq := ((swarmParTorusMap_mem_whitneyQuarter_iff sgn hα16 hρ0 hρ32
     hθ norm_torusBaseE0 (show ‖(0 : Euc 2)‖ ≤ 1 by simp)).1 hQ).1

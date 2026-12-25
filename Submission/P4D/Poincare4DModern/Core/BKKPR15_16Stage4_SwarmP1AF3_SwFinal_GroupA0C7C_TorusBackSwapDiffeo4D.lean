@@ -364,3 +364,4 @@ end GroupA0C7C
 #print axioms Poincare4DModern.Core.swA0C7C_backSwap_diffeo_family
 
 end Poincare4DModern.Core
+

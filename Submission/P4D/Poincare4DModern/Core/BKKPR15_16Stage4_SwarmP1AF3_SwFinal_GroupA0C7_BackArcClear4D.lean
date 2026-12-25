@@ -305,3 +305,4 @@ end GroupA0C7
 #print axioms Poincare4DModern.Core.swA0C7_backArc_clear_and_pw
 
 end Poincare4DModern.Core
+

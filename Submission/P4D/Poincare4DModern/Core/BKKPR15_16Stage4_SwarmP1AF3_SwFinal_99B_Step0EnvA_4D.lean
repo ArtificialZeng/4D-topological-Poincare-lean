@@ -209,7 +209,8 @@ theorem sw99BS0_retAndRim_setup
   intro J_don AllCores AllTori r_u
   have hP := hQv.hP; have hδ₀0 (l : Qv.Q.S.κ) : 0 < δ₀ l := (hQv.hS2B l).2.1
   have hFin_fib (l : Qv.Q.S.κ) : Finite {i : J_don // pB Sel i.2 = l} :=
-    ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset fun i hi => ⟨trivial, hi⟩).to_subtype
+    Set.Finite.to_subtype (s := {i : J_don | pB Sel i.2 = l})
+      ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset fun i hi => ⟨trivial, hi⟩)
   have hAllCores_cl : IsClosed AllCores :=
     (G.lf.subset fun y => (G.C y).disc.range_core_subset).isClosed_iUnion
       fun y => (isCompact_range (G.C y).disc.core.continuous).isClosed

@@ -252,8 +252,9 @@ lemma s1pssC0_tight_Zflank {Sel : Extra05EPunctureSelection G}
   have hO_open : IsOpen (⋃ q : S2BPuncIdx Sel, Φ_sub q '' {w ∈ swFinalGroupA4Usub | |w 1| < 3 / 8}) :=
     isOpen_iUnion fun q =>
       r2b_open_image_of_local_diffeo hU_open
-        (hU_open.inter (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).continuous.abs continuous_const))
-        Set.inter_subset_left (hcd q) (hbij q)
+        (IsOpen.inter (t := {w : Euc4 | |w 1| < 3 / 8}) hU_open
+          (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).continuous.abs continuous_const))
+        (fun _ h => h.1) (hcd q) (hbij q)
   refine ⟨Set.inter_subset_left, ⟨hZf₀.1.inter hO_open.isClosed_compl,
     fun z => (hZf₀.2.1 z).mono_right Set.inter_subset_left,
     fun z q hq h => hZf₀.2.2.1 z q hq h.1,

@@ -121,7 +121,8 @@ theorem sw99BS0_lowSlot_and_dThin_setup
   have hRmid_le (l : Qv.Q.S.κ) : (1 + ε_post l) * (S1.ρ l).1 ≤ (3 / 2 : ℝ) * ρ_user l := by
     nlinarith [hε12 l, (S1.ρ l).2.1, hGood.h04A.hρ l]
   have hFin_fib (l : Qv.Q.S.κ) : Finite {i : J_don // pB Sel i.2 = l} :=
-    ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset fun i hi => ⟨trivial, hi⟩).to_subtype
+    Set.Finite.to_subtype (s := {i : J_don | pB Sel i.2 = l})
+      ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset fun i hi => ⟨trivial, hi⟩)
   have hOff_lt (i : J_don) : (R i.1).num.offset i.2 < α_cut (pB Sel i.2) :=
     (hGood.h04A.hCut i).trans_lt (hP.hcut_lt_αcut _)
   have hzp_near (i : J_don) : ‖(swFinal03_z_p R i).1 - (x₀ (pB Sel i.2)).1‖ < δ_far (pB Sel i.2) / 4 :=

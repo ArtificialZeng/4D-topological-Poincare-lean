@@ -128,7 +128,7 @@ theorem swFinalInstA_v3bBaseWall_of_stage1Bundle
   let Z_strip_cl : Set M := Z_flank_tight ∩ (⋃ p, Φ_ch p '' swA0B5G1O17w)ᶜ
   let S_strip : Set M := ⋃ p, Φ_sub p '' {w ∈ swFinalGroupA4Usub | 3 / 8 < |w 1| ∧ |w 1| < 5 / 8 ∧ 1 < ‖euc4SndCLM w‖ ∧ ‖euc4SndCLM w‖ < 17 / 16}
   have hZstrip_cl : IsClosed Z_strip_cl := Psw.hZft_cl.inter (isOpen_iUnion fun p =>
-    swFinalGroupA0B5_isOpen_image_of_contMDiffOn_bij hU_open hO17w_open Set.inter_subset_left (B1.hΦch_cd p) (B1.hΦch_bij p)).isClosed_compl
+    swFinalGroupA0B5_isOpen_image_of_contMDiffOn_bij hU_open hO17w_open (fun _ h => h.1) (B1.hΦch_cd p) (B1.hΦch_bij p)).isClosed_compl
   have hS_sub : S_strip ⊆ Z_strip_cl := by
     rintro _ ⟨_, ⟨p, rfl⟩, w, ⟨hwU, h38, h58, hgt1, hlt17⟩, rfl⟩
     refine ⟨Psw.hZft_in p w hwU h38 h58 hgt1 hlt17, fun hU => ?_⟩
