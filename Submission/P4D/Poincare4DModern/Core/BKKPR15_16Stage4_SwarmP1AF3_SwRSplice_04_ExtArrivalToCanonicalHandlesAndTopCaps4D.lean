@@ -445,8 +445,8 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
     have hBodyEnv_P1 : Disjoint BodyEnv (swBBPush06ParBranchP1Obs sep x.1) := by
       refine (hBase_P1 x).union_left (Set.disjoint_iUnion_left.mpr fun j => ?_)
       refine ((((hA_obs x j).mono_right (subset_union_left.trans (subset_union_left.trans subset_union_left))).union_left
-        (Set.disjoint_left.mpr fun _ hV hO => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hO)))))))).union_left
-        (Set.disjoint_left.mpr fun _ hV hO => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hO)))))))).union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hO => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hO))))))))).union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hO => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hO))))))))).union_left
         (hD_P1 x j)
     have hP1U := swRSplice04_p1Obs_unpack x.1 hBodyEnv_P1
     have hOpenStatic : Disjoint
@@ -470,7 +470,7 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
         (fun j => (((hUarm_open ⟨x, j⟩).inter (hN_open x)).inter (hObs_cl x).isOpen_compl).inter (hBase_cl x).isOpen_compl)
         (hVout_rim x)
         (fun j => (hA_disj_ownD (slot x j)).union_left (Set.disjoint_left.mpr fun _ hV hD => hV.2 hD))
-        (fun j => ((hA_disj_ownBase x j).union_left (Set.disjoint_left.mpr fun _ hV hB => hV.2 hB)).union_left
+        (fun j => ((hA_disj_ownBase x j).union_left (Set.disjoint_left.mpr (by exact fun _ hV hB => hV.2 hB))).union_left
           (hD_disj_allBase (slot x j) x))
         (fun j₁ j₂ hne => (hUarm_pw (show (⟨x, j₁⟩ : P_idx) ≠ ⟨x, j₂⟩ from fun h => hne (eq_of_heq (Sigma.mk.inj_iff.mp h).2))).mono
           (union_subset (union_subset (union_subset (subset_union_left.trans (hArm_sub_U ⟨x, j₁⟩)) fun _ h => h.1.1.1)
@@ -478,14 +478,14 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
           (union_subset (union_subset (union_subset (subset_union_left.trans (hArm_sub_U ⟨x, j₂⟩)) fun _ h => h.1.1.1)
             fun _ h => h.1.1.1) (subset_union_right.trans (hArm_sub_U ⟨x, j₂⟩))))
         (fun j => ((((hA_obs x j).mono_right (subset_union_right.trans subset_union_left)).union_left
-          (Set.disjoint_left.mpr fun _ hV hK => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hK))))))).union_left
-          (Set.disjoint_left.mpr fun _ hV hK => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hK))))))).union_left (hD_K _))
+          (Set.disjoint_left.mpr (by exact fun _ hV hK => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hK)))))))).union_left
+          (Set.disjoint_left.mpr (by exact fun _ hV hK => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hK)))))))).union_left (hD_K _))
         (fun j => ((((hA_obs x j).mono_right subset_union_right).union_left
-          (Set.disjoint_left.mpr fun _ hV hW => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inr hW)))))).union_left
-          (Set.disjoint_left.mpr fun _ hV hW => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inr hW)))))).union_left (hD_wall _))
+          (Set.disjoint_left.mpr (by exact fun _ hV hW => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inr hW))))))).union_left
+          (Set.disjoint_left.mpr (by exact fun _ hV hW => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inr hW))))))).union_left (hD_wall _))
         (fun j => ((((hA_obs x j).mono_right (subset_union_right.trans (subset_union_left.trans subset_union_left))).union_left
-          (Set.disjoint_left.mpr fun _ hV hS => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hS)))))))).union_left
-          (Set.disjoint_left.mpr fun _ hV hS => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hS)))))))).union_left
+          (Set.disjoint_left.mpr (by exact fun _ hV hS => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hS))))))))).union_left
+          (Set.disjoint_left.mpr (by exact fun _ hV hS => hV.1.2 (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hS))))))))).union_left
           ((hD_static _).mono_right ((Set.subset_iUnion (fun m : Qv.Q.S.κ => (S1.T m).stage.toThickened.thickening) x.1.1).trans
             (subset_union_left.trans subset_union_left))))
         (fun j => CA_ext (slot x j)) (fun j => CB_ext (slot x j))
@@ -515,12 +515,12 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
     refine ((hBase_pw hxy).union_right (Set.disjoint_iUnion_right.mpr fun l => ?_)).union_left
       (Set.disjoint_iUnion_left.mpr fun j => ?_)
     · exact ((((hA_disj_otherBase y x l hxy.symm).symm).union_right
-        (Set.disjoint_right.mpr fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨x, hxy⟩, hB⟩)))).union_right
-        (Set.disjoint_right.mpr fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨x, hxy⟩, hB⟩)))).union_right
+        (Set.disjoint_right.mpr (by exact fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨x, hxy⟩, hB⟩))))).union_right
+        (Set.disjoint_right.mpr (by exact fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨x, hxy⟩, hB⟩))))).union_right
         (hD_disj_allBase (slot y l) x).symm
     · refine ((((hA_disj_otherBase x y j hxy).union_left
-        (Set.disjoint_left.mpr fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨y, hxy.symm⟩, hB⟩)))).union_left
-        (Set.disjoint_left.mpr fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨y, hxy.symm⟩, hB⟩)))).union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨y, hxy.symm⟩, hB⟩))))).union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hB => hV.1.2 (Or.inr (Set.mem_iUnion.mpr ⟨⟨y, hxy.symm⟩, hB⟩))))).union_left
         (hD_disj_allBase (slot x j) y)).union_right (Set.disjoint_iUnion_right.mpr fun l => ?_)
       exact (hUarm_pw (show (⟨x, j⟩ : P_idx) ≠ ⟨y, l⟩ from fun h => hxy (congrArg Sigma.fst h))).mono
         (union_subset (union_subset (union_subset (subset_union_left.trans (hArm_sub_U ⟨x, j⟩)) fun _ h => h.1.1.1)
@@ -531,8 +531,8 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
       Disjoint (Set.range (G.C y.1).disc.core) (Bpos x).1.bodyCarrier := fun y x =>
     Disjoint.mono_right (hBpos_sub x) ((hBase_zero x y).union_right (Set.disjoint_iUnion_right.mpr fun j =>
       ((((hA_zero (slot x j) y).symm.union_right
-        (Set.disjoint_right.mpr fun _ hV hZ => hV.1.2 (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨y, hZ⟩)))))).union_right
-        (Set.disjoint_right.mpr fun _ hV hZ => hV.1.2 (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨y, hZ⟩)))))).union_right
+        (Set.disjoint_right.mpr (by exact fun _ hV hZ => hV.1.2 (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨y, hZ⟩))))))).union_right
+        (Set.disjoint_right.mpr (by exact fun _ hV hZ => hV.1.2 (Or.inl (Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨y, hZ⟩))))))).union_right
         (hD_zero (slot x j) y).symm)))
   have hCoreClear (x : Ipos) (i : Fin (Bpos x).1.stage.toThickened.genus) :
       Disjoint (((Bpos x).1.childA i).disc.core '' {u : ClosedD2 | (u : Euc 2) ∈ OpenD2} ∪
@@ -560,8 +560,8 @@ theorem swRSplice04_allPosBranches_extArrival_to_P1P2_and_controlledInvariant
       (Set.disjoint_iUnion_right.mpr fun l => ?_)
     exact ((((hTop_core_baseAndTubes k).mono_right
       ((Set.subset_iUnion (fun j' : J => (A_arm j').F '' cdx25B_annulus) (slot y.1 l)).trans subset_union_right)).union_right
-      (Set.disjoint_right.mpr fun _ hV hT => hV.1.2 (Or.inl (Or.inr (hSubTop hT))))).union_right
-      (Set.disjoint_right.mpr fun _ hV hT => hV.1.2 (Or.inl (Or.inr (hSubTop hT))))).union_right
+      (Set.disjoint_right.mpr (by exact fun _ hV hT => hV.1.2 (Or.inl (Or.inr (hSubTop hT)))))).union_right
+      (Set.disjoint_right.mpr (by exact fun _ hV hT => hV.1.2 (Or.inl (Or.inr (hSubTop hT)))))).union_right
       ((hTop_open_disj_allD k (slot y.1 l)).mono_left hSubOpen)
   -- Run `CdxSolUltra_04B` simultaneous top-cap thinning + `CdxSolUltra_03H` + `Sub24_08D`!
   obtain ⟨Dpos, _, _, _, hDPW, hDOpen, hDCore⟩ :=

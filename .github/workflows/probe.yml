@@ -59,7 +59,7 @@ jobs:
           lean Submission/P4D/Port436.lean -o /tmp/disc/oleans/Submission/P4D/Port436.olean
           echo "=== $FILE"
           # "FILE#name": skip the kernel for the file, then look for the parts of that proof which are slow for the kernel.
-          G="Submission/P4D/${FILE%%#*}.lean"
+          G="Submission/P4D/${FILE%%#*}.lean"; case "$FILE" in ci/*) G="$FILE.lean" ;; esac
           case "$FILE" in *#*)
             lean ci/KSlow.lean -o /tmp/disc/oleans/KSlow.olean
             n=$(grep -n '^import ' "$G" | tail -1 | cut -d: -f1)

@@ -464,8 +464,10 @@ theorem p1bStep3_uniDrv_grope_restore_exactCollar_subDisc
     have hfor : {z : Euc4 | ∀ j : Fin g, punctureRadius g < ‖(euc4ToEuc2Prod z).1 - punctureCenter g j‖} =
         ⋂ j : Fin g, {z : Euc4 | punctureRadius g < ‖(euc4ToEuc2Prod z).1 - punctureCenter g j‖} := by
       ext z; simp
-    refine (isOpen_lt euc4FstCLM.continuous.norm continuous_const).inter
-      ((isOpen_lt euc4SndCLM.continuous.norm continuous_const).inter ?_)
+    refine IsOpen.inter (s := {z : Euc4 | ‖(euc4ToEuc2Prod z).1‖ < 1}) (isOpen_lt euc4FstCLM.continuous.norm continuous_const)
+      (IsOpen.inter (s := {z : Euc4 | ‖(euc4ToEuc2Prod z).2‖ < 1})
+        (t := {z : Euc4 | ∀ j : Fin g, punctureRadius g < ‖(euc4ToEuc2Prod z).1 - punctureCenter g j‖})
+        (isOpen_lt euc4SndCLM.continuous.norm continuous_const) ?_)
     change IsOpen {z : Euc4 | ∀ j : Fin g, punctureRadius g < ‖(euc4ToEuc2Prod z).1 - punctureCenter g j‖}
     rw [hfor]
     exact isOpen_iInter_of_finite fun j => isOpen_lt continuous_const

@@ -248,7 +248,7 @@ theorem p1bStep3_avoid_smooth1DCurves_keeping_compact
     let L : List Γ := F_cov.toList
     have hL_cov : Γ ⊆ ⋃ p ∈ L, closedBall p.1 (r_p p) := fun x hx => by
       obtain ⟨p, hpF, hxb⟩ := mem_iUnion₂.mp (hFcov hx)
-      exact mem_biUnion (Finset.mem_toList.mpr hpF) (ball_subset_closedBall hxb)
+      exact mem_iUnion₂.mpr ⟨_, (Finset.mem_toList.mpr hpF), (ball_subset_closedBall hxb)⟩
     suffices hInd : ∀ (l : List Γ) (C_c : SmoothCap4D b) (K_acc : Set M),
         P1BStep2GenericCap orient C_c → IsCompact K_acc → Disjoint (range C_c.disc.core) K_acc →
         ∃ (K_s : Set M) (Φ : SmoothDiffeo4D M) (C_out : SmoothCap4D b),
@@ -267,7 +267,7 @@ theorem p1bStep3_avoid_smooth1DCurves_keeping_compact
       refine ⟨K_s, Φ, C₁, hKs_cpt, hKs_sub, hΦ_out, hFr, hFr_s, hCo, hCo_pt, hG₁, hsi₁, hgm₁,
         hD₁.mono_right (union_subset_union Subset.rfl fun x hx => ?_)⟩
       obtain ⟨p, hpL, hxb⟩ := mem_iUnion₂.mp (hL_cov hx)
-      exact mem_biUnion hpL ⟨hx, hxb⟩
+      exact mem_iUnion₂.mpr ⟨_, hpL, ⟨hx, hxb⟩⟩
     intro l; induction l with
     | nil =>
       intro C_c K_acc hGc _ hDc
@@ -300,7 +300,7 @@ theorem p1bStep3_avoid_smooth1DCurves_keeping_compact
       · rcases mem_iUnion₂.mp hxU with ⟨q, hq, hxq⟩
         rcases List.mem_cons.mp hq with rfl | hqr
         · exact Or.inl (Or.inr hxq)
-        · exact Or.inr (mem_biUnion hqr hxq)
+        · exact Or.inr (mem_iUnion₂.mpr ⟨_, hqr, hxq⟩)
   suffices hFin : ∀ (l : List (Fin m)) (C₀ : SmoothCap4D b) (K_acc : Set M),
       P1BStep2GenericCap orient C₀ → IsCompact K_acc → Disjoint (range C₀.disc.core) K_acc →
       ∃ (K_s : Set M) (Φ : SmoothDiffeo4D M) (C₁ : SmoothCap4D b),
@@ -319,7 +319,7 @@ theorem p1bStep3_avoid_smooth1DCurves_keeping_compact
     refine ⟨K_s, Φ, C', hKs_cpt, hKs_sub, hΦ_out, hFr, hFr_s, hCo, hCo_pt, hG', hsi', hgm',
       hD'.mono_right (union_subset_union Subset.rfl fun x hx => ?_)⟩
     obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
-    exact mem_biUnion (List.mem_finRange i) hxi
+    exact mem_iUnion₂.mpr ⟨_, (List.mem_finRange i), hxi⟩
   intro l; induction l with
   | nil =>
     intro C₀ K_acc hGc _ hDc
@@ -348,7 +348,7 @@ theorem p1bStep3_avoid_smooth1DCurves_keeping_compact
     · rcases mem_iUnion₂.mp hxU with ⟨q, hq, hxq⟩
       rcases List.mem_cons.mp hq with rfl | hqr
       · exact Or.inl (Or.inr hxq)
-      · exact Or.inr (mem_biUnion hqr hxq)
+      · exact Or.inr (mem_iUnion₂.mpr ⟨_, hqr, hxq⟩)
 
 /-! ## Section 2 — Single-Side `A`/`B` Radial-Slab Clearing Diffeomorphisms -/
 
@@ -1919,8 +1919,10 @@ lemma ft03c2b_torusSqT2Support_isCompact {ε_r R_r δ_seam s_lo : ℝ}
         fun z h => show (torusThickInvPhi z) 0 < 1 by have : (torusThickInvPhi z) 0 < 0 := h.1.2; linarith).abs
     have hcont2 : ContinuousOn (fun z => |torusUnitAngle (-(‖torusThickInvV z‖⁻¹ • torusThickInvV z))|) U₁ :=
       (contDiffOn_torusUnitAngle.continuousOn.comp
-        (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
-            (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
+        (((hvn_c.mono (by
+          exact fun _ h => h.1.1.1)).inv₀ (by
+          exact fun z h =>
+            (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne')).smul
           (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1))).neg
         fun z h => by
           show (-(‖torusThickInvV z‖⁻¹ • torusThickInvV z)) 0 < 1
@@ -1947,8 +1949,10 @@ lemma ft03c2b_torusSqT2Support_isCompact {ε_r R_r δ_seam s_lo : ℝ}
         fun z h => show (torusThickInvTheta z) 0 < 1 by have : (torusThickInvTheta z) 0 < 0 := h.1.2; linarith).abs
     have hcont2 : ContinuousOn (fun z => |torusUnitAngle (‖torusThickInvV z‖⁻¹ • torusThickInvV z)|) U₁ :=
       (contDiffOn_torusUnitAngle.continuousOn.comp
-        (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
-            (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
+        (((hvn_c.mono (by
+          exact fun _ h => h.1.1.1)).inv₀ (by
+          exact fun z h =>
+            (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne')).smul
           (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1)))
         fun z h => by
           show (‖torusThickInvV z‖⁻¹ • torusThickInvV z) 0 < 1

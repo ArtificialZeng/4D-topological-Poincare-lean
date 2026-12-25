@@ -350,11 +350,11 @@ private lemma ft03c2b1b_contDiffOn_torusSqInv :
   have ⟨hθc, hφc, hvc⟩ := ft03c2_contDiffOn_torusThickInv
   have h1 : ContDiffOn ℝ ∞ (fun w => torusUnitAngle (-torusThickInvTheta w))
       {w : Euc4 | w ∈ torusThickOpenDom ∧ -(torusThickInvTheta w) 0 < 1 ∧ -(torusThickInvPhi w) 0 < 1} :=
-    contDiffOn_torusUnitAngle.comp (hθc.mono fun _ h => h.1).neg fun w hw => by
+    contDiffOn_torusUnitAngle.comp (hθc.mono (by exact fun _ h => h.1)).neg fun w hw => by
       show (-torusThickInvTheta w) 0 < 1; simpa using hw.2.1
   have h2 : ContDiffOn ℝ ∞ (fun w => torusUnitAngle (-torusThickInvPhi w))
       {w : Euc4 | w ∈ torusThickOpenDom ∧ -(torusThickInvTheta w) 0 < 1 ∧ -(torusThickInvPhi w) 0 < 1} :=
-    contDiffOn_torusUnitAngle.comp (hφc.mono fun _ h => h.1).neg fun w hw => by
+    contDiffOn_torusUnitAngle.comp (hφc.mono (by exact fun _ h => h.1)).neg fun w hw => by
       show (-torusThickInvPhi w) 0 < 1; simpa using hw.2.2
   exact euc2ProdToEuc4CLM.contDiff.comp_contDiffOn
     ((ft03c2_mkEuc2_cd.comp_contDiffOn (h1.prodMk h2)).prodMk (hvc.mono fun _ h => h.1))

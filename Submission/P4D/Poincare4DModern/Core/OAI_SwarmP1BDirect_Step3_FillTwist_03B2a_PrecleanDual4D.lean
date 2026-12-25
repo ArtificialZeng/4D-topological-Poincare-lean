@@ -685,7 +685,7 @@ theorem p1bStep3_ambient_transverse_localize_4d
       have hf₂_diff : ∀ q, DifferentiableOn ℝ (e_m m ∘ Q_surf q) (U₂ q) := fun q =>
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas (hem_max m)).comp ((hQ_sm q).mono Set.inter_subset_left)
-            fun _ hz => hz.2.1)).differentiableOn (by simp)
+            (by exact fun _ hz => hz.2.1))).differentiableOn (by simp)
       obtain ⟨v, hv_norm, hv_tr⟩ := exists_small_translation_transverse_fin hdim
         (fun _ : Fin 1 => hU₁_open) hU₂_open (fun _ : Fin 1 => hf₁_diff) hf₂_diff hεm0
       have hv_Q : ‖v‖ < η_Q := lt_of_lt_of_le hv_norm (min_le_left _ _)

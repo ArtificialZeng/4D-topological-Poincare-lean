@@ -275,18 +275,18 @@ theorem swRSplice03_poleIncoming_to_twoBank_disjoint_handles_and_topCaps
       b_q b_w A_full
       (fun i j hij => (hUsep_pw hij).mono (hAfull_sub_Usep i) (hAfull_sub_Usep j))
       hAfull_lf hAfull_out
-      (fun i => (((hAin_disj_ownD i).union_left (Set.disjoint_left.mpr fun _ hV hD => hV.2 hD)).union_left
+      (fun i => (((hAin_disj_ownD i).union_left (Set.disjoint_left.mpr (by exact fun _ hV hD => hV.2 hD))).union_left
         (hCol_disj_ownD i)).mono_left (hAfull_open i))
       (fun i j hij => (hUsep_pw hij.symm).mono (hAfull_sub_Usep i) (fun _ h => hK_sub_Usep j (Or.inr (hD_sub_full j h))))
       (fun i j => ((((hTop_disj_inCol i j).mono_right subset_union_left).union_right
-        (Set.disjoint_left.mpr fun _ hT hV => hV.1.2 (Set.mem_iUnion.mpr ⟨i, hT.imp
-          (fun ⟨q, _, hq⟩ => ⟨q, hq⟩) (fun ⟨q, _, hq⟩ => ⟨q, hq⟩)⟩))).union_right
+        (Set.disjoint_left.mpr (by exact fun _ hT hV => hV.1.2 (Set.mem_iUnion.mpr ⟨i, hT.imp
+          (fun ⟨q, _, hq⟩ => ⟨q, hq⟩) (fun ⟨q, _, hq⟩ => ⟨q, hq⟩)⟩)))).union_right
         ((hTop_disj_inCol i j).mono_right subset_union_right)).mono_right (hAfull_ann j))
       N_room hN_open hN_small
       (fun i => (hAfull_ann i).trans (union_subset (union_subset (hAin_N i) (fun _ h => h.1.1.1.1.2)) (hCol_N i)))
       hD_N hZ_cl
       (fun i => ((((hInCol_Z i).mono_left subset_union_left).union_left
-        (Set.disjoint_left.mpr fun _ hV hZ => hV.1.1.2 hZ)).union_left
+        (Set.disjoint_left.mpr (by exact fun _ hV hZ => hV.1.1.2 hZ))).union_left
         ((hInCol_Z i).mono_left subset_union_right)).mono_left (hAfull_ann i))
       hD_Z
   refine ⟨torMap, torDom, hPW, fun i => ?_⟩

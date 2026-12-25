@@ -417,6 +417,7 @@ theorem sub24_cdx24_40_predeclared_fullTorProtected_obstruction
   · exact hNotObs (Or.inl (Or.inr hT))
   · exact hNotObs (Or.inr hLoc)
 
+set_option maxHeartbeats 1000000 in
 /-- Every permitted full parallel torus contains points with arbitrarily small positive
 `cdx24QuarterDefect` (confirming the `{0 < cdx24QuarterDefect < d l}` gap in
 `sub24_cdx24_40_predeclared_fullTorProtected_obstruction` is always nonempty!). -/

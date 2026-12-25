@@ -113,7 +113,7 @@ lemma swP1Wire03C2B0_isCompact_torusShell (R : ℝ) :
           (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))))
   refine (((isCompact_univ : IsCompact (Set.univ : Set (BoundaryS1 × BoundaryS1))).prod
       (isCompact_closedBall (0 : Euc 2) R)).of_isClosed_subset ?_
-        fun p hp => ⟨trivial, mem_closedBall_zero_iff.mpr hp.2⟩).image hf_cont
+        (by exact fun p hp => ⟨trivial, mem_closedBall_zero_iff.mpr hp.2⟩)).image hf_cont
   exact (isClosed_le continuous_const
     ((((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).sub continuous_const).norm.pow 2).add
       (((continuous_subtype_val.comp (continuous_snd.comp continuous_fst)).sub continuous_const).norm.pow 2))).inter

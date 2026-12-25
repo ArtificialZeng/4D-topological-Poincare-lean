@@ -1937,7 +1937,7 @@ theorem p1bStep3_pushOff_and_pushDown_to_stage3
         rcases hP with ⟨z, hz, hEq⟩
         exact hG_open_own u hu (hEq ▸ Or.inl ⟨z, Or.inl (((((hR6_sub_h5 hz |> hsub_h5) |> hsub_h4) |> hsub_h3) |> hsub_h2) |> hsub_h1), rfl⟩))
       (hBexcl_Obdy.trans (subset_union_right.trans (subset_union_left.trans subset_union_left)))
-      (disjoint_left.mpr fun _ hx => hx.2) hΩ1E_o hG_Ω1E hObdy_o hC0_bdy
+      (disjoint_left.mpr (by exact fun _ hx => hx.2)) hΩ1E_o hG_Ω1E hObdy_o hC0_bdy
       (subset_union_right.trans (subset_union_left.trans subset_union_left))
       (subset_union_left.trans (subset_union_left.trans (subset_union_left.trans (subset_union_left.trans subset_union_left))))
       hGZ1_fin hqSeam_s_nclZ1 hqSeam_s_nC0

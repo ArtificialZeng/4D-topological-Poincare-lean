@@ -679,7 +679,7 @@ theorem p1bStep3_avoid_smooth1DCurves_by_ambientDiffeo
     let L : List Γ := F_cov.toList
     have hL_cov : Γ ⊆ ⋃ p ∈ L, closedBall p.1 (r_p p) := fun x hx => by
       obtain ⟨p, hpF, hxb⟩ := mem_iUnion₂.mp (hFcov hx)
-      exact mem_biUnion (Finset.mem_toList.mpr hpF) (ball_subset_closedBall hxb)
+      exact mem_iUnion₂.mpr ⟨_, (Finset.mem_toList.mpr hpF), (ball_subset_closedBall hxb)⟩
     -- Iterate over the finite list `L`!
     suffices hInd : ∀ (l : List Γ) (C_c : SmoothCap4D b) (K_acc : Set M),
         P1BStep2GenericCap orient C_c → IsCompact K_acc → Disjoint (range C_c.disc.core) K_acc →
@@ -699,7 +699,7 @@ theorem p1bStep3_avoid_smooth1DCurves_by_ambientDiffeo
       refine ⟨K_s, Φ, C₁, hKs_cpt, hKs_sub, hΦ_out, hFr, hFr_s, hCo, hCo_pt, hG₁, hsi₁, hgm₁,
         hD₁.mono_right (union_subset_union Subset.rfl fun x hx => ?_)⟩
       obtain ⟨p, hpL, hxb⟩ := mem_iUnion₂.mp (hL_cov hx)
-      exact mem_biUnion hpL ⟨hx, hxb⟩
+      exact mem_iUnion₂.mpr ⟨_, hpL, ⟨hx, hxb⟩⟩
     intro l; induction l with
     | nil =>
       intro C_c K_acc hGc _ hDc
@@ -732,7 +732,7 @@ theorem p1bStep3_avoid_smooth1DCurves_by_ambientDiffeo
       · rcases mem_iUnion₂.mp hxU with ⟨q, hq, hxq⟩
         rcases List.mem_cons.mp hq with rfl | hqr
         · exact Or.inl (Or.inr hxq)
-        · exact Or.inr (mem_biUnion hqr hxq)
+        · exact Or.inr (mem_iUnion₂.mpr ⟨_, hqr, hxq⟩)
   -- Step 2: Iterate `hOneCurve` over `i : Fin m`!
   have hLoop : ∀ k : ℕ, k ≤ m →
       ∃ (K_s : Set M) (Φ : SmoothDiffeo4D M) (C_k : SmoothCap4D b),
