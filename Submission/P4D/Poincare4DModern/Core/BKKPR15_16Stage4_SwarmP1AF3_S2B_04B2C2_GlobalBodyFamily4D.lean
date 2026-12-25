@@ -994,7 +994,7 @@ theorem s2b_exists_globalBodyData
           by_cases hj : j' = t_x.2.1
           · subst hj
             exact (hThin_ow hρ'0 hρ'1 hr0_pos hr0_lt1 ((le_max_right _ _).trans (le_max_left _ _))
-              ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono fun _ h => h.1)
+              ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono (by exact fun _ h => h.1))
           · exact hZb_disj.mono (Set.image_subset_range _ _)
               (fun _ h => Or.inr (mem_iUnion.mpr ⟨⟨j', hj⟩, h⟩))
         htor_lower := fun j => (hEmpty.false j).elim
@@ -1107,15 +1107,15 @@ theorem s2b_exists_globalBodyData
         hC_open_lower := by
           rw [S1.stage1_thickening_eq x.1]
           refine Disjoint.union_right
-            (hZb_disj.mono (Set.image_mono fun _ h => h.2) (fun _ h => Or.inl (Or.inr h)))
+            (hZb_disj.mono (Set.image_mono (by exact fun _ h => h.2)) (fun _ h => Or.inl (Or.inr h)))
             (disjoint_iUnion_right.mpr fun j' => ?_)
           by_cases hj : j' = t_x.2.1
           · subst hj
             exact (hThin_ow hρ'0 hρ'1 hr0 hr1
               ((((le_max_right _ _).trans (le_max_left _ _)).trans (le_max_left _ _)).trans hr_ext_le)
               (hρ_ext_le.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)))).mono_left
-              (Set.image_mono fun _ h => h.1)
-          · exact hZb_disj.mono (Set.image_mono fun _ h => h.2)
+              (Set.image_mono (by exact fun _ h => h.1))
+          · exact hZb_disj.mono (Set.image_mono (by exact fun _ h => h.2))
               (fun _ h => Or.inr (mem_iUnion.mpr ⟨⟨j', hj⟩, h⟩))
         htor_lower := fun j => (hTor_clear_all j hρ'0 (hρ'_cap j)).1
         htor_K := fun j => (hTor_clear_all j hρ'0 (hρ'_cap j)).2.1

@@ -578,7 +578,7 @@ theorem exists_smooth_regular_flowbox_chart
         rw [ph.left_inv hzV₀.1]; rfl
       open_source := hV₀_open
       open_target := hW_open
-      continuousOn_toFun := (hG_sm.mono fun _ hz => (by exact hz.2.1)).continuousOn
+      continuousOn_toFun := (hG_sm.mono (by exact fun _ hz => (by exact hz.2.1))).continuousOn
       continuousOn_invFun := hsymm_sm.continuousOn }
   let ψ : OpenPartialHomeomorph M (Euc (m + 1)) := e.trans ph_loc
   have hψ_tgt : ψ.target = W_tgt := by
@@ -592,7 +592,7 @@ theorem exists_smooth_regular_flowbox_chart
   have hes_sm : ContMDiffOn (𝓘(ℝ, Euc (m + 1))) (𝓘(ℝ, Euc (m + 1))) ∞ e.symm e.target :=
     contMDiffOn_symm_of_mem_maximalAtlas he_max
   have hψ_sm : ContMDiffOn (𝓘(ℝ, Euc (m + 1))) (𝓘(ℝ, Euc (m + 1))) ∞ ψ ψ.source :=
-    (hG_sm.mono fun _ hz => (by exact hz.2.1)).contMDiffOn.comp (he_sm.mono fun _ hx => hx.1)
+    (hG_sm.mono (by exact fun _ hz => (by exact hz.2.1))).contMDiffOn.comp (he_sm.mono (by exact fun _ hx => hx.1))
       (fun _ hx => hx.2)
   have hψs_sm : ContMDiffOn (𝓘(ℝ, Euc (m + 1))) (𝓘(ℝ, Euc (m + 1))) ∞ ψ.symm ψ.target := by
     rw [hψ_tgt]

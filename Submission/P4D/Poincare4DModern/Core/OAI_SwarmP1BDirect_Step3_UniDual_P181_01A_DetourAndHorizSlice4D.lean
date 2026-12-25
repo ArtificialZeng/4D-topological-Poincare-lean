@@ -1591,7 +1591,7 @@ lemma p1bStep3_p181_stageHorizSlice_subset_thickening
     p1bStep3_p181_stageHorizSlice S ⊆ S.toThickened.thickening := by
   rw [S.thickening_eq]
   refine union_subset
-    ((image_mono (image_mono fun _ h => h.1)).trans subset_union_left)
+    ((image_mono (image_mono (by exact fun _ h => h.1))).trans subset_union_left)
     ((iUnion_mono fun j => image_mono ?_).trans subset_union_right)
   rintro z ⟨q, hq, v, -, rfl⟩
   exact ⟨(q, v), ⟨hq, trivial⟩, rfl⟩

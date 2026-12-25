@@ -169,7 +169,7 @@ lemma outCor_exists_angle_lift {a b : ℝ} (hab : a ≤ b) {f : ℝ → Euc 2}
       have ht1_le : t₁ ≤ b := hpt_le_b (k + 1) hk1
       let θ_ext : ℝ → ℝ := fun t => θk t₀ + Real.arcsin (outCorCross2 (u t₀) (u t))
       have hθext_cont : ContinuousOn θ_ext (Icc t₀ t₁) := by
-        have hu_on := hu_cont.mono (fun t ht => ⟨ht0_in.1.trans ht.1, ht.2.trans ht1_le⟩ : Icc t₀ t₁ ⊆ Icc a b)
+        have hu_on := hu_cont.mono (by exact fun t ht => ⟨ht0_in.1.trans ht.1, ht.2.trans ht1_le⟩ : Icc t₀ t₁ ⊆ Icc a b)
         exact continuousOn_const.add (Real.continuous_arcsin.comp_continuousOn
           ((continuousOn_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous.comp_continuousOn hu_on)).sub
             (continuousOn_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).continuous.comp_continuousOn hu_on))))

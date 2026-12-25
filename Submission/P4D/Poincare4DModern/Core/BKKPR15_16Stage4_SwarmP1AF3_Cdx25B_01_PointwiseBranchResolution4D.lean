@@ -230,7 +230,7 @@ def cdx25B_branchResolution
           intro y hy
           have hy' : y ∈ (S1.B.base k₂).F (S1.ρ k₂) '' (handleToEuc4 '' {p : StandardHandle |
               ‖(p.1 : Euc 2) - (S1.C k₂).u j₂‖ ≤ (S1.δ k₂).1 j₂}) :=
-            Set.image_mono (Set.image_mono fun p hp => hp.1.le) hy
+            Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)) hy
           exact Or.inl (Or.inr (mem_iUnion.mpr ⟨k₂, mem_iUnion.mpr ⟨j₂, by simpa [hk₂] using hy'⟩⟩))
         have hOne (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) :
             Disjoint ((B_push x).bodyEnv ∪ (B_push x).openCapsEnv)
@@ -248,7 +248,7 @@ def cdx25B_branchResolution
           rw [extra05E_toPushedBranchData_openCapsEnv_embedded Body chA chB x hBx]
           by_cases hlk : l = k
           · rw [hlk, ← hx]
-            exact E.hOpen_lower.mono_left (Set.image_mono fun p hp => hp.1)
+            exact E.hOpen_lower.mono_left (Set.image_mono (by exact fun p hp => hp.1))
           · have hSub : (S1.T l).stage.toThickened.thickening ⊆
                 SwarmV5Close.v5cStage1ExtObstacle S1 x.1 := by
               rw [hx]

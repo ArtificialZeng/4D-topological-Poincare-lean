@@ -355,7 +355,7 @@ theorem cdxUltra25_exists_globalShellPlan_small_tight
       (V.hMod_Vinj t) ((V.hVinj_inj t).mono (V.hMod_Vinj t)) isB
       (s2b_isClosed_shellObs Qv hLift hFull S1 sep G hρB_cl r_far_cap r_opp_cap t isB)
       (s2b_torusAway_disj_shellObs Qv hLift hCorner_pw hCr_sub S1 hClear sep G hρB_disj hrfar_lt hropp_lt t isB)
-      ((V.hUtor_small t).mono ((Set.image_mono (fun _ hz => hz.1)).trans (V.hUtor_sub t)))
+      ((V.hUtor_small t).mono ((Set.image_mono (by exact fun _ hz => hz.1)).trans (V.hUtor_sub t)))
   choose ε_th V_th hεth0 _hεth64 _hVth_open _hMod_Vth hVth_sub _hVth_inj hTh_spec using hTh_ex
   have hColOpp_ex (t : TorIdx) (isB : Bool) :
       let y_opp := s2bBranchOfTor sep.hG_eq t (!isB)

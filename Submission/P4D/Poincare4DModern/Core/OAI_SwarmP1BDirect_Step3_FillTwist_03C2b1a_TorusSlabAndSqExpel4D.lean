@@ -1915,13 +1915,13 @@ lemma ft03c2b_torusSqT2Support_isCompact {ε_r R_r δ_seam s_lo : ℝ}
         ext z; simp [U₁, and_assoc, and_left_comm, and_comm]
       rw [heqU]; exact ha.inter hb
     have hcont1 : ContinuousOn (fun z => |torusUnitAngle (torusThickInvPhi z)|) U₁ :=
-      (contDiffOn_torusUnitAngle.continuousOn.comp (hφc.continuousOn.mono fun _ h => h.1.1.1)
+      (contDiffOn_torusUnitAngle.continuousOn.comp (hφc.continuousOn.mono (by exact fun _ h => h.1.1.1))
         fun z h => show (torusThickInvPhi z) 0 < 1 by have : (torusThickInvPhi z) 0 < 0 := h.1.2; linarith).abs
     have hcont2 : ContinuousOn (fun z => |torusUnitAngle (-(‖torusThickInvV z‖⁻¹ • torusThickInvV z))|) U₁ :=
       (contDiffOn_torusUnitAngle.continuousOn.comp
-        (((hvn_c.mono fun _ h => h.1.1.1).inv₀ fun z h =>
+        (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
             (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
-          (hvc.continuousOn.mono fun _ h => h.1.1.1)).neg
+          (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1))).neg
         fun z h => by
           show (-(‖torusThickInvV z‖⁻¹ • torusThickInvV z)) 0 < 1
           simp only [PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul]
@@ -1943,13 +1943,13 @@ lemma ft03c2b_torusSqT2Support_isCompact {ε_r R_r δ_seam s_lo : ℝ}
         ext z; simp [U₁, and_assoc, and_left_comm, and_comm]
       rw [heqU]; exact ha.inter hb
     have hcont1 : ContinuousOn (fun z => |torusUnitAngle (torusThickInvTheta z)|) U₁ :=
-      (contDiffOn_torusUnitAngle.continuousOn.comp (hθc.continuousOn.mono fun _ h => h.1.1.1)
+      (contDiffOn_torusUnitAngle.continuousOn.comp (hθc.continuousOn.mono (by exact fun _ h => h.1.1.1))
         fun z h => show (torusThickInvTheta z) 0 < 1 by have : (torusThickInvTheta z) 0 < 0 := h.1.2; linarith).abs
     have hcont2 : ContinuousOn (fun z => |torusUnitAngle (‖torusThickInvV z‖⁻¹ • torusThickInvV z)|) U₁ :=
       (contDiffOn_torusUnitAngle.continuousOn.comp
-        (((hvn_c.mono fun _ h => h.1.1.1).inv₀ fun z h =>
+        (((hvn_c.mono (by exact fun _ h => h.1.1.1)).inv₀ fun z h =>
             (show 0 < ‖torusThickInvV z‖ from h.1.1.2).ne').smul
-          (hvc.continuousOn.mono fun _ h => h.1.1.1))
+          (hvc.continuousOn.mono (by exact fun _ h => h.1.1.1)))
         fun z h => by
           show (‖torusThickInvV z‖⁻¹ • torusThickInvV z) 0 < 1
           simp only [PiLp.smul_apply, smul_eq_mul]

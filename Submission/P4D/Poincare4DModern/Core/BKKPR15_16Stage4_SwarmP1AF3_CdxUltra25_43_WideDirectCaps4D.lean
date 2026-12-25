@@ -131,7 +131,7 @@ theorem cdxUltra25_wideBody_embedded_topGood
         B.C'.disc.framing '' {q : StandardHandle | (q.1 : Euc 2) ∈ OpenD2 ∧
           ∀ j : Fin B.g, (GN.glued ⟨x,B.puncEquiv j⟩).r ≤
             ‖(q.1 : Euc 2)-((B.puncEquiv j).1 : Euc 2)‖} :=
-      hInner.trans (hOpen.trans (Set.image_mono fun q hq => ⟨hq.1,fun j => (hempty.false j).elim⟩))
+      hInner.trans (hOpen.trans (Set.image_mono (by exact fun q hq => ⟨hq.1,fun j => (hempty.false j).elim⟩)))
     have hClearBdy (m : Qv.Q.S.κ) := B.hC_open_capBdy.mono hInnerSub (hCapBdy m)
     have hExt (m : Qv.Q.S.κ) :=
       (B.hBody_clear_MA1_exact m).mono_left hCore

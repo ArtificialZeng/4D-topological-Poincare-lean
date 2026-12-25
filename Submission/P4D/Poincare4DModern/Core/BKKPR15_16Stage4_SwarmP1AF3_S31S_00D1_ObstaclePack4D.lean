@@ -433,7 +433,7 @@ theorem s31s_build_obstaclePack
     · rw [hHalfSlab_eq]
       exact hNS_disj_Zext.mono_left (by rw [hNS_eq_img k]; exact Set.image_mono Set.subset_union_right)
     · exact ((SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv k (sep.M_B1 k) (sep.validMB1.hCollar k)).mono_left
-        (Set.image_mono fun _ hp => hp.1)).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨k, hy⟩)
+        (Set.image_mono (by exact fun _ hp => hp.1))).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨k, hy⟩)
     · rw [hHalfSlab_eq]
       exact (s31s_own_retBase_disj_outerSlab Qv hLift ownProbe S1 hS1_own k).symm
   have hMBk_core_disj_ZextS : Disjoint (Set.range (sep.M_B1 k).disc.core) Z_ext_sheets :=

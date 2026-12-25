@@ -225,7 +225,7 @@ theorem swarmV5Close_wideShell_prepare_and_build
       (by linarith [(R j).hα, (R j).hρ])
     have hT_cl : IsClosed (T.torusMap '' (swarmFullThickTorus4D \ SwarmV5.close3ChordBall (r_punc j))) :=
       ((swarmV5Close_isCompact_diff_chordBall (r_punc j)).image_of_continuousOn
-        (T.htor_cd.continuousOn.mono fun z hz => T.htor_dom_full hz.1)).isClosed
+        (T.htor_cd.continuousOn.mono (by exact fun z hz => T.htor_dom_full hz.1))).isClosed
     have hCoreDisj : Disjoint (C.disc.core '' (Set.univ : Set ClosedD2))
         (T.torusMap '' (swarmFullThickTorus4D \ SwarmV5.close3ChordBall (r_punc j))) := by
       rw [Set.image_univ]

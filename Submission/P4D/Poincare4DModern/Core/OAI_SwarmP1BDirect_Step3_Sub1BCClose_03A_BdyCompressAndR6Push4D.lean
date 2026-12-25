@@ -1094,7 +1094,7 @@ theorem p1bStep3_pushOff_childFramedSurface_to_parent_sdiff
     have hyEq := hΦ_inj (hPar_sub hyP) (hChi_sub hy'I.1) hEq.symm
     subst hyEq; exact hy'I.2 (hPar_inter_chi ▸ ⟨hyP, hy'I.1⟩)
   have hChiReg_sub_int : Φ_emb '' (child.parametrization '' child.sites.regularInterior) ⊆ Φ_emb '' child.interiorImage := by
-    rw [child.interiorImage_eq_image]; exact image_mono (image_mono fun _ hx => hx.1)
+    rw [child.interiorImage_eq_image]; exact image_mono (image_mono (by exact fun _ hx => hx.1))
   let Z_slide : Set M := Z_prot ∪ K_ext ∪ Φ_emb '' parent.image
   have hPl_sub_ball1 : Φ_emb '' (child.parametrization '' (child.sites.planeInclusion ''
       (ball (0 : ℂ) t_rim ∩ child.sites.remainingPlane (closedDisk (3 / 4))))) ⊆

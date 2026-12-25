@@ -422,7 +422,7 @@ theorem p1bStep3_pushDown_and_clear_stage1_child_of_goodTowerHits
       closure_union, closure_union, hKkeep'_cpt.isClosed.closure_eq]
     have hReg_sub_h1 : (dec.r₂ i₁).surface.parametrization '' (dec.r₂ i₁).surface.sites.regularInterior ⊆
         (dec.h₁ i₁).support :=
-      (image_mono fun _ h => h.1.1).trans
+      (image_mono (by exact fun _ h => h.1.1)).trans
         (subset_union_left.trans (p1bStep3_h1_support_eq_r2_union_h2 dec i₁).symm.subset)
     refine Disjoint.union_left (Disjoint.union_left ?_ ?_) (Disjoint.union_left hKkeep_disj_reg ?_)
     · exact hclO_disj_h1.mono_right (image_mono hReg_sub_h1)

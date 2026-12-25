@@ -79,7 +79,7 @@ theorem p1bStep2_eliminate_triples_rel_collar
       P1BStep2GenericCap orient C' := by
   classical
   have hC_int_bdy : Disjoint (C.disc.framing '' handleInterior) (range b.map) :=
-    C.open_disj_bdy.mono_left (image_mono fun _ hp => hp.1)
+    C.open_disj_bdy.mono_left (image_mono (by exact fun _ hp => hp.1))
   have hC_dpOpen : ∀ x y : ClosedD2, x ≠ y → C.disc.core x = C.disc.core y →
       ‖(x : Euc2)‖ < 1 ∧ ‖(y : Euc2)‖ < 1 := fun x y hne hEq =>
     h_dp_open x.1 x.2 y.1 y.2 (fun h => hne (Subtype.ext h))

@@ -872,7 +872,7 @@ theorem p1bStep2_blend_normalBlock_to_rotW
   have hεbl_le2 : ε_bl ≤ ε₂ := min_le_left _ _
   have hεbl_leΩ : ε_bl ≤ ε_Ω := min_le_right _ _
   refine ⟨a₁, a₄, R₃, ε_bl, G_bl, by linarith, by linarith, ha₄1, h1R₃, by linarith, hεbl_pos,
-    hG_cd.mono (fun _ hq => ⟨hq.1, hq.2.trans_le hεbl_le2⟩), hG_core, ?_, ?_, ?_, ?_⟩
+    hG_cd.mono (by exact fun _ hq => ⟨hq.1, hq.2.trans_le hεbl_le2⟩), hG_core, ?_, ?_, ?_, ?_⟩
   · intro u v hu hv
     by_cases hlt : ‖u‖ < a₁
     · exact ite_eq_left_iff.mpr fun h => (h (by simpa using hlt)).elim

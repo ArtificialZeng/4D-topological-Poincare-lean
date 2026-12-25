@@ -425,7 +425,7 @@ theorem swarmV5Close_assemble_wideShell_general
   have hB_in_coarse (x : Idx) : (B x).bodyEnv ⊆ (chOf x).coarseBodyEnv := (hB_in_Kbox x).trans (hKbox_sub x)
   have hIn_mono {x : Idx} {ρ_t : ℝ} (hρ : ρ' x ≤ ρ_t) :
       In_x x ⊆ (chOf x).baseCap.disc.framing '' {p : StandardHandle | p.1 ∈ K_dom x ∧ ‖(p.2 : Euc 2)‖ ≤ ρ_t} :=
-    Set.image_mono fun _ hp => ⟨hp.1, hp.2.trans hρ⟩
+    Set.image_mono (by exact fun _ hp => ⟨hp.1, hp.2.trans hρ⟩)
   have hB_disj_Zext (x : Idx) : Disjoint (B x).bodyEnv (Z_ext x.1) := by
     refine (Disjoint.union_left (Disjoint.union_left ?_ (hCol_disj_Zext x)) ?_).mono_left (hB_decomp x)
     · exact (hρ_ext_disj x).mono_left (hIn_mono (hρ'_le_ext x))

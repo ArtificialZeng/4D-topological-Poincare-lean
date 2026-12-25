@@ -1227,7 +1227,7 @@ theorem l4Disk_joint_tripleFree_caps_of_threeLevel
     exists_tripleFree_transverse_discFamily P.orient n (fun i => b (eT.symm i))
       (fun i => (D₀ (eT.symm i)).disc)
       (fun i p => (D₀ (eT.symm i)).bij_fderiv p)
-      (fun i => (D₀ (eT.symm i)).open_disj_bdy.mono_left (image_mono fun _ h => h.1))
+      (fun i => (D₀ (eT.symm i)).open_disj_bdy.mono_left (image_mono (by exact fun _ h => h.1)))
       (fun i j hij => hD₀_bdy_disj (eT.symm i) (eT.symm j) (fun h => hij (eT.symm.injective h)))
       (fun i x y hne heq =>
         hgOpen (eT.symm i) x.1 x.2 y.1 y.2 (fun h => hne (Subtype.ext h))
@@ -1238,7 +1238,7 @@ theorem l4Disk_joint_tripleFree_caps_of_threeLevel
   let D_fin (i : Fin n) : SmoothCap4D (b (eT.symm i)) :=
     ⟨d_thin i, hdbij i,
       (D₀ (eT.symm i)).open_disj_bdy.mono_left
-        ((hdopen i).trans ((hFint i).trans (image_mono fun _ h => h.1)))⟩
+        ((hdopen i).trans ((hFint i).trans (image_mono (by exact fun _ h => h.1))))⟩
   let D (j : T) : SmoothCap4D (b j) :=
     cast (by rw [eT.symm_apply_apply]) (D_fin (eT j))
   have hD_eq (i : Fin n) : D (eT.symm i) = D_fin i := by
@@ -1464,10 +1464,10 @@ theorem l4Disk_collar_blend_of_nullTransition
     exact ⟨hq.1, hq.2, hε₁_pos⟩
   let W_tw := Ann_open ∩ twistMap ⁻¹' W_H
   have hWtw_o : IsOpen W_tw :=
-    (htwist_cd.continuousOn.mono fun _ hq => ⟨ha₀_gt.trans hq.1, hq.2.trans hR₂R⟩).isOpen_inter_preimage
+    (htwist_cd.continuousOn.mono (by exact fun _ hq => ⟨ha₀_gt.trans hq.1, hq.2.trans hR₂R⟩)).isOpen_inter_preimage
       hAnn_open hWH_o
   have hH₁_cd : ContDiffOn ℝ ∞ H₁ W_tw :=
-    hH_cd.comp (htwist_cd.mono fun _ hq => ⟨ha₀_gt.trans hq.1.1, hq.1.2.trans hR₂R⟩) (fun _ hq => hq.2)
+    hH_cd.comp (htwist_cd.mono (by exact fun _ hq => ⟨ha₀_gt.trans hq.1.1, hq.1.2.trans hR₂R⟩)) (fun _ hq => hq.2)
   have hH₂_cd : ContDiffOn ℝ ∞ H₂ W_tw := by
     have hα₂q : ContDiffOn ℝ ∞ (fun q : Euc4 => α₂ (euc4ToEuc2Prod q).1) W_tw :=
       hα₂_cd.comp (contDiff_fst.comp contDiff_euc4ToEuc2Prod).contDiffOn

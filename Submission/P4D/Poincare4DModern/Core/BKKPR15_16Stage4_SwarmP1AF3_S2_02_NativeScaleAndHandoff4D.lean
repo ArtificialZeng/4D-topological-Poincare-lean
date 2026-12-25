@@ -400,7 +400,7 @@ theorem f3s2_sub5_round1BranchHandoffAssembly : F3S2Sub5_Round1BranchHandoffAsse
     | localFill =>
         simp only [hkind] at hk
         refine hk.1.mono ?_ ((subset_iUnion _ k).trans subset_union_left)
-        exact Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+        exact Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
   refine ⟨{
     S2_r1 := S2
     bodyA_exact_clear := fun k l j => by

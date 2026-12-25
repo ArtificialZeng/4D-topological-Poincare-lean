@@ -172,7 +172,7 @@ theorem swM1Donor_M1_half_offset_thresholds_narrowC
         fun _ hz => Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2 : ℝ) ≤ 4)
           (s24cModelParTorusShell_subset_ball2 hz.1)))).isClosed
   have hSres_sub_BP : S_res ⊆ (Qv.Q.transverseSurface l).body.thickening ∪ Set.range (Qv.Q.torusPuncture l).framing :=
-    (Set.image_mono fun _ hz => hz.1).trans (s24cParTorusShell_sub_carrier Qv hLift l)
+    (Set.image_mono (by exact fun _ hz => hz.1)).trans (s24cParTorusShell_sub_carrier Qv hLift l)
   have hMA_half : Disjoint ((sep.M_A1 l).disc.core '' {u : ClosedD2 | ‖(u : Euc2)‖ ≤ 1 / 2})
       (v0AllCapBdy Qv ∪ Z_ns ∪ S_res) := by
     rw [Set.disjoint_left]; rintro _ ⟨u, hu, rfl⟩ ((hbdy | hns) | hres)

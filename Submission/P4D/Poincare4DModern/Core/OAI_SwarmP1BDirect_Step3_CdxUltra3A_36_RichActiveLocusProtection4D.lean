@@ -89,7 +89,7 @@ theorem cdxUltra3A_richActive_sub_nonReg (h : CdxUltra3ARichHdl P1) :
     ((p1bStep2_towerAboveRoot_sub_interior (cdxUltra3A_rich_h2_adm P1 h)).trans (Tower.nostrict _) hzA)
   have hwT : w ∈ (P1.T6₁ h.1).tower.support := cdxUltra3A_rich_h2_sub_tower P1 h (by
     rw [dec.eq₃ h.2.1 h.2.2.1]
-    exact Tower.stage _ ((dec.r₃ h.2.1 h.2.2.1).body (image_mono (fun _ hy => hy.1.1) hw)))
+    exact Tower.stage _ ((dec.r₃ h.2.1 h.2.2.1).body (image_mono (by exact fun _ hy => hy.1.1) hw)))
   have hwz := (P1.T6₁ h.1).injective ((P1.T6₁ h.1).base_sub (Or.inl hwT))
     ((P1.T6₁ h.1).base_sub (Or.inl hzT)) hEq
   have hz' : z ∈ p1bStep2_towerAboveRoot (Tower.attach (dec.r₃ h.2.1 h.2.2.1) (dec.h₃ h.2.1 h.2.2.1)) :=

@@ -2983,7 +2983,7 @@ private lemma localTorusUnitA3_cd_and_bij {z : Euc4} (hz : z ∈ uLocTorDomA3) :
     ContDiffAt ℝ ∞ localTorusUnitA3 z ∧ Bijective (fderiv ℝ localTorusUnitA3 z) := by
   by_cases h1 : torusChordDistSqA3 z < (1 / 2 + rInA3 / 32) ^ 2
   · have hOpen : IsOpen {x : Euc4 | x ∈ uLocTorDomA3 ∧ torusChordDistSqA3 x < (1 / 2 + rInA3 / 32) ^ 2} :=
-      (torusChordDistSqA3_cont.mono fun _ hx => (by exact hx.1)).isOpen_inter_preimage isOpen_uLocTorDomA3
+      (torusChordDistSqA3_cont.mono (by exact fun _ hx => (by exact hx.1))).isOpen_inter_preimage isOpen_uLocTorDomA3
         (isOpen_lt continuous_id continuous_const)
     have hEv : localTorusUnitA3 =ᶠ[𝓝 z] (fUnitA3 ∘ radToUnitA3 ∘ chord4DInvA3) :=
       Filter.eventually_of_mem (hOpen.mem_nhds ⟨hz, h1⟩) fun x hx => localTorusUnitA3_zone1 hx.1 hx.2
@@ -3048,9 +3048,9 @@ private lemma localTorusUnitA3_cd_and_bij {z : Euc4} (hz : z ∈ uLocTorDomA3) :
         nlinarith [not_lt.mp h1]
       have hOpen : IsOpen {x : Euc4 | x ∈ uLocTorDomA3 ∧ (1 / 2 - rInA3 / 16) ^ 2 < torusChordDistSqA3 x ∧
           torusChordDistSqA3 x < (7 / 8 : ℝ) ^ 2} := by
-        have ha := (torusChordDistSqA3_cont.mono fun _ hx => (by exact hx.1)).isOpen_inter_preimage isOpen_uLocTorDomA3
+        have ha := (torusChordDistSqA3_cont.mono (by exact fun _ hx => (by exact hx.1))).isOpen_inter_preimage isOpen_uLocTorDomA3
           (isOpen_Ioi (a := (1 / 2 - rInA3 / 16) ^ 2))
-        have hb := (torusChordDistSqA3_cont.mono fun _ hx => (by exact hx.1)).isOpen_inter_preimage isOpen_uLocTorDomA3
+        have hb := (torusChordDistSqA3_cont.mono (by exact fun _ hx => (by exact hx.1))).isOpen_inter_preimage isOpen_uLocTorDomA3
           (isOpen_Iio (a := (7 / 8 : ℝ) ^ 2))
         convert ha.inter hb using 1; ext x; simp
       have hEv : localTorusUnitA3 =ᶠ[𝓝 z] (torusMapUnitA3 ∘ torusChordMap ∘ radToChordA3 ∘ chord4DInvA3) :=
@@ -3111,7 +3111,7 @@ private lemma localTorusUnitA3_cd_and_bij {z : Euc4} (hz : z ∈ uLocTorDomA3) :
       exact hBijTor.comp (hBijCh.comp (hBijRad.comp hBijInv))
     · have hlo : (3 / 4 : ℝ) ^ 2 < torusChordDistSqA3 z := by nlinarith [not_lt.mp h2]
       have hOpen : IsOpen {x : Euc4 | x ∈ uLocTorDomA3 ∧ (3 / 4 : ℝ) ^ 2 < torusChordDistSqA3 x} :=
-        (torusChordDistSqA3_cont.mono fun _ hx => (by exact hx.1)).isOpen_inter_preimage isOpen_uLocTorDomA3
+        (torusChordDistSqA3_cont.mono (by exact fun _ hx => (by exact hx.1))).isOpen_inter_preimage isOpen_uLocTorDomA3
           (isOpen_lt continuous_const continuous_id)
       have hEv : localTorusUnitA3 =ᶠ[𝓝 z] torusMapUnitA3 :=
         Filter.eventually_of_mem (hOpen.mem_nhds ⟨hz, hlo⟩) fun x hx => localTorusUnitA3_zone3 hx.1 hx.2

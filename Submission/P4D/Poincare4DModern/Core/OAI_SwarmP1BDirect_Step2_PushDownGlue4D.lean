@@ -682,7 +682,7 @@ theorem p1bStep2_sub3b_clearTwistedStage6Hits_uncond :
     A_det_pos := fun u hlo hhi => by
       rw [hNB_scale u hlo hhi]; change 0 < LinearMap.det (c_norm • (normalBlock4D_A8 _).toLinearMap)
       rw [LinearMap.det_smul]; exact mul_pos (pow_pos hc_pos _) (HC.A_det_pos u (HC.hd_rin.trans hlo) hhi)
-    θ_cd := HC.θ_cd.mono fun _ hu => ⟨HC.hd_rin.trans hu.1, hu.2⟩
+    θ_cd := HC.θ_cd.mono (by exact fun _ hu => ⟨HC.hd_rin.trans hu.1, hu.2⟩)
     θ_cos := fun u hlo hhi => by
       dsimp only; rw [hNB_scale u hlo hhi]
       simp only [smul_apply, PiLp.smul_apply, smul_eq_mul]; rw [hTrig_scale]

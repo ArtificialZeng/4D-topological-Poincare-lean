@@ -1408,7 +1408,7 @@ theorem p1bStep3_uniEng_build_stage2_baseLift
   have hAcone_cl_sub : ∀ x : Idx3, closure (A_cone x) ⊆
       (uniEngStageChild G_A x).carrier ∪ T6.Φ '' (dec.h₃ i₁ i₂d (e_out x)).support ∪ ConeCpt x := fun x => by
     refine closure_minimal (union_subset (union_subset (subset_union_left.trans subset_union_left)
-      ((image_mono fun _ h => h.1).trans (subset_union_right.trans subset_union_left)))
+      ((image_mono (by exact fun _ h => h.1)).trans (subset_union_right.trans subset_union_left)))
       (by rintro _ ⟨_, ⟨q, ⟨hlo, hlt, h2⟩, rfl⟩, rfl⟩; exact Or.inr ⟨_, ⟨q, ⟨hlo, hlt.le, h2⟩, rfl⟩, rfl⟩)) ?_
     exact ((hChild_cpt x).isClosed.union
       (((dec.h₃ i₁ i₂d (e_out x)).compact_support.image_of_continuousOn

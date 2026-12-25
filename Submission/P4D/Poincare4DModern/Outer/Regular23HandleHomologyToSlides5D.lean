@@ -615,7 +615,7 @@ private lemma continuousOn_biUnion_isClosed {X Y : Type*} [TopologicalSpace X] [
 private lemma isIso_scaledCoreIntoHandleInt (k m j : ℕ) :
     let B_int : Set (EucN k × EucN m) := Metric.ball (0 : EucN k) 1 ×ˢ stdDisk m
     let A_col : Set (EucN k × EucN m) := {x : EucN k | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ < 1} ×ˢ stdDisk m
-    let hAB : A_col ⊆ B_int := Set.prod_mono (fun _ hx => mem_ball_zero_iff.mpr hx.2) Subset.rfl
+    let hAB : A_col ⊆ B_int := Set.prod_mono (by exact fun _ hx => mem_ball_zero_iff.mpr hx.2) Subset.rfl
     let coreInt : C(stdDisk k, B_int) :=
       ⟨fun u => ⟨((3 / 4 : ℝ) • u.1, 0),
         ⟨mem_ball_zero_iff.mpr (by
@@ -1016,7 +1016,7 @@ theorem handleAttach_homology_pack {W : Type} [TopologicalSpace W]
   let B_int_std : Set (EucN k × EucN m) := Metric.ball (0 : EucN k) 1 ×ˢ stdDisk m
   let A_col_std : Set (EucN k × EucN m) := {x : EucN k | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ < 1} ×ˢ stdDisk m
   have hAB_std : A_col_std ⊆ B_int_std :=
-    Set.prod_mono (fun _ hx => mem_ball_zero_iff.mpr hx.2) Subset.rfl
+    Set.prod_mono (by exact fun _ hx => mem_ball_zero_iff.mpr hx.2) Subset.rfl
   have hHint_chart_lt : ∀ (i : I) (x : H_int i), ‖(chart i ⟨x.1, x.2.1⟩).1.1‖ < 1 := fun i x => by
     have hle : ‖(chart i ⟨x.1, x.2.1⟩).1.1‖ ≤ 1 := mem_closedBall_zero_iff.mp (chart i ⟨x.1, x.2.1⟩).2.1
     have hne : ‖(chart i ⟨x.1, x.2.1⟩).1.1‖ ≠ 1 := fun h1 =>

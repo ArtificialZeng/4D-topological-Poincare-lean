@@ -1882,9 +1882,9 @@ theorem u04A2B1_lift_oaiTower_step_extCollar_bodyAvoidFull
     have ho_ne : outOf x₁ ≠ outOf x₂ := fun h => hne' (houtOf_inj h)
     have hd11 : Disjoint (G_x x₁).carrier (G_x x₂).carrier := hChild_carrier_pw hne'
     have hd12 : Disjoint (G_x x₁).carrier (Φ '' (h (outOf x₂)).interiorSupport) :=
-      ((hGx_avoid_other_supp x₁).2 (outOf x₂) ho_ne).mono_right (image_mono (fun _ hx => hx.1))
+      ((hGx_avoid_other_supp x₁).2 (outOf x₂) ho_ne).mono_right (image_mono (by exact fun _ hx => hx.1))
     have hd21 : Disjoint (Φ '' (h (outOf x₁)).interiorSupport) (G_x x₂).carrier :=
-      (((hGx_avoid_other_supp x₂).2 (outOf x₁) ho_ne.symm).mono_right (image_mono (fun _ hx => hx.1))).symm
+      (((hGx_avoid_other_supp x₂).2 (outOf x₁) ho_ne.symm).mono_right (image_mono (by exact fun _ hx => hx.1))).symm
     have hd22 : Disjoint (Φ '' (h (outOf x₁)).interiorSupport) (Φ '' (h (outOf x₂)).interiorSupport) :=
       hho_pw ho_ne
     have hdisj := (hd11.union_right hd12).union_left (hd21.union_right hd22)

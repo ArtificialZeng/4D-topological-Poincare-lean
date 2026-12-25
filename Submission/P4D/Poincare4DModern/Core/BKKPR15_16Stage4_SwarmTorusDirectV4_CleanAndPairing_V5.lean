@@ -825,7 +825,7 @@ theorem swarm_directV4_stage1NeckHandoff_of_cleanWhitney
           ((hV_inj k) (hKh_V k ⟨q, rfl⟩) (hKh_V k ⟨p, rfl⟩) hEq).symm
         subst hpq; linarith [hp.1, hq j])
       (fun l hlj => (hBall_pw k hlj.symm).mono
-        (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)) (L k l).htor_sub)
+        (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))) (L k l).htor_sub)
       (by
         rw [Set.disjoint_left]
         rintro _ ⟨_, ⟨p, hp, rfl⟩, rfl⟩ hCol
@@ -862,8 +862,8 @@ theorem swarm_directV4_stage1NeckHandoff_of_cleanWhitney
       · subst hk
         have hj : j₁ ≠ j₂ := fun h => hne (by subst h; rfl)
         exact (hBall_pw k₁ hj).mono
-          (Set.image_mono (Set.image_mono fun _ hp => hp.1.le))
-          (Set.image_mono (Set.image_mono fun _ hp => hp.1.le))
+          (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le)))
+          (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le)))
       · exact (hNf_pw hk).mono (hLocBall_sub_N k₁ j₁) (hLocBall_sub_N k₂ j₂)
     localFill_disj_foreign_stage1 := fun k l hkl j => by
       dsimp only [kind]
@@ -876,7 +876,7 @@ theorem swarm_directV4_stage1NeckHandoff_of_cleanWhitney
         ‖(p.1 : Euc 2) - (C l).u j‖ < (δ l).1 j ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
         (B.base l).F (ρ l) '' (handleToEuc4 '' {p : StandardHandle |
           ‖(p.1 : Euc 2) - (C l).u j‖ ≤ (δ l).1 j}) :=
-      Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+      Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
     exact ⟨(hPuncAvoid l (ρ l).1 (ρ l).2.1 (hρ_punc_k l) j).mono_left hsub,
       (hPuncAvoid l (ρ l).1 (ρ l).2.1 (hρ_punc_k l) j).mono_left hsub⟩
 

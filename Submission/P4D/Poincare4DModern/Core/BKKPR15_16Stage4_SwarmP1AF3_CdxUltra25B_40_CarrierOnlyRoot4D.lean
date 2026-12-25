@@ -66,7 +66,7 @@ theorem cdxUltra25B_wide_direct_iff_coreEntry (B : CdxUltra25WideBodyData GN) :
       refine ⟨C,hFin,hGood,hDisj.mono_left ?_,1/2,by norm_num,by norm_num,hDisj.mono_left ?_⟩
       · rintro _ ⟨u,hu,rfl⟩
         exact ⟨(u,⟨0,mem_closedBall_self zero_le_one⟩),hu,rfl⟩
-      · exact Set.image_mono fun p hp => hp.2
+      · exact Set.image_mono (by exact fun p hp => hp.2)
     exact ⟨fun x j => hMake x (D.CA x j) (D.hFinA x j) (D.hGoodA x j)
         (D.hOpenA_body x j) (D.hOpenA_stage1 x j) (D.hOpenA_loc x j)
         (D.hOpenA_ownCol x j) (D.hOpenA_forCol x j),

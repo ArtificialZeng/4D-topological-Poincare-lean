@@ -227,7 +227,7 @@ theorem v0d03_wideChildA_of_literal
       (disjoint_iUnion_right.mpr fun l =>
         hExt.mono_right (SwarmV5Close.v5cStage1ExtObstacle_foreignCollar_sub S1 l.2.symm))
   refine ⟨C, A.hFin x k, cdx25p1_literal_childA_good A x k, hOpen.mono_left ?_,
-    1 / 2, by norm_num, by norm_num, hOpen.mono_left (Set.image_mono fun _ hp => hp.2)⟩
+    1 / 2, by norm_num, by norm_num, hOpen.mono_left (Set.image_mono (by exact fun _ hp => hp.2))⟩
   rintro _ ⟨u, hu, rfl⟩
   exact ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), hu, rfl⟩
 
@@ -254,7 +254,7 @@ theorem v0d03_wideChildB_of_literal
       (disjoint_iUnion_right.mpr fun l =>
         hExt.mono_right (SwarmV5Close.v5cStage1ExtObstacle_foreignCollar_sub S1 l.2.symm))
   refine ⟨C, B.hFin x k, cdx25p1_literal_childB_good B x k, hOpen.mono_left ?_,
-    1 / 2, by norm_num, by norm_num, hOpen.mono_left (Set.image_mono fun _ hp => hp.2)⟩
+    1 / 2, by norm_num, by norm_num, hOpen.mono_left (Set.image_mono (by exact fun _ hp => hp.2))⟩
   rintro _ ⟨u, hu, rfl⟩
   exact ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), hu, rfl⟩
 

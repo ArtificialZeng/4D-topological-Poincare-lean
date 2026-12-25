@@ -249,7 +249,7 @@ theorem swFinalInstC_delayedRim_clear_slotObs
     (x : I_par) :
     Disjoint (swGroupCReserveCollar ((R i.1).torus i.2) r_exp) (swFinalSlotObs sep x) := by
   let T := (R i.1).torus i.2
-  have hSub_half : swGroupCReserveCollar T r_exp ⊆ swGroupCHalfPuncBox T := Set.image_mono fun _ hz => ⟨hz.2.1, hz.2.2⟩
+  have hSub_half : swGroupCReserveCollar T r_exp ⊆ swGroupCHalfPuncBox T := Set.image_mono (by exact fun _ hz => ⟨hz.2.1, hz.2.2⟩)
   have hSub_full : swGroupCReserveCollar T r_exp ⊆ T.torusMap '' swarmFullThickTorus4D :=
     hSub_half.trans ((sub24_08F2_thinChordBox_subset_donorPuncBox T (by norm_num) (by norm_num)).trans
       (sub24_08F2_donorPuncBox_subset_full T))

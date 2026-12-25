@@ -863,7 +863,7 @@ theorem sub32_single_hit_sard_shift
     (fun p : ClosedD2 × ClosedD2 => D.disc.core p.1) ''
       {p : ClosedD2 × ClosedD2 | 2 * ρ ≤ ‖p.1.1 - u₀.1‖ ∧ D.disc.core p.1 = E.disc.core p.2}
   have hBall_fin : B_all.Finite :=
-    hZ_fin.union ((hDE_fin.subset fun p hp => (by exact hp.2)).image _)
+    hZ_fin.union ((hDE_fin.subset (by exact fun p hp => (by exact hp.2))).image _)
   let U_out : Set (Euc 2) :=
     (discCoreMap4D D.disc ⁻¹' e.source) ∩ ((e ∘ discCoreMap4D D.disc) ⁻¹' W_tgt)
   have hDcore_sm : ContMDiff (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D D.disc) :=

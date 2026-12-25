@@ -192,7 +192,7 @@ lemma v5cStage1ExtObstacle_localFill_disj
       intro z hz
       refine Or.inl (Or.inr (mem_iUnion.mpr ⟨k₂, mem_iUnion.mpr ⟨j₂, ?_⟩⟩))
       rw [hk]
-      exact Set.image_mono (Set.image_mono fun _ hp => hp.1.le) hz
+      exact Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le)) hz
     exact ⟨hA.mono_right hLB_sub, hB.mono_right hLB_sub⟩
 
 /-- **Direct V5 `SwarmV5.SwarmOblig2BBranchResolution` Closer (`swarmV5Close_branchResolution_of_wideShellSpec`)**:

@@ -1465,7 +1465,7 @@ theorem exists_smoothChart4D_along_embedded_arc
     have h0 : x 0 = y 0 := hγ_inj (hIcc1_Icc hx.1) (hIcc1_Icc hy.1) hEq
     rw [hx_eq, hy_eq, h0]
   obtain ⟨r_cyl, hrcyl_pos, hcyl_Ωreg, hcyl_inj⟩ :=
-    exists_cylinder_injOn_of_segment_injOn hΩreg_open (hEraw_sm.continuousOn.mono fun _ hz => hz.1)
+    exists_cylinder_injOn_of_segment_injOn hΩreg_open (hEraw_sm.continuousOn.mono (by exact fun _ hz => hz.1))
       hseg_Ωreg hseg_inj hloc_inj
   -- Step 9: Rescale the 3 normal coordinates by `ρ > 0` so `Metric.closedBall center R_ball` sits inside
   -- the open cylinder `Ω_E` while keeping `t ↦ (t, 0, 0, 0)` UNCHANGED (`E (t, 0, 0, 0) = γ t`)!
@@ -1603,7 +1603,7 @@ private lemma exists_smooth_bump_1d {r₁ s₁ s₂ r₂ : ℝ} (h1 : r₁ < s�
       · rintro ⟨t, ht, rfl⟩; exact ht
       · intro hx; refine ⟨x 0, hx, ?_⟩; ext i; fin_cases i; rfl
     rw [hEq]; exact isOpen_Ioo.preimage (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 1)).continuous
-  have hKU : K ⊆ U := Set.image_mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hKU : K ⊆ U := Set.image_mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
   obtain ⟨g, hg_cd, hg_rng, hg_one, hg_zero⟩ :=
     exists_smooth_cutoff_between_compact_open hK_cpt hU_open hKU
   refine ⟨g ∘ e1, hg_cd.comp e1.contDiff, fun t => hg_rng (e1 t),
@@ -1850,7 +1850,7 @@ private lemma pertCurve4D_stability_open_imm_emb
       have hcomp_cd : ContDiffOn ℝ ∞ (ch₀ ∘ P) O₀ :=
         contMDiffOn_iff_contDiffOn.mp <|
           (contMDiffOn_of_mem_maximalAtlas hch₀_max).comp
-            (hjoint_sm.mono fun p hp => ⟨hp.1.1, Metric.ball_subset_ball hεW_le hp.1.2⟩) Set.inter_subset_right
+            (hjoint_sm.mono (by exact fun p hp => ⟨hp.1.1, Metric.ball_subset_ball hεW_le hp.1.2⟩)) Set.inter_subset_right
       have hdf_cont : ContinuousOn (fun p : ℝ × Euc4 => fderiv ℝ (ch₀ ∘ P) p (1, 0)) O₀ :=
         ((ContinuousLinearMap.apply ℝ Euc4 ((1 : ℝ), (0 : Euc4))).continuous.comp_continuousOn
           (hcomp_cd.fderiv_of_isOpen hO₀_open (m := 0) (by simp)).continuousOn)
@@ -2480,7 +2480,7 @@ private lemma exists_smooth_immersion_of_curve_4d
       let e := eG j
       have he_max : e ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc4)) ∞ M := heG_max j
       have hO_esrc : IsOpen (Set.Ioo (-(3 / 16 : ℝ)) (19 / 16 : ℝ) ∩ γ ⁻¹' e.source) :=
-        (hγ_sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+        (hγ_sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
           isOpen_Ioo e.open_source
       obtain ⟨δ_pad, hδpad_pos, hδpad_lt, hδpad_sub⟩ := exists_interval_pad_in_open hs12.le hO_esrc
         (fun t ht => ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, hγ_eG j t ht⟩)
@@ -2555,7 +2555,7 @@ private lemma exists_smooth_immersion_of_curve_4d
       have heγ_cd : ContDiffOn ℝ ∞ (e ∘ γ) (Set.Ioo r₁ r₂) :=
         contMDiffOn_iff_contDiffOn.mp <|
           (contMDiffOn_of_mem_maximalAtlas he_max).comp
-            (hγ_sm.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+            (hγ_sm.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
             fun t ht => hγ_esrc t ⟨ht.1.le, ht.2.le⟩
       have hderiv_cd : ContDiffOn ℝ ∞ (deriv (e ∘ γ)) (Set.Ioo r₁ r₂) :=
         heγ_cd.deriv_of_isOpen isOpen_Ioo (by simp)
@@ -2750,13 +2750,13 @@ private lemma exists_smooth_embedding_of_immersion_4d
     have hsrc : γ₀ t ∈ ch.source := mem_chart_source Euc4 (γ₀ t)
     let O : Set ℝ := Set.Ioo (-(1 / 8 : ℝ)) (9 / 8 : ℝ) ∩ γ₀ ⁻¹' ch.source
     have hO_open : IsOpen O :=
-      (hγ₀_sm.continuousOn.mono fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩).isOpen_inter_preimage
+      (hγ₀_sm.continuousOn.mono (by exact fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩)).isOpen_inter_preimage
         isOpen_Ioo ch.open_source
     have ht_O : t ∈ O := ⟨⟨by dsimp only [a₁] at ht; linarith [ht.1], by dsimp only [b₁] at ht; linarith [ht.2]⟩, hsrc⟩
     have hcd : ContDiffOn ℝ ∞ (ch ∘ γ₀) O :=
       contMDiffOn_iff_contDiffOn.mp <|
         (contMDiffOn_of_mem_maximalAtlas hch_max).comp
-          (hγ₀_sm.mono fun s hs => ⟨by linarith [hs.1.1], by linarith [hs.1.2]⟩) Set.inter_subset_right
+          (hγ₀_sm.mono (by exact fun s hs => ⟨by linarith [hs.1.1], by linarith [hs.1.2]⟩)) Set.inter_subset_right
     let u₀ : Euc4 := deriv (ch ∘ γ₀) t
     have hu₀_ne : u₀ ≠ 0 := hγ₀_imm t ⟨by dsimp only [a₁] at ht; linarith [ht.1],
       by dsimp only [b₁] at ht; linarith [ht.2]⟩ ch hch_max hsrc
@@ -2849,7 +2849,7 @@ private lemma exists_smooth_embedding_of_immersion_4d
     let e := eG i_m
     have hO_open : IsOpen ((Set.Ioo (-(3 / 16 : ℝ)) (19 / 16 : ℝ) ∩ γ ⁻¹' e.source) ∩
         ({(0 : ℝ), 1} ∪ IG i_f)ᶜ) :=
-      ((hInv.sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+      ((hInv.sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
         isOpen_Ioo e.open_source).inter ((isClosed_singleton.union isClosed_singleton).union isClosed_Icc).isOpen_compl
     have hIG_disj_f : Disjoint (IG i_m) (IG i_f) := by
       rw [Set.disjoint_left]; intro t htm htf
@@ -2975,7 +2975,7 @@ private lemma exists_smooth_embedding_of_immersion_4d
             have hu2_le : u₂ ≤ 17 / 16 := (hIG_sub k ⟨hu12.le, le_rfl⟩).2
             let ek := eG k
             have hOk : IsOpen ((Set.Ioo (-(3 / 16 : ℝ)) (19 / 16 : ℝ) ∩ γ ⁻¹' ek.source) ∩ ({(0 : ℝ)} : Set ℝ)ᶜ) :=
-              ((hInv.sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+              ((hInv.sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
                 isOpen_Ioo ek.open_source).inter isClosed_singleton.isOpen_compl
             obtain ⟨δk, hδk_pos, hδk_lt, hδk_sub⟩ := exists_interval_pad_in_open hu12.le hOk
               (fun t ht => by
@@ -3043,7 +3043,7 @@ private lemma exists_smooth_embedding_of_immersion_4d
           let ej := eG j
           have hOj : IsOpen ((Set.Ioo (-(3 / 16 : ℝ)) (19 / 16 : ℝ) ∩ γ₁ ⁻¹' ej.source) ∩
               ({(1 : ℝ)} ∪ IG k)ᶜ) :=
-            ((hInv₁.sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+            ((hInv₁.sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
               isOpen_Ioo ej.open_source).inter (isClosed_singleton.union isClosed_Icc).isOpen_compl
           obtain ⟨δj, hδj_pos, hδj_lt, hδj_sub⟩ := exists_interval_pad_in_open hs12.le hOj
             (fun t ht => by
@@ -3193,7 +3193,7 @@ private lemma avoid_2d_trace_on_subinterval_4d
     intro t ht
     let e := chartAt Euc4 (γ₀ t)
     have hO : IsOpen (Set.Ioo (-(1 / 16 : ℝ)) (17 / 16 : ℝ) ∩ γ₀ ⁻¹' e.source) :=
-      (hγ₀_sm.continuousOn.mono fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩).isOpen_inter_preimage
+      (hγ₀_sm.continuousOn.mono (by exact fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩)).isOpen_inter_preimage
         isOpen_Ioo e.open_source
     obtain ⟨ρ, hρ, hsub⟩ := Metric.isOpen_iff.mp hO t
       ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, mem_chart_source Euc4 (γ₀ t)⟩
@@ -3241,7 +3241,7 @@ private lemma avoid_2d_trace_on_subinterval_4d
       have he_max : e ∈ IsManifold.maximalAtlas (𝓘(ℝ, Euc4)) ∞ M :=
         IsManifold.subset_maximalAtlas (I := 𝓘(ℝ, Euc4)) (n := ∞) (heG_atl j)
       have hO : IsOpen ((Set.Ioo (-(1 / 16 : ℝ)) (17 / 16 : ℝ) ∩ γ ⁻¹' e.source) ∩ ({(0 : ℝ), 1} : Set ℝ)ᶜ) :=
-        ((hγ_sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+        ((hγ_sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
           isOpen_Ioo e.open_source).inter (isClosed_singleton.union isClosed_singleton).isOpen_compl
       obtain ⟨δ_pad, hδpad_pos, _, hδpad_sub⟩ := exists_interval_pad_in_open hs12.le hO
         (fun t ht => by
@@ -3304,7 +3304,7 @@ private lemma avoid_2d_trace_on_subinterval_4d
       have heγ_cd : ContDiffOn ℝ ∞ eγ (Set.Ioo r₁ r₂) :=
         contMDiffOn_iff_contDiffOn.mp <|
           (contMDiffOn_of_mem_maximalAtlas he_max).comp
-            (hγ_sm.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+            (hγ_sm.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
             fun t ht => hγ_esrc t ⟨ht.1.le, ht.2.le⟩
       let addMap : ℝ × Euc4 → Euc4 := fun p => eγ p.1 + p.2
       let T_k : Set Euc4 := addMap '' (IG j ×ˢ Metric.closedBall (0 : Euc4) ρ)
@@ -3407,7 +3407,7 @@ theorem exists_smooth_embedded_arc_avoiding_2d_trace_4d
     exists_smooth_embedding_of_immersion_4d hU hpq hγ₂_sm hγ₂_0 hγ₂_1 hγ₂_U hγ₂_imm
   -- Small closed neighborhoods `Icc (-η) η` and `Icc (1 - η) (1 + η)` already map into `Zᶜ`!
   have hO_Zc : IsOpen (Set.Ioo (-(1 / 16 : ℝ)) (17 / 16 : ℝ) ∩ γ₃ ⁻¹' Zᶜ) :=
-    (hγ₃_sm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩).isOpen_inter_preimage
+    (hγ₃_sm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)).isOpen_inter_preimage
       isOpen_Ioo hZ_closed.isOpen_compl
   obtain ⟨η0, hη0_pos, hη0_sub⟩ := Metric.isOpen_iff.mp hO_Zc 0
     ⟨⟨by norm_num, by norm_num⟩, by change γ₃ 0 ∈ Zᶜ; rwa [hγ₃_0]⟩
@@ -3500,7 +3500,7 @@ theorem exists_smoothChart4D_joining_points_avoiding_2d_trace_4d
   obtain ⟨C, hC_UZ, hC_arc⟩ := exists_smoothChart4D_along_embedded_arc
     (U := U \ Z) (hU.sdiff hZ_closed) hUK
     (a := -(1 / 32 : ℝ)) (b := (33 / 32 : ℝ)) (by norm_num)
-    (hγ_sm.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+    (hγ_sm.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
     hγ_UZ hγ_inj (fun t ht => hγ_imm t ⟨ht.1.le, ht.2.le⟩)
     (a₀ := 0) (b₀ := 1) (by norm_num) zero_lt_one (by norm_num)
   exact ⟨C, γ, hC_UZ, hγ0, hγ1, hC_arc⟩

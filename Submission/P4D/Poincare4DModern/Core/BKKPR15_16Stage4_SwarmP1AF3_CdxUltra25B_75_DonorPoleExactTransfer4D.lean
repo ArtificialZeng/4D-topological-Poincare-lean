@@ -119,7 +119,7 @@ private def safeStage (k : Qv.Q.S.κ) : Set M :=
 private theorem safeStage_sub (k : Qv.Q.S.κ) :
     safeStage (S1 := S1) k ⊆ (S1.T k).stage.toThickened.thickening := by
   rw [S1.stage1_thickening_eq]
-  exact union_subset_union subset_rfl (iUnion_mono fun _ => image_mono (fun _ h => h.1))
+  exact union_subset_union subset_rfl (iUnion_mono fun _ => image_mono (by exact fun _ h => h.1))
 
 private theorem safeTor_int (k : Qv.Q.S.κ) (j : Fin (S1.C k).g) :
     (S1.t k).torusMap j '' modelPuncturedTorus4DInt ⊆ safeTor (S1 := S1) k j := by

@@ -1111,7 +1111,7 @@ theorem swarm_torus_v4_canon_of_embedded_caps_uncond
                 ‖(p.1 : Euc 2) - (S1.C l).u j‖ < (S1.δ l).1 j ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
               (S1.B.base l).F (S1.ρ l) '' (handleToEuc4 '' {p : StandardHandle |
                 ‖(p.1 : Euc 2) - (swarmS1Choice Qv l).u j‖ ≤ (S1.δ l).1 j}) :=
-            Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+            Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
           have hd := hlj.1.mono hsub_open ((s2i_exactDualCore_sub Qv k).trans <|
             Set.union_subset
               (fun _ hx => Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨k, hx⟩)))
@@ -1254,7 +1254,7 @@ theorem swarm_torus_v4_canon_of_embedded_caps_uncond
                     ‖(p.1 : Euc 2) - (S1.C k₂).u j₂‖ < (S1.δ k₂).1 j₂ ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
                   (S1.B.base k₂).F (S1.ρ k₂) '' (handleToEuc4 '' {p : StandardHandle |
                     ‖(p.1 : Euc 2) - (swarmS1Choice Qv k₂).u j₂‖ ≤ (S1.δ k₂).1 j₂}) :=
-                Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+                Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
               exact ⟨h2.1.symm.mono
                   (fun _ hx => Or.inr (Set.mem_iUnion₂.mpr ⟨l, jA l, hCap_sub_orig hA8 hρ0 hρ hx⟩)) hsub_lb,
                 h2.1.symm.mono

@@ -367,7 +367,7 @@ private lemma s1_q_mem_interior_closedTorusCarrier
       (T0.htor_open.mem_nhds (T0.htor_dom_full (hU0_full 0 h0_U0)))).comp htc_cd0.continuousAt
   have hV_open : IsOpen (U0 ∩ f ⁻¹' ch.source ∩ loc.source) :=
     ((T0.htor_cd.continuousOn.comp
-        (contDiffOn_torusChordMap.continuousOn.mono fun w hw => (by exact hw.1.trans (by norm_num)))
+        (contDiffOn_torusChordMap.continuousOn.mono (by exact fun w hw => (by exact hw.1.trans (by norm_num))))
         fun w hw => T0.htor_dom_full (hU0_full w hw)).isOpen_inter_preimage
       hU0_open ch.open_source).inter loc.open_source
   let W_euc : Set Euc4 := loc.target ∩ loc.symm ⁻¹' (U0 ∩ f ⁻¹' ch.source ∩ loc.source)
@@ -866,7 +866,7 @@ theorem swarmS1_whitney_hits_parTorus_transverse
       h1.inter (chM.open_source.preimage hwCore_cd.continuous)
     have hcw_cont : ContinuousOn (chM ∘ wCore) (wCore ⁻¹' chM.source) :=
       chM.continuousOn.comp hwCore_cd.continuous.continuousOn (fun _ hx => hx)
-    exact (hcw_cont.mono (fun _ hx => (by exact hx.2))).isOpen_inter_preimage h2 hVtgt_open
+    exact (hcw_cont.mono (by exact fun _ hx => (by exact hx.2))).isOpen_inter_preimage h2 hVtgt_open
   have hxl_Ux : x_l.1 ∈ U_x := by
     refine ⟨⟨⟨mem_ball_zero_iff.mpr hxl_band,
       show wCore x_l.1 ∈ interior _ from hw0 ▸ hq_int⟩,

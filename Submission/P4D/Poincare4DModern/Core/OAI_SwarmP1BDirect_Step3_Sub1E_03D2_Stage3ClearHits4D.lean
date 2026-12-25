@@ -623,8 +623,8 @@ private theorem sub1E_slide_all_to_plane
   have hZ_disj_reg : Disjoint (closure Z_prot) (T6.Φ '' (S3.parametrization '' S3.sites.regularInterior)) := by
     rw [hZ_cl.closure_eq]
     refine (hK_disj_reg.union_left (hObdy_disj.mono_right ?_)).union_left (hObs_disj_W.mono_right ?_)
-    · exact image_mono (image_mono fun x hx => hx.1.1)
-    · exact image_mono ((image_mono fun x hx => hx.1.1).trans hS3_W)
+    · exact image_mono (image_mono (by exact fun x hx => hx.1.1))
+    · exact image_mono ((image_mono (by exact fun x hx => hx.1.1)).trans hS3_W)
   have hZ_disj_pl : Disjoint (closure Z_prot)
       (T6.Φ '' (S3.parametrization '' (S3.sites.planeInclusion '' U_pl))) :=
     hZ_disj_reg.mono_right (image_mono (image_mono (by rintro _ ⟨z, hz, rfl⟩; exact sub1E_planeInclusion_mem_regInt S3 hz)))

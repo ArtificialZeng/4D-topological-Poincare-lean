@@ -35,13 +35,13 @@ theorem cdx24_normalFaceClear_of_closedLoc
   refine ⟨?_, ?_, ?_⟩
   · intro l j hn
     exact (hCL.hLoc_disj_ret l j hn).mono_left
-      (Set.image_mono (Set.image_mono fun _ hp => hp.1))
+      (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1)))
   · intro l j m hn hml
     exact (hCL.hLoc_disj_foreign_stage1 l j m hn hml).mono_left
-      (Set.image_mono (Set.image_mono fun _ hp => hp.1.le))
+      (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le)))
   · intro l j j' hn hj'
     exact (hCL.hLoc_disj_own_parTor l j j' hn hj').mono_left
-      (Set.image_mono (Set.image_mono fun _ hp => hp.1.le))
+      (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le)))
 
 theorem cdx24_closedLoc_iff_normalFace_of_probe
     (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift)

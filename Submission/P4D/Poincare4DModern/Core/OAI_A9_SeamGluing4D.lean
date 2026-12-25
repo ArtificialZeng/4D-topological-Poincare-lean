@@ -1162,7 +1162,7 @@ private theorem exists_glued_4d_seam_scaled_A9
   obtain ⟨δ, Λ, hδ_pos, hδ_le8, hΛ_pos, hΛ_le, hTb_in, hTb_lin, ⟨V_blend, hVb_open, hA_Vb, hVb_sub, hTb_cd, hTb_bij⟩,
       hTb_inj, hTb_maps, hTb_lt1⟩ :=
     exists_smooth_collar_blend_4d hUblend_open zero_lt_one le_rfl hKseam_Ub
-      (hT_cd.mono (fun z hz => hz.1.1)) hT_id hT_rad_pos
+      (hT_cd.mono (by exact fun z hz => hz.1.1)) hT_id hT_rad_pos
   have hδ_lt_lim : δ < δ_lim := by
     let z_test : Euc4 := euc2ProdToEuc4 ((1 - δ) • torusBaseE0, 0)
     have hzt_A : z_test ∈ {z : Euc4 | 1 - δ ≤ ‖(euc4ToEuc2Prod z).1‖ ∧
@@ -1228,7 +1228,7 @@ private theorem exists_glued_4d_seam_scaled_A9
   have hO₃_open : IsOpen O₃ := by
     have hhalf : IsOpen {z : Euc4 | 1 / 2 < ‖(euc4ToEuc2Prod z).1‖} :=
       isOpen_lt continuous_const (continuous_norm.comp euc4FstCLM.continuous)
-    exact (((outerRadialMap4D_A9_contDiffOn Λ ε_out).continuousOn.mono
+    exact (((outerRadialMap4D_A9_contDiffOn Λ ε_out).continuousOn.mono (t := {z : Euc4 | 1 / 2 < ‖(euc4ToEuc2Prod z).1‖})
       (fun z (hz : 1 / 2 < ‖(euc4ToEuc2Prod z).1‖) => show (0 : ℝ) < ‖(euc4ToEuc2Prod z).1‖ by linarith)).isOpen_inter_preimage hhalf hWout_o).inter
       (isOpen_lt continuous_const (continuous_norm.comp euc4FstCLM.continuous))
   have hFraw_O₁ : ∀ z ∈ O₁, F_raw z = F_in z := fun z hz => by
@@ -1736,7 +1736,7 @@ theorem exists_glued_4d_annulus_seam_A9
   let Φ₀ : Euc4 → Euc4 := outerRadialMap4D_A9 α ε₀
   let U_out' : Set Euc4 := {z : Euc4 | 1 / 2 < ‖(euc4ToEuc2Prod z).1‖} ∩ Φ₀ ⁻¹' U_out
   have hUout'_open : IsOpen U_out' :=
-    ((outerRadialMap4D_A9_contDiffOn α ε₀).continuousOn.mono
+    ((outerRadialMap4D_A9_contDiffOn α ε₀).continuousOn.mono (t := {z : Euc4 | 1 / 2 < ‖(euc4ToEuc2Prod z).1‖})
       (fun z (hz : 1 / 2 < ‖(euc4ToEuc2Prod z).1‖) => show (0 : ℝ) < ‖(euc4ToEuc2Prod z).1‖ by linarith)).isOpen_inter_preimage
       (isOpen_lt continuous_const (continuous_norm.comp euc4FstCLM.continuous)) hU_out
   have hΦ₀_Kout : MapsTo Φ₀ K_out K_out := fun z hz => by

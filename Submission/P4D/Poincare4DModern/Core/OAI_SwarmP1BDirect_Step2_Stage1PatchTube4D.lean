@@ -736,7 +736,7 @@ theorem p1bStep2_tube_single_flatPatch_hit
           rw [hs_half p.1.1 hfar.le, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
           linarith [mem_closedBall_zero_iff.mp p.2.2]
         have hInC : D_m.framing (liftP p) ∈ C.disc.framing '' {q : StandardHandle | (q.1 : Euc2) ∈ OpenD2} :=
-          (image_mono fun _ hq => hq.1) (hDm_int ⟨liftP p, hInt, rfl⟩)
+          (image_mono (by exact fun _ hq => hq.1)) (hDm_int ⟨liftP p, hInt, rfl⟩)
         exact disjoint_left.mp C.open_disj_bdy hInC (h1 ▸ hb)
       · push Not at hρ
         have hmem' : D'.framing (liftP p) ∈ T.pipeChart.imgBall ∪ range g_m.framing := by

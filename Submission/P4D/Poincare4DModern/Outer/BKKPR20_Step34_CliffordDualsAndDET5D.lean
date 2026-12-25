@@ -2236,7 +2236,7 @@ theorem exists_meridional_cap_for_sphere_crossing
         rw [dite_eq_left hw']
     exact H_in.continuous.comp_continuousOn hs3_cont
   have hH2_cont : ContinuousOn H2 A2 := by
-    have hu2 : ContinuousOn uDir A2 := huDir_cont.mono fun _ hw => hw.1
+    have hu2 : ContinuousOn uDir A2 := huDir_cont.mono (by exact fun _ hw => hw.1)
     have ht_cont : Continuous tMid :=
       (continuous_const.max (continuous_const.min
         (continuous_const.sub (continuous_subtype_val.norm.const_mul (3 : ℝ))))).subtype_mk _

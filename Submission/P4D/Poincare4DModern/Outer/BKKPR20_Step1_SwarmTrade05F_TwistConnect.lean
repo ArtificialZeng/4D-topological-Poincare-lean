@@ -50,7 +50,7 @@ theorem w2_swarm_transfer_regular_strip_5d
       ((isOpen_Ioo.preimage hF.continuous).mem_nhds hx) (fun z hz => (hagree z (Or.inl hz)).1)
     unfold SmoothVectorField.lieDeriv
     rw [(hagree x (Or.inl hx)).2, mfderivReal_congr_of_eventuallyEq hev]
-  refine ⟨S.hΨ_sm.mono (fun _ hx => ⟨hx.1,hsub hx.2⟩),
+  refine ⟨S.hΨ_sm.mono (by exact fun _ hx => ⟨hx.1,hsub hx.2⟩),
     S.hπ_sm.mono (fun x hx => ?_),?_,?_,?_,?_⟩
   · have h := (hagree x (Or.inr hx)).1
     have hx' : F x ∈ Set.Ioo lo hi := by rwa [← h]

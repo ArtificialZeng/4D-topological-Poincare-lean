@@ -169,7 +169,7 @@ private theorem step1_extend_tripleFree_one
     disjoint_iUnion_left.mpr fun k₁ => disjoint_iUnion_left.mpr fun k₂ =>
       (hE_bnew k₁).mono_left (by rintro _ ⟨p, _, rfl⟩; exact (E k₁).disc.range_core_subset ⟨p.1, rfl⟩)
   have hd0_int : Disjoint (d0.disc.framing '' handleInterior) (Set.range b_new.map) :=
-    d0.open_disj_bdy.mono_left (image_mono fun _ hp => hp.1)
+    d0.open_disj_bdy.mono_left (image_mono (by exact fun _ hp => hp.1))
   obtain ⟨D₂, hD₂_sub, hD₂_int, hD₂_bij, hD₂_open, hD₂_Z, ⟨e₂, he₂⟩, -, hD₂_pair⟩ :=
     disc_make_transverse_to_discs_and_avoid orient orient.chartSign_locallyConstant
       (Fin.elim0 : Fin 0 → CInfFramedSphere M K) E_disc hZ_fin hZ_bdy

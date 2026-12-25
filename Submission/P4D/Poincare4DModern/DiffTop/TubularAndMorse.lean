@@ -445,7 +445,7 @@ theorem exists_framed_tubular_neighborhood
     exact Prod.ext (hinj hx₁ hx₂ hιeq) rfl
   obtain ⟨W, hW_open, hK₀W, hWU_reg, hW_inj, _, hW_emb, _⟩ :=
     isOpenEmbedding_nhd_of_localHomeo_injOn_compact hK₀_compact hU_reg_open hK₀_sub
-      (hE_c1.continuousOn.mono fun _ h => h.1) hE_loc hE_inj_K₀
+      (hE_c1.continuousOn.mono (by exact fun _ h => h.1)) hE_loc hE_inj_K₀
   have htube : ∃ W_M : Set (Euc m), ∃ V_k : Set (Euc k),
       IsOpen W_M ∧ IsOpen V_k ∧ K ⊆ W_M ∧ ({(0 : Euc k)} : Set (Euc k)) ⊆ V_k ∧ W_M ×ˢ V_k ⊆ W :=
     generalized_tube_lemma hK isCompact_singleton hW_open hK₀W
@@ -2581,7 +2581,7 @@ theorem morse_sublevel_homeomorph
     rw [Set.not_nonempty_iff_eq_empty] at hemp_diff
     have hMb_sub : Mb ⊆ W₀ := sdiff_eq_empty.mp hemp_diff
     obtain ⟨x_min, hx_min_Mb, hxmin⟩ :=
-      hMb.exists_isMinOn hMb_ne (hf.continuousOn.mono fun x hx => hx.1)
+      hMb.exists_isMinOn hMb_ne (hf.continuousOn.mono (by exact fun x hx => hx.1))
     have hx_reg : fderiv ℝ f x_min ≠ 0 := (hclW₀_Ureg (subset_closure (hMb_sub hx_min_Mb))).2
     obtain ⟨v, hv⟩ : ∃ v : Euc n, fderiv ℝ f x_min v ≠ 0 := by
       by_contra h0
@@ -2622,7 +2622,7 @@ theorem morse_sublevel_homeomorph
     exact not_lt.mpr (hxmin ht_Mb) hlt_f
   have hdiff_compact : IsCompact (Mb \ W₀) := hMb.diff hW₀_open
   obtain ⟨c_pt, hc_mem, hc_max⟩ :=
-    hdiff_compact.exists_isMaxOn hdiff_ne (hf.continuousOn.mono fun x hx => hx.1.1)
+    hdiff_compact.exists_isMaxOn hdiff_ne (hf.continuousOn.mono (by exact fun x hx => hx.1.1))
   have hc_lt_a : f c_pt < a := by
     by_contra hge
     have hle : a ≤ f c_pt := not_lt.mp hge

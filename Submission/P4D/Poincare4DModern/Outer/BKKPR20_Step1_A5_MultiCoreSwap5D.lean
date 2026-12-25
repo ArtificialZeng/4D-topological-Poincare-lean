@@ -251,7 +251,7 @@ theorem downward_flow_avoids_fin_hyperbolic_cores_A5
         |morseQuad k 5 y| ≤ h_j ∧ morseHyperbolicProd k 5 y ≤ 3 * c_hyp_q q / 4} := by
       ext y; simp [Metric.mem_closedBall, dist_zero_right]
     dsimp only [C_cl_q]; rw [hEq]
-    exact hsub.image_of_continuousOn ((hφqs_sm q).continuousOn.mono fun _ hy => hcb_Rq q hy.1)
+    exact hsub.image_of_continuousOn ((hφqs_sm q).continuousOn.mono (by exact fun _ hy => hcb_Rq q hy.1))
   have hCcl_cpt : IsCompact C_cl := isCompact_iUnion hCcl_q_cpt
   have hCop_q_open : ∀ q : Fin r, IsOpen (C_op_q q) := fun q => by
     have hEq : C_op_q q = (φ_q q).source ∩ (φ_q q) ⁻¹' {y : Euc 5 | ‖y‖ < R_q q ∧ |morseQuad k 5 y| < h_op ∧
@@ -1124,7 +1124,7 @@ theorem exists_wall_trapped_multi_sameHeight_tube_A5
     have hEq : {y : Euc 5 | ‖y‖ ≤ R_q q ∧ |morseQuad k 5 y| ≤ 2 * δ ∧ morseHyperbolicProd k 5 y ≤ 3 * c_hyp_q q / 4} =
         {y : Euc 5 | y ∈ Metric.closedBall (0 : Euc 5) (R_q q) ∧ |morseQuad k 5 y| ≤ 2 * δ ∧
         morseHyperbolicProd k 5 y ≤ 3 * c_hyp_q q / 4} := by ext y; simp [Metric.mem_closedBall, dist_zero_right]
-    dsimp only [C_q_cl]; rw [hEq]; exact hsub.image_of_continuousOn ((hφqs_sm q).continuousOn.mono fun _ hy => hcbRq q hy.1)
+    dsimp only [C_q_cl]; rw [hEq]; exact hsub.image_of_continuousOn ((hφqs_sm q).continuousOn.mono (by exact fun _ hy => hcbRq q hy.1))
   have hCall_op_open : IsOpen C_all_op := isOpen_iUnion fun q => by
     have hEq : C_q_op q = (φ_q q).source ∩ (φ_q q) ⁻¹' {y : Euc 5 | ‖y‖ < R_q q ∧ |morseQuad k 5 y| < 7 * δ / 4 ∧
         morseHyperbolicProd k 5 y < c_hyp_q q / 2} := by

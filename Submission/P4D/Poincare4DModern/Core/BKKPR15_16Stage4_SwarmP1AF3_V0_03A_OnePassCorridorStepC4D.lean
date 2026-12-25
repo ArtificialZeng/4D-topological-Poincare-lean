@@ -150,7 +150,7 @@ theorem v0_vertCorridor_c0_stable
     isCompact_parabLens2D.prod isCompact_Icc
   have hA_cpt : IsCompact (P_MB ×ˢ Set.Icc (0 : ℝ) 1) := hPMB_cpt.prod isCompact_Icc
   have hSvert_cpt : IsCompact (F '' (P_MB ×ˢ Set.Icc (0 : ℝ) 1)) :=
-    hA_cpt.image_of_continuousOn (hF_cont.mono fun q hq => ⟨hq.1.1, hq.2⟩)
+    hA_cpt.image_of_continuousOn (hF_cont.mono (by exact fun q hq => ⟨hq.1.1, hq.2⟩))
   have hSvert_disj : Disjoint (F '' (P_MB ×ˢ Set.Icc (0 : ℝ) 1)) K_bB := by
     rw [Set.disjoint_left]
     rintro _ ⟨⟨p, τ⟩, ⟨hp, hτ⟩, rfl⟩ hmem

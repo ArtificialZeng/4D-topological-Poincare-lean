@@ -106,7 +106,7 @@ theorem w2_wallTrapped_of_wallSafe_cancellation_5d
     have hsrc : φ''.source = V := Set.inter_eq_right.mpr Set.inter_subset_left
     refine S.critIdx_unique x hcx'.1 k' hk' φ'' (by rw [hsrc]; exact ⟨hx_src, hx_Ue⟩) hφx
       (hφ_sm.mono (by rw [hsrc]; exact Set.inter_subset_left))
-      (hφs_sm.mono fun _ hy => hy.1) (fun y hy => ?_)
+      (hφs_sm.mono (by exact fun _ hy => hy.1)) (fun y hy => ?_)
     have hyV : φ''.symm y ∈ φ''.source := φ''.map_target hy
     rw [hsrc] at hyV
     have h1 : g (φ'.symm y) = S.F_self (φ'.symm y).1 := hUe_sub hyV.2

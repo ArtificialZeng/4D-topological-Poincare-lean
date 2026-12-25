@@ -599,7 +599,7 @@ theorem childALead_reservedTransverseShell_admissible
       exact Set.disjoint_left.mp childALead_modelReservedParShell_disj_whitneyQuarter hz (hzw ▸ hwQ)
     · have hsub : (Qv.Q.cornerChart l).chart.scaledEmbed '' childALead_modelReservedParShell ⊆
           (Qv.Q.transverseSurface l).body.thickening ∪ Set.range (Qv.Q.torusPuncture l).framing :=
-        (Set.image_mono fun _ hz => hz.1.1).trans (s24cParTorusShell_sub_carrier Qv hLift l)
+        (Set.image_mono (by exact fun _ hz => hz.1.1)).trans (s24cParTorusShell_sub_carrier Qv hLift l)
       exact (Disjoint.union_left
         (Qv.body_foreign_whitney_clear l k hlk)
         ((Qv.Q.puncture_avoids_whitney l).mono_right
@@ -608,7 +608,7 @@ theorem childALead_reservedTransverseShell_admissible
     refine disjoint_iUnion_right.mpr fun l => ?_
     have hsub : (Qv.Q.cornerChart l).chart.scaledEmbed '' childALead_modelReservedParShell ⊆
         (Qv.Q.transverseSurface l).body.thickening ∪ Set.range (Qv.Q.torusPuncture l).framing :=
-      (Set.image_mono fun _ hz => hz.1.1).trans (s24cParTorusShell_sub_carrier Qv hLift l)
+      (Set.image_mono (by exact fun _ hz => hz.1.1)).trans (s24cParTorusShell_sub_carrier Qv hLift l)
     exact (Disjoint.union_left
       ((Qv.Q.transverse_full_collar_clear l k).mono_left (subset_union_left.trans subset_union_left))
       (Qv.torusPuncture_collar_clear l k)).symm.mono_right hsub

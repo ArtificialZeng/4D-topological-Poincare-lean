@@ -630,7 +630,7 @@ lemma p1bStep2_towerActiveAboveRoot_sub_aboveRoot {T : Tower} (hAdm : T.Admissib
       | terminal _ => exact empty_subset _
       | attach r_i h_i =>
         refine union_subset ?_ ?_
-        · exact (image_mono fun _ hx => hx.1.1).trans (r_i.body.trans (Tower.stage h_i))
+        · exact (image_mono (by exact fun _ hx => hx.1.1)).trans (r_i.body.trans (Tower.stage h_i))
         · rw [singleton_subset_iff]
           have hout : r.surface.parametrization (r.surface.sites.generatingCircle i.1.1.1 i.1.2 p1bStep2_unitI) ∈
               (r.outletCircle i).support := by
@@ -640,7 +640,7 @@ lemma p1bStep2_towerActiveAboveRoot_sub_aboveRoot {T : Tower} (hAdm : T.Admissib
               (h i).attachingBoundary.support := (hAdm.entry i).framedCircle_image_eq.symm ▸ hout
           exact hhi ▸ (h i).inlet_subset hatt
     · split_ifs with hm
-      · exact iUnion₂_mono fun p hp => union_subset (image_mono fun _ hx => hx.1.1) (by
+      · exact iUnion₂_mono fun p hp => union_subset (image_mono (by exact fun _ hx => hx.1.1)) (by
           rw [singleton_subset_iff]
           have hout : r.surface.parametrization (r.surface.sites.generatingCircle p .first p1bStep2_unitI) ∈
               (r.surface.outgoingBoundary (⟨p, hp⟩, .first)).support := by

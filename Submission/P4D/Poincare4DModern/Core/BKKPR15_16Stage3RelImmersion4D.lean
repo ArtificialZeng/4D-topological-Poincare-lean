@@ -2507,7 +2507,7 @@ theorem exists_rel_generic_immersion_2_4
         (hg_sm.continuousOn.mono Set.sdiff_subset).isOpen_inter_preimage (hV.sdiff Metric.isClosed_closedBall) (e₂ idx).open_source
       have hVfar_diff : DifferentiableOn ℝ (e₂ idx ∘ g) V_far :=
         (contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas (he₂_max idx)).comp
-          (hg_sm.mono fun z hz => (by exact hz.1.1)) fun z hz => (by exact hz.2))).differentiableOn (by simp)
+          (hg_sm.mono (by exact fun z hz => (by exact hz.1.1))) fun z hz => (by exact hz.2))).differentiableOn (by simp)
       let B' : ℕ := B + 1
       let V_s : Fin B' → Set (Euc 2) := Fin.snoc (fun b => surf b ⁻¹' (e₂ idx).source) V_far
       let g_s : Fin B' → Euc 2 → Euc4 := Fin.snoc (fun b => e₂ idx ∘ surf b) (e₂ idx ∘ g)

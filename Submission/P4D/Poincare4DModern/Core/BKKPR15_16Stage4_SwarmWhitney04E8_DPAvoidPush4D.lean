@@ -667,7 +667,7 @@ theorem swarmW04E_exists_dpAvoid {P : TwoScaleGenuineSmoothCInfDETInput r δ_geo
     · exact ⟨D, hD.toGP (swarmW04E_dpAvoid_of_bad_empty hB), subset_rfl⟩
     · obtain ⟨zz, hzz⟩ := Set.nonempty_iff_ne_empty.mpr hB
       obtain ⟨D₁, hD₁, hr₁, hsub, hnot⟩ := swarmW04E_dp_step A D hD hbd hzz
-      have hfin : (swarmW04EBad A D).Finite := hD.dp_fin.subset fun ww h => ⟨h.1, h.2.1⟩
+      have hfin : (swarmW04EBad A D).Finite := hD.dp_fin.subset (by exact fun ww h => ⟨h.1, h.2.1⟩)
       have hlt : (swarmW04EBad A D₁).ncard < n := by
         rw [← hn]
         exact Set.ncard_lt_ncard (Set.ssubset_iff_subset_ne.mpr

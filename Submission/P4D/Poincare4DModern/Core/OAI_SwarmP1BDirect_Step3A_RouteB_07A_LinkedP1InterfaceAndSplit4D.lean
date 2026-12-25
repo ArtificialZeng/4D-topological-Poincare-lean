@@ -152,7 +152,7 @@ lemma routeB07A_baseRest_decomp
         · exact disjoint_left.mp (ha₂.sibling_interior_disjoint hji.symm) hx2 hj
         · exact hj
     rw [disjoint_union_left]
-    refine ⟨hCol_l.mono_right (image_mono ((image_mono fun _ hx => hx.1.1).trans (hR3_sub_h2.trans hsub_h2))), ?_⟩
+    refine ⟨hCol_l.mono_right (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans (hR3_sub_h2.trans hsub_h2))), ?_⟩
     rw [disjoint_left]; rintro _ ⟨z, hz, rfl⟩ ⟨_, ⟨x, hx_reg, rfl⟩, hEq⟩
     have hzx := T6.injective (hT_sub_W (union_subset hSout3_sub hSkids3_sub hz))
       (hR3_W (mem_image_of_mem _ hx_reg.1.1)) hEq.symm

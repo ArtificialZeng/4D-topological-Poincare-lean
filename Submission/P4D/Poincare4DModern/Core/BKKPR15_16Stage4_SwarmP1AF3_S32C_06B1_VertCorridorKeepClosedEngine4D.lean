@@ -119,7 +119,7 @@ theorem s32c_exists_horiz_shift_off_vertSegs
   -- Open neighborhood of `P_bad` inside `W_V ∩ parabLensInt2D` avoiding `P_MB ∪ (P_hit \ P_bad)`:
   let K_avoid_dom : Set (Euc 2) := P_MB ∪ (P_hit \ P_bad)
   have hKavoid_cl : IsClosed K_avoid_dom :=
-    hPMB_fin.isClosed.union (hPhit_fin.subset (fun _ h => h.1)).isClosed
+    hPMB_fin.isClosed.union (hPhit_fin.subset (by exact fun _ h => h.1)).isClosed
   let U_dom : Set (Euc 2) := (W_V ∩ parabLensInt2D) \ K_avoid_dom
   have hUdom_open : IsOpen U_dom := (hWV_open.inter isOpen_parabLensInt2D).sdiff hKavoid_cl
   have hp_b_U : ∀ a : Fin M_b, p_b a ∈ U_dom := fun a => by

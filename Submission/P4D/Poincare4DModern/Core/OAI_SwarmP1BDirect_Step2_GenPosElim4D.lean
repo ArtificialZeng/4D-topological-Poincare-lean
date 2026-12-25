@@ -466,7 +466,7 @@ theorem p1bStep2_disc_eliminate_bad_self_dp_rel_collar
       exact p1bStep2_normalShearDisc_extMap_eq_outside Dc hr₀_pos hr₀_lt φ hφ_cd hφ_supp hφ_bd hDc_bij
         (le_trans (le_max_right _ _) (hd₁_gt.trans hz).le)
   have hDP0_fin := (disc_pert_transverse_stability_self orient horient_loc D hD_bij hD_dp_open htransv_self).1
-  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset fun p hp => hp.1
+  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset (by exact fun p hp => hp.1)
   exact hmain hbad0_fin.toFinset.card D d₀ hd₀_lt1 hD_bij hD_int_bdy hD_bdy_E hD_dp_open
     htransv_self htransv_E hbad0_fin le_rfl
 

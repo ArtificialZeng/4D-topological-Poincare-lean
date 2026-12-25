@@ -416,7 +416,7 @@ theorem s31s_exists_tiny_stereo_puncture
     linarith
   have hrrad_anti : StrictAntiOn r_rad (Set.Ioo (0 : ℝ) (1 + 1 / 8)) :=
     strictAntiOn_of_deriv_neg (convex_Ioo 0 (1 + 1 / 8))
-      (hrrad_cd.continuousOn.mono fun _ h => h.1)
+      (hrrad_cd.continuousOn.mono (by exact fun _ h => h.1))
       (fun ρ hρ => by rw [interior_Ioo] at hρ; exact hrrad_deriv_neg ρ hρ.1 hρ.2)
   have hrrad_pos : ∀ ρ, 0 < ρ → ρ < 1 + 1 / 8 → 0 < r_rad ρ := fun ρ hρ0 hρhi => by
     have hs0 : 0 ≤ s_r ρ := Real.smoothTransition.nonneg ((ρ - 9 / 16) / (1 / 4))
@@ -743,7 +743,7 @@ theorem s31s_exists_tiny_stereo_puncture
         · push Not at hx_gt
           have hIVT : ∃ ρ ∈ Set.Icc (1 / 2 : ℝ) 1, r_rad ρ = ‖x‖ := by
             have hcont : ContinuousOn r_rad (Set.Icc (1 / 2 : ℝ) 1) :=
-              hrrad_cd.continuousOn.mono fun t ht => by change 0 < t; linarith [ht.1]
+              hrrad_cd.continuousOn.mono (by exact fun t ht => by change 0 < t; linarith [ht.1])
             have h12 : r_rad (1 / 2) = 1 / 2 := by rw [hrrad_le916 (1 / 2) (by norm_num)]; norm_num
             have h1 : r_rad 1 = r_tiny := by rw [hrrad_ge1316 1 (by norm_num)]; simp [L_lin]
             have hmem : ‖x‖ ∈ Set.Icc (r_rad 1) (r_rad (1 / 2)) := ⟨by rw [h1]; exact hx_ge, by rw [h12]; exact hx_gt⟩

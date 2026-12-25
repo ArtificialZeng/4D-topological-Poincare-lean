@@ -957,7 +957,7 @@ theorem exists_intrinsic_oai_stage_embedding_A9
   -- Compact tube lemma on `C.puncturedDisk ×ˢ {0} ⊆ (C.planeChartSource ×ˢ ball 0 R_v) ∩ Φ_base_out ⁻¹' S.baseOpenDom`!
   let U_bo : Set (ℂ × ℂ) := (C.planeChartSource ×ˢ ball 0 R_v) ∩ Φ_base_out ⁻¹' S.baseOpenDom
   have hUbo_open : IsOpen U_bo :=
-    (hΦbo_cd.continuousOn.mono (fun _ h => ⟨trivial, h.2⟩)).isOpen_inter_preimage
+    (hΦbo_cd.continuousOn.mono (by exact fun _ h => ⟨trivial, h.2⟩)).isOpen_inter_preimage
       (C.open_planeChartSource.prod isOpen_ball) S.isOpen_baseOpenDom
   have hK_Ubo : C.puncturedDisk ×ˢ ({0} : Set ℂ) ⊆ U_bo := by
     rintro ⟨z, w⟩ ⟨hz, rfl⟩

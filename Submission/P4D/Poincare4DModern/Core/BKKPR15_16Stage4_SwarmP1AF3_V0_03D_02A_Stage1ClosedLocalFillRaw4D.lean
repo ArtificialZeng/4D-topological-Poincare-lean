@@ -836,7 +836,8 @@ private theorem s1n_build_single_glued_neck
     rw [hg_eq]
     have h00 : euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2)) = 0 := by
       ext i; fin_cases i <;> simp [euc2ProdToEuc4]
-    have h00U : euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2)) ∈ U_tc := by rw [h00]; exact h0_Utc
+    have hmem_of_eq : ∀ (S : Set Euc4) (x : Euc4), x = 0 → (0 : Euc4) ∈ S → x ∈ S := fun S x hx h0 => by rw [hx]; exact h0
+    have h00U : euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2)) ∈ U_tc := hmem_of_eq U_tc _ h00 h0_Utc
     have hT_cd : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ ((T_end false).torusMap ∘ torusChordMap)
         (euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2))) := hTe_cd.contMDiffAt (hUtc_open.mem_nhds h00U)
     have hι_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) 0 :=
@@ -1053,7 +1054,7 @@ private theorem s1n_build_single_glued_neck
       · exact Or.inr hT)
   let G := Gext.toBase
   have hK_O : G.K_neck ⊆ O_all :=
-    G.hK_sub_box.trans ((Set.image_mono fun _ hp => hp.2).trans hbox_O)
+    G.hK_sub_box.trans ((Set.image_mono (by exact fun _ hp => hp.2)).trans hbox_O)
   have hK_disj_Wl_strip : ∀ x : ClosedD2, x.1 ∈ Φ '' openStrip → Wl.core x ∉ G.K_neck := by
     rintro x ⟨s, hs, hsx⟩ hmem
     rcases G.hK_sub_box hmem with ⟨p, ⟨hyp, hpR, hps0, hps1⟩, hpEq⟩

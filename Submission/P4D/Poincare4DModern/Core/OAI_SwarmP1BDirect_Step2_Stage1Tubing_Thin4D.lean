@@ -191,7 +191,7 @@ theorem p1bStep2_localThin_tubedDisc
           rw [mem_ball_zero_iff]; change ‖s_loc p.1.1 • p.2.1‖ < 1
           rw [hs_half p.1.1 hfar.le, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
           linarith only [mem_closedBall_zero_iff.mp p.2.2]⟩
-        exact disjoint_left.mp C.open_disj_bdy ((image_mono fun _ hq => hq.1) (hDm_int ⟨liftP p, hInt, rfl⟩)) (h1 ▸ hb)
+        exact disjoint_left.mp C.open_disj_bdy ((image_mono (by exact fun _ hq => hq.1)) (hDm_int ⟨liftP p, hInt, rfl⟩)) (h1 ▸ hb)
       · push Not at hρ
         have hmem' : D'.framing (liftP p) ∈ T.pipeChart.imgBall ∪ range g_m.framing := by
           change swarmW04CMultiExt TU (handleToEuc4 (liftP p)) ∈ _

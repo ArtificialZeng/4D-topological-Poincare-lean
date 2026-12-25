@@ -861,7 +861,7 @@ theorem swarmV5M2_disc_eliminate_bad_self_dp_fixCompact
   have hD_open : ∀ x y : ClosedD2, x ≠ y → D.core x = D.core y → ‖x.1‖ < 1 ∧ ‖y.1‖ < 1 := fun x y hne hEq =>
     ⟨(hD_self_central x y hne hEq).1.trans_le hR_le, (hD_self_central x y hne hEq).2.1.trans_le hR_le⟩
   have hDP0_fin := (swarmV5M2_collar_stability_self orient D hD_bij hD_open htransv_self).1
-  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset fun p hp => hp.1
+  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset (by exact fun p hp => hp.1)
   exact hmain hbad0_fin.toFinset.card D hD_bij hD_self_central hD_E_central
     hCl_avoid hdisj_Z htransv_self htransv_S htransv_E hbad0_fin le_rfl
 

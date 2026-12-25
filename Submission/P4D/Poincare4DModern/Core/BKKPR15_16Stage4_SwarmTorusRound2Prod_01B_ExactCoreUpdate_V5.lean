@@ -493,7 +493,7 @@ theorem swarm_round2Prod_replaceTopCaps_and_exactContraction
         {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0}) Z_pass1 := by
       refine Disjoint.union_right
         ((swarm_twoRound_capB_collar_clear_collars_whitney Qv k (U.M_B k) (U.hMB_collar k)).mono_left
-          (Set.image_mono fun _ hp => hp.1)) ?_
+          (Set.image_mono (by exact fun _ hp => hp.1))) ?_
       refine Disjoint.union_right (Disjoint.union_right ?_ ?_) ?_
       · exact disjoint_iUnion_right.mpr fun l => disjoint_iUnion_right.mpr fun j =>
           ((U.hTor_clear_exact k l j).mono_right (subset_union_right.trans subset_union_left)).symm

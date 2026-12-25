@@ -1039,7 +1039,7 @@ theorem exists_smooth_morse_chart
   have hes_sm : ContMDiffOn (𝓘(ℝ, Euc n)) (𝓘(ℝ, Euc n)) ∞ e.symm e.target :=
     contMDiffOn_symm_of_mem_maximalAtlas he_max
   have hφ_sm : ContMDiffOn (𝓘(ℝ, Euc n)) (𝓘(ℝ, Euc n)) ∞ φ φ.source :=
-    hψm_sm.contMDiffOn.comp (he_sm.mono fun x hx => hx.1)
+    hψm_sm.contMDiffOn.comp (he_sm.mono (by exact fun x hx => hx.1))
       (fun x hx => hx.2)
   have hφs_sm : ContMDiffOn (𝓘(ℝ, Euc n)) (𝓘(ℝ, Euc n)) ∞ φ.symm φ.target := by
     rw [hφ_tgt]

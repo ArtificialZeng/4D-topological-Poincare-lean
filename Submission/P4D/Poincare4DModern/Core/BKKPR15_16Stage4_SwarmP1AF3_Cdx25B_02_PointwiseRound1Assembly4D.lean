@@ -105,7 +105,7 @@ theorem cdx25B_round1_of_joint_data
     | parallelTorus => exact False.elim (hnp (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
     | localFill =>
       rw [hk] at hkj
-      exact hkj.1.mono (Set.image_mono (Set.image_mono fun p hp => hp.1.le))
+      exact hkj.1.mono (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)))
         (subset_union_left.trans subset_union_left)
   have hLocBall_clear_exact (l : Qv.Q.S.κ) (j : Fin (S1.T l).stage.toThickened.genus)
       (hnp : ¬ S1.isParTorus l (j.cast (sep.hG_eq l))) (m : Qv.Q.S.κ) :
@@ -115,7 +115,7 @@ theorem cdx25B_round1_of_joint_data
           (p.2 : Euc 2) ∈ OpenD2}))
         (SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) :=
     (sep.hM1_clear_localFill_closed m l (j.cast (sep.hG_eq l)) hnp).mono
-      (Set.image_mono (Set.image_mono fun p hp => hp.1.le)) subset_union_right
+      (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le))) subset_union_right
   have hCapBdy_sub_outCaps (m : Qv.Q.S.κ) :
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capAIdx Qv m)).map ∪
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capBIdx Qv m)).map ⊆
@@ -220,7 +220,7 @@ theorem cdx25B_round1_of_joint_data
               rintro _ ⟨u, hu, rfl⟩
               exact Or.inl (mem_iUnion.mpr ⟨i, (u, ⟨0, mem_closedBall_self zero_le_one⟩),
                 mem_ball_zero_iff.mpr (hu.trans (by norm_num)), rfl⟩)
-            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono fun p hp => hp.1))
+            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono (by exact fun p hp => hp.1)))
           have hCore_sub : Set.range (G_br.childA i).disc.core ⊆ Set.range E.C.disc.framing :=
             (G_br.childA i).disc.range_core_subset.trans hFram_sub
           refine ⟨extra05E_sub25_childA_small η_fill (hG_small x) (hFram_sub.trans E.hSub_G),
@@ -245,7 +245,7 @@ theorem cdx25B_round1_of_joint_data
               rintro _ ⟨u, hu, rfl⟩
               exact Or.inr (mem_iUnion.mpr ⟨i, (u, ⟨0, mem_closedBall_self zero_le_one⟩),
                 mem_ball_zero_iff.mpr (hu.trans (by norm_num)), rfl⟩)
-            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono fun p hp => hp.1))
+            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono (by exact fun p hp => hp.1)))
           have hCore_sub : Set.range (G_br.childB i).disc.core ⊆ Set.range E.C.disc.framing :=
             (G_br.childB i).disc.range_core_subset.trans hFram_sub
           refine ⟨extra05E_sub25_childA_small η_fill (hG_small x) (hFram_sub.trans E.hSub_G),

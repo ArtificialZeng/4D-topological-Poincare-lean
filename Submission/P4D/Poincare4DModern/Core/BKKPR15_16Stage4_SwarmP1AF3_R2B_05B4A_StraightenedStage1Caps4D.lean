@@ -424,8 +424,12 @@ theorem r2b_stage1_str_base_cap_uncond
   let B_bad : Set (Euc 2) :=
     {u ∈ A_ret | ‖u‖ = 1 ∨ u = (ownProbe.x₀ l).1 ∨ ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j}
   have hBbad_cl : IsClosed B_bad := by
-    refine hAret_cpt.isClosed.inter ((isClosed_eq continuous_norm continuous_const).union
-      ((isClosed_singleton).union ?_))
+    refine IsClosed.inter (s₂ := {u : Euc 2 | ‖u‖ = 1 ∨ u = (ownProbe.x₀ l).1 ∨
+        ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j}) hAret_cpt.isClosed
+      (IsClosed.union (s₁ := {u : Euc 2 | ‖u‖ = 1}) (isClosed_eq continuous_norm continuous_const)
+        (IsClosed.union (s₁ := {u : Euc 2 | u = (ownProbe.x₀ l).1})
+          (s₂ := {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j})
+          (isClosed_eq continuous_id continuous_const) ?_))
     have : {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j} =
         ⋃ j : Fin (S1.C l).g, {u : Euc 2 | ‖u - (S1.C l).u j‖ = (S1.δ l).1 j} := by ext; simp
     change IsClosed {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j}

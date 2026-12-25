@@ -704,7 +704,7 @@ theorem p1bStep2_pushDown_tower_to_root
             rw [closure_union, closure_union, hKids_cpt.isClosed.closure_eq, hKocap_cpt.isClosed.closure_eq,
               disjoint_union_left, disjoint_union_left]
             have hReg_int : (r.cap p).parametrization '' (r.cap p).sites.regularInterior ⊆ (r.cap p).interiorImage := by
-              rw [(r.cap p).interiorImage_eq_image]; exact image_mono fun _ hx => hx.1
+              rw [(r.cap p).interiorImage_eq_image]; exact image_mono (by exact fun _ hx => hx.1)
             refine ⟨⟨hZ_disj.mono_right (image_mono (by
                 rw [p1bStep2_towerActiveAboveRoot]; simp only [hm, ↓reduceIte]
                 exact subset_union_left.trans ((subset_biUnion_of_mem (u := fun q =>

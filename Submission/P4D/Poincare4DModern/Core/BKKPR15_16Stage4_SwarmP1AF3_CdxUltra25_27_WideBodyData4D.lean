@@ -501,7 +501,7 @@ theorem cdxUltra25_exists_wideBodyData
           by_cases hj : j' = t_x.2.1
           · subst hj
             exact (hThin_ow hρ'0 hρ'1 hr0_pos hr0_lt1 ((le_max_right _ _).trans (le_max_left _ _))
-              ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono fun _ h => h.1)
+              ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono (by exact fun _ h => h.1))
           · exact hZb_disj.mono (Set.image_subset_range _ _)
               (fun _ h => Or.inr (mem_iUnion.mpr ⟨⟨j', hj⟩, h⟩))
         htor_lower := fun j => (hEmpty.false j).elim
@@ -527,10 +527,10 @@ theorem cdxUltra25_exists_wideBodyData
             (Or.inl (fun hu => hu.2 h)))))))))))
         hC_open_capBdy :=
           (hThin_wall hρ'0 hρ'1 hr0_pos hr0_lt1 ((le_max_right _ _).trans (le_max_left _ _))
-            ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono fun _ h => h.1)
+            ((min_le_left _ _).trans (min_le_right _ _))).mono_left (Set.image_mono (by exact fun _ h => h.1))
         hOpenBody_clear_bB := Disjoint.union_left
           ((hThin_wall hρ'0 hρ'1 hr0_pos hr0_lt1 ((le_max_right _ _).trans (le_max_left _ _))
-            ((min_le_left _ _).trans (min_le_right _ _))).mono (Set.image_mono fun _ h => h.1)
+            ((min_le_left _ _).trans (min_le_right _ _))).mono (Set.image_mono (by exact fun _ h => h.1))
               (r2b_v6StepDKbB_subset_v0AllCapBdy Qv))
           (disjoint_iUnion_left.mpr fun j => (hEmpty.false j).elim) },
         hZb_disj.mono_left (Set.image_subset_range _ _)⟩⟩
@@ -625,15 +625,15 @@ theorem cdxUltra25_exists_wideBodyData
         hC_open_lower := by
           rw [S1.stage1_thickening_eq x.1]
           refine Disjoint.union_right
-            (hZb_disj.mono (Set.image_mono fun _ h => h.2) (fun _ h => Or.inl (Or.inr h)))
+            (hZb_disj.mono (Set.image_mono (by exact fun _ h => h.2)) (fun _ h => Or.inl (Or.inr h)))
             (disjoint_iUnion_right.mpr fun j' => ?_)
           by_cases hj : j' = t_x.2.1
           · subst hj
             exact (hThin_ow hρ'0 hρ'1 hr0 hr1
               ((((le_max_right _ _).trans (le_max_left _ _)).trans (le_max_left _ _)).trans hr_ext_le)
               (hρ_ext_le.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)))).mono_left
-              (Set.image_mono fun _ h => h.1)
-          · exact hZb_disj.mono (Set.image_mono fun _ h => h.2)
+              (Set.image_mono (by exact fun _ h => h.1))
+          · exact hZb_disj.mono (Set.image_mono (by exact fun _ h => h.2))
               (fun _ h => Or.inr (mem_iUnion.mpr ⟨⟨j', hj⟩, h⟩))
         htor_lower := fun j => (hTor_clear_all j hρ'0 (hρ'_cap j)).1
         htor_K := fun j => (hTor_clear_all j hρ'0 (hρ'_cap j)).2.1
@@ -674,12 +674,12 @@ theorem cdxUltra25_exists_wideBodyData
           (hThin_wall hρ'0 hρ'1 hr0 hr1
               ((((le_max_right _ _).trans (le_max_left _ _)).trans (le_max_left _ _)).trans hr_ext_le)
               (hρ_ext_le.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)))).mono_left
-              (Set.image_mono fun _ h => h.1)
+              (Set.image_mono (by exact fun _ h => h.1))
         hOpenBody_clear_bB := Disjoint.union_left
           ((hThin_wall hρ'0 hρ'1 hr0 hr1
               ((((le_max_right _ _).trans (le_max_left _ _)).trans (le_max_left _ _)).trans hr_ext_le)
               (hρ_ext_le.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _)))).mono
-              (Set.image_mono fun _ h => h.1) (r2b_v6StepDKbB_subset_v0AllCapBdy Qv))
+              (Set.image_mono (by exact fun _ h => h.1)) (r2b_v6StepDKbB_subset_v0AllCapBdy Qv))
           (disjoint_iUnion_left.mpr fun j => (hTor_clear_all j hρ'0 (hρ'_cap j)).2.2.2.2.2.2.2.2) }, hZb_disj⟩⟩
   -- Step 4: Package global `CdxUltra25WideBodyData` with global pairwise disjointness & local finiteness!
   let branch (x : Idx) : CdxUltra25WideBranchBodyData GN x := (Classical.choice (hBranch_ex x)).1

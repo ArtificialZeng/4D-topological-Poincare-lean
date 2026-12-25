@@ -28,7 +28,7 @@ lemma cdx24P2_radialSetPatch_compact {b : ℝ} {T : Set (Euc4 × ℝ × ℝ)}
     (fun w hw => Metric.ball_subset_closedBall
       (cliffRhoSq_lt_bounds hb0 (by linarith) hw.2).2.2.2.2)
   have hcont : ContinuousOn cdx24P2RaySignature A :=
-    cdx24P2_raySignature_continuousOn.mono (fun w hw => ⟨hw.1,hw.2.trans (by nlinarith)⟩)
+    cdx24P2_raySignature_continuousOn.mono (by exact fun w hw => ⟨hw.1,hw.2.trans (by nlinarith)⟩)
   have heq : cdx24P2RadialSetPatch b T = A ∩ cdx24P2RaySignature ⁻¹' T := by
     ext w; simp [cdx24P2RadialSetPatch,A,and_assoc]
   rw [heq]

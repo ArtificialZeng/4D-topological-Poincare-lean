@@ -106,7 +106,7 @@ private lemma step1_multi_singleHit_diffeo
     · linarith [(P.hC_bounds α j true).1, (P.hr'_bds α j).2.2.1]
   have hVj_sub_U : ∀ α j,
       (S α).torusMap j '' {w : Euc4 | w ∈ P.W_big α j ∧ ‖torusThickInvV w‖ < 1 + 3 * P.ρ₀ α / 4} ⊆ P.U_tor α :=
-    fun α j => (image_mono fun _ hw => (by exact hw.1)).trans (P.hWbig α j).2.2.2.2.2.1
+    fun α j => (image_mono (by exact fun _ hw => (by exact hw.1))).trans (P.hWbig α j).2.2.2.2.2.1
   -- Extract the hit data for `c₀ := T.c_hit β i` and generalize `c₀` into `(α, j, s)` cleanly!
   let c₀ : IdxC := T.c_hit β i
   let A_arc : Set Euc2 := (T.γ₁ β i '' Set.Icc (0 : ℝ) 1) ∪ ((fun r : ℝ => r • torusAntiE0) '' Set.Icc (r₁_c c₀) 1)
@@ -590,7 +590,7 @@ theorem step1_multiSurface_symContract_and_pushOff
       ((S α).contMDiffOn_torusMap j) ((S α).bij_fderiv_torusMap j)
       hsub_open (fun _ hw => (P.hWbig α j).2.2.1 hw.1)
   have hVj_sub_U : ∀ α j, V_j α j ⊆ P.U_tor α := fun α j =>
-    (image_mono fun _ hw => (by exact hw.1)).trans (P.hWbig α j).2.2.2.2.2.1
+    (image_mono (by exact fun _ hw => (by exact hw.1))).trans (P.hWbig α j).2.2.2.2.2.1
   have hΔ_ex : ∀ α : A, ∃ (Δ_α : SmoothCap4D (b_S α)) (R_tube_α : Fin (S α).toThickened.genus → ℝ)
       (W_tor_α : Fin (S α).toThickened.genus → Set Euc4),
       (∀ j, 0 < R_tube_α j ∧ R_tube_α j ≤ 1 / 1024) ∧

@@ -457,7 +457,7 @@ theorem sub24Prot_exists_preSphere_one
       rw [hHalfSlab_eq]
       exact hNS_disj_Zext.mono_left (by rw [hNS_eq_img m]; exact Set.image_mono Set.subset_union_right)) ?_
     exact ((SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m)).mono_left
-      (Set.image_mono fun _ hp => hp.1)).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨m, hy⟩)
+      (Set.image_mono (by exact fun _ hp => hp.1))).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨m, hy⟩)
   have hCore_disj_ZextS : Disjoint (Set.range (M_B m).disc.core) Z_ext_sheets :=
     Disjoint.union_right hMB_core_disj_Zext (validMB.hWhitneyCore m m)
   have hInner_disj_Zown : Disjoint ((M_B m).disc.core '' {u : ClosedD2 | ‖(u : Euc 2)‖ < 1 / 2}) Z_own_all := by
@@ -692,7 +692,7 @@ theorem sub24Prot_exists_preSphere_one
   have hAngSupp_sub_eps (ε' : ℝ) (hεle : ε ≤ ε') :
       C.scaledEmbed '' angSupp ⊆
         C.scaledEmbed '' {z : Euc4 | cliffRhoSq z ≤ cliffR0 ^ 2 + ε' ∧ (1 / 200 : ℝ) ≤ z 1} :=
-    Set.image_mono fun _ h => ⟨by linarith only [h.1, hεle], h.2.1⟩
+    Set.image_mono (by exact fun _ h => ⟨by linarith only [h.1, hεle], h.2.1⟩)
   have hΨ_obs : Disjoint (Ψ_tot '' Set.range D_m.sphere.framing) (stage3WhitneyObstacle P Qv.Q.S.F') := by
     rw [Set.disjoint_left]; rintro _ ⟨x, hx, rfl⟩ hK
     rcases hΨtot_cases x with hEq | hAng

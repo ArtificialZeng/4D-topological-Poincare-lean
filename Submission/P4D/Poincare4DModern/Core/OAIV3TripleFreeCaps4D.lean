@@ -99,7 +99,7 @@ theorem V3PreparedTransverseCaps.exists_preparedTripleFreeCaps (T : V3PreparedTr
   obtain ⟨E,hEsub,hEint,hEbij,_,hEsign,hEfin,hEno3⟩ :=
     exists_tripleFree_transverse_discFamily P.orient (Fintype.card (Height2CapIndex G)) b' D
       (fun i => (T.cap (e.symm i)).bij_fderiv)
-      (fun i => (T.cap (e.symm i)).open_disj_bdy.mono_left (image_mono (fun _ h => h.1)))
+      (fun i => (T.cap (e.symm i)).open_disj_bdy.mono_left (image_mono (by exact fun _ h => h.1)))
       (fun i j h => hFullDisj (e.symm i) (e.symm j) (e.symm.injective.ne h))
       (fun i => cap_openDP_of_geometric_boundary (T.cap (e.symm i)))
       (fun i => hSign (e.symm i))
@@ -110,7 +110,7 @@ theorem V3PreparedTransverseCaps.exists_preparedTripleFreeCaps (T : V3PreparedTr
     (hRopen i).trans (hEint i)
   let A (i : Fin (Fintype.card (Height2CapIndex G))) : SmoothCap4D (b' i) :=
     ⟨R i,hRbij i, (T.cap (e.symm i)).open_disj_bdy.mono_left
-      ((hRold_open i).trans (image_mono (fun _ h => h.1)))⟩
+      ((hRold_open i).trans (image_mono (by exact fun _ h => h.1)))⟩
   have transport (b₀ b₁ : FramedDiskBoundary M OG.obstacleW) (h : b₀ = b₁) (C₀ : SmoothCap4D b₀) :
       let C₁ : SmoothCap4D b₁ := h ▸ C₀
       C₁.disc.framing = C₀.disc.framing ∧ C₁.disc.extMap = C₀.disc.extMap ∧ C₁.disc.core = C₀.disc.core := by
@@ -148,7 +148,7 @@ theorem V3PreparedTransverseCaps.exists_preparedTripleFreeCaps (T : V3PreparedTr
   have hCopenOld (i : Height2CapIndex G) :
       (C i).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆
       (T.cap i).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-    (hCopen i).trans (image_mono (fun _ h => h.1))
+    (hCopen i).trans (image_mono (by exact fun _ h => h.1))
   have hlabel : Function.Injective (fun z : Height2CapIndex G × ClosedD2 => (e z.1,z.2)) := by
     intro x y h
     exact Prod.ext

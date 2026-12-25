@@ -548,7 +548,7 @@ private lemma step1_torus_single_transverse_relBasis
   have hεv_pos : 0 < ε_v := lt_min hδv_pos (half_pos hrclear_pos)
   -- Apply `exists_small_translation_transverse_fin` in `Euc4` against `{u ∈ (-π, π)² | (u, 0)}` AND `inv_l ∘ S_B.baseMap ∘ step1_seamZero g l`!
   let P_dp_in : Set M := {p ∈ P_dp | p ∈ F_l '' W_l}
-  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset fun _ h => h.1
+  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset (by exact fun _ h => h.1)
   let _ : Fintype P_dp_in := hPdpin_fin.fintype
   let A_f := Fin N ⊕ P_dp_in
   let B_f := Bool
@@ -1152,7 +1152,7 @@ theorem step1_push_family_to_transverse_base
   have hεv_pos : 0 < ε_v := lt_min hδv_pos (half_pos hrclear_pos)
   -- Apply `exists_small_translation_transverse_fin` in `Euc4`!
   let P_dp_in : Set M := {p ∈ P_dp | Φ₁₂ p ∈ S_B.baseMap '' W_flat}
-  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset fun _ h => h.1
+  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset (by exact fun _ h => h.1)
   let _ : Fintype P_dp_in := hPdpin_fin.fintype
   let _ : Fintype P_avoid := hPavoid_fin.fintype
   let A_f := Fin N ⊕ P_dp_in

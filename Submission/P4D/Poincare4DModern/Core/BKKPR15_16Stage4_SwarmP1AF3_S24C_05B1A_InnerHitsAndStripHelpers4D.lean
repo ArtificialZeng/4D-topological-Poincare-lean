@@ -548,7 +548,7 @@ private lemma s24c_strip_shrink_1d {φ : Euc 2 ≃ₜ Euc 2} {U : Set ClosedD2} 
     rintro _ ⟨u, hu, rfl⟩ s hs hEq
     exact hU_off u hu s hs (by rw [← hEq, φ.apply_symm_apply])
   let B : Set (Euc 2) := {x ∈ S | |x 0| ≤ 1 + δ}
-  have hB_fin : B.Finite := hS_fin.subset fun _ hx => hx.1
+  have hB_fin : B.Finite := hS_fin.subset (by exact fun _ hx => hx.1)
   have hB_pos : ∀ x ∈ B, 0 < |x 1| := fun x ⟨hxS, hx0⟩ => by
     refine abs_pos.mpr fun hx1 => hS_off x hxS (x 0) hx0 ?_
     ext i; fin_cases i <;> simp [hx1]

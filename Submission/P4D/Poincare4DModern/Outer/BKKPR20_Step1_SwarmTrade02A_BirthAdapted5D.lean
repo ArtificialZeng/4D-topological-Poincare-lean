@@ -498,8 +498,8 @@ private lemma exists_local_morseGrad2_tweak_one_crit {ρ δ R : ℝ}
     exact ⟨hy2, hsgn_xs, hf_bounds.1, hf_bounds.2, hnorm⟩
   have hp_src : p_c ∈ φ.source := ⟨hp_in_src0, hp_in_safe⟩
   have hφ_p : φ p_c = 0 := by apply euc5_ext <;> simp [φ, φ0, fwd, p_c, birthXShift, hψ_x₀]
-  have hφ_sm : ContDiffOn ℝ ∞ φ φ.source := hfwd_cd.mono fun _ hy => hy.1
-  have hφs_sm : ContDiffOn ℝ ∞ φ.symm φ.target := hbwd_cd.mono fun _ hz => hz.1
+  have hφ_sm : ContDiffOn ℝ ∞ φ φ.source := hfwd_cd.mono (by exact fun _ hy => hy.1)
+  have hφs_sm : ContDiffOn ℝ ∞ φ.symm φ.target := hbwd_cd.mono (by exact fun _ hz => hz.1)
   have h0_tgt : (0 : Euc5) ∈ φ.target := by rw [← hφ_p]; exact φ.map_source hp_src
   obtain ⟨r₀, hr₀_pos, hr₀_sub⟩ := Metric.isOpen_iff.mp φ.open_target 0 h0_tgt
   let r_m : ℝ := r₀ / 3
@@ -2063,7 +2063,7 @@ private lemma compose_box_morse_chart_5d
   have hes_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ e_box.symm e_box.target :=
     contMDiffOn_symm_of_mem_maximalAtlas he_ma
   have hφ_src_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ φ.source :=
-    (hφ_sm.mono (t := φ_r.source) fun _ hy => (by exact hy.1)).contMDiffOn.comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
+    (hφ_sm.mono (t := φ_r.source) fun _ hy => (by exact hy.1)).contMDiffOn.comp (he_sm.mono (by exact fun _ hx => hx.1)) fun _ hx => hx.2
   have hφ_tgt_sm : ContMDiffOn (𝓘(ℝ, Euc5)) (𝓘(ℝ, Euc5)) ∞ φ.symm φ.target :=
     (hes_sm.mono (t := φ_r.source) fun _ hy => hcb_R (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by linarith : R / 2 ≤ R) (by exact hy.2)))).comp
       (hφs_sm.mono (t := φ.target) fun _ hz => (by exact hz.1.1)).contMDiffOn fun _ hz => φ_r.map_target hz.1
@@ -2527,7 +2527,7 @@ private lemma exists_local_adapted_23_birth_5d
             have hs_lt : s < δ_c := by simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos hs_pos] using hs_ball
             have hmvt := exists_hasDerivAt_eq_slope (fun u => α_euc u i) (fun u => V_adapt (α_euc u) i) hs_pos
               ((EuclideanSpace.proj i : Euc5 →L[ℝ] ℝ).continuous.comp_continuousOn
-                (hα_euc_cont.mono fun u hu => hu.1))
+                (hα_euc_cont.mono (by exact fun u hu => hu.1)))
               (fun u hu => (EuclideanSpace.proj i : Euc5 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt u
                 (hα_euc_d_pos u hu.1))
             rcases hmvt with ⟨ξ, hξ, hslope⟩

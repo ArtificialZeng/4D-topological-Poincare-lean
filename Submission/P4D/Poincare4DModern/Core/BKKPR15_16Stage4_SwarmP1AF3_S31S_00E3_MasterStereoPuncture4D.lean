@@ -559,7 +559,7 @@ theorem s31s_exists_sphere_stereo_puncture
   have hδcol_pos : 0 < δ_col := lt_min (by norm_num) (half_pos hδc0_pos)
   have hδcol_le : δ_col ≤ 1 / 8 := min_le_left _ _
   have hγrad_cd : ContDiffOn ℝ ∞ γ_rad (Set.Ioo (1 - 2 * δ_col) (1 + δ_σ)) :=
-    RS.hβ_cd.comp (hrrad_cd.mono fun ρ hρ => by change 0 < ρ; linarith [hρ.1, hδcol_le])
+    RS.hβ_cd.comp (hrrad_cd.mono (by exact fun ρ hρ => by change 0 < ρ; linarith [hρ.1, hδcol_le]))
       fun ρ hρ => hrrad_pos ρ (by linarith [hρ.1, hδcol_le]) (by linarith [hρ.2, hδσ_le])
   have hγrad_deriv_neg : ∀ ρ, 1 - δ_col ≤ ρ → ρ ≤ 1 + δ_σ / 2 → deriv γ_rad ρ < 0 := fun ρ hlo hhi => by
     have hρ0 : 0 < ρ := by linarith
@@ -571,7 +571,7 @@ theorem s31s_exists_sphere_stereo_puncture
     exact mul_neg_of_pos_of_neg (RS.hβ_deriv_pos (hrrad_pos ρ hρ0 hρhi)) (hrrad_deriv_neg ρ (by linarith) (by linarith))
   have hγrad_strictAnti : StrictAntiOn γ_rad (Set.Icc (1 - δ_col) (1 + δ_σ / 2)) :=
     strictAntiOn_of_deriv_neg (convex_Icc _ _)
-      (hγrad_cd.continuousOn.mono fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩)
+      (hγrad_cd.continuousOn.mono (by exact fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩))
       fun x hx => by rw [interior_Icc] at hx; exact hγrad_deriv_neg x hx.1.le hx.2.le
   have hγrad_lt_buf : ∀ ρ, 1 - δ_col ≤ ρ → ρ ≤ 1 + δ_σ / 2 → γ_rad ρ < 1 + (7 / 4) * ε_punc := fun ρ hlo hhi => by
     by_cases h1 : ρ ≤ 1

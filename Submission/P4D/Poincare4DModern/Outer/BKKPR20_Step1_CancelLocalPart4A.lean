@@ -73,7 +73,7 @@ lemma flow_morseGrad2_chart_5d
       fun t ht => hcb (hstay t ht)
   have hc_ic : ∀ {u v : ℝ}, a ≤ u → v ≤ b → X_cut.IsIntegralCurve (fun t => φ.symm (g t)) (Set.Ioo u v) := by
     intro u v hu hv
-    refine ⟨hc_cont.mono fun t ht => ⟨hu.trans ht.1.le, ht.2.le.trans hv⟩, fun t ht e he hmem => ?_⟩
+    refine ⟨hc_cont.mono (by exact fun t ht => ⟨hu.trans ht.1.le, ht.2.le.trans hv⟩), fun t ht e he hmem => ?_⟩
     have htI : t ∈ Set.Icc a b := ⟨hu.trans ht.1.le, ht.2.le.trans hv⟩
     have hgt_cb : g t ∈ Metric.closedBall (0 : Euc5) r := hstay t htI
     have hgt_tgt : g t ∈ φ.target := hcb hgt_cb
@@ -114,14 +114,14 @@ lemma flow_morseGrad2_chart_5d
     rcases eq_or_lt_of_le hb with h0 | hlt
     · intro t ht; have : t = 0 := le_antisymm (h0 ▸ ht.2) ht.1; rw [this, hΦ0, hg0]
     · have hf := flow_eq_of_isIntegralCurve_Icc hΦ0 hΦ_add hΦ_sm hΦ_curve hlt
-        (hc_cont.mono fun t ht => ⟨ha.trans ht.1, ht.2⟩) (hc_ic ha le_rfl)
+        (hc_cont.mono (by exact fun t ht => ⟨ha.trans ht.1, ht.2⟩)) (hc_ic ha le_rfl)
         (t_start := 0) (x := φ.symm y₀) (by rw [hΦ0, hg0])
       intro t ht; have := hf t ht; rwa [zero_add, sub_zero] at this
   have hneg : ∀ t ∈ Set.Icc a (0 : ℝ), Φ t (φ.symm y₀) = φ.symm (g t) := by
     rcases eq_or_lt_of_le ha with h0 | hlt
     · intro t ht; have : t = 0 := le_antisymm ht.2 (h0.symm ▸ ht.1); rw [this, hΦ0, hg0]
     · have hf := flow_eq_of_isIntegralCurve_Icc hΦ0 hΦ_add hΦ_sm hΦ_curve hlt
-        (hc_cont.mono fun t ht => ⟨ht.1, ht.2.trans hb⟩) (hc_ic le_rfl hb) (t_start := 0) (x := φ.symm (g a)) (by rw [hΦ0])
+        (hc_cont.mono (by exact fun t ht => ⟨ht.1, ht.2.trans hb⟩)) (hc_ic le_rfl hb) (t_start := 0) (x := φ.symm (g a)) (by rw [hΦ0])
       have h0eq : Φ (-a) (φ.symm (g a)) = φ.symm y₀ := by
         have := hf 0 ⟨hlt.le, le_rfl⟩; rw [zero_add, zero_sub, hg0] at this; exact this
       have hga : Φ a (φ.symm y₀) = φ.symm (g a) := by rw [← h0eq, hΦ_add, add_neg_cancel, hΦ0]
@@ -477,7 +477,7 @@ lemma modelCancelVF_box_mod_exit_5d
           have hS_ne : S.Nonempty := ⟨t, ⟨ht.1, le_rfl⟩, hge⟩
           have hS_bdd : BddBelow S := ⟨s, fun u hu => hu.1.1⟩
           have hS_cl : IsClosed S :=
-            (hγk_cont.mono (fun u hu => hs1_ab ⟨(by exact hu.1), (by exact hu.2.trans ht.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
+            (hγk_cont.mono (by exact fun u hu => hs1_ab ⟨(by exact hu.1), (by exact hu.2.trans ht.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
           let u₀ : ℝ := sInf S
           have hu₀_mem : u₀ ∈ S := hS_cl.csInf_mem hS_ne hS_bdd
           have hu₀_ge : -(1 + 2 * δ_box / 3) ≤ γ u₀ k := hu₀_mem.2
@@ -487,7 +487,7 @@ lemma modelCancelVF_box_mod_exit_5d
             exact not_lt_of_ge (csInf_le hS_bdd ⟨⟨hu.1.le, hu.2.le.trans hu₀_mem.1.2⟩, hge'⟩) hu.2
           obtain ⟨m, hm, hslope⟩ := exists_hasDerivAt_eq_slope (fun u => γ u k)
             (fun u => modelCancelVF k δ_box ρ (γ u) k) hs_lt_u₀
-            (hγk_cont.mono fun u hu => hs1_ab ⟨hu.1, hu.2.trans (hu₀_mem.1.2.trans ht.2)⟩)
+            (hγk_cont.mono (by exact fun u hu => hs1_ab ⟨hu.1, hu.2.trans (hu₀_mem.1.2.trans ht.2)⟩))
             (fun u hu => hxk_d u (hs1_ab ⟨hu.1.le, hu.2.le.trans (hu₀_mem.1.2.trans ht.2)⟩))
           have hm_neg := hxk_neg_outer m (hs1_ab ⟨hm.1.le, hm.2.le.trans (hu₀_mem.1.2.trans ht.2)⟩)
             (by rw [abs_of_neg (by linarith only [hneg_Ioo m hm, hδbox])]; linarith only [hneg_Ioo m hm])
@@ -513,7 +513,7 @@ lemma modelCancelVF_box_mod_exit_5d
           have hS_ne : S.Nonempty := ⟨t, ⟨le_rfl, ht.2⟩, hle⟩
           have hS_bdd : BddAbove S := ⟨s, fun u hu => hu.1.2⟩
           have hS_cl : IsClosed S :=
-            (hγk_cont.mono (fun u hu => hs1_ab ⟨ht.1.trans (by exact hu.1), (by exact hu.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
+            (hγk_cont.mono (by exact fun u hu => hs1_ab ⟨ht.1.trans (by exact hu.1), (by exact hu.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
           let u₀ : ℝ := sSup S
           have hu₀_mem : u₀ ∈ S := hS_cl.csSup_mem hS_ne hS_bdd
           have hu₀_le : γ u₀ k ≤ 1 + 2 * δ_box / 3 := hu₀_mem.2
@@ -523,7 +523,7 @@ lemma modelCancelVF_box_mod_exit_5d
             exact not_lt_of_ge (le_csSup hS_bdd ⟨⟨hu₀_mem.1.1.trans hu.1.le, hu.2.le⟩, hle'⟩) hu.1
           obtain ⟨m, hm, hslope⟩ := exists_hasDerivAt_eq_slope (fun u => γ u k)
             (fun u => modelCancelVF k δ_box ρ (γ u) k) hu₀_lt_s
-            (hγk_cont.mono fun u hu => hs1_ab ⟨ht.1.trans (hu₀_mem.1.1.trans hu.1), hu.2⟩)
+            (hγk_cont.mono (by exact fun u hu => hs1_ab ⟨ht.1.trans (hu₀_mem.1.1.trans hu.1), hu.2⟩))
             (fun u hu => hxk_d u (hs1_ab ⟨ht.1.trans (hu₀_mem.1.1.trans hu.1.le), hu.2.le⟩))
           have hm_neg := hxk_neg_outer m (hs1_ab ⟨ht.1.trans (hu₀_mem.1.1.trans hm.1.le), hm.2.le⟩)
             (by rw [abs_of_pos (by linarith only [hpos_Ioo m hm, hδbox])]; linarith only [hpos_Ioo m hm])

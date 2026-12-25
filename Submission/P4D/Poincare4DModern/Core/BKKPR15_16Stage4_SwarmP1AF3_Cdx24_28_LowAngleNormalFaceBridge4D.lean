@@ -37,7 +37,7 @@ def Cdx24LowAngleFaceClear (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift) :
 lemma cdx24_normalFace_sub_closedBall
     (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift) (l : Qv.Q.S.κ) (j : Fin (S1.C l).g) :
     cdx24LocalNormalFace S1 l j ⊆ s24cPunctureClosedBall S1 l j :=
-  Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+  Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
 
 /-- Every local-fill torus is contained in its corresponding full closed puncture ball,
 so the kept-base probe already removes all contacts between distinct local-fill tori

@@ -68,7 +68,9 @@ private lemma cdx24P2_exists_eps_ext_of_extEq
   obtain ⟨h1, h2, _, hdom_thick⟩ := torusThickInv_leftInverse_open
     (mem_sphere_zero_iff_norm.mp θ.2) (mem_sphere_zero_iff_norm.mp φ.2) hv0 hv1
   have hmem_T : torusThickMap θ.1 φ.1 v ∈ T.torusOpenDom := by
-    change (θ.1, φ.1, v) ∈ g ⁻¹' T.torusOpenDom
+    have hgv : g (θ.1, φ.1, v) = torusThickMap θ.1 φ.1 v := rfl
+    rw [← hgv]
+    refine Set.mem_preimage.mp ?_
     apply hrth_sub
     by_cases hv1le : ‖v‖ ≤ 1
     · exact Metric.self_subset_thickening hrth_pos K_full ⟨θ.2, φ.2, mem_closedBall_zero_iff.mpr hv1le⟩

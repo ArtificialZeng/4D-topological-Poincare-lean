@@ -363,7 +363,7 @@ private lemma swarmW07Blow2D_injOn_surj {c R : ℝ} (hc : 0 < c) (hcR : c < R) :
       have : t ^ 2 < R ^ 2 := by nlinarith [ht.1, ht.2]
       linarith
     refine strictMonoOn_of_deriv_pos (convex_Ico 0 R)
-      (hρ_cd.continuousOn.mono fun t ht => ⟨by linarith [ht.1, hc, hcR], ht.2⟩) fun r hr => ?_
+      (hρ_cd.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1, hc, hcR], ht.2⟩)) fun r hr => ?_
     rw [interior_Ico] at hr
     have hsq : r ^ 2 < R ^ 2 := by nlinarith [hr.1, hr.2]
     obtain ⟨d, hd_nn, hd_hd⟩ := swarmW07Blow2DScalar_hasDerivAt (c := c) hsq

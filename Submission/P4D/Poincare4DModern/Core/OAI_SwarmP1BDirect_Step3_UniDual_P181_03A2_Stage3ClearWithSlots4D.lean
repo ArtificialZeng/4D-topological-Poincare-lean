@@ -585,8 +585,8 @@ theorem p1bStep3_p181_stage3_clear_hits_with_slots
   have hZbase_cl : IsClosed Z_base := (hK_cl.union isClosed_closure).union OG.isClosed_obstacleWExt
   have hZbase_disj_reg : Disjoint (closure Z_base) (T6.Φ '' (S3.parametrization '' S3.sites.regularInterior)) := by
     rw [hZbase_cl.closure_eq]
-    refine (hK_disj_reg.union_left (hObdy_disj_S3.mono_right (image_mono (image_mono fun _ h => h.1.1)))).union_left
-      (hObs_disj_W.mono_right (image_mono ((image_mono fun _ h => h.1.1).trans hS3_W)))
+    refine (hK_disj_reg.union_left (hObdy_disj_S3.mono_right (image_mono (image_mono (by exact fun _ h => h.1.1))))).union_left
+      (hObs_disj_W.mono_right (image_mono ((image_mono (by exact fun _ h => h.1.1)).trans hS3_W)))
   let Z_sl : Set M := Z_base ∪ (K_dual ∪ K_oth')
   have hZsl_cl : IsClosed Z_sl := hZbase_cl.union (hKdual_cpt.union hKoth'_cpt).isClosed
   have hZsl_disj_pl : Disjoint (closure Z_sl)

@@ -106,7 +106,7 @@ theorem cdxSolUltra_halfBranch_of_embedded
       have hpos := (chainControlRadius (extra05E_r1BodyRadius η_fill) 3 (by omega)).pos t
       linarith) hW
   have hInt : Disjoint (E.C.disc.framing '' handleInterior) (v0AllCapBdy Qv) :=
-    hEOpen.mono_left (Set.image_mono fun _ hp => hp.1)
+    hEOpen.mono_left (Set.image_mono (by exact fun _ hp => hp.1))
   obtain ⟨H,hV,hB,hO,hSeam,hFA,hFB,hGA,hGB⟩ :=
     sub24_07C_embeddedGrope1_of_openClear (sep := sep) hSub E.C E.hInj E.hOpen_lower
       (R_out := 1/2) (by norm_num) hOpenB hCap hInt E.hRange_clear_exact
@@ -130,7 +130,7 @@ theorem cdxSolUltra_halfBranch_of_embedded
   intro l
   by_cases hl : x.1 = l
   · subst l
-    exact E.hOpen_lower.mono_left (hO.trans (Set.image_mono fun _ hp => hp.1))
+    exact E.hOpen_lower.mono_left (hO.trans (Set.image_mono (by exact fun _ hp => hp.1)))
   · exact (E.hRange_clear_ext.mono_left (hO.trans (Set.image_subset_range _ _))).mono_right
       (SwarmV5Close.v5cStage1ExtObstacle_foreign_stage1_sub S1 hl)
 

@@ -1240,7 +1240,7 @@ theorem w2_swarm_scheduled_collar_twists_5d
       obtain ⟨V, hV_nhds, hV_fin⟩ := hK_lf x
       obtain ⟨V₀, hV₀_sub, hV₀_open, hxV₀⟩ := _root_.mem_nhds_iff.mp hV_nhds
       let bad : Set ι := {j : ι | (K_tw j ∩ V).Nonempty ∧ j ≠ i₀}
-      have hbad_fin : bad.Finite := hV_fin.subset fun j hj => hj.1
+      have hbad_fin : bad.Finite := hV_fin.subset (by exact fun j hj => hj.1)
       have hbad_cl : IsClosed (⋃ j ∈ bad, K_tw j) :=
         hbad_fin.isClosed_biUnion fun j _ => (hK_cpt j).isClosed
       let W : Set M := V₀ \ ⋃ j ∈ bad, K_tw j

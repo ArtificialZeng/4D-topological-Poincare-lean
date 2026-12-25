@@ -111,7 +111,7 @@ lemma cdx24P2_radialPatch_compact (z : Euc4) {b d : ℝ}
     (fun w hw => Metric.ball_subset_closedBall
       (cliffRhoSq_lt_bounds hb0 (by linarith) hw.2).2.2.2.2)
   have hcont : ContinuousOn cdx24P2RaySignature A :=
-    cdx24P2_raySignature_continuousOn.mono (fun w hw => ⟨hw.1,hw.2.trans (by nlinarith)⟩)
+    cdx24P2_raySignature_continuousOn.mono (by exact fun w hw => ⟨hw.1,hw.2.trans (by nlinarith)⟩)
   have heq : cdx24P2RadialPatch z b d =
       A ∩ cdx24P2RaySignature ⁻¹' Metric.closedBall (cdx24P2RaySignature z) d := by
     ext w; simp [cdx24P2RadialPatch,A,and_assoc]

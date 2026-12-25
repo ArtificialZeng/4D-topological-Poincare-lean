@@ -1858,7 +1858,7 @@ theorem bridge_strip_normal_maps_4d
   have hρ_out_pos : 0 < ρ_out := lt_min (half_pos hρ₀) (by linarith)
   have hρ_out_lt : ρ_out < ρ₀ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ₀)
   refine ⟨δ_s, ρ_out, Q_br, hδs_pos, hδs_lt, hρ_out_pos, hρ_out_lt,
-    hQ_br_sm.mono fun z hz => ⟨hz.1, lt_trans hz.2.1 hρ_out_lt, lt_trans hz.2.2.1 hρ_out_lt, lt_trans hz.2.2.2 hρ_out_lt⟩,
+    hQ_br_sm.mono (by exact fun z hz => ⟨hz.1, lt_trans hz.2.1 hρ_out_lt, lt_trans hz.2.2.1 hρ_out_lt, lt_trans hz.2.2.2 hρ_out_lt⟩),
     fun s t hs ht => hQ_br_core s t hs (lt_trans ht hρ_out_lt),
     fun z hz _ _ _ => hQ_br_eq_neg z hz,
     fun z hz _ _ _ => hQ_br_eq_pos z hz, ?_⟩

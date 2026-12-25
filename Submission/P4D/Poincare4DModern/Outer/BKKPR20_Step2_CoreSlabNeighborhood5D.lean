@@ -91,7 +91,7 @@ theorem exists_pathConnected_openSlab_avoiding_cores_4d
       let q : Path base x :=
         { toFun := fun t => γ t.1
           continuous_toFun := continuousOn_iff_continuous_restrict.mp
-            (hγsm.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+            (hγsm.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
           source' := hγ0
           target' := hγ1 }
       refine ⟨q, fun t => ?_⟩

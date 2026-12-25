@@ -1694,8 +1694,8 @@ theorem close2_exists_local_normal_patch_reframe
   -- Step 2: Apply `exists_smooth_gl2Pos_deform_Boost` on `C ⊆ W_pos`!
   obtain ⟨V_gl, H, hVgl_open, hCVgl, hVgl_sub, hH_cd, hH0, hH1, hH_bij, hH_add, hH_smul⟩ :=
     exists_smooth_gl2Pos_deform_Boost hC_cpt hC_conv h0C hW_pos_open hCW_pos
-      (hv₁_cd.mono (fun u hu => hVU hu.1))
-      (hv₂_cd.mono (fun u hu => hVU hu.1))
+      (hv₁_cd.mono (by exact fun u hu => hVU hu.1))
+      (hv₂_cd.mono (by exact fun u hu => hVU hu.1))
       (fun u hu => by rw [hdet_eq]; exact hu.2)
   -- Step 3: Build two nested smooth cutoffs `C ⊆ W₂ ⊆ tsupport χ₂ ⊆ W₁ ⊆ tsupport χ₁ ⊆ V_gl ⊆ V`!
   obtain ⟨W₂, χ₂, hW₂_open, hCW₂, hclW₂_Vgl, hχ₂_cd, hχ₂_rng, hχ₂_one, hts₂_Vgl, hts₂_cpt⟩ :=

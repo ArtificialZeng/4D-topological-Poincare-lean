@@ -652,7 +652,7 @@ lemma step1_basis_single_transverse
   have hεv_pos : 0 < ε_v := lt_min hδv_pos (half_pos hrclear_pos)
   -- Apply `exists_small_translation_transverse_fin` against 2D annulus, 1D circle `‖u‖ = 1`, and 1D negative x-axis!
   let P_dp_in : Set M := {p ∈ P_dp | p ∈ F_l '' W_l}
-  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset fun _ h => h.1
+  have hPdpin_fin : P_dp_in.Finite := hPdp_fin.subset (by exact fun _ h => h.1)
   let _ : Fintype P_dp_in := hPdpin_fin.fintype
   let A_f := Fin N ⊕ P_dp_in
   let eAf := Fintype.equivFin A_f

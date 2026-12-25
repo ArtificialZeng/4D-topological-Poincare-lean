@@ -1542,7 +1542,7 @@ theorem whitneyMove_framed_sheared_patch
       h2.isOpen_inter_preimage h1 Metric.isOpen_thickening
     have h4 : ContinuousOn (Φ_inv ∘ f_B) (W_dom ∩ K_B ⁻¹' Metric.thickening r_top parabLensBdry4D ∩
         (S_mv ∘ K_B) ⁻¹' Metric.thickening r_W parabLens4D) :=
-      (hΦinv_sm.continuousOn.comp (hfB_sm.continuousOn.mono fun z hz => hz.1.1.1) fun z hz => hz.1.1.2)
+      (hΦinv_sm.continuousOn.comp (hfB_sm.continuousOn.mono (by exact fun z hz => hz.1.1.1)) fun z hz => hz.1.1.2)
     exact h4.isOpen_inter_preimage h3 hUtopinv_open
   let P_G : Set (Euc 2) := {p : Euc 2 | |p 0| ≤ t_0 ∧ |p 1| ≤ s_0}
   have hPG_cpt : IsCompact P_G := (isCompact_closedBall (0 : Euc 2) (t_0 + s_0)).of_isClosed_subset

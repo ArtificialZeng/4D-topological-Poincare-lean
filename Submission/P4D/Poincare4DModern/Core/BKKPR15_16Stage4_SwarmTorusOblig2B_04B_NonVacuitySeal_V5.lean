@@ -328,9 +328,9 @@ theorem swarm_oblig2B_repaired_routedSpec_of_embedded_subcaps
       have hCA_fr : CA.disc.framing = CA0.disc.framing := swarmGuideCapCastBoundary_framing hbA CA0
       have hCB_fr : CB.disc.framing = CB0.disc.framing := swarmGuideCapCastBoundary_framing hbB CB0
       have hOA_sub : CA.disc.framing '' handleInterior ⊆ CA0.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} := by
-        rw [hCA_fr]; exact Set.image_mono fun _ hp => hp.1
+        rw [hCA_fr]; exact Set.image_mono (by exact fun _ hp => hp.1)
       have hOB_sub : CB.disc.framing '' handleInterior ⊆ CB0.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2} := by
-        rw [hCB_fr]; exact Set.image_mono fun _ hp => hp.1
+        rw [hCB_fr]; exact Set.image_mono (by exact fun _ hp => hp.1)
       have hopen' : ∀ m, Disjoint (CA0.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2}) (S1.T m).stage.toThickened.thickening ∧
           Disjoint (CB0.disc.framing '' {p : StandardHandle | (p.1 : Euc 2) ∈ OpenD2}) (S1.T m).stage.toThickened.thickening ∧
           (m ≠ k → Disjoint (Set.range CA0.disc.framing) (S1.T m).stage.toThickened.thickening) ∧
@@ -618,7 +618,7 @@ theorem swarm_oblig2B_torus_v4_canon_of_embedded_caps_via_repaired
                 ‖(p.1 : Euc 2) - (S1.C k₂).u j₂‖ < (S1.δ k₂).1 j₂ ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
               (S1.B.base k₂).F (S1.ρ k₂) '' (handleToEuc4 '' {p : StandardHandle |
                 ‖(p.1 : Euc 2) - (S1.C k₂).u j₂‖ ≤ (S1.δ k₂).1 j₂}) :=
-            Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+            Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
           exact ⟨h2.1.symm.mono (fun _ hx => Or.inr (Set.mem_iUnion₂.mpr ⟨l, jA l, hCap_sub hA8 hρ0 hρ hx⟩)) hlb,
                  h2.1.symm.mono (fun _ hx => Or.inr (Set.mem_iUnion₂.mpr ⟨l, jB l, hCap_sub hB8 hρ0 hρ hx⟩)) hlb⟩
     hParPairwise := fun k₁ j₁ k₂ j₂ => by
@@ -718,7 +718,7 @@ theorem swarm_oblig2B_torus_v4_canon_of_embedded_caps_via_repaired
             ‖(p.1 : Euc 2) - (S1.C l).u j‖ < (S1.δ l).1 j ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
           (S1.B.base l).F (S1.ρ l) '' (handleToEuc4 '' {p : StandardHandle |
             ‖(p.1 : Euc 2) - (S1.C l).u j‖ ≤ (S1.δ l).1 j}) :=
-        Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+        Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
       have hd := hlj.1.mono hlb
         ((oblig2B_exactDualCore_sub Qv k).trans <| Set.union_subset
           (fun _ hx => Or.inl (Set.mem_iUnion.mpr ⟨k, hx⟩))

@@ -1668,7 +1668,7 @@ theorem swarmW13_cutoff_eliminate_bad_self_dp
     (disc_pert_transverse_stability_self orient orient.chartSign_locallyConstant D hD_bij
       (fun x y hne hEq => ⟨(hD_self_central x y hne hEq).1.trans_le hR_le,
         (hD_self_central x y hne hEq).2.trans_le hR_le⟩) hD_self_tr).1
-  have hbad_fin : {p | isBad D p}.Finite := hDP_fin.subset fun _ hp => hp.1
+  have hbad_fin : {p | isBad D p}.Finite := hDP_fin.subset (by exact fun _ hp => hp.1)
   obtain ⟨D', h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ :=
     hmain hbad_fin.toFinset.card D ε_dist hε_dist hD_bij hBR hD_band_eq hD_band_avoid hD_self_central
       hD_E_central hD_core_bdy_E hD_self_tr hD_E_tr hD_Z hClAll_av hClInt_av hKcut_no_self hbad_fin le_rfl

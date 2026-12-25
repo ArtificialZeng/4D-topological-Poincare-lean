@@ -1898,7 +1898,7 @@ theorem close3A_clear_cap_off_handle_cap7Pos
     have hh4b_h3 : (dec.h₄ i₁ i₂ b₃ b₄).support ⊆ (dec.h₃ i₁ i₂ b₃).support :=
       congrArg Tower.support (dec.eq₄ i₁ i₂ b₃) ▸ Tower.child_subset _ b₄
     have hReg_sub : (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.parametrization '' (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.sites.regularInterior ⊆
-        (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.image := image_mono fun _ hx => hx.1.1
+        (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.image := image_mono (by exact fun _ hx => hx.1.1)
     refine ⟨?_, ?_⟩
     · by_cases h3 : a₃ = b₃
       · subst h3
@@ -2037,7 +2037,7 @@ theorem close3A_clear_cap_off_handle_cap7Pos
           congrArg Tower.support (dec.eq₅ i₁ i₂ b₃ b₄) ▸ (dec.r₅ i₁ i₂ b₃ b₄).body.trans (Tower.stage _)
         have hR4 : (dec.r₄ i₁ i₂ b₃).surface.image ⊆ (dec.h₃ i₁ i₂ b₃).support :=
           congrArg Tower.support (dec.eq₄ i₁ i₂ b₃) ▸ (dec.r₄ i₁ i₂ b₃).body.trans (Tower.stage _)
-        exact ⟨(image_mono (fun _ hx => hx.1.1)).trans (((h65.trans h54).trans h43).trans h32),
+        exact ⟨(image_mono (by exact fun _ hx => hx.1.1)).trans (((h65.trans h54).trans h43).trans h32),
           union_subset (union_subset ((hR5.trans h43).trans h32) (hR4.trans h32)) hR3_sub_h2⟩
       have hG_disj_r6_r345 : ∀ j : Fin m,
           let σ₀ := dec.terminalToSigma (s j₀)
@@ -2223,7 +2223,7 @@ theorem close3A_clear_cap_off_handle_cap7Pos
         · exact disjoint_left.mp (ha₂.sibling_interior_disjoint hji.symm) hx2 hj
         · exact hj
     rw [disjoint_union_left]
-    refine ⟨(hCol_l i₁).mono_right (image_mono ((image_mono fun _ hx => hx.1.1).trans hR3_sub_h2 |>.trans hsub_h2)), ?_⟩
+    refine ⟨(hCol_l i₁).mono_right (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans hR3_sub_h2 |>.trans hsub_h2)), ?_⟩
     rw [disjoint_left]; rintro _ ⟨z, hz, rfl⟩ ⟨_, ⟨x, hx_reg, rfl⟩, hEq⟩
     have hzx := T6.injective (hT_sub_W (union_subset hSout3_sub hSkids3_sub hz))
       (hR3_W (mem_image_of_mem _ hx_reg.1.1)) hEq.symm
@@ -2268,7 +2268,7 @@ theorem close3A_clear_cap_off_handle_cap7Pos
     (hCm_Kkeep.union_right (disjoint_iUnion_right.mpr fun j => hCm_done j j.2)).union_right hCm_disj_Kbr
   have hKkr3_disj_r3Reg : Disjoint K_keep_r3
       (T6.Φ '' (r₃.surface.parametrization '' r₃.surface.sites.regularInterior)) :=
-    ((hKkeep_disj_h2.mono_right (image_mono ((image_mono fun _ hx => hx.1.1).trans hR3_sub_h2))).union_left
+    ((hKkeep_disj_h2.mono_right (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans hR3_sub_h2))).union_left
       hGall_disj_r3Reg).union_left hKbr_disj_r3Reg
   let K_avoid_DS : Set M := K_keep_r3 ∪ range b.map ∪ range C_m.disc.core
   have hKavoid_cl : IsClosed K_avoid_DS :=

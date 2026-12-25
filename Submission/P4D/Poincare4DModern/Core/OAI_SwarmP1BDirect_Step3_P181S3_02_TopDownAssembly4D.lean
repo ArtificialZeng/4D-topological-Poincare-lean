@@ -171,7 +171,7 @@ lemma p1bStep3_p181s3_pushAvoidSet_sub_baseCarrier {l : OG.κ}
     ((dec.r₆ i₁ i₂ i₃ i₄ i₅).body.trans (congrArg Tower.support (dec.eq₆ i₁ i₂ i₃ i₄ i₅) ▸ Tower.stage _)).trans hsub5
   refine union_subset (union_subset (union_subset ?_ ?_) ?_) ?_
   · exact (image_mono ((T6.tower.outlet_subset s).trans subset_union_left)).trans subset_union_left
-  · exact (image_mono ((image_mono fun _ hx => hx.1.1).trans (hr6.trans subset_union_left))).trans subset_union_left
+  · exact (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans (hr6.trans subset_union_left))).trans subset_union_left
   · exact (image_mono ((union_subset hr5 hr4).trans subset_union_left)).trans subset_union_left
   · exact (image_mono ((image_mono fun _ hx => ((dec.r₃ i₁ i₂).surface.sites.axisCircles_subset_interior hx).1).trans
       (hr3.trans subset_union_left))).trans subset_union_left
@@ -478,7 +478,7 @@ lemma p1bStep3_p181s3_outletDisk_disj_r3Reg
       ((congrArg Tower.support (dec.eq₂ i₁) ▸ Tower.child_subset _ i₂).trans
         (congrArg Tower.support dec.eq₁ ▸ Tower.child_subset _ i₁))
   have hr3_base : T6.Φ '' (r₃.surface.parametrization '' r₃.surface.sites.regularInterior) ⊆ T6.baseCarrier :=
-    (image_mono ((image_mono fun _ hx => hx.1.1).trans (hr3_T.trans subset_union_left))).trans subset_union_left
+    (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans (hr3_T.trans subset_union_left))).trans subset_union_left
   by_cases hkl : k = l
   · subst hkl
     rw [Set.disjoint_left]; rintro _ ⟨u, rfl⟩ ⟨_, ⟨x, hx_reg, rfl⟩, hEq⟩
@@ -1314,7 +1314,7 @@ private theorem p1bStep3_p181s3_sep_one_pair
     · refine disjoint_iUnion_left.mpr fun ⟨s', hs'⟩ => ?_
       have hr3_core : T6L.Φ '' (r₃.surface.parametrization '' r₃.surface.sites.regularInterior) ⊆
           R.Ω_pkg s₀ :=
-        ((image_mono fun _ hx => hx.1.1) |> image_mono).trans
+        ((image_mono (by exact fun _ hx => hx.1.1)) |> image_mono).trans
           ((image_mono (subset_union_left.trans subset_union_left)).trans (R.Ω_core s₀))
       exact (R.Ω_pw hs').mono (hKslotsAt_sub s') hr3_core
     · exact disjoint_sdiff_self_left
@@ -1403,7 +1403,7 @@ private theorem p1bStep3_p181s3_sep_one_pair
     rw [hc'] at hbase
     have hnR3 : C'.disc.disc.core ud ∉ T6L.Φ '' r₃.surface.image := Set.disjoint_left.mp hC'_disj_r3 ⟨ud, rfl⟩
     have hmem_nonreg : C'.disc.disc.core ud ∈ p1bStep3_p181s3_baseNonReg P2 s₀ :=
-      ⟨mem_iUnion.mpr ⟨k, hbase⟩, fun hr => hnR3 ((image_mono (image_mono fun _ hx => hx.1.1)) hr)⟩
+      ⟨mem_iUnion.mpr ⟨k, hbase⟩, fun hr => hnR3 ((image_mono (image_mono (by exact fun _ hx => hx.1.1))) hr)⟩
     have hEq_c2 : C'.disc.disc.core ud = C₂.disc.disc.core ud :=
       hC'_Kpt ud (Or.inr (Or.inl (Or.inr hmem_nonreg)))
     have hc2 : C₂.disc.disc.extMap (euc2ProdToEuc4 (u, 0)) = C₂.disc.disc.core ud :=
@@ -1413,7 +1413,7 @@ private theorem p1bStep3_p181s3_sep_one_pair
     intro m hmk; rw [Set.disjoint_left]; rintro _ ⟨u, rfl⟩ hmB
     have hnR3 : C'.disc.disc.core u ∉ T6L.Φ '' r₃.surface.image := Set.disjoint_left.mp hC'_disj_r3 ⟨u, rfl⟩
     have hmem_nonreg : C'.disc.disc.core u ∈ p1bStep3_p181s3_baseNonReg P2 s₀ :=
-      ⟨mem_iUnion.mpr ⟨m, hmB⟩, fun hr => hnR3 ((image_mono (image_mono fun _ hx => hx.1.1)) hr)⟩
+      ⟨mem_iUnion.mpr ⟨m, hmB⟩, fun hr => hnR3 ((image_mono (image_mono (by exact fun _ hx => hx.1.1))) hr)⟩
     have hEq_c2 : C'.disc.disc.core u = C₂.disc.disc.core u :=
       hC'_Kpt u (Or.inr (Or.inl (Or.inr hmem_nonreg)))
     exact Set.disjoint_left.mp (hC2_for m hmk) ⟨u, rfl⟩ ⟨hEq_c2 ▸ hmB, hEq_c2 ▸ hnR3⟩

@@ -243,7 +243,7 @@ lemma isCompact_wideShellEnv
     IsCompact (R.wideShellEnv y_min) := by
   have h1 : IsCompact (R.E '' v5geomWideShellBox R.L R.R_cap R.ε_cap y_min) :=
     (isCompact_v5geomWideShellBox R.L R.R_cap R.ε_cap y_min).image_of_continuousOn
-      (R.hE_cd.continuousOn.mono (fun _ hp => R.hBox_sub hp.1))
+      (R.hE_cd.continuousOn.mono (by exact fun _ hp => R.hBox_sub hp.1))
   let T := SwarmV5.swarmLiftParTorus Qv hLift R.l_t false
     (show |R.α| ≤ 1 / 16 by rw [abs_of_pos R.hα0]; linarith [R.hα]) R.hρ0
     (by linarith [R.hα, R.hρ])

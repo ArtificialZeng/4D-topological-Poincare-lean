@@ -82,7 +82,7 @@ theorem cdxAstraV3B_reparametrize_cap_interior
   have hr : F.toEquiv '' range handleToEuc4 = range handleToEuc4 :=
     perm _ (hU.trans (image_subset_range ..))
   have ho : F.toEquiv '' (handleToEuc4 '' openBase) = handleToEuc4 '' openBase :=
-    perm _ (hU.trans (image_mono fun _ hp => hp.1))
+    perm _ (hU.trans (image_mono (by exact fun _ hp => hp.1)))
   let E := C.disc.extMap ∘ F.toEquiv
   have hcd : ContMDiff (𝓘(ℝ,Euc4)) (𝓘(ℝ,Euc4)) ∞ E :=
     C.disc.contMDiff_extMap.comp F.contDiff_toFun.contMDiff

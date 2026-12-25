@@ -1204,14 +1204,14 @@ private def euclideanHeight2Pack_A3 :
                 ((subset_iUnion (fun i => Set.range (GA0.childA i).disc.framing) l).trans subset_union_left))
               (iUnion_subset fun l => (image_subset_range _ _).trans
                 ((subset_iUnion (fun i => Set.range (GA0.childB i).disc.framing) l).trans subset_union_right))).trans
-              (hGA_caps.trans (image_mono fun _ h => h.1))
+              (hGA_caps.trans (image_mono (by exact fun _ h => h.1)))
           have hOpenSubB : GB0.openCapsCarrier ⊆ CB'.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
             (union_subset
               (iUnion_subset fun l => (image_subset_range _ _).trans
                 ((subset_iUnion (fun i => Set.range (GB0.childA i).disc.framing) l).trans subset_union_left))
               (iUnion_subset fun l => (image_subset_range _ _).trans
                 ((subset_iUnion (fun i => Set.range (GB0.childB i).disc.framing) l).trans subset_union_right))).trans
-              (hGB_caps.trans (image_mono fun _ h => h.1))
+              (hGB_caps.trans (image_mono (by exact fun _ h => h.1)))
           have hSelfA : Disjoint GA0.openCapsCarrier GA0.bodyCarrier :=
             Disjoint.union_left
               (disjoint_iUnion_left.mpr fun l => GA0.child_openCaps_disj_body (.inl l))

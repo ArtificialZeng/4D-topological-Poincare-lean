@@ -326,7 +326,7 @@ lemma sub24ProtParTorusSecondPiece_subset_torus
     (S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift)
     (k : Qv.Q.S.κ) (j : Fin (S1.C k).g) :
     sub24ProtParTorusSecondPiece S1 k j ⊆ (S1.t k).torusMap j '' modelPuncturedTorus4D :=
-  Set.image_mono fun _ hz => hz.1
+  Set.image_mono (by exact fun _ hz => hz.1)
 
 lemma sub24ProtParTorusSecondPiece_subset_narrow256
     {η : ControlRadius} {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}

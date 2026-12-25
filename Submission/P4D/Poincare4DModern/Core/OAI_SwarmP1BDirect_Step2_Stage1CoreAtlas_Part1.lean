@@ -309,7 +309,7 @@ theorem exists_stage1CoreRaw_step2
     rw [hψ_punc j]; exact hz.2 j
   let U_bo : Set (ℂ × ℂ) := (C.planeChartSource ×ˢ ball 0 (1 / 2 : ℝ)) ∩ Φ_base_out ⁻¹' S.baseOpenDom
   have hUbo_open : IsOpen U_bo :=
-    (hΦbo_cd.continuousOn.mono (fun _ h => ⟨trivial, h.2⟩)).isOpen_inter_preimage
+    (hΦbo_cd.continuousOn.mono (by exact fun _ h => ⟨trivial, h.2⟩)).isOpen_inter_preimage
       (C.open_planeChartSource.prod isOpen_ball) S.isOpen_baseOpenDom
   have hK_Ubo : C.puncturedDisk ×ˢ ({0} : Set ℂ) ⊆ U_bo := by
     rintro ⟨z, w⟩ ⟨hz, rfl⟩

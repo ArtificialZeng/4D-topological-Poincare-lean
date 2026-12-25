@@ -1093,7 +1093,7 @@ theorem exists_all_local_torus_and_stage2
       Disjoint
         (B.F ρ '' (handleToEuc4 '' {p : StandardHandle | ‖(p.1 : Euc2) - C.u j‖ < δ.1 j ∧ (p.2 : Euc2) ∈ OpenD2}))
         ((L l).torusMap '' modelPuncturedTorus4D) :=
-    (hBall_pw hjl).mono (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)) (L l).htor_sub
+    (hBall_pw hjl).mono (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))) (L l).htor_sub
   have hOpenCaps_sub_carrier {b' : FramedDiskBoundary M (stage3WhitneyObstacle P Q.S.F')}
       (G : SmoothModelGrope4D b' 1) : G.openCapsCarrier ⊆ G.carrier := by
     rintro y (hA | hB)
@@ -1159,9 +1159,9 @@ theorem exists_all_local_torus_and_stage2
         rw [hGA_body_eq j₁, hGA_body_eq j₂]
         exact (hBall_pw hne').mono
           ((subset_union_left.trans (L (j₁.cast hG_eq)).hGA_sub).trans
-            (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+            (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
           ((subset_union_left.trans (L (j₂.cast hG_eq)).hGA_sub).trans
-            (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+            (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       · simp only [Sum.elim_inl, Sum.elim_inr]
         rw [hGA_body_eq j₁, hGB_body_eq j₂]
         by_cases heq : j₁ = j₂
@@ -1169,9 +1169,9 @@ theorem exists_all_local_torus_and_stage2
         · have hne' : j₁.cast hG_eq ≠ j₂.cast hG_eq := fun h => heq (Fin.ext (congrArg Fin.val h))
           exact (hBall_pw hne').mono
             ((subset_union_left.trans (L (j₁.cast hG_eq)).hGA_sub).trans
-              (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
             ((subset_union_left.trans (L (j₂.cast hG_eq)).hGB_sub).trans
-              (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       · simp only [Sum.elim_inr, Sum.elim_inl]
         rw [hGB_body_eq j₁, hGA_body_eq j₂]
         by_cases heq : j₁ = j₂
@@ -1179,18 +1179,18 @@ theorem exists_all_local_torus_and_stage2
         · have hne' : j₁.cast hG_eq ≠ j₂.cast hG_eq := fun h => heq (Fin.ext (congrArg Fin.val h))
           exact (hBall_pw hne').mono
             ((subset_union_left.trans (L (j₁.cast hG_eq)).hGB_sub).trans
-              (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
             ((subset_union_left.trans (L (j₂.cast hG_eq)).hGA_sub).trans
-              (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       · simp only [Sum.elim_inr]
         have hne' : j₁.cast hG_eq ≠ j₂.cast hG_eq := fun h =>
           hne (congrArg Sum.inr (Fin.ext (congrArg Fin.val h)))
         rw [hGB_body_eq j₁, hGB_body_eq j₂]
         exact (hBall_pw hne').mono
           ((subset_union_left.trans (L (j₁.cast hG_eq)).hGB_sub).trans
-            (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+            (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
           ((subset_union_left.trans (L (j₂.cast hG_eq)).hGB_sub).trans
-            (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+            (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
     openCapsAvoidBody := by
       intro x
       rcases x with j | j
@@ -1225,9 +1225,9 @@ theorem exists_all_local_torus_and_stage2
           · have hne' : j.cast hG_eq ≠ l.cast hG_eq := fun h =>
               hlj (Fin.ext (congrArg Fin.val h)).symm
             exact (hBall_pw hne').mono
-              (hSub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (hSub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
               ((subset_union_left.trans (L (l.cast hG_eq)).hGA_sub).trans
-                (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+                (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
         · refine disjoint_iUnion_right.mpr fun l => ?_
           rw [hGB_body_eq l]
           by_cases hlj : l = j
@@ -1237,9 +1237,9 @@ theorem exists_all_local_torus_and_stage2
           · have hne' : j.cast hG_eq ≠ l.cast hG_eq := fun h =>
               hlj (Fin.ext (congrArg Fin.val h)).symm
             exact (hBall_pw hne').mono
-              (hSub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (hSub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
               ((subset_union_left.trans (L (l.cast hG_eq)).hGB_sub).trans
-                (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+                (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       · simp only [Sum.elim_inr]
         rw [hGB_open_eq j]
         have hSub : (L (j.cast hG_eq)).GB.openCapsCarrier ⊆
@@ -1262,9 +1262,9 @@ theorem exists_all_local_torus_and_stage2
           · have hne' : j.cast hG_eq ≠ l.cast hG_eq := fun h =>
               hlj (Fin.ext (congrArg Fin.val h)).symm
             exact (hBall_pw hne').mono
-              (hSub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (hSub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
               ((subset_union_left.trans (L (l.cast hG_eq)).hGA_sub).trans
-                (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+                (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
         · refine disjoint_iUnion_right.mpr fun l => ?_
           rw [hGB_body_eq l]
           by_cases hlj : l = j
@@ -1283,9 +1283,9 @@ theorem exists_all_local_torus_and_stage2
           · have hne' : j.cast hG_eq ≠ l.cast hG_eq := fun h =>
               hlj (Fin.ext (congrArg Fin.val h)).symm
             exact (hBall_pw hne').mono
-              (hSub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+              (hSub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
               ((subset_union_left.trans (L (l.cast hG_eq)).hGB_sub).trans
-                (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+                (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
     finiteAA := fun j => grope1CastBoundary_finiteA (hbA_eq j) _ (L (j.cast hG_eq)).hGA_finA
     finiteAB := fun j => grope1CastBoundary_finiteB (hbA_eq j) _ (L (j.cast hG_eq)).hGA_finB
     finiteBA := fun j => grope1CastBoundary_finiteA (hbB_eq j) _ (L (j.cast hG_eq)).hGB_finA

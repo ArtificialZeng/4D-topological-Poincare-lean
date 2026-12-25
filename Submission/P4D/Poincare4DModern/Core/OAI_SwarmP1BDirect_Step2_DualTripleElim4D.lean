@@ -465,7 +465,7 @@ theorem p1bStep2_sphere_eliminate_bad_self_dp_rel_cap
       rw [hG'_cap y v hy, hG₁_cap_fr y _ hy]
       congr 1; exact Prod.ext rfl (Subtype.ext (by change (1 / 2 : ℝ) • (s_sc' • v.1) = ((1 / 2 : ℝ) * s_sc') • v.1; rw [smul_smul]))
   obtain ⟨hDP_fin, _, _, _⟩ := sphere_pert_transverse_stability_self orient horient_loc G hG_bij htransv_self
-  have hbad_fin : {p | isBad G p}.Finite := hDP_fin.subset fun _ hp => hp.1
+  have hbad_fin : {p | isBad G p}.Finite := hDP_fin.subset (by exact fun _ hp => hp.1)
   exact hmain hbad_fin.toFinset.card G hG_bij hdisj_bdy hdisj_Z hdisj_Cl hself_off_cap htransv_self htransv_D hbad_fin le_rfl
 
 end RelTripleElim

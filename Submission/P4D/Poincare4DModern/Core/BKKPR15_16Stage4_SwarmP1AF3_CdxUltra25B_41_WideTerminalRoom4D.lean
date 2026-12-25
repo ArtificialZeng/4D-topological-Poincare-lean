@@ -86,7 +86,7 @@ theorem cdxUltra25B_MBcore_clear_wideTerminalObs
         have hn : ¬ S1.isParTorus k j := by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus,hk]
         exact ((sep.hM1_clear_localFill_closed l k j hn).symm.mono_left hSub).mono_right <|
           (union_subset fill.hGA_sub fill.hGB_sub).trans
-            (Set.image_mono (Set.image_mono fun p hp => hp.1.le))
+            (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)))
   exact ((hBody.union_right hStage).union_right hLoc).union_right
     (disjoint_iUnion_right.mpr fun k => sep.validMB1.hOuterCollarCore l k)
 

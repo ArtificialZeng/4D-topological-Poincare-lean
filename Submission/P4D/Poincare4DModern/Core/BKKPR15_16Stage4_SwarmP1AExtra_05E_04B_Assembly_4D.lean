@@ -1407,7 +1407,7 @@ theorem extra05E_sub25_v3_of_pieces
           intro y hy
           have hy' : y ∈ (S1.B.base k₂).F (S1.ρ k₂) '' (handleToEuc4 '' {p : StandardHandle |
               ‖(p.1 : Euc 2) - (S1.C k₂).u j₂‖ ≤ (S1.δ k₂).1 j₂}) :=
-            Set.image_mono (Set.image_mono fun p hp => hp.1.le) hy
+            Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)) hy
           exact Or.inl (Or.inr (mem_iUnion.mpr ⟨k₂, mem_iUnion.mpr ⟨j₂, by simpa [hk₂] using hy'⟩⟩))
         have hOne (x : SwarmV5.SwarmOblig2BParBranchIdx S1 sep.hG_eq) :
             Disjoint ((B_push x).bodyEnv ∪ (B_push x).openCapsEnv)
@@ -1425,7 +1425,7 @@ theorem extra05E_sub25_v3_of_pieces
           rw [extra05E_toPushedBranchData_openCapsEnv_embedded Body chA chB x hBx]
           by_cases hlk : l = k
           · rw [hlk, ← hx]
-            exact E.hOpen_lower.mono_left (Set.image_mono fun p hp => hp.1)
+            exact E.hOpen_lower.mono_left (Set.image_mono (by exact fun p hp => hp.1))
           · have hSub : (S1.T l).stage.toThickened.thickening ⊆
                 SwarmV5Close.v5cStage1ExtObstacle S1 x.1 := by
               rw [hx]
@@ -1531,7 +1531,7 @@ theorem extra05E_sub25_v3_of_pieces
     | parallelTorus => exact False.elim (hnp (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
     | localFill =>
       rw [hk] at hkj
-      exact hkj.1.mono (Set.image_mono (Set.image_mono fun p hp => hp.1.le))
+      exact hkj.1.mono (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)))
         (subset_union_left.trans subset_union_left)
   have hLocBall_clear_exact (l : Qv.Q.S.κ) (j : Fin (S1.T l).stage.toThickened.genus)
       (hnp : ¬ S1.isParTorus l (j.cast (sep.hG_eq l))) (m : Qv.Q.S.κ) :
@@ -1541,7 +1541,7 @@ theorem extra05E_sub25_v3_of_pieces
           (p.2 : Euc 2) ∈ OpenD2}))
         (SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) :=
     (sep.hM1_clear_localFill_closed m l (j.cast (sep.hG_eq l)) hnp).mono
-      (Set.image_mono (Set.image_mono fun p hp => hp.1.le)) subset_union_right
+      (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le))) subset_union_right
   have hCapBdy_sub_outCaps (m : Qv.Q.S.κ) :
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capAIdx Qv m)).map ∪
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capBIdx Qv m)).map ⊆
@@ -1646,7 +1646,7 @@ theorem extra05E_sub25_v3_of_pieces
               rintro _ ⟨u, hu, rfl⟩
               exact Or.inl (mem_iUnion.mpr ⟨i, (u, ⟨0, mem_closedBall_self zero_le_one⟩),
                 mem_ball_zero_iff.mpr (hu.trans (by norm_num)), rfl⟩)
-            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono fun p hp => hp.1))
+            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono (by exact fun p hp => hp.1)))
           have hCore_sub : Set.range (G_br.childA i).disc.core ⊆ Set.range E.C.disc.framing :=
             (G_br.childA i).disc.range_core_subset.trans hFram_sub
           refine ⟨extra05E_sub25_childA_small η_fill (hG_small x) (hFram_sub.trans E.hSub_G),
@@ -1671,7 +1671,7 @@ theorem extra05E_sub25_v3_of_pieces
               rintro _ ⟨u, hu, rfl⟩
               exact Or.inr (mem_iUnion.mpr ⟨i, (u, ⟨0, mem_closedBall_self zero_le_one⟩),
                 mem_ball_zero_iff.mpr (hu.trans (by norm_num)), rfl⟩)
-            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono fun p hp => hp.1))
+            exact h1.trans (hOpen_br.trans (hOpen_eq ▸ Set.image_mono (by exact fun p hp => hp.1)))
           have hCore_sub : Set.range (G_br.childB i).disc.core ⊆ Set.range E.C.disc.framing :=
             (G_br.childB i).disc.range_core_subset.trans hFram_sub
           refine ⟨extra05E_sub25_childA_small η_fill (hG_small x) (hFram_sub.trans E.hSub_G),

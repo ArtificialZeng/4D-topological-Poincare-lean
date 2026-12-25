@@ -311,7 +311,7 @@ lemma close3A_stageZeroV1_subset_thick {K : Set M} {b : FramedDiskBoundary M K}
   exact union_subset
     ((image_mono (image_mono inter_subset_left)).trans subset_union_left)
     (iUnion_subset fun l =>
-      (image_mono (fun _ h => h.1)).trans
+      (image_mono (by exact fun _ h => h.1)).trans
         ((subset_iUnion (fun r => S.torusMap r '' modelPuncturedTorus4D) l).trans subset_union_right))
 
 lemma close3A_stageZeroV1_compact {K : Set M} {b : FramedDiskBoundary M K}
@@ -326,7 +326,7 @@ lemma close3A_stageZeroV1_compact {K : Set M} {b : FramedDiskBoundary M K}
     (S.contMDiffOn_baseMap.continuousOn.mono fun _ ⟨p, hp, hEq⟩ =>
       hEq ▸ S.base_subset_dom ⟨p, hp.1, rfl⟩)).union ?_
   exact isCompact_iUnion fun l => close3A_torusZeroV1_compact.image_of_continuousOn
-    ((S.contMDiffOn_torusMap l).continuousOn.mono fun _ h => S.torus_subset_dom l h.1)
+    ((S.contMDiffOn_torusMap l).continuousOn.mono (by exact fun _ h => S.torus_subset_dom l h.1))
 
 /-- Recursive zero-`v₁` skeleton of a grope `G : SmoothModelGrope4D b h` (exact compact attractor of
 `G.subGrope 0 ρ`, and 100% disjoint from `(G.subGrope β ρ).1.carrier` for all `β ≠ 0`). -/
@@ -374,7 +374,7 @@ lemma close3A_gropeZeroV1Slice_compact {K : Set M} {b : FramedDiskBoundary M K} 
     (G : SmoothModelGrope4D b (a + 1)) : IsCompact (close3A_gropeZeroV1Slice G) :=
   (G.stage.toThickened.isCompact_coreSurface.union
     (isCompact_iUnion fun l => close3A_torusZeroV1_compact.image_of_continuousOn
-      ((G.stage.contMDiffOn_torusMap l).continuousOn.mono fun _ h => G.stage.torus_subset_dom l h.1))).union
+      ((G.stage.contMDiffOn_torusMap l).continuousOn.mono (by exact fun _ h => G.stage.torus_subset_dom l h.1)))).union
     ((isCompact_iUnion fun l => close3A_gropeZeroV1Full_compact (G.childA l)).union
       (isCompact_iUnion fun l => close3A_gropeZeroV1Full_compact (G.childB l)))
 
@@ -385,7 +385,7 @@ lemma close3A_gropeZeroV1Slice_subset_body {K : Set M} {b : FramedDiskBoundary M
     (union_subset
       (G.stage.toThickened.coreSurface_subset.trans (subset_union_left.trans subset_union_left))
       (iUnion_subset fun l =>
-        (image_mono (fun _ h => h.1)).trans
+        (image_mono (by exact fun _ h => h.1)).trans
           ((subset_iUnion (fun r => G.stage.torusMap r '' modelPuncturedTorus4D) l).trans
             ((G.stage.thickening_eq.symm ▸ subset_union_right).trans
               (subset_union_left.trans subset_union_left)))))

@@ -444,9 +444,9 @@ theorem swarmV5M2_exists_stage1Push
     have hdivb4 : ε / pre.ηM_sym k ≤ ρ_b4 := hdiv_le ((hεle_b.trans (min_le_right _ _)).trans
       (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_right _ _)) (pre.hηM_pos k).le))
     refine ⟨ε, hε0, hεle14, hεleηM, ?_,
-      hρb1.mono_left (Set.image_mono fun p hp => And.intro hp.1 (hp.2.trans hdivb1)),
+      hρb1.mono_left (Set.image_mono (by exact fun p hp => And.intro hp.1 (hp.2.trans hdivb1))),
       hρb2.mono_left (Set.image_mono fun p hp => hp.trans hdivb2),
-      hρb3.mono_left (Set.image_mono fun p hp => And.intro hp.1 (hp.2.trans hdivb3)),
+      hρb3.mono_left (Set.image_mono (by exact fun p hp => And.intro hp.1 (hp.2.trans hdivb3))),
       hρb4.mono_left (Set.image_mono fun p hp => hp.trans hdivb4), ?_, ?_⟩
     · intro l h hk
       have hlRel : l ∈ RelL := Or.inl ⟨(W₀ l).core h.1.2.2.1, by

@@ -502,7 +502,7 @@ theorem p1bStep3_p181_pushOff_and_pushDown_to_stage3
     have h_int1 : (decL.h₂ a₁ a₂).interiorSupport ⊆ (decL.h₁ a₁).interiorSupport :=
       congrArg Tower.interiorSupport (decL.eq₂ a₁) ▸ ((decL.h₂ a₁ a₂).nostrict.trans (ha2'.inside a₂))
     have hReg_sub_img : r₆.surface.parametrization '' r₆.surface.sites.regularInterior ⊆ r₆.surface.image :=
-      image_mono fun _ hx => hx.1.1
+      image_mono (by exact fun _ hx => hx.1.1)
     by_cases h1 : a₁ = i₁
     · subst h1
       by_cases h2 : a₂ = i₂
@@ -1019,12 +1019,12 @@ theorem p1bStep3_p181_pushOff_and_pushDown_to_stage3
       (T6.Φ '' (r₆.surface.parametrization '' r₆.surface.sites.regularInterior)) := by
     rw [disjoint_union_left, disjoint_union_left, disjoint_union_left, disjoint_union_left, disjoint_union_left]
     have hReg_W : r₆.surface.parametrization '' r₆.surface.sites.regularInterior ⊆ T6.W :=
-      (image_mono fun _ hx => hx.1.1).trans hR6_W
+      (image_mono (by exact fun _ hx => hx.1.1)).trans hR6_W
     have hReg_T : r₆.surface.parametrization '' r₆.surface.sites.regularInterior ⊆ T6.tower.support :=
-      (image_mono fun _ hx => hx.1.1).trans (((((hR6_sub_h5.trans hsub_h5).trans hsub_h4).trans hsub_h3).trans hsub_h2).trans hsub_h1)
+      (image_mono (by exact fun _ hx => hx.1.1)).trans (((((hR6_sub_h5.trans hsub_h5).trans hsub_h4).trans hsub_h3).trans hsub_h2).trans hsub_h1)
     refine ⟨⟨⟨⟨⟨hW_disj_obs.symm.mono_right (image_mono hReg_W), hKprot_disj_r6Reg⟩,
       hKfor_disj_T6.mono_right (by rintro _ ⟨z, hz, rfl⟩; exact Or.inl ⟨z, Or.inl (hReg_T hz), rfl⟩)⟩, ?_⟩,
-      hKcolL_disj_h1.mono_right (image_mono ((image_mono fun _ hx => hx.1.1).trans (((((hR6_sub_h5.trans hsub_h5).trans hsub_h4).trans hsub_h3).trans hsub_h2))))⟩, ?_⟩
+      hKcolL_disj_h1.mono_right (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans (((((hR6_sub_h5.trans hsub_h5).trans hsub_h4).trans hsub_h3).trans hsub_h2))))⟩, ?_⟩
     · rw [disjoint_left]; rintro _ ⟨u, rfl⟩ ⟨z, hz, hEq⟩
       by_cases hu : ‖(u : Euc2)‖ < 1
       · have hcore : G.disc.disc.core u = G.disc.disc.extMap (euc2ProdToEuc4 (u.1, 0)) :=

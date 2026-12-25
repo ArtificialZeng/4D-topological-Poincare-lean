@@ -351,7 +351,7 @@ theorem s1bp_stage2_corePush
             Φ_push q (Φ_ch q (WithLp.toLp 2 ![0, swFinalGroupA4CenterZ1 Sel q + ul 0, 5 / 4, ul 1])) ∈ Φ_ch q '' swFinalGroupA4Usub := by
           have hu0 : |ul 0| ≤ 3 / 80 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le ul 0).trans hul
           have hu1 : |ul 1| ≤ 3 / 80 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le ul 1).trans hul
-          exact Set.image_mono (fun _ h => s1bp_Kpush_sub_Usub ⟨h.1.le, h.2.1.le, h.2.2.1.le, h.2.2.2.le⟩)
+          exact Set.image_mono (by exact fun _ h => s1bp_Kpush_sub_Usub ⟨h.1.le, h.2.1.le, h.2.2.1.le, h.2.2.2.le⟩)
             (hPush_maps q ⟨_, ⟨by simp, by simp; exact (abs_add_le _ _).trans_lt (by linarith [hc1_38 q]),
               by norm_num, by simp; linarith⟩, rfl⟩)
         have h1 : Φ_push (pOf i) ((D_1 x).disc.core u₁) ∈ Φ_ch (pOf i) '' swFinalGroupA4Usub := by

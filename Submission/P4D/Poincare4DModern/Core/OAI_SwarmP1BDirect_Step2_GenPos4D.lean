@@ -76,7 +76,7 @@ private lemma p1bStep2_thin_smoothCap_room_and_outerAnnulus
     (((isCompact_closedBall (0 : Euc2) R_out).of_isClosed_subset
       ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
       (fun _ hw => mem_closedBall_zero_iff.mpr hw.2)).image_of_continuousOn
-      (hRaw_cont.mono fun _ hw => ⟨hr₂_lt1.le.trans hw.1, hw.2.trans (le_max_right _ _)⟩))
+      (hRaw_cont.mono (by exact fun _ hw => ⟨hr₂_lt1.le.trans hw.1, hw.2.trans (le_max_right _ _)⟩)))
   let A_far : Set M := raw '' {w : Euc2 | R₁ ≤ ‖w‖ ∧ ‖w‖ ≤ R_out}
   have hAfar_cpt : IsCompact A_far :=
     (((isCompact_closedBall (0 : Euc2) R_out).of_isClosed_subset
@@ -322,7 +322,7 @@ theorem p1bStep2_cap_genPos_with_tower
     ((isCompact_closedBall (0 : Euc2) R_out).of_isClosed_subset
       ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
       (fun _ hw => mem_closedBall_zero_iff.mpr hw.2)).image_of_continuousOn
-      (hRaw_cont.mono fun _ hw => ⟨hd₀_lt1.trans_le hw.1, hw.2.trans_lt hRout_lt⟩)
+      (hRaw_cont.mono (by exact fun _ hw => ⟨hd₀_lt1.trans_le hw.1, hw.2.trans_lt hRout_lt⟩))
   let K_r2 : Set M := f₀ '' Metric.closedBall (0 : Euc2) r₂
   have hKr2_cpt : IsCompact K_r2 := (isCompact_closedBall (0 : Euc2) r₂).image hf₀_cd.continuous
   have hKr2_disj : Disjoint K_r2 A_out := by
@@ -489,7 +489,7 @@ theorem p1bStep2_cap_genPos_with_tower
     rw [hD]; exact PK.hC₁_trE j x y hEq1
   -- Step 6: Eliminate all self-triple points and bad self-DPs on `PK.E j` while fixing `{d₁ < ‖u‖}` identically!
   have hCth_int_bdy : Disjoint (C_th.disc.framing '' handleInterior) (range b_th.map) :=
-    C_th.open_disj_bdy.mono_left (image_mono fun p hp => hp.1)
+    C_th.open_disj_bdy.mono_left (image_mono (by exact fun p hp => hp.1))
   obtain ⟨D', d₁, hd₁_gt, hd₁_lt1, hD'_fix, hD'_sub, hD'_intSub, hD'_bij, hD'_open, ⟨e_self, he_self⟩,
       he_E, hD'_nt, hD'_noBad⟩ :=
     p1bStep2_disc_eliminate_bad_self_dp_rel_collar orient PK.E (fun j => (PK.hE_disjB j).mono_right hbth_sub)

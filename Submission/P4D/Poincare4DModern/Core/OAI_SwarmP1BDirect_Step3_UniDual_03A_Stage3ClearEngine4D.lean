@@ -74,7 +74,7 @@ private lemma uniDual_child_int_sub_parent_int {m} {r_p : TowerStage m} {h_p : r
 
 private lemma uniDual_regInt_sub_interiorImage (S : FramedSurface) :
     S.parametrization '' S.sites.regularInterior ⊆ S.interiorImage := by
-  rw [S.interiorImage_eq_image]; exact image_mono fun _ hx => hx.1
+  rw [S.interiorImage_eq_image]; exact image_mono (by exact fun _ hx => hx.1)
 
 lemma uniDual_closedBaseOffR3_props
     {k : OG.κ} (T6 : P1BDirectRerootedSixLevel D H5.U k)
@@ -512,7 +512,7 @@ theorem p1bStep3_uniDual_clearCapOffSideCap_of_stage6Spec
         exact Set.disjoint_left.mp (uniDual_terminalBoundary_disj_r2_r3_h2d T6 decL i₁ i₂ s).2.2 hz (hzx ▸ hx)
   have hKother_disj_reg : Disjoint K_other (T6.Φ '' (r₃.surface.parametrization '' r₃.surface.sites.regularInterior)) := by
     have hreg_sub_r3 : T6.Φ '' (r₃.surface.parametrization '' r₃.surface.sites.regularInterior) ⊆ T6.Φ '' r₃.surface.image :=
-      image_mono (image_mono fun s hs => hs.1.1)
+      image_mono (image_mono (by exact fun s hs => hs.1.1))
     refine Disjoint.union_left (Disjoint.union_left ?_ hKbl_disj_reg) (hKP_disj_r3.mono_right hreg_sub_r3)
     refine disjoint_iUnion_left.mpr fun m =>
       (p1bStep3_t6_baseCarrier_pairwise_disjoint C1.T6 m.2).mono_right

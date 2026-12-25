@@ -1466,7 +1466,7 @@ theorem torusPantsBase4D
           nlinarith [norm_nonneg z, norm_nonneg (euc4ToEuc2Prod z).1, norm_nonneg (euc4ToEuc2Prod z).2, hz.2.1, hz.2.2]
       exact Metric.isCompact_of_isClosed_isBounded hcl hbd
     exact (hA_cpt.image_of_continuousOn
-      (hFcol_cd.continuousOn.mono fun z hz => hUcol_sub ⟨by linarith [hz.1], hz.2.1, hz.2.2⟩)).isClosed
+      (hFcol_cd.continuousOn.mono (by exact fun z hz => hUcol_sub ⟨by linarith [hz.1], hz.2.1, hz.2.2⟩))).isClosed
   let V_59 : Set Euc4 :=
     (W_tor ∩ (S.torusMap j ⁻¹' (V_amb ∩ K_base_Mᶜ))) ∩
       (torusThickOpenDom ∩ {w : Euc4 | 7 / 8 < (torusThickInvPhi w) 0}) ∩ K_outer_colᶜ

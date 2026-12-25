@@ -286,7 +286,7 @@ theorem p1bStep3_fillTwist_clear_cap_off_handle_cap7Pos_guardBall
     have hh4b_h3 : (dec.h₄ i₁ i₂ b₃ b₄).support ⊆ (dec.h₃ i₁ i₂ b₃).support :=
       congrArg Tower.support (dec.eq₄ i₁ i₂ b₃) ▸ Tower.child_subset _ b₄
     have hReg_sub : (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.parametrization '' (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.sites.regularInterior ⊆
-        (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.image := image_mono fun _ hx => hx.1.1
+        (dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.image := image_mono (by exact fun _ hx => hx.1.1)
     refine ⟨?_, ?_⟩
     · by_cases h3 : a₃ = b₃
       · subst h3
@@ -471,7 +471,7 @@ theorem p1bStep3_fillTwist_clear_cap_off_handle_cap7Pos_guardBall
           subset_iUnion (fun j => (dec.h₃ i₁ i₂ j).support) b₃
         exact ⟨((((dec.r₆ i₁ i₂ b₃ b₄ b₅).surface.outgoingBoundary_subset_interior bo.1).trans sdiff_subset).trans
             ((h65.trans h54).trans h43)).trans h3u,
-          ((image_mono fun _ hx => hx.1.1).trans ((h65.trans h54).trans h43)).trans h3u,
+          ((image_mono (by exact fun _ hx => hx.1.1)).trans ((h65.trans h54).trans h43)).trans h3u,
           (union_subset (hR5.trans h43) hR4).trans h3u⟩
       have hKids3_sub_h2 : (⋃ j : r₃.Outlet, (dec.h₃ i₁ i₂ j).support) ⊆ (dec.h₂ i₁ i₂).support :=
         iUnion_subset fun j => congrArg Tower.support (dec.eq₃ i₁ i₂) ▸ Tower.child_subset _ j
@@ -709,7 +709,7 @@ theorem p1bStep3_fillTwist_clear_cap_off_handle_cap7Pos_guardBall
         · exact disjoint_left.mp (ha₂.sibling_interior_disjoint hji.symm) hx2 hj
         · exact hj
     rw [disjoint_union_left]
-    refine ⟨(hCol_l i₁).mono_right (image_mono ((image_mono fun _ hx => hx.1.1).trans hR3_sub_h2 |>.trans hsub_h2)), ?_⟩
+    refine ⟨(hCol_l i₁).mono_right (image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans hR3_sub_h2 |>.trans hsub_h2)), ?_⟩
     rw [disjoint_left]; rintro _ ⟨z, hz, rfl⟩ ⟨_, ⟨x, hx_reg, rfl⟩, hEq⟩
     have hzx := T6.injective (hT_sub_W (union_subset hSout3_sub hSkids3_sub hz))
       (hR3_W (mem_image_of_mem _ hx_reg.1.1)) hEq.symm

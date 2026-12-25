@@ -60,7 +60,7 @@ lemma r2b_immersion_isOpen_image
   have hz₀_ph : z₀ ∈ ph.source := hg_strict.mem_toOpenPartialHomeomorph_source
   let V' : Set Euc4 := (V ∩ ph.source) ∩ G ⁻¹' e.source
   have hV'_open : IsOpen V' :=
-    (hG_cd.continuousOn.mono (fun _ h => hVU h.1)).isOpen_inter_preimage
+    (hG_cd.continuousOn.mono (by exact fun _ h => hVU h.1)).isOpen_inter_preimage
       (hV_open.inter ph.open_source) e.open_source
   have hz₀_V' : z₀ ∈ V' := ⟨⟨hz₀V, hz₀_ph⟩, mem_chart_source Euc4 (G z₀)⟩
   have hIm_open : IsOpen (ph '' V') :=
@@ -1137,7 +1137,7 @@ theorem r2b_parTorus_clear_wall_bB_free
       IsOpen {z ∈ r2bTorusUnpackDom | r2bThetaAbsAlphaClamped (r2bTorusUnpackTheta z) < a ∧
         ‖r2bTorusUnpackV z‖ < rad} := fun a rad _ _ => by
     have hth_c : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-      (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.1).smul
+      (euc4FstCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.1)).smul
         euc4FstCLM.continuous.continuousOn
     have hv_c : ContinuousOn r2bTorusUnpackV r2bTorusUnpackDom :=
       contDiffOn_r2bTorusUnpackV.continuousOn
@@ -1269,10 +1269,10 @@ theorem r2b_parTorus_clear_wall_bB_free
       ‖r2bTorusUnpackV z‖ < 1 + (7 / 4 : ℝ) * ε}
   have hΨ₁_c : ContinuousOn Ψ₁ K_supp := by
     have hth_c : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-      (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.1).smul
+      (euc4FstCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.1)).smul
         euc4FstCLM.continuous.continuousOn
     have hph_c : ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-      (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.2).smul
+      (euc4SndCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.2)).smul
         euc4SndCLM.continuous.continuousOn
     have hv_c : ContinuousOn r2bTorusUnpackV r2bTorusUnpackDom := contDiffOn_r2bTorusUnpackV.continuousOn
     have hth_sph : ∀ z ∈ r2bTorusUnpackDom, r2bTorusUnpackTheta z ∈ Metric.sphere (0 : Euc 2) 1 := fun z hz => by
@@ -1455,10 +1455,10 @@ theorem r2b_parTorus_clear_wall_bB_free
       ‖r2bTorusUnpackV z‖ < 1 + (3 / 4 : ℝ) * ε}
   have hΨ₂_c : ContinuousOn Ψ₂ K_supp := by
     have hth_c : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-      (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.1).smul
+      (euc4FstCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.1)).smul
         euc4FstCLM.continuous.continuousOn
     have hph_c : ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-      (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.2).smul
+      (euc4SndCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.2)).smul
         euc4SndCLM.continuous.continuousOn
     have hv_c : ContinuousOn r2bTorusUnpackV r2bTorusUnpackDom := contDiffOn_r2bTorusUnpackV.continuousOn
     have hraw_c : Continuous r2bThetaRawAlpha :=

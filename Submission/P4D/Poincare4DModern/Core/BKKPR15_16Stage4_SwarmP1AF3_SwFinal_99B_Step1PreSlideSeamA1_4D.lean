@@ -245,12 +245,12 @@ theorem s1pss_rayClear_shellRadius
     s1pss_min_shellRadius hsdom0 (s1pss_isCompact_Krim s_dom) (fun _ h => h.1.2.2.1)
       (fun hle _ h => ⟨⟨h.1.1, h.1.2.1, h.1.2.2.1, by linarith [h.1.2.2.2]⟩, h.2⟩)
       (fun _ _ _ h hl => ⟨⟨h.1.1, h.1.2.1, h.1.2.2.1, hl⟩, h.2⟩) (fun h => h.1.2.2.2)
-      (hFeval_cont.mono fun _ h => h.1) hCore_cl (s1pss_Krim0_disj_core t_p lam hlam htp c₀ q)
+      (hFeval_cont.mono (by exact fun _ h => h.1)) hCore_cl (s1pss_Krim0_disj_core t_p lam hlam htp c₀ q)
   obtain ⟨s_own, hsown0, _, hsown_disj⟩ :=
     s1pss_min_shellRadius hsdom0 (s1pss_isCompact_Kown s_dom) (fun _ h => h.1.2.2.1)
       (fun hle _ h => ⟨⟨h.1.1, h.1.2.1, h.1.2.2.1, by linarith [h.1.2.2.2]⟩, h.2⟩)
       (fun _ _ _ h hl => ⟨⟨h.1.1, h.1.2.1, h.1.2.2.1, hl⟩, h.2⟩) (fun h => h.1.2.2.2)
-      (hFeval_cont.mono fun _ h => h.1) (hKray_cpt q).isClosed (s1pss_Kown0_disj_ownRay t_p lam hlam htp c₀ q)
+      (hFeval_cont.mono (by exact fun _ h => h.1)) (hKray_cpt q).isClosed (s1pss_Kown0_disj_ownRay t_p lam hlam htp c₀ q)
   let s_ray : ℝ := min s_ray0 (min s_rim s_own)
   have hsray_pos : 0 < s_ray := lt_min hsray0 (lt_min hsrim0 hsown0)
   have hsray_le : s_ray ≤ s_dom := (min_le_left _ _).trans hsray0_le

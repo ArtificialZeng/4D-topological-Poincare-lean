@@ -2840,7 +2840,7 @@ private lemma downward_flow_avoids_hyperbolic_core_5d
         |morseQuad k_j 5 y| ≤ h_j ∧ morseHyperbolicProd k_j 5 y ≤ 3 * c_hyp_j / 4} := by
       ext y; simp [Metric.mem_closedBall, dist_zero_right]
     dsimp only [C_cl]; rw [hEq]
-    exact hsub.image_of_continuousOn (hφjs_sm.continuousOn.mono fun _ hy => hcb_Rj hy.1)
+    exact hsub.image_of_continuousOn (hφjs_sm.continuousOn.mono (by exact fun _ hy => hcb_Rj hy.1))
   have hCop_open : IsOpen C_op := by
     have hEq : C_op = φ_j.source ∩ φ_j ⁻¹' {y : Euc 5 | ‖y‖ < R_j ∧ |morseQuad k_j 5 y| < h_op ∧
         morseHyperbolicProd k_j 5 y < c_hyp_j / 2} := by
@@ -3572,7 +3572,7 @@ private lemma morse_cylinder_pack_5d
         |morseQuad k 5 y| ≤ 2 * δ ∧ morseHyperbolicProd k 5 y ≤ ε_hyp} := by
       ext y; simp [Metric.mem_closedBall, dist_zero_right]
     dsimp only [C_p]; rw [hEq]
-    exact hsub.image_of_continuousOn (hφs_sm.continuousOn.mono fun _ hy => hcbR hy.1)
+    exact hsub.image_of_continuousOn (hφs_sm.continuousOn.mono (by exact fun _ hy => hcbR hy.1))
   have hp_Cp : p ∈ C_p := by
     refine ⟨0, ⟨by simp [hR_pos.le], ?_, ?_⟩, by rw [← hφp, φ.left_inv hp_src]⟩
     · simp [morseQuad]; positivity
@@ -4142,7 +4142,7 @@ private lemma exists_swap_tube_case3_5d
         morseHyperbolicProd k_j 5 y ≤ 3 * c_hyp_j / 4} := by
       ext y; simp [Metric.mem_closedBall, dist_zero_right]
     dsimp only [C_j_cl]; rw [hEq]
-    exact hsub.image_of_continuousOn (hφjs_sm.continuousOn.mono fun _ hy => hcbRj hy.1)
+    exact hsub.image_of_continuousOn (hφjs_sm.continuousOn.mono (by exact fun _ hy => hcbRj hy.1))
   have hCjop_open : IsOpen C_j_op := by
     have hEq : C_j_op = φ_j.source ∩ φ_j ⁻¹' {y : Euc 5 | ‖y‖ < R_j ∧ |morseQuad k_j 5 y| < 7 * δ / 4 ∧
         morseHyperbolicProd k_j 5 y < c_hyp_j / 2} := by

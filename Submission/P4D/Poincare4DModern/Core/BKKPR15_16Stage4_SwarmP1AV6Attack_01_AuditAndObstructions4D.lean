@@ -280,7 +280,7 @@ theorem v6attack_obstruction8_basisA_impossible
   | localFill V fill htor_eq _ _ _ _ _ =>
     rw [hk] at hkj
     exact v6attack_grope_not_twoSlit hL_cont hL_zero fill.GA
-      (fill.hGA_sub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+      (fill.hGA_sub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       hkj.1 (fun p => by rw [hmap_eq, htor_eq, fill.hbA_map]) htw
   | parallelTorus m sgn α ρ_par hα hρ0 hρ hbasisA _ =>
     let jA : PreparedCapIndex (Qv.Q.transverseSurface m) :=
@@ -321,7 +321,7 @@ theorem v6attack_obstruction8_basisB_impossible
   | localFill V fill htor_eq _ _ _ _ _ =>
     rw [hk] at hkj
     exact v6attack_grope_not_twoSlit hL_cont hL_zero fill.GB
-      (fill.hGB_sub.trans (Set.image_mono (Set.image_mono fun _ hp => hp.1.le)))
+      (fill.hGB_sub.trans (Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))))
       hkj.1 (fun p => by rw [hmap_eq, htor_eq, fill.hbB_map]) htw
   | parallelTorus m sgn α ρ_par hα hρ0 hρ _ hbasisB =>
     rw [hk] at hkj; obtain ⟨hα0, hα200, hρ8, _, _⟩ := hkj

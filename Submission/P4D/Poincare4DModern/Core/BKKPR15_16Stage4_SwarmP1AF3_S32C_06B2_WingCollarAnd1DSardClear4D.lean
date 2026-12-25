@@ -1841,7 +1841,7 @@ theorem s32c_clear_KbB_on_compact_1D_single_wing
   have hzF_mem : ∀ p ∈ U_w, zF p ∈ V_wing ∧ G (zF p) = f p := fun p hp =>
     ⟨(hGinv_right (f p) hp.1.2).2, (hGinv_right (f p) hp.1.2).1⟩
   have hzF_cd : ContDiffOn ℝ ∞ zF U_w :=
-    contMDiffOn_iff_contDiffOn.mp (hGinv_cd.comp (hf_sm.mono fun _ hp => hp.1.1) fun _ hp => hp.1.2)
+    contMDiffOn_iff_contDiffOn.mp (hGinv_cd.comp (hf_sm.mono (by exact fun _ hp => hp.1.1)) fun _ hp => hp.1.2)
   let θF (p : Euc 2) : Euc 2 := r2bTorusUnpackTheta (zF p)
   let φF (p : Euc 2) : Euc 2 := r2bTorusUnpackPhi (zF p)
   let vF (p : Euc 2) : Euc 2 := r2bTorusUnpackV (zF p)
@@ -1906,18 +1906,18 @@ theorem s32c_clear_KbB_on_compact_1D_single_wing
       rw [Set.disjoint_left]; rintro _ ⟨p, ⟨⟨hp1D, hpKs⟩, hpV1⟩, rfl⟩ hbB
       exact hpV1 (hSbad_V₁ ⟨hp1D, (hKsupp_Uw hpKs).1.2, hbB⟩)
     obtain ⟨δ_sep, hδsep0, hδsep⟩ :=
-      s32c_compact_closed_pos_dist (hKrem_cpt.image_of_continuousOn (hf_cont.mono (fun _ h => hK1D_sub h.1.1)))
+      s32c_compact_closed_pos_dist (hKrem_cpt.image_of_continuousOn (hf_cont.mono (by exact fun _ h => hK1D_sub h.1.1)))
         (s32c_v6StepDKbB_isClosed Qv) hKrem_miss
     -- Continuity of `(p, c) ↦ G (shiftZ c p)` on compact `K_rem × Icc 0 c₁`:
     let Φ (pc : Euc 2 × ℝ) : M := G (shiftZ pc.2 pc.1)
     have hΦ_cont : ContinuousOn Φ (K_rem ×ˢ Set.Icc 0 c₁) := by
       let S_dom : Set (Euc 2 × ℝ) := K_rem ×ˢ Set.Icc 0 c₁
       have hθ1 : ContinuousOn (fun pc : Euc 2 × ℝ => θF pc.1) S_dom :=
-        (hθF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
+        (hθF_cd.continuousOn.mono (t := K_rem) (fun _ h => hKsupp_Uw h.1.2)).comp continuous_fst.continuousOn (by exact fun _ h => (by exact h.1))
       have hφ1 : ContinuousOn (fun pc : Euc 2 × ℝ => φF pc.1) S_dom :=
-        (hφF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
+        (hφF_cd.continuousOn.mono (t := K_rem) (fun _ h => hKsupp_Uw h.1.2)).comp continuous_fst.continuousOn (by exact fun _ h => (by exact h.1))
       have hv1 : ContinuousOn (fun pc : Euc 2 × ℝ => vF pc.1) S_dom :=
-        (hvF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
+        (hvF_cd.continuousOn.mono (t := K_rem) (fun _ h => hKsupp_Uw h.1.2)).comp continuous_fst.continuousOn (by exact fun _ h => (by exact h.1))
       have hsc : ContinuousOn (fun pc : Euc 2 × ℝ => (χ₁ pc.1 * pc.2) • e0) S_dom :=
         (((hχ₁_cd.continuous.comp continuous_fst).mul continuous_snd).smul continuous_const).continuousOn
       have hv_add : ContinuousOn (fun pc : Euc 2 × ℝ => vF pc.1 + (χ₁ pc.1 * pc.2) • e0) S_dom :=
@@ -2086,7 +2086,7 @@ theorem s32c_clear_KbB_on_compact_1D_single_wing
     rw [hy_reg_eq]; ext i; fin_cases i; simpa [g_b, segPt] using hhB_eq
   -- Step B: Finite local `θ`-rotations at `Z_hit := {q ∈ Z_zero ∩ V₁ | f_c q ∈ W_wing ∧ f_c q ∈ v6StepDKbB Qv}`:
   let Z_hit : Set (Euc 2) := {q ∈ Z_zero ∩ V₁ | f_c q ∈ W_wing ∧ f_c q ∈ v6StepDKbB Qv}
-  have hZhit_fin : Z_hit.Finite := hZzero_fin.subset fun _ h => h.1.1
+  have hZhit_fin : Z_hit.Finite := hZzero_fin.subset (by exact fun _ h => h.1.1)
   let eZ := hZhit_fin.equivFin
   let R_hit : ℕ := Nat.card Z_hit
   let q_hit : Fin R_hit → Euc 2 := fun s => (eZ.symm s).1
@@ -2160,7 +2160,7 @@ theorem s32c_clear_KbB_on_compact_1D_single_wing
         (U_w ∩ θF ⁻¹' (Metric.ball (rotAngle2D (t_s s) torusBaseE0) (1 / 50) ∩
           {u : Euc 2 | (7 / 16 : ℝ) < ‖u - torusBaseE0‖}))
     have hUs_open : IsOpen U_s :=
-      (hV₁_open.inter (hZzero_fin.subset (fun _ h => h.1)).isClosed.isOpen_compl).inter
+      (hV₁_open.inter (hZzero_fin.subset (by exact fun _ h => h.1)).isClosed.isOpen_compl).inter
         (hθF_cd.continuousOn.isOpen_inter_preimage hUw_open
           (Metric.isOpen_ball.inter (isOpen_lt continuous_const (continuous_id.sub continuous_const).norm)))
     have hqs_Us : q_hit s ∈ U_s := by

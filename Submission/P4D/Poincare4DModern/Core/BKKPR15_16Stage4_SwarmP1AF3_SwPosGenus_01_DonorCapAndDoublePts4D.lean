@@ -835,7 +835,7 @@ theorem swPosGenus_round1V2_of_carrier_resolution
     | parallelTorus => exact False.elim (hnp (by simp [SwarmV5.SwarmTorusStage1NeckHandoff.isParTorus, hk]))
     | localFill =>
       rw [hk] at hkj
-      exact hkj.1.mono (Set.image_mono (Set.image_mono fun p hp => hp.1.le))
+      exact hkj.1.mono (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le)))
         (subset_union_left.trans subset_union_left)
   have hLocBall_clear_exact (l : Qv.Q.S.κ) (j : Fin (S1.T l).stage.toThickened.genus)
       (hnp : ¬ S1.isParTorus l (j.cast (sep.hG_eq l))) (m : Qv.Q.S.κ) :
@@ -845,7 +845,7 @@ theorem swPosGenus_round1V2_of_carrier_resolution
           (p.2 : Euc 2) ∈ OpenD2}))
         (SwarmV5.swarmRound2ExactDualCore Qv m (sep.M_B1 m)) :=
     (sep.hM1_clear_localFill_closed m l (j.cast (sep.hG_eq l)) hnp).mono
-      (Set.image_mono (Set.image_mono fun p hp => hp.1.le)) subset_union_right
+      (Set.image_mono (Set.image_mono (by exact fun p hp => hp.1.le))) subset_union_right
   have hCapBdy_sub_outCaps (m : Qv.Q.S.κ) :
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capAIdx Qv m)).map ∪
       Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capBIdx Qv m)).map ⊆

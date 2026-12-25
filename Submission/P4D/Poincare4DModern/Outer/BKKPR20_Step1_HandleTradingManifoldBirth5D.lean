@@ -749,9 +749,9 @@ theorem exists_local_23_birth_in_regular_open_5d
         change e_box (e_box.symm q) ∈ φ'.source
         rw [e_box.right_inv hqt]; exact ⟨hq_src, ⟨hq_src, hq⟩⟩⟩,
       by change φ (e_box (e_box.symm q)) = 0; rw [e_box.right_inv hqt, hφq], ?_, ?_, fun y hy => ?_⟩
-    · exact (hφ_sm.mono (t := φ'.source) fun _ hz => (by exact hz.1)).comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
+    · exact (hφ_sm.mono (t := φ'.source) fun _ hz => (by exact hz.1)).comp (he_sm.mono (by exact fun _ hx => hx.1)) fun _ hx => hx.2
     · exact (hes_sm.mono (t := φ'.source) fun _ hz => hcb_R (Metric.ball_subset_closedBall (by exact hz.2.2))).comp
-        (hφs_sm.mono fun _ hy => hy.1.1) fun _ hy => φ'.map_target hy.1
+        (hφs_sm.mono (by exact fun _ hy => hy.1.1)) fun _ hy => φ'.map_target hy.1
     · have hpy : φ.symm y ∈ φ.source ∩ Metric.ball (0 : Euc5) R := (φ'.map_target hy.1).2
       change F_born (e_box.symm (φ.symm y)) = _
       rw [hFborn_cb _ (Metric.ball_subset_closedBall hpy.2),

@@ -2352,12 +2352,12 @@ isomorphic to `relHomology (unitSphere_subset_unitDisk k) j` in EVERY degree `j 
 def relHomology_handleInterior_collar_iso_diskPair (k m j : ℕ) :
     relHomology (show ({x : Euc k | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ < 1} ×ˢ DiffTop.unitDisk m : Set (Euc k × Euc m)) ⊆
         Metric.ball (0 : Euc k) 1 ×ˢ DiffTop.unitDisk m from
-      Set.prod_mono (fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Subset.rfl) j ≅
+      Set.prod_mono (by exact fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Subset.rfl) j ≅
       relHomology (unitSphere_subset_unitDisk k) j := by
   let A_col : Set (Euc k × Euc m) := {x : Euc k | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ < 1} ×ˢ DiffTop.unitDisk m
   let B_int : Set (Euc k × Euc m) := Metric.ball (0 : Euc k) 1 ×ˢ DiffTop.unitDisk m
   have hAB : A_col ⊆ B_int :=
-    Set.prod_mono (fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Subset.rfl
+    Set.prod_mono (by exact fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Subset.rfl
   let A_ann : Set (Euc k) := {x : Euc k | 1 / 2 ≤ ‖x‖ ∧ ‖x‖ ≤ 1}
   have hAnn_sub : A_ann ⊆ DiffTop.unitDisk k := fun _ hx => by
     change _ ∈ Metric.closedBall (0 : Euc k) 1
@@ -4108,7 +4108,7 @@ theorem exists_wallTrapped_singleLevel_handle_attachment_and_excision
   have hXlo_A : X_lo ⊆ A := fun _ hw => ⟨hw.1, by linarith [hw.2]⟩
   have hA_A' : A ⊆ A' := Set.subset_union_left
   have hA'_B : A' ⊆ B_core := Set.union_subset_union_right A (Set.iUnion_mono fun i =>
-    Set.image_mono (Set.image_mono fun z hz => ⟨hz.2.1, hz.2.2⟩))
+    Set.image_mono (Set.image_mono (by exact fun z hz => ⟨hz.2.1, hz.2.2⟩)))
   have hCore_in_cb1 : ∀ i : Fin N, ∀ z : Euc 5, ‖(eSplit z).1‖ ≤ sε → (eSplit z).2 = 0 →
       z ∈ Metric.closedBall (0 : Euc 5) r₁ := fun i z hx hy => by
     rw [Metric.mem_closedBall, dist_zero_right]
@@ -4574,8 +4574,8 @@ theorem exists_wallTrapped_singleLevel_handle_attachment_and_excision
       continuous_subtype_val
   have hAnn_disj : Pairwise fun i j : Fin N => Disjoint (Ann i) (Ann j) := fun i j hij =>
     (hK_cb1_disj hij).mono
-      (Set.image_mono (Set.image_mono fun z hz => hCore_in_cb1 i z hz.2.1 hz.2.2))
-      (Set.image_mono (Set.image_mono fun z hz => hCore_in_cb1 j z hz.2.1 hz.2.2))
+      (Set.image_mono (Set.image_mono (by exact fun z hz => hCore_in_cb1 i z hz.2.1 hz.2.2)))
+      (Set.image_mono (Set.image_mono (by exact fun z hz => hCore_in_cb1 j z hz.2.1 hz.2.2)))
   have hZ_A_A' : ∀ j : ℕ, IsZero (relHomology hA_A' j) := by
     let outZ (t : unitInterval) (z : Euc 5) : Euc 5 :=
       let x := (eSplit z).1
@@ -4817,8 +4817,8 @@ theorem exists_wallTrapped_singleLevel_handle_attachment_and_excision
       linarith [hwA.2]
   have hOpenCore_disj : Pairwise fun i j : Fin N => Disjoint (OpenCore i) (OpenCore j) := fun i j hij =>
     (hK_cb1_disj hij).mono
-      (Set.image_mono (Set.image_mono fun z hz => hCore_in_cb1 i z hz.1.le hz.2))
-      (Set.image_mono (Set.image_mono fun z hz => hCore_in_cb1 j z hz.1.le hz.2))
+      (Set.image_mono (Set.image_mono (by exact fun z hz => hCore_in_cb1 i z hz.1.le hz.2)))
+      (Set.image_mono (Set.image_mono (by exact fun z hz => hCore_in_cb1 j z hz.1.le hz.2)))
   have hOpenCore_open : ∀ i : Fin N, IsOpen ((Subtype.val : (B_core \ A : Set (CappedCylinder U)) → CappedCylinder U) ⁻¹' OpenCore i) := by
     intro i
     have hEq : (Subtype.val : (B_core \ A : Set (CappedCylinder U)) → CappedCylinder U) ⁻¹' OpenCore i =
@@ -4961,7 +4961,7 @@ theorem exists_wallTrapped_singleLevel_handle_attachment_and_excision
     let ballK0 : Set (Euc k.1 × Euc 0) := Metric.ball (0 : Euc k.1) 1 ×ˢ DiffTop.unitDisk 0
     let colK0 : Set (Euc k.1 × Euc 0) := {x : Euc k.1 | (1 / 2 : ℝ) ≤ ‖x‖ ∧ ‖x‖ < 1} ×ˢ DiffTop.unitDisk 0
     have hcol0_sub : colK0 ⊆ ballK0 :=
-      Set.prod_mono (fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Set.Subset.rfl
+      Set.prod_mono (by exact fun _ hx => by rw [Metric.mem_ball, dist_zero_right]; exact hx.2) Set.Subset.rfl
     let eProd : ballK0 ≃ₜ ballK :=
       { toFun := fun p => ⟨p.1.1, p.2.1⟩
         invFun := fun u => ⟨(u.1, 0), ⟨u.2, Metric.mem_closedBall_self zero_le_one⟩⟩

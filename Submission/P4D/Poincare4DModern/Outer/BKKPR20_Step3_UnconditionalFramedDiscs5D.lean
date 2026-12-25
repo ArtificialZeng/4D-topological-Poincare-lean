@@ -1157,7 +1157,7 @@ theorem insert_single_kink_shifts_winding_4d
      by change Ψ_amb 0 ∈ T.W ∧ Ψ 0 ∈ T.U₁ ∩ e₀.source
         rw [hΨamb_0, hΨ_0]; exact ⟨T.Φ_U₁_subset_W ⟨g u₀, hgu₀_U₁, rfl⟩, hgu₀_U₁, hgu₀_e₀⟩⟩
   have hΨ_md : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ Ψ U_Ψ :=
-    T.contMDiffOn_π.comp (contMDiffOn_iff_contDiffOn.mpr (hΨamb_cd.mono fun _ hz => hz.1)) fun _ hz => hz.2.1
+    T.contMDiffOn_π.comp (contMDiffOn_iff_contDiffOn.mpr (hΨamb_cd.mono (by exact fun _ hz => hz.1))) fun _ hz => hz.2.1
   have he₀Ψ_cd : ContDiffOn ℝ ∞ (e₀ ∘ Ψ) U_Ψ := contMDiffOn_iff_contDiffOn.mp
     ((contMDiffOn_of_mem_maximalAtlas he₀).comp hΨ_md fun _ hz => hz.2.2.2)
   -- Compute `fderiv ℝ (T.Φ ∘ Ψ) (flatPlane v)` for `‖v‖ < 1/4` with `flatPlane v ∈ U_Ψ`!

@@ -306,7 +306,7 @@ theorem sub24_cliffRadPush_clear_sectorBox_one
       exact hPush_cont.isOpen_inter_preimage (isOpen_univ.prod hV12_open) Metric.isOpen_ball
     have hFpush_cont : ContinuousOn F_push U_dom :=
       ((C.scaledEmbed_continuousOn hR4.le).mono Metric.ball_subset_closedBall).comp
-        (hPush_cont.mono fun _ hp => ⟨trivial, hp.1⟩) (fun _ hp => hp.2)
+        (hPush_cont.mono (by exact fun _ hp => ⟨trivial, hp.1⟩)) (fun _ hp => hp.2)
     let W_prod : Set (ℝ × Euc4) := U_dom ∩ F_push ⁻¹' U_good
     have hWprod_open : IsOpen W_prod := hFpush_cont.isOpen_inter_preimage hUdom_open hUgood_open
     have hSub_Wprod : Set.Icc (0 : ℝ) s ×ˢ B_box ⊆ W_prod := by

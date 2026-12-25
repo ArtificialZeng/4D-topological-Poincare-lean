@@ -1002,8 +1002,8 @@ theorem exists_zeroFree_height_of_transiting_vf_5d
     have hτa_eq : Set.EqOn τ_a fa V := fun x hx => (hτ_eq (hV_tr x hx)).1
     have hτb_eq : Set.EqOn τ_b fb V := fun x hx => (hτ_eq (hV_tr x hx)).2
     refine ⟨V, hV_open, hx₀_V, hV_sub,
-      (hfa_sm.mono fun x hx => (by exact hx.1.1.1)).congr hτa_eq,
-      (hfb_sm.mono fun x hx => (by exact hx.1.2.1)).congr hτb_eq⟩
+      (hfa_sm.mono (by exact fun x hx => (by exact hx.1.1.1))).congr hτa_eq,
+      (hfb_sm.mono (by exact fun x hx => (by exact hx.1.2.1))).congr hτb_eq⟩
   -- Build the compact saturation `K_sat_full` of `K_mod` and its interior slice `K_sat`!
   have hKmod_sub_tr : K_mod ⊆ U_tr := fun x hx => by
     obtain ⟨t_a, t_b, hta, htb, hFa, hFb, hst⟩ := hKmod_transit x hx

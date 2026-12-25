@@ -441,7 +441,7 @@ theorem swFinal_groupC_halfPuncBox_and_thinBox_clear_all
     · exact (hForRet i m hml).mono_left (sdiff_subset.trans (hThin_sub_half.trans hHalf_sub_full))
   · intro hPar_disj x
     have hRes_sub_half : swGroupCReserveCollar T (r_res l) ⊆ swGroupCHalfPuncBox T :=
-      Set.image_mono fun _ hz => ⟨hz.2.1, hz.2.2⟩
+      Set.image_mono (by exact fun _ hz => ⟨hz.2.1, hz.2.2⟩)
     have hRes_sub_full : swGroupCReserveCollar T (r_res l) ⊆ T.torusMap '' swarmFullThickTorus4D :=
       hRes_sub_half.trans hHalf_sub_full
     have hRes_sub_Z : swGroupCReserveCollar T (r_res l) ⊆ Z_res := by

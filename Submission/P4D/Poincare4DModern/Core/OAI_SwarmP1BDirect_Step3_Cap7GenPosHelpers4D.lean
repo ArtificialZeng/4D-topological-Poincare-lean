@@ -550,7 +550,7 @@ theorem p1bStep3_eliminate_bad_self_dp_extMap
         (p1bStep3_collar_stability_self orient Dc hDc_bij
           (fun x y hne hEq => ⟨(hDc_selfC x y hne hEq).1.trans_le hR_le, (hDc_selfC x y hne hEq).2.trans_le hR_le⟩)
           hDc_self).1
-      have hbad_fin : {p | isBad Dc p}.Finite := hDP_fin.subset fun _ hp => hp.1
+      have hbad_fin : {p | isBad Dc p}.Finite := hDP_fin.subset (by exact fun _ hp => hp.1)
       have hbad_empty : {p | isBad Dc p} = ∅ := (Set.ncard_eq_zero hbad_fin).mp (Nat.le_zero.mp hcard0)
       refine ⟨Dc, Subset.rfl, Subset.rfl, Subset.rfl, Subset.rfl, fun _ _ _ => rfl, hDc_bij,
         hDc_selfC, hDc_EC, hDc_Z, ⟨Equiv.refl _, fun _ => rfl⟩, fun j => ⟨Equiv.refl _, fun _ => rfl⟩, ?_, ?_⟩
@@ -567,7 +567,7 @@ theorem p1bStep3_eliminate_bad_self_dp_extMap
       choose hE_fin ε_E hε_E_pos hstab_E using fun j : Fin mE =>
         p1bStep3_collar_stability_disc orient Dc hDc_bij (E j)
           (fun x y hEq => ⟨(hDc_EC j x y hEq).1.trans_le hR_le, (hDc_EC j x y hEq).2⟩) (hDc_E j)
-      have hbad_fin : {p | isBad Dc p}.Finite := hDP_fin.subset fun _ hp => hp.1
+      have hbad_fin : {p | isBad Dc p}.Finite := hDP_fin.subset (by exact fun _ hp => hp.1)
       by_cases hne_bad : {p | isBad Dc p}.Nonempty
       · obtain ⟨p₀, hp₀_bad⟩ := hne_bad
         obtain ⟨δ_inj, hδ_inj_pos, ε_inj, hε_inj_pos, hinj⟩ := disc_uniform_local_inj Dc hDc_bij

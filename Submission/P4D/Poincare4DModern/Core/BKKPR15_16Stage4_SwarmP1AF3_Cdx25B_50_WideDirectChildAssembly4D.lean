@@ -202,7 +202,7 @@ theorem cdx25B_wide_coreEntry_of_annulus
     hOpenClear.mono_left ?_,1/2,by norm_num,by norm_num,hOpenClear.mono_left ?_⟩
   · rintro _ ⟨u,hu,rfl⟩
     exact ⟨(u,⟨0,mem_closedBall_self zero_le_one⟩),hu,rfl⟩
-  · exact image_mono (fun _ h => h.2)
+  · exact image_mono (by exact fun _ h => h.2)
 
 end Pointwise
 #print axioms cdx25B_directMerRadius_eq

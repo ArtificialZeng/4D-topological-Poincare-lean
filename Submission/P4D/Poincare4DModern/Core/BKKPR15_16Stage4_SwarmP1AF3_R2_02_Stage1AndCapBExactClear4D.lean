@@ -213,7 +213,7 @@ theorem swarmP1AF3R2_stage1_canonicalCapB_exactDual_clear
             ‖(p.1 : Euc 2) - (S1.C l).u j‖ < (S1.δ l).1 j ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
           (S1.B.base l).F (S1.ρ l) '' (handleToEuc4 '' {p : StandardHandle |
             ‖(p.1 : Euc 2) - (S1.C l).u j‖ ≤ (S1.δ l).1 j}) :=
-        Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+        Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
       exact hlj.1.mono hlb (hDual_sub_ZU k)
 
 /-- **UNCONDITIONAL DISCHARGE OF 2ND-LEVEL SUBLEMMA R2.2 (`swarmP1AF3R2_sub2_stage1ExactDual_uncond`)**:

@@ -557,7 +557,7 @@ theorem swarm_round2Prod_punctured_capBranch_of_routes
   -- Step 5: Verify image containment of `G j` inside `(R j).env`!
   have hG_sub_env (j : Fin g) : (G j).torusMap '' modelPuncturedTorus4D ⊆ (R j).env := by
     refine (G j).himage_subset.trans (union_subset ?_ ?_)
-    · exact (Set.image_mono fun _ hp => hp.1).trans subset_union_left
+    · exact (Set.image_mono (by exact fun _ hp => hp.1)).trans subset_union_left
     · refine ((Set.image_mono sdiff_subset).trans ?_).trans subset_union_right
       rw [(R j).parTorus_image_eq_false (sgn j)]
   have hC'_sub : Set.range C'.disc.framing ⊆ Set.range C.disc.framing :=

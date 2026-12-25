@@ -311,11 +311,11 @@ theorem step1_l17_5_thin_extend_assemble {D : P1BDirectPreparedData ε P OG}
           · exact (h2ρ_disj_A h l).mono_right fun y hy =>
               Or.inl (mem_iUnion.mpr ⟨β', by simp only [hh', ↓reduceIte]; exact hy⟩)
       · exact ((l17_5_Zbase_disj_tor E h l).symm.mono_right hZglob_sub_Zbase).mono_left
-          (image_mono fun _ hz => hz.1)
+          (image_mono (by exact fun _ hz => hz.1))
     let ColCore : Set M := (S_B h).torusMap l '' (thinCollarModel4D (ρ h) side ''
       {z : Euc4 | 1 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧ ‖(euc4ToEuc2Prod z).1‖ ≤ 5 / 4 ∧ (euc4ToEuc2Prod z).2 = 0})
     have hCC_sub_Col : ColCore ⊆ Col β :=
-      image_mono (image_mono fun _ hz => ⟨hz.1, hz.2.1, by rw [hz.2.2, norm_zero]; norm_num⟩)
+      image_mono (image_mono (by exact fun _ hz => ⟨hz.1, hz.2.1, by rw [hz.2.2, norm_zero]; norm_num⟩))
     have hCC_sub_basis : ColCore ⊆ step1_surfaceBasisCoreSet (S_B h) :=
       step1_thinCollarCore_subset_surfaceBasisCoreSet (S_B h) l side (hρ0 h) (hρ_lt1 h).le
     have hAext_colCore : Disjoint ColCore (A_ext β) := by

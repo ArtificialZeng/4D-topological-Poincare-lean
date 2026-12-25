@@ -509,7 +509,7 @@ theorem v6attack_wideShellRoute_of_guideChart_centerline_4d
           change r_far ≤ ‖(u : Euc 2) - u_s‖ at hu_far
           rw [hu_eqs, sub_self, norm_zero] at hu_far; linarith
     exact ⟨R', ε', hR'0, hR'le, hε'0, hε'le,
-      hDisj.symm.mono_right (Set.image_mono fun _ hp => hp.1)⟩
+      hDisj.symm.mono_right (Set.image_mono (by exact fun _ hp => hp.1))⟩
 
 /-- **Repaired Punctured-Envelope Round-2 Closer (Fixes Obstruction 9D)**:
 Directly replaces `03B.v5geom_stage2_and_round2_of_wideShell_and_capB`'s unpunctured `coarseBodyEnv`

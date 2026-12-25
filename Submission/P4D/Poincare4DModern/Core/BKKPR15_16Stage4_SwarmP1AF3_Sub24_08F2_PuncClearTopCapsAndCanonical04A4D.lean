@@ -128,7 +128,7 @@ lemma sub24_08F2_donorPuncBox_isCompact
   have hBcpt : IsCompact B := (isCompact_closedBall (0 : Euc4) 2).of_isClosed_subset hBcl hBsub
   have hCont : ContinuousOn (T.torusMap ∘ torusChordMap) B :=
     T.htor_cd.continuousOn.comp
-      (SwarmV5.contDiffOn_torusChordMap.continuousOn.mono fun z hz => hz.1.trans_lt (by norm_num))
+      (SwarmV5.contDiffOn_torusChordMap.continuousOn.mono (by exact fun z hz => hz.1.trans_lt (by norm_num)))
       fun z ⟨hq, hv⟩ => T.htor_dom_full (by
         rw [← euc2ProdToEuc4_euc4ToEuc2Prod z]
         exact SwarmV5.torusChordMap_mem_swarmFullThickTorus4D (hq.trans (by norm_num)) hv)

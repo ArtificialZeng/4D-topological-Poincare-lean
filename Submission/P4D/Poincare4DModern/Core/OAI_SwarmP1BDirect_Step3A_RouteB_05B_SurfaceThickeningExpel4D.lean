@@ -1341,7 +1341,7 @@ theorem routeB_expel_single_torus_thickening
       · rintro ⟨hm, h1, h2, h3⟩; exact ⟨hm, hsub_dom hm, h1, h2, h3⟩
     rw [show K_A = S.torusMap j '' _ from rfl, hEq_A]
     exact (hMod_cpt.of_isClosed_subset hcl_in fun _ h => h.1).image_of_continuousOn
-      (hF_cont.mono fun _ h => hMod_W h.1)
+      (hF_cont.mono (by exact fun _ h => hMod_W h.1))
   have hKA_sub : K_A ⊆ (S.torusMap j '' W_j) \ (K_prot ∪ B_base) := by
     rintro _ ⟨z, ⟨hz_mod, _, _, hv_hi, hφ_neg⟩, rfl⟩
     refine ⟨⟨z, hMod_W hz_mod, rfl⟩, ?_⟩
@@ -1431,7 +1431,7 @@ theorem routeB_expel_single_torus_thickening
       · rintro ⟨hm, h1, h2, h3⟩; exact ⟨hm, hsub_dom hm, h1, h2, h3⟩
     rw [show K_B = S.torusMap j '' _ from rfl, hEq_B]
     exact (hMod_cpt.of_isClosed_subset hcl_in fun _ h => h.1).image_of_continuousOn
-      (hF_cont.mono fun _ h => hMod_W h.1)
+      (hF_cont.mono (by exact fun _ h => hMod_W h.1))
   have hKB_sub : K_B ⊆ (S.torusMap j '' W_j) \ (K_prot ∪ B_base) := by
     rintro _ ⟨z, ⟨hz_mod, _, _, hv_hi, hθ_neg⟩, rfl⟩
     refine ⟨⟨z, hMod_W hz_mod, rfl⟩, ?_⟩

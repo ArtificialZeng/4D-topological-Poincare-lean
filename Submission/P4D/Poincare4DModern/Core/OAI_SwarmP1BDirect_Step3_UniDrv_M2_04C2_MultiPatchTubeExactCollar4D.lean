@@ -1116,7 +1116,7 @@ theorem p1bStep3_uniDrv_multiPatch_tube_h4_exactCollar_avoidSurf
         by_cases hm0 : m_β β' = 0
         · simp only [hm0, ↓reduceIte] at hc
           have hOpen : y ∈ (C_in β').disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-            hCsc_open_sub_in β' (image_mono (fun _ hp => hp.1) hc)
+            hCsc_open_sub_in β' (image_mono (by exact fun _ hp => hp.1) hc)
           rcases hOpen with ⟨p, hp, rfl⟩
           rcases hy with ⟨pa, hpa⟩
           rw [← (C_in β').disc.agrees_boundary pa] at hpa
@@ -1214,7 +1214,7 @@ theorem p1bStep3_uniDrv_multiPatch_tube_h4_exactCollar_avoidSurf
       by_cases hm0 : m_β β = 0
       · simp only [hm0, ↓reduceIte] at ho
         have hOpen : y ∈ (C_in β).disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-          hCsc_open_sub_in β (image_mono (fun _ hp => hp.1) ho)
+          hCsc_open_sub_in β (image_mono (by exact fun _ hp => hp.1) ho)
         rw [(InB β).hopen] at hOpen
         rcases hOpen with ⟨p₁, hp₁, hEq₁⟩; rcases hyA with ⟨p₂, hp₂, hEq₂⟩
         have hpEq := hCB_inj β (hEq₁.trans hEq₂.symm); subst hpEq
@@ -1403,9 +1403,9 @@ theorem p1bStep3_uniDrv_multiPatch_tube_h4_exactCollar_avoidSurf
       · simp only [hm0, ↓reduceIte] at hc
         rcases hBad with (hF | hS) | hC
         · exact Set.disjoint_left.mp (hCB_open_disj_forb β)
-            (hCin_open_sub_B3 β (hCsc_open_sub_in β (image_mono (fun _ hp => hp.1) hc))) hF
+            (hCin_open_sub_B3 β (hCsc_open_sub_in β (image_mono (by exact fun _ hp => hp.1) hc))) hF
         · have hCmem := hZsurf_CB_open β
-            ⟨hCin_open_sub_B3 β (hCsc_open_sub_in β (image_mono (fun _ hp => hp.1) hc)), hS⟩
+            ⟨hCin_open_sub_B3 β (hCsc_open_sub_in β (image_mono (by exact fun _ hp => hp.1) hc)), hS⟩
           rcases hc with ⟨p, -, rfl⟩
           exact Set.disjoint_left.mp (ScB β).hclear ⟨p, fun k => Fin.elim0 (hm0 ▸ k), rfl⟩ hCmem
         · rcases hc with ⟨p, -, rfl⟩

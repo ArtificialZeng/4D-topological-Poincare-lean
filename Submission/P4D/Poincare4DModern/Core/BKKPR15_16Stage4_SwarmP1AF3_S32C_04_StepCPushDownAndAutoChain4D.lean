@@ -1137,9 +1137,9 @@ theorem s32c_stepC_shell_resmooth_and_height_cut
             (((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).continuous.pow 2).sub continuous_const))))
       (fun _ hp => hp.1)
   have hfPlo_cpt : IsCompact (f_core '' P_lo) :=
-    hPlo_cpt.image_of_continuousOn (hf_cont.mono fun _ hp => hp.1)
+    hPlo_cpt.image_of_continuousOn (hf_cont.mono (by exact fun _ hp => hp.1))
   have hfPhi_cpt : IsCompact (f_core '' P_hi) :=
-    hPhi_cpt.image_of_continuousOn (hf_cont.mono fun _ hp => hp.1)
+    hPhi_cpt.image_of_continuousOn (hf_cont.mono (by exact fun _ hp => hp.1))
   obtain ⟨δ_lo, hδlo0, hδlo⟩ := s32c_compact_closed_pos_dist hfPlo_cpt hKbB_cl
     (Set.disjoint_left.mpr <| by rintro _ ⟨p, hp, rfl⟩ hK; exact hf_lo p hp.1 hp.2 hK)
   obtain ⟨δ_hi, hδhi0, hδhi⟩ := s32c_compact_closed_pos_dist hfPhi_cpt hKMB_cl
@@ -1292,10 +1292,10 @@ theorem s32c_finite_pushdown_resmooth_induction
           (∀ p ∈ parabLens2D, 1 ≤ p 1 - (p 0 ^ 2 - 1) → W.wCore p ∉ K_MB) := by
     intro K_acc hKacc_cl hΦ_acc f_cur hf_c hf_b hf_d hf_s hf_l hf_h
     obtain ⟨δ_lo, hδlo0, hδlo⟩ := s32c_compact_closed_pos_dist
-      (hPlo_cpt.image_of_continuousOn (hf_c.mono fun _ hp => hp.1)) hKbB_cl
+      (hPlo_cpt.image_of_continuousOn (hf_c.mono (by exact fun _ hp => hp.1))) hKbB_cl
       (Set.disjoint_left.mpr <| by rintro _ ⟨p, hp, rfl⟩ hK; exact hf_l p hp.1 hp.2 hK)
     obtain ⟨δ_hi, hδhi0, hδhi⟩ := s32c_compact_closed_pos_dist
-      (hPhi_cpt.image_of_continuousOn (hf_c.mono fun _ hp => hp.1)) hKMB_cl
+      (hPhi_cpt.image_of_continuousOn (hf_c.mono (by exact fun _ hp => hp.1))) hKMB_cl
       (Set.disjoint_left.mpr <| by rintro _ ⟨p, hp, rfl⟩ hK; exact hf_h p hp.1 hp.2 hK)
     obtain ⟨W, _, hW_sh, _, _, _, _, _, _, _, _, _, hC0⟩ :=
       v6attack_resmooth_tubed_whitney_band_margin_shell_c0 hr hc hL hcL hη_lip

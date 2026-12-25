@@ -499,7 +499,7 @@ theorem cdx25B2_seamBridge_phaseA
     exact congrArg euc2ProdToEuc4 (Prod.ext hu_eq hw_eq)
   refine ⟨{
     U := U_4, F := Φ, hU := hU4_open, hSub := hAnn_U4
-    hcd := contMDiffOn_iff_contDiffOn.mpr (hΦ_cd.mono fun _ h => h.1)
+    hcd := contMDiffOn_iff_contDiffOn.mpr (hΦ_cd.mono (by exact fun _ h => h.1))
     hbij := fun z hz => by simpa [chartAt, Function.comp_def] using hz.2
     hinj := hΦ_inj }, ?_, ?_, ?_⟩
   · intro q

@@ -6774,7 +6774,7 @@ theorem sphere_eliminate_bad_self_dp
         fun b => let ⟨e2_S, he2_S⟩ := hS2 b; ⟨(e1_S b).trans e2_S, fun p => (he2_S (e1_S b p)).trans (he1_S b p)⟩,
         hno3, hnoS⟩
   have hDP0_fin := (sphere_pert_transverse_stability_self orient horient_loc G hG_bij htransv_self).1
-  have hbad0_fin : {p | isBad G p}.Finite := hDP0_fin.subset fun p hp => hp.1
+  have hbad0_fin : {p | isBad G p}.Finite := hDP0_fin.subset (by exact fun p hp => hp.1)
   exact hmain hbad0_fin.toFinset.card G hG_bij hdisj_bdy hdisj_Z htransv_self htransv_D htransv_S hbad0_fin le_rfl
 
 /-- Local congruence for `manifoldTransverseSign4D`: if `α₁ =ᶠ[𝓝 x] α₂` and `β₁ =ᶠ[𝓝 y] β₂`,
@@ -7183,7 +7183,7 @@ theorem disc_make_self_transverse
         ih D₁ hD₁_bij hD₁_int_bdy hD₁_open hDP₁_fin hD₁_S hnt1_fin (by omega)
       refine ⟨D', hD'_sub.trans hD₁_sub, hD'_int.trans hD₁_int_sub, hD'_bij, hD'_open, hD'_tr,
         fun l => let ⟨e2_S, he2_S⟩ := hS2 l; ⟨(e1_S l).trans e2_S, fun p => (he2_S (e1_S l p)).trans (he1_S l p)⟩⟩
-  have hnt0_fin : {p | nonTransv D p}.Finite := hD_dp_fin.subset fun p hp => hp.1
+  have hnt0_fin : {p | nonTransv D p}.Finite := hD_dp_fin.subset (by exact fun p hp => hp.1)
   exact hmain hnt0_fin.toFinset.card D hD_bij hD_int_bdy hD_dp_open hD_dp_fin htransv_S hnt0_fin le_rfl
 
 /-- **Substep F.3 (`disc_eliminate_bad_self_dp`)**:
@@ -7664,7 +7664,7 @@ theorem disc_eliminate_bad_self_dp
         fun j => let ⟨e2_E, he2_E⟩ := hE2 j; ⟨(e1_E j).trans e2_E, fun p => (he2_E (e1_E j p)).trans (he1_E j p)⟩,
         hno3, hnoS, hnoE⟩
   have hDP0_fin := (disc_pert_transverse_stability_self orient horient_loc D hD_bij hD_dp_open htransv_self).1
-  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset fun p hp => hp.1
+  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset (by exact fun p hp => hp.1)
   exact hmain hbad0_fin.toFinset.card D hD_bij hD_int_bdy hD_bdy_E hD_dp_open hdisj_Z
     htransv_self htransv_S htransv_E hbad0_fin le_rfl
 

@@ -65,7 +65,7 @@ theorem sepFiniteTripleFreeCaps
   obtain ⟨E,hEsub,hEint,hEbij,_,hEsign,hEfin,hEno3⟩ :=
     exists_tripleFree_transverse_discFamily orient (Fintype.card J) b' D
       (fun i => (C (e.symm i)).bij_fderiv)
-      (fun i => (C (e.symm i)).open_disj_bdy.mono_left (image_mono (fun _ h => h.1)))
+      (fun i => (C (e.symm i)).open_disj_bdy.mono_left (image_mono (by exact fun _ h => h.1)))
       (fun i j h => hBdy (e.symm i) (e.symm j) (e.symm.injective.ne h))
       (fun i => hOpen (e.symm i)) (fun i => hSelf (e.symm i))
   choose R hRsub hRopen hRbij _hRatt hRzero hRcore using fun i =>
@@ -75,7 +75,7 @@ theorem sepFiniteTripleFreeCaps
         (D i).framing '' handleInterior := (hRopen i).trans (hEint i)
   let A (i : Fin (Fintype.card J)) : SmoothCap4D (b' i) :=
     ⟨R i,hRbij i, (C (e.symm i)).open_disj_bdy.mono_left
-      ((hRold_open i).trans (image_mono (fun _ h => h.1)))⟩
+      ((hRold_open i).trans (image_mono (by exact fun _ h => h.1)))⟩
   have transport (b₀ b₁ : FramedDiskBoundary M K) (h : b₀ = b₁) (C₀ : SmoothCap4D b₀) :
       let C₁ : SmoothCap4D b₁ := h ▸ C₀
       C₁.disc.framing = C₀.disc.framing ∧ C₁.disc.extMap = C₀.disc.extMap ∧ C₁.disc.core = C₀.disc.core := by

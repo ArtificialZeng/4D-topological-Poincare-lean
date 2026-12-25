@@ -162,7 +162,7 @@ theorem sub24_08B1_smooth_multiPuncture_base_seams
       hFarH_cl.isCompact.image (euc2ProdToEuc4CLM.continuous.comp
         ((continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)))
     have hFar_sub_UF : handleToEuc4 '' FarH ⊆ UF :=
-      (image_mono fun _ hp => hp.1).trans hF_dom
+      (image_mono (by exact fun _ hp => hp.1)).trans hF_dom
     have hImg_cl : IsClosed (F '' (handleToEuc4 '' FarH)) :=
       (hFar_cpt.image_of_continuousOn (hF_cd.continuousOn.mono hFar_sub_UF)).isClosed
     refine ⟨V_in j ∩ (F '' (handleToEuc4 '' FarH))ᶜ, (hVin_open j).inter hImg_cl.isOpen_compl,

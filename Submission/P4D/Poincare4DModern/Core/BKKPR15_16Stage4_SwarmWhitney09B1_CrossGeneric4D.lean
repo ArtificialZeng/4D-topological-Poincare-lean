@@ -2288,7 +2288,7 @@ theorem swarmW09B_disc_eliminate_bad_self_dp_collar
   have hD_open : ∀ x y : ClosedD2, x ≠ y → D.core x = D.core y → ‖x.1‖ < 1 ∧ ‖y.1‖ < 1 := fun x y hne hEq =>
     ⟨(hD_self_central x y hne hEq).1.trans_le hR_le, (hD_self_central x y hne hEq).2.trans_le hR_le⟩
   have hDP0_fin := (swarmW09B_collar_stability_self orient D hD_bij hD_open htransv_self).1
-  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset fun p hp => hp.1
+  have hbad0_fin : {p | isBad D p}.Finite := hDP0_fin.subset (by exact fun p hp => hp.1)
   exact hmain hbad0_fin.toFinset.card D ε_dist hε_dist hD_bij hD_self_central hD_E_central
     hD_bdy_E hCl_avoid hdisj_Z htransv_self htransv_S htransv_E hbad0_fin le_rfl
 
@@ -2502,7 +2502,7 @@ theorem swarmW09B_exists_crossGeneric_v4_discFamily
       have hNF_fin : NF.Finite :=
         swarmW09B_locallyFinite_finite_inter_compact hD_lf (isCompact_range (D₀ k).framing.continuous)
       let NE : Set κ := {l ∈ NF | enum l < n}
-      have hNE_fin : NE.Finite := hNF_fin.subset fun _ h => h.1
+      have hNE_fin : NE.Finite := hNF_fin.subset (by exact fun _ h => h.1)
       let NS : Set ιS := {i : ιS | (Set.range (D₀ k).framing ∩ Set.range (S i).framing).Nonempty}
       have hNS_fin : NS.Finite :=
         swarmW09B_locallyFinite_finite_inter_compact hS_lf (isCompact_range (D₀ k).framing.continuous)

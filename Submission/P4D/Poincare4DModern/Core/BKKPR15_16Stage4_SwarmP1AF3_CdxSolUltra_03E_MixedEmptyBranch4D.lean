@@ -281,7 +281,7 @@ theorem cdxSolUltra_emptyBranch_v3b_avoiding_closed
       have hpos := (chainControlRadius (extra05E_r1BodyRadius η_fill) 3 (by omega)).pos t
       linarith) hW
   have hInt : Disjoint (E.C.disc.framing '' handleInterior) (v0AllCapBdy Qv) :=
-    hEOpen.mono_left (Set.image_mono fun _ hp => hp.1)
+    hEOpen.mono_left (Set.image_mono (by exact fun _ hp => hp.1))
   obtain ⟨H,hV,hB,hO,hSeam,hFA,hFB,hGA,hGB⟩ :=
     sub24_07C_embeddedGrope1_of_openClear (sep := sep) hSub E.C E.hInj E.hOpen_lower
       (R_out := 1/2) (by norm_num) hOpenB hCap hInt E.hRange_clear_exact

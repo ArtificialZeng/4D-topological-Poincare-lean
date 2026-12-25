@@ -1637,7 +1637,7 @@ private lemma exists_local_adapted_23_birth_transits_5d
             have hs_lt : s < δ_c := by simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos hs_pos] using hs_ball
             have hmvt := exists_hasDerivAt_eq_slope (fun u => α_euc u i) (fun u => V_adapt (α_euc u) i) hs_pos
               ((EuclideanSpace.proj i : Euc5 →L[ℝ] ℝ).continuous.comp_continuousOn
-                (hα_euc_cont.mono fun u hu => hu.1))
+                (hα_euc_cont.mono (by exact fun u hu => hu.1)))
               (fun u hu => (EuclideanSpace.proj i : Euc5 →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt u
                 (hα_euc_d_pos u hu.1))
             rcases hmvt with ⟨ξ, hξ, hslope⟩

@@ -1268,7 +1268,7 @@ theorem glueCapsIntoPuncturedBase4D_exact
         (((continuous_subtype_val.comp continuous_fst).sub continuous_const).norm))
     have h2 : IsClosed (K_far_base k) :=
       ((hPfar_cl.isCompact.image isEmbedding_handleToEuc4.continuous).image_of_continuousOn
-        (hFbase_cd.continuousOn.mono ((Set.image_mono fun _ hp => (by exact hp.1)).trans hFbase_dom))).isClosed
+        (hFbase_cd.continuousOn.mono ((Set.image_mono (by exact fun _ hp => (by exact hp.1))).trans hFbase_dom))).isClosed
     exact ((hVk_open k).inter h1.isOpen_compl).inter h2.isOpen_compl
   have hVk'_seam : ∀ k, Set.range (b_k k).map ⊆ V_k' k := fun k => by
     rintro _ ⟨p, rfl⟩

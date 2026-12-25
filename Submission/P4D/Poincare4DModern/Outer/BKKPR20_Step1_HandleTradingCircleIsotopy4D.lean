@@ -495,7 +495,7 @@ theorem exists_isotopy_extension_circle_4d
       rw [(hpθ_eq t₀ θ₀ (by simp [hδt_pos]) (by simp [hδθ_pos])).2]
       exact hO_src _ hpt_O
     have hmap_cont : ContinuousOn (fun q : ℝ × M4 => (q.1, p_θ q)) W :=
-      continuousOn_fst.prodMk (hpθ_sm.continuousOn.mono fun _ hq => hq.1.1)
+      continuousOn_fst.prodMk (hpθ_sm.continuousOn.mono (by exact fun _ hq => hq.1.1))
     let W' : Set (ℝ × M4) := W ∩ (fun q : ℝ × M4 => (q.1, p_θ q)) ⁻¹' ((Function.uncurry H) ⁻¹' e.source)
     have hW'_open : IsOpen W' := hmap_cont.isOpen_inter_preimage hW_open hdom_open
     have hpt_W' : (t₀, H t₀ θ₀) ∈ W' := ⟨hpt_W, hpθ_dom⟩

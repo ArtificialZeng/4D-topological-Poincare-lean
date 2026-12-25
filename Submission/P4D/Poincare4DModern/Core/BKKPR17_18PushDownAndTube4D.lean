@@ -202,7 +202,7 @@ theorem exists_guidingArcPushDiffeo
   obtain ⟨C, hC_UZ, hC_arc⟩ := exists_smoothChart4D_along_embedded_arc
     (U := U \ Z) (hU.sdiff hZ_closed) hUK
     (a := -(1 / 32 : ℝ)) (b := (33 / 32 : ℝ)) (by norm_num)
-    (hγ_sm.mono fun t ht => ⟨by linarith only [ht.1], by linarith only [ht.2]⟩)
+    (hγ_sm.mono (by exact fun t ht => ⟨by linarith only [ht.1], by linarith only [ht.2]⟩))
     hγ_UZ hγ_inj (fun t ht => hγ_imm t ⟨ht.1.le, ht.2.le⟩)
     (a₀ := -(1 / 64 : ℝ)) (b₀ := (65 / 64 : ℝ)) (by norm_num) (by norm_num) (by norm_num)
   -- Wait: `hC_arc` guarantees `[a₀, b₀] × {0,0,0} ⊆ closedBall C.center C.radius`; in fact we can

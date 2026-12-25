@@ -138,7 +138,7 @@ theorem swCaseAAlt08_bdyW1Zero_avoids_stage1AndLocalFillObs
           (S1.B.base m).F (S1.ρ m) '' (handleToEuc4 ''
             {q : StandardHandle | ‖(q.1 : Euc 2) - (S1.C m).u j‖ ≤ (S1.δ m).1 j}) :=
         (union_subset fill.hGA_sub fill.hGB_sub).trans
-          (Set.image_mono (Set.image_mono fun q hq => hq.1.le))
+          (Set.image_mono (Set.image_mono (by exact fun q hq => hq.1.le)))
       exact Set.disjoint_left.mp (sep.hM1_clear_localFill_closed l_y m j hn) (hsub hmj) hx_M1
 
 private lemma swCaseAAlt08_rotAngle2D_add (a b : ℝ) (u : Euc 2) :

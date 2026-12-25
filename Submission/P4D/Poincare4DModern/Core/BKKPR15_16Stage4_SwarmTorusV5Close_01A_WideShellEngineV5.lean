@@ -113,7 +113,7 @@ theorem swarmV5Close_parTorus_punctured_disjoint_whitney
     have hzw : w = swarmParTorusMap sgn α ρ z := hInj4 hw4 hz4 hEq
     exact Set.disjoint_left.mp (swarmV5Close_parTorusMap_punctured_disj_whitneyQuarter sgn hα hρ0 hρ)
       ⟨z, hzP, hzw.symm⟩ hwQ
-  · exact (T.disjoint_foreign_whitney m hml).mono_left (Set.image_mono fun _ h => h.1)
+  · exact (T.disjoint_foreign_whitney m hml).mono_left (Set.image_mono (by exact fun _ h => h.1))
 
 end PuncturedTorusClearance
 
@@ -229,7 +229,7 @@ lemma wideShellEnv_subset_hollowEnv
     {C : SmoothCap4D b} (R : SwarmV5CloseTransversePunctureRoute Qv hLift C)
     {y_min r_p : ℝ} (hy : 0 < y_min) (hrp : 0 < r_p) :
     R.wideShellEnv y_min r_p ⊆ R.hollowEnv := by
-  refine union_subset_union (Set.image_mono fun p hp => ⟨hp.1, ?_⟩)
+  refine union_subset_union (Set.image_mono (by exact fun p hp => ⟨hp.1, ?_⟩))
     (Set.image_mono (swarmV5Close_diff_chordBall_subset_punctured hrp))
   intro h0; have hle := hp.2; rw [h0, norm_zero] at hle; linarith
 
@@ -240,12 +240,12 @@ lemma isCompact_wideShellEnv
     {C : SmoothCap4D b} (R : SwarmV5CloseTransversePunctureRoute Qv hLift C) (y_min r_p : ℝ) :
     IsCompact (R.wideShellEnv y_min r_p) := by
   refine ((isCompact_close3WideShellGuideBox R.L R.R_cap R.ε_cap y_min).image_of_continuousOn
-    (R.hE_cd.continuousOn.mono fun _ hp => R.hBox_sub hp.1)).union ?_
+    (R.hE_cd.continuousOn.mono (by exact fun _ hp => R.hBox_sub hp.1))).union ?_
   let T := SwarmV5.swarmLiftParTorus Qv hLift R.l_t false
     (show |R.α| ≤ 1 / 16 by rw [abs_of_pos R.hα0]; linarith [R.hα]) R.hρ0
     (by linarith [R.hα, R.hρ])
   exact (swarmV5Close_isCompact_diff_chordBall r_p).image_of_continuousOn
-    (T.htor_cd.continuousOn.mono fun z hz => T.htor_dom_full hz.1)
+    (T.htor_cd.continuousOn.mono (by exact fun z hz => T.htor_dom_full hz.1))
 
 lemma parTorus_diff_image_eq_false
     {η : ControlRadius} {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}

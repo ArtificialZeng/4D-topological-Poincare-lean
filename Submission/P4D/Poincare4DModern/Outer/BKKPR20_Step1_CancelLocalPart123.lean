@@ -754,7 +754,7 @@ lemma exists_reparam_integral_curve_pos_scale
       · intro τ hτ; have ht0 : τ = 0 := le_antisymm (h0 ▸ hτ.2) hτ.1
         rw [ht0, hΦY0, hh0]; exact (hΦX0 x).symm
       · have hflow := flow_eq_of_isIntegralCurve_Icc hΦY0 hΦY_add hΦY_sm hΦY_curve hlt
-          (hch_cont.mono fun τ hτ => ⟨hτa_le.trans hτ.1, hτ.2⟩)
+          (hch_cont.mono (by exact fun τ hτ => ⟨hτa_le.trans hτ.1, hτ.2⟩))
           (hY_ic hτa_le le_rfl)
           (t_start := 0) (x := x) (by rw [hΦY0, hh0]; exact (hΦX0 x).symm)
         intro τ hτ; have := hflow τ hτ; rwa [zero_add, sub_zero] at this
@@ -763,7 +763,7 @@ lemma exists_reparam_integral_curve_pos_scale
       · intro τ hτ; have ht0 : τ = 0 := le_antisymm hτ.2 (h0.symm ▸ hτ.1)
         rw [ht0, hΦY0, hh0]; exact (hΦX0 x).symm
       · have hflow := flow_eq_of_isIntegralCurve_Icc hΦY0 hΦY_add hΦY_sm hΦY_curve hlt
-          (hch_cont.mono fun τ hτ => ⟨hτ.1, hτ.2.trans hτb_ge⟩)
+          (hch_cont.mono (by exact fun τ hτ => ⟨hτ.1, hτ.2.trans hτb_ge⟩))
           (hY_ic le_rfl hτb_ge)
           (t_start := 0) (x := c (h τ_a)) (by rw [hΦY0])
         have h0eq : Φ_Y (-τ_a) (c (h τ_a)) = x := by

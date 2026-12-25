@@ -594,7 +594,7 @@ theorem p1bStep3_stage1_child_inessential
     T6.base_sub (Or.inl (dec.eq₁ ▸ Tower.child_subset dec.h₁ i₁ h.1))
   have hint_disj : Disjoint (T6.Φ '' (dec.h₁ i₁).interiorSupport) Z := by
     refine Disjoint.union_right ?_
-      (T6.base_clear.mono_left (image_mono (fun _ h => ft01_h1_sub_tower_int dec T6.admissible i₁ h.1)))
+      (T6.base_clear.mono_left (image_mono (by exact fun _ h => ft01_h1_sub_tower_int dec T6.admissible i₁ h.1)))
     rw [Set.disjoint_left]
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyEq⟩
     have hxy := T6.injective (hr1L_sub hy) (hh1_sub_W hx) hyEq

@@ -140,7 +140,7 @@ theorem upgrade_embedded_cap_to_height_succ {K : Set M} :
         child_openCaps_disj_body := fun x => by
           have hhi_open : ∀ {b' : FramedDiskBoundary M K} (D : SmoothCap4D b'),
               D.disc.framing '' handleInterior ⊆ D.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-            fun D => image_mono fun p hp => hp.1
+            fun D => image_mono (by exact fun p hp => hp.1)
           cases x with
           | inl j =>
             refine Disjoint.union_right (Disjoint.union_right ?_ ?_) ?_
@@ -176,7 +176,7 @@ theorem upgrade_embedded_cap_to_height_succ {K : Set M} :
         subset_union_right).trans hG₁_caps
     have hhi_sub_open : C.disc.framing '' handleInterior ⊆
         C.disc.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} :=
-      image_mono fun p hp => hp.1
+      image_mono (by exact fun p hp => hp.1)
     have hhi_sub_rng : C.disc.framing '' handleInterior ⊆ Set.range C.disc.framing :=
       image_subset_range _ _
     refine ⟨G, ?_, ?_, ?_⟩

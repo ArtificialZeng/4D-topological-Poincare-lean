@@ -1305,8 +1305,8 @@ theorem swarm_guide_stage2_of_embedded_subcaps
       rw [hCA_fr] at hGA_car hGA_open
       rw [hCB_fr] at hGB_car hGB_open
       refine ⟨GA, GB, hGA_seam, hGB_seam, hPw_self.1.mono hGA_car hGB_car,
-        hOpen_k.1.mono_left (hGA_open.trans (Set.image_mono fun _ hp => hp.1)),
-        hOpen_k.2.1.mono_left (hGB_open.trans (Set.image_mono fun _ hp => hp.1)),
+        hOpen_k.1.mono_left (hGA_open.trans (Set.image_mono (by exact fun _ hp => hp.1))),
+        hOpen_k.2.1.mono_left (hGB_open.trans (Set.image_mono (by exact fun _ hp => hp.1))),
         hGA_fA, hGA_fB, hGB_fA, hGB_fB, hGA_car, hGB_car⟩
   choose GA GB hSeamA hSeamB hGAB_disj hOA_own hOB_own hfAA hfAB hfBA hfBB hEnv using hBuild
   -- Helper: ambient envelope disjointness across distinct punctures `(k₁, a') ≠ (k₂, b')`:

@@ -2094,7 +2094,8 @@ theorem sub24_pullIn_outerAnnulus_hits
   let W_new (i : B.Idx) : FramedWhitneyDiscOnCollar4D r (extra05_r1SlabClearRadius η_fill)
       (s24cStage1Obs Qv hLift S1 K_par) (SD.ρ' i) (Ψ_all ∘ SD.Φ' i) :=
     sub24_whitney_postcompose_global (W0 i) Ψ_all hΨall_fix_stage1Obs
-      ((sub24_shell920_hasControlDiameter _).mono (hWnew_shell i))
+      ((sub24_shell920_hasControlDiameter ((sub24_baseCap0 outCaps (B.baseIdx i)).disc.core (B.vPos i))).mono
+        (fun y hy => hWnew_shell i y hy))
   have hWnew_core (i : B.Idx) (p : Euc 2) : (W_new i).wCore p = Ψ_all ((SD.W i).wCore p) := rfl
   -- Helper: `W0 i` core smoothness on an open neighborhood of `parabLens2D`:
   have hW_core_sm (i : B.Idx) (p : Euc 2) (hp : p ∈ parabLens2D) :

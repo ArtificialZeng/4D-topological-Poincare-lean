@@ -100,14 +100,14 @@ theorem swarm_latitude_exists_generic_cap
   obtain ⟨F,hFsub,hFint,hFbij,_,hFsign,hFfin,hFtriple⟩ :=
     exists_tripleFree_transverse_discFamily orient 1 (fun _ => b) (fun _ => D.disc)
       (fun _ p => D.bij_fderiv p)
-      (fun _ => D.open_disj_bdy.mono_left (image_mono fun _ h => h.1))
+      (fun _ => D.open_disj_bdy.mono_left (image_mono (by exact fun _ h => h.1)))
       (fun i j h => (h (Subsingleton.elim i j)).elim)
       (fun _ => swarm_latitude_cap_double_open D)
       (fun _ => hDsign)
   obtain ⟨d,hdsub,hdopen,hdbij,_,hdmap,hdcore⟩ :=
     (F 0).exists_coreFixed_strictNormalThinning (hFbij 0)
   have hdV : d.framing '' {p : StandardHandle | (p.1 : Euc2) ∈ OpenD2} ⊆ V :=
-    hdopen.trans ((hFint 0).trans ((image_mono fun _ h => h.1).trans hDV))
+    hdopen.trans ((hFint 0).trans ((image_mono (by exact fun _ h => h.1)).trans hDV))
   let C' : SmoothCap4D b := ⟨d,hdbij,disjoint_left.mpr (fun _ h hb => (hdV h).2 hb)⟩
   refine ⟨C',hdsub.trans ((hFsub 0).trans hD_U),
     fun p => (d.agrees_boundary p).trans (C.disc.agrees_boundary p).symm,?_,?_,?_⟩

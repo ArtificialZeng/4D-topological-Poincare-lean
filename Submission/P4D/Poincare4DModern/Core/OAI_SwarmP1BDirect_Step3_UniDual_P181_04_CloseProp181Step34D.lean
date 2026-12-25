@@ -155,7 +155,7 @@ private lemma p181BaseMinusRegInt_props {l : OG.κ} (T6 : P1BDirectRerootedSixLe
     refine ⟨Tower.child_subset (dec.h₂ i₁) i₂ (hReg_int2 hx).1, fun hb => ?_⟩
     exact (hReg_int2 hx).2 ((ha₂.contact i₂) ▸ ⟨subset_union_left ((dec.r₂ i₁).surface.attachingBoundary_subset_image hb), (hReg_int2 hx).1⟩)
   have hReg_sub_r3 : r₃.surface.parametrization '' r₃.surface.sites.regularInterior ⊆ r₃.surface.image :=
-    image_mono (fun _ hs => hs.1.1)
+    image_mono (by exact fun _ hs => hs.1.1)
   have hReg_W : r₃.surface.parametrization '' r₃.surface.sites.regularInterior ⊆ T6.W :=
     ((hReg_sub_r3.trans hr₃_sub_h2).trans hh2_sub).trans hh1_W
   have hDisj : Disjoint (p181BaseMinusRegInt T6 dec i₁ i₂)
@@ -1040,7 +1040,7 @@ theorem p1bStep3_uniDual_prop181_step3_uncond :
             let S3_b := ((P2.dec₂ b.1).r₃ h_b.2.1 h_b.2.2.1).surface
             have hReg_sub_S3 : (P2.T6₂ b.1).Φ '' (S3_b.parametrization '' S3_b.sites.regularInterior) ⊆
                 (P2.T6₂ b.1).Φ '' S3_b.image :=
-              image_mono (image_mono fun _ hs => hs.1.1)
+              image_mono (image_mono (by exact fun _ hs => hs.1.1))
             have hS3_sub_h2 : (P2.T6₂ b.1).Φ '' S3_b.image ⊆ (P2.T6₂ b.1).Φ '' ((P2.dec₂ b.1).h₂ h_b.2.1 h_b.2.2.1).support :=
               image_mono (((P2.dec₂ b.1).r₃ h_b.2.1 h_b.2.2.1).body.trans ((P2.dec₂ b.1).eq₃ h_b.2.1 h_b.2.2.1 ▸ Tower.stage _))
             have hS3_sub_base : (P2.T6₂ b.1).Φ '' S3_b.image ⊆ (P2.T6₂ b.1).baseCarrier :=

@@ -796,7 +796,7 @@ theorem w2_swarm_escape_strip_collinear_proj
     change e (strip.π_M4 (γ s)) = (splitLastEuc 4 (joinLastEuc 4 (e (strip.π_M4 (γ s)), F (γ s)))).1
     rw [splitLastEuc_joinLastEuc]
   have hcont_e : ContinuousOn (fun s => e (strip.π_M4 (γ s))) (Set.Icc t₀ t₁) :=
-    e.continuousOn.comp (hπ_cont.mono fun s hs => ⟨ht₀E.1.1.trans hs.1, hs.2.trans (min_le_left _ _)⟩)
+    e.continuousOn.comp (hπ_cont.mono (by exact fun s hs => ⟨ht₀E.1.1.trans hs.1, hs.2.trans (min_le_left _ _)⟩))
       fun s hs => (hδ_src s hs).2
   have he_eq : e (strip.π_M4 (γ t₁)) = e (strip.π_M4 (γ t₀)) := by
     ext j

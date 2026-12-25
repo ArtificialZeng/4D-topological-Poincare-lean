@@ -620,7 +620,7 @@ theorem p1bStep3_p181s3_s2p1_clear_one_stage1_branch
     ((isCompact_closedBall (0 : Euc2) 1).of_isClosed_subset
       ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
       (fun _ hw => mem_closedBall_zero_iff.mpr hw.2)).image_of_continuousOn
-      (hRaw_cd.continuousOn.mono fun _ hw => ⟨hd₀_rin.trans_le hw.1, hw.2.trans_lt hR₀_gt1⟩)
+      (hRaw_cd.continuousOn.mono (by exact fun _ hw => ⟨hd₀_rin.trans_le hw.1, hw.2.trans_lt hR₀_gt1⟩))
   have ha₁ : (Tower.attach dec.r₁ dec.h₁).Admissible := dec.eq₁ ▸ T6.admissible
   have hh1_adm : (dec.h₁ i₁).Admissible := ha₁.sub i₁
   have hh1_tow : (dec.h₁ i₁).support ⊆ T6.tower.support := fun x hx => by
@@ -665,7 +665,7 @@ theorem p1bStep3_p181s3_s2p1_clear_one_stage1_branch
   have hRout_gt1 : 1 < R_out := (one_lt_div hrin_pos).mpr hrfar_gt
   have hRout_lt : R_out < R_cur := (div_lt_iff₀ hrin_pos).mpr (lt_of_le_of_lt (min_le_right _ _) (by nlinarith))
   let A_out_far : Set M := raw '' {w : Euc2 | r_far ≤ ‖w‖ ∧ ‖w‖ ≤ 1}
-  have hAfar_sub_Aout : A_out_far ⊆ A_out := image_mono fun _ hw => ⟨hrfar_gt.le.trans hw.1, hw.2⟩
+  have hAfar_sub_Aout : A_out_far ⊆ A_out := image_mono (by exact fun _ hw => ⟨hrfar_gt.le.trans hw.1, hw.2⟩)
   have hAfar_cpt : IsCompact A_out_far :=
     ((isCompact_closedBall (0 : Euc2) 1).of_isClosed_subset
       ((isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const))
@@ -884,7 +884,7 @@ theorem p1bStep3_p181s3_s2p1_clear_one_stage1_branch
     rw [closure_union, closure_union, OG.isClosed_obstacleWExt.closure_eq, hKkr2_cpt.isClosed.closure_eq]
     have hreg_sub_h1 : T6.Φ '' ((dec.r₂ i₁).surface.parametrization '' (dec.r₂ i₁).surface.sites.regularInterior) ⊆
         T6.Φ '' (dec.h₁ i₁).support :=
-      image_mono ((image_mono fun _ hx => hx.1.1).trans
+      image_mono ((image_mono (by exact fun _ hx => hx.1.1)).trans
         (subset_union_left.trans (p1bStep3_h1_support_eq_r2_union_h2 dec i₁).symm.subset))
     refine Disjoint.union_left (Disjoint.union_left (hObdy_cl_disj.mono_right hreg_sub_h1)
       ((hΩbig_obs.mono_left hT6_h1_Ωbig).symm.mono_right hreg_sub_h1))

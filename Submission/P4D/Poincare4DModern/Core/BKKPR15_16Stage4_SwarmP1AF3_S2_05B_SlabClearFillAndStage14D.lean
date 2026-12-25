@@ -451,7 +451,7 @@ theorem f3s2_extraFull_stage1_exactDualClear
           ‖(p.1 : Euc 2) - (S1.C l).u j‖ < (S1.δ l).1 j ∧ (p.2 : Euc 2) ∈ OpenD2}) ⊆
         (S1.B.base l).F (S1.ρ l) '' (handleToEuc4 '' {p : StandardHandle |
           ‖(p.1 : Euc 2) - (S1.C l).u j‖ ≤ (S1.δ l).1 j}) :=
-        Set.image_mono (Set.image_mono fun _ hp => hp.1.le)
+        Set.image_mono (Set.image_mono (by exact fun _ hp => hp.1.le))
       exact Disjoint.union_right
         (hEx.1.mono hball ((Set.subset_iUnion (fun m =>
           SwarmV5.swarmRound2ModelExactNeckAndSlab Qv m) k).trans (subset_union_right.trans subset_union_left)))

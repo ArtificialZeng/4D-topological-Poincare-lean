@@ -113,7 +113,7 @@ theorem cdxUltra25_wide_openBody_clear_full_bB (m : Qv.Q.S.κ) :
 theorem cdxUltra25_wide_zero_openCaps_disj_lower (hg : B.g = 0) :
     Disjoint (B.C'.disc.framing '' handleInterior)
       (S1.T x.1).stage.toThickened.thickening :=
-  (widePush_open_lower_zero B hg).mono_left (Set.image_mono (fun _ hp => hp.1))
+  (widePush_open_lower_zero B hg).mono_left (Set.image_mono (by exact fun _ hp => hp.1))
 
 variable (CA : ∀ j : Fin B.g, SmoothCap4D (B.bA j))
     (CB : ∀ j : Fin B.g, SmoothCap4D (B.bB j))

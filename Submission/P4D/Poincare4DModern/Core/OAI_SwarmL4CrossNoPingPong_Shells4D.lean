@@ -1058,7 +1058,7 @@ theorem l4Cross_properThin_preOutletCap
     θ₀ := C.θ₀
     A_det := fun u h1 h2 => by
       rw [hFderiv_eq u h1]; exact C.A_det u (hd'_gt_d.trans h1) h2
-    θ₀_cd := C.θ₀_cd.mono fun u hu => ⟨hd'_gt_d.trans hu.1, hu.2⟩
+    θ₀_cd := C.θ₀_cd.mono (by exact fun u hu => ⟨hd'_gt_d.trans hu.1, hu.2⟩)
     θ₀_cos := fun u h1 h2 => by
       dsimp only
       rw [hOrient_eq, hSign, hFderiv_eq u h1]
@@ -1343,7 +1343,7 @@ theorem l4Cross_pushDown_off_fixedCaps_preserving_preCap
     A_det := fun u h1 h2 => by
       rw [hFderiv_eq u h1 h2]
       exact C.A_det u (hd_lt_d1.trans h1) (h2.trans hR1_lt_R)
-    θ₀_cd := C.θ₀_cd.mono fun u hu => ⟨hd_lt_d1.trans hu.1, hu.2.trans hR1_lt_R⟩
+    θ₀_cd := C.θ₀_cd.mono (by exact fun u hu => ⟨hd_lt_d1.trans hu.1, hu.2.trans hR1_lt_R⟩)
     θ₀_cos := fun u h1 h2 => by
       dsimp only
       rw [hOrient_eq, hSign'', hFderiv_eq u h1 h2]

@@ -653,7 +653,9 @@ theorem s24c_e2_push_step_at
   let S_α₀_out : Set ClosedD2 :=
     {v : ClosedD2 | v.1 ∉ Metric.ball v₀.1 r_u0 ∧ (α₀ = B.baseIdx i₀ → v.1 ∉ OpenStripF)}
   have hSα₀_cl : IsClosed S_α₀_out :=
-    (Metric.isOpen_ball.isClosed_compl.preimage continuous_subtype_val).inter (by
+    IsClosed.inter (s₁ := {v : ClosedD2 | v.1 ∉ Metric.ball v₀.1 r_u0})
+      (s₂ := {v : ClosedD2 | α₀ = B.baseIdx i₀ → v.1 ∉ OpenStripF})
+      (Metric.isOpen_ball.isClosed_compl.preimage continuous_subtype_val) (by
       by_cases h : α₀ = B.baseIdx i₀
       · simp only [h, true_imp_iff]; exact hOpenStripF.isClosed_compl.preimage continuous_subtype_val
       · simp only [h, false_imp_iff]; exact isClosed_univ)

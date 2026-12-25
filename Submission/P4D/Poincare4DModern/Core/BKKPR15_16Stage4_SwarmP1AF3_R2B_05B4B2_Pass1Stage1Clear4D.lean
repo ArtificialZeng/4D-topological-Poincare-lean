@@ -678,7 +678,7 @@ theorem r2b_stepC_pass1_clear_one_stage1_nobB
     let K_rim : Set M := F_str '' (euc2ProdToEuc4 '' (A_rim ×ˢ Metric.closedBall (0 : Euc 2) 1))
     have hKrim_cl : IsClosed K_rim :=
       (((hArim_cpt.prod (isCompact_closedBall (0 : Euc 2) 1)).image euc2ProdToEuc4CLM.continuous).image_of_continuousOn
-        (hFstr_cd.continuousOn.mono ((Set.image_mono (Set.prod_mono (fun _ h => h.1) subset_rfl)).trans hKret_sub))).isClosed
+        (hFstr_cd.continuousOn.mono ((Set.image_mono (Set.prod_mono (by exact fun _ h => h.1) subset_rfl)).trans hKret_sub))).isClosed
     have hf_disj_rim : Disjoint (f '' parabLens2D) K_rim := by
       rw [Set.disjoint_left]; rintro y hyf ⟨_, ⟨⟨u, v⟩, ⟨⟨huA, hbad⟩, hv⟩, rfl⟩, hEq⟩
       have huS : u ∈ S_u := ⟨euc2ProdToEuc4 (u, v), ⟨⟨(u, v), ⟨huA, hv⟩, rfl⟩, by show F_str (euc2ProdToEuc4 (u, v)) ∈ f '' parabLens2D; rwa [hEq]⟩, by
@@ -796,7 +796,7 @@ theorem r2b_stepC_pass1_clear_one_stage1_nobB
       · exact Metric.self_subset_thickening hr_inj0 K_ret ⟨p, hp, rfl⟩
       · exact (hProd_sub ⟨p, hp, rfl⟩).1
     obtain ⟨fb, hfb_c, hfb_b, hfb_d, hfb_s⟩ := r2b_single_chart_trimmed_pushdown
-      hUF_open hFstr_cd hFstr_bij (fun _ h => h.1) hAtrim_cpt hδu0 hε0
+      hUF_open hFstr_cd hFstr_bij (by exact fun _ h => h.1) hAtrim_cpt hδu0 hε0
       (fun z hz => hr_inj_sub (hProd_sub hz).1) hBig_inj hUf_open hLens_Uf hf_sm_cd
       (by rw [Set.disjoint_left]; rintro _ ⟨p, hp, rfl⟩ hK; exact Set.disjoint_left.mp W_sm.disj_K ⟨_, hMem_th p hp, rfl⟩ hK)
       (by rintro _ ⟨p, hp, rfl⟩; exact hW_sh _ ⟨_, hMem_th p hp, rfl⟩ : W_sm.wCore '' parabLens2D ⊆ U_shell)

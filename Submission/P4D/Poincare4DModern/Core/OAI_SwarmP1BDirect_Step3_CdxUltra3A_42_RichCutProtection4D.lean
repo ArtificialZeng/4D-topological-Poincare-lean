@@ -96,7 +96,7 @@ theorem cdxUltra3A_richCap7_disj_rootReg
       change w ∈ s.surface.parametrization '' s.surface.sites.regularInterior at hw
       have hwSub : w ∈ (d.h₂ j.1 j.2.1).support := by
         rw [d.eq₃]
-        exact Tower.stage _ (s.body (image_mono (fun _ hs => hs.1.1) hw))
+        exact Tower.stage _ (s.body (image_mono (by exact fun _ hs => hs.1.1) hw))
       have hzw : z = w := T6.injective
         (T6.base_sub (Or.inl (T6.tower.outlet_subset _ hz)))
         (T6.base_sub (Or.inl (cdxUltra3A_rich_h2_sub_tower P1 h hwSub)))

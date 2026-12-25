@@ -814,7 +814,7 @@ theorem v2Asm_prep_caps_against_fixed
         · exact disjoint_iUnion_left.mpr fun i => disjoint_iUnion_left.mpr fun q =>
             (hE_core_bdy q i₀).mono_left (by rintro _ ⟨p, hp, rfl⟩; dsimp only; rw [hp]; exact ⟨p.2, rfl⟩)
       have hd0_int : Disjoint (d0.disc.framing '' handleInterior) (Set.range (b_i i₀).map) :=
-        d0.open_disj_bdy.mono_left (image_mono fun _ hp => hp.1)
+        d0.open_disj_bdy.mono_left (image_mono (by exact fun _ hp => hp.1))
       obtain ⟨D₂, hD₂_sub, hD₂_int, hD₂_bij, hD₂_open, hD₂_Z, ⟨e₂, he₂⟩, -, hD₂_pair⟩ :=
         disc_make_transverse_to_discs_and_avoid orient orient.chartSign_locallyConstant
           (Fin.elim0 : Fin 0 → CInfFramedSphere M K) EAll hZ_fin hZ_bdy

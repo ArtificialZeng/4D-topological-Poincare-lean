@@ -1687,7 +1687,7 @@ theorem exists_close3_glued_parTorus_family
     seamParam := close3SeamHomeo b_q
     htor_open := isOpen_bij_fderiv_contMDiffOn ((hU1_open.union hU2_open).union hU3_open) hfRaw_cd
     htor_dom := hModel_sub
-    htor_cd := hfRaw_cd.mono fun _ h => h.1
+    htor_cd := hfRaw_cd.mono (by exact fun _ h => h.1)
     htor_bij := fun _ h => h.2
     htor_inj := hInj
     hseam_glue := fun p => by

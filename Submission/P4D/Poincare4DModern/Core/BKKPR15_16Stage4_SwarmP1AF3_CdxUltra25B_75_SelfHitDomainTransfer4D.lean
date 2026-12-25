@@ -206,9 +206,9 @@ theorem cdxUltra25B_pushDown_trimmed_core_along_given_arc
   let T := (D.disc.core '' R)
   let Lsup := F '' {z : Euc4 | z ∈ W ∧ (euc4ToEuc2Prod z).1 ∈ Uarc ∧ ‖(euc4ToEuc2Prod z).2‖ < r_out}
   let Qaxis := F '' {z : Euc4 | z ∈ W ∧ (euc4ToEuc2Prod z).2 = 0}
-  have hLsupV : Lsup ⊆ V := (image_mono (fun _ hz => (by exact hz.1))).trans hFWV
+  have hLsupV : Lsup ⊆ V := (image_mono (by exact fun _ hz => (by exact hz.1))).trans hFWV
   have hTQ : T ∩ Lsup ⊆ Qaxis := fun x hx =>
-    hTarget ⟨hx.1,(image_mono (fun _ hz => (by exact hz.1))) hx.2⟩
+    hTarget ⟨hx.1,(image_mono (by exact fun _ hz => (by exact hz.1))) hx.2⟩
   have hAone : A ∩ Lsup ∩ Qaxis ⊆ {D.zeroSheetPush (γ' 0)} := by
     rintro y ⟨⟨hyA,⟨z,hz,rfl⟩⟩,⟨w,hw,heq⟩⟩
     have hwz : w = z := by

@@ -315,7 +315,7 @@ lemma s31c_modelExactNeck_open_snd_gt {u : SphereS2} (hu : |u.1 2| < 1 / 2) :
     rcases lt_or_gt_of_ne (show s ≠ 0 by intro h0; rw [h0] at hsq; norm_num at hsq) with hneg | hpos
     · have hmono : StrictMonoOn swarmR2 (Set.Icc (-(1 / 2 : ℝ)) s) := by
         refine strictMonoOn_of_deriv_pos (convex_Icc _ _)
-          (contDiffOn_swarmR2.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+          (contDiffOn_swarmR2.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
           fun t ht => ?_
         rw [interior_Icc] at ht
         have ht_neg : t < 0 := by linarith [ht.2]
@@ -326,7 +326,7 @@ lemma s31c_modelExactNeck_open_snd_gt {u : SphereS2} (hu : |u.1 2| < 1 / 2) :
       exact hmono ⟨le_rfl, hs_gt.le⟩ ⟨hs_gt.le, le_rfl⟩ hs_gt
     · have hanti : StrictAntiOn swarmR2 (Set.Icc s (1 / 2 : ℝ)) := by
         refine strictAntiOn_of_deriv_neg (convex_Icc _ _)
-          (contDiffOn_swarmR2.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+          (contDiffOn_swarmR2.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
           fun t ht => ?_
         rw [interior_Icc] at ht
         have ht_pos : 0 < t := by linarith [ht.1]
@@ -427,7 +427,7 @@ lemma s31c_modelExactNeck_injOn :
       rcases le_abs.mp h1in with h1p | h1n <;> rcases le_abs.mp h2out with h2p | h2n
       · have hanti_r2 : StrictAntiOn swarmR2 (Set.Icc (495 / 1000 : ℝ) (1 / 2)) :=
           strictAntiOn_of_deriv_neg (convex_Icc _ _)
-            (contDiffOn_swarmR2.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+            (contDiffOn_swarmR2.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
             fun t ht => by
               rw [interior_Icc] at ht
               exact (deriv_swarmR2_ne_zero_of_sq_gt (by nlinarith [ht.1])
@@ -439,7 +439,7 @@ lemma s31c_modelExactNeck_injOn :
         linarith [Real.two_le_pi]
       · have hmono_r2 : StrictMonoOn swarmR2 (Set.Icc (-(1 / 2 : ℝ)) (-(495 / 1000))) :=
           strictMonoOn_of_deriv_pos (convex_Icc _ _)
-            (contDiffOn_swarmR2.continuousOn.mono fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+            (contDiffOn_swarmR2.continuousOn.mono (by exact fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩))
             fun t ht => by
               rw [interior_Icc] at ht
               exact (deriv_swarmR2_ne_zero_of_sq_gt (by nlinarith [ht.2])

@@ -1133,7 +1133,7 @@ theorem swarmW09C_sphere_recover_diffeo {K : Set M}
     let B_u' : Set (Euc 2) := B_u ∩ ((fA ∘ h_fn y) ⁻¹' goodOf (φ_fn y))
     have hcont_Bu : ContinuousOn (fA ∘ h_fn y) B_u :=
       (hha_cd.continuous.subtype_mk _).comp_continuousOn
-        ((hh_cd y).continuousOn.mono fun u hu => hu.1.1)
+        ((hh_cd y).continuousOn.mono (by exact fun u hu => hu.1.1))
     have hBu'_o : IsOpen B_u' := hcont_Bu.isOpen_inter_preimage hBu_o hga_o
     have hu0_Bu' : invOf y y ∈ B_u' :=
       ⟨hu0_Bu, by change fA (h_fn y (invOf y y)) ∈ goodOf (φ_fn y); rw [hfA_0]; exact ha_ga⟩

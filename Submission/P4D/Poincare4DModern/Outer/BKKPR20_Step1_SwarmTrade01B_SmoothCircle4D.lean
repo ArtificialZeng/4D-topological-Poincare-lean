@@ -177,7 +177,7 @@ private lemma exists_smooth_periodic_loop_of_arc_and_path_4d
   let f_raw : ℝ → M4 := fun t =>
     if t ≤ δ₀ then γ_arc (max (-δ₀) t) else f_mid t
   have harc_cont : ContinuousOn γ_arc (Set.Icc (-δ₀) δ₀) :=
-    harc_sm.continuousOn.mono fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    harc_sm.continuousOn.mono (by exact fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩)
   have hfmid_cont : Continuous f_mid := by
     refine continuous_if_le continuous_id continuous_const
       (β.continuous.comp hplin_cont).continuousOn
