@@ -10,6 +10,8 @@ unsafe def main (args : List String) : IO UInt32 := do
   let ictx := Parser.mkInputContext input file
   let (header, ps, msgs) ← Parser.parseHeader ictx
   let opts : Options := (({} : Options).set `autoImplicit false).set `pp.unicode.fun true
+  -- The kernel is skipped here: a slow file would hold up everything that imports it. ci/ci.sh checks it separately.
+  let opts := opts.set `debug.skipKernelTC true
   let (env, msgs) ← processHeader header opts msgs ictx (trustLevel := 1024) (mainModule := mod.toName)
   if msgs.hasErrors then
     for m in msgs.toList do IO.print (← m.toString)
