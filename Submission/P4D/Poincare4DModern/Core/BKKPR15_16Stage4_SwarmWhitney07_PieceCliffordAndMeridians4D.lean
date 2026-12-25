@@ -1694,6 +1694,7 @@ private lemma swarmW07_meridian_core_transverse_transfer
   rw [(hev.fun_comp e).fderiv_eq]
   simpa only [e, hpt] using htr hEq2
 
+set_option maxHeartbeats 1600000 in
 /-- **Master Bridge (`05` + `06C` + `07A` + `07B` + `07` + `08` → literal `P1APreparedStage3Output_piece` + canonical `P1APreparedStage3Output_v4`)**:
 Wires together:
 - Module `06C` (`swarmW06C_pieceExcision_of_cleanParabCharts`) for `excision`,

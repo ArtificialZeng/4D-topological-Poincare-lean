@@ -1253,8 +1253,11 @@ theorem exists_local_fiber_straighten_diffeo
           change loc_x.symm w ∈ loc.source
           rw [← hxw]; change loc_x.symm (loc_x x) ∈ loc.source
           rw [loc_x.left_inv hx_src_x]; exact hx_det.1⟩
+      have hl : (loc : Euc2 → Euc2) = h := hsf_h.toOpenPartialHomeomorph_coe
+      have hl_x : (loc_x : Euc2 → Euc2) = h := hsf_x.toOpenPartialHomeomorph_coe
       filter_upwards [hopen.mem_nhds hw_in] with z hz
-      exact loc.injOn (loc.map_target hz.1.1) hz.2 ((loc.right_inv hz.1.1).trans (loc_x.right_inv hz.1.2).symm)
+      exact loc.injOn (loc.map_target hz.1.1) hz.2 ((loc.right_inv hz.1.1).trans
+        ((loc_x.right_inv hz.1.2).symm.trans ((congrFun hl_x _).trans (congrFun hl _).symm)))
     exact (hcd_x.congr_of_eventuallyEq hev).contDiffWithinAt
   -- Define `g(w) := (euc4ToEuc2Prod (q_α (loc.symm w))).1`, `ContDiffOn ℝ ∞ g (ball 0 r_w1)` with `g 0 = u₀`!
   let g : Euc2 → Euc2 := fun w => (euc4ToEuc2Prod (q_α (loc.symm w))).1

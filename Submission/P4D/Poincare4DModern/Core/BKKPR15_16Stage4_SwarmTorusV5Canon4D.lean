@@ -1084,6 +1084,7 @@ private lemma v5_finite_self_transverse_cap
   refine (hS_fin.preimage hf.injOn).subset fun ⟨x, y⟩ ⟨hne, hEq⟩ =>
     ⟨x.2, y.2, fun hxy => hne (Subtype.ext hxy), by rwa [discCoreMap4D_eq_core, discCoreMap4D_eq_core]⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **Turnkey `v5_canon` Assembly (ZERO 1-cap contraction required)**:
 Converts ANY `(S3 : SwarmW09Stage3Package η_fill P)` and `(Caps : SwarmV5TubedCapsPackage S3)`
 directly into `{Qv : P1APreparedStage3Output_v5 η_fill P // Qv.Q.S = S3.S ∧ SwarmCliffordModelLiftEq_v5 Qv}`! -/

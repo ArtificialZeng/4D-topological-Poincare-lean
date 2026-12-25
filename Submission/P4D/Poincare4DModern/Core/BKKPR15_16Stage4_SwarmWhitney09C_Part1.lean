@@ -487,6 +487,7 @@ theorem swarmW09C_selfPair_of_split
       c.1.1.1 (invB c).1.1.1 c.1.1.2 (invB c).1.1.2 c.1.2.2 (invB c).1.2.2 H hTop hBot hLeft hRight
     exact ⟨D, hDbdy, hAvoid.mono_left hDsub, hSmall.mono hDsub⟩
 
+set_option maxHeartbeats 1600000 in
 /-- **Master Core-Aligned Canonical Assembly**: converts any `(S3 : SwarmW09Stage3Package η_fill P)`
 and `(Caps : SwarmW09CTubedCapsPackage S3)` directly into literal `P1APreparedStage3Output_v4`
 with `Qv.Q.S = S3.S` and `SwarmCliffordModelLiftEq Qv`. -/
