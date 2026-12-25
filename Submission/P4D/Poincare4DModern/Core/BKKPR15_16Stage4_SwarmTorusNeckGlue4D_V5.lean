@@ -2660,7 +2660,7 @@ theorem exists_glued_neck_torus_chart_4d
       refine hMem_openDom hρ'0 hρ'le (Or.inl (Or.inl hzn)) ?_
       have hV_col : IsOpen (U_neck ∩ {y | ‖(euc4ToEuc2Prod (torusChordInv y)).1‖ < 1 / 4 + 1 / 1024}) :=
         (euc4FstCLM.continuous.norm.comp_continuousOn
-          (contDiffOn_torusChordInv.continuousOn.mono fun _ hy => hy.1)).isOpen_inter_preimage
+          (contDiffOn_torusChordInv.continuousOn.mono fun _ hy => (by exact hy.1))).isOpen_inter_preimage
           hUneck_open (isOpen_lt continuous_id continuous_const)
       have hz_col : z ∈ U_neck ∩ {y | ‖(euc4ToEuc2Prod (torusChordInv y)).1‖ < 1 / 4 + 1 / 1024} :=
         ⟨hzn, by change ‖(euc4ToEuc2Prod (torusChordInv z)).1‖ < 1 / 4 + 1 / 1024

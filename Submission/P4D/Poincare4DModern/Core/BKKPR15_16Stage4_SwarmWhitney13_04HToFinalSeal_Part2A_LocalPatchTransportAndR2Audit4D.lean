@@ -509,7 +509,7 @@ theorem swarmW13_locallyFinite_starUnion {κ α : Type*}
       intro y _
       obtain ⟨W, hW_nhds, hW_fin⟩ := hA_lf y
       obtain ⟨V, hVW, hVo, hyV⟩ := _root_.mem_nhds_iff.mp hW_nhds
-      exact ⟨V, hVo, hyV, hW_fin.subset fun l hl => hl.mono fun z hz => ⟨hz.1, hVW hz.2⟩⟩
+      exact ⟨V, hVo, hyV, hW_fin.subset fun l hl => hl.mono fun z hz => ⟨(by exact hz.1), hVW (by exact hz.2)⟩⟩
     choose V hVo hyV hVfin using fun y : B k => hcov y.1 y.2
     obtain ⟨s, hs⟩ := (hB_cpt k).elim_finite_subcover (fun y : B k => V y) (fun y => hVo y)
       fun y hy => Set.mem_iUnion.mpr ⟨⟨y, hy⟩, hyV ⟨y, hy⟩⟩

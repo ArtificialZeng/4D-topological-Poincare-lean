@@ -1389,7 +1389,7 @@ theorem swarmW09C_symRawMerA_unique_hit
         have h4lt : (4 : ℝ) < C.radius / C.scale := (lt_div_iff₀ C.scale_pos).mpr hR
         exact C.scaledEmbed_isOpen_of_subset_ball
           (Metric.isOpen_ball.inter (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).continuous continuous_const))
-          (Set.inter_subset_left.trans (Metric.ball_subset_ball h4lt.le))
+          (fun _ h => Metric.ball_subset_ball h4lt.le h.1)
       have hy₀_mem : discCoreMap4D (S.F' i) y₀.1 ∈
           C.scaledEmbed '' {z : Euc4 | z ∈ Metric.ball (0 : Euc4) 4 ∧ z 2 < 0} := by
         rw [discCoreMap4D_eq_core, hy₀]; exact ⟨z₀, ⟨hz₀_ball4, by simp [z₀]⟩, rfl⟩
@@ -1583,7 +1583,7 @@ theorem swarmW09C_symRawMerB_unique_hit
         have h4lt : (4 : ℝ) < C.radius / C.scale := (lt_div_iff₀ C.scale_pos).mpr hR
         exact C.scaledEmbed_isOpen_of_subset_ball
           (Metric.isOpen_ball.inter (isOpen_lt (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 4)).continuous continuous_const))
-          (Set.inter_subset_left.trans (Metric.ball_subset_ball h4lt.le))
+          (fun _ h => Metric.ball_subset_ball h4lt.le h.1)
       have hy₀_mem : discCoreMap4D (S.F' i) y₀.1 ∈
           C.scaledEmbed '' {z : Euc4 | z ∈ Metric.ball (0 : Euc4) 4 ∧ z 0 < 0} := by
         rw [discCoreMap4D_eq_core, hy₀]; exact ⟨z₀, ⟨hz₀_ball4, by simp [z₀]⟩, rfl⟩

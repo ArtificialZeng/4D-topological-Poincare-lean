@@ -1119,6 +1119,9 @@ lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
     show a4ModelStage.baseMap (euc2ProdToEuc4 (w, v)) ∈ a4TorusAnnulusDom
     rw [a4ModelStage_baseMap_apply, hz_raw]
     exact a4TorusAnnulusDom_of_mem_tubNhd (a4CliffordTwist_mem_tubNhd hraw_dom)
+  -- Write the point in one way only: comparing two spellings would unfold the whole model.
+  have hw_def : (‖u‖ ^ 2)⁻¹ • u = w := rfl
+  rw [hw_def]
   refine ⟨hmem_sw, ?_⟩
   unfold swarmModelPunctureExt
   rw [swarmRawPunctureExt_eq_a4 hu_hi hv, swarmModelStage_baseMap_apply, a4ModelStage_baseMap_apply,

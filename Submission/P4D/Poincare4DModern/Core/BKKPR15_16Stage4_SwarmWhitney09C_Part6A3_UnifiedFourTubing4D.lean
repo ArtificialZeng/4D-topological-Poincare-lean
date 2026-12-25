@@ -2167,8 +2167,8 @@ theorem swarmW09C_exists_unifiedFourTubing
       ((fun lt => (y_hit lt).1) '' {lt : S.κ × Fin 4 | swarmW09CFourTarget QNF lt = i ∧ lt ≠ kt}) ∪
       ((fun lt => (x_end lt).1) '' {lt : S.κ × Fin 4 | swarmW09CFourTarget QNF lt = i ∧ lt ≠ kt})
     have hQ_fin : Q_other.Finite :=
-      (((hFib_fin i).subset fun _ h => h.1).image _).union
-        (((hFib_fin i).subset fun _ h => h.1).image _)
+      (((hFib_fin i).subset fun _ h => (by exact h.1)).image _).union
+        (((hFib_fin i).subset fun _ h => (by exact h.1)).image _)
     obtain ⟨M_q, D_obs, hDo_sub, hDo_pw, hDo_ends, hDo_ext, hDo_cov⟩ :=
       p6a3_append_point_discs (E_disc i) (hE_sub i) (hE_pw i)
         (hy_notE kt) (hxend_notE kt) hQ_fin
