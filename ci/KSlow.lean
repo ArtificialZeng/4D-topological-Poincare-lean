@@ -17,8 +17,8 @@ def ms (type value : Expr) : MetaM Nat := do
   | .error .deterministicTimeout => return 999999
   | .error .deepRecursion => return 888888
   | .error e => logInfo m!"kernel: {e.toMessageData {}}"; return 0
-def test (e : Expr) : MetaM Nat := do
-  let type ← inferType e
+def test (e : Expr) (expected? : Option Expr := none) : MetaM Nat := do
+  let type ← match expected? with | some t => pure t | none => inferType e
   let lctx ← getLCtx
   let fv := (lctx.getFVarIds.filter fun f => !(lctx.get! f).isAuxDecl).map Expr.fvar
   -- keep only what is needed, closed under dependencies
@@ -40,17 +40,24 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
   | .mdata _ b => go lim depth b
   | .lam .. => lambdaLetTelescope e fun _ b => go lim depth b
   | .letE n t v b nd =>
-    if !(← isType v) && (← test v) > lim then
-      logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
+    if !(← isType v) && (← test v t) > lim then
+      if (← test v) > lim then logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
+      else logInfo m!"@@MISMATCH depth {depth} have {n}\nstated: {t}\nproved: {← inferType v}"
     withLetDecl n t v (nondep := nd) fun x => go lim depth (b.instantiate1 x)
   | _ =>
     unless e.isApp do return
     let mut hit := false
+    let mut fty ← inferType e.getAppFn
     for a in e.getAppArgs do
+      unless fty.isForall do fty ← whnf fty
+      let dom := if fty.isForall then fty.bindingDomain! else fty
+      fty := if fty.isForall then fty.bindingBody!.instantiate1 a else fty
       if a.isApp || a.isLambda || a.isLet || a.isMData then
         if ← (try return !(← isType a) catch _ => pure false) then
-          let t ← test a
-          if t > lim then hit := true; go lim (depth+1) a
+          if (← test a dom) > lim then
+            hit := true
+            if (← test a) > lim then go lim (depth+1) a
+            else logInfo m!"@@MISMATCH depth {depth} argument of {e.getAppFn}\nexpected: {dom}\nactual: {← inferType a}\nterm: {a}"
     let f := e.getAppFn
     if f.isLambda then
       hit := true; go lim depth f
@@ -59,15 +66,15 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
 def run (n : Name) (lim : Nat := 3000) : MetaM Unit := do
   let some c := (← getEnv).find? n | throwError "no {n}"
   let some v := c.value? (allowOpaque := true) | throwError "no value"
-  logInfo m!"{n}: total {← ms c.type v} ms"
-  go lim 0 v
+  let t ← ms c.type v
+  if t > lim then logInfo m!"{n}: total {t} ms"; go lim 0 v
 end KSlow
 namespace KSlow
 open Lean Meta
 def runS (s : String) (lim : Nat := 3000) : MetaM Unit := do
   let mut found := #[]
   for (n, c) in (← getEnv).constants.map₂.toList do
-    if ((privateToUserName? n).getD n).toString.endsWith s && (c.value? (allowOpaque := true)).isSome then found := found.push n
+    if (((privateToUserName? n).getD n).toString.splitOn s).length > 1 && (c.value? (allowOpaque := true)).isSome then found := found.push n
   if found.isEmpty then logInfo m!"KSlow: {s} not found"
   for n in found do run n lim
 end KSlow
