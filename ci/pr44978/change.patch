@@ -1,0 +1,147 @@
+diff --git a/Mathlib/Analysis/Normed/Module/FiniteDimension.lean b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean
+index d340c75d..81f9f9e3 100644
+--- a/Mathlib/Analysis/Normed/Module/FiniteDimension.lean
++++ b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean
+@@ -254,63 +254,6 @@ theorem ContinuousLinearMap.isOpen_injective [FiniteDimensional 𝕜 E] :
+   exact ⟨(K⁻¹ - ‖φ - φ₀‖₊)⁻¹, inv_pos_of_pos (tsub_pos_of_lt hφ),
+     H.add_sub_lipschitzWith (φ - φ₀).lipschitzWith hφ⟩
+ 
+-/-- A continuous family of injective linear maps with finite-dimensional source has a uniform
+-positive lower bound on a compact parameter set. -/
+-theorem IsCompact.exists_pos_le_norm_apply [FiniteDimensional 𝕜 E]
+-    {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsCompact s)
+-    {A : X → E →L[𝕜] F} (hA : ContinuousOn A s)
+-    (hinj : ∀ x ∈ s, Function.Injective (A x)) :
+-    ∃ m > 0, ∀ x ∈ s, ∀ u : E, m * ‖u‖ ≤ ‖A x u‖ := by
+-  refine hs.induction_on (p := fun t ↦ ∃ m > 0, ∀ x ∈ t, ∀ u : E,
+-    m * ‖u‖ ≤ ‖A x u‖) ⟨1, zero_lt_one, by simp⟩ ?_ ?_ ?_
+-  · rintro t u htu ⟨m, hm, hbound⟩
+-    exact ⟨m, hm, fun x hx ↦ hbound x (htu hx)⟩
+-  · rintro t u ⟨m, hm, hmt⟩ ⟨n, hn, hnu⟩
+-    refine ⟨min m n, lt_min hm hn, fun x hx v ↦ ?_⟩
+-    rcases hx with hx | hx
+-    · exact (mul_le_mul_of_nonneg_right (min_le_left _ _) (norm_nonneg v)).trans (hmt x hx v)
+-    · exact (mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg v)).trans (hnu x hx v)
+-  · intro x hx
+-    obtain ⟨K, hK, hKA⟩ := (A x).toLinearMap.exists_antilipschitzWith
+-      (LinearMap.ker_eq_bot.mpr (hinj x hx))
+-    have hK' : 0 < (K : ℝ) := hK
+-    have hlower (v : E) : (K : ℝ)⁻¹ * ‖v‖ ≤ ‖A x v‖ := by
+-      have h := mul_le_mul_of_nonneg_left ((A x).bound_of_antilipschitz hKA v)
+-        (inv_nonneg.mpr hK'.le)
+-      simpa only [← mul_assoc, inv_mul_cancel₀ hK'.ne', one_mul] using h
+-    let m := (K : ℝ)⁻¹ / 2
+-    have hm : 0 < m := half_pos (inv_pos.mpr hK')
+-    refine ⟨{y | ‖A y - A x‖ < m}, ?_, m, hm, ?_⟩
+-    · change ∀ᶠ y in 𝓝[s] x, ‖A y - A x‖ < m
+-      exact ((hA x hx).tendsto.eventually (ball_mem_nhds (A x) hm)).mono
+-        fun y hy ↦ by simpa only [mem_ball, dist_eq_norm] using hy
+-    · intro y hy v
+-      have hop := (A x - A y).le_opNorm v
+-      rw [sub_apply, norm_sub_rev (A x) (A y)] at hop
+-      have htri := norm_le_norm_sub_add (A x v) (A y v)
+-      have hsmall := mul_le_mul_of_nonneg_right hy.le (norm_nonneg v)
+-      have hlow := hlower v
+-      dsimp [m] at hsmall ⊢
+-      linarith
+-
+-/-- A single perturbation bound preserves injectivity throughout a compact continuous family
+-of injective linear maps with finite-dimensional source. -/
+-theorem IsCompact.exists_pos_forall_injective_of_norm_sub_lt [FiniteDimensional 𝕜 E]
+-    {X : Type*} [TopologicalSpace X] {s : Set X} (hs : IsCompact s)
+-    {A : X → E →L[𝕜] F} (hA : ContinuousOn A s)
+-    (hinj : ∀ x ∈ s, Function.Injective (A x)) :
+-    ∃ ε > 0, ∀ B : X → E →L[𝕜] F,
+-      (∀ x ∈ s, ‖B x - A x‖ < ε) → ∀ x ∈ s, Function.Injective (B x) := by
+-  obtain ⟨m, hm, hlower⟩ := hs.exists_pos_le_norm_apply hA hinj
+-  refine ⟨m, hm, fun B hB x hx u v huv ↦ ?_⟩
+-  by_contra hne
+-  have hpos : 0 < ‖u - v‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
+-  have hzero : B x (u - v) = 0 := by rw [map_sub, huv, sub_self]
+-  have hop := (B x - A x).le_opNorm (u - v)
+-  simp only [sub_apply, hzero, zero_sub, norm_neg] at hop
+-  exact (not_lt_of_ge ((hlower x hx (u - v)).trans hop))
+-    (mul_lt_mul_of_pos_right (hB x hx) hpos)
+-
+ open ContinuousLinearMap
+ 
+ /-- Continuous linear equivalence between continuous linear functions `𝕜ⁿ → E` and `Eⁿ`.
+diff --git a/Mathlib/Analysis/Normed/Operator/NNNorm.lean b/Mathlib/Analysis/Normed/Operator/NNNorm.lean
+index bf6ed36a..5a5261f2 100644
+--- a/Mathlib/Analysis/Normed/Operator/NNNorm.lean
++++ b/Mathlib/Analysis/Normed/Operator/NNNorm.lean
+@@ -166,6 +166,59 @@ protected theorem lipschitzWith (e : E ≃SL[σ₁₂] F) : LipschitzWith ‖(e
+ 
+ end ContinuousLinearEquiv
+ 
++section Antilipschitz
++
++/-- A continuous linear map sufficiently close to an antilipschitz one is antilipschitz. -/
++theorem AntilipschitzWith.of_nnNorm_sub_lt {f g : E →SL[σ₁₂] F} {K : ℝ≥0}
++    (hf : AntilipschitzWith K f) (hfg : ‖g - f‖₊ < K⁻¹) :
++    AntilipschitzWith (K⁻¹ - ‖g - f‖₊)⁻¹ g :=
++  hf.add_sub_lipschitzWith (g - f).lipschitzWith hfg
++
++/-- If `f` is an antilipschitz continuous linear map, then all continuous linear maps in a
++neighbourhood of `f` are antilipschitz with a common constant. -/
++theorem AntilipschitzWith.exists_eventually_nhds {f : E →SL[σ₁₂] F} {K : ℝ≥0}
++    (hf : AntilipschitzWith K f) :
++    ∃ K' : ℝ≥0, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
++  have hK : 0 < (K + 1)⁻¹ := by positivity
++  refine ⟨((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, ?_⟩
++  filter_upwards [eventually_nnNorm_sub_lt f (half_pos hK)] with g hg
++  refine ((hf.weaken le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK))).weaken ?_
++  gcongr
++  exact tsub_pos_of_lt (half_lt_self hK)
++
++variable {X : Type*} [TopologicalSpace X] {s : Set X} {A : X → E →SL[σ₁₂] F}
++
++/-- If each member of a continuous family of continuous linear maps over a compact set is
++antilipschitz, then they are all antilipschitz with a common constant. -/
++theorem IsCompact.exists_antilipschitzWith (hs : IsCompact s) (hA : ContinuousOn A s)
++    (h : ∀ x ∈ s, ∃ K, AntilipschitzWith K (A x)) :
++    ∃ K, ∀ x ∈ s, AntilipschitzWith K (A x) := by
++  refine hs.induction_on (p := fun t ↦ ∃ K, ∀ x ∈ t, AntilipschitzWith K (A x))
++    ⟨0, by simp⟩ (fun t u htu ⟨K, hK⟩ ↦ ⟨K, fun x hx ↦ hK x (htu hx)⟩) ?_ fun x hx ↦ ?_
++  · rintro t u ⟨K, hK⟩ ⟨L, hL⟩
++    exact ⟨max K L, fun x hx ↦ hx.elim (fun hx ↦ (hK x hx).weaken (le_max_left _ _))
++      fun hx ↦ (hL x hx).weaken (le_max_right _ _)⟩
++  · obtain ⟨K, hK⟩ := h x hx
++    obtain ⟨K', hK'⟩ := hK.exists_eventually_nhds
++    exact ⟨_, (hA x hx).eventually hK', K', fun y hy ↦ hy⟩
++
++/-- If each member of a continuous family of continuous linear maps over a compact set is
++antilipschitz, then all maps uniformly close to the family are antilipschitz with a common
++constant. -/
++theorem IsCompact.exists_antilipschitzWith_of_norm_sub_lt (hs : IsCompact s)
++    (hA : ContinuousOn A s) (h : ∀ x ∈ s, ∃ K, AntilipschitzWith K (A x)) :
++    ∃ ε > 0, ∃ K, ∀ x ∈ s, ∀ g : E →SL[σ₁₂] F, ‖g - A x‖ < ε → AntilipschitzWith K g := by
++  obtain ⟨K, hK⟩ := hs.exists_antilipschitzWith hA h
++  have hK' : 0 < (K + 1)⁻¹ := by positivity
++  refine ⟨((K + 1)⁻¹ / 2 : ℝ≥0), NNReal.coe_pos.2 (half_pos hK'),
++    ((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, fun x hx g hg ↦ ?_⟩
++  have hg : ‖g - A x‖₊ < (K + 1)⁻¹ / 2 := hg
++  refine (((hK x hx).weaken le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK'))).weaken ?_
++  gcongr
++  exact tsub_pos_of_lt (half_lt_self hK')
++
++end Antilipschitz
++
+ end NontriviallySemiNormed
+ 
+ section DenselyNormedDomain
+diff --git a/Mathlib/Topology/MetricSpace/Antilipschitz.lean b/Mathlib/Topology/MetricSpace/Antilipschitz.lean
+index 7d6977db..171be518 100644
+--- a/Mathlib/Topology/MetricSpace/Antilipschitz.lean
++++ b/Mathlib/Topology/MetricSpace/Antilipschitz.lean
+@@ -104,6 +104,10 @@ protected theorem injective {X : Type*} {Y : Type*} [EMetricSpace X] [PseudoEMet
+     {K : ℝ≥0} {f : X → Y} (hf : AntilipschitzWith K f) : Function.Injective f := fun x y h => by
+   simpa only [h, edist_self, mul_zero, edist_le_zero] using hf x y
+ 
++protected theorem weaken (hf : AntilipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') :
++    AntilipschitzWith K' f :=
++  fun x y ↦ (hf x y).trans <| by gcongr
++
+ theorem mul_le_edist (hf : AntilipschitzWith K f) (x y : X) :
+     (K : ℝ≥0∞)⁻¹ * edist x y ≤ edist (f x) (f y) := by
+   rw [mul_comm, ← div_eq_mul_inv]

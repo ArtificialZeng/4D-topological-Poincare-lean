@@ -1,0 +1,36 @@
+# Checks the planned change to mathlib4 PR #44978 against the current head of that pull request.
+name: pr44978
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: ['ci/pr44978/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: this
+      - uses: actions/checkout@v7
+        with:
+          repository: leanprover-community/mathlib4
+          ref: refs/pull/44978/head
+          path: m
+          fetch-depth: 2
+      - run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /tmp
+          /tmp/elan-init -y --default-toolchain "$(cat m/lean-toolchain)"; echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: m
+        run: git log -1 --format=%H; lake exe cache get
+      - working-directory: m
+        run: |
+          git apply ../this/ci/pr44978/change.patch && git status --short
+          lake build Mathlib.Analysis.Normed.Module.FiniteDimension 2>&1 | tail -60
+      - working-directory: m
+        run: lake env lean ../this/ci/pr44978/Check.lean
+      - working-directory: m
+        run: lake exe lint-style; lake exe mk_all --check || true
