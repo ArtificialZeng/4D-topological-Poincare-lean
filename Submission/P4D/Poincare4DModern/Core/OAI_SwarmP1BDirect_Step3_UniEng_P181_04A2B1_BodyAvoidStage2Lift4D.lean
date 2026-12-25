@@ -304,7 +304,7 @@ private lemma u04A2B1_replace_children_rot_general
     u04A2B1_replace_children_general H.rotNegPiDivTwo hα hρ0 hρ32
       chA chB hchA_body hchB_body hS'_sub_cov hchA_open_disj hchB_open_disj
   let hEqB := b.rotNegPiDivTwo_subDisc_eq_subDiscRot hα16 hρ0 hρ32
-  let G_sub : SmoothModelGrope4D (b.subDiscRot hα16 hρ0 hρ32) 2 := G_pre.castBoundary hEqB
+  let G_sub : SmoothModelGrope4D (b.subDiscRot hα16 hρ0 hρ32) 2 := SmoothModelGrope4D.castBoundary G_pre hEqB
   have hBody_sub : SmoothModelGrope4D.bodyCarrier G_sub ⊆
       SmoothModelGrope4D.bodyCarrier (H.subGropeRot hα hρ0 hρ32).1 := by
     dsimp only [G_sub, SmoothModelGrope4D.subGropeRot]

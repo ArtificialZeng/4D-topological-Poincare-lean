@@ -1392,7 +1392,7 @@ lemma SmoothModelGrope4D.castBoundary_rfl
     {K : Set M} {h : ℕ} {b : FramedDiskBoundary M K} (G : SmoothModelGrope4D b h) (heq : b = b) :
     G.castBoundary heq = G := by
   unfold SmoothModelGrope4D.castBoundary
-  exact eq_of_heq (Subtype.property _)
+  exact eq_of_heq (Classical.choice (α := {G' : SmoothModelGrope4D b h // HEq G' G}) _).2
 
 lemma castBoundary_bodyCarrier
     {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
