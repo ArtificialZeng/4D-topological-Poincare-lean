@@ -1,15 +1,4 @@
 {
-"Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D": {
-"sha": "3e6fa1a4c7a3442e987aaf35ffbe84d0622728adcffa1e1bad71094e1e4f1e4c",
-"ok": true,
-"n": 1,
-"sec": 296,
-"mem": 6.2,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR17_18SmoothSurgeryOps4D.lean:1395:18: error: Application type mismatch: The argument\n  Subtype.property ?m.40\nhas type\n  ?m.39 ↑?m.40\nbut is expected to have type\n  ↑(Classical.choice ⋯) ≍ G\nin the application\n  eq_of_heq (Subtype.property ?m.40)\n@@DONE 1\n",
-"t": 1798200123.5276017,
-"run": "51773012528",
-"k": true
-},
 "Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_01_Stage6Lift4D": {
 "sha": "ff27745dbba9a27fe2b9b783f6cf16319795ad6c0aafa3c20664b8e92c324e29",
 "ok": true,
@@ -22,13 +11,13 @@
 "k": true
 },
 "Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D": {
-"sha": "f79ef2cfcae3f6a6b3aa05ab9172ec586da8456e6ba5155d80171c292c27c3bd",
+"sha": "c9a9fcf188732ab7d2f5140e5fa28484ac4b39985a6be43ec382bb1b16fd0265",
 "ok": true,
 "n": 2,
-"sec": 960,
-"mem": 10.5,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D.lean:241:14: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D.lean:271:14: error: (kernel) unknown constant '_private.Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D.0.Poincare4DModern.Core.close3A_subGropeRot_carrier_subset'\n@@DONE 2\n",
-"t": 1798198482.5829394,
+"sec": 1262,
+"mem": 9.4,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D.lean:268:6: error(lean.unknownIdentifier): Unknown identifier `castBoundary_bodyCarrier`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/OAI_SwarmP1BDirect_Step3_Close3A_02A_CoreAvoidKeptGA4D.lean:253:98: error: unsolved goals\nM : Type\ninst✝² : MetricSpace M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nK : Set M\nb : FramedDiskBoundary M K\nd : ℕ\nH : SmoothModelGrope4D b (d + 1)\nβ ρ_s : ℝ\nhβ : |β| ≤ gropeShiftBound (d + 1)\nhρs0 : 0 < ρ_s\nhρ32 : ρ_s ≤ 1 / 32\nhβ200 : |β| ≤ 1 / 200 := LE.le.trans hβ (gropeShiftBound_le_200 (d + 1))\nhβA : |Real.arcsin (8 * β)| ≤ gropeShiftBound d := abs_arcsin_eight_le_gropeShiftBound hβ\nhβB : |(-Real.arcsin (8 * β))| ≤ gropeShiftBound d :=\n  Eq.mpr (id (congrArg (fun _a ↦ _a ≤ gropeShiftBound d) (abs_neg (Real.arcsin (8 * β))))) hβA\nhcarrier_union :\n  ∀ {b' : FramedDiskBoundary M K} (H' : SmoothModelGrope4D b' (d + 1)),\n    H'.carrier ⊆\n      (H'.stage.toThickened.thickening ∪ ⋃ j, SmoothModelGrope4D.carrier (H'.childA j)) ∪\n        ⋃ j, SmoothModelGrope4D.carrier (H'.childB j)\n⊢ (⋯ ▸ ↑(H.rotNegPiDivTwo.subGrope hβ hρs0 hρ32)).bodyCarrier ∪\n      (⋯ ▸ ↑(H.rotNegPiDivTwo.subGrope hβ hρs0 hρ32)).capsCarrier ⊆\n    ((H.stage.rotNegPiDivTwo.subStage hβ200 hρs0 hρ32).toThickened.thickening ∪\n        ⋃ j,\n          (↑(SmoothModelGrope4D.subGrope (H.childA j) hβA hρs0 hρ32)).bodyCarrier ∪\n            (↑(SmoothModelGrope4D.subGrope (H.childA j) hβA hρs0 hρ32)).capsCarrier) ∪\n      ⋃ j,\n        (↑(SmoothModelGrope4D.subGrope (H.childB j) hβB hρs0 hρ32)).bodyCarrier ∪\n          (↑(SmoothModelGrope4D.subGrope (H.childB j) hβB hρs0 hρ32)).capsCarrier\n@@DONE 2\n",
+"t": 1798201417.5774343,
 "run": "51773012528",
 "k": true
 },
@@ -109,6 +98,17 @@
 "run": "51773012528",
 "k": true
 },
+"Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniEng_P181_04A2A_ExtSubGropeFactory4D": {
+"sha": "c0b5d2b6cd5e38daf0217ca33f20eb2be62cbbda6ebc493af2e4b41265e8ade8",
+"ok": false,
+"n": 1,
+"sec": 2701,
+"mem": 9.5,
+"log": "\n@@EXIT 99",
+"t": 1798201464.7872803,
+"run": "51773012528",
+"k": true
+},
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub32Asm_04C_Pass2BClose4D": {
 "sha": "06817f61ea16f2b3747cf00693bd5841b2fa8366b399921c0a252e849b4940e5",
 "ok": true,
@@ -161,6 +161,17 @@
 "mem": 10.0,
 "log": "\n@@EXIT 99",
 "t": 1798201223.8000302,
+"run": "51773012528",
+"k": true
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_04_UniversalGermExpandAndZeroWallP1Base4D": {
+"sha": "08a8682befd39524073c832c06dba125f7438480ffb7913c1acb3f4f95324c29",
+"ok": true,
+"n": 2,
+"sec": 670,
+"mem": 8.1,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_04_UniversalGermExpandAndZeroWallP1Base4D.lean:123:8: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_SwMultiGlue_04_UniversalGermExpandAndZeroWallP1Base4D.lean:455:8: error: (kernel) unknown constant 'Poincare4DModern.Core.swMultiGlue04_universal_chart_pointHit_to_fullFramed_germ'\n@@DONE 2\n",
+"t": 1798201244.2841005,
 "run": "51773012528",
 "k": true
 }
