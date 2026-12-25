@@ -163,8 +163,8 @@ private theorem step1_extend_tripleFree_one
     by_cases hk : k₁ = k₂
     · subst hk
       exact ((hE_sfin k₁).subset fun p hp =>
-        ⟨fun h => hp.1 (by rw [h]), hp.2⟩).image _
-    · exact ((hE_pfin k₁ k₂ hk).subset fun p hp => hp.2).image _
+        ⟨fun h => (by exact hp.1) (by rw [h]), (by exact hp.2)⟩).image _
+    · exact ((hE_pfin k₁ k₂ hk).subset fun p hp => (by exact hp.2)).image _
   have hZ_bdy : Disjoint Z (Set.range b_new.map) :=
     disjoint_iUnion_left.mpr fun k₁ => disjoint_iUnion_left.mpr fun k₂ =>
       (hE_bnew k₁).mono_left (by rintro _ ⟨p, _, rfl⟩; exact (E k₁).disc.range_core_subset ⟨p.1, rfl⟩)

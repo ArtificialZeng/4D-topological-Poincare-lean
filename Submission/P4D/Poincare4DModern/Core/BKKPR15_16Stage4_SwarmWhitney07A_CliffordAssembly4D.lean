@@ -1594,7 +1594,7 @@ theorem swarmW07_meridianA_unique_sheet_hit
         have h4lt : (4 : ℝ) < C.radius / C.scale := (lt_div_iff₀ C.scale_pos).mpr hR
         exact C.scaledEmbed_isOpen_of_subset_ball
           (Metric.isOpen_ball.inter (isOpen_lt continuous_const (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).continuous))
-          (Set.inter_subset_left.trans (Metric.ball_subset_ball h4lt.le))
+          (fun _ h => Metric.ball_subset_ball h4lt.le h.1)
       have hz₀_2pos : 0 < z₀ 2 := by
         have hpos := (swarmModelMeridianA_framing_pos (x₀, ⟨0, mem_closedBall_self zero_le_one⟩)).1
         change (swarmModelMeridianA.core x₀) 2 > 0 at hpos; rwa [hz₀_core] at hpos
@@ -1698,7 +1698,7 @@ theorem swarmW07_meridianB_unique_sheet_hit
         have h4lt : (4 : ℝ) < C.radius / C.scale := (lt_div_iff₀ C.scale_pos).mpr hR
         exact C.scaledEmbed_isOpen_of_subset_ball
           (Metric.isOpen_ball.inter (isOpen_lt continuous_const (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 4)).continuous))
-          (Set.inter_subset_left.trans (Metric.ball_subset_ball h4lt.le))
+          (fun _ h => Metric.ball_subset_ball h4lt.le h.1)
       have hz₀_0pos : 0 < z₀ 0 := by
         have hpos := (swarmModelMeridianB_framing_pos (x₀, ⟨0, mem_closedBall_self zero_le_one⟩)).1
         change (swarmModelMeridianB.core x₀) 0 > 0 at hpos; rwa [hz₀_core] at hpos

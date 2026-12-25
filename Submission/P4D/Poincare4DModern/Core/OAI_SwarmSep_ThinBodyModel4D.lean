@@ -3085,7 +3085,7 @@ theorem SmoothModelSurfaceStage4D.exists_extendByRadialCollar
       rintro _ ⟨⟨⟨θ, φ⟩, v⟩, ⟨h1, _⟩, rfl⟩
       exact ⟨((θ, φ), v), ⟨show (1 / 16 : ℝ) ≤ _ from le_of_lt h1, mem_univ _⟩, rfl⟩
     · refine (iUnion_subset fun l => image_mono (image_mono fun q hq =>
-        punctureSeam_subset_puncturedDiscBase hg2 l hq.1)).trans subset_union_left
+        punctureSeam_subset_puncturedDiscBase hg2 l (by exact hq.1))).trans subset_union_left
   have hint'_open : IsOpen int' := by
     let A_int : Set Euc4 := {z : Euc4 | ‖(euc4ToEuc2Prod z).1‖ < 1 ∧ ‖(euc4ToEuc2Prod z).2‖ < 1 ∧
       ∀ l : Fin g2, punctureRadius g2 < ‖(euc4ToEuc2Prod z).1 - punctureCenter g2 l‖}

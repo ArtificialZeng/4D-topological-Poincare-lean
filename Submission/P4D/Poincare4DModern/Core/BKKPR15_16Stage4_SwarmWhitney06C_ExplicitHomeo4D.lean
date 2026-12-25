@@ -436,7 +436,7 @@ lemma SwarmW06CProfile.tauInvPos_continuousOn {δ s₁ s₂ lam : ℝ} {φ : ℝ
     hP.cont.comp continuous_neg.continuousOn fun u hu =>
       ⟨by linarith [hu.2, hP.s₁_lt_s₂, hP.s₂_lt_one], by linarith [hu.1, hP.s₁_pos, hP.s₁_lt_s₂]⟩
   have h1_cont : ContinuousOn (fun u => (1 / lam) * ((φ u - φ (-u)) / (1 - φ (-u)))) (Set.Icc 0 s₁) := by
-    refine continuousOn_const.mul (((hφ_pos.mono fun x hx => ⟨hx.1, hx.2.trans hP.s₁_lt_s₂.le⟩).sub hφ_neg).div
+    refine continuousOn_const.mul (((hφ_pos.mono fun x hx => ⟨(by exact hx.1), (by exact hx.2.trans hP.s₁_lt_s₂.le)⟩).sub hφ_neg).div
       (continuousOn_const.sub hφ_neg) fun u hu => ?_)
     have hlt := (hP.neg_mem_Ioo hu.1 (hu.2.trans (hP.s₁_lt_s₂.trans hP.s₂_lt_one).le)).2
     linarith
@@ -1999,7 +1999,7 @@ theorem swarmW06C_smoothProfile_valid {r₀ η δ : ℝ} (hr₀ : 0 < r₀) (hr�
       s₁_lt_s₂ := hs₁_lt_s₂
       s₂_lt_one := h2.2.1.trans (by norm_num)
       cont := hφ_cont
-      mono_neg := (hφ_strict.mono fun x hx => ⟨hx.1, hx.2.trans h2.1.le⟩).monotoneOn
+      mono_neg := (hφ_strict.mono fun x hx => ⟨(by exact hx.1), (by exact hx.2.trans h2.1.le)⟩).monotoneOn
       strict_pos := hφ_strict.mono fun x hx => ⟨by linarith [hx.1], hx.2⟩
       gt_neg_one := hφ_m1
       zero_lt_one := hφ_0

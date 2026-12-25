@@ -324,7 +324,7 @@ theorem swarmW04C_tube_locInj {η ρ₀ : ℝ} {x₀ : Euc 2} (hη : 0 < η)
       ((isOpen_lt swarmW04C_contDiff_fst.continuous.norm continuous_const).inter
         (isOpen_lt (swarmW04C_contDiff_snd.continuous.norm.pow 2) continuous_const))
   have hsm : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ (modelFramedTube4D η) Ω :=
-    ((contDiffOn_modelFramedTube4D_local η).mono fun y hy => ⟨hy.1, hy.2.1⟩).contMDiffOn
+    ((contDiffOn_modelFramedTube4D_local η).mono fun y hy => ⟨(by exact hy.1), (by exact hy.2.1)⟩).contMDiffOn
   have hbij : ∀ y ∈ Ω, Function.Bijective
       (fderiv ℝ (chartAt Euc4 (modelFramedTube4D η y) ∘ modelFramedTube4D η) y) := by
     intro y hy
