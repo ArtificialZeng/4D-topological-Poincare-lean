@@ -1,0 +1,52 @@
+# Diagnostic: time one external checker declaration by declaration on the export of a judge run.
+# ci/slowcheck.json: run (judge run id), items (each "checker options...").
+name: slowcheck
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: [ci/slowcheck.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      items: ${{ steps.p.outputs.items }}
+      run: ${{ steps.p.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        run: for k in items run; do echo "$k=$(jq -c -r .$k ci/slowcheck.json)" >> "$GITHUB_OUTPUT"; done
+  time:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJSON(needs.list.outputs.items) }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/ci.sh prepare > /dev/null 2>&1; sudo fallocate -l 40G /swap3 && sudo chmod 600 /swap3 && sudo mkswap /swap3 && sudo swapon /swap3; free -g; df -h /
+      - uses: actions/download-artifact@v8
+        with:
+          name: export
+          path: /tmp/in
+          run-id: ${{ needs.list.outputs.run }}
+          github-token: ${{ github.token }}
+      - env:
+          ITEM: ${{ matrix.item }}
+        run: |
+          zstd -dc < /tmp/in/solution.ndjson.zst > /tmp/solution.ndjson
+          b="$(lean --print-prefix 2>/dev/null || "$HOME/.elan/bin/lean" --print-prefix)/bin"; ulimit -s unlimited || true
+          (while sleep 30; do free -m | awk '{printf "%s %d; ",$1,$3} END{print ""}'; done > /tmp/mem.txt) & M=$!
+          set +e; time timeout 340m $b/$ITEM /tmp/solution.ndjson > /tmp/out.txt 2>&1; rc=$?; kill $M
+          echo "exit code $rc"; grep -vE ': (check|install) [0-9]' /tmp/out.txt | tail -30 | cut -c1-1500
+          awk 'NR%20==0' /tmp/mem.txt | tail -40
+          python3 ci/slowcheck.py /tmp/out.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: out-${{ strategy.job-index }}
+          path: /tmp/out.txt
