@@ -50,6 +50,7 @@ jobs:
       - run: |
           mkdir -p /tmp/swarm/oleans /tmp/in
           f=$(find /tmp/all -name disc.tar.zst 2>/dev/null | sort -V | tail -1); if [ -n "$f" ]; then tar --zstd -xf "$f" -C /tmp/swarm; fi; rm -rf /tmp/all
+          if [ "$(cat ci/scan-mode)" = lake ]; then mkdir -p .lake; rm -rf .lake/build; ln -s /tmp/swarm/oleans .lake/build; fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"; export PATH="$HOME/.elan/bin:$PATH"
           LEAN_PATH=$(lake env printenv LEAN_PATH) nohup python3 ci/swarm.py daemon > /tmp/daemon.log 2>&1 &
       - if: env.FIN != '1'

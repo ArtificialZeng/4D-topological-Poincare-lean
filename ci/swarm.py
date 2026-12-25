@@ -12,15 +12,23 @@ T0, DT = float(os.environ["T0"]), float(os.environ["DT"]); RUN = os.environ["GIT
 FT = float(os.environ.get("FILE_TIMEOUT", 2700)); sh = lambda c: subprocess.run(c, shell=True, check=True)
 # "kernel" mode (ci/scan-mode): every file is compiled once more with the kernel switched on, against the .olean files
 # that exist already. Nothing depends on anything then, and the new .olean files are thrown away.
-KER = Path("ci/scan-mode").exists() and Path("ci/scan-mode").read_text().strip() == "kernel"
+MODE = Path("ci/scan-mode").read_text().strip() if Path("ci/scan-mode").exists() else "errors"; KER = MODE == "kernel"
+# "lake" mode: the real build. Every file is built by `lake build +Module` (kernel on, nothing lenient) in dependency order, and
+# everything Lake writes for it is passed on. A file counts as done only for the present text of itself and of all it imports.
+LAKE = MODE == "lake"
 def jload(p, d): return json.loads(Path(p).read_text()) if Path(p).exists() else d
 def jsave(p, x): t = Path(str(p) + ".tmp"); t.write_text(json.dumps(x)); t.rename(p)
-src = lambda m: Path(m.replace(".", "/") + ".lean"); olean = lambda m: OL / (m.replace(".", "/") + ".olean")
+src = lambda m: Path(m.replace(".", "/") + ".lean"); olean = lambda m: OL / ("lib/lean/" if LAKE else "") / (m.replace(".", "/") + ".olean")
+def products(m):
+    if not LAKE: return list(olean(m).parent.glob(olean(m).name + "*"))
+    return [f for d in (olean(m).parent, OL / "ir" / Path(m.replace(".", "/")).parent) for f in d.glob(olean(m).stem + ".*")]
 def graph():
     mods = Path("ci/order.txt").read_text().split(); S = set(mods); dep, sha, size = {}, {}, {}
     for m in mods:
         b = src(m).read_bytes(); sha[m] = hashlib.sha256(b).hexdigest(); size[m] = len(b)
         dep[m] = [x for x in dict.fromkeys(re.findall(r"^(?:public )?import (\S+)", b.decode(), re.M)) if x in S]
+    if LAKE:
+        for m in mods: sha[m] = hashlib.sha256(" ".join([sha[m]] + [sha[d] for d in dep[m]]).encode()).hexdigest()  # mods is sorted by dependency
     return mods, dep, sha, size
 
 def daemon():
@@ -34,16 +42,16 @@ def daemon():
             f.close(); log = (B / f"log-{m}").read_text(errors="replace"); (B / f"log-{m}").unlink(); n = log.count("@@ERR")
             if rc: log += f"\n@@EXIT {rc}"
             jsave(RES / f"{m}.json", dict(sha=h, ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(time.time() - t),
-                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN, k=KER)); del procs[m]
+                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN, k=LAKE and "lake" or KER)); del procs[m]
         q = jload(B / "queue.json", dict(mods=[], have=[], dep={})); have = set(q["have"]); redo = set(q.get("redo", [])); fin = {p.name[:-5] for p in RES.glob("*.json")}
         only = jload(B / "reserved.json", None)
         for m in q["mods"]:
             if len(procs) >= JOBS: break
             if m in procs or m in fin or (m in have and m not in redo) or (only is not None and m not in only): continue
             if all(d in have or d in fin and json.loads((RES / f"{d}.json").read_text())["ok"] for d in q["dep"][m]):
-                f = open(B / f"log-{m}", "w"); h = hashlib.sha256(src(m).read_bytes()).hexdigest()
+                f = open(B / f"log-{m}", "w"); h = q["sha"][m] if LAKE else hashlib.sha256(src(m).read_bytes()).hexdigest()
                 procs[m] = (subprocess.Popen(["bash", "ci/scan1.sh", str(src(m)), m, f"/tmp/junk/{m}.olean" if KER else str(olean(m))], stdout=f,
-                            stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp, KERNEL="1" if KER else "")), time.time(), h, f)
+                            stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp, KERNEL="1" if KER else "", MODE=MODE)), time.time(), h, f)
         jsave(B / "running.json", {m: x[1] for m, x in procs.items()}); time.sleep(1)
     for x in procs.values(): x[0].kill()
 
@@ -105,12 +113,13 @@ def rnd(i):
     # A file that uses `module` stores addresses into the output of its imports: redo it when one of those was redone.
     ismod = {m for m in mods if re.search(r"^module\b", src(m).read_text(), re.M)}; drop = set(); T = lambda m: state[m].get("t", 0)
     # Results from before this time stamp may have been built against an earlier version of an import.
-    for m in mods if not KER else []:
+    for m in mods if MODE == "errors" else []:
         if m in ismod and m in state and (T(m) < 1798180300 or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
     newest = max([T(m) for m in ismod if m in state], default=0)
     drop |= {m for m, s in state.items() if not s["ok"] and ("region_reader" in s["log"] and T(m) < newest or s.get("run") != RUN)}
-    if Path("ci/redo.txt").exists(): drop |= {m for m in Path("ci/redo.txt").read_text().split() if m in state and state[m].get("run") != RUN}
-    if KER: drop = {m for m, s in state.items() if not s.get("k")}
+    if MODE == "errors" and Path("ci/redo.txt").exists(): drop |= {m for m in Path("ci/redo.txt").read_text().split() if m in state and state[m].get("run") != RUN}
+    if KER: drop = {m for m, s in state.items() if s.get("k") is not True}
+    if LAKE: drop = {m for m, s in state.items() if s.get("k") != "lake" or not s["ok"] and s.get("run") != RUN}
     if drop: print(f"to redo because of their imports: {len(drop)}")
     state = {m: s for m, s in state.items() if m not in drop}
     cur = {m: s for m, s in state.items() if m in sha and s["sha"] == sha[m]}
@@ -132,7 +141,7 @@ def rnd(i):
         s = json.loads(p.read_text()); m = p.name[:-5]
         if m in sha and s["sha"] != sha[m] or m in done or m in drop: p.unlink(missing_ok=True)
     have = [m for m in avail if olean(m).exists()]
-    jsave(B / "queue.json", dict(mods=mine, have=have, redo=[m for m in have if m not in done], dep={m: dep[m] for m in mine})); (B / "reserved.json").unlink(missing_ok=True); jsave(B / "state.json", state)
+    jsave(B / "queue.json", dict(mods=mine, have=have, redo=[m for m in have if m not in done], dep={m: dep[m] for m in mine}, sha={m: sha[m] for m in mine})); (B / "reserved.json").unlink(missing_ok=True); jsave(B / "state.json", state)
     left = len(mods) - len(done); end = T0 + (i + 1) * DT
     print(f"round {i}: done {len(done)}/{len(mods)}, errors in {sum(1 for s in cur.values() if s['n'])} files, failed {len(bad)}, running {len(busy)}, "
           f"queued per runner {[len(o) for o in out]}, planning took {time.time()-t1:.0f}s, {end-time.time():.0f}s to go", flush=True)
@@ -150,7 +159,7 @@ def rnd(i):
     jsave(B / "reserved.json", nxt + list(run)); time.sleep(1.5); run = jload(B / "running.json", {})
     fin = {p.name[:-5]: json.loads(p.read_text()) for p in RES.glob("*.json")}
     new = {m: s for m, s in fin.items() if packed.get(m) != s["t"]}; o = B / "out"; subprocess.run(f"rm -rf {o}", shell=True); o.mkdir()
-    fl = [] if KER else [str(f.relative_to(OL)) for m, s in new.items() if s["ok"] for f in olean(m).parent.glob(olean(m).name + "*")]; (B / "list").write_text("\n".join(fl) + "\n")
+    fl = [] if KER else [str(f.relative_to(OL)) for m, s in new.items() if s["ok"] for f in products(m)]; (B / "list").write_text("\n".join(fl) + "\n")
     if fl: sh(f"tar --zstd -cf {o}/oleans.tar.zst -C {OL} -T {B}/list")
     head = subprocess.run("git fetch -q origin leaneval-4.36 && git rev-parse FETCH_HEAD", shell=True, capture_output=True, text=True).stdout.strip() if SHARD == 0 else ""
     jsave(o / "part.json", dict(shard=SHARD, round=i, state=new, running={**{m: time.time() for m in nxt if m not in fin}, **run}, commit=head))
