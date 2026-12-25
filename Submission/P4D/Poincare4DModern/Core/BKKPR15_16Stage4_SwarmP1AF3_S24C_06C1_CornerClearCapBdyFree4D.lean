@@ -394,7 +394,7 @@ private lemma s24c_06c1_step2_box_clear
   have hPhit_cpt : IsCompact P_hit :=
     hBhit_cpt.of_isClosed_subset
       (hGm_hit_c.preimage_isClosed_of_isClosed hBhit_cpt.isClosed (isCompact_parabLens2D.image_of_continuousOn hf1_cont).isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   have hv0_p : Continuous (fun q : (BoundaryS1 × BoundaryS1) × Euc 2 => q.2 0) :=
     (continuous_apply 0).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin 2 => ℝ)).comp continuous_snd)
   have hv1_p : Continuous (fun q : (BoundaryS1 × BoundaryS1) × Euc 2 => q.2 1) :=
@@ -420,7 +420,7 @@ private lemma s24c_06c1_step2_box_clear
   obtain ⟨δ_v, hδv0, hδv_gap⟩ := hex_δv
   let P_mid : Set ((BoundaryS1 × BoundaryS1) × Euc 2) := P_hit ∩ {q | q.2 1 = 0}
   have hPmid_cpt : IsCompact P_mid :=
-    hPhit_cpt.of_isClosed_subset (hPhit_cpt.isClosed.inter (isClosed_eq hv1_p continuous_const)) Set.inter_subset_left
+    hPhit_cpt.of_isClosed_subset (hPhit_cpt.isClosed.inter (isClosed_eq hv1_p continuous_const)) (fun _ h => h.1)
   have hmaxA_c : Continuous (fun q : (BoundaryS1 × BoundaryS1) × Euc 2 =>
       max (r2bThetaAbsAlphaClamped q.1.1.1) (r2bThetaAbsAlphaClamped q.1.2.1)) :=
     (hCl1.comp continuous_fst).max (hCl2.comp continuous_fst)
@@ -477,7 +477,7 @@ private lemma s24c_06c1_step2_box_clear
   let P_box : Set ((BoundaryS1 × BoundaryS1) × Euc 2) :=
     P_hit ∩ {q | max (r2bThetaAbsAlphaClamped q.1.1.1) (r2bThetaAbsAlphaClamped q.1.2.1) ≤ 2 * α_c}
   have hPbox_cpt : IsCompact P_box :=
-    hPhit_cpt.of_isClosed_subset (hPhit_cpt.isClosed.inter (isClosed_le hmaxA_c continuous_const)) Set.inter_subset_left
+    hPhit_cpt.of_isClosed_subset (hPhit_cpt.isClosed.inter (isClosed_le hmaxA_c continuous_const)) (fun _ h => h.1)
   have hex_δy : ∃ δ_y : ℝ, 0 < δ_y ∧ ∀ q ∈ P_box, δ_y ≤ |q.2 1| := by
     by_cases hne : P_box.Nonempty
     · obtain ⟨q₀, hq₀B, hq₀_min⟩ := hPbox_cpt.exists_isMinOn hne hv1_p.abs.continuousOn

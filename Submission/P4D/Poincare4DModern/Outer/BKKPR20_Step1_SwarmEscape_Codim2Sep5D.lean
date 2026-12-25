@@ -286,7 +286,7 @@ theorem w2_swarm_escape_boundedSpread_strip_product_5d
       · rw [Set.uIcc_of_le h0t] at hτ₀
         let B : Set ℝ := Set.Icc 0 t ∩ (fun s => r_sm (Φ_N N s z)) ⁻¹' Set.Ici (radCut (N + 1))
         have hB_cpt : IsCompact B :=
-          isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (isClosed_Ici.preimage hcont_r)) Set.inter_subset_left
+          isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (isClosed_Ici.preimage hcont_r)) (fun _ h => h.1)
         obtain ⟨t₁, ht₁B, ht₁_min⟩ := hB_cpt.exists_isMinOn ⟨τ₀, hτ₀, hge⟩ continuousOn_id
         have ht₁_pos : 0 < t₁ := lt_of_le_of_ne ht₁B.1.1 fun hEq => by
           have h1 : radCut (N + 1) ≤ r_sm (Φ_N N t₁ z) := ht₁B.2
@@ -323,7 +323,7 @@ theorem w2_swarm_escape_boundedSpread_strip_product_5d
       · rw [Set.uIcc_of_ge ht0] at hτ₀
         let B : Set ℝ := Set.Icc t 0 ∩ (fun s => r_sm (Φ_N N s z)) ⁻¹' Set.Ici (radCut (N + 1))
         have hB_cpt : IsCompact B :=
-          isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (isClosed_Ici.preimage hcont_r)) Set.inter_subset_left
+          isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (isClosed_Ici.preimage hcont_r)) (fun _ h => h.1)
         obtain ⟨t₁, ht₁B, ht₁_max⟩ := hB_cpt.exists_isMaxOn ⟨τ₀, hτ₀, hge⟩ continuousOn_id
         have ht₁_neg : t₁ < 0 := lt_of_le_of_ne ht₁B.1.2 fun hEq => by
           have h1 : radCut (N + 1) ≤ r_sm (Φ_N N t₁ z) := ht₁B.2
@@ -1409,7 +1409,7 @@ theorem w2_swarm_escape_finite_shell_sep_5d
       have hEq : S_j = KB j ∩ (KB j ∩ (β j) ⁻¹' K_tgt) := by ext y; simp [S_j]
       have hcont : ContinuousOn (β j) (KB j) := (hβ_sm j).continuousOn.mono (hKB_sub j)
       exact hcont.preimage_isClosed_of_isClosed (hKB_cpt j).isClosed hKtgt_cpt.isClosed
-    have hSj_cpt : IsCompact S_j := (hKB_cpt j).of_isClosed_subset hSj_cl Set.inter_subset_left
+    have hSj_cpt : IsCompact S_j := (hKB_cpt j).of_isClosed_subset hSj_cl (fun _ h => h.1)
     have hcov_ball : S_j ⊆ ⋃ y : S_j,
         Metric.ball y.1 (Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hloc_cov j y.1 y.2.1 y.2.2))))) := by
       intro y hy
@@ -1917,13 +1917,13 @@ private lemma w2_swarm_escape_zero_spread_blocks_on_curve
     let S₁ : Set ℝ := Set.Icc s₁ s₂ ∩ u ⁻¹' Set.Iic (B m)
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset
-        ((hu_cont.mono hsub12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) Set.inter_subset_left
+        ((hu_cont.mono hsub12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨s₁, ⟨le_rfl, h12⟩, hu₁⟩ continuousOn_id
     have hsub_t12 : Set.Icc t₁ s₂ ⊆ Set.Icc a b := Set.Icc_subset_Icc (hs₁.1.trans ht₁S.1.1) hs₂.2
     let S₂ : Set ℝ := Set.Icc t₁ s₂ ∩ u ⁻¹' Set.Ici (A (m + 1))
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset
-        ((hu_cont.mono hsub_t12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) Set.inter_subset_left
+        ((hu_cont.mono hsub_t12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨s₂, ⟨ht₁S.1.2, le_rfl⟩, hu₂⟩ continuousOn_id
     have ht₁_lt_t₂ : t₁ < t₂ := lt_of_le_of_ne ht₂S.1.1 fun hEq => by
       have h1 : u t₁ ≤ B m := ht₁S.2
@@ -1946,13 +1946,13 @@ private lemma w2_swarm_escape_zero_spread_blocks_on_curve
     let S₁ : Set ℝ := Set.Icc s₁ s₂ ∩ u ⁻¹' Set.Ici (A (m + 1))
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset
-        ((hu_cont.mono hsub12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) Set.inter_subset_left
+        ((hu_cont.mono hsub12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨s₁, ⟨le_rfl, h12⟩, hu₁⟩ continuousOn_id
     have hsub_t12 : Set.Icc t₁ s₂ ⊆ Set.Icc a b := Set.Icc_subset_Icc (hs₁.1.trans ht₁S.1.1) hs₂.2
     let S₂ : Set ℝ := Set.Icc t₁ s₂ ∩ u ⁻¹' Set.Iic (B m)
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset
-        ((hu_cont.mono hsub_t12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) Set.inter_subset_left
+        ((hu_cont.mono hsub_t12).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨s₂, ⟨ht₁S.1.2, le_rfl⟩, hu₂⟩ continuousOn_id
     have ht₁_lt_t₂ : t₁ < t₂ := lt_of_le_of_ne ht₂S.1.1 fun hEq => by
       have h1 : A (m + 1) ≤ u t₁ := ht₁S.2
@@ -1987,7 +1987,7 @@ private lemma w2_swarm_escape_zero_spread_blocks_on_curve
     let E : Set ℝ := Set.Icc a b ∩ u ⁻¹' Set.Icc (A m) (B m)
     have hE_cpt : IsCompact E :=
       isCompact_Icc.of_isClosed_subset
-        (hu_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc) Set.inter_subset_left
+        (hu_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc) (fun _ h => h.1)
     have ht₀E : t₀ ∈ E := ⟨Set.Ioo_subset_Icc_self ht₀, hu₀.1.le, hu₀.2.le⟩
     obtain ⟨t_lo, htloE, htlo_min⟩ := hE_cpt.exists_isMinOn ⟨t₀, ht₀E⟩ continuousOn_id
     obtain ⟨t_hi, hthiE, hthi_max⟩ := hE_cpt.exists_isMaxOn ⟨t₀, ht₀E⟩ continuousOn_id

@@ -841,7 +841,7 @@ lemma SmoothCap4D.exists_dp_radius_and_bdy_inj_ST
       isClosed_eq (hcont.comp continuous_fst) (hcont.comp continuous_snd)
     have hD : IsCompact ((ClosedD2 ×ˢ ClosedD2) \ W_diag) :=
       ((isCompact_closedBall (0 : Euc2) 1).prod (isCompact_closedBall 0 1)).diff hW_open
-    exact hD.of_isClosed_subset (hD.isClosed.inter hcl) inter_subset_left
+    exact hD.of_isClosed_subset (hD.isClosed.inter hcl) (fun _ h => h.1)
   have hr_dp : ∃ r_dp : ℝ, 0 < r_dp ∧ r_dp < 1 ∧
       ∀ u ∈ ClosedD2, ∀ v ∈ ClosedD2, u ≠ v →
         discCoreMap4D C.disc u = discCoreMap4D C.disc v → ‖u‖ < r_dp ∧ ‖v‖ < r_dp := by

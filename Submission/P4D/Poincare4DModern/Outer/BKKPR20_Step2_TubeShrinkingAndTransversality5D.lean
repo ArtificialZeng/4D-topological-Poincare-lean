@@ -1634,11 +1634,11 @@ theorem exists_sard_normal_pushoff_transverse_4d
     have hK_plus_cpt : IsCompact K_plus :=
       (isCompact_closedBall (0 : Euc 2) 1).of_isClosed_subset
         (isClosed_closedBall.inter (hRange_cl.preimage (contMDiff_hemispherePlus_core (belt i)).continuous))
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have hK_minus_cpt : IsCompact K_minus :=
       (isCompact_closedBall (0 : Euc 2) 1).of_isClosed_subset
         (isClosed_closedBall.inter (hRange_cl.preimage (contMDiff_hemisphereMinus_core (belt i)).continuous))
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have hfin_plus : (P_plus i ⁻¹' {v₀} ∩ K_plus).Finite :=
       regular_preimage_finite_of_isCompact (hU_plus_open i) (hP_plus_cd i) (hv₀_reg_plus i)
         hK_plus_cpt (fun u hu => hRange_sub hu.2)

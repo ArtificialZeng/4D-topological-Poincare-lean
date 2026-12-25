@@ -79,7 +79,7 @@ theorem f3s2_guideBox_disj_closed_of_centerline
   let S : Set Euc4 := B₀ ∩ E ⁻¹' Z
   have hS_cpt : IsCompact S :=
     hB₀_cpt.of_isClosed_subset
-      (hE_cont.preimage_isClosed_of_isClosed hB₀_cpt.isClosed hZ_cl) inter_subset_left
+      (hE_cont.preimage_isClosed_of_isClosed hB₀_cpt.isClosed hZ_cl) (fun _ h => h.1)
   by_cases hSne : S.Nonempty
   · let μ : Euc4 → ℝ := fun p =>
       max ‖euc4FstCLM p‖ (max (max (-euc4SndCLM p 0) (euc4SndCLM p 0 - L)) |euc4SndCLM p 1|)

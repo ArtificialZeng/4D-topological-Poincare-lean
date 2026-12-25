@@ -49,7 +49,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_chart [FiniteDimensional ℝ E] [T
   have hcomp : IsCompact (T.complex.space ∩ T.map ⁻¹' (e.symm '' C)) :=
     (PiecewiseLinear.isPolyhedron_space T.complex).isCompact.of_isClosed_subset
       (T.continuousOn.preimage_isClosed_of_isClosed
-        (PiecewiseLinear.isPolyhedron_space T.complex).isClosed hclosed) inter_subset_left
+        (PiecewiseLinear.isPolyhedron_space T.complex).isClosed hclosed) (fun _ h => h.1)
   rw [← heq] at hcomp ⊢
   exact isPolyhedron_inter_preimage_of_isCompact (T.isPiecewiseAffineOn_chart e he) hC hcomp
 

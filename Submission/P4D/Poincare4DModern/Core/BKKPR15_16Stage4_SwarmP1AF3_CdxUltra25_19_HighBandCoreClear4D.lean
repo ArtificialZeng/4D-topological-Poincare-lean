@@ -24,7 +24,7 @@ theorem cdxUltra25_highBandTorus_isCompact : IsCompact cdxUltra25_highBandTorus 
     ((contDiff_snd.comp contDiff_snd).comp_contDiffOn contDiffOn_torusThickInv).continuousOn.mono
       (inter_subset_left.trans modelPuncturedTorus4D_subset_openDom)
   have h := ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous.comp_continuousOn hV).abs
-  refine cdxUltra25_exposedTorus_isCompact.of_isClosed_subset ?_ inter_subset_left
+  refine cdxUltra25_exposedTorus_isCompact.of_isClosed_subset ?_ (fun _ h => h.1)
   exact h.preimage_isClosed_of_isClosed cdxUltra25_exposedTorus_isCompact.isClosed isClosed_Ici
 
 theorem cdxUltra25_basisA_normal_small (p : attachingRegion) :

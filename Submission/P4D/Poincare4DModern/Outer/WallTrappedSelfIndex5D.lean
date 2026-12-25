@@ -3530,7 +3530,7 @@ private lemma collar_twist_wall_induction_5d
       (isCompact_closedBall _ _).of_isClosed_subset
         ((hmapNeg_cont.mono (Metric.closedBall_subset_closedBall (by linarith [hρk_pos k]))).preimage_isClosed_of_isClosed
           Metric.isClosed_closedBall hAk_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     let O_good : Set (Euc 4) := Metric.ball (u₀_k k) (2 * ρ_k k) ∩ mapPos ⁻¹' K_prevᶜ
     have hOgood_open : IsOpen O_good :=
       hmapPos_cont.isOpen_inter_preimage Metric.isOpen_ball hKprev_cpt.isClosed.isOpen_compl
@@ -4857,7 +4857,7 @@ private lemma downward_flow_avoids_local_max_wt
     let S : Set ℝ := {τ ∈ Set.Icc T_lo 0 | Φ_dn τ x ∈ B_tiny_cl}
     have hS_ne : S.Nonempty := by rcases hhit with ⟨τ, hτ, hm⟩; exact ⟨τ, hτ, hm⟩
     have hS_cpt : IsCompact S :=
-      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hBtiny_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hBtiny_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₁, hτ₁_S, hτ₁_max⟩ := hS_cpt.exists_isMaxOn hS_ne continuousOn_id
     have hτ₁_neg : τ₁ < 0 := lt_of_le_of_ne hτ₁_S.1.2 fun h0 => by
       rcases hτ₁_S.2 with ⟨y, hy, hy_eq⟩; rw [h0, hΦ0] at hy_eq
@@ -4892,7 +4892,7 @@ private lemma downward_flow_avoids_local_max_wt
     have hS₂_ne : S₂.Nonempty := ⟨τ₁, ⟨le_rfl, hτ₁_neg.le⟩,
       by rcases hτ₁_S.2 with ⟨y, hy, hEq⟩; exact ⟨y, Metric.closedBall_subset_closedBall (by linarith) hy, hEq⟩⟩
     have hS₂_cpt : IsCompact S₂ :=
-      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hBbig_cl_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hBbig_cl_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₂, hτ₂_S, hτ₂_max⟩ := hS₂_cpt.exists_isMaxOn hS₂_ne continuousOn_id
     have hτ₂_not_op : Φ_dn τ₂ x ∉ B_big_op := by
       intro hmem
@@ -5025,7 +5025,7 @@ private lemma downward_flow_avoids_hyperbolic_core_wt
     let S : Set ℝ := {τ ∈ Set.Icc T_lo 0 | Φ_dn τ x ∈ C_cl}
     have hS_ne : S.Nonempty := by rcases hhit with ⟨τ, hτ, hm⟩; exact ⟨τ, hτ, hm⟩
     have hS_cpt : IsCompact S :=
-      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₁, hτ₁_S, hτ₁_max⟩ := hS_cpt.exists_isMaxOn hS_ne continuousOn_id
     have hτ₁_neg : τ₁ < 0 := lt_of_le_of_ne hτ₁_S.1.2 fun h0 => by
       have h1 : Φ_dn τ₁ x ∈ C_cl := hτ₁_S.2; rw [h0, hΦ0] at h1; exact hx_out h1

@@ -127,7 +127,7 @@ theorem isCompact_parameters_mem {f : ℝ → Plane} {α β : ℝ} (hf : Continu
   have hset : {t | t ∈ Icc α β ∧ f t ∈ C} = Icc α β ∩ f ⁻¹' C := rfl
   rw [hset]
   exact isCompact_Icc.of_isClosed_subset
-    (hf.preimage_isClosed_of_isClosed isClosed_Icc hC) inter_subset_left
+    (hf.preimage_isClosed_of_isClosed isClosed_Icc hC) (fun _ h => h.1)
 
 /-- The last parameter inside a closed set. Given one parameter whose point lies in `C`, there
 is a largest one: the curve is in `C` there, and at every larger parameter of the interval it

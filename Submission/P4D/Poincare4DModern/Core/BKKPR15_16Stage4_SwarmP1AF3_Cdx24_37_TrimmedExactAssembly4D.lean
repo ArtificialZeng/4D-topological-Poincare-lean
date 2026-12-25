@@ -44,7 +44,7 @@ theorem cdx24_shell_covered_by_interior_and_trim
     have hBc : IsCompact B :=
       isCompact_s24cModelParTorusShell.of_isClosed_subset
         (hC.preimage_isClosed_of_isClosed isCompact_s24cModelParTorusShell.isClosed
-          isOpen_interior.isClosed_compl) Set.inter_subset_left
+          isOpen_interior.isClosed_compl) (fun _ h => h.1)
     have hpos : ∀ z ∈ B, 0 < cdx24QuarterDefect z := by
       intro z hz
       refine lt_of_le_of_ne (cdx24QuarterDefect_nonneg z) ?_

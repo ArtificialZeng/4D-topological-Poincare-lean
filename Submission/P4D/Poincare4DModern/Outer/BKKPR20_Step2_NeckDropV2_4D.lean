@@ -257,7 +257,7 @@ lemma exists_push2_drop1_min_4d
       · intro ⟨hxB, hxA⟩; exact ⟨⟨x, hxB⟩, hxA, rfl⟩
       · rintro ⟨⟨x, hxB⟩, hxA, rfl⟩; exact ⟨hxB, hxA⟩
     have hS_cl : IsClosed S_low := by rw [himg]; exact hBlow_cpt.isClosed.isClosedMap_subtype_val _ hcl_B
-    exact hBlow_cpt.of_isClosed_subset hS_cl Set.inter_subset_left
+    exact hBlow_cpt.of_isClosed_subset hS_cl (fun _ h => h.1)
   have hSlow_ne : S_low.Nonempty := ⟨WithLp.toLp 2 ![0, 0, 7 / 4, 0],
     ⟨⟨by simp; positivity, by simp; norm_num, by simp; norm_num⟩, h74_mem⟩⟩
   obtain ⟨x_min, hxmin_mem, hxmin_le⟩ :=

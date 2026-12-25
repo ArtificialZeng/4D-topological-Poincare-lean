@@ -32,7 +32,7 @@ theorem cdxUltra25_exposedTorus_isCompact : IsCompact cdxUltra25_exposedTorus :=
   have hQ : ContinuousOn (fun z : Euc4 => ‖torusThickInvTheta z - torusBaseE0‖^2 +
       ‖torusThickInvPhi z - torusBaseE0‖^2) modelPuncturedTorus4D :=
     ((hθ.sub continuousOn_const).norm.pow 2).add ((hφ.sub continuousOn_const).norm.pow 2)
-  refine s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset ?_ inter_subset_left
+  refine s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset ?_ (fun _ h => h.1)
   exact hQ.preimage_isClosed_of_isClosed s2b_isCompact_modelPuncturedTorus4D.isClosed isClosed_Ici
 
 theorem cdxUltra25_thickMap_mem_exposedTorus (θ φ : BoundaryS1) (v : ClosedD2)

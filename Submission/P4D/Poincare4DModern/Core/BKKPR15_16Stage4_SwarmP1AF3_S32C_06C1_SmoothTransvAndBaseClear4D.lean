@@ -199,7 +199,7 @@ theorem s32c_single_chart_pushdown_with_u_guard
     rw [hShit_eq]
     exact isCompact_parabLens2D.of_isClosed_subset
       (hf_cont.preimage_isClosed_of_isClosed isCompact_parabLens2D.isClosed hKcore_cpt.isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   have hShit_int : S_hit ⊆ parabLensInt2D := by
     intro p ⟨hpL, x, hxA, hfx⟩
     by_contra hnotInt
@@ -1030,7 +1030,7 @@ theorem s32c_stage1_clear_retainedBase_one
       exact isCompact_parabLens2D.of_isClosed_subset
         ((hf_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed
           isCompact_parabLens2D.isClosed hK_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have h2_inj : Set.InjOn F_str (euc2ProdToEuc4 '' (A_ext (2 * δ_max) ×ˢ Metric.closedBall (0 : Euc 2) (1 + 2 * ε))) :=
       hrinj.mono ((Set.image_mono (Set.prod_mono
         (fun u hu => Or.inl (Or.inr hu)) Set.Subset.rfl)).trans

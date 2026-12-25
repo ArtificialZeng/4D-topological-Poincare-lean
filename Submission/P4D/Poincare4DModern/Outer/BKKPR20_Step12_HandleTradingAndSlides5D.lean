@@ -295,7 +295,8 @@ theorem exists_split_middleCollar_and_upperBottomCollar_5d
   obtain ⟨C₀, hlo, hcol, hup, hF, hmid, _⟩ :=
     exists_cobordismMiddleCollar_intermediateLevel_explicit S_wt ⟨2, by omega⟩
   let eMid : S_wt.intermediateLevel 2 ≃ₜ M52 :=
-    Homeomorph.setCongr (by ext w; change S_wt.F_self (by exact (by exact w.1)) = (2 : ℝ) + 1 / 2 ↔ S_wt.F_self (by exact (by exact w.1)) = 5 / 2; norm_num)
+    Homeomorph.subtype (Homeomorph.refl _)
+      (fun w => by change S_wt.F_self w = (2 : ℝ) + 1 / 2 ↔ S_wt.F_self w = 5 / 2; norm_num)
   let C₁ : CobordismMiddleCollar (CappedCylinder U) M52 := C₀.transportMiddle eMid
   let sp := splitCobordismMiddleCollar C₁
   let C : CobordismMiddleCollar (CappedCylinder U) M52 := sp.1
@@ -1563,13 +1564,14 @@ lemma continuousOn_plScale1D {R : ℝ} :
       change plScale1D R p.1.1 p.1.2 p.2 = p.1.2 * p.2
       unfold plScale1D; rw [ite_eq_left hp.2]
   have hc2 : ContinuousOn (fun p : (ℝ × ℝ) × ℝ => plScale1D R p.1.1 p.1.2 p.2) A₂ := by
+    have hne : ∀ p ∈ A₂, R - p.1.1 ≠ 0 := fun p hp => sub_ne_zero.mpr hp.1.2.1.ne'
     have hf : ContinuousOn
         (fun p : (ℝ × ℝ) × ℝ => p.1.2 * p.1.1 + (R - p.1.2 * p.1.1) / (R - p.1.1) * (p.2 - p.1.1)) A₂ :=
       (((continuous_snd.comp continuous_fst).mul (continuous_fst.comp continuous_fst)).continuousOn).add
         ((((continuousOn_const.sub ((continuous_snd.comp continuous_fst).mul
           (continuous_fst.comp continuous_fst)).continuousOn).div
           (continuousOn_const.sub (continuous_fst.comp continuous_fst).continuousOn)
-          fun p hp => sub_ne_zero.mpr (by exact (by exact hp.1.2.1.ne))')).mul
+          fun p hp => hne p (by exact hp))).mul
           (continuousOn_snd.sub (continuous_fst.comp continuous_fst).continuousOn))
     refine hf.congr fun p hp => ?_
     change plScale1D R p.1.1 p.1.2 p.2 =
@@ -1582,13 +1584,14 @@ lemma continuousOn_plScale1D {R : ℝ} :
       rw [heq]; ring
     · rw [ite_eq_right h1, ite_eq_left (by rw [abs_of_nonneg hp0]; exact hp.2.2), ite_eq_left hp0]
   have hc3 : ContinuousOn (fun p : (ℝ × ℝ) × ℝ => plScale1D R p.1.1 p.1.2 p.2) A₃ := by
+    have hne : ∀ p ∈ A₃, R - p.1.1 ≠ 0 := fun p hp => sub_ne_zero.mpr hp.1.2.1.ne'
     have hf : ContinuousOn
         (fun p : (ℝ × ℝ) × ℝ => -(p.1.2 * p.1.1 + (R - p.1.2 * p.1.1) / (R - p.1.1) * (-p.2 - p.1.1))) A₃ :=
       ((((continuous_snd.comp continuous_fst).mul (continuous_fst.comp continuous_fst)).continuousOn).add
         ((((continuousOn_const.sub ((continuous_snd.comp continuous_fst).mul
           (continuous_fst.comp continuous_fst)).continuousOn).div
           (continuousOn_const.sub (continuous_fst.comp continuous_fst).continuousOn)
-          fun p hp => sub_ne_zero.mpr (by exact hp.1.2.1.ne)')).mul
+          fun p hp => hne p (by exact hp))).mul
           (continuousOn_snd.neg.sub (continuous_fst.comp continuous_fst).continuousOn))).neg
     refine hf.congr fun p hp => ?_
     change plScale1D R p.1.1 p.1.2 p.2 =

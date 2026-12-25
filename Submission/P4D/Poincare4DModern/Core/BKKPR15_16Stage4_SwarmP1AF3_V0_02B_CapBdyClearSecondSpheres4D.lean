@@ -139,7 +139,7 @@ lemma v0_exists_bdySlab_closedThick_avoids_closed
   have hSbad_cl : IsClosed S_bad :=
     hcont2.preimage_isClosed_of_isClosed Metric.isClosed_closedBall hZ_cl
   have hSbad_cpt : IsCompact S_bad :=
-    (isCompact_closedBall (0 : Euc4) 2).of_isClosed_subset hSbad_cl Set.inter_subset_left
+    (isCompact_closedBall (0 : Euc4) 2).of_isClosed_subset hSbad_cl (fun _ h => h.1)
   by_cases hne : S_bad.Nonempty
   · obtain ⟨z_min, hz_min_mem, hz_min⟩ :=
       hSbad_cpt.exists_isMinOn hne (Metric.continuous_infDist_pt v0ModelBdySlab).continuousOn

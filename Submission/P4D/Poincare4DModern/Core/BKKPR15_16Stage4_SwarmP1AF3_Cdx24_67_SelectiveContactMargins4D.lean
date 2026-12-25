@@ -62,7 +62,7 @@ theorem cdx24_whitneyGuardContacts_compact_interior
   have hc : IsClosed (cdx24WhitneyGuardContacts D i) :=
     (v6attack_wCore_continuousOn (D.W i)).preimage_isClosed_of_isClosed
       isCompact_parabLens2D.isClosed (cdx24_exactClosedParGuardUnion_isClosed hFull)
-  refine ⟨isCompact_parabLens2D.of_isClosed_subset hc Set.inter_subset_left,?_⟩
+  refine ⟨isCompact_parabLens2D.of_isClosed_subset hc (fun _ h => h.1),?_⟩
   rintro p ⟨hp,hG⟩
   refine ⟨?_,?_⟩
   · have hb : p ∉ parabLensBdry2D := fun hb =>

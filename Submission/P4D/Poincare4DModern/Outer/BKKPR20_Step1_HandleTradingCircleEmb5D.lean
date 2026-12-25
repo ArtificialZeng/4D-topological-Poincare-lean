@@ -822,7 +822,7 @@ theorem exists_smooth_circle_isotopy_avoid_family_4d
               ext ⟨z, θ₂⟩; simp [K_q_self, and_assoc]
             rw [hEq]
             exact ((isCompact_Icc.prod isCompact_Icc).prod isCompact_Icc).of_isClosed_subset
-              (((isClosed_Icc.prod isClosed_Icc).prod isClosed_Icc).inter hcl) Set.inter_subset_left
+              (((isClosed_Icc.prod isClosed_Icc).prod isClosed_Icc).inter hcl) (fun _ h => h.1)
           have hOs : IsOpen ((Metric.ball (0 : Euc4) ε_v ×ˢ (Set.univ : Set ((ℝ × ℝ) × ℝ))) ∩
               {w : Euc4 × (ℝ × ℝ) × ℝ | Hv w.1 w.2.1.1 w.2.1.2 ≠ Hv w.1 w.2.1.1 w.2.2}) := by
             have hc1 : ContinuousOn (fun w : Euc4 × (ℝ × ℝ) × ℝ => Hv w.1 w.2.1.1 w.2.1.2) (Metric.ball 0 ε_v ×ˢ Set.univ) :=
@@ -1399,7 +1399,7 @@ private lemma push_timeDep_vf_5d
             have heq : (ContinuousLinearMap.id ℝ Euc4).prod (0 : Euc4 →L[ℝ] ℝ) = ContinuousLinearMap.inl ℝ Euc4 ℝ := by
               ext u <;> simp
             rwa [heq] at h1
-          exact (hdiff_ψ.hasFDerivAt.comp (e₄ (π_M4 x)) hinl).hasMFDerivAt.mfderiv
+          exact mfderiv_eq_fderiv.trans (hdiff_ψ.hasFDerivAt.comp (e₄ (π_M4 x)) hinl).fderiv
         rw [hfd_slice]
         change fderiv ℝ ψ_loc (e₄ (π_M4 x), F x) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ (π_M4 x) v, 0) = _
         have hcv4 : mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ (π_M4 x) v =
@@ -1632,8 +1632,8 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
     change Disjoint (Ω i) (Ω j)
     rw [Set.disjoint_left]
     intro x hxi hxj
-    have hZi_ne : (Z_other i).Nonempty := (hΓ_ne j).mono (Set.subset_biUnion_of_mem hij.symm)
-    have hZj_ne : (Z_other j).Nonempty := (hΓ_ne i).mono (Set.subset_biUnion_of_mem hij)
+    have hZi_ne : (Z_other i).Nonempty := (hΓ_ne j).mono fun _ hx => Set.mem_iUnion₂.mpr ⟨j, hij.symm, hx⟩
+    have hZj_ne : (Z_other j).Nonempty := (hΓ_ne i).mono fun _ hx => Set.mem_iUnion₂.mpr ⟨i, hij, hx⟩
     dsimp only [Ω] at hxi hxj
     simp only [hZi_ne, hZj_ne, ↓reduceIte] at hxi hxj
     have h1 : Metric.infDist x (Z_other i) ≤ Metric.infDist x (Γ j) :=
@@ -1873,7 +1873,7 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
           have heq : (ContinuousLinearMap.id ℝ Euc4).prod (0 : Euc4 →L[ℝ] ℝ) = ContinuousLinearMap.inl ℝ Euc4 ℝ := by
             ext u <;> simp
           rwa [heq] at h1
-        exact (hψloc_diff.hasFDerivAt.comp (e₄ y₀) hinl).hasMFDerivAt.mfderiv
+        exact mfderiv_eq_fderiv.trans (hψloc_diff.hasFDerivAt.comp (e₄ y₀) hinl).fderiv
       rw [hfd_slice]
       change fderiv ℝ ψ_loc (e₄ y₀, s) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ y₀ v, 0) = _
       have hcv4 : mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ y₀ v = chartVec e₄ (V i t₀).toFun (e₄ y₀) := by

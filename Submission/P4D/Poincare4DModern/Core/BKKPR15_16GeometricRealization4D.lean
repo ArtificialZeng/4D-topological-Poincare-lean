@@ -2708,6 +2708,82 @@ structure Prop16_1AssemblyInput
       {y : Euc4 | y ∈ Metric.closedBall (0 : Euc4) 1 ∧ y ∉ DiffTop.PlaneA}
   nTube : κ → ℕ
 
+/-- Step 1 of the assembly below, for an arbitrary input radius `δ` that is small enough. As a statement about
+arbitrary radii it spares the kernel comparing the explicit formulas for `δ` and `chainControlRadius η 5 _`. -/
+private theorem whitney_tubing_of_assemblyInput
+    (η δ : ControlRadius) (hδ_le_fac : ∀ t : HalfLine, δ t ≤ chainControlRadius η 5 (by omega) t)
+    {M : Type} [MetricSpace M] [SecondCountableTopology M]
+    [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {r : M → HalfLine} {K : Set M} {ι : Type}
+    (P : SmoothCInfDETInput r δ K ι) (A : Prop16_1AssemblyInput P) :
+      ∃ (wtubes : ∀ k : A.κ, Fin (A.m k) → Set M)
+        (woff : ∀ k : A.κ, Fin (A.m k) → ClosedD2)
+        (D' : A.κ → C(ClosedD2, M)),
+        let TubedW : A.κ → Set M := fun k =>
+          Set.range (A.D k).framing ∪
+          (⋃ a : Fin (A.m k), wtubes k a) ∪
+          (⋃ a : Fin (A.m k),
+            Set.range ((A.GD.dual (A.hitDisc k a)).parallelPushoff (woff k a)))
+        let CoreTraceW : A.κ → Set M := fun k =>
+          Set.range (A.D k).core ∪
+          (⋃ a : Fin (A.m k), wtubes k a) ∪
+          (⋃ a : Fin (A.m k),
+            Set.range ((A.GD.dual (A.hitDisc k a)).parallelPushoff (woff k a)))
+        (∀ k a, (woff k a : Euc 2) ≠ 0) ∧
+        (∀ k, Function.Injective (woff k)) ∧
+        (∀ k a, wtubes k a ⊆ (A.hitChart k a).chart.imgBall) ∧
+        (∀ k a, Nonempty (wtubes k a ≃ₜ (Set.Icc (-1 : ℝ) 1 × Metric.sphere (0 : Euc2) 1))) ∧
+        (∀ k, Set.range (A.b_W k).map ⊆ TubedW k) ∧
+        (∀ k, CoreTraceW k ⊆ TubedW k) ∧
+        (∀ k, IsCompact (TubedW k)) ∧
+        (∀ k, Disjoint (TubedW k) K) ∧
+        (∀ k, IsSmooth2DTrace (CoreTraceW k)) ∧
+        (∀ k, HasControlDiameter r η (TubedW k)) ∧
+        LocallyFinite TubedW ∧
+        -- Interior-disjoint continuous Whitney discs `D' k`:
+        (∀ k z, D' k (boundaryS1ToD2 z) = (A.D k).core (boundaryS1ToD2 z)) ∧
+        (∀ k, Disjoint (D' k '' {x : ClosedD2 | (x : Euc 2) ∈ OpenD2})
+          (K ∪ ⋃ i : ι, Set.range (A.F' i).core)) ∧
+        (∀ k, HasControlDiameter r η (Set.range (D' k))) ∧
+        LocallyFinite (fun k => Set.range (D' k)) := by
+  let ε_fac : ControlRadius := chainControlRadius η 5 (by omega)
+  -- Upgrade `A.GD` from scale `δ` to scale `ε_fac = chainControlRadius η 5 _` via monotonicity!
+  let GD_fac : GeometricDualSystem r ε_fac K P.boundary A.F' :=
+    { dual := A.GD.dual
+      dual_small := fun i => hasControlDiameter_mono_radius hδ_le_fac (A.GD.dual_small i)
+      pole := A.GD.pole
+      hitPt := A.GD.hitPt
+      hitPt_eq_dual := A.GD.hitPt_eq_dual
+      hitPt_mem_disc := A.GD.hitPt_mem_disc
+      chart := fun i =>
+        { chart := (A.GD.chart i).chart
+          center_eq := (A.GD.chart i).center_eq
+          scale_four := (A.GD.chart i).scale_four
+          imgBall_small := hasControlDiameter_mono_radius hδ_le_fac (A.GD.chart i).imgBall_small
+          planeA_subset := (A.GD.chart i).planeA_subset
+          planeB_subset := (A.GD.chart i).planeB_subset }
+      chart_excl := A.GD.chart_excl
+      unique_inter := A.GD.unique_inter
+      latR := A.GD.latR
+      latR_pos := A.GD.latR_pos
+      merCenter := A.GD.merCenter
+      merRad := A.GD.merRad
+      merRad_pos := A.GD.merRad_pos
+      mer_in_ball := A.GD.mer_in_ball
+      meridian_match := A.GD.meridian_match }
+  let hitChart_fac : ∀ k a, SmoothTransverseChart r ε_fac K
+      (Set.range (A.F' (A.hitDisc k a)).core) (Set.range (A.D k).core) (A.hitPt k a) :=
+    fun k a =>
+      { (A.hitChart k a) with
+        imgBall_small := hasControlDiameter_mono_radius hδ_le_fac (A.hitChart k a).imgBall_small }
+  exact
+    controlled_whitney_disc_tubing_off_F_prime η P A.F'
+      (fun i => hasControlDiameter_mono_radius hδ_le_fac (A.F'_small i))
+      GD_fac A.b_W A.D
+      (fun k => hasControlDiameter_mono_radius hδ_le_fac (A.D_small k))
+      A.D_lf A.m A.hitDisc A.hitPt A.hitPt_memD A.hitPt_memF hitChart_fac
+      A.u A.ρ A.ρ_pos A.B_in_open A.B_pw A.D_int_out A.D_bdy_chart
+
 set_option maxHeartbeats 400000 in
 /-- **Complete Controlled BKKPR Proposition 16.1(1)–(11) 4D Assembly
 (`controlled_prop16_1_assembly_4d`)**:
@@ -2833,47 +2909,11 @@ theorem controlled_prop16_1_assembly_4d
     change dist (r a) (r d) ≤ (2 * (3 : ℝ)) * δ (r a) at hle
     change (2 * (4 : ℝ)) * δ (r a) < ε_fac (r a) at hlt
     linarith
-  -- Forget the formula for `δ`, so that the kernel does not compare it with the one for `ε_fac`.
-  clear_value δ
-  -- Upgrade `A.GD` from scale `δ` to scale `ε_fac = chainControlRadius η 5 _` via monotonicity!
-  let GD_fac : GeometricDualSystem r ε_fac K P.boundary A.F' :=
-    { dual := A.GD.dual
-      dual_small := fun i => hasControlDiameter_mono_radius hδ_le_fac (A.GD.dual_small i)
-      pole := A.GD.pole
-      hitPt := A.GD.hitPt
-      hitPt_eq_dual := A.GD.hitPt_eq_dual
-      hitPt_mem_disc := A.GD.hitPt_mem_disc
-      chart := fun i =>
-        { chart := (A.GD.chart i).chart
-          center_eq := (A.GD.chart i).center_eq
-          scale_four := (A.GD.chart i).scale_four
-          imgBall_small := hasControlDiameter_mono_radius hδ_le_fac (A.GD.chart i).imgBall_small
-          planeA_subset := (A.GD.chart i).planeA_subset
-          planeB_subset := (A.GD.chart i).planeB_subset }
-      chart_excl := A.GD.chart_excl
-      unique_inter := A.GD.unique_inter
-      latR := A.GD.latR
-      latR_pos := A.GD.latR_pos
-      merCenter := A.GD.merCenter
-      merRad := A.GD.merRad
-      merRad_pos := A.GD.merRad_pos
-      mer_in_ball := A.GD.mer_in_ball
-      meridian_match := A.GD.meridian_match }
-  let hitChart_fac : ∀ k a, SmoothTransverseChart r ε_fac K
-      (Set.range (A.F' (A.hitDisc k a)).core) (Set.range (A.D k).core) (A.hitPt k a) :=
-    fun k a =>
-      { (A.hitChart k a) with
-        imgBall_small := hasControlDiameter_mono_radius hδ_le_fac (A.hitChart k a).imgBall_small }
   -- Step 1: Execute controlled Whitney-disc tubing off `F'` into parallel push-offs of `G'`!
   obtain ⟨wtubes, woff, D', _hwoff_ne, _hwoff_inj, hwt_sub, _hwt_hom,
     hW_bdy_sub, hW_tr_sub, hW_cpt, hW_disjK, hW_tr, _hW_small, _hW_lf,
     hD'_bdy, hD'_intDisj, hD'_small, hD'_lf⟩ :=
-    controlled_whitney_disc_tubing_off_F_prime η P A.F'
-      (fun i => hasControlDiameter_mono_radius hδ_le_fac (A.F'_small i))
-      GD_fac A.b_W A.D
-      (fun k => hasControlDiameter_mono_radius hδ_le_fac (A.D_small k))
-      A.D_lf A.m A.hitDisc A.hitPt A.hitPt_memD A.hitPt_memF hitChart_fac
-      A.u A.ρ A.ρ_pos A.B_in_open A.B_pw A.D_int_out A.D_bdy_chart
+    whitney_tubing_of_assemblyInput η δ hδ_le_fac P A
   -- Step 2: At each paired crossing `k : A.κ`, run the Clifford torus + contraction sphere factory!
   have hfac_each : ∀ k : A.κ,
       ∃ (TCk : ManifoldCliffordTorusData (A.crossChart k).chart)

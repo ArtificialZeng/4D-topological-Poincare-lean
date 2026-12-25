@@ -511,7 +511,7 @@ theorem sub24_08A_absorb_annulus_into_puncturedTorus
           refine ⟨hm, not_lt.mp fun hlt => hnot ⟨modelPuncturedTorus4D_subset_openDom hm, hlt⟩⟩
       rw [heq]
       exact sub24_08A_isCompact_modelPuncturedTorus4D.isClosed.sdiff hopen
-    exact sub24_08A_isCompact_modelPuncturedTorus4D.of_isClosed_subset hcl_sub inter_subset_left
+    exact sub24_08A_isCompact_modelPuncturedTorus4D.of_isClosed_subset hcl_sub (fun _ h => h.1)
   let K_far : Set M := T_map '' K_far_dom
   have hKfar_cl : IsClosed K_far :=
     (hKfar_cpt.image_of_continuousOn (hT_cd.continuousOn.mono (inter_subset_left.trans hT_dom))).isClosed

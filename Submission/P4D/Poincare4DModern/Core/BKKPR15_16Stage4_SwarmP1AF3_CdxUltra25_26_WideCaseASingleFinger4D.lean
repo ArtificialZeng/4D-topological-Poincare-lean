@@ -206,7 +206,7 @@ theorem cdxUltra25_exists_wideCaseA_glued_shell_finger_4d
         · rintro ⟨hz1, hz2⟩; exact ⟨hz1, fun h => not_lt_of_ge hz2 h.2⟩
         · rintro ⟨hz1, hnot⟩; exact ⟨hz1, le_of_not_gt fun hlt => hnot ⟨hfull_dom hz1, hlt⟩⟩
       rw [hEq]; exact hfull_cpt.isClosed.sdiff hopen
-    exact hfull_cpt.of_isClosed_subset hcl_rel inter_subset_left
+    exact hfull_cpt.of_isClosed_subset hcl_rel (fun _ h => h.1)
   have hfar_cl : IsClosed (farSet false) :=
     (hfarDom_cpt.image_of_continuousOn ((hT_cd false).continuousOn.mono (inter_subset_left.trans (hUT_full false)))).isClosed
   -- Step 2: Shrink `(R_cap, ε_cap)` around the compact arc `[0, L]` in `U_Ψ ∩ Ψ ⁻¹' (U_neck \ farSet false) ∩ (Φ ∘ snd) ⁻¹' OpenD2`!

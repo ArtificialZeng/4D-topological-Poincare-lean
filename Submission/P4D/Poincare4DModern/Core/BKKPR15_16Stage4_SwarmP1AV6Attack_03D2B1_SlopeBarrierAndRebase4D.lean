@@ -177,7 +177,7 @@ theorem v6attack_corridor_of_vertical_clear
   have hCMB_cpt : IsCompact C_MB :=
     isCompact_parabLens2D.of_isClosed_subset
       (hf_cont.preimage_isClosed_of_isClosed isCompact_parabLens2D.isClosed hKMB_cl)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   let C_bad : Set (Euc 2) :=
     Prod.fst '' ((parabLens2D ×ˢ Set.Icc (0 : ℝ) 1) ∩ (f_core ∘ γ0) ⁻¹' K_bB)
   have hCbad_cpt : IsCompact C_bad := by
@@ -189,7 +189,7 @@ theorem v6attack_corridor_of_vertical_clear
     have hsub_cpt : IsCompact ((parabLens2D ×ˢ Set.Icc (0 : ℝ) 1) ∩ (f_core ∘ γ0) ⁻¹' K_bB) :=
       hprod_cpt.of_isClosed_subset
         (hcomp_cont.preimage_isClosed_of_isClosed hprod_cpt.isClosed hKbB_cl)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     exact hsub_cpt.image continuous_fst
   have hCMB_sub_compl : C_MB ⊆ C_badᶜ := by
     intro p hp hbad

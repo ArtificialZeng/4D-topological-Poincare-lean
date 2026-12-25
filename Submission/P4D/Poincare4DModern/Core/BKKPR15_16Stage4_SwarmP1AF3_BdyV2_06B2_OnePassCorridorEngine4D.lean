@@ -1147,7 +1147,7 @@ theorem bdyV2_stage_family_onePass_corridor_pushdown
       rw [hEq]
       exact isCompact_parabLens2D.of_isClosed_subset
         ((hW_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed isCompact_parabLens2D.isClosed hKc_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have hiso : ∀ p ∈ P_hits_base a, ∃ ρ > 0, Metric.ball p ρ ∩ P_hits_base a ⊆ {p} := fun p ⟨hpL, x, hx, hEq⟩ => by
       obtain ⟨hx_int, _, htr⟩ := hBaseHit_props a p hpL x hx hEq
       obtain ⟨δ_x, hδx0, hδx_sub⟩ := Metric.isOpen_iff.mp isOpen_interior x hx_int
@@ -1201,7 +1201,7 @@ theorem bdyV2_stage_family_onePass_corridor_pushdown
       rw [hEq]
       exact isCompact_parabLens2D.of_isClosed_subset
         ((hW_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed isCompact_parabLens2D.isClosed hKc_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have hiso : ∀ p ∈ P_hits_tor a j₂, ∃ ρ > 0, Metric.ball p ρ ∩ P_hits_tor a j₂ ⊆ {p} := fun p ⟨hpL, θ, φ, hQ, hEq⟩ => by
       obtain ⟨hQgt, _, htr⟩ := hTorHit_props a j₂ p hpL θ φ hQ hEq
       have hQcont : Continuous (fun u : Euc 2 =>
@@ -2048,7 +2048,7 @@ theorem bdyV2_stage_family_onePass_corridor_pushdown
         exact hP_cpt.of_isClosed_subset
           ((((st a).contMDiffOn_torusMap j₂).continuousOn.comp hm_c.continuousOn fun p hp =>
             (st a).torus_subset_dom j₂ ⟨p, ⟨hp.1, trivial⟩, rfl⟩).preimage_isClosed_of_isClosed hP_cpt.isClosed hf2Krem_cpt.isClosed)
-          Set.inter_subset_left
+          (fun _ h => h.1)
       by_cases hne : S_h.Nonempty
       · obtain ⟨pm, hpm, hmin⟩ := hSh_cpt.exists_isMinOn hne hQ_c.continuousOn
         have hgt : 1 / 16 < Q_fn pm := lt_of_le_of_ne hpm.1 fun heq =>

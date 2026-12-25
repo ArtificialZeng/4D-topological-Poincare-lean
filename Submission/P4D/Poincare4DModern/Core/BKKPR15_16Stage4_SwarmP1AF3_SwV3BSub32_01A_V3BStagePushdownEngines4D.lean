@@ -145,7 +145,7 @@ theorem swV3BSub32_base_bB_guard_trim
   have hSbad_cpt : IsCompact S_bad := by
     let A_in : Set (Euc 2) := A_full ∩ {u : Euc 2 | ‖u‖ ≤ 1 - δ_out}
     have hAin_cl : IsClosed A_in := hAfull_cl.inter (isClosed_le continuous_norm continuous_const)
-    have hAin_cpt : IsCompact A_in := hAfull_cpt.of_isClosed_subset hAin_cl Set.inter_subset_left
+    have hAin_cpt : IsCompact A_in := hAfull_cpt.of_isClosed_subset hAin_cl (fun _ h => h.1)
     have hbase0_c : ContinuousOn (fun u : Euc 2 => st.baseMap (euc2ProdToEuc4 (u, 0))) A_in :=
       st.contMDiffOn_baseMap.continuousOn.comp
         (euc2ProdToEuc4CLM.continuous.comp (continuous_id.prodMk continuous_const)).continuousOn
@@ -153,7 +153,7 @@ theorem swV3BSub32_base_bB_guard_trim
     have hEq : S_bad = A_in ∩ (fun u : Euc 2 => st.baseMap (euc2ProdToEuc4 (u, 0))) ⁻¹' K_bB := by
       ext u; exact ⟨fun ⟨h1, h2, h3⟩ => ⟨⟨h1, h2⟩, h3⟩, fun ⟨⟨h1, h2⟩, h3⟩ => ⟨h1, h2, h3⟩⟩
     rw [hEq]
-    exact hAin_cpt.of_isClosed_subset (hbase0_c.preimage_isClosed_of_isClosed hAin_cl hKbB_cl) Set.inter_subset_left
+    exact hAin_cpt.of_isClosed_subset (hbase0_c.preimage_isClosed_of_isClosed hAin_cl hKbB_cl) (fun _ h => h.1)
   have hf_img_cpt : IsCompact (f '' parabLens2D) := isCompact_parabLens2D.image_of_continuousOn hf_cont
   let SbadD : Set Euc4 := euc2ProdToEuc4 '' (S_bad ×ˢ ClosedD2)
   have hSbadD_cpt : IsCompact SbadD :=
@@ -175,7 +175,7 @@ theorem swV3BSub32_base_bB_guard_trim
   let B_guard_ext : Set (Euc 2) := B_guard ∪ B_guard_bB
   let A_clean : Set (Euc 2) := A_base \ Metric.thickening (r_bB / 2) S_bad
   have hBgbB_cpt : IsCompact B_guard_bB :=
-    hAfull_cpt.of_isClosed_subset (hAfull_cl.inter Metric.isClosed_cthickening) Set.inter_subset_left
+    hAfull_cpt.of_isClosed_subset (hAfull_cl.inter Metric.isClosed_cthickening) (fun _ h => h.1)
   have hBgext_cpt : IsCompact B_guard_ext := hBg_cpt.union hBgbB_cpt
   have hAclean_cpt : IsCompact A_clean := hAbase_cpt.diff Metric.isOpen_thickening
   have hBgext_sub : B_guard_ext ⊆ A_full := Set.union_subset hBg_sub_full Set.inter_subset_left
@@ -718,7 +718,7 @@ theorem swV3BSub32_surfaceStage_pushdown_one_v3b
           rw [hSeq]
           exact hP_cpt.of_isClosed_subset
             (hc_on.preimage_isClosed_of_isClosed hP_cpt.isClosed hfk_cpt.isClosed)
-            Set.inter_subset_left
+            (fun _ h => h.1)
         by_cases hne : S_hitT.Nonempty
         · obtain ⟨p_m, hpm, hmin⟩ := hSt_cpt.exists_isMinOn hne hQ_cont.continuousOn
           have hgt : 1 / 16 < Q_fn p_m := lt_of_le_of_ne hpm.1 fun heq =>

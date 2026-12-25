@@ -32,7 +32,7 @@ lemma cdx24P2_radialSetPatch_compact {b : ℝ} {T : Set (Euc4 × ℝ × ℝ)}
   have heq : cdx24P2RadialSetPatch b T = A ∩ cdx24P2RaySignature ⁻¹' T := by
     ext w; simp [cdx24P2RadialSetPatch,A,and_assoc]
   rw [heq]
-  exact hAc.of_isClosed_subset (hcont.preimage_isClosed_of_isClosed hA hT) inter_subset_left
+  exact hAc.of_isClosed_subset (hcont.preimage_isClosed_of_isClosed hA hT) (fun _ h => h.1)
 
 lemma cdx24P2_radialSetPatch_backward {w : Euc4} {b t : ℝ} {T : Set (Euc4 × ℝ × ℝ)}
     (hw0 : cliffR0^2 ≤ cliffRhoSq w) (hw : cliffRhoSq w ≤ (1/12:ℝ)^2)

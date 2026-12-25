@@ -87,7 +87,7 @@ lemma s1pss_min_shellRadius {K_fam : ℝ → Set Euc4} {F_eval : Euc4 → M} {Z 
   let B : Set Euc4 := K_fam s_dom ∩ F_eval ⁻¹' Z
   by_cases hne : B.Nonempty
   · have hB_cl : IsClosed B := hF_cont.preimage_isClosed_of_isClosed hK_cpt.isClosed hZ_cl
-    have hB_cpt : IsCompact B := hK_cpt.of_isClosed_subset hB_cl inter_subset_left
+    have hB_cpt : IsCompact B := hK_cpt.of_isClosed_subset hB_cl (fun _ h => h.1)
     obtain ⟨z_min, hz_min, hmin⟩ := hB_cpt.exists_isMinOn hne euc4SndCLM.continuous.norm.continuousOn
     have hgt1 : 1 < ‖euc4SndCLM z_min‖ := by
       refine lt_of_le_of_ne (hK_ge1 z_min hz_min.1) fun h1 => ?_

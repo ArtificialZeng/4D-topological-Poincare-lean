@@ -69,7 +69,7 @@ theorem cdxSolUltra_fullDonors_below_closed_balanced_gap
   have hBadCl : IsClosed Bad :=
     ((C.scaledEmbed_continuousOn hR).mono hShellBall).preimage_isClosed_of_isClosed hShell.isClosed hZ
   have hBadCpt : IsCompact Bad :=
-    hShell.of_isClosed_subset hBadCl inter_subset_left
+    hShell.of_isClosed_subset hBadCl (fun _ h => h.1)
   let f : Euc4 → ℝ := fun z => |‖euc4FstCLM z‖ - ‖euc4SndCLM z‖|
   have hf : Continuous f := (euc4FstCLM.continuous.norm.sub euc4SndCLM.continuous.norm).abs
   have hPos : ∀ z ∈ Bad, 0 < f z := by

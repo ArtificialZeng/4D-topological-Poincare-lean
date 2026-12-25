@@ -25,7 +25,7 @@ theorem cdxUltra25_radialDescentBand_compact (τ φ δ a b : ℝ) :
     (Metric.closedBall (0:Euc 2) b ∩ {v : Euc 2 | a ≤ ‖v‖})
   have hv : IsCompact (Metric.closedBall (0:Euc 2) b ∩ {v : Euc 2 | a ≤ ‖v‖}) :=
     (isCompact_closedBall _ _).of_isClosed_subset
-      (isClosed_closedBall.inter (isClosed_le continuous_const continuous_norm)) inter_subset_left
+      (isClosed_closedBall.inter (isClosed_le continuous_const continuous_norm)) (fun _ h => h.1)
   have hK : IsCompact K := (isCompact_Icc.prod isCompact_Icc).prod hv
   let F (p : (ℝ × ℝ) × Euc 2) := torusThickMap (rotAngle2D p.1.1 torusAntiE0)
     (rotAngle2D p.1.2 torusBaseE0) p.2

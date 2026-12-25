@@ -1185,7 +1185,7 @@ theorem sub24_pass2A_base_step_narrowShell
       exact isCompact_parabLens2D.of_isClosed_subset
         ((hf_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed
           isCompact_parabLens2D.isClosed hK_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have h2_inj : Set.InjOn F (euc2ProdToEuc4 '' (A_ext (2 * δ_max) ×ˢ Metric.closedBall (0 : Euc 2) (1 + 2 * ε))) :=
       hrinj.mono ((Set.image_mono (Set.prod_mono
         (fun u hu => Or.inl (Or.inr hu)) Set.Subset.rfl)).trans

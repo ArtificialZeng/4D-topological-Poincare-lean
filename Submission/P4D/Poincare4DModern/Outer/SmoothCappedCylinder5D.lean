@@ -3859,8 +3859,10 @@ theorem regular_compact_cobordism_product_manifold
       have hγ_res : Continuous (fun t : Set.Icc s₁ s₂ => γ t.1) :=
         continuousOn_iff_continuous_domRestrict.mp
           (hγ_cont.mono fun t ht => Set.Ioo_subset_Icc_self (hsub_T ht))
-      refine (hK_comp.isClosed.preimage hγ_res).inter ?_
-      exact isClosed_eq (hf.continuous.comp hγ_res) (continuous_const.add continuous_subtype_val)
+      have h₁ : IsClosed {t : Set.Icc s₁ s₂ | γ t.1 ∈ K} := hK_comp.isClosed.preimage hγ_res
+      have h₂ : IsClosed {t : Set.Icc s₁ s₂ | f (γ t.1) = f x + t.1} :=
+        isClosed_eq (hf.continuous.comp hγ_res) (continuous_const.add continuous_subtype_val)
+      exact h₁.inter h₂
     have hStay_open : IsOpen Stay := by
       rw [isOpen_iff_mem_nhds]
       intro t₀ ht₀

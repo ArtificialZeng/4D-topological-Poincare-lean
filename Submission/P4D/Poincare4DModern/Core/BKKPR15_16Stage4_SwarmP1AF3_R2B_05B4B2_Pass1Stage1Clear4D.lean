@@ -651,7 +651,7 @@ theorem r2b_stepC_pass1_clear_one_stage1_nobB
     have hSu_cpt : IsCompact S_u :=
       (hKret_cpt.of_isClosed_subset
         ((hFstr_cd.continuousOn.mono hKret_sub).preimage_isClosed_of_isClosed hKret_cpt.isClosed hf_cpt.isClosed)
-        Set.inter_subset_left).image euc4FstCLM.continuous
+        (fun _ h => h.1)).image euc4FstCLM.continuous
     let g_rim : Euc 2 → ℝ := fun u => min (1 - ‖u‖) ‖u - (ownProbe.x₀ l).1‖
     have hg_cont : Continuous g_rim :=
       (continuous_const.sub continuous_norm).min (continuous_id.sub continuous_const).norm
@@ -1022,7 +1022,7 @@ theorem r2b_stepC_pass1_clear_one_stage1_nobB
         let S_q : Set (BoundaryS1 × BoundaryS1) := Prod.fst '' (dom ∩ (G ∘ mkT) ⁻¹' (g '' parabLens2D))
         have hSq_cpt : IsCompact S_q :=
           (hdom_cpt.of_isClosed_subset
-            (hGmk_c.preimage_isClosed_of_isClosed hdom_cpt.isClosed hgc_cl) Set.inter_subset_left).image continuous_fst
+            (hGmk_c.preimage_isClosed_of_isClosed hdom_cpt.isClosed hgc_cl) (fun _ h => h.1)).image continuous_fst
         let qFun : BoundaryS1 × BoundaryS1 → ℝ :=
           fun q => ‖q.1.1 - torusBaseE0‖ ^ 2 + ‖q.2.1 - torusBaseE0‖ ^ 2 - 1 / 16
         have hqf_c : Continuous qFun :=

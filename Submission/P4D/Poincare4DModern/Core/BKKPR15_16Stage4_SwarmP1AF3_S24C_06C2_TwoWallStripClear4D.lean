@@ -273,7 +273,7 @@ private lemma s24c_06c2_step4_theta_strip
   have hPθ_cpt : IsCompact P_θ :=
     hBθ_cpt.of_isClosed_subset
       (hGm_θ.preimage_isClosed_of_isClosed hBθ_cpt.isClosed (isCompact_parabLens2D.image_of_continuousOn hf3_cont).isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   have hex_δv : ∃ δ_v : ℝ, 0 < δ_v ∧ ∀ q ∈ P_θ, δ_v ≤ |q.2 0 - r2bVWall (q.2 1)| := by
     by_cases hne : P_θ.Nonempty
     · have hgc : Continuous (fun q : (BoundaryS1 × BoundaryS1) × Euc 2 => |q.2 0 - r2bVWall (q.2 1)|) :=
@@ -872,7 +872,7 @@ private lemma s24c_06c2_step5_phi_strip
   have hPφ_cpt : IsCompact P_φ :=
     hBφ_cpt.of_isClosed_subset
       (hGm_φ.preimage_isClosed_of_isClosed hBφ_cpt.isClosed (isCompact_parabLens2D.image_of_continuousOn hf4_cont).isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   have hex_δv2 : ∃ δ_v : ℝ, 0 < δ_v ∧ ∀ q ∈ P_φ, δ_v ≤ |q.2 0 + r2bVWall (q.2 1)| := by
     by_cases hne : P_φ.Nonempty
     · have hgc : Continuous (fun q : (BoundaryS1 × BoundaryS1) × Euc 2 => |q.2 0 + r2bVWall (q.2 1)|) :=

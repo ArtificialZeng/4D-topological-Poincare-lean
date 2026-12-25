@@ -152,7 +152,8 @@ lemma propagates : CapCondition G N := by
  have a := u.propagate_connected (G i).collar.connected (fun x m => ((G i).collar.regularInterior x m).congrNear
      (b.collarAgreement i _ m)) (h i)
  rw[union_sdiff_distrib]
- refine ((G i).collar.boundary.parametrizedDimension.subset (fun x m => not_not.mp fun n => (by exact m.2) (a ⟨m.1, n⟩))).union ?_
+ refine ((G i).collar.boundary.parametrizedDimension.subset ?_).union ?_
+ · exact fun x m => not_not.mp fun n => m.2 (a ⟨m.1, n⟩)
  rcases (b.pieces i).propagation with t|t
  · rw[t]; exact (G i).collar.boundary.parametrizedDimension.subset sdiff_subset
  exact t.2 _ _ (b.interiorAgreement i) u (b.access i t.1 u a)

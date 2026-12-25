@@ -117,7 +117,7 @@ lemma cdx24P2_radialPatch_compact (z : Euc4) {b d : ℝ}
     ext w; simp [cdx24P2RadialPatch,A,and_assoc]
   rw [heq]
   exact hAc.of_isClosed_subset
-    (hcont.preimage_isClosed_of_isClosed hA Metric.isClosed_closedBall) inter_subset_left
+    (hcont.preimage_isClosed_of_isClosed hA Metric.isClosed_closedBall) (fun _ h => h.1)
 
 lemma cdx24P2_radialPatch_backward {z w : Euc4} {b d t : ℝ}
     (hw0 : cliffR0 ^ 2 ≤ cliffRhoSq w) (hw : cliffRhoSq w ≤ (1/12 : ℝ)^2)

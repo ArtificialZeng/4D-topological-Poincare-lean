@@ -698,8 +698,8 @@ private lemma exists_diffeo_avoid_single_point_2_4
       ((hα_sm i).continuousOn.mono (hKA_sub i)).preimage_isClosed_of_isClosed (hKA_cpt i).isClosed hK32_cpt.isClosed
     have hK₂_cl : IsClosed K₂ :=
       ((hβ_sm j).continuousOn.mono (hKB_sub j)).preimage_isClosed_of_isClosed (hKB_cpt j).isClosed hK32_cpt.isClosed
-    have hK₁ : IsCompact K₁ := (hKA_cpt i).of_isClosed_subset hK₁_cl inter_subset_left
-    have hK₂ : IsCompact K₂ := (hKB_cpt j).of_isClosed_subset hK₂_cl inter_subset_left
+    have hK₁ : IsCompact K₁ := (hKA_cpt i).of_isClosed_subset hK₁_cl (fun _ h => h.1)
+    have hK₂ : IsCompact K₂ := (hKB_cpt j).of_isClosed_subset hK₂_cl (fun _ h => h.1)
     have hKU₁ : K₁ ⊆ U₁ := fun x ⟨hxK, hx32⟩ => by
       rcases hx32 with ⟨z, hz, hzEq⟩
       have hzt : z ∈ e.target := (hcb2_sub (Metric.closedBall_subset_closedBall (by linarith) hz)).1

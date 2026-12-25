@@ -159,7 +159,7 @@ lemma sub32Asm_base_hits_finite
     exact isCompact_parabLens2D.of_isClosed_subset
       ((hf_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed
         isCompact_parabLens2D.isClosed hKcore_cpt.isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   refine s32c_finite_of_compact_isolated hP_cpt fun p₀ ⟨hp₀, x₀, hx₀, hhit⟩ => ?_
   have hz₀_mem : euc2ProdToEuc4 (x₀, 0) ∈ st.baseOpenDom := st.base_subset_dom (hA_sub_pb x₀ hx₀)
   obtain ⟨a_loc, b_loc, r_dom, hrdom0, ha_c, ha0, hb_c, hb0, hb_cd, hb_bij, hloc⟩ :=
@@ -231,7 +231,7 @@ lemma sub32Asm_torus_hits_finite
     exact isCompact_parabLens2D.of_isClosed_subset
       ((hf_cd.continuousOn.mono hLens_Uf).preimage_isClosed_of_isClosed
         isCompact_parabLens2D.isClosed hKcore_cpt.isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   refine s32c_finite_of_compact_isolated hP_cpt fun p₀ ⟨hp₀, ⟨θ₀, φ₀⟩, hq₀, hhit⟩ => ?_
   let Ψ_loc : Euc4 → M := fun z => st.torusMap j₂ (r2bTorusLocalMap θ₀ φ₀ z)
   let U_loc : Set Euc4 := r2bTorusLocalMap θ₀ φ₀ ⁻¹' st.torusOpenDom j₂

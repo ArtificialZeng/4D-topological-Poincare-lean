@@ -153,7 +153,7 @@ theorem swA0C7C_backSwap_diffeo_family
   have hKact_cpt (p : S2BPuncIdx Sel) : IsCompact (K_act p) :=
     (hKsupp_cpt p).of_isClosed_subset ((hKsupp_cpt p).isClosed.inter
       ((isClosed_le continuous_const (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).continuous.abs).union
-        (isClosed_le (euc4SndCLM.continuous.norm.pow 2) continuous_const))) inter_subset_left
+        (isClosed_le (euc4SndCLM.continuous.norm.pow 2) continuous_const))) (fun _ h => h.1)
   have hLiftEx (p : S2BPuncIdx Sel) :
       ∃ (Θ : SmoothEucDiffeo 4) (Φ : SmoothDiffeo4D M),
         (∀ z ∈ K_supp p, Φ (swA0C7PsiBack S1 Sel p (t_p p) (lam p) (c_tot p) z) =

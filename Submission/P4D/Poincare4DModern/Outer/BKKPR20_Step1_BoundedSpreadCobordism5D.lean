@@ -218,7 +218,7 @@ theorem spread_of_height_barriers_5d
       · exact (hsingle hu ht h hi hj).symm
     let T := Set.Icc a b ∩ γ ⁻¹' K i
     have hT : IsCompact T := isCompact_Icc.of_isClosed_subset
-      (hγ.1.preimage_isClosed_of_isClosed isClosed_Icc (hK i)) Set.inter_subset_left
+      (hγ.1.preimage_isClosed_of_isClosed isClosed_Icc (hK i)) (fun _ h => h.1)
     obtain ⟨s, hs, hsmin⟩ := hT.exists_isMinOn ⟨u, hu, hi⟩ continuousOn_id
     obtain ⟨t, ht, htmax⟩ := hT.exists_isMaxOn ⟨u, hu, hi⟩ continuousOn_id
     have hfirst := houtside le_rfl hs.1.2 hs.1.1 (fun w hw j hj => by
@@ -1115,7 +1115,7 @@ private lemma upper_barrier_Icc_bs {g : ℝ → ℝ} {T L η : ℝ} (_hT : 0 ≤
   push Not at hge
   let A : Set ℝ := Set.Icc 0 T ∩ g ⁻¹' Set.Ici L
   have hA_cl : IsClosed A := hg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl Set.inter_subset_left
+  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl (fun _ h => h.1)
   obtain ⟨t₀, ht₀A, ht₀_min⟩ := hA_cpt.exists_isMinOn ⟨t, ht, hge⟩ continuousOn_id
   have ht₀_pos : 0 < t₀ := lt_of_le_of_ne ht₀A.1.1 fun hEq => by
     have : L ≤ g 0 := hEq ▸ ht₀A.2

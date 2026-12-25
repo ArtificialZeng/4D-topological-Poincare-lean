@@ -603,7 +603,7 @@ theorem sub32Asm_torus_collar_params
       rw [hSeq]
       exact hP_cpt.of_isClosed_subset
         (hc_on.preimage_isClosed_of_isClosed hP_cpt.isClosed hFout_img_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     by_cases hne : S_hitT.Nonempty
     · obtain ⟨p_m, hpm, hmin⟩ := hSt_cpt.exists_isMinOn hne hQ_c.continuousOn
       have hgt : 1 / 16 < Q_fn p_m := lt_of_le_of_ne hpm.1 fun heq =>

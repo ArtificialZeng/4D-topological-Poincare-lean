@@ -40,7 +40,7 @@ lemma EmbeddedArcUnion.append_arc
      EmbeddedArcUnion U N a (K ∪ arcImage f) := by
  let P := parameterInterval ∩ f ⁻¹' K
  have p : IsCompact P := isCompact_Icc.of_isClosed_subset
-    (c.cont.preimage_isClosed_of_isClosed isClosed_Icc r.shape.compact.isClosed) inter_subset_left
+    (c.cont.preimage_isClosed_of_isClosed isClosed_Icc r.shape.compact.isClosed) (fun _ h => h.1)
  have u : MovableSet U a (K ∪ arcImage f) := MovableSet.tip P p inter_subset_left r.shape c
     (fun x m y => m.2 ⟨m.1, y⟩)
     (fun _ o e => extend_graph w.inessential w.subset c.cont s w.openSet o (subset_inter r.contained e)

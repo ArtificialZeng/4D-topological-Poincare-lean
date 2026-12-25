@@ -141,7 +141,7 @@ lemma exists_relative_homotopy_into (p : IsCompact P) (d : 0 ∈ P) (h : r ∈ P
     (∀ t ∈ initialInterval r, F (0, t) = f t ∧ F (1, t) ∈ V) ∧ (∀ x ∈ parameterInterval,∀ t ∈ P, F (x, t) = f t) := by
  have k : IsCompact (initialInterval r\ (f ⁻¹' V)) := by
    apply isCompact_Icc.of_isClosed_subset
-      (c.preimage_isClosed_of_isClosed isClosed_Icc o.isClosed_compl) inter_subset_left
+      (c.preimage_isClosed_of_isClosed isClosed_Icc o.isClosed_compl) (fun _ h => h.1)
  obtain ⟨S, y, b, e⟩ := k.elim_finite_subcover_image
     (b := gaps P) (c := fun i => Ioo i.1 i.2) (fun _ _ => isOpen_Ioo)
     (fun _ w => gaps_cover_complement p d h ⟨w.1, mt (fun u => a u) w.2⟩)
@@ -189,7 +189,7 @@ theorem extend_graph [T2Space X][LocallyPathConnectedSpace X]
  have a := u.preimage_isClosed_of_isClosed isClosed_Icc j.isClosed
 
  obtain ⟨G, z, n, w, y⟩ := exists_relative_homotopy_into
-    (isCompact_Icc.of_isClosed_subset a inter_subset_left)
+    (isCompact_Icc.of_isClosed_subset a (fun _ h => h.1))
     (show _ by simpa [initialInterval, f', foldTime]) (show _ by norm_num[initialInterval, f', foldTime, h])
     inter_subset_left q s u (m.comp (fun x h => foldTime_mem h)) (o.inter v)
       (fun _ u => e u.2) inter_subset_left (fun _ u _ v => d _ (l u.2) _ (l v.2))

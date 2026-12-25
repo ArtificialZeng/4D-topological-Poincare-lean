@@ -94,7 +94,7 @@ theorem cdx24P2_contactSpectrum_compact (S1 : SwarmV5.SwarmTorusStage1NeckHandof
       exact ⟨q,⟨v,hv⟩,hq,hX',rfl⟩
   rw [hEq]
   exact (hDc.of_isClosed_subset (hGF.preimage_isClosed_of_isClosed hDc.isClosed hX)
-    Set.inter_subset_left).image (hQ.comp continuous_fst)
+    (fun _ h => h.1)).image (hQ.comp continuous_fst)
 
 /-- All contacts outside the narrow shell are in the strict neck, with
 no assumption that the strict neck itself avoids the narrow shell. -/

@@ -1337,7 +1337,7 @@ private lemma collar_twist_induction
         Metric.closedBall_subset_closedBall (by linarith [hρk_pos k])
       exact (isCompact_closedBall _ _).of_isClosed_subset
         ((hmapNeg_cont.mono hsub).preimage_isClosed_of_isClosed Metric.isClosed_closedBall hAk_cpt.isClosed)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     let O_good : Set (Euc m) := Metric.ball (u₀_k k) (2 * ρ_k k) ∩ mapPos ⁻¹' K_prevᶜ
     have hOgood_open : IsOpen O_good :=
       hmapPos_cont.isOpen_inter_preimage Metric.isOpen_ball hKprev_cpt.isClosed.isOpen_compl
@@ -2617,7 +2617,7 @@ private lemma downward_flow_avoids_local_max_5d
     have hS_cpt : IsCompact S :=
       isCompact_Icc.of_isClosed_subset
         (isClosed_Icc.inter (hBtiny_cpt.isClosed.preimage hflow_cont))
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨τ₁, hτ₁_S, hτ₁_max⟩ := hS_cpt.exists_isMaxOn hS_ne continuousOn_id
     have hτ₁_neg : τ₁ < 0 := by
       rcases lt_or_eq_of_le hτ₁_S.1.2 with hlt | rfl
@@ -2705,7 +2705,7 @@ private lemma downward_flow_avoids_local_max_5d
       by rcases hτ₁_in_big with ⟨y, hy, hEq⟩; exact ⟨y, Metric.ball_subset_closedBall hy, hEq⟩⟩
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset
-        (isClosed_Icc.inter (hBbig_cl_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+        (isClosed_Icc.inter (hBbig_cl_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₂, hτ₂_S, hτ₂_max⟩ := hS₂_cpt.exists_isMaxOn hS₂_ne continuousOn_id
     have hτ₂_not_op : Φ_dn τ₂ x ∉ B_big_op := by
       intro hmem
@@ -2867,7 +2867,7 @@ private lemma downward_flow_avoids_hyperbolic_core_5d
     have hS_ne : S.Nonempty := by rcases hhit with ⟨τ, hτ, hm⟩; exact ⟨τ, hτ, hm⟩
     have hS_cpt : IsCompact S :=
       isCompact_Icc.of_isClosed_subset
-        (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+        (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₁, hτ₁_S, hτ₁_max⟩ := hS_cpt.exists_isMaxOn hS_ne continuousOn_id
     have hτ₁_neg : τ₁ < 0 := lt_of_le_of_ne hτ₁_S.1.2 fun h0 => by
       have h1 : Φ_dn τ₁ x ∈ C_cl := hτ₁_S.2

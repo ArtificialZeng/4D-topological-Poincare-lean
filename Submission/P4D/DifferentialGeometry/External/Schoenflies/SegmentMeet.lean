@@ -64,7 +64,7 @@ theorem segment_inter_segment (a b c d : Plane)
   have hTcompact : IsCompact T :=
     isCompact_Icc.of_isClosed_subset
       (isClosed_Icc.inter (hScompact.isClosed.preimage AffineMap.lineMap_continuous))
-      inter_subset_left
+      (fun _ h => h.1)
   have hTconvex : Convex ℝ T := (convex_Icc 0 1).inter (hSconvex.affine_preimage f)
   -- A nonempty compact convex subset of `ℝ` is a closed interval.
   obtain ⟨t₀, t₁, hTIcc⟩ : ∃ t₀ t₁, T = Icc t₀ t₁ :=

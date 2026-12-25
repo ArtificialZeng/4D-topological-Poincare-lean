@@ -595,7 +595,7 @@ lemma s2bTorusAwayCompact_isCompact (isB : Bool) : IsCompact (s2bTorusAwayCompac
     · rintro ⟨h1, t, ht, heq⟩; exact ⟨h1, t, abs_le.mp ht, heq.symm⟩
     · rintro ⟨h1, t, ht, heq⟩; exact ⟨h1, t, abs_le.mpr ht, heq.symm⟩
   rw [hEq]
-  exact s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset hcl inter_subset_left
+  exact s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset hcl (fun _ h => h.1)
 
 lemma s2bShellMid_mem_thickening_away (isB : Bool)
     {τ_star φ_star s_star ε_s ε_t0 ε_t1 : ℝ}

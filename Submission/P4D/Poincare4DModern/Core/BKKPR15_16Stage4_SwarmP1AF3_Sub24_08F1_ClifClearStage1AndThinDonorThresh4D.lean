@@ -198,7 +198,7 @@ theorem sub24_08F1_thinFullDonors_clear_closed_of_clifford_clear
   let Bad : Set Euc4 := Shell ∩ C.scaledEmbed ⁻¹' Z
   have hBadCl : IsClosed Bad :=
     ((C.scaledEmbed_continuousOn hR).mono hShellBall).preimage_isClosed_of_isClosed hShell.isClosed hZ
-  have hBadCpt : IsCompact Bad := hShell.of_isClosed_subset hBadCl Set.inter_subset_left
+  have hBadCpt : IsCompact Bad := hShell.of_isClosed_subset hBadCl (fun _ h => h.1)
   let f : Euc4 → ℝ := fun z => |‖euc4FstCLM z‖ - 1| + |‖euc4SndCLM z‖ - 1|
   have hf : Continuous f :=
     (euc4FstCLM.continuous.norm.sub continuous_const).abs.add

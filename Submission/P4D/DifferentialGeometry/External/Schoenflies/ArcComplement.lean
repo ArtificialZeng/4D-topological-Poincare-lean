@@ -220,7 +220,7 @@ theorem squareEdges_finite : (squareEdges pieces points c r).Finite :=
 
 theorem squareGraph_le : squareGraph pieces points c r ≤ overlayGraph pieces points := by
   unfold squareGraph overlayGraph
-  exact segGraph_mono fun _ hQ => (by exact (by exact hQ.1))
+  exact segGraph_mono (show squareEdges pieces points c r ⊆ overlayPieces pieces points from fun _ hQ => hQ.1)
 
 instance squareGraph_finite : Graph.Finite (squareGraph pieces points c r) :=
   segGraph_finite squareEdges_finite

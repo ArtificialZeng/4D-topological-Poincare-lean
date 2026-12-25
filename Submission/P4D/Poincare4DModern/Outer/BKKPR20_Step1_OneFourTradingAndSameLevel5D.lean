@@ -393,7 +393,7 @@ private lemma oneSided_upper_barrier_Icc {g : ℝ → ℝ} {T L η : ℝ} (_hT :
   push Not at hge
   let A : Set ℝ := Set.Icc 0 T ∩ g ⁻¹' Set.Ici L
   have hA_cl : IsClosed A := hg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl Set.inter_subset_left
+  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl (fun _ h => h.1)
   obtain ⟨t₀, ht₀A, ht₀_min⟩ := hA_cpt.exists_isMinOn ⟨t, ht, hge⟩ continuousOn_id
   have ht₀_pos : 0 < t₀ := lt_of_le_of_ne ht₀A.1.1 fun hEq => by
     have : L ≤ g 0 := hEq ▸ ht₀A.2
@@ -832,14 +832,14 @@ theorem spread_of_gap_isolated_blocks
     let S₁ : Set ℝ := Set.Icc u v ∩ h ⁻¹' Set.Iic (B m)
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset (hh_uv.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨u, ⟨le_rfl, huv⟩, hhu⟩ continuousOn_id
     have hsub_t1v : Set.Icc t₁ v ⊆ Set.Icc a b := Set.Icc_subset_Icc (le_trans hu.1 ht₁S.1.1) hv.2
     have hh_t1v : ContinuousOn h (Set.Icc t₁ v) := hh_cont.mono hsub_t1v
     let S₂ : Set ℝ := Set.Icc t₁ v ∩ h ⁻¹' Set.Ici (A (m + 1))
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset (hh_t1v.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨v, ⟨ht₁S.1.2, le_rfl⟩, hhv⟩ continuousOn_id
     have ht₁_le : h t₁ ≤ B m := ht₁S.2
     have ht₂_ge : A (m + 1) ≤ h t₂ := ht₂S.2
@@ -863,14 +863,14 @@ theorem spread_of_gap_isolated_blocks
     let S₁ : Set ℝ := Set.Icc u v ∩ h ⁻¹' Set.Ici (A (m + 1))
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset (hh_uv.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨u, ⟨le_rfl, huv⟩, hhu⟩ continuousOn_id
     have hsub_t1v : Set.Icc t₁ v ⊆ Set.Icc a b := Set.Icc_subset_Icc (le_trans hu.1 ht₁S.1.1) hv.2
     have hh_t1v : ContinuousOn h (Set.Icc t₁ v) := hh_cont.mono hsub_t1v
     let S₂ : Set ℝ := Set.Icc t₁ v ∩ h ⁻¹' Set.Iic (B m)
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset (hh_t1v.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨v, ⟨ht₁S.1.2, le_rfl⟩, hhv⟩ continuousOn_id
     have ht₁_ge : A (m + 1) ≤ h t₁ := ht₁S.2
     have ht₂_le : h t₂ ≤ B m := ht₂S.2
@@ -908,7 +908,7 @@ theorem spread_of_gap_isolated_blocks
     let E : Set ℝ := Set.Icc a b ∩ h ⁻¹' Set.Icc (A m) (B m)
     have hE_cpt : IsCompact E :=
       isCompact_Icc.of_isClosed_subset (hh_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have ht₀E : t₀ ∈ E := ⟨⟨ht₀.1.le, ht₀.2.le⟩, (hK_sub m (γ t₀) hγt₀).1.le, (hK_sub m (γ t₀) hγt₀).2.le⟩
     obtain ⟨t_lo, htloE, htlo_min⟩ := hE_cpt.exists_isMinOn ⟨t₀, ht₀E⟩ continuousOn_id
     obtain ⟨t_hi, hthiE, hthi_max⟩ := hE_cpt.exists_isMaxOn ⟨t₀, ht₀E⟩ continuousOn_id
@@ -972,7 +972,7 @@ theorem spread_of_height_band_edit
     let E : Set ℝ := Set.Icc a b ∩ (fun t => g_new (γ t)) ⁻¹' Set.Icc a_h b_h
     have hE_cpt : IsCompact E :=
       isCompact_Icc.of_isClosed_subset
-        (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc) Set.inter_subset_left
+        (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc) (fun _ h => h.1)
     have ht₀E : t₀ ∈ E := ⟨⟨ht₀.1.le, ht₀.2.le⟩, hgt₀_lo.le, hgt₀_hi.le⟩
     -- Take `t₁ := sup {t ∈ [a, b] | g_new (γ t) ≤ a_h}` (or `a`), and `t₂ := inf {t ∈ [a, b] | b_h ≤ g_new (γ t)}` (or `b`).
     have ht₁_ex : ∃ t₁ ∈ Set.Icc a t₀,
@@ -982,7 +982,7 @@ theorem spread_of_height_band_edit
       · let S₁ : Set ℝ := Set.Icc a b ∩ (fun t => g_new (γ t)) ⁻¹' Set.Iic a_h
         have hS₁_cpt : IsCompact S₁ :=
           isCompact_Icc.of_isClosed_subset
-            (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) Set.inter_subset_left
+            (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) (fun _ h => h.1)
         obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨a, ⟨le_rfl, hab⟩, hle⟩ continuousOn_id
         have ht₁_le_t₀ : t₁ ≤ t₀ := by
           by_contra hgt; push Not at hgt
@@ -1003,7 +1003,7 @@ theorem spread_of_height_band_edit
       · let S₂ : Set ℝ := Set.Icc a b ∩ (fun t => g_new (γ t)) ⁻¹' Set.Ici b_h
         have hS₂_cpt : IsCompact S₂ :=
           isCompact_Icc.of_isClosed_subset
-            (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) Set.inter_subset_left
+            (hfg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) (fun _ h => h.1)
         obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨b, ⟨hab, le_rfl⟩, hge⟩ continuousOn_id
         have ht₀_le_t₂ : t₀ ≤ t₂ := by
           by_contra hgt; push Not at hgt

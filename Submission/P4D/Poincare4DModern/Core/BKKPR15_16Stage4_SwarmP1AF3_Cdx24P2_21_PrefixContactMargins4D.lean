@@ -56,7 +56,7 @@ theorem cdx24P2_prefix_contact_margins
       hF.continuousOn (Set.mapsTo_image _ _)
   let A := Prod.fst '' (D ∩ (G ∘ F) ⁻¹' X)
   have hAc : IsCompact A :=
-    (hDc.of_isClosed_subset (hGF.preimage_isClosed_of_isClosed hDc.isClosed hXc) Set.inter_subset_left).image continuous_fst
+    (hDc.of_isClosed_subset (hGF.preimage_isClosed_of_isClosed hDc.isClosed hXc) (fun _ h => h.1)).image continuous_fst
   let Q : BoundaryS1 × BoundaryS1 → ℝ :=
     fun q => ‖q.1.1 - torusBaseE0‖ ^ 2 + ‖q.2.1 - torusBaseE0‖ ^ 2
   have hQ : Continuous Q :=

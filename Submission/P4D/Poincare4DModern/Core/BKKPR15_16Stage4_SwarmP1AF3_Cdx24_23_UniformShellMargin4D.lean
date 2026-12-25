@@ -61,7 +61,7 @@ theorem cdx24_closed_whitney_clear_has_shell_margin
             (s24cModelParTorusShell_subset_ball2 hz)))
     have hAc : IsCompact A :=
       isCompact_s24cModelParTorusShell.of_isClosed_subset
-        (hC.preimage_isClosed_of_isClosed isCompact_s24cModelParTorusShell.isClosed hZ) Set.inter_subset_left
+        (hC.preimage_isClosed_of_isClosed isCompact_s24cModelParTorusShell.isClosed hZ) (fun _ h => h.1)
     -- Compactness follows because the preimage is a closed subset of the model shell.
     have hpos : ∀ z ∈ A, 0 < cdx24QuarterDefect z := by
       intro z hz

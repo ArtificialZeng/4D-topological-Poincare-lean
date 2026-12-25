@@ -158,7 +158,7 @@ lemma halfOpenBand_hasInessentialNeighborhoods (e : a ≤ b)
  · exact HasInessentialNeighborhood.smaller (v.inessentialNeighborhood o (fun x y h => Prod.mk.inj (i ⟨trivial, e, le_rfl⟩ ⟨trivial, e, le_rfl⟩ h) |>.1)) (empty_subset _)
  obtain ⟨z, e, rfl⟩ := f w
  have q : IsCompact B := (compact_band a b).of_isClosed_subset
-     (h.preimage_isClosed_of_isClosed (compact_band a b).isClosed k.isClosed) inter_subset_left
+     (h.preimage_isClosed_of_isClosed (compact_band a b).isClosed k.isClosed) (fun _ h => h.1)
  obtain ⟨y, d, j⟩ := q.exists_isMinOn (show B.Nonempty from ⟨z, g e, w⟩) continuous_snd.continuousOn
  obtain ⟨_, u, h'⟩ := f d.2
  rw[i (g u) d.1 h'] at u

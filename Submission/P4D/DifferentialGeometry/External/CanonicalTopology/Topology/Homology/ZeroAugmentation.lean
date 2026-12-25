@@ -30,6 +30,7 @@ def integralZeroAugmentation : integralSingularHomology 0 X →ₗ[ℤ] ℤ :=
   integralPointZeroEquiv.toLinearMap.comp
     (integralSingularHomologyMap 0 (ContinuousMap.const X PUnit.unit))
 
+set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 200000 in
 /-- Every original vertex class has augmentation one. -/
 theorem integralZeroAugmentation_vertex (x : X) :

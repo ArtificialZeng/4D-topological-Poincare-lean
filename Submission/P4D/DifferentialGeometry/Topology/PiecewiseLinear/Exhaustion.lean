@@ -137,7 +137,7 @@ theorem PLPieceIn.exists_isPolyhedralManifoldWithBoundary_neighborhood
   have hpreC : IsCompact (T.complex.space ∩ T.map ⁻¹' C) :=
     hcompact.of_isClosed_subset
       (T.continuousOn.preimage_isClosed_of_isClosed hcompact.isClosed hC.isClosed)
-      inter_subset_left
+      (fun _ h => h.1)
   have hCO : T.complex.space ∩ T.map ⁻¹' C ⊆ O := by
     intro z hz
     have hzU : z ∈ T.map ⁻¹' U ∩ T.complex.space := ⟨hCU hz.2, hz.1⟩

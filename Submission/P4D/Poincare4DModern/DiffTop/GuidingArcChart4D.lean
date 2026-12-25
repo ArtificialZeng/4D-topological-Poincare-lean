@@ -536,27 +536,29 @@ private lemma exists_smooth_orthonormal_frame_of_proj {N : ℕ}
   let V0 : Set ℝ := {t ∈ V | 0 < ‖w 0 t‖}
   have hV0_open : IsOpen V0 :=
     (hw_cd 0).continuousOn.norm.isOpen_inter_preimage hV_open isOpen_Ioi
+  have hV0_sub : V0 ⊆ V := fun _ h => h.1
   have he0_cont : ContinuousOn (fun t => gs3E0 (fun j => w j t)) V0 :=
-    (((hw_cd 0).continuousOn.mono Set.inter_subset_left).norm.inv₀
+    (((hw_cd 0).continuousOn.mono hV0_sub).norm.inv₀
       fun t ht => (show (0 : ℝ) < ‖w 0 t‖ from ht.2).ne').smul
-      ((hw_cd 0).continuousOn.mono Set.inter_subset_left)
+      ((hw_cd 0).continuousOn.mono hV0_sub)
   have hv1_cont : ContinuousOn (fun t => gs3V1 (fun j => w j t)) V0 :=
-    ((hw_cd 1).continuousOn.mono Set.inter_subset_left).sub
+    ((hw_cd 1).continuousOn.mono hV0_sub).sub
       ((ContinuousOn.inner (𝕜 := ℝ) he0_cont
-        ((hw_cd 1).continuousOn.mono Set.inter_subset_left)).smul he0_cont)
+        ((hw_cd 1).continuousOn.mono hV0_sub)).smul he0_cont)
   let V1 : Set ℝ := {t ∈ V0 | 0 < ‖gs3V1 (fun j => w j t)‖}
+  have hV1_sub : V1 ⊆ V0 := fun _ h => h.1
   have hV1_open : IsOpen V1 := hv1_cont.norm.isOpen_inter_preimage hV0_open isOpen_Ioi
   have he1_cont : ContinuousOn (fun t => gs3E1 (fun j => w j t)) V1 :=
-    ((hv1_cont.mono Set.inter_subset_left).norm.inv₀
+    ((hv1_cont.mono hV1_sub).norm.inv₀
       fun t ht => (show (0 : ℝ) < ‖gs3V1 (fun j => w j t)‖ from ht.2).ne').smul
-      (hv1_cont.mono Set.inter_subset_left)
+      (hv1_cont.mono hV1_sub)
   have hv2_cont : ContinuousOn (fun t => gs3V2 (fun j => w j t)) V1 :=
-    (((hw_cd 2).continuousOn.mono (Set.inter_subset_left.trans Set.inter_subset_left)).sub
-      ((ContinuousOn.inner (𝕜 := ℝ) (he0_cont.mono Set.inter_subset_left)
-        ((hw_cd 2).continuousOn.mono (Set.inter_subset_left.trans Set.inter_subset_left))).smul
-        (he0_cont.mono Set.inter_subset_left))).sub
+    (((hw_cd 2).continuousOn.mono (hV1_sub.trans hV0_sub)).sub
+      ((ContinuousOn.inner (𝕜 := ℝ) (he0_cont.mono hV1_sub)
+        ((hw_cd 2).continuousOn.mono (hV1_sub.trans hV0_sub))).smul
+        (he0_cont.mono hV1_sub))).sub
       ((ContinuousOn.inner (𝕜 := ℝ) he1_cont
-        ((hw_cd 2).continuousOn.mono (Set.inter_subset_left.trans Set.inter_subset_left))).smul he1_cont)
+        ((hw_cd 2).continuousOn.mono (hV1_sub.trans hV0_sub))).smul he1_cont)
   let V' : Set ℝ := {t ∈ V1 | 0 < ‖gs3V2 (fun j => w j t)‖}
   have hV'_open : IsOpen V' := hv2_cont.norm.isOpen_inter_preimage hV1_open isOpen_Ioi
   have hV'_V : V' ⊆ V := fun _ ht => ht.1.1.1
@@ -1195,7 +1197,7 @@ theorem exists_smoothChart4D_along_embedded_arc
   have hΩ1_open : IsOpen {z : Euc4 | z 0 ∈ V' ∧ F_amb z ∈ T.W} :=
     hF_cd.continuousOn.isOpen_inter_preimage hV'0_open T.isOpen_W
   have hEraw_sm1 : ContMDiffOn (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ E_raw {z : Euc4 | z 0 ∈ V' ∧ F_amb z ∈ T.W} :=
-    T.contMDiffOn_π.comp (hF_cd.mono Set.inter_subset_left).contMDiffOn (fun _ hz => hz.2)
+    T.contMDiffOn_π.comp (hF_cd.mono (t := {z : Euc4 | z 0 ∈ V' ∧ F_amb z ∈ T.W}) fun _ hz => hz.1).contMDiffOn (fun _ hz => hz.2)
   have hΩamb_open : IsOpen Ω_amb := by
     have hEq : Ω_amb = {z : Euc4 | z 0 ∈ V' ∧ F_amb z ∈ T.W} ∩ E_raw ⁻¹' U := by
       ext z; simp [Ω_amb, and_assoc]
@@ -1713,7 +1715,7 @@ private lemma pertCurve4D_regularity_and_stability
         ⟨hIoo, by simpa [Metric.mem_ball, dist_zero_right] using hv⟩
       have hadd_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => e (γ p.1) + φ p.1 • p.2)
           (Set.Ioo r₁ r₂ ×ˢ Metric.ball (0 : Euc4) ε₀) :=
-        ((heγ_cd.mono fun s hs => hIcc_O ⟨(by exact (by exact hs.1.le)), (by exact (by exact hs.2.le))⟩).comp contDiff_fst.contDiffOn
+        ((heγ_cd.mono (t := Set.Ioo r₁ r₂) fun s hs => hIcc_O ⟨hs.1.le, hs.2.le⟩).comp contDiff_fst.contDiffOn
           fun _ hp => (by exact hp.1)).add
           ((hφ_cd.comp contDiff_fst).contDiffOn.smul contDiff_snd.contDiffOn)
       have hloc_sm : ContMDiffOn (𝓘(ℝ, ℝ × Euc4)) (𝓘(ℝ, Euc4)) ∞

@@ -166,7 +166,7 @@ theorem PLPieceIn.exists_isPolyhedralManifoldWithBoundary_neighborhood_of_subset
   obtain ⟨O, hO, hpre⟩ := continuousOn_iff'.mp T.continuousOn (interior Q) isOpen_interior
   have hpreC : IsCompact (T.complex.space ∩ T.map ⁻¹' C) :=
     hcompact.of_isClosed_subset
-      (T.continuousOn.preimage_isClosed_of_isClosed hcompact.isClosed hC.isClosed) inter_subset_left
+      (T.continuousOn.preimage_isClosed_of_isClosed hcompact.isClosed hC.isClosed) (fun _ h => h.1)
   have hCO : T.complex.space ∩ T.map ⁻¹' C ⊆ O := by
     intro z hz
     have hzQ : z ∈ T.map ⁻¹' interior Q ∩ T.complex.space := ⟨hCQ hz.2, hz.1⟩

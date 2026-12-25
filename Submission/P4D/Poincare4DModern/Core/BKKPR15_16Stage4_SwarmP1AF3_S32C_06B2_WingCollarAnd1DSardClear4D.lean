@@ -2500,7 +2500,7 @@ theorem s32c_clear_KbB_on_compact_1D_in_Wwing
         have hcl : IsClosed (K_1D ∩ f ⁻¹' (v6StepDKbB Qv ∩ U_othᶜ)) :=
           (hf_cont.mono hK1D_sub).preimage_isClosed_of_isClosed hK1D_cpt.isClosed
             ((s32c_v6StepDKbB_isClosed Qv).inter hUoth_open.isClosed_compl)
-        exact hK1D_cpt.of_isClosed_subset hcl Set.inter_subset_left
+        exact hK1D_cpt.of_isClosed_subset hcl (fun _ h => h.1)
       obtain ⟨m, sgn, α, ρ_par, hα, hρ0, hρ, hA, hB, hkind_eq⟩ := hidx_par a
       obtain ⟨fk1, hfk1_cont, hfk1_fix, hfk1_wing, hfk1_clr⟩ :=
         s32c_clear_KbB_on_compact_1D_single_wing Qv hLift hCorner_pw S1 hKind (idx a).1 (idx a).2

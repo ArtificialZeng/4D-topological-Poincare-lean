@@ -39,7 +39,7 @@ theorem cdxUltra25_lowDescentFoot_compact (thetaMin : ℝ) :
     (isClosed_Iic (a := -Real.sin thetaMin))
   have hcl₂ := hφ0.preimage_isClosed_of_isClosed s2b_isCompact_modelPuncturedTorus4D.isClosed
     (isClosed_Ici (a := (0:ℝ)))
-  apply s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset _ inter_subset_left
+  apply s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset _ (fun _ h => h.1)
   have heq : cdxUltra25_lowDescentFoot thetaMin =
       (modelPuncturedTorus4D ∩ (fun z => (torusThickInvTheta z) 1) ⁻¹' Iic (-Real.sin thetaMin)) ∩
       (modelPuncturedTorus4D ∩ (fun z => (torusThickInvPhi z) 0) ⁻¹' Ici 0) := by

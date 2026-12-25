@@ -926,7 +926,7 @@ lemma exists_normal_radius_disj_compact_ST
     ((isCompact_closedBall (0 : ℂ) r_in).prod (isCompact_closedBall (0 : ℂ) 1)).of_isClosed_subset
       (((isCompact_closedBall (0 : ℂ) r_in).prod (isCompact_closedBall (0 : ℂ) 1)).isClosed.inter
         (hF_closed.preimage hD_cont))
-      inter_subset_left
+      (fun _ h => h.1)
   by_cases hne : B.Nonempty
   · obtain ⟨p₀, hp₀_mem, hp₀_min⟩ := hB_cpt.exists_isMinOn hne (continuous_norm.comp continuous_snd).continuousOn
     have hp₀_pos : 0 < ‖p₀.2‖ := by
@@ -1044,7 +1044,7 @@ lemma exists_two_normal_radii_disj_compact_ST
   have hB_cpt : IsCompact B :=
     hK_cpt.of_isClosed_subset
       (hK_cpt.isClosed.inter (isClosed_eq (hD₁.comp continuous_fst) (hD₂.comp continuous_snd)))
-      inter_subset_left
+      (fun _ h => h.1)
   by_cases hne : B.Nonempty
   · let m : complexTwoSpace × complexTwoSpace → ℝ := fun q => max ‖q.1.2‖ ‖q.2.2‖
     obtain ⟨q₀, hq₀_mem, hq₀_min⟩ := hB_cpt.exists_isMinOn hne

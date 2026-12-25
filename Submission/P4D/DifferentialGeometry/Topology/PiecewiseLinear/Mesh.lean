@@ -42,11 +42,11 @@ theorem dist_centroid_le_of_mem (s : Finset E) (hs : s.Nonempty) {p : E}
   rw [← smul_sub, ← Finset.sum_sub_distrib, norm_smul, norm_inv, Real.norm_natCast]
   calc (s.card : ℝ)⁻¹ * ‖∑ u ∈ s, (v - u)‖
       ≤ (s.card : ℝ)⁻¹ * ∑ u ∈ s, ‖v - u‖ := by
-        exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by positivity)
+        exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (inv_nonneg.mpr (Nat.cast_nonneg _))
     _ = (s.card : ℝ)⁻¹ * ∑ u ∈ s.erase v, ‖v - u‖ := by
         rw [← Finset.add_sum_erase s _ hvs, sub_self, norm_zero, zero_add]
     _ ≤ (s.card : ℝ)⁻¹ * ∑ _u ∈ s.erase v, diam (s : Set E) := by
-        refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun u hu => ?_) (by positivity)
+        refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun u hu => ?_) (inv_nonneg.mpr (Nat.cast_nonneg _))
         rw [← dist_eq_norm]
         exact dist_le_diam_of_mem hbd hv (Finset.mem_coe.mpr (Finset.mem_of_mem_erase hu))
     _ = ((s.card - 1 : ℝ) / s.card) * diam (s : Set E) := by

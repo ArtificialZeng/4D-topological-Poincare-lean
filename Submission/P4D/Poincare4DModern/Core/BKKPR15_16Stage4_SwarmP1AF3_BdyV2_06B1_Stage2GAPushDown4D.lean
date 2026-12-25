@@ -400,7 +400,7 @@ theorem bdyV2_single_chart_pushdown_rim_guard
     rw [hShit_eq]
     exact isCompact_parabLens2D.of_isClosed_subset
       (hf_cont.preimage_isClosed_of_isClosed isCompact_parabLens2D.isClosed hKcore_cpt.isClosed)
-      Set.inter_subset_left
+      (fun _ h => h.1)
   have hShit_int : S_hit ⊆ parabLensInt2D := fun p ⟨hpL, x, hxA, hfx⟩ => by
     by_cases hbd : p ∈ parabLensBdry2D
     · exfalso; exact Set.disjoint_left.mp hf_bdry_miss ⟨p, hbd, rfl⟩
@@ -1193,7 +1193,7 @@ theorem bdyV2_surfaceStage_pushdown_one
           rw [hSeq]
           exact hP_cpt.of_isClosed_subset
             (hc_on.preimage_isClosed_of_isClosed hP_cpt.isClosed hfk_cpt.isClosed)
-            Set.inter_subset_left
+            (fun _ h => h.1)
         by_cases hne : S_hitT.Nonempty
         · obtain ⟨p_m, hpm, hmin⟩ := hSt_cpt.exists_isMinOn hne hQ_cont.continuousOn
           have hgt : 1 / 16 < Q_fn p_m := lt_of_le_of_ne hpm.1 fun heq =>

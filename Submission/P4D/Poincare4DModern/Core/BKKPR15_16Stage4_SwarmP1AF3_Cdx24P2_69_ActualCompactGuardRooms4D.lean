@@ -49,7 +49,7 @@ theorem cdx24P2_exists_compact_carrierRoom
   have hcont : ContinuousOn C.scaledEmbed A :=
     (C.scaledEmbed_continuousOn hR.le).mono (hA4.trans Metric.ball_subset_closedBall)
   have hH' : IsCompact H' := hAc.of_isClosed_subset
-    (hcont.preimage_isClosed_of_isClosed hA hH.isClosed) inter_subset_left
+    (hcont.preimage_isClosed_of_isClosed hA hH.isClosed) (fun _ h => h.1)
   let U : Set Euc4 := Metric.ball 0 4 ∩ C.scaledEmbed ⁻¹' O
   have hU : IsOpen U :=
     ((C.scaledEmbed_continuousOn hR.le).mono Metric.ball_subset_closedBall).isOpen_inter_preimage

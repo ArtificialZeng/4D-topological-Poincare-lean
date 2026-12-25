@@ -105,7 +105,7 @@ theorem v6attack_disc_clear_single_slab
   · have hShit_cpt : IsCompact S_hit :=
       hMS_cpt.of_isClosed_subset
         ((hch_cont.mono (hMS_sub3.trans hB3_sub4)).preimage_isClosed_of_isClosed hMS_cpt.isClosed hD_cl)
-        inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨z_m, hzm, hzm_max⟩ := hShit_cpt.exists_isMaxOn hHit_ne euc4SndCLM.continuous.norm.continuousOn
     have hzm_lt : ‖euc4SndCLM z_m‖ < 63 / 64 := by
       refine lt_of_le_of_ne hzm.1.2.2.2.2 fun heq => ?_

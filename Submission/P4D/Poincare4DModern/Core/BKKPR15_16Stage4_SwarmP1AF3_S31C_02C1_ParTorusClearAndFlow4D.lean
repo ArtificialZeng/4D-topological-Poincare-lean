@@ -1677,7 +1677,7 @@ theorem s31c_parTorus_badTheta_flow_pushout_4d
         ext q; simp [S_a0, B_prod, mem_closedBall_zero_iff, and_assoc]
       rw [hS_eq]
       exact hBprod_cpt.of_isClosed_subset
-        (hGmk_cont.preimage_isClosed_of_isClosed hBprod_cpt.isClosed hKf0_cl) Set.inter_subset_left
+        (hGmk_cont.preimage_isClosed_of_isClosed hBprod_cpt.isClosed hKf0_cl) (fun _ h => h.1)
     have hS_pos : ∀ q ∈ S_a0, 0 < |q.2 0 - s31cParTorusStripG (q.2 1)| := by
       rintro ⟨⟨θ, φ⟩, v⟩ ⟨hα_le, hv_le, hmem⟩
       rw [abs_pos, sub_ne_zero]

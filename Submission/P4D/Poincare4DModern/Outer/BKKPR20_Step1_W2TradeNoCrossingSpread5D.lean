@@ -52,14 +52,14 @@ theorem w2_curve_hits_atMostOne_no_crossing_support
     let T₂ : Set ℝ := Set.Icc s t ∩ γ ⁻¹' O
     have hT₂ : IsCompact T₂ :=
       isCompact_Icc.of_isClosed_subset
-        (hγst.preimage_isClosed_of_isClosed isClosed_Icc hO.isClosed) Set.inter_subset_left
+        (hγst.preimage_isClosed_of_isClosed isClosed_Icc hO.isClosed) (fun _ h => h.1)
     obtain ⟨t₂,ht₂,hmin⟩ := hT₂.exists_isMinOn ⟨t,⟨hst,le_rfl⟩,hOt⟩ continuousOn_id
     have hγs2 : ContinuousOn γ (Set.Icc s t₂) :=
       hγst.mono (Set.Icc_subset_Icc le_rfl ht₂.1.2)
     let T₁ : Set ℝ := Set.Icc s t₂ ∩ γ ⁻¹' K i
     have hT₁ : IsCompact T₁ :=
       isCompact_Icc.of_isClosed_subset
-        (hγs2.preimage_isClosed_of_isClosed isClosed_Icc (hK i).isClosed) Set.inter_subset_left
+        (hγs2.preimage_isClosed_of_isClosed isClosed_Icc (hK i).isClosed) (fun _ h => h.1)
     obtain ⟨t₁,ht₁,hmax⟩ := hT₁.exists_isMaxOn ⟨s,⟨le_rfl,ht₂.1.1⟩,hsi⟩ continuousOn_id
     have hhit₂ : γ t₂ ∈ ⋃ k ∈ E, K k := ht₂.2
     obtain ⟨k,hk'⟩ := Set.mem_iUnion.mp hhit₂
@@ -118,7 +118,7 @@ theorem w2_spread_of_no_crossing_supports_on_curve
     let T : Set ℝ := Set.Icc a b ∩ γ ⁻¹' K i
     have hT : IsCompact T :=
       isCompact_Icc.of_isClosed_subset
-        (hγ.1.preimage_isClosed_of_isClosed isClosed_Icc (hK i).isClosed) Set.inter_subset_left
+        (hγ.1.preimage_isClosed_of_isClosed isClosed_Icc (hK i).isClosed) (fun _ h => h.1)
     obtain ⟨t₁,ht₁,hmin⟩ := hT.exists_isMinOn ⟨t,ht,hti⟩ continuousOn_id
     obtain ⟨t₂,ht₂,hmax⟩ := hT.exists_isMaxOn ⟨t,ht,hti⟩ continuousOn_id
     have hleft : IsPosCollinearCurve X γ a t₁ :=

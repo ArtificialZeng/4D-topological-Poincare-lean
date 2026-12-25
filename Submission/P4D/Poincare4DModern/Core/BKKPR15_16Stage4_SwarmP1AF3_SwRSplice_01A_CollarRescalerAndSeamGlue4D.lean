@@ -346,7 +346,7 @@ theorem swRSplice_glue_annulus_to_chordSeam
       ((hθ.sub continuousOn_const).norm.pow 2).add ((hφ.sub continuousOn_const).norm.pow 2)
     exact s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset
       (hsc.preimage_isClosed_of_isClosed s2b_isCompact_modelPuncturedTorus4D.isClosed isClosed_Ici)
-      inter_subset_left
+      (fun _ h => h.1)
   have hSout_img_cl : IsClosed (F_donor '' S_out) :=
     (hSout_cpt.image_of_continuousOn (hFdon_cd.continuousOn.mono (inter_subset_left.trans hMod_sub_Udon))).isClosed
   let V_seam' : Set M := V_seam ∩ (F_donor '' S_out)ᶜ

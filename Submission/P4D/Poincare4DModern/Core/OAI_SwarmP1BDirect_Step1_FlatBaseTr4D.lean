@@ -365,7 +365,7 @@ private lemma step1_torus_single_transverse_relBasis
   let K_hits : Set Euc4 := K_dom ∩ F_l ⁻¹' (A₀ ∪ Seam_l)
   have hKhits_cpt : IsCompact K_hits :=
     hKdom_cpt.of_isClosed_subset (hFl_cont_Kdom.preimage_isClosed_of_isClosed hKdom_cpt.isClosed (hA₀_cpt.union hSeam_cpt).isClosed)
-      inter_subset_left
+      (fun _ h => h.1)
   have hSeam_disj_basis : Disjoint Seam_l (step1_surfaceBasisCoreSet S_B) := by
     rw [Set.disjoint_left]; rintro y ⟨_, ⟨q, ⟨hq_s, hq0⟩, rfl⟩, rfl⟩ hb
     have hq' : ‖(q.1 : Euc2) - punctureCenter g l‖ = punctureRadius g := hq_s
@@ -1130,7 +1130,7 @@ theorem step1_push_family_to_transverse_base
   -- Positive clearance `r_clear > 0` of `A₂` from `{v = 0}` on the compact transition set `K_g \ B_core`!
   let K_trans : Set Euc4 := (K_g \ B_core) ∩ S_B.baseMap ⁻¹' A₂
   have hKtrans_cpt : IsCompact K_trans := by
-    refine (hKg_cpt.diff hBcore_open).of_isClosed_subset ?_ inter_subset_left
+    refine (hKg_cpt.diff hBcore_open).of_isClosed_subset ?_ (fun _ h => h.1)
     exact (S_B.contMDiffOn_baseMap.continuousOn.mono (((sdiff_subset.trans hKg_sub).trans hWflat_Uflat).trans
         ((inter_subset_left.trans hUstrict_sub_base).trans S_B.base_subset_dom))).preimage_isClosed_of_isClosed
       (hKg_cpt.diff hBcore_open).isClosed hA₂_cpt.isClosed

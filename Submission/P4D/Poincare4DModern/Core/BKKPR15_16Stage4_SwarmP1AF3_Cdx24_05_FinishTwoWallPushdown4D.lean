@@ -235,7 +235,7 @@ theorem cdx24_round1_torus_finish_after_walls
     let S_q : Set (BoundaryS1 × BoundaryS1) := Prod.fst '' (dom ∩ (G ∘ mkT) ⁻¹' (g '' parabLens2D))
     have hSq_cpt : IsCompact S_q :=
       (hdom_cpt.of_isClosed_subset
-        (hGmk_c.preimage_isClosed_of_isClosed hdom_cpt.isClosed hgc_cl) Set.inter_subset_left).image continuous_fst
+        (hGmk_c.preimage_isClosed_of_isClosed hdom_cpt.isClosed hgc_cl) (fun _ h => h.1)).image continuous_fst
     let qFun : BoundaryS1 × BoundaryS1 → ℝ :=
       fun q => ‖q.1.1 - torusBaseE0‖ ^ 2 + ‖q.2.1 - torusBaseE0‖ ^ 2 - 1 / 16
     have hqf_c : Continuous qFun :=

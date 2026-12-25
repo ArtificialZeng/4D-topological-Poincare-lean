@@ -562,7 +562,7 @@ lemma s2b_pinch_away_min {δ : ℝ} (hδ : 0 < δ) :
     (isCompact_sphere (0 : Euc 2) 1).of_isClosed_subset
       ((isClosed_sphere (x := (0 : Euc 2)) (ε := 1)).inter
         (isClosed_Ici.preimage (continuous_id.sub continuous_const).norm))
-      inter_subset_left
+      (fun _ h => h.1)
   by_cases hne : K.Nonempty
   · have hcont : ContinuousOn (fun φ => ‖s2bPinch2D φ - torusBaseE0‖) K :=
       ((contDiffOn_s2bPinch2D.continuousOn.mono fun φ hφ =>

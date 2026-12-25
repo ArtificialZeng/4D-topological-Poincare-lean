@@ -477,7 +477,7 @@ lemma modelCancelVF_box_mod_exit_5d
           have hS_ne : S.Nonempty := ⟨t, ⟨ht.1, le_rfl⟩, hge⟩
           have hS_bdd : BddBelow S := ⟨s, fun u hu => hu.1.1⟩
           have hS_cl : IsClosed S :=
-            (hγk_cont.mono (fun u hu => hs1_ab ⟨(by exact hu.1), (by exact hu.2.trans) ht.2⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
+            (hγk_cont.mono (fun u hu => hs1_ab ⟨(by exact hu.1), (by exact hu.2.trans ht.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
           let u₀ : ℝ := sInf S
           have hu₀_mem : u₀ ∈ S := hS_cl.csInf_mem hS_ne hS_bdd
           have hu₀_ge : -(1 + 2 * δ_box / 3) ≤ γ u₀ k := hu₀_mem.2

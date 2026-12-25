@@ -722,7 +722,7 @@ lemma s24cNarrowParShellClUnion_isClosed
     isCompact_s24cModelParTorusShell.of_isClosed_subset
       (isCompact_s24cModelParTorusShell.isClosed.inter
         (isClosed_le (euc4FstCLM.continuous.norm.sub euc4SndCLM.continuous.norm) continuous_const))
-      Set.inter_subset_left
+      (fun _ h => h.1)
   refine (hCorner_lf.subset fun k => ?_).isClosed_iUnion fun k => ?_
   · rintro _ ⟨z, hz, rfl⟩
     exact (Qv.Q.cornerChart k).chart.scaledEmbed_subset_imgBall (Qv.Q.cornerChart k).scale_four.le

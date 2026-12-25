@@ -67,7 +67,7 @@ theorem cdx25p1_nearNeck_isCompact : IsCompact cdx25p1_nearNeck := by
     ((hθ.sub continuousOn_const).norm.pow 2).add ((hφ.sub continuousOn_const).norm.pow 2)
   exact s2b_isCompact_modelPuncturedTorus4D.of_isClosed_subset
     (hF.preimage_isClosed_of_isClosed s2b_isCompact_modelPuncturedTorus4D.isClosed isClosed_Iic)
-    inter_subset_left
+    (fun _ h => h.1)
 
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]

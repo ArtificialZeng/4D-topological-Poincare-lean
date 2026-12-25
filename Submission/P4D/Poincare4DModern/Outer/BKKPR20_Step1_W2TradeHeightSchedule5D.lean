@@ -97,14 +97,14 @@ theorem w2_spread_of_gap_isolated_blocks_on_curve
     let S₁ : Set ℝ := Set.Icc u v ∩ h ⁻¹' Set.Iic (B m)
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset (hh_uv.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨u, ⟨le_rfl, huv⟩, hhu⟩ continuousOn_id
     have hsub_t1v : Set.Icc t₁ v ⊆ Set.Icc a b := Set.Icc_subset_Icc (le_trans hu.1 ht₁S.1.1) hv.2
     have hh_t1v : ContinuousOn h (Set.Icc t₁ v) := hh_cont.mono hsub_t1v
     let S₂ : Set ℝ := Set.Icc t₁ v ∩ h ⁻¹' Set.Ici (A (m + 1))
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset (hh_t1v.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨v, ⟨ht₁S.1.2, le_rfl⟩, hhv⟩ continuousOn_id
     have ht₁_le : h t₁ ≤ B m := ht₁S.2
     have ht₂_ge : A (m + 1) ≤ h t₂ := ht₂S.2
@@ -128,14 +128,14 @@ theorem w2_spread_of_gap_isolated_blocks_on_curve
     let S₁ : Set ℝ := Set.Icc u v ∩ h ⁻¹' Set.Ici (A (m + 1))
     have hS₁_cpt : IsCompact S₁ :=
       isCompact_Icc.of_isClosed_subset (hh_uv.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₁, ht₁S, ht₁_max⟩ := hS₁_cpt.exists_isMaxOn ⟨u, ⟨le_rfl, huv⟩, hhu⟩ continuousOn_id
     have hsub_t1v : Set.Icc t₁ v ⊆ Set.Icc a b := Set.Icc_subset_Icc (le_trans hu.1 ht₁S.1.1) hv.2
     have hh_t1v : ContinuousOn h (Set.Icc t₁ v) := hh_cont.mono hsub_t1v
     let S₂ : Set ℝ := Set.Icc t₁ v ∩ h ⁻¹' Set.Iic (B m)
     have hS₂_cpt : IsCompact S₂ :=
       isCompact_Icc.of_isClosed_subset (hh_t1v.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     obtain ⟨t₂, ht₂S, ht₂_min⟩ := hS₂_cpt.exists_isMinOn ⟨v, ⟨ht₁S.1.2, le_rfl⟩, hhv⟩ continuousOn_id
     have ht₁_ge : A (m + 1) ≤ h t₁ := ht₁S.2
     have ht₂_le : h t₂ ≤ B m := ht₂S.2
@@ -173,7 +173,7 @@ theorem w2_spread_of_gap_isolated_blocks_on_curve
     let E : Set ℝ := Set.Icc a b ∩ h ⁻¹' Set.Icc (A m) (B m)
     have hE_cpt : IsCompact E :=
       isCompact_Icc.of_isClosed_subset (hh_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Icc)
-        Set.inter_subset_left
+        (fun _ h => h.1)
     have ht₀E : t₀ ∈ E := ⟨⟨ht₀.1.le, ht₀.2.le⟩, (hK_sub m (γ t₀) hγt₀).1.le, (hK_sub m (γ t₀) hγt₀).2.le⟩
     obtain ⟨t_lo, htloE, htlo_min⟩ := hE_cpt.exists_isMinOn ⟨t₀, ht₀E⟩ continuousOn_id
     obtain ⟨t_hi, hthiE, hthi_max⟩ := hE_cpt.exists_isMaxOn ⟨t₀, ht₀E⟩ continuousOn_id

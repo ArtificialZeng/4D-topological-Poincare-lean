@@ -35,7 +35,7 @@ private lemma w2_weak_upper_barrier_Icc {g : ℝ → ℝ} {T L η : ℝ} (_hT : 
   push Not at hge
   let A : Set ℝ := Set.Icc 0 T ∩ g ⁻¹' Set.Ici L
   have hA_cl : IsClosed A := hg_cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
-  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl Set.inter_subset_left
+  have hA_cpt : IsCompact A := isCompact_Icc.of_isClosed_subset hA_cl (fun _ h => h.1)
   obtain ⟨t₀, ht₀A, ht₀_min⟩ := hA_cpt.exists_isMinOn ⟨t, ht, hge⟩ continuousOn_id
   have ht₀_pos : 0 < t₀ := lt_of_le_of_ne ht₀A.1.1 fun hEq => by
     have : L ≤ g 0 := hEq ▸ ht₀A.2

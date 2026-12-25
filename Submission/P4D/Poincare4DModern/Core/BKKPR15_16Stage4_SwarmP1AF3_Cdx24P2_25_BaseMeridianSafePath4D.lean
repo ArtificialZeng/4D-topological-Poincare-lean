@@ -301,7 +301,7 @@ theorem cdx24P2_base_meridian_of_safe_path
     hAret_cpt.prod (isCompact_closedBall _ _)
   have hBg_cpt : IsCompact B_guard :=
     (hprod_cpt.of_isClosed_subset
-      (hFprod.preimage_isClosed_of_isClosed hprod_cpt.isClosed hK_cl) Set.inter_subset_left).image continuous_fst
+      (hFprod.preimage_isClosed_of_isClosed hprod_cpt.isClosed hK_cl) (fun _ h => h.1)).image continuous_fst
   let B_bad := B_geom ∪ B_guard
   have hBbad_cl : IsClosed B_bad := hBgeom_cl.union hBg_cpt.isClosed
   have hBbad_cpt : IsCompact B_bad := hBgeom_cpt.union hBg_cpt

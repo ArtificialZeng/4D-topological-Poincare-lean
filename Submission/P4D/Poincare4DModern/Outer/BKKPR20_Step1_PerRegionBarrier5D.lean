@@ -50,13 +50,13 @@ theorem finite_region_endpoint_spread
     intro A hcard s t hs ht hst hc
     let K := Icc s t ∩ ⋃ i ∈ A, T i
     have hK : IsCompact K := isCompact_Icc.of_isClosed_subset
-      (isClosed_Icc.inter (isClosed_biUnion_finset fun i _ => hT i)) inter_subset_left
+      (isClosed_Icc.inter (isClosed_biUnion_finset fun i _ => hT i)) (fun _ h => h.1)
     by_cases hne : K.Nonempty
     · obtain ⟨p, hp, hpmin⟩ := hK.exists_isMinOn hne continuousOn_id
       obtain ⟨i, hi, hpi⟩ : ∃ i ∈ A, p ∈ T i := by simpa [mem_iUnion] using hp.2
       let Ki := Icc s t ∩ T i
       have hKi : IsCompact Ki := isCompact_Icc.of_isClosed_subset
-        (isClosed_Icc.inter (hT i)) inter_subset_left
+        (isClosed_Icc.inter (hT i)) (fun _ h => h.1)
       obtain ⟨q, hq, hqmax⟩ := hKi.exists_isMaxOn ⟨p, hp.1, hpi⟩ continuousOn_id
       have hpq : p ≤ q := hqmax ⟨hp.1, hpi⟩
       have hfirst : |r p - r s| ≤ R := hout s p hs (hp.1.2.trans ht) hp.1.1
