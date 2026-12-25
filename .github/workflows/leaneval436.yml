@@ -1,0 +1,44 @@
+# LeanEval's own acceptance check for Lean v4.36.0 (its trusted WorkspaceTest driver: `lake comparator` with Lean's kernel
+# and NanoDa, no --paranoid), on the finished Lake build of a port-scan run (run id in ci/leaneval436/run).
+name: leaneval436
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: ['ci/leaneval436/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - id: r
+        run: echo "run=$(cat ci/leaneval436/run)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-9
+          path: /tmp/in
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: bash ci/ci.sh unpack lake
+      - name: LeanEval check
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap && sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          export PATH="$HOME/.elan/bin:$PATH"
+          cmp Challenge.lean ci/leaneval436/Challenge.lean; cmp Solution.lean ci/leaneval436/Solution.lean
+          cp ci/leaneval436/config.json ci/leaneval436/WorkspaceTest.lean .
+          printf '\n[[lean_exe]]\nname = "workspace_test"\nroot = "WorkspaceTest"\n' >> lakefile.toml
+          sed -i 's/^name = "poincare_4d_topological"/&\ntestDriver = "workspace_test"/' lakefile.toml; cat lakefile.toml
+          (while sleep 120; do free -m | awk 'NR==2{printf "used %d MB\n",$3}'; date -u; done) & M=$!; trap "kill $M" EXIT
+          git rev-parse HEAD; git status --short | head
+          set +e; time LEAN_NUM_THREADS=4 lake test > /tmp/test.log 2>&1; rc=$?; grep -vE "Replayed|^warning|^info|^⚠|^ℹ" /tmp/test.log | tail -60 | cut -c1-600; echo "lake test: exit code $rc"; exit $rc
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: leaneval-verdict
+          path: /tmp/test.log
