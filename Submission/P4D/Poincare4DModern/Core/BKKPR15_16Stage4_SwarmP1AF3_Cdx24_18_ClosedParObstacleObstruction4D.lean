@@ -79,7 +79,8 @@ theorem cdx24_closed_whitney_clear_Z_cannot_cover_parTorus_minus_whitney
         (swarmParTorusMap_mem_ball2 sgn hα16 hρ0 hρ32 (hzfull t)))
     have hww := (Qv.Q.cornerChart l).chart.scaledEmbed_injOn
       (Qv.Q.cornerChart l).scale_four.le hw4 hz4 hwEq
-    rw [hww] at hwQ
+    have hzt : z t = torusThickMap (rotAngle2D t torusBaseE0) torusBaseE0 0 := rfl
+    rw [hww, hzt] at hwQ
     have hθ : ‖rotAngle2D t torusBaseE0‖ = 1 := by rw [norm_rotAngle2D, norm_torusBaseE0]
     have heq := ((swarmParTorusMap_mem_whitneyQuarter_iff sgn hα16 hρ0 hρ32
       hθ norm_torusBaseE0 (show ‖(0 : Euc 2)‖ ≤ 1 by simp)).1 hwQ).1

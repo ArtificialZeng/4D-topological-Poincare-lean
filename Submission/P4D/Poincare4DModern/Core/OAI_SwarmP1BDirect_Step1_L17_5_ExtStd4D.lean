@@ -399,13 +399,13 @@ theorem step1_l17_5_std_and_ext {D : P1BDirectPreparedData ε P OG}
   have hStd_dualA (k : OG.κ) (j : Fin (G_std k).stage.toThickened.genus) :
       Disjoint Z_dual (SmoothModelGrope4D.carrier ((G_std k).childA j)) :=
     Disjoint.union_right (((F.dual_higherA_clear k j).mono_right subset_union_left).union_right
-      (Set.disjoint_left.mpr fun _ hD hv => (hVcol_sub _ hv.1).2 hD) |>.mono_right (hGA_body k j))
+      (Set.disjoint_left.mpr (by exact fun _ hD hv => (hVcol_sub _ hv.1).2 hD)) |>.mono_right (hGA_body k j))
       (by change Disjoint Z_dual (SmoothModelGrope4D.capsCarrier (GA k j)); rw [hGA_caps]
           exact (F.dual_higherA_clear k j).mono_right subset_union_right)
   have hStd_dualB (k : OG.κ) (j : Fin (G_std k).stage.toThickened.genus) :
       Disjoint Z_dual (SmoothModelGrope4D.carrier ((G_std k).childB j)) :=
     Disjoint.union_right (((F.dual_higherB_clear k j).mono_right subset_union_left).union_right
-      (Set.disjoint_left.mpr fun _ hD hv => (hVcol_sub _ hv.1).2 hD) |>.mono_right (hGB_body k j))
+      (Set.disjoint_left.mpr (by exact fun _ hD hv => (hVcol_sub _ hv.1).2 hD)) |>.mono_right (hGB_body k j))
       (by change Disjoint Z_dual (SmoothModelGrope4D.capsCarrier (GB k j)); rw [hGB_caps]
           exact (F.dual_higherB_clear k j).mono_right subset_union_right)
   -- Part 2: Dual-avoiding simultaneous exterior `(G_kept, T_ext, D_ext, V_ext)`!

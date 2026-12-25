@@ -68,7 +68,8 @@ lemma step1A_sub2_countable_kappa (D : P1BDirectPreparedData ε P OG) :
     obtain ⟨U, hUℬ, hxkU, hUV⟩ := hℬ_basis.mem_nhds_iff.mp hV_nhds
     exact mem_iUnion₂.mpr ⟨U, ⟨hUℬ, hV_fin.subset fun l ⟨y, hyl, hyU⟩ => ⟨y, hyl, hUV hyU⟩⟩,
       anchor k, hanc_N0 k, hxkU⟩
-  exact Set.countable_univ_iff.mp (((hℬ_cnt.mono fun _ h => h.1).biUnion fun U hU => hU.2.countable).mono hcov)
+  have hℬ'_cnt : ℬ'.Countable := hℬ_cnt.mono fun _ h => h.1
+  exact Set.countable_univ_iff.mp ((hℬ'_cnt.biUnion fun U hU => hU.2.countable).mono hcov)
 
 /-- `step1StageFor D flipped k` minus `range (OG.b_W k).map` lies inside `step1BaseRoom D k`. -/
 lemma step1A_sub2_stage_sdiff_bdy_sub_baseRoom (D : P1BDirectPreparedData ε P OG)
@@ -486,13 +487,13 @@ theorem step1A_sub2_standardize_avoidDual
           exact Or.inr (mem_iUnion.mpr ⟨j', step1_grope_openCaps_sub_caps _ hj'⟩)
     dual_higherA_clear := fun k j => Disjoint.union_right
       ((Disjoint.union_right ((F.dual_higherA_clear k j).mono_right subset_union_left)
-        (Set.disjoint_left.mpr fun _ hD hyV => (hVcol_sub ⟨k, j, false⟩ hyV.1).2 hD)).mono_right (hGA_body k j))
+        (Set.disjoint_left.mpr (by exact fun _ hD hyV => (hVcol_sub ⟨k, j, false⟩ hyV.1).2 hD))).mono_right (hGA_body k j))
       (by
         change Disjoint Z_dual (SmoothModelGrope4D.capsCarrier (GA k j))
         rw [hGA_caps k j]; exact (F.dual_higherA_clear k j).mono_right subset_union_right)
     dual_higherB_clear := fun k j => Disjoint.union_right
       ((Disjoint.union_right ((F.dual_higherB_clear k j).mono_right subset_union_left)
-        (Set.disjoint_left.mpr fun _ hD hyV => (hVcol_sub ⟨k, j, true⟩ hyV.1).2 hD)).mono_right (hGB_body k j))
+        (Set.disjoint_left.mpr (by exact fun _ hD hyV => (hVcol_sub ⟨k, j, true⟩ hyV.1).2 hD))).mono_right (hGB_body k j))
       (by
         change Disjoint Z_dual (SmoothModelGrope4D.capsCarrier (GB k j))
         rw [hGB_caps k j]; exact (F.dual_higherB_clear k j).mono_right subset_union_right)

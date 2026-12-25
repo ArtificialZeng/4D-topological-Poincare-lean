@@ -288,7 +288,7 @@ theorem childBAnn_seamTransition_estimates
   have hNorm_cont : ContinuousOn (fun p : Euc4 × Euc 2 => ‖A_T p.1 p.2‖) (K₀ ×ˢ Metric.sphere (0 : Euc 2) 1) := by
     have h1 : ContinuousOn (fun p : Euc4 × Euc 2 => A_T p.1 p.2) (K₀ ×ˢ Metric.sphere (0 : Euc 2) 1) :=
       isBoundedBilinearMap_apply.continuous.comp_continuousOn
-        ((hA_cont.mono hKt).comp continuousOn_fst (fun p hp => hp.1) |>.prodMk continuousOn_snd)
+        ((hA_cont.mono hKt).comp continuousOn_fst (by exact fun p hp => hp.1) |>.prodMk continuousOn_snd)
     exact continuous_norm.comp_continuousOn h1
   have hK0S1_ne : (K₀ ×ˢ Metric.sphere (0 : Euc 2) 1).Nonempty :=
     ⟨(euc2ProdToEuc4 (p_0, 0), WithLp.toLp 2 ![(1 : ℝ), 0]),

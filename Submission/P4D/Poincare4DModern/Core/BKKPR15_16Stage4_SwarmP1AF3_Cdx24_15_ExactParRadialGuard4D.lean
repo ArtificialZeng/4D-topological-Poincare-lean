@@ -50,16 +50,19 @@ theorem cdx24_fullParTorus_meets_own_whitney
     (((SwarmV5.swarmLiftParTorus Qv hLift l sgn
       (extra05_abs_le_16_of_le hα0 hα) hρ0 (extra05_rho_le_32_of_le hα hρ)).torusMap ''
       swarmFullThickTorus4D) ∩ Set.range (Qv.Q.S.whitney l).core).Nonempty := by
-  let z := torusThickMap torusBaseE0 torusBaseE0 0
+  -- `z` is a plain variable, so that comparisons never unfold the torus map.
+  obtain ⟨z, hzd⟩ : ∃ z, z = torusThickMap torusBaseE0 torusBaseE0 0 := ⟨_, rfl⟩
   let T := SwarmV5.swarmLiftParTorus Qv hLift l sgn
     (extra05_abs_le_16_of_le hα0 hα) hρ0 (extra05_rho_le_32_of_le hα hρ)
-  have hz : z ∈ swarmFullThickTorus4D :=
-    ⟨torusBaseE0, torusBaseE0, 0, norm_torusBaseE0, norm_torusBaseE0, by simp, rfl⟩
+  have hz : z ∈ swarmFullThickTorus4D := by
+    rw [hzd]
+    exact ⟨torusBaseE0, torusBaseE0, 0, norm_torusBaseE0, norm_torusBaseE0, by simp, rfl⟩
   have hsh := s24c_parTorus_subset_modelParTorusShell sgn hα0 hα hρ0 hρ
     (show swarmParTorusMap sgn α ρ z ∈ swarmParTorusMap sgn α ρ '' swarmFullThickTorus4D from
       ⟨z, hz, rfl⟩)
-  have hq : swarmParTorusMap sgn α ρ z ∈ DiffTop.ModelWhitneyQuarter :=
-    (swarmParTorusMap_mem_whitneyQuarter_iff sgn (extra05_abs_le_16_of_le hα0 hα)
+  have hq : swarmParTorusMap sgn α ρ z ∈ DiffTop.ModelWhitneyQuarter := by
+    rw [hzd]
+    exact (swarmParTorusMap_mem_whitneyQuarter_iff sgn (extra05_abs_le_16_of_le hα0 hα)
       hρ0 (extra05_rho_le_32_of_le hα hρ) norm_torusBaseE0 norm_torusBaseE0
       (show ‖(0 : Euc 2)‖ ≤ 1 by simp)).2 ⟨rfl, rfl⟩
   refine ⟨T.torusMap z, ⟨z, hz, rfl⟩, ?_⟩

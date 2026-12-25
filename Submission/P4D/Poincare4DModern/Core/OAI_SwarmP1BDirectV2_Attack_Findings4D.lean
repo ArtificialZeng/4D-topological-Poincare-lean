@@ -836,7 +836,7 @@ theorem v2_attack2_dual_clear_admits_2disk_tangency
               have hopen_int : IsOpen {u : Euc4 | ‖(euc4ToEuc2Prod u).1‖ < 1 / 4 ∧ ‖(euc4ToEuc2Prod u).2‖ < 1 / 4} :=
                 (isOpen_lt (continuous_fst.comp contDiff_euc4ToEuc2Prod.continuous).norm continuous_const).inter
                   (isOpen_lt (continuous_snd.comp contDiff_euc4ToEuc2Prod.continuous).norm continuous_const)
-              exact mem_interior.mpr ⟨_, fun u hu => ⟨hu.1.le, hu.2.le⟩, hopen_int, hlt⟩
+              exact mem_interior.mpr ⟨_, (by exact fun u hu => ⟨hu.1.le, hu.2.le⟩), hopen_int, hlt⟩
             exact himg ▸ Or.inl ⟨w, ⟨hwF, h3.2⟩, hΨ_id w hbd⟩
       rw [heq2, union_assoc, sdiff_union_inter]
       exact hc1.union isClosed_closure

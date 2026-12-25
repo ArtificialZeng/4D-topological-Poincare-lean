@@ -187,7 +187,7 @@ lemma step1BaseRoom_subset_hopRoom (D : P1BDirectPreparedData ε P OG) (n : ℕ)
 
 lemma step1HopRoom_isOpen (D : P1BDirectPreparedData ε P OG) (n : ℕ) (k : OG.κ) :
     IsOpen (step1HopRoom D n k) :=
-  isOpen_biUnion fun l _ => step1BaseRoom_isOpen D l
+  isOpen_iUnion fun l => isOpen_iUnion fun _ => step1BaseRoom_isOpen D l
 
 lemma step1HopRoom_sub_ext (D : P1BDirectPreparedData ε P OG) (n : ℕ) (k : OG.κ) :
     step1HopRoom D n k ⊆ OG.obstacleWExtᶜ :=
@@ -199,7 +199,7 @@ lemma step1HopRoom_disj_K (D : P1BDirectPreparedData ε P OG) (n : ℕ) (k : OG.
 
 lemma step1HopRoom_mono (D : P1BDirectPreparedData ε P OG) {n₁ n₂ : ℕ} (hle : n₁ ≤ n₂) (k : OG.κ) :
     step1HopRoom D n₁ k ⊆ step1HopRoom D n₂ k :=
-  iUnion₂_subset fun _ hl => subset_biUnion_of_mem (step1HopReach_mono hle hl)
+  iUnion₂_subset fun l hl _ hx => mem_iUnion₂.mpr ⟨l, step1HopReach_mono hle hl, hx⟩
 
 /-- Exact additive triangle inequality for `step1HopRoom` expansions! -/
 lemma step1HopRoom_jump (D : P1BDirectPreparedData ε P OG)

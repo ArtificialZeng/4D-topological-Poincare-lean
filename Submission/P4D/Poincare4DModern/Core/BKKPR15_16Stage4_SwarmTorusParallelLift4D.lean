@@ -759,3 +759,4 @@ end V4Contraction
 #print axioms exists_swarm_contraction_on_v4
 
 end Poincare4DModern.Core
+

@@ -2699,7 +2699,7 @@ theorem l4Disk_kinkBalanced_outletDisk_of_twistedAngleLift
           -(Real.smoothTransition p.1.1 * ((N : ℝ) * φ p.1.2))) (S ×ˢ Set.univ) :=
         ((Real.smoothTransition.contDiff.comp (contDiff_fst.comp contDiff_fst)).contDiffOn.mul
           (contDiffOn_const.mul (hφ_cd.comp (contDiff_snd.comp contDiff_fst).contDiffOn
-            (fun _ hp => hp.1.2)))).neg
+            (by exact fun _ hp => hp.1.2)))).neg
       exact Complex.contDiff_exp.comp_contDiffOn
         ((Complex.ofRealCLM.contDiff.comp_contDiffOn hre_cd).mul contDiffOn_const)
     exact complexToEuc2CLE_A8.contDiff.comp_contDiffOn

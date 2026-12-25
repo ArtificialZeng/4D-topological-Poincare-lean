@@ -433,8 +433,8 @@ def SmoothModelSurfaceStage4D.replaceOuterBase
     · exact (image_mono (image_mono fun p hp => fun j => (hp.2 j).le)).trans subset_union_left
     · exact (iUnion_mono fun j => image_mono (show modelPuncturedTorus4DInt ⊆ modelPuncturedTorus4D from
         fun _ ⟨q, ⟨hq, _⟩, hEq⟩ => ⟨q, ⟨torusPuncturedInt2D_subset hq, trivial⟩, hEq⟩)).trans subset_union_right
-    · exact (iUnion_subset fun j => image_mono (image_mono fun p hp =>
-        punctureSeam_subset_puncturedDiscBase hg j (by exact hp.1))).trans subset_union_left
+    · exact (iUnion_subset fun j => image_mono (image_mono (by exact fun p hp =>
+        punctureSeam_subset_puncturedDiscBase hg j (by exact hp.1)))).trans subset_union_left
   let coreSet : Set M :=
     F_new '' (handleToEuc4 '' (Pbase ∩ {p : StandardHandle | (p.2 : Euc2) = 0})) ∪
     ⋃ j : Fin g, S.torusMap j '' modelPuncturedTorusCore

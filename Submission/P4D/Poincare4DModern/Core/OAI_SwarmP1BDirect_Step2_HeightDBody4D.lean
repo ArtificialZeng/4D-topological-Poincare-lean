@@ -622,13 +622,17 @@ theorem p1bStep2_exists_bodyStagesChartD
   have hAnn_nhd : {z : complexTwoSpace | z ∈ R.W ∧ B_std.tower.attachingBoundary.chart z = z ∧
       R.Φ z = E₁.Ψ (C₁.thickenedBase z) ∧ z.1 ∈ E₁.O_base ∧ z.2 ∈ ball (0 : ℂ) (min (1 / 2) E₁.R_dom)} ∈
       𝓝ˢ attachingCircle := by
-    refine Filter.inter_mem (R.openW.mem_nhdsSet.mpr (hAtt_eq ▸ B_std.tower.inlet_subset.trans R.supp_sub))
-      (Filter.inter_mem hChart_id (Filter.inter_mem hΦ_near_id (Filter.inter_mem ?_ ?_)))
-    · exact (E₁.open_O_base.preimage continuous_fst).mem_nhdsSet.mpr (fun z hz =>
+    have h₁ : R.W ∈ 𝓝ˢ attachingCircle :=
+      R.openW.mem_nhdsSet.mpr (hAtt_eq ▸ B_std.tower.inlet_subset.trans R.supp_sub)
+    have h₄ : Prod.fst ⁻¹' E₁.O_base ∈ 𝓝ˢ attachingCircle := by
+      exact (E₁.open_O_base.preimage continuous_fst).mem_nhdsSet.mpr (fun z hz =>
         E₁.puncturedDisk_sub_O_base (C₁.unitCircle_subset_puncturedDisk (mem_unitCircleSet.mpr (attachingCircle_iff.mp hz).1)))
-    · exact (isOpen_ball.preimage continuous_snd).mem_nhdsSet.mpr (fun z hz => by
+    have h₅ : Prod.snd ⁻¹' ball (0 : ℂ) (min (1 / 2) E₁.R_dom) ∈ 𝓝ˢ attachingCircle := by
+      exact (isOpen_ball.preimage continuous_snd).mem_nhdsSet.mpr (fun z hz => by
         change z.2 ∈ ball (0 : ℂ) (min (1 / 2) E₁.R_dom)
         rw [(attachingCircle_iff.mp hz).2]; exact mem_ball_self (lt_min (by norm_num) E₁.R_dom_pos))
+    filter_upwards [h₁, hChart_id, hΦ_near_id, h₄, h₅] with z a b c d e
+    exact ⟨a, b, c, d, e⟩
   obtain ⟨δ_a, hδa_pos, _, hAnn_box⟩ := exists_annular_box_of_mem_nhdsSet_ST hAnn_nhd
   have hUe_o : IsOpen (complexTwoToEuc4CLE_A8.symm ⁻¹' R.W) :=
     R.openW.preimage complexTwoToEuc4CLE_A8.symm.continuous
