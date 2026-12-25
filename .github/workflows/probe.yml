@@ -57,4 +57,5 @@ jobs:
             G=/tmp/k.lean; OPTS=""; LIMIT=1500 ;;
           esac
           time timeout "${LIMIT:-9000}" lean $OPTS "$G" 2>&1 | grep -vE 'linter|^$|Note: This' | cut -c1-1500 || true
+          if [ -f /tmp/kslow.out ]; then cat /tmp/kslow.out; fi
           echo "=== end"

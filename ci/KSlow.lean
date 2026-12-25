@@ -5,7 +5,7 @@ namespace KSlow
 /-- Print at once, shortened, so that something is visible even if the run is cut off. -/
 def say (m : MessageData) : MetaM Unit := do
   let s ← (← addMessageContextFull m).toString
-  let o ← IO.getStderr; o.putStrLn ((s.take 1800).toString); o.flush
+  let o ← IO.FS.Handle.mk "/tmp/kslow.out" .append; o.putStrLn ((s.take 1800).toString); o.flush
 def ms (type value : Expr) : MetaM Nat := do
   let type ← instantiateMVars type; let value ← instantiateMVars value
   let env ← getEnv
