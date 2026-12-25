@@ -120,6 +120,17 @@ structure P1BStep3UniDualRoomDualSpheres
   hx_safe_out : ∀ q, z_patch ⟨x_safe, ball_subset_closedBall hx_safe_open⟩ ∉
     closedBall (z_patch ⟨x_end q, ball_subset_closedBall (x_end_open q).1⟩) r_z
 
+/-- The rotated copies of a shrunken grope avoid `S`. Stated for an arbitrary grope, so that the kernel does not have to
+compare the copies again for every package that has this as a field. -/
+def RoomRotAvoid {obs : Set M} {b : FramedDiskBoundary M obs} (G : SmoothModelGrope4D b 3) (S : Set M) : Prop :=
+  ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
+    {β ρ_s : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
+    (hρs0 : 0 < ρ_s) (hρs : ρ_s ≤ |Real.sin β| / 8),
+    have hρ32 : ρ_s ≤ 1 / 32 := by
+      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
+      linarith
+    Disjoint ((G.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρs0 hρ32).1.carrier S
+
 /-- Step-5 geometric assembly packet inside `U_room`, feeding `UniDual_03C1B_RoomTMinus4D`. -/
 structure P1BStep3UniDualRoomStep5Pkg
     {k : OG.κ} (T6 : P1BDirectRerootedSixLevel D H5.U k)
@@ -217,14 +228,8 @@ structure P1BStep3UniDualRoomStep5Pkg
   hGA_openCaps_disj : Disjoint G_A.openCapsCarrier (S₂'.toThickened.thickening ∪ G_A.bodyCarrier)
   hGA_car_disj_r3 : Disjoint G_A.carrier (T6.Φ '' (dec.r₃ i₁ i₂).surface.image)
   hGA_car_disj_r2 : Disjoint G_A.carrier (T6.Φ '' (dec.r₂ i₁).surface.image)
-  hGA_rot_avoid : ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
-    {β ρ_s : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
-    (hρs0 : 0 < ρ_s) (hρs : ρ_s ≤ |Real.sin β| / 8),
-    have hρ32 : ρ_s ≤ 1 / 32 := by
-      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
-      linarith
-    Disjoint ((G_A.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρs0 hρ32).1.carrier
-      (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support)
+  hGA_rot_avoid : RoomRotAvoid G_A
+    (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support)
   hr3_band_sub_chart : ∀ z : ℂ, 1 - ε_far < ‖z‖ → ‖z‖ ≤ 1 →
     z ∈ (dec.r₃ i₁ i₂).surface.sites.puncturedDisk ∧
     (‖z‖ < 1 → z ∈ ball (0 : ℂ) 1 ∩ (dec.r₃ i₁ i₂).surface.sites.remainingPlane (closedDisk 2)) ∧

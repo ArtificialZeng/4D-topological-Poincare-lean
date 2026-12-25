@@ -4,7 +4,7 @@
   swarm.py round I                merge the other runners' results of round I-1, plan, queue my share, pack at the deadline
   swarm.py merge                  only merge, before the final save
 Every runner computes the same plan from the same merged state; results travel as workflow artifacts."""
-import heapq, json, os, re, hashlib, subprocess, sys, time
+import heapq, json, os, re, hashlib, signal, subprocess, sys, time
 from pathlib import Path
 B = Path(os.environ.get("SWARM_DIR", "/tmp/swarm")); OL = B / "oleans"; RES = B / "res"
 SHARD, SHARDS = int(os.environ["SHARD"]), int(os.environ["SHARDS"]); JOBS = int(os.environ.get("JOBS", 3))
@@ -31,29 +31,44 @@ def graph():
         for m in mods: sha[m] = hashlib.sha256(" ".join([sha[m]] + [sha[d] for d in dep[m]]).encode()).hexdigest()  # mods is sorted by dependency
     return mods, dep, sha, size
 
+def memory():
+    """Free memory in GiB, and the memory used by each process group."""
+    free = int(re.search(r"MemAvailable:\s+(\d+)", Path("/proc/meminfo").read_text())[1]) / 2**20; use = {}
+    for l in subprocess.run(["ps", "-eo", "pgid=,rss="], capture_output=True, text=True).stdout.splitlines():
+        g, k = l.split(); use[int(g)] = use.get(int(g), 0) + int(k) / 2**20
+    return free, use
+def kill(p):
+    try: os.killpg(p.pid, signal.SIGKILL)
+    except ProcessLookupError: pass
+    p.wait()
+
 def daemon():
-    procs = {}; RES.mkdir(parents=True, exist_ok=True); lp = f"{OL}:{os.environ['LEAN_PATH']}"
+    procs = {}; peak = {}; cap = JOBS; RES.mkdir(parents=True, exist_ok=True); lp = f"{OL}:{os.environ['LEAN_PATH']}"
     while not (B / "stop").exists():
+        free, use = memory()
+        for m, x in procs.items(): peak[m] = max(peak.get(m, 0), use.get(x[0].pid, 0))
+        if free < .8 and len(procs) > 1 and not os.environ.get("SWARM_TEST"):  # before the machine starts to swap: stop the file started last, it is done again later
+            m = max(procs, key=lambda m: procs[m][1]); kill(procs[m][0]); procs[m][3].close(); del procs[m]; cap = len(procs); print(f"memory is short: {m} stopped", flush=True)
         for m, (p, t, h, f) in list(procs.items()):
             rc = p.poll()
-            if rc is None and time.time() - t > FT: subprocess.run(["pkill", "-KILL", "-P", str(p.pid)]); p.kill(); p.wait(); rc = 99
+            if rc is None and time.time() - t > FT: kill(p); rc = 99
             if rc is None: continue
             for x in Path("/tmp/junk").glob(f"{m}.olean*"): x.unlink()
             f.close(); log = (B / f"log-{m}").read_text(errors="replace"); (B / f"log-{m}").unlink(); n = log.count("@@ERR")
             if rc: log += f"\n@@EXIT {rc}"
-            jsave(RES / f"{m}.json", dict(sha=h, ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(time.time() - t),
-                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN, k=LAKE and "lake" or KER)); del procs[m]
+            jsave(RES / f"{m}.json", dict(sha=h, ok=rc == 0, n=n if rc == 0 else max(n, 1), sec=round(time.time() - t), mem=round(peak.pop(m, 0), 1),
+                                          log=log[-60000:] if n or rc else "", t=time.time(), run=RUN, k=LAKE and "lake" or KER)); del procs[m]; cap = JOBS
         q = jload(B / "queue.json", dict(mods=[], have=[], dep={})); have = set(q["have"]); redo = set(q.get("redo", [])); fin = {p.name[:-5] for p in RES.glob("*.json")}
         only = jload(B / "reserved.json", None)
         for m in q["mods"]:
-            if len(procs) >= JOBS: break
+            if len(procs) >= cap or procs and free < 5 and not os.environ.get("SWARM_TEST"): break
             if m in procs or m in fin or (m in have and m not in redo) or (only is not None and m not in only): continue
             if all(d in have or d in fin and json.loads((RES / f"{d}.json").read_text())["ok"] for d in q["dep"][m]):
                 f = open(B / f"log-{m}", "w"); h = q["sha"][m] if LAKE else hashlib.sha256(src(m).read_bytes()).hexdigest()
                 procs[m] = (subprocess.Popen(["bash", "ci/scan1.sh", str(src(m)), m, f"/tmp/junk/{m}.olean" if KER else str(olean(m))], stdout=f,
-                            stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp, KERNEL="1" if KER else "", MODE=MODE)), time.time(), h, f)
+                            stderr=subprocess.STDOUT, start_new_session=True, env=dict(os.environ, LEAN_PATH=lp, KERNEL="1" if KER else "", MODE=MODE)), time.time(), h, f); free -= 2.5
         jsave(B / "running.json", {m: x[1] for m, x in procs.items()}); time.sleep(1)
-    for x in procs.values(): x[0].kill()
+    for x in procs.values(): kill(x[0])
 
 def plan(mods, dep, cost, done, avail, bad, busy, shards, jobs, budget, dup=200):
     todo = [m for m in mods if m not in done and m not in bad]; idx = {m: i for i, m in enumerate(mods)}; kids = {m: [] for m in mods}
@@ -174,6 +189,6 @@ def publish(state, cur, mods, nd, bad):
     (L / "errors.json").write_text(json.dumps({m: s for m, s in state.items() if s.get("log")}, indent=0, ensure_ascii=False))
     (L / "summary.txt").write_text(f"{time.strftime('%F %T')} UTC\nchecked {len(cur)}/{len(mods)}\nfiles with errors {sum(1 for s in cur.values() if s['n'])}\n"
         f"errors {sum(s['n'] for s in cur.values())}\nfailed {sorted(bad)}\nkernel {KER}, CPU hours {sum(s['sec'] for s in cur.values())/3600:.1f}\n"
-        + "".join(f"{s['sec']} {m}\n" for m, s in sorted(cur.items(), key=lambda x: -x[1]["sec"])[:150]))
+        + "".join(f"{s['sec']} {s.get('mem', '')} {m}\n" for m, s in sorted(cur.items(), key=lambda x: -x[1]["sec"])[:150]))
     subprocess.run("cd /tmp/logs && git add -A && git commit -qm log && git push -q origin HEAD:leaneval-logs", shell=True)
 if __name__ == "__main__": daemon() if sys.argv[1] == "daemon" else rnd(int(sys.argv[2]) if sys.argv[1] == "round" else -1)

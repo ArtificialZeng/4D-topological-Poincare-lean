@@ -568,6 +568,28 @@ private lemma uniDual_stage2_zcore_disj_proj
     have hw0 : wc = 0 := congrArg Prod.snd h2
     rw [hw0, norm_zero] at hwc_norm; linarith
 
+/-- The rotated copies of a shrunken grope avoid `S`. Stated for an arbitrary grope, so that the kernel does not have to
+compare the copies again for every package that has this as a field. -/
+def UniDualRotAvoid {obs : Set M} {b : FramedDiskBoundary M obs} (G : SmoothModelGrope4D b 3) (S : Set M) : Prop :=
+  ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
+    {β ρ_s : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
+    (hρs0 : 0 < ρ_s) (hρs : ρ_s ≤ |Real.sin β| / 8),
+    have hρ32 : ρ_s ≤ 1 / 32 := by
+      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
+      linarith
+    Disjoint ((G.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρs0 hρ32).1.carrier S
+
+/-- The same for one fixed width of the copies. -/
+def UniDualRotAvoidAt {obs : Set M} {b : FramedDiskBoundary M obs} (G : SmoothModelGrope4D b 3) (S : Set M)
+    {ρ_ext : ℝ} (hρext0 : 0 < ρ_ext) : Prop :=
+  ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
+    {β : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
+    (hρs : ρ_ext ≤ |Real.sin β| / 8),
+    have hρ32 : ρ_ext ≤ 1 / 32 := by
+      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
+      linarith
+    Disjoint ((G.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρext0 hρ32).1.carrier S
+
 private structure UniDualStage2PreExtPkg
     {k : OG.κ} (T6 : P1BDirectRerootedSixLevel D H5.U k)
     (dec : SixLevelTowerDecomp T6.tower)
@@ -627,14 +649,8 @@ private structure UniDualStage2PreExtPkg
     (S₂'.torusMap j' '' ((extRadUnitProj ∘ modelLinkingAnnulus4D α_ext ρ_ext) ''
       {z : Euc4 | 1 / 2 ≤ ‖(euc4ToEuc2Prod z).1‖ ∧ ‖(euc4ToEuc2Prod z).1‖ ≤ 3 / 2 ∧
         ‖(euc4ToEuc2Prod z).2‖ ≤ 1}))
-  hZcore_rot_disj : ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
-    {β : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
-    (hρs : ρ_ext ≤ |Real.sin β| / 8),
-    have hρ32 : ρ_ext ≤ 1 / 32 := by
-      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
-      linarith
-    Disjoint ((G_A.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρext0 hρ32).1.carrier
-      (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support ∪ T6.Φ '' (dec.r₂ i₁).surface.image)
+  hZcore_rot_disj : UniDualRotAvoidAt G_A
+    (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support ∪ T6.Φ '' (dec.r₂ i₁).surface.image) hρext0
   hSB_collar_r3 : ∀ (u : Euc2) (hu_lo : 1 - δ_B / 4 ≤ ‖u‖), ‖u‖ ≤ 1 →
     have hu_pos : 0 < ‖u‖ := by linarith [hδB8, hu_lo]
     have hdir : ‖‖u‖⁻¹ • u‖ = 1 := by
@@ -754,14 +770,8 @@ private structure UniDualStage2Step5Pkg
   hGA_openCaps_disj : Disjoint G_A.openCapsCarrier (S₂'.toThickened.thickening ∪ G_A.bodyCarrier)
   hGA_car_disj_r3 : Disjoint G_A.carrier (T6.Φ '' (dec.r₃ i₁ i₂).surface.image)
   hGA_car_disj_r2 : Disjoint G_A.carrier (T6.Φ '' (dec.r₂ i₁).surface.image)
-  hGA_rot_avoid : ∀ {c : ℝ} (hc0 : 0 < c) (hc : c ≤ 1 / 32)
-    {β ρ_s : ℝ} (_hβ0 : β ≠ 0) (hβ : |β| ≤ gropeShiftBound 3)
-    (hρs0 : 0 < ρ_s) (hρs : ρ_s ≤ |Real.sin β| / 8),
-    have hρ32 : ρ_s ≤ 1 / 32 := by
-      have h1 : |Real.sin β| ≤ 1 / 200 := Real.abs_sin_le_abs.trans (hβ.trans (gropeShiftBound_le_200 3))
-      linarith
-    Disjoint ((G_A.shrinkOuterCollar hc0 hc).1.subGropeRot hβ hρs0 hρ32).1.carrier
-      (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support ∪ (K_ext ∪ K_self))
+  hGA_rot_avoid : UniDualRotAvoid G_A
+    (T6.Φ '' (dec.h₂ i₁ (p1bStep3_dualStage2Outlet dec i₂)).support ∪ (K_ext ∪ K_self))
   hr3_band_sub_chart : ∀ z : ℂ, 1 - ε_far < ‖z‖ → ‖z‖ ≤ 1 →
     z ∈ (dec.r₃ i₁ i₂).surface.sites.puncturedDisk ∧
     (‖z‖ < 1 → z ∈ ball (0 : ℂ) 1 ∩ (dec.r₃ i₁ i₂).surface.sites.remainingPlane (closedDisk 2)) ∧
@@ -1884,7 +1894,7 @@ private theorem uniDual_stage2_build_preExt
     hGA_inter_S2 := P5.hGA_inter_S2, hSB_inter_S2 := P5.hSB_inter_S2
     hGA_disj_SB := P5.hGA_disj_SB, hGA_caps_disj_S2 := P5.hGA_caps_disj_S2
     hGA_openCaps_disj := P5.hGA_openCaps_disj, hGA_car_disj_r3 := P5.hGA_car_disj_r3
-    hZcore_disj_proj := hZcore_disj_proj, hZcore_rot_disj := hZcore_rot_disj
+    hZcore_disj_proj := hZcore_disj_proj, hZcore_rot_disj := @hZcore_rot_disj
     hSB_collar_r3 := hSB_collar_r3, hSB_core_clean_B := hSB_core_clean_B
     huInv_open := by rw [P5.hlam_eq]; exact huInv_open
   }⟩
@@ -1959,7 +1969,7 @@ private theorem uniDual_stage2_build_tMinus
       (ε_max := 1 / 8) (by norm_num) hαext0 hαext_le hρext0 hρext_sin
       V_amb hVamb_o hVamb_tor (hW_obs.mono_left sdiff_subset)
       (Set.disjoint_left.mpr fun _ h ho => h.2 (Or.inl (uniDual_openCapsCarrier_subset_capsCarrier G_A ho)))
-      K_caps hKcaps_cl hS2'_tor_nK Z_core hZcore_cl hZcore_disj_proj hZcore_rot_disj
+      K_caps hKcaps_cl hS2'_tor_nK Z_core hZcore_cl hZcore_disj_proj @hZcore_rot_disj
   let K_avoid : Set M := K_caps ∪ Z_core
   have hText_car_clean : T_ext.carrier ⊆ (T6.Φ '' T6.W) \ (K_avoid ∪ S₂'.toThickened.thickening ∪ T6.Φ '' r₃.surface.image) := by
     rintro y (hb | hc)
