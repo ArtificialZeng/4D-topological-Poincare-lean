@@ -31,7 +31,7 @@ jobs:
           run-id: ${{ steps.resume.outputs.run }}
           github-token: ${{ github.token }}
       - if: steps.resume.outputs.run
-        run: mkdir -p /tmp/disc && tar --zstd -xf "$(ls -d /tmp/all/*/ | sort -V | tail -1)/disc.tar.zst" -C /tmp/disc && rm -rf /tmp/all
+        run: mkdir -p /tmp/disc && tar --zstd -xf "$(find /tmp/all -name disc.tar.zst | sort -V | tail -1)" -C /tmp/disc && rm -rf /tmp/all
       - id: scan
         env:
           GH_TOKEN: ${{ github.token }}

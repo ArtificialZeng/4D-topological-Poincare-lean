@@ -32,7 +32,7 @@ jobs:
           run-id: ${{ steps.resume.outputs.run }}
           github-token: ${{ github.token }}
       - if: steps.resume.outputs.run
-        run: mkdir -p /tmp/in && mv "$(ls -d /tmp/all/*/ | sort -V | tail -1)"/* /tmp/in/ && bash ci/ci.sh restore
+        run: mkdir -p /tmp/in && mv "$(find /tmp/all -name oleans.tar.zst | sort -V | tail -1)" /tmp/in/ && bash ci/ci.sh restore
       - id: build
         run: bash ci/ci.sh build
       - uses: actions/upload-artifact@v7
