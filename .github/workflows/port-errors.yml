@@ -18,6 +18,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - id: resume
         run: if [ -s ci/discover-resume.txt ]; then echo "run=$(cat ci/discover-resume.txt)" >> "$GITHUB_OUTPUT"; fi
@@ -50,6 +52,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - uses: actions/download-artifact@v8
         with:
@@ -76,6 +80,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - uses: actions/download-artifact@v8
         with:
@@ -102,6 +108,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - uses: actions/download-artifact@v8
         with:
@@ -128,6 +136,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - uses: actions/download-artifact@v8
         with:
@@ -154,6 +164,8 @@ jobs:
       state: ${{ steps.scan.outputs.state }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: leaneval-4.36
       - run: bash ci/ci.sh prepare
       - uses: actions/download-artifact@v8
         with:
