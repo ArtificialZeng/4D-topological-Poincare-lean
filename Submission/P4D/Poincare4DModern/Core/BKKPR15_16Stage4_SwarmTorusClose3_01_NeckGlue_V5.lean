@@ -1744,6 +1744,7 @@ theorem exists_close3_glued_parTorus_family
           show ((2 - 1) / 4 * (1 : ℝ)⁻¹) * ((2 - 4 * (1 / 4)) * (1 / 4)⁻¹) = 1 by norm_num,
           one_smul]
       rw [hqeq] at hc
+      clear_value fRaw
       change fRaw (torusChordMap (close3ChordInv z)) = _ at hc
       rwa [torusChordMap_close3ChordInv hcd] at hc
   }⟩

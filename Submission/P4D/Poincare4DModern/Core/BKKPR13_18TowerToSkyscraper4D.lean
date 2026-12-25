@@ -3506,8 +3506,7 @@ theorem nonvacuity_oneStoreyTowerToSkyscraperPackage_fullBinary_euc4 :
       attaching_eq := fun p => by
         change S_emb.attaching p = eS.symm (attachingRegionEquivH p).1
         apply eS.injective
-        rw [heS_attaching p, eS.apply_symm_apply]
-        rfl
+        rw [heS_attaching p, eS.apply_symm_apply, attachingRegionEquivH_coe]
       collarMinusS := collarMinusS
       collarMinusS_isEmbedding := by
         let eA : attachingBdryS ≃ₜ attachingBoundaryH :=

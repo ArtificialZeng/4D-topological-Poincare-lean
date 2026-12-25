@@ -4628,8 +4628,7 @@ private def oneStoreyTowerToSkyscraperPackage_of_homeo
       attaching_eq := fun p => by
         change S_emb.attaching p = eS.symm (attachingRegionEquivH p).1
         apply eS.injective
-        rw [heS_att p, eS.apply_symm_apply]
-        rfl
+        rw [heS_att p, eS.apply_symm_apply, attachingRegionEquivH_coe]
       collarMinusS := collarMinusS
       collarMinusS_isEmbedding := by
         let eA : attachingBdryS ≃ₜ attachingBoundaryH :=
@@ -4839,7 +4838,7 @@ private def generalKirbySkyscraper_of_homeo
       attaching_eq := fun p => by
         change S_emb.attaching p = eS.symm (attachingRegionEquivH p).1
         apply eS.injective
-        rw [heS_att p, eS.apply_symm_apply]; rfl
+        rw [heS_att p, eS.apply_symm_apply, attachingRegionEquivH_coe]
       collarMinusS := collarMinusS
       collarMinusS_isEmbedding := by
         let eA : attachingBdryS ≃ₜ attachingBoundaryH := (eS.symm.image attachingBoundaryH).symm
