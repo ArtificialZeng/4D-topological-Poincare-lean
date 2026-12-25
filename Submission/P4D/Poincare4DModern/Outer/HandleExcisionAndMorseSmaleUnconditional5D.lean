@@ -5402,9 +5402,10 @@ theorem morseWindowFiltration_interior_handle_homology_concentrated_and_free
   have hsub_eq : ∀ j : ℕ,
       relHomology ((morseWindowFiltration S n R).mono ⟨k.1, by omega⟩ ⟨k.1 + 1, by omega⟩
         (by simp [Fin.le_iff_val_le_val])) j ≅
-      relHomology (fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
-        ⟨hw.1, hw.2.trans hab⟩ : {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-        {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b}) j := fun j => by
+      relHomology (show {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+        {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
+        ⟨hw.1, hw.2.trans hab⟩) j := fun j => by
     have haux : ∀ {A₁ B₁ A₂ B₂ : Set (CappedCylinder U)} (hA : A₁ = A₂) (hB : B₁ = B₂)
         (h₁ : A₁ ⊆ B₁) (h₂ : A₂ ⊆ B₂), relHomology h₁ j ≅ relHomology h₂ j := by
       intro A₁ B₁ A₂ B₂ hA hB h₁ h₂

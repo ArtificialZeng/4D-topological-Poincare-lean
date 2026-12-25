@@ -29,7 +29,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped Topology ContDiff Manifold BigOperators
 
-open private sphere_extMap_core_eq from Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
+open private sphere_extMap_core_eq from Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
 
 section DualMakeGeneric
 

@@ -28,7 +28,7 @@ open Poincare4DModern.DiffTop
 
 open private rb04c2_ga_rot_cast rb04c2_ga_shrink_cast rb04c2_ga_body_eq
   rb04c2_ga_caps_eq rb04c2_ga_openCaps_eq rb04c2_ga_col_of_base from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3A_RouteB_04C2a_Step0Triple4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3A_RouteB_04C2a_Step0Triple4D
 
 variable {ε : ControlRadius}
   {M : Type} [MetricSpace M] [SecondCountableTopology M]

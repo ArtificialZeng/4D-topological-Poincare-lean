@@ -269,7 +269,7 @@ lemma isClosed_kirbyTowerCompactBody (spec : RamifiedBWSpec) (k : ℕ) :
     IsClosed (kirbyTowerCompactBody spec k) := by
   unfold kirbyTowerCompactBody
   rw [isClosed_compl_iff]
-  exact isOpen_biUnion fun p _ => isOpen_openCollarTube (spec.emb p) (towerCarveDepth_pos k)
+  exact isOpen_iUnion fun p => isOpen_iUnion fun _ => isOpen_openCollarTube (spec.emb p) (towerCarveDepth_pos k)
 
 lemma isCompact_kirbyTowerCompactBody (spec : RamifiedBWSpec) (k : ℕ) :
     IsCompact (kirbyTowerCompactBody spec k) :=
@@ -4535,6 +4535,7 @@ def standardHandleHomeo_of_kirbyExhaustion
           (e_std.symm '' fullBinaryBox w j) < 1 / ((w.length : ℝ) + 1) } :=
   standardHandleHomeo_of_kirbyPermitExhaustion E.toPermitData
 
+set_option maxHeartbeats 4000000 in
 /-- Helper packaging `OneStoreyTowerToSkyscraperPackage` from abstract (opaque) homeomorphisms
 `eS` and `qH`, avoiding kernel unfolding of `handleBoxShrinkHomeo` during structure elaboration. -/
 private def oneStoreyTowerToSkyscraperPackage_of_homeo
@@ -4764,6 +4765,7 @@ def oneStoreyTowerToSkyscraperPackage_of_kirbyExhaustion
   oneStoreyTowerToSkyscraperPackage_of_homeo E.step E.spec E.hsched
     ePair.1 ePair.2.1 ePair.2.2.1 ePair.2.2.2.1 ePair.2.2.2.2 qPair.1 qPair.2.1
 
+set_option maxHeartbeats 4000000 in
 /-- Helper building `GeneralKirbySkyscraper b` from abstract (opaque) homeomorphisms `eS` and `qH`. -/
 private def generalKirbySkyscraper_of_homeo
     {M : Type} [MetricSpace M] {K_obs : Set M} {b : FramedDiskBoundary M K_obs}

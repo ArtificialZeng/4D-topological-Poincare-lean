@@ -26,9 +26,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private full_clear basis_sub from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedCrossingDonors4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedCrossingDonors4D
 open private partnerBase_finite from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
 
 /-- The full donor envelope has radial imbalance at most the offset.
 This uses the full closed normal disc and either sign. -/

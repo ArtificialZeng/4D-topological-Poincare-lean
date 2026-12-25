@@ -42,7 +42,7 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 
 private abbrev Euc5 := Euc 5
 
-open private w2_eq_top_of_height_one from Poincare4DModern.Outer.BKKPR20_Step1_W2SlabColorEnds5D
+open private w2_eq_top_of_height_one from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2SlabColorEnds5D
 
 /-! ## Part 1 — Smoothness of Regular Hitting Time & Immersion Preservation -/
 

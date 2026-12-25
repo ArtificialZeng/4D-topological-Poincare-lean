@@ -22,7 +22,7 @@ open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped Manifold ContDiff
 
 open private w2_directed_notCritical_of_chart_ne from
-  Poincare4DModern.Outer.BKKPR20_Step1_W2DirectedSlabCoreAttachment5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2DirectedSlabCoreAttachment5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ,Euc4)) ∞ P]

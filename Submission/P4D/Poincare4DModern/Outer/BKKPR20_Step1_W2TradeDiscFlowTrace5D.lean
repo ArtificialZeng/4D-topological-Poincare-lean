@@ -22,7 +22,7 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
 
 open private negEucEmb negEucEmb_norm from
-  Poincare4DModern.Outer.MiddleLevelGradientProjection5D
+  Submission.P4D.Poincare4DModern.Outer.MiddleLevelGradientProjection5D
 
 section Trace
 

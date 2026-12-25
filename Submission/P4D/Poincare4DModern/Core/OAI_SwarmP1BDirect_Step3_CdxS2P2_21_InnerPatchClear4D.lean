@@ -22,7 +22,7 @@ open Poincare4DModern.DiffTop
 open scoped Topology ContDiff Manifold BigOperators Real
 
 open private m2_04a_cinfFramedDisc_to_smoothCap from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDrv_M2_04A_DiscPatchGropeTubing4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDrv_M2_04A_DiscPatchGropeTubing4D
 
 variable {ε : ControlRadius} {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]

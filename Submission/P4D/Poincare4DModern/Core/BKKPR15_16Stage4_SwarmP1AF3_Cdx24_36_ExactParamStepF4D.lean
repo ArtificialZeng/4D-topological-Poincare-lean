@@ -18,7 +18,7 @@ open private sub24_p_capA0_core_disj_parTorus sub24_p_capBdy_subset_bodyPunc
   sub24_p_capBdy_subset_v0Stage4Obs sub24_p_crescent_subset_stage1Obs
   sub24_p_exactNeckAndSlab_subset_v0Stage4Obs sub24_p_v0Stage4Obs_subset_stage1Obs
   sub24_stepF_move_one_parCap_param
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D2_StepFParam4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D2_StepFParam4D
 
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

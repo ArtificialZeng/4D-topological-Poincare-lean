@@ -36,10 +36,10 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private ft02c2_rem34_sub_chart ft02c2_rem2_sub_rem34 from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_02C2_SurfaceClear4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_02C2_SurfaceClear4D
 open private close3A_goodHits_of_disjoint close3A_exists_open_closure_disjoint
   close3A_thinNormal_into_open_with_collar close3A_cap_gp_preserved_by_diffeo from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A2_ClearOneCap7Pos4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A2_ClearOneCap7Pos4D
 
 section ClearHandleGuardBall
 

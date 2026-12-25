@@ -19,7 +19,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
-open private hasDerivAt_mkEuc5' from Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade02A_BirthAdapted5D
+open private hasDerivAt_mkEuc5' from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade02A_BirthAdapted5D
 
 private theorem w2_swarm_vertical_ray_of_chart
     {M : Type} [TopologicalSpace M] [T2Space M]

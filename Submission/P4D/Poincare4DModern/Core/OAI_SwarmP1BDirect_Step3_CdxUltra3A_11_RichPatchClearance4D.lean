@@ -29,7 +29,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private p181_F_transv_of_plane from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_P181_02B1_CollarRestoreAndPushContract4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_P181_02B1_CollarRestoreAndPushContract4D
 
 section RichPatch
 

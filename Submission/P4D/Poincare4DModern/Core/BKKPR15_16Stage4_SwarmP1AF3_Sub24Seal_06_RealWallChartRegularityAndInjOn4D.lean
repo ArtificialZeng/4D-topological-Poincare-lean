@@ -52,7 +52,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private swarmPolar2D contDiff_swarmPolar2D swarmPolar2D_bijective_fderiv swarmDiskAngle from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmShiftedClifford4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmShiftedClifford4D
 
 /-- Open 4D box covering `0 < r_u < 3/2`, both exterior flanks `|w| < 2`, and full `ClosedD2`
 (`|n₀|, |n₁| ≤ 1 < 3/2`). -/

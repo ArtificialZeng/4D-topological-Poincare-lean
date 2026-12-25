@@ -58,9 +58,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical RealInnerProductSpace
 
 open private disc_exists_open_bij_fderiv from
-  Poincare4DModern.Core.BKKPR15_16Stage4PreparedBase4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4PreparedBase4D
 open private exists_open_bij_fderiv_euc4 glue_contDiffAt_localInverse_euc4 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusNeckGlue4D_V5
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusNeckGlue4D_V5
 
 section WhitneyPoleEngine
 

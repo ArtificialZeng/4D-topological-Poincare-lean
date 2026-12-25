@@ -28,7 +28,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private close3A_t6_collar_disj_foreign_H5U from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A3_CloseP3AndAssemblyK2_4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A3_CloseP3AndAssemblyK2_4D
 
 section RichKeepObstacle
 variable {ε : ControlRadius}

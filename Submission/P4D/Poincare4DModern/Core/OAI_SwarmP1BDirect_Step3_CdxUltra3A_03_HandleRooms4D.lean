@@ -22,11 +22,11 @@ open Poincare4DModern.DiffTop
 
 open private uniDual_03B1_dualCore_pre_sub_h1_int
   uniDual_03B1_dualCore_pre_disj_same_r2 from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03B1_DualCoreRooms4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03B1_DualCoreRooms4D
 open private s2p1_term_sub_h2_int s2p1_term_sub_h1_int from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_S2P1_02_TopDownAssembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_S2P1_02_TopDownAssembly4D
 open private uniDual_terminalBoundary_disj_r2_r3_h2d from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03A_Stage3ClearEngine4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03A_Stage3ClearEngine4D
 
 variable {ε : ControlRadius}
   {M : Type} [MetricSpace M] [SecondCountableTopology M]

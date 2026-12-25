@@ -40,7 +40,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private s2b_ownNeckSlab_isClosed from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_03B_OwnProbeAndGraphShear4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_03B_OwnProbeAndGraphShear4D
 
 section WideStraightBaseChart
 

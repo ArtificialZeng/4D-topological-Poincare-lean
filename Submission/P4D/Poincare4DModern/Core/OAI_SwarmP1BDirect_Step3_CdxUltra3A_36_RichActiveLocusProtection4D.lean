@@ -29,7 +29,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private fplus06c2_regularInterior_disj_towerAboveRoot from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
 
 section RichActiveLocusProtection
 

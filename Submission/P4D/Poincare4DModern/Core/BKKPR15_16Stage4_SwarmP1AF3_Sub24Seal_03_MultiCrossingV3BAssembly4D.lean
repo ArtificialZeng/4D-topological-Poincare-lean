@@ -64,7 +64,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private core_meets_stage from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_GuideDiameter4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_GuideDiameter4D
 
 /-! ## Section 1: Multi-Partner Controlled Star Open Rooms (`extra05E_r1BodyRadius η_fill`) -/
 

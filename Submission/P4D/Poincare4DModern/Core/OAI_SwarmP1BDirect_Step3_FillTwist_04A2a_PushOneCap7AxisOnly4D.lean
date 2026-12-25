@@ -32,7 +32,7 @@ open Poincare4DModern.DiffTop
 
 open private close3A_goodHits_of_sdiff_empty close3A_goodHits_of_disjoint
   close3A_goodHits_preserved_by_diffeo from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A2_ClearOneCap7Pos4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A2_ClearOneCap7Pos4D
 
 section PushOneCap7AxisOnly
 

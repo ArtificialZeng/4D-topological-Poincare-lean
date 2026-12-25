@@ -26,7 +26,7 @@ open private WallTrappedMorseState WallTrappedMorseState.mk
   WallTrappedMorseState.F_int_bounds WallTrappedMorseState.inj_B5
   WallTrappedMorseState.X_nn WallTrappedMorseState.X_pos WallTrappedMorseState.X_walls
   move_single_crit_down_wallTrapped move_single_crit_up_wallTrapped
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

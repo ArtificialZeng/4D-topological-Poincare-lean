@@ -51,13 +51,13 @@ open private ft03c2_comp_hasDerivAt_eq ft03c2_apply_symm ft03c2_symm_apply
   ft03c2_contDiff_rc2D ft03c2_rc2D_radInv_deriv_inj ft03c2_rc2D_radInv_bij
   ft03c2_contDiff_torusThickMap ft03c2_contDiffOn_torusThickInv
   ft03c2_norm_torusAntiE0 ft03c2_norm_torusBaseE0 ft03c2_abs_le_norm ft03c2_mkEuc2_cd
-  from Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2a_RadialExpelAndOpenEmb4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2a_RadialExpelAndOpenEmb4D
 
 open private p1bStep3_ambientBump_avoid_curve_local
-  from Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03A_AmbientSardAndStage2Dual4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03A_AmbientSardAndStage2Dual4D
 
 open private isOpen_modelPuncturedTorus4DInt_A3
-  from Poincare4DModern.Core.BKKPR15_16_A3_Height2Model4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16_A3_Height2Model4D
 
 section TorusSlabAndSqExpel
 

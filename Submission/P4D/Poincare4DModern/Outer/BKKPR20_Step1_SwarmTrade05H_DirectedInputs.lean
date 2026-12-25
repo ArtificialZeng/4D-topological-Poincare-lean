@@ -14,8 +14,8 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
-open private neg_vf_lieDeriv_neg_5d from Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
-open private isCriticalPt_and_isMorse_affine_5d from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+open private neg_vf_lieDeriv_neg_5d from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
+open private isCriticalPt_and_isMorse_affine_5d from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 /-- Height reflection and negation preserve the ascent derivative. -/
 theorem w2_swarm_reflect_lie_5d

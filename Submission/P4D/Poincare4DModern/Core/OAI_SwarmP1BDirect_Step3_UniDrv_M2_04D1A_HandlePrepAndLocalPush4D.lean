@@ -59,10 +59,10 @@ open private fplus06c2_local_curve_bad_shifts_null fplus06c2_transv_congr_left
   fplus06c2_towerTransvAt_vac fplus06c2_regularInterior_disj_towerAboveRoot
   fplus06c2_mapDiffeoRel_injective fplus06c2_rem2_sub_rem34 fplus06c2_rem34_sub_chart
   fplus06c2_slide_plane_avoiding_compact_and_balls fplus06c2_slide_torus_to_seam_avoiding_compact from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
 
 open private step1_tower_attach_inj from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
 
 /-! ## Section 1 — Base/Tower Decompositions & Handle Preparation (`M2RichHandlePrep`) -/
 

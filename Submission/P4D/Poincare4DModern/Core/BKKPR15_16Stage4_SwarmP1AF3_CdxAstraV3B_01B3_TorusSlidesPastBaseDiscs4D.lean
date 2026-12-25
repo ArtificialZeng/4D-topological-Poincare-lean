@@ -23,7 +23,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff InnerProductSpace Classical
 
 open private bdyV2_punctureCenter_norm_le bdyV2_punctureCenter_dist_ge bdyV2_euc2Prod_normal_dist bdyV2_torusThickMap_normal_dist_le bdyV2StageAret bdyV2StageAret_props bdyV2_stage_basePt_not_torus from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 
 theorem cdxAstraV3B_seamBaseSlide_of_clear_paths

@@ -28,7 +28,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped Topology ContDiff Manifold BigOperators
 
-open private cinfFramedDisc_of_global_smooth_l4 from Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
+open private cinfFramedDisc_of_global_smooth_l4 from Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
 
 section LocalThinTubedDisc
 

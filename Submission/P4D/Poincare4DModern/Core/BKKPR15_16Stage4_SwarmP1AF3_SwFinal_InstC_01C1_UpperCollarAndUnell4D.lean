@@ -35,7 +35,7 @@ open scoped Manifold ContDiff Classical RealInnerProductSpace
 open private swP1MidJ_02D2_fst_mk swP1MidJ_02D2_snd_mk swP1MidJ_02D2_norm_prod
   swP1MidJ_02D2_ball_prod_mem_nhds swP1MidJ_02D2_isOpen_image_euc4
   swP1MidJ_02D2_refl_comp_eq swP1MidJ_02D2_precomp_reflW from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
 
 section SwFinalInstC01C1
 local notation "mk4" => euc2ProdToEuc4

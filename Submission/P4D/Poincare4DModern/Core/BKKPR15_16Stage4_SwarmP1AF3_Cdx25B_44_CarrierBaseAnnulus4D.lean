@@ -16,8 +16,8 @@ namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
-open private r2b_seam_radial_room from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B3A_Stage1SeamAndPathCaps4D
-open private r2b_exactNeckAndSlab_subset_imgBall r2b_exactNeckAndSlab_isCompact from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_08B_ChildATubeClearAndEnv4D
+open private r2b_seam_radial_room from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B3A_Stage1SeamAndPathCaps4D
+open private r2b_exactNeckAndSlab_subset_imgBall r2b_exactNeckAndSlab_isCompact from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_08B_ChildATubeClearAndEnv4D
 
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

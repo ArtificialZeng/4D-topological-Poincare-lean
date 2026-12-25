@@ -28,7 +28,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private p181_03a2_planeInclusion_mem_regInt p181_03a2_rem2_sub_rem34 from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03D2_Stage3ClearWithSlots4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03D2_Stage3ClearWithSlots4D
 
 section RichSlotProtection
 

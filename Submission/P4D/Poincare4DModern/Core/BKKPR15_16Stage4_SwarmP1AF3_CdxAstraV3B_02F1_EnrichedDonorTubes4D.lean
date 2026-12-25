@@ -26,7 +26,7 @@ variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
 
 
-open private donorFamily_assignedExteriorTube from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02C_AssignedExteriorDonorTubes4D
+open private donorFamily_assignedExteriorTube from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02C_AssignedExteriorDonorTubes4D
 
 theorem cdxAstraV3B_enriched_prepared_two_donors_with_exterior_tubes
     (hEx : Sub24ProtStage3Extra (stage4TwoRoundEta_v4 η_fill) P Qv hLift)

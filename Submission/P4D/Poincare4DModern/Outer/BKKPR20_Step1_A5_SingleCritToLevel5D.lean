@@ -33,7 +33,7 @@ open private
   neg_vf_lieDeriv_neg_5d revEuc5 morseQuad_revEuc5
   restrict_morse_chart_of_eventuallyEq_add_wt isCriticalPt_and_isMorse_affine_5d
   exists_gap_around_Icc_wt
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

@@ -29,9 +29,9 @@ set_option maxRecDepth 4096
 
 noncomputable section
 
-open private partnerBase_finite from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
+open private partnerBase_finite from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
 open private swOutEnv_isCompact_eucBox swOutEnv_scale_torusChordMap
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
 
 namespace Poincare4DModern.Core
 

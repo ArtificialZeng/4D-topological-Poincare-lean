@@ -34,7 +34,7 @@ open Poincare4DModern.DiffTop
 
 open private roomT_norm_gt_mem_puncturedDisk
   roomT_extRadUnitProj_mem_torusPunctured2D roomT_Kproj_disj_r3Dual_of_torEq from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1B_RoomTMinus4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1B_RoomTMinus4D
 
 section P1GraftBody5AndProj
 

@@ -21,7 +21,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private core_join_stage1 partner_stage_clear_room from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PushdownDonorPath4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PushdownDonorPath4D
 
 section Model
 

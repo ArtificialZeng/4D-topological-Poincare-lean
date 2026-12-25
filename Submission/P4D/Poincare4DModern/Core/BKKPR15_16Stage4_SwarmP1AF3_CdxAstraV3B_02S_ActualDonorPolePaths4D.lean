@@ -93,10 +93,10 @@ theorem cdxAstraV3B_distinct_path_to_assigned_pole
 #print axioms cdxAstraV3B_distinct_path_to_assigned_pole
 
 open private cdxUltra25B_parallelBdy_sub_stage from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
 
 open private safeStage safeStage_sub safeStage_bdy interior_to_retained from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_75_DonorPoleExactTransfer4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_75_DonorPoleExactTransfer4D
 
 omit [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M] [SecondCountableTopology M] in
 private theorem scalarLeg {U : Set M} (f : ℝ → M) (hf : Continuous f)

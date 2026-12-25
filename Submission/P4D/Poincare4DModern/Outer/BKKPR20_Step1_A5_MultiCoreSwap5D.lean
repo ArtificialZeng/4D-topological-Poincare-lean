@@ -44,7 +44,7 @@ open private
   mem_range_embNeg5_wt_sphere mem_range_embPos5_wt_sphere
   morse_desc_radial_flow_eq_wt wall_window_trapping_backward_avoiding
   exists_wall_trapped_upper_tube_5d exists_wall_free_chart_ball_5d
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]
@@ -278,7 +278,7 @@ theorem downward_flow_avoids_fin_hyperbolic_cores_A5
     let S : Set ℝ := {τ ∈ Set.Icc T_lo 0 | Φ_dn τ x ∈ C_cl}
     have hS_ne : S.Nonempty := by rcases hhit with ⟨τ, hτ, hm⟩; exact ⟨τ, hτ, hm⟩
     have hS_cpt : IsCompact S :=
-      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) Set.inter_subset_left
+      isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter (hCcl_cpt.isClosed.preimage hflow_cont)) (fun _ h => h.1)
     obtain ⟨τ₁, hτ₁_S, hτ₁_max⟩ := hS_cpt.exists_isMaxOn hS_ne continuousOn_id
     have hτ₁_neg : τ₁ < 0 := lt_of_le_of_ne hτ₁_S.1.2 fun h0 => by
       have h1 : Φ_dn τ₁ x ∈ C_cl := hτ₁_S.2; rw [h0, hΦ0] at h1; exact hx_out h1

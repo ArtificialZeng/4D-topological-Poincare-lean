@@ -33,7 +33,7 @@ variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
 
 
 open private assigned_offset_angle from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02T1_ActualWallCoordinateGerms4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02T1_ActualWallCoordinateGerms4D
 
 private theorem flip_pair (σ : Bool) (u v : Euc2) :
     cdxAstraV3B_coordinateFlip 0 σ (euc2ProdToEuc4 (u,v)) =

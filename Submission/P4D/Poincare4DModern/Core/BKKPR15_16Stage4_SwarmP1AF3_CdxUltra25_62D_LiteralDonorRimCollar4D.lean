@@ -22,7 +22,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private rotByUnit_contDiff from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_53A_LowSweepThickPuncture4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_53A_LowSweepThickPuncture4D
 
 def cdxUltra25_donorScore (w : BoundaryS1 × BoundaryS1) : ℝ :=
   ‖(w.1:Euc2)-torusBaseE0‖^2 + ‖(w.2:Euc2)-torusBaseE0‖^2

@@ -58,7 +58,7 @@ private theorem chart_of_guide_path
     (hax 1 (by constructor <;> norm_num)).2.trans h1⟩
 
 open private partner_stage_clear_room core_join_stage1 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PushdownDonorPath4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_PushdownDonorPath4D
 
 private theorem exact_route (Plan : S2BGlobalShellPlan η_tor Qv hLift S1 sep G Sel V ρ_B)
     (p : S2BPuncIdx Sel) (z : ClosedD2)

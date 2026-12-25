@@ -55,7 +55,7 @@ open private sub1E_clampDeriv sub1E_clampDeriv_pos_le_one sub1E_clamp1D sub1E_cl
   sub1E_clamp1D_contDiff sub1E_clamp1D_strictMono sub1E_clamp1D_eq_self
   sub1E_clamp2D sub1E_clamp2D_norm_lt_one sub1E_clamp2D_zero sub1E_clamp2D_eq_self
   sub1E_clamp2D_contDiff from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1E_03D1_Stage3ClearCore4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1E_03D1_Stage3ClearCore4D
 
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 

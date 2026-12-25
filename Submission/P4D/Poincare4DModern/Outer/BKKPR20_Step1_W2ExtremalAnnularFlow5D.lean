@@ -19,7 +19,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators
 private abbrev Euc5 := Euc 5
-open private w2_weak_upper_barrier_Icc from Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D
+open private w2_weak_upper_barrier_Icc from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

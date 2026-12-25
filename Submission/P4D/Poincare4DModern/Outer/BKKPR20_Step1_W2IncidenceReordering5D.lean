@@ -798,7 +798,7 @@ theorem w2_lower_wallTrapped_critical_preserve_incidence
 /-! Exact time-reversed critical-value moves. Keeping the duality in
 this module avoids exporting the private critical-state implementation. -/
 open private isCriticalPt_and_isMorse_affine_5d neg_vf_lieDeriv_neg_5d revEuc5 morseQuad_revEuc5
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 private def W2IncidenceMorseState.neg
     {U : Set P} {r_sm : CappedCylinder U → ℝ} {slabCut δ_wall : ℕ → ℝ}

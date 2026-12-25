@@ -29,9 +29,9 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private p181BaseMinusRegInt p181BaseMinusRegInt_props from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_P181_04_CloseProp181Step34D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_P181_04_CloseProp181Step34D
 open private ft02c2_rem34_sub_chart ft02c2_rem2_sub_rem34 ft02c2_isOpen_rem2 from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_02C2_SurfaceClear4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_02C2_SurfaceClear4D
 
 section Subroom
 

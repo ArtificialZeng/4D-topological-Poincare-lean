@@ -26,7 +26,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff InnerProductSpace Classical
 
 open private bdyV2E0 bdyV2E1 bdyV2E2 bdyV2E3 bdyV2SeamK0 bdyV2_euc4_proj_cd bdyV2_isCompact_seamK0 bdyV2_mem_thickening_seamK0 bdyV2_torusThickMap_sub_v_norm bdyV2_seam_fderiv_cols bdyV2_seam_slice_euc4 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_04B_Stage2AttachSliceExit4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_04B_Stage2AttachSliceExit4D
 
 set_option maxHeartbeats 800000 in
 theorem cdxAstraV3B_attach_slice_exit_bounded

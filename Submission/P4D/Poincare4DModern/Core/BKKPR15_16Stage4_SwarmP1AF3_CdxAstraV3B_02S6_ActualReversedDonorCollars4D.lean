@@ -32,7 +32,7 @@ variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
 
 
 open private assigned_offset_angle from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02T1_ActualWallCoordinateGerms4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstraV3B_02T1_ActualWallCoordinateGerms4D
 
 private theorem reflect_smul (b : Bool) (j : ℝ) (u : Euc2) :
     tgReflX2D b (j • u) = j • tgReflX2D b u := by

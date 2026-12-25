@@ -861,7 +861,7 @@ theorem exists_global_self_indexed_cappedCylinder_filtration
       refine ⟨⟨⟨z, hint⟩, ?_⟩, rfl⟩
       rw [← hF_int ⟨z, hint⟩, hz]
   have hmid_closedEmb : Topology.IsClosedEmbedding midEmb := by
-    refine ⟨⟨Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal,
+    refine ⟨⟨Topology.IsInducing.comp (g := Subtype.val) (f := Subtype.val) ⟨rfl⟩ ⟨rfl⟩,
       Subtype.val_injective.comp Subtype.val_injective⟩, ?_⟩
     rw [hmid_range]
     exact isClosed_singleton.preimage hF_cont

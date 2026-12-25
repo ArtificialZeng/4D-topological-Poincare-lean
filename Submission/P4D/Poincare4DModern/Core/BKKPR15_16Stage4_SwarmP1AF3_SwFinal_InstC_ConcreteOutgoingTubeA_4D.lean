@@ -39,11 +39,11 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private partnerBase_finite from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_TransferGeometry4D
 open private swOutEnv_norm_sub_z0 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
 open private swGroupC_slotObs_sub_universal swGroupC_fullDonor_disj_outerCollar swGroupC_scale_torusChordMap from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_GroupC_OutgoingTubeFields4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_GroupC_OutgoingTubeFields4D
 
 section PureQvGuard
 

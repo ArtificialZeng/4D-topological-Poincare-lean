@@ -19,9 +19,9 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private bodyRoom from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_86_ControlledLocalizedDistinct4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_86_ControlledLocalizedDistinct4D
 open private cdxUltra25B_self_cont_zeroLoc from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_75_SelfHitDomainTransfer4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_75_SelfHitDomainTransfer4D
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M]
   {r : M → HalfLine} {K : Set M} {ι : Type} {η_fill : ControlRadius}

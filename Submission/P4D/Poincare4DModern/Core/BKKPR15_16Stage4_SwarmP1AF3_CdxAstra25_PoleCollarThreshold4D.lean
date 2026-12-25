@@ -17,11 +17,11 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private chordBox compact_chordBox from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedReceivingCollar4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_CappedReceivingCollar4D
 open private halfScale_mem_full_04B0 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_04B0_DonorNormalExpandAndPoleMatch4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_04B0_DonorNormalExpandAndPoleMatch4D
 open private last_contact from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_AssignedPoleTransition4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_AssignedPoleTransition4D
 
 /-- Closed chord collar with inner angular radius b and full normal disks of width w. -/
 def cdxAstra25_closedChordCollar (b w : ℝ) : Set Euc4 :=

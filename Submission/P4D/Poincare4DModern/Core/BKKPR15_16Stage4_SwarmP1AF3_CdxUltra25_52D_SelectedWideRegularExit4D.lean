@@ -23,7 +23,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private mer39Scale mer39PreApply from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_39_MeridianExitAnnulus4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_39_MeridianExitAnnulus4D
 
 /-- The raw annular model, on every framed annular slice, coincides
 with the positive-time radial exit (not just at the two endpoints). -/

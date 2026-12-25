@@ -28,11 +28,11 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private ultra_linked_plus_pw ultra_linked_room_clear from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxUltra3A_10_LinkedPiece1Bridge4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_CdxUltra3A_10_LinkedPiece1Bridge4D
 open private s1_01_contract_disjoint_G4_to_G7_pos from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_S1_01_RichStep1Assembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_S1_01_RichStep1Assembly4D
 open private step1_tower_attach_inj from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
 
 section LocalAssembly
 variable {ε : ControlRadius}

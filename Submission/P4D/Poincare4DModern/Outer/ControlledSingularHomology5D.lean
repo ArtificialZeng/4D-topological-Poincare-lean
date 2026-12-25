@@ -1351,6 +1351,7 @@ structure MorseHandleHomologyIsoData
     iso 4 n (R + s) ⟨C.d₅ w.1, supportedWithin_map_of_hasSpread C.spread_d₅ w.2⟩
 
 omit [SecondCountableTopology P] in
+set_option maxHeartbeats 1600000 in
 /-- **MASTER UNCONDITIONAL LOCAL ACYCLICITY & CONTRACTION THEOREM FROM `CappedProperEndData`
 (`isLocallyAcyclic5D_of_handleFiltration_and_cappedEndData`)**:
 Combines `cappedCylinder_window_retraction_vanishes` (Part 3), `controlled_filtration_exactness_5d`

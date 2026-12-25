@@ -375,7 +375,7 @@ theorem exists_collar_independent_regular_walls_cappedCylinder
     intro w
     by_cases hw : w ∈ O_top
     · have hrt_at : ContMDiffAt ((𝓘(ℝ, Euc4)).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ r_top w :=
-        (hr_top_smOn.mono (fun z hz => (hV₁_O₁ hz.1).2)).contMDiffAt (hO_top_open.mem_nhds hw)
+        (hr_top_smOn.mono (fun z hz => (hV₁_O₁ (by exact hz.1)).2)).contMDiffAt (hO_top_open.mem_nhds hw)
       exact (φ 1).contMDiff.contMDiffAt.mul hrt_at
     · have hw_not : w ∉ tsupport (φ 1) := fun hmem => hw (hφ_sub 1 hmem)
       refine (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_

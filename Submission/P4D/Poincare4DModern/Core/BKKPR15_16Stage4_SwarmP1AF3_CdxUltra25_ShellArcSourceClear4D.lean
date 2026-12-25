@@ -16,7 +16,7 @@ namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
-open private s2b_arc_pt_props from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_04B2C1_GluedNecksAndOuterShells4D
+open private s2b_arc_pt_props from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_S2B_04B2C1_GluedNecksAndOuterShells4D
 
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M]

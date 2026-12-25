@@ -14,7 +14,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop Poincare4DModern.Outer
 open scoped Manifold ContDiff Classical
 open private sub24_e2p_countable_of_locallyFinite_nonempty sub24_e2p_stab_anchor_jump_lt_3RW
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D1B_StepE2ParamStab4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D1B_StepE2ParamStab4D
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]

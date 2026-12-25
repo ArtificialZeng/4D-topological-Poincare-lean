@@ -817,7 +817,7 @@ theorem l4Seam_level4_shell_fiber_finite
       ext t; constructor
       · rintro ⟨z, hz, rfl⟩; exact ⟨z.2, hz⟩
       · rintro ⟨h0, hR⟩; exact ⟨⟨t, h0⟩, hR, rfl⟩
-    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := ⟨rfl⟩
     exact hind.isCompact_iff.mpr (by rw [hImg]; exact isCompact_Icc)
   have hK_cpt : IsCompact (r ⁻¹' {z : HalfLine | z.1 ≤ R}) := by
     have hmem : r ⁻¹' {z : HalfLine | z.1 ≤ R}ᶜ ∈ Filter.cocompact M :=

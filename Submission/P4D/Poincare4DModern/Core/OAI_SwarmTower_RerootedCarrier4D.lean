@@ -19,7 +19,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped ContDiff Manifold
 
-open private handleToEuc4_inj_ST from Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
+open private handleToEuc4_inj_ST from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
 
 section Root
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

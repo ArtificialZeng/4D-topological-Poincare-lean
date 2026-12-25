@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 namespace N8Private
 open private extBot extTop isOpen_extBot isOpen_extTop extInt_of_FExt_Ioo from
-  Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
 private abbrev bot := @extBot
 private abbrev top := @extTop
 private abbrev openBot := @isOpen_extBot
@@ -35,9 +35,9 @@ private abbrev Euc5 := Euc 5
 -- no change to their visibility, definitions, or compiled interfaces is required.
 open private exists_cap_ascent_field_5d
   chartVec_chartAt_self_cast_5d extInt_of_FExt_Ioo from
-  Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
 open private bsCurve_hasDerivAt_comp bsCurve_monotoneOn from
-  Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadCobordism5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadCobordism5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

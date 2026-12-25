@@ -26,7 +26,7 @@ open scoped Manifold ContDiff Classical RealInnerProductSpace
 open private swP1MidJ_02D2_fst_mk swP1MidJ_02D2_snd_mk swP1MidJ_02D2_norm_split
   swP1MidJ_02D2_norm_prod swP1MidJ_02D2_ball_prod_mem_nhds swP1MidJ_02D2_ball_univ_mem_nhds
   swP1MidJ_02D2_exists_refl_det2D_pos swP1MidJ_02D2_mkUShear from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
 
 section SwFinalInstC01B
 local notation "hbp" => swP1MidJ_02D2_ball_prod_mem_nhds

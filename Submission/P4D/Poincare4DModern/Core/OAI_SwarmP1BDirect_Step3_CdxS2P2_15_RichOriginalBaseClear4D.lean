@@ -18,7 +18,7 @@ open Poincare4DModern.DiffTop
 open scoped Topology ContDiff Manifold BigOperators Real
 
 open private step1_tower_attach_inj from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_03_Step1Assembly4D
 
 variable {ε : ControlRadius} {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]

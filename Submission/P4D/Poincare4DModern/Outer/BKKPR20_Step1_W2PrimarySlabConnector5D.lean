@@ -21,7 +21,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped Manifold ContDiff
 
-open private w2_weak_upper_barrier_Icc from Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D
+open private w2_weak_upper_barrier_Icc from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D
 
 section Scalar
 

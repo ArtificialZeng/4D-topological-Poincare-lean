@@ -465,7 +465,7 @@ theorem exists_tubular_blend_standard_euc4
     have hΦ_cont : ContinuousOn Φ_det (Icc (0 : ℝ) 1 ×ˢ ball (0 : Euc2) r₀) := by
       have hlin : ContinuousOn (fun p : ℝ × Euc2 => p.1 • A p.2 + (1 - p.1) • A 0)
           (Icc (0 : ℝ) 1 ×ˢ ball (0 : Euc2) r₀) :=
-        (continuousOn_fst.smul (hA_cont.comp continuousOn_snd fun _ hp => hp.2)).add
+        (continuousOn_fst.smul (hA_cont.comp continuousOn_snd fun _ hp => (by exact hp.2))).add
           ((continuousOn_const.sub continuousOn_fst).smul continuousOn_const)
       have hdet_cont : Continuous (fun M : Euc2 →L[ℝ] Euc2 => LinearMap.det M.toLinearMap) := by
         have heq : (fun M : Euc2 →L[ℝ] Euc2 => LinearMap.det M.toLinearMap) =

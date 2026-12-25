@@ -15,7 +15,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
-open private isCriticalPt_and_isMorse_affine_5d from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+open private isCriticalPt_and_isMorse_affine_5d from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 variable {M ι κ : Type} [MetricSpace M] [SecondCountableTopology M] [LocallyCompactSpace M]
   [ChartedSpace Euc5 M] [IsManifold (𝓘(ℝ,Euc5)) ∞ M]

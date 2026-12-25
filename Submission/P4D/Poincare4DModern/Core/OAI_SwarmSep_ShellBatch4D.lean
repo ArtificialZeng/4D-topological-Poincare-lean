@@ -149,7 +149,7 @@ lemma sepShellPt_unbounded (δ_out : ControlRadius) (B : ℝ) :
       ext t; constructor
       · rintro ⟨z, hz, rfl⟩; exact ⟨z.2, hz⟩
       · rintro ⟨h0, hB⟩; exact ⟨⟨t, h0⟩, hB, rfl⟩
-    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := ⟨rfl⟩
     exact hind.isCompact_iff.mpr (by rw [hImg]; exact isCompact_Icc)
   have h0K : (⟨0, le_rfl⟩ : HalfLine) ∈ K := le_max_right B 0
   obtain ⟨z₀, _, hz₀_min⟩ :=
@@ -590,7 +590,7 @@ theorem sepGropeShell_fiber_finite
       ext t; constructor
       · rintro ⟨z, hz, rfl⟩; exact ⟨z.2, hz⟩
       · rintro ⟨h0, hR⟩; exact ⟨⟨t, h0⟩, hR, rfl⟩
-    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := ⟨rfl⟩
     exact hind.isCompact_iff.mpr (by rw [hImg]; exact isCompact_Icc)
   have hK_cpt : IsCompact (r ⁻¹' {z : HalfLine | z.1 ≤ R}) := by
     have hmem : r ⁻¹' {z : HalfLine | z.1 ≤ R}ᶜ ∈ Filter.cocompact M :=

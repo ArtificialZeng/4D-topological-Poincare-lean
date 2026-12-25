@@ -20,7 +20,7 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
 
 open private restrict_morse_chart_of_eventuallyEq_add_zf from
-  Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ,Euc4)) ∞ P]

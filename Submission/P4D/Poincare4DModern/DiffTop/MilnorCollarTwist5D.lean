@@ -1910,7 +1910,7 @@ theorem exists_separating_normalized_flow_in_regular_slab
       dsimp only [toT, invT]
       rw [hΦ₀_add, neg_add_cancel, hΦ₀0, (ψ_mid k).right_inv hw.2, sub_add_cancel]
     have htoT_sm : ContMDiffOn (𝓘(ℝ, Euc (m + 1))) (𝓘(ℝ, Euc (m + 1))) ∞ toT srcT :=
-      ((hψ_sm_j (jOf k) (lOf k)).comp (hΦ₀_time_sm (-δc)).contMDiffOn (fun _ hx => hx.2)).add contMDiffOn_const
+      ((hψ_sm_j (jOf k) (lOf k)).comp (hΦ₀_time_sm (-δc)).contMDiffOn (fun _ hx => (by exact hx.2))).add contMDiffOn_const
     have hinvT_sm : ContMDiffOn (𝓘(ℝ, Euc (m + 1))) (𝓘(ℝ, Euc (m + 1))) ∞ invT tgtT :=
       (hΦ₀_time_sm δc).comp_contMDiffOn
         ((hψs_sm_j (jOf k) (lOf k)).comp (contMDiffOn_id.sub contMDiffOn_const) (fun _ hw => hw.2))

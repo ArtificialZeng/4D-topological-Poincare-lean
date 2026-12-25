@@ -41,7 +41,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private roomT_norm_gt_mem_planeChartSource roomT_norm_gt_mem_puncturedDisk from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1B_RoomTMinus4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1B_RoomTMinus4D
 
 section RouteB07C1OutletsAndCollar
 

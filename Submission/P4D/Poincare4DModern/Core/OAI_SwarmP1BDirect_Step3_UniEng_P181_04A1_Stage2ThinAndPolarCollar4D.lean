@@ -47,11 +47,11 @@ open scoped Manifold ContDiff Topology Real BigOperators
 open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
-open private cinfFramedDisc_of_global_smooth_l4 from Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
+open private cinfFramedDisc_of_global_smooth_l4 from Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
 open private sub1E_clamp2D sub1E_clamp2D_norm_lt_one sub1E_clamp2D_zero sub1E_clamp2D_eq_self
   sub1E_clamp2D_inj sub1E_clamp2D_contDiff sub1E_clamp4D sub1E_clamp4D_contDiff
   sub1E_clamp4D_euc2Prod sub1E_clamp4D_bij_fderiv from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1E_03D1_Stage3ClearCore4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1E_03D1_Stage3ClearCore4D
 
 /-! ## Section 1 — Normal Thinning of `P1BStep3Stage2DualSphere.F_patch` Off All `r₂` Handle Tori -/
 

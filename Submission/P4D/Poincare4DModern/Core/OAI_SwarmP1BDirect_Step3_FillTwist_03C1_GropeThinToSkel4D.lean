@@ -51,9 +51,9 @@ open scoped Manifold ContDiff Topology Real
 open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
-open private cinfFramedDisc_of_global_smooth_l4 from Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
+open private cinfFramedDisc_of_global_smooth_l4 from Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
 open private isOpen_image_of_immersion_tb isCompact_modelPuncturedTorus4D_tb
-  isOpen_modelPuncturedTorus4DInt_tb from Poincare4DModern.Core.OAI_SwarmSep_ThinBodyModel4D
+  isOpen_modelPuncturedTorus4DInt_tb from Submission.P4D.Poincare4DModern.Core.OAI_SwarmSep_ThinBodyModel4D
 
 section GropeGuardAndThin
 

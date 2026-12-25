@@ -84,10 +84,10 @@ theorem interiorMorseWindowFiltration_regular_band_isZero
     (hno_crit : ∀ p : CappedInterior U, IsCriticalPt 5 (S.F_self ∘ Subtype.val) p →
       p.1 ∈ slabWindow S n R → ¬ (a ≤ S.F_self p.1 ∧ S.F_self p.1 ≤ b))
     (j : ℕ) :
-    IsZero (relHomology (fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
-      ⟨hw.1, hw.2.trans hab⟩ :
-      {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-      {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b}) j) :=
+    IsZero (relHomology (show {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+      {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
+      ⟨hw.1, hw.2.trans hab⟩) j) :=
   (exists_wallTrapped_regular_sublevel_deformationRetract S heven ha hab hb
     (fun w hwin ha' hb' hc => hno_crit w hc hwin ⟨ha', hb'⟩)).2 j
 
@@ -209,9 +209,10 @@ theorem interiorMorseWindowFiltration_isHandleConcentrated_and_free
     have hsub_eq : ∀ j : ℕ,
         relHomology ((interiorMorseWindowFiltration S n R).mono ⟨k.1, by omega⟩ ⟨k.1 + 1, by omega⟩
           (by simp [Fin.le_iff_val_le_val])) j ≅
-        relHomology (fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
-          ⟨hw.1, hw.2.trans hab⟩ : {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-          {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b}) j := fun j => by
+        relHomology (show {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+          {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
+          ⟨hw.1, hw.2.trans hab⟩) j := fun j => by
       have haux : ∀ {A₁ B₁ A₂ B₂ : Set (CappedCylinder U)} (hA : A₁ = A₂) (hB : B₁ = B₂)
           (h₁ : A₁ ⊆ B₁) (h₂ : A₂ ⊆ B₂), relHomology h₁ j ≅ relHomology h₂ j := by
         intro A₁ B₁ A₂ B₂ hA hB h₁ h₂; subst hA; subst hB; exact Iso.refl _
@@ -795,13 +796,13 @@ def localDescClass
     {δ : ControlRadius} (S : WallTrappedSelfIndexedStructure hU D eU δ)
     (k : Fin 6) (m : ℕ) (i : Fin (S.slabCount k m)) :
     relHomology
-      (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
-          S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2}) =>
-        ⟨hw.1, by linarith [hw.2, sq_nonneg (critChartData S k m i).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
+      (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
           S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2} ⊆
         {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
-          S.F_self w ≤ S.F_self (critPt S k m i).1}) k.1 :=
+          S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
+          S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2}) =>
+        ⟨hw.1, by linarith [hw.2, sq_nonneg (critChartData S k m i).r]⟩) k.1 :=
   relHMap (stdDiskBdry_subset k.1) _ (localDescDisk S k m i) (localDescDisk_bdry S k m i) k.1
     ((diskPairHomologyIsoZ k.1).inv (1 : ℤ))
 
@@ -879,12 +880,12 @@ def handleGenClass
     {δ : ControlRadius} (S : WallTrappedSelfIndexedStructure hU D eU δ)
     (k : Fin 6) (m : ℕ) (i : Fin (S.slabCount k m)) :
     relHomology
-      (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
-          S.F_self w ≤ interiorStageLo k}) =>
-        ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
+      (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
         {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
-          S.F_self w ≤ S.F_self (critPt S k m i).1}) k.1 :=
+          S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
+          S.F_self w ≤ interiorStageLo k}) =>
+        ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩) k.1 :=
   (exists_lift_localDescClass S k m i).choose
 
 omit [SecondCountableTopology P] in
@@ -893,16 +894,16 @@ lemma handleGenClass_maps_to_localDescClass
     {δ : ControlRadius} (S : WallTrappedSelfIndexedStructure hU D eU δ)
     (k : Fin 6) (m : ℕ) (i : Fin (S.slabCount k m)) :
     relHomologyMap
-      (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
-        ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1})
-      (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
-          S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2}) =>
-        ⟨hw.1, by linarith [hw.2, sq_nonneg (critChartData S k m i).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
+      (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
+        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
+        ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩)
+      (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
           S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2} ⊆
-        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1})
+        {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧
+          S.F_self w ≤ S.F_self (critPt S k m i).1 - (critChartData S k m i).r ^ 2}) =>
+        ⟨hw.1, by linarith [hw.2, sq_nonneg (critChartData S k m i).r]⟩)
       (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
         ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo]⟩)
       Subset.rfl k.1 (handleGenClass S k m i) = localDescClass S k m i :=
@@ -917,18 +918,18 @@ def pushHandleGenToBand
     {a b : ℝ} (ha : interiorStageLo k ≤ a) (hab : a ≤ b)
     (m : ℕ) (hm_lo : n - R ≤ m) (hm_hi : m ≤ n + R)
     (i : Fin (S.slabCount k m)) (hv_le : S.F_self (critPt S k m i).1 ≤ b) :
-    relHomology (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
-      ⟨hw.1, hw.2.trans hab⟩ :
-      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ b}) k.1 :=
+    relHomology (show {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
+      ⟨hw.1, hw.2.trans hab⟩) k.1 :=
   relHomologyMap
-    (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
-      ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩ :
-      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
-      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1})
-    (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) => ⟨hw.1, hw.2.trans hab⟩ :
-      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ b})
+    (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
+      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
+      ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩)
+    (show {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+      {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) => ⟨hw.1, hw.2.trans hab⟩)
     (fun _ hw => ⟨slabWindow_descRad_subset S heven hm_lo hm_hi hw.1, hw.2.trans ha⟩)
     (fun _ hw => ⟨slabWindow_descRad_subset S heven hm_lo hm_hi hw.1, hw.2.trans hv_le⟩)
     k.1 (handleGenClass S k m i)
@@ -946,10 +947,10 @@ def pushHandleGenToStage
     have h1 := (critChartData S k m i).hr_hi
     linarith [sq_nonneg (critChartData S k m i).r]
   relHomologyMap
-    (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
-      ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩ :
-      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
-      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1})
+    (show {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k} ⊆
+      {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ S.F_self (critPt S k m i).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S m (descRad m) ∧ S.F_self w ≤ interiorStageLo k}) =>
+      ⟨hw.1, by linarith [hw.2, (critChartData S k m i).hr_lo, sq_nonneg (critChartData S k m i).r]⟩)
     ((interiorMorseWindowFiltration S n R).mono ⟨k.1, by omega⟩ ⟨k.1 + 1, by omega⟩
       (by simp [Fin.le_iff_val_le_val]))
     (fun _ hw => by rw [hst.1]; exact ⟨slabWindow_descRad_subset S heven hm_lo hm_hi hw.1, hw.2⟩)
@@ -1521,21 +1522,21 @@ theorem singleLevel_handleBasis_bijective
           (Finset.mem_Icc.mp q.1.1.2).1 (Finset.mem_Icc.mp q.1.1.2).2 q.1.2
           (by rw [q.2]; exact hvb.le)) =
         relHomologyMap
-          (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-              S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2}) =>
-            ⟨hw.1, by linarith [hw.2, sq_nonneg (cd_fn q).r]⟩ :
-            {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+          (show {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
               S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2} ⊆
             {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-              S.F_self w ≤ S.F_self (p_fn q).1})
+              S.F_self w ≤ S.F_self (p_fn q).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+              S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2}) =>
+            ⟨hw.1, by linarith [hw.2, sq_nonneg (cd_fn q).r]⟩)
           hXeps_mid
           (fun _ hw => ⟨slabWindow_descRad_subset S heven (Finset.mem_Icc.mp q.1.1.2).1
-            (Finset.mem_Icc.mp q.1.1.2).2 hw.1, by
+            (Finset.mem_Icc.mp q.1.1.2).2 (by exact hw.1), by
             have h1 : ε < (cd_fn q).r ^ 2 := by
               have hlt := hρ_lt_r q; dsimp only [ε]; nlinarith [hρ_pos]
             have h2 := hw.2; rw [q.2] at h2; linarith⟩)
           (fun _ hw => ⟨slabWindow_descRad_subset S heven (Finset.mem_Icc.mp q.1.1.2).1
-            (Finset.mem_Icc.mp q.1.1.2).2 hw.1, by
+            (Finset.mem_Icc.mp q.1.1.2).2 (by exact hw.1), by
             have h2 := hw.2; rw [q.2] at h2; linarith [sq_nonneg ρ]⟩)
           k.1 (localDescClass S k q.1.1.1 q.1.2) := by
       intro q
@@ -1550,20 +1551,20 @@ theorem singleLevel_handleBasis_bijective
           dsimp only [eStep]; rw [Iso.trans_hom, Category.assoc, Iso.symm_hom, Iso.inv_hom_id, Category.comp_id]) _
       rw [hL]
       dsimp only [eLo, eHi, asIso_hom, pushHandleGenToBand]
-      let hLoc := (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-          S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2}) =>
-        ⟨hw.1, by linarith [hw.2, sq_nonneg (cd_fn q).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+      let hLoc := (show {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
           S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2} ⊆
         {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-          S.F_self w ≤ S.F_self (p_fn q).1})
-      let hGen := (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-          S.F_self w ≤ interiorStageLo k}) =>
-        ⟨hw.1, by linarith [hw.2, (cd_fn q).hr_lo, sq_nonneg (cd_fn q).r]⟩ :
-        {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+          S.F_self w ≤ S.F_self (p_fn q).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+          S.F_self w ≤ S.F_self (p_fn q).1 - (cd_fn q).r ^ 2}) =>
+        ⟨hw.1, by linarith [hw.2, sq_nonneg (cd_fn q).r]⟩)
+      let hGen := (show {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
           S.F_self w ≤ interiorStageLo k} ⊆
         {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
-          S.F_self w ≤ S.F_self (p_fn q).1})
+          S.F_self w ≤ S.F_self (p_fn q).1} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
+          S.F_self w ≤ interiorStageLo k}) =>
+        ⟨hw.1, by linarith [hw.2, (cd_fn q).hr_lo, sq_nonneg (cd_fn q).r]⟩)
       have hGen_a : {w : CappedCylinder U | w ∈ slabWindow S q.1.1.1 (descRad q.1.1.1) ∧
           S.F_self w ≤ interiorStageLo k} ⊆ X_a := fun _ hw =>
         ⟨slabWindow_descRad_subset S heven (Finset.mem_Icc.mp q.1.1.2).1 (Finset.mem_Icc.mp q.1.1.2).2 hw.1,
@@ -2524,10 +2525,10 @@ theorem handleBasisHom_bijective
       map_add' := fun _ _ => rfl }
   -- Identify `(X_a ⊆ X_b)` with `(interiorMorseWindowFiltration S n R).mono k (k+1)`!
   have hst := interiorMorseWindowFiltration_stage_eq k S n R
-  let eTgt : relHomology (fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
-        ⟨hw.1, hw.2.trans hab⟩ :
-        {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
-        {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b}) k.1 ≅
+  let eTgt : relHomology (show {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a} ⊆
+        {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R ∧ S.F_self w ≤ a}) =>
+        ⟨hw.1, hw.2.trans hab⟩) k.1 ≅
       (interiorMorseWindowFiltration S n R).handleGroup k :=
     relHomologyIsoOfEq hst.1.symm hst.2.symm _ _ k.1
   have hPush_eq : ∀ (m : {x // x ∈ Finset.Icc (n - R) (n + R)}) (i : Fin (S.slabCount k m.1)),

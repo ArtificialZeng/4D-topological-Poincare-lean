@@ -29,7 +29,7 @@ open private rb04c2_ga_out_pt rb04c2_sb_out_pt rb04c2_ga_disj_sb
   rb04c2_zcore_rot_disj rb04c2_Kr2in rb04c2_R2in rb04c2_Vamb
   rb04c2_sb_collar_core rb04c2_sb_base_iff
   rb04c2_r2_band_cover from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3A_RouteB_04C2_CloseProp181Step04D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3A_RouteB_04C2_CloseProp181Step04D
 
 variable {ε : ControlRadius}
   {M : Type} [MetricSpace M] [SecondCountableTopology M]

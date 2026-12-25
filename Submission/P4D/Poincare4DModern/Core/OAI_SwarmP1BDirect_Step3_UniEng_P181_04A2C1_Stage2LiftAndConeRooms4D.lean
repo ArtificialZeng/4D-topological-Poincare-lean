@@ -39,7 +39,7 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private room_exists_pos_lt_list room_swapAB_for_factor room_stage2_r3_far_sep room_stage2_build_b2 from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1A_RoomStep5_4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C1A_RoomStep5_4D
 
 section Stage2LiftAndConeRooms
 

@@ -22,7 +22,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 
-open private mer39Scale mer39PreApply from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_39_MeridianExitAnnulus4D
+open private mer39Scale mer39PreApply from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_39_MeridianExitAnnulus4D
 
 theorem cdx25B_exit_annulus_param {d : ℝ} (hd : 0 < d) (hd' : d ≤ 1/16)
     (z : Euc4) (hz : z ∈ cdx25B_annulus) :

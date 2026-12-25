@@ -34,9 +34,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private swOutEnv_isCompact_eucBox swOutEnv_scale_torusChordMap from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_OutEnv_StaticPoleBoxEnvelope4D
 open private swFinalRoom01_isClosed_thinDonor from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_Room01_BaseAndSlotRoomSkeleton4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwFinal_Room01_BaseAndSlotRoomSkeleton4D
 
 local notation "e2p" => euc4ToEuc2Prod
 local notation "p2e" => euc2ProdToEuc4

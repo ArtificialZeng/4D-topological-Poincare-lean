@@ -19,7 +19,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped ContDiff Manifold
 
-open private exists_annular_box_of_mem_nhdsSet_ST from Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
+open private exists_annular_box_of_mem_nhdsSet_ST from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
 
 def swarmIncomingGuard (t R : ℝ) : Set complexTwoSpace :=
   {p | t ≤ ‖p.1‖ ∧ ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ R}

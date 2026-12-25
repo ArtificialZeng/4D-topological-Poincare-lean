@@ -31,7 +31,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped Topology ContDiff Manifold BigOperators Real
 
-open private isCompact_modelPuncturedTorus4D from Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
+open private isCompact_modelPuncturedTorus4D from Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 section RerootStage1
 

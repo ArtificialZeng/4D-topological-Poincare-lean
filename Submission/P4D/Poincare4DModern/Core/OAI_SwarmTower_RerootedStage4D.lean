@@ -17,7 +17,7 @@ open Set Function Filter Topology Metric
 open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped ContDiff Manifold
-open private isCompact_modelPuncturedTorus4D from Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
+open private isCompact_modelPuncturedTorus4D from Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryOps4D
 
 section Root
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

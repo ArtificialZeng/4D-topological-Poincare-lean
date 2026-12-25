@@ -16,7 +16,7 @@ namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
-open private cdx25B_roundDisc_eq from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_19_SmoothRetainedStrip4D
+open private cdx25B_roundDisc_eq from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx25B_19_SmoothRetainedStrip4D
 
 theorem cdx25B_exists_strip_avoid_point
     {n : ℕ} {u : Fin n → Euc 2} {δ : Fin n → ℝ}

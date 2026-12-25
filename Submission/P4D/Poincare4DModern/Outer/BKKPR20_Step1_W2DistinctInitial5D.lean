@@ -25,7 +25,7 @@ open private WallTrappedMorseStateZF WallTrappedMorseStateZF.mk
   WallTrappedMorseStateZF.inj_B5 WallTrappedMorseStateZF.X_nn WallTrappedMorseStateZF.X_pos WallTrappedMorseStateZF.X_walls
   global_downward_pass_zf global_upward_pass_zf
   isCriticalPt_and_isMorse_affine_zf
-  from Poincare4DModern.Outer.BKKPR20_Step1_ZeroFiveElimination5D
+  from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_ZeroFiveElimination5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

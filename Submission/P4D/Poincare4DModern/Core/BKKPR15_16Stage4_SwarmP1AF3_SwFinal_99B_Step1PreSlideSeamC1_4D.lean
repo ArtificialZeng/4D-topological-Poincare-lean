@@ -24,7 +24,7 @@ namespace Poincare4DModern.Core
 open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
-open private flipCoord4 from Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
+open private flipCoord4 from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
 
 section PreSlideSeamC1
 

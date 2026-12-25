@@ -268,14 +268,14 @@ theorem exists_clamped_interior_vanishing_5d
       (hb5_gt : (43 / 8 : ℝ) < b₅) (_ : b₅ < (11 / 2 : ℝ)),
       ∀ k : ℕ,
         relHomologyMap
-          (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a₀}) =>
-            ⟨hw.1, by linarith [hw.2, ha0_lt]⟩ :
-            {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a₀} ⊆
-            {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ (43 / 8 : ℝ)})
-          (fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ -(3 / 8 : ℝ)}) =>
-            ⟨hw.1, by linarith [hw.2, hb5_gt]⟩ :
-            {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ -(3 / 8 : ℝ)} ⊆
-            {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ b₅})
+          (show {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a₀} ⊆
+            {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ (43 / 8 : ℝ)} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n R ∧ S.F_self w ≤ a₀}) =>
+            ⟨hw.1, by linarith [hw.2, ha0_lt]⟩)
+          (show {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ -(3 / 8 : ℝ)} ⊆
+            {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ b₅} from
+        fun _ (hw : _ ∈ {w : CappedCylinder U | w ∈ slabWindow S n (R + 6) ∧ S.F_self w ≤ -(3 / 8 : ℝ)}) =>
+            ⟨hw.1, by linarith [hw.2, hb5_gt]⟩)
           (fun _ hw => ⟨slabWindow_mono S (by omega : R ≤ R + 6) hw.1, by linarith [hw.2, ha0_lt]⟩)
           (fun _ hw => ⟨slabWindow_mono S (by omega : R ≤ R + 6) hw.1, by linarith [hw.2, hb5_gt]⟩)
           k = 0 := by
@@ -682,6 +682,7 @@ theorem exists_clamped_interior_vanishing_5d
     k
 
 omit [SecondCountableTopology P] in
+set_option maxHeartbeats 1600000 in
 /-- **Upgrading Clamped Vanishing to Fixed-Threshold `interiorMorseWindowFiltration` Vanishing (`R → R + 6`)**:
 Given regular-band homology vanishing on `[a₀, -3/8]` (at `R`) and `[43/8, b₅]` (at `R + 6`)
 — unconditionally discharged for `Even (n + R)` by `HandleExcisionAndMorseSmaleUnconditional5D.exists_wallTrapped_regular_sublevel_deformationRetract` —
@@ -700,10 +701,10 @@ theorem interiorMorseWindowFiltration_retraction_vanishes_of_regular_collar_zero
       -(1 / 2 : ℝ) < a → ∀ (hab : a ≤ b), b < (11 / 2 : ℝ) →
       (∀ p : CappedInterior U, IsCriticalPt 5 (S.F_self ∘ Subtype.val) p →
         p.1 ∈ slabWindow S n R' → ¬ (a ≤ S.F_self p.1 ∧ S.F_self p.1 ≤ b)) →
-      ∀ j : ℕ, IsZero (relHomology (fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ a}) =>
-        ⟨hw.1, hw.2.trans hab⟩ :
-        {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ a} ⊆
-        {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ b}) j))
+      ∀ j : ℕ, IsZero (relHomology (show {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ a} ⊆
+        {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ b} from
+        fun _ (hw : _ ∈ {w | w ∈ slabWindow S n R' ∧ S.F_self w ≤ a}) =>
+        ⟨hw.1, hw.2.trans hab⟩) j))
     (k : ℕ) :
     relHomologyMap
       ((interiorMorseWindowFiltration S n R).mono 0 6 (Fin.zero_le _))

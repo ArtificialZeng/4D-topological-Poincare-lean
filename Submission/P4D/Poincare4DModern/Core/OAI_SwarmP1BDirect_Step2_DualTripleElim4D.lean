@@ -39,7 +39,7 @@ open scoped Topology ContDiff Manifold BigOperators
 
 open private compact_compl_disjoint_of_c0_small compact_avoid_closed_of_c0_small
   sphere_local_chart_neighborhood finset_fold_min_spec sphere_extMap_core_eq fderiv_smul_const_norm_le
-  from Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
 
 /-! ## Section 1 — Relative `sphereBump` Triple-Point Elimination -/
 

@@ -3258,6 +3258,7 @@ private lemma towerBuildingPermit_buildNext_zero_caps
     intro j
     exact hEmpty.elim j
 
+set_option maxHeartbeats 4000000 in
 /-- **Master Non-Vacuity of `OneStoreyTowerToSkyscraperPackage` on `StandardHandleH ⊆ Euc4` with
 Full Binary Branching (`branch w = 2`) & Non-Affine Whitehead-Perturbed RBCs**:
 Inhabits `OneStoreyTowerToSkyscraperPackage` literally on a 4-stage `OneStoreyCappedTower` over

@@ -18,12 +18,12 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped Topology ContDiff Manifold BigOperators Real
 
-open private torusThickMap_inj_EC from Poincare4DModern.Core.OAI_SwarmTower_ExtendedCapSep4D
+open private torusThickMap_inj_EC from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_ExtendedCapSep4D
 open private handleToEuc4_inj_ST exists_annular_box_of_mem_nhdsSet_ST punctureBall_disjoint_ST
   torusThickMap_inj_ST torusBasisAMap_v0_pos_ST torusBasisBMap_v0_neg_ST baseMap_disj_torusMap_far_ST
   stage2_thickening_disj_opposite_collar_ST interiorImage_eq_zeroSection_interior_ST
   stage2_interior_pw_disjoint_ST bodyT_transport_ST
-  from Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
 
 theorem swarm_terminalSector_disjoint_atlas_of_base
     {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M]

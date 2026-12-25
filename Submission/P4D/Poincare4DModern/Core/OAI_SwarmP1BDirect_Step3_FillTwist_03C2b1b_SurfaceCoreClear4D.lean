@@ -47,10 +47,10 @@ open Poincare4DModern.DiffTop Poincare4DModern.Outer
 
 open private ft03c2_contDiff_torusThickMap ft03c2_contDiffOn_torusThickInv
   ft03c2_norm_torusAntiE0 ft03c2_norm_torusBaseE0 ft03c2_abs_le_norm ft03c2_mkEuc2_cd
-  from Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2a_RadialExpelAndOpenEmb4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2a_RadialExpelAndOpenEmb4D
 
 open private ft03c2b_euc2_norm_sq ft03c2b_torusDist_ge_of_neg_half
-  from Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2b1a_TorusSlabAndSqExpel4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FillTwist_03C2b1a_TorusSlabAndSqExpel4D
 
 section SurfaceCoreClear
 

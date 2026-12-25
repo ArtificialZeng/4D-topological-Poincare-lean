@@ -37,8 +37,8 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc4 := Euc 4
 private abbrev Euc5 := Euc 5
 
-open private neg_vf_lieDeriv_neg_5d from Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
-open private isCriticalPt_and_isMorse_affine_5d from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+open private neg_vf_lieDeriv_neg_5d from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D
+open private isCriticalPt_and_isMorse_affine_5d from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 /-! ## Section 1 — Reflection, Reversal, Adapted Germs, Isolation & CollarFinalize Charts -/
 

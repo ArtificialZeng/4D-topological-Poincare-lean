@@ -25,9 +25,9 @@ open private isPathConnected_eucSphere detour_path_around_locallyFinite_disjoint
   sphereToUnitDisk modelBelt3DiskCap continuous_modelBelt3DiskCap modelBelt3DiskCap_bijective
   modelBelt3DiskCap_mem_attach modelAttach3DiskCap continuous_modelAttach3DiskCap
   modelAttach3DiskCap_surjective modelAttach3DiskCap_corner isOpen_belt3_interior from
-  Poincare4DModern.Outer.BKKPR20_Step2_SlabConnectivityAndPasting5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_SlabConnectivityAndPasting5D
 open private reverse_collinear_neg from
-  Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadAssembly5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadAssembly5D
 
 section UpperLayer
 variable {X : Type} [MetricSpace X] [SecondCountableTopology X]

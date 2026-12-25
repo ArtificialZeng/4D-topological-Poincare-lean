@@ -171,7 +171,7 @@ def mkLoChart (U : Set P) (eP : OpenPartialHomeomorph P Euc4) :
   open_target := (eP.open_target.prod isOpen_Ioo).preimage euc4ProdRealIsoEuc5.symm.continuous
   continuousOn_toFun :=
     euc4ProdRealIsoEuc5.continuous.comp_continuousOn
-      ((eP.continuousOn.comp (continuous_fst U).continuousOn (fun _ hz => hz.1)).prodMk
+      ((eP.continuousOn.comp (continuous_fst U).continuousOn (fun _ hz => (by exact hz.1))).prodMk
         (continuous_snd U).continuousOn)
   continuousOn_invFun := by
     rw [(isInducing_val U).continuousOn_iff]
@@ -180,7 +180,7 @@ def mkLoChart (U : Set P) (eP : OpenPartialHomeomorph P Euc4) :
         (euc4ProdRealIsoEuc5.symm ⁻¹' (eP.target ×ˢ Set.Ioo (-1 / 2 : ℝ) 1)) :=
       (eP.continuousOn_symm.comp
         (_root_.continuous_fst.comp euc4ProdRealIsoEuc5.symm.continuous).continuousOn
-        (fun _ hy => hy.1)).prodMk
+        (fun _ hy => (by exact hy.1))).prodMk
         (_root_.continuous_snd.comp euc4ProdRealIsoEuc5.symm.continuous).continuousOn
     refine hcont.congr fun y hy => ?_
     simp only [Set.mem_preimage, Set.mem_prod, Set.mem_Ioo] at hy
@@ -239,7 +239,7 @@ def mkHiChart {U : Set P} (hU : IsOpen U) (eP : OpenPartialHomeomorph P Euc4) :
       euc4ProdRealIsoEuc5.symm.continuous
   continuousOn_toFun :=
     euc4ProdRealIsoEuc5.continuous.comp_continuousOn
-      ((eP.continuousOn.comp (continuous_fst U).continuousOn (fun _ hz => hz.1)).prodMk
+      ((eP.continuousOn.comp (continuous_fst U).continuousOn (fun _ hz => (by exact hz.1))).prodMk
         (continuous_snd U).continuousOn)
   continuousOn_invFun := by
     rw [(isInducing_val U).continuousOn_iff]
@@ -248,7 +248,7 @@ def mkHiChart {U : Set P} (hU : IsOpen U) (eP : OpenPartialHomeomorph P Euc4) :
         (euc4ProdRealIsoEuc5.symm ⁻¹' ((eP.target ∩ eP.symm ⁻¹' U) ×ˢ Set.Ioo (-1 / 2 : ℝ) (3 / 2))) :=
       (eP.continuousOn_symm.comp
         (_root_.continuous_fst.comp euc4ProdRealIsoEuc5.symm.continuous).continuousOn
-        (fun _ hy => hy.1.1)).prodMk
+        (fun _ hy => (by exact hy.1.1))).prodMk
         (_root_.continuous_snd.comp euc4ProdRealIsoEuc5.symm.continuous).continuousOn
     refine hcont.congr fun y hy => ?_
     simp only [Set.mem_preimage, Set.mem_prod, Set.mem_inter_iff, Set.mem_Ioo] at hy

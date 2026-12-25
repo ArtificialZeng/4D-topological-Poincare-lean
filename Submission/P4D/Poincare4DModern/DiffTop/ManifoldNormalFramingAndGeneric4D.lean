@@ -2194,7 +2194,7 @@ private lemma chartLocPert_joint_c1 {E_par : Type*} [NormedAddCommGroup E_par] [
           (hf.mono (Metric.ball_subset_closedBall.trans hcb_U))
           (fun z hz => hcb_src ⟨z, Metric.ball_subset_closedBall hz, rfl⟩))
     have hH_cd : ContDiffOn ℝ ∞ H (Set.univ ×ˢ Metric.ball c (2 * ρ)) :=
-      (hef_cd.comp contDiffOn_snd (fun _ hq => hq.2)).add
+      (hef_cd.comp contDiffOn_snd (fun _ hq => (by exact hq.2))).add
         ((b.contDiff.contDiffOn.comp contDiffOn_snd (fun _ _ => mem_univ _)).smul hP_sm.contDiffOn)
     let V_e : Set Euc4 := e.target ∩ e.symm ⁻¹' e_a.source
     have hVe_open : IsOpen V_e := e.continuousOn_symm.isOpen_inter_preimage e.open_target e_a.open_source
@@ -2293,9 +2293,9 @@ private lemma chartLocPert_joint_c1 {E_par : Type*} [NormedAddCommGroup E_par] [
     refine ⟨1, r_a, zero_lt_one, hra_pos, fun z hz => (hra_sub hz).1.1,
       fun p _ z hz => by show g p z ∈ e_a.source; rw [hg_eq_f p z hz]; exact (hra_sub hz).1.2,
       ?_, ?_, ?_⟩
-    · exact (hf.continuousOn.mono (fun z hz => (hra_sub hz).1.1)).comp continuousOn_snd (fun _ hq => hq.2)
+    · exact (hf.continuousOn.mono (fun z hz => (hra_sub hz).1.1)).comp continuousOn_snd (fun _ hq => (by exact hq.2))
         |>.congr fun q hq => hg_eq_f q.1 q.2 hq.2
-    · exact (heaf_cd.comp contDiffOn_snd (fun _ hq => hq.2)).congr fun q hq => by
+    · exact (heaf_cd.comp contDiffOn_snd (fun _ hq => (by exact hq.2))).congr fun q hq => by
         show e_a (g q.1 q.2) = e_a (f q.2); rw [hg_eq_f q.1 q.2 hq.2]
     · have hfd_cont : ContinuousOn (fun q : E_par × Euc 2 => fderiv ℝ (e_a ∘ f) q.2)
           (Metric.ball (0 : E_par) 1 ×ˢ Metric.ball a r_a) :=
@@ -2607,8 +2607,8 @@ private lemma exists_chartLocPert_local_inj_margin {E_par : Type*} [NormedAddCom
       by_cases hPne : P_far.Nonempty
       · have hd_cont : ContinuousOn (fun q : Euc 2 × Euc 2 => dist (f q.1) (f q.2)) P_far :=
           continuous_dist.comp_continuousOn
-            (((hf.continuousOn.mono hK₀U).comp continuousOn_fst (fun _ hq => hq.1.1)).prodMk
-              ((hf.continuousOn.mono hK₀U).comp continuousOn_snd (fun _ hq => hq.1.2)))
+            (((hf.continuousOn.mono hK₀U).comp continuousOn_fst (fun _ hq => (by exact hq.1.1))).prodMk
+              ((hf.continuousOn.mono hK₀U).comp continuousOn_snd (fun _ hq => (by exact hq.1.2))))
         obtain ⟨q₀, hq₀, hq₀_min⟩ := hP_cpt.exists_isMinOn hPne hd_cont
         have hpos : 0 < dist (f q₀.1) (f q₀.2) := by
           rw [dist_pos]

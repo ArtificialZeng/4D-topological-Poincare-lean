@@ -14,7 +14,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private sub24_p_wCore_on_lower_bdry sub24_p_wCore_on_upper_bdry
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D2_StepFParam4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24_05D2_StepFParam4D
 
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

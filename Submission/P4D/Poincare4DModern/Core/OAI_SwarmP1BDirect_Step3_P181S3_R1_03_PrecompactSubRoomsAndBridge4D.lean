@@ -47,9 +47,9 @@ open OAI OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open Poincare4DModern.DiffTop
 
 open private r1_two_clean_pts_in_Wh from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_R1_02_SubRoomsAndLift4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_P181S3_R1_02_SubRoomsAndLift4D
 open private uniDual_03C2B_r3_sub_W uniDual_03C2B_r3_sub_baseCarrier from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C2B_Half2SlotsAndFPlus4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_UniDual_03C2B_Half2SlotsAndFPlus4D
 
 section R1PrecompactAndBridge
 

@@ -15,7 +15,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private s1nParPuncSet s1n_box_in_open_around_seg s1n_isClosed_torusCarriers_sub s1n_isClosed_whitneyCores_sub s1n_isCompact_parPuncSet s1n_parTorus_coreChord_inter_whitney s1n_parTorus_punctured_disj_whitney s1n_transverse_comp_diffeo
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D
 
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

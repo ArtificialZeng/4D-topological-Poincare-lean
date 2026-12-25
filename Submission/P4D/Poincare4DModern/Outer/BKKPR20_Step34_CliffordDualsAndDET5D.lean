@@ -2813,13 +2813,13 @@ theorem exists_close_loop_homotopy_manifold
         ((isClosed_univ.prod (hseg_cpt k).isClosed).inter hSlo_cl)
         ((isClosed_univ.prod (hseg_cpt k).isClosed).inter hShi_cl)
       · exact (huMid_cont.comp (hhalf_cont.prodMap continuous_id).continuousOn
-            (fun p hp => ⟨mem_univ _, hp.1.2⟩)).congr fun p hp => by
+            (fun p hp => ⟨mem_univ _, (by exact hp.1.2)⟩)).congr fun p hp => by
           have hp2 : p.1.1 ≤ 1 / 2 := hp.2
           dsimp only [uSeg]; rw [ite_eq_left hp2]; rfl
       · have hc_hi : ContinuousOn (fun p : unitInterval × unitInterval =>
             (2 - 2 * p.1.1) • uMid k 1 p.2 + (2 * p.1.1 - 1) • ek k (g₁ p.2)) ((Set.univ ×ˢ seg k) ∩ S_hi) :=
           (((continuous_const.sub (continuous_const.mul (continuous_subtype_val.comp continuous_fst))).continuousOn.smul
-              (huMid_cont.comp (continuousOn_const.prodMk continuousOn_snd) fun p hp => ⟨mem_univ _, hp.1.2⟩)).add
+              (huMid_cont.comp (continuousOn_const.prodMk continuousOn_snd) fun p hp => ⟨mem_univ _, (by exact hp.1.2)⟩)).add
             (((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub continuous_const).continuousOn.smul
               (hg1_ek.comp continuousOn_snd fun p hp => hp.1.2)))
         refine hc_hi.congr fun p hp => ?_
@@ -4530,7 +4530,8 @@ def mkTwoScaleGenuineSmoothCInfDETInput_of_bkkpr20_step34
     have hEq := Inp.K_W_union_bdy_eq_ObsAll
     let eSub : {y : M // y ∉ Inp.K_W ∪ ⋃ i : κ, Set.range (Inp.b_int i).map} ≃ₜ
                {y : M // y ∉ Inp.S_sys.ObsAll} :=
-      Homeomorph.setCongr (by rw [hEq])
+      Homeomorph.subtype (Homeomorph.refl M)
+        (fun y => iff_of_eq (congrArg (fun T : Set M => y ∉ T) hEq))
     intro γ hγ
     let γ' : C(BoundaryS1, {y : M // y ∉ Inp.S_sys.ObsAll}) :=
       ⟨fun z => eSub (γ z), eSub.continuous.comp γ.continuous⟩

@@ -20,7 +20,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.DiffTop Poincare4DModern.Outer
 open scoped ContDiff
 open private flipCoord4 flipCoord4_det from
-  Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
 
 /-- Reverse the indicated coordinate when the orientation flag is set. -/
 def cdxAstraV3B_coordinateFlip (i : Fin 4) (σ : Bool) : Euc4 ≃L[ℝ] Euc4 :=

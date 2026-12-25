@@ -44,7 +44,7 @@ open scoped Manifold ContDiff Classical
 
 open private childALead_uPunc childALead_pinch_near_uPunc_eq_self
   childALead_continuousOn_swarmAngleShift2D_sphere childALead_swarmAngleShift2D_neg_uPunc from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
 
 section ExtendedAngularReserve
 

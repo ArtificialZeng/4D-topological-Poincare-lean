@@ -1097,7 +1097,7 @@ private lemma exists_localBirth23_5d_morseChart {ρ δ : ℝ} (hρ : 0 < ρ) (h�
       (hψ_sm.comp hxs_cd.contDiffOn fun _ hy => hy.2) (hc_cd 3).contDiffOn (hc_cd 4).contDiffOn
   have hbwd_cd : ContDiffOn ℝ ∞ bwd tgt :=
     contDiffOn_mkEuc5 (hc_cd 0).contDiffOn (hc_cd 1).contDiffOn
-      (((hψs_sm.comp (hc_cd 2).contDiffOn fun _ hz => hz.2).sub
+      (((hψs_sm.comp (hc_cd 2).contDiffOn fun _ hz => (by exact hz.2)).sub
         (((hc_cd 0).pow 2).add ((hc_cd 1).pow 2)).contDiffOn).add
         (((hc_cd 3).pow 2).add ((hc_cd 4).pow 2)).contDiffOn)
       (hc_cd 3).contDiffOn (hc_cd 4).contDiffOn

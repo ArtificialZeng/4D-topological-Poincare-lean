@@ -16,7 +16,7 @@ open Set Metric Topology Filter Function
 open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
-open private exists_backward_hit_below_one_5d from Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade04B_LowerAndCancel
+open private exists_backward_hit_below_one_5d from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SwarmTrade04B_LowerAndCancel
 
 /-- Compact critical-free descent reaches the designated lower section,
 with a genuine forward transit from the hit point to the start. -/

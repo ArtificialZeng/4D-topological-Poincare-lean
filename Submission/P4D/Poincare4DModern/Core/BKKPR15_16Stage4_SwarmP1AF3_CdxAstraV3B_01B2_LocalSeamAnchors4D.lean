@@ -30,9 +30,9 @@ open scoped Manifold ContDiff InnerProductSpace Classical
 
 open private bdyV2_stage2_baseInt_disj_torus bdyV2_orthoPath_disj_s2
   bdyV2_stage2_seam_collar_clear from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05B_Stage2GAGBAnchorCaps4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05B_Stage2GAGBAnchorCaps4D
 open private bdyV2_euc2Prod_normal_dist from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
 
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 

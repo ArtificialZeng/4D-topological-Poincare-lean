@@ -4413,7 +4413,7 @@ theorem exists_boundary_linking_dual_sphere_4d
   have heD_cd : ContDiffAt ℝ ∞ (e ∘ D.extMap) c₀ :=
     (contMDiffOn_iff_contDiffOn.mp
       ((contMDiffOn_of_mem_maximalAtlas he).comp D.contMDiff_extMap.contMDiffOn
-        fun _ hz => hz.1)).contDiffAt (hΩ_open.mem_nhds hc₀_Ω)
+        fun _ hz => (by exact hz.1))).contDiffAt (hΩ_open.mem_nhds hc₀_Ω)
   let L₀ : Euc4 ≃L[ℝ] Euc4 :=
     (LinearEquiv.ofBijective (fderiv ℝ (e ∘ D.extMap) c₀).toLinearMap (hbij p₀)).toContinuousLinearEquiv
   have hL₀_fd : HasFDerivAt (e ∘ D.extMap) (L₀ : Euc4 →L[ℝ] Euc4) c₀ := by
@@ -5547,7 +5547,7 @@ def flowSaturatedBirthDeath5DBlocks_of_smooth_exterior_flow
           isClosed_eq (hf.continuous.comp (hflow_x_cont.comp continuous_subtype_val))
             (continuous_const.add continuous_subtype_val)
         have hft : f (Φ t x.1) = s₀ + t :=
-          (closure_minimal (fun u hu => hu.choose_spec.1) hEqH_cl) htCl
+          (closure_minimal (fun u hu => (by exact hu.choose_spec.1)) hEqH_cl) htCl
         have hWt : 0 ≤ f (Φ t x.1) ∧ f (Φ t x.1) ≤ 1 := by
           rw [hft]; exact ⟨by linarith [htJ.1], by linarith [htJ.2]⟩
         let y : W := ⟨Φ t x.1, hWt⟩

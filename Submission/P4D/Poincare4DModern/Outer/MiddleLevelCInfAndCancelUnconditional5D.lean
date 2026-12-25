@@ -2155,6 +2155,7 @@ private def curvedStdSphereExt (p : Euc 3 × Euc 2) : Euc4 :=
   let rad := 2 + (1 / 4 : ℝ) * v 0
   WithLp.toLp 2 ![2 - rad * x 2, (1 / 4 : ℝ) * v 1, rad * x 0, rad * x 1]
 
+set_option maxHeartbeats 1600000 in
 private def curvedStdSphere : CInfFramedSphere Euc4 (∅ : Set Euc4) := by
   have hcd : ContDiff ℝ ∞ curvedStdSphereExt := by
     have hx0 : ContDiff ℝ ∞ (fun p : Euc 3 × Euc 2 => p.1 0) :=

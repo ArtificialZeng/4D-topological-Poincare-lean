@@ -865,7 +865,7 @@ private lemma exists_chartBump_margin_preserve_transverse
       have heα_cd : ContDiffOn ℝ 1 (e ∘ α i) (UA i ∩ α i ⁻¹' U) :=
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas he).comp ((hα_sm i).mono Set.inter_subset_left)
-            fun _ hz => hz.2.1)).of_le (by simp)
+            fun _ hz => (by exact hz.2.1))).of_le (by simp)
       have heβ_cd : ContDiffOn ℝ 1 (e ∘ β) (UB ∩ β ⁻¹' e.source) :=
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas he).comp (hβ_sm.mono Set.inter_subset_left)
@@ -974,7 +974,7 @@ private lemma exists_chartBump_margin_preserve_transverse
       have heα_cd : ContDiffOn ℝ 1 (e_prev ∘ α i) (UA i ∩ α i ⁻¹' U_out) :=
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas he_prev).comp ((hα_sm i).mono Set.inter_subset_left)
-            fun _ hz => hz.2.1)).of_le (by simp)
+            fun _ hz => (by exact hz.2.1))).of_le (by simp)
       have heβ_cd : ContDiffOn ℝ 1 (e_prev ∘ β) (UB ∩ β ⁻¹' e_prev.source) :=
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas he_prev).comp (hβ_sm.mono Set.inter_subset_left)
@@ -1238,11 +1238,11 @@ theorem exists_transverse_diffeo_on_manifold {m₁ m₂ m A B : ℕ} (hdim : m�
       have hf₁_diff : ∀ i, DifferentiableOn ℝ (e_k k ∘ α_s i) (U₁_i i) := fun i =>
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas (hek_max k)).comp
-            ((hαs_sm i).mono Set.inter_subset_left) fun _ hz => hz.2.1)).differentiableOn (by simp)
+            ((hαs_sm i).mono Set.inter_subset_left) fun _ hz => (by exact hz.2.1))).differentiableOn (by simp)
       have hf₂_diff : DifferentiableOn ℝ (e_k k ∘ β (jOf k)) U₂_k :=
         (contMDiffOn_iff_contDiffOn.mp
           ((contMDiffOn_of_mem_maximalAtlas (hek_max k)).comp
-            ((hβ_sm (jOf k)).mono Set.inter_subset_left) fun _ hz => hz.2.1)).differentiableOn (by simp)
+            ((hβ_sm (jOf k)).mono Set.inter_subset_left) fun _ hz => (by exact hz.2.1))).differentiableOn (by simp)
       obtain ⟨v, hv_norm, hv_tr⟩ := exists_small_translation_transverse_fin hdim hU₁_open
         (fun _ : Fin 1 => hU₂_open) hf₁_diff (fun _ : Fin 1 => hf₂_diff) hεk_pos
       have hv_prev : ‖v‖ < η_prev := lt_of_lt_of_le hv_norm (min_le_left _ _)

@@ -20,7 +20,7 @@ open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 
 open private isCriticalPt_and_isMorse_affine_5d neg_vf_lieDeriv_neg_5d
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 private abbrev Euc5 := Euc 5
 

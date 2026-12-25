@@ -45,7 +45,7 @@ open Poincare4DModern.DiffTop
 
 open private p1bStep3_graft_glue_chart p1bStep3_graft_neg_models
   outletCastEquiv' outletCircle_outletCastEquiv' from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Stage6Graft4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Stage6Graft4D
 
 section Stage6GraftKExtra
 

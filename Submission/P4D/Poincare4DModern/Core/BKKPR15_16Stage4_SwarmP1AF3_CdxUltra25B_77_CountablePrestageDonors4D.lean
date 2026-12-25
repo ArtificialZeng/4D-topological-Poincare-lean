@@ -25,9 +25,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private childALead_uPunc childALead_puncDiffeoMargin childALead_puncDiffeoMargin_spec
   childALead_pinch_near_uPunc_eq_self childALead_puncShiftMargin_le from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
 open private cdxUltra25B_donor_hits_avoid_maxExcision_before_stage1 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_76_UniformPrestageDonors4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_76_UniformPrestageDonors4D
 
 -- Angular part of the reserve proof in ChildALead_02A, generalized to
 -- arbitrary positive offsets. No fixed numeric lower bound is necessary.

@@ -17,7 +17,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private halfScale_mem_full_04B0 from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_04B0_DonorNormalExpandAndPoleMatch4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_04B0_DonorNormalExpandAndPoleMatch4D
 
 private theorem last_contact {M : Type} [MetricSpace M] {Z : Set M} (hZ : IsClosed Z)
     {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) {f : ℝ → M}

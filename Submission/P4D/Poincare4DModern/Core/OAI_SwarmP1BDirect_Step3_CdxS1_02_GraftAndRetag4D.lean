@@ -40,7 +40,7 @@ variable {ε : ControlRadius}
 
 
 open private sub1BC05_h1_support_rebuild_eq from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1BCClose_05_Step2Assembly4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Sub1BCClose_05_Step2Assembly4D
 
 /-- Local Stage-6 surgery inputs, in the pre-existing Stage-0 private domains. -/
 structure CdxS1GraftInput (P0 : P1BStep3Prop181Step0Data C1 S0) (k : OG.κ) where

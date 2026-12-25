@@ -610,7 +610,7 @@ lemma tendsto_cocompact_halfLine_val {W : Type*} [TopologicalSpace W]
   intro B
   let C : Set HalfLine := {t : HalfLine | t.1 ≤ B}
   have hC_compact : IsCompact C := by
-    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := ⟨rfl⟩
     rw [hind.isCompact_iff]
     have himg : (Subtype.val : HalfLine → ℝ) '' C = Set.Icc (0 : ℝ) B := by
       ext y

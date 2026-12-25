@@ -22,7 +22,7 @@ open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped Manifold ContDiff
 
 open private revEuc5 morseQuad_revEuc5 isCriticalPt_and_isMorse_affine_5d neg_vf_lieDeriv_neg_5d
-  from Poincare4DModern.Outer.WallTrappedSelfIndex5D
+  from Submission.P4D.Poincare4DModern.Outer.WallTrappedSelfIndex5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ,Euc4)) ∞ P]

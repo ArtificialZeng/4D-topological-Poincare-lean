@@ -20,9 +20,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private rotByUnit_norm rotByUnit_left_inv rotByUnit_contDiff
   normal_first_pos53 normalDecodeRadial53 normal_decode_radial53
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_53A_LowSweepThickPuncture4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25_53A_LowSweepThickPuncture4D
 open private torusThickInv_unit_and_v
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusParallelCopy4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusParallelCopy4D
 
 private def lowSweepConj55 (a : Euc 2) : Euc 2 := WithLp.toLp 2 ![a 0,-a 1]
 

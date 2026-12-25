@@ -34,7 +34,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Topology Real BigOperators Classical
 
 open private fplus06c1_subCap_zero_framing from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C1_UnembedAndPatchNecks4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C1_UnembedAndPatchNecks4D
 
 section RichCapAndPatchPrep
 

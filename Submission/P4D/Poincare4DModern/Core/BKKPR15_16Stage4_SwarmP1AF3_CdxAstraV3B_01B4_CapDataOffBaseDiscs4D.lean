@@ -24,7 +24,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff InnerProductSpace Classical
 
 open private bdyV2_anchor_open_in_disc from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_BdyV2_05C_Stage2FullCaps4D
 
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
   {L : Set M} {b : FramedDiskBoundary M L}

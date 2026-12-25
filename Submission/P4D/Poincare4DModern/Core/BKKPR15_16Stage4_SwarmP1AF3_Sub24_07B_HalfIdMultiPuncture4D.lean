@@ -42,7 +42,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Topology unitInterval Manifold ContDiff BigOperators Classical
 open private contDiff_rotAngle2D_base torusBasis_mem_and_disjoint isEmbedding_torusBasisMap from
-  Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR17_18SmoothSurgeryCore4D
 
 /-! ## Section 1: Parameterized 4-Field `V3B` Per-Stage Clearance Invariant -/
 

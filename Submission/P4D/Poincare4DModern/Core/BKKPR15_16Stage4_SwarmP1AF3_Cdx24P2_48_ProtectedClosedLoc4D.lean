@@ -13,7 +13,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private cdx24P2_exists_eps_ext_of_extEq
-  from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24P2_27_SelectedThinningHandoff4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Cdx24P2_27_SelectedThinningHandoff4D
 
 section
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]

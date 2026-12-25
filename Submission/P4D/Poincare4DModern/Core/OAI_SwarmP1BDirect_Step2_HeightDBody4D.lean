@@ -35,7 +35,7 @@ open scoped Topology ContDiff Manifold BigOperators Real
 
 open private exists_annular_box_of_mem_nhdsSet_ST baseMap_disj_torusMap_far_ST
   interiorImage_eq_zeroSection_interior_ST
-  from Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
+  from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
 
 section RealizeAndChart
 

@@ -37,7 +37,7 @@ local notation "e2p" => euc4ToEuc2Prod
 local notation "Ann" => cdx25B_annulus
 
 open private r2b_stage1_Aret_helpers from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B3A_Stage1SeamAndPathCaps4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_R2B_05B3A_Stage1SeamAndPathCaps4D
 
 section RetBaseAndPoleCeilCyl
 

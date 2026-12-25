@@ -581,7 +581,7 @@ theorem exists_isotopy_extension_circle_4d
     let open_euc : Set (ℝ × Euc4) :=
       (Set.univ ×ˢ e.target) ∩ (fun z : ℝ × Euc4 => (z.1, e.symm z.2)) ⁻¹' W_pt p
     have hopen_euc : IsOpen open_euc :=
-      (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => hz.2)).isOpen_inter_preimage
+      (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => (by exact hz.2))).isOpen_inter_preimage
         (isOpen_univ.prod e.open_target) (hW_open p)
     have hpt_euc : (q.1.1, e q.1.2) ∈ open_euc :=
       ⟨⟨Set.mem_univ _, e.map_source hq_src⟩, by simpa [e.left_inv hq_src] using hqW⟩
@@ -765,7 +765,7 @@ theorem exists_isotopy_extension_circle_4d
       let eq := e_pt (p_q q)
       have hopen : IsOpen ((Set.univ ×ˢ e.target) ∩
           (fun z : ℝ × Euc4 => (z.1, e.symm z.2)) ⁻¹' W_pt (p_q q)) :=
-        (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => hz.2)).isOpen_inter_preimage
+        (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => (by exact hz.2))).isOpen_inter_preimage
           (isOpen_univ.prod e.open_target) (hW_open (p_q q))
       have hmem_o : p ∈ (Set.univ ×ˢ e.target) ∩
           (fun z : ℝ × Euc4 => (z.1, e.symm z.2)) ⁻¹' W_pt (p_q q) := ⟨hp, hW⟩
@@ -825,7 +825,7 @@ theorem exists_isotopy_extension_circle_4d
       exact (hw_cd.smul hclm_cd).congr_of_eventuallyEq hev
     · have hopen : IsOpen ((Set.univ ×ˢ e.target) ∩
           (fun z : ℝ × Euc4 => (z.1, e.symm z.2)) ⁻¹' (tsupport (b_q q))ᶜ) :=
-        (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => hz.2)).isOpen_inter_preimage
+        (continuousOn_fst.prodMk (e.continuousOn_symm.comp continuousOn_snd fun _ hz => (by exact hz.2))).isOpen_inter_preimage
           (isOpen_univ.prod e.open_target) (isClosed_tsupport _).isOpen_compl
       have hev : (fun z : ℝ × Euc4 => chartVec e (term_raw q z.1) z.2) =ᶠ[𝓝 p] fun _ => (0 : Euc4) :=
         Filter.eventually_of_mem (hopen.mem_nhds ⟨hp, hts⟩) fun z hz => by

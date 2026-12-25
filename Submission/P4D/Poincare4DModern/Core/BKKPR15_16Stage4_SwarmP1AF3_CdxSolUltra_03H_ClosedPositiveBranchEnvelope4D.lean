@@ -29,7 +29,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private cdxUltra25B_parallelBdy_sub_stage cdxUltra25B_parallelBdy_disjoint from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
 
 section CompactCarriers
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M]

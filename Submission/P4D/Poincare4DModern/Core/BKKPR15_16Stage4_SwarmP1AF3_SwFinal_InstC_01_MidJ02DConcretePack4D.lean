@@ -24,9 +24,9 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical RealInnerProductSpace
 
 open private swP1MidJ_02D2_fst_mk swP1MidJ_02D2_snd_mk swP1MidJ_02D2_norm_prod from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D2_ParamEucUpperSplice4D
 open private swP1MidJ_02D_Fmod swP1MidJ_02D_torusChordMap_zero swP1MidJ_02D_modelParTorus_joint from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D_SafeSplitRampAndPoleToDonor4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_SwP1MidJ_02D_SafeSplitRampAndPoleToDonor4D
 
 section SwFinalInstC01
 local notation "mk4" => euc2ProdToEuc4

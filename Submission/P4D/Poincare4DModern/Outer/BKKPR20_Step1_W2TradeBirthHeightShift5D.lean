@@ -20,7 +20,7 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
 
 open private isCriticalPt_add_const_iff isNondegenerateCrit_add_const_iff from
-  Poincare4DModern.DiffTop.MorseRearrangement5D
+  Submission.P4D.Poincare4DModern.DiffTop.MorseRearrangement5D
 
 /-- The actual local height normalization of one selected critical point
 of a raw Morse field. The sole geometric input is the compact invariant

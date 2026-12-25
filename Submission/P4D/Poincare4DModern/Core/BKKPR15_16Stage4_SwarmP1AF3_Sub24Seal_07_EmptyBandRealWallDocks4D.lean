@@ -69,7 +69,7 @@ open scoped Manifold ContDiff Classical
 
 open private childALead_uPunc childALead_puncDiffeoMargin childALead_puncDiffeoMargin_spec
   childALead_puncShiftMargin_le from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_ChildALead_02A_Prop162ParallelCopiesAndTagging4D
 
 /-! ## Section 1: Exact Two-Sided Radial-Gap Bounds & `cdxUltra25B_angularReserveShell` Inclusion -/
 

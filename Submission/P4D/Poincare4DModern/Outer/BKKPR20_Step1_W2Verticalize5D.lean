@@ -17,7 +17,7 @@ open Poincare4DModern.Core Poincare4DModern.DiffTop
 open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Euc 5
 open private chartVec_chartAt_self_5d chartVec_chartAt_self_cast_5d euc4ProdRealIsoEuc5_symm_e4
-  from Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerExt5D
+  from Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerExt5D
 
 variable {P : Type} [MetricSpace P] [SecondCountableTopology P] [LocallyCompactSpace P]
   [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4)) ∞ P]

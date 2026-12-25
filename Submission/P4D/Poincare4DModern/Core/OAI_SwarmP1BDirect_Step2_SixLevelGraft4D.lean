@@ -38,7 +38,7 @@ open Poincare4DModern.DiffTop
 open OAI.DifferentialTopology OAI.DifferentialTopology.Handles
 open scoped Topology ContDiff Manifold BigOperators
 
-open private exists_annular_box_of_mem_nhdsSet_ST from Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
+open private exists_annular_box_of_mem_nhdsSet_ST from Submission.P4D.Poincare4DModern.Core.OAI_SwarmTower_BodyStagesRecovery4D
 
 /-! ## Section 1 — `AllUncappedNonempty` Preservation under `Tower.extend` -/
 

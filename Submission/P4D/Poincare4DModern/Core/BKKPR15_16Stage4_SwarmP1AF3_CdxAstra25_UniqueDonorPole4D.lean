@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Classical
 open Poincare4DModern.DiffTop
 
 open private s1_torusChordMap_zero from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
 
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M]

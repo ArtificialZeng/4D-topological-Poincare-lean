@@ -2708,6 +2708,7 @@ structure Prop16_1AssemblyInput
       {y : Euc4 | y ∈ Metric.closedBall (0 : Euc4) 1 ∧ y ∉ DiffTop.PlaneA}
   nTube : κ → ℕ
 
+set_option maxHeartbeats 4000000 in
 /-- **Complete Controlled BKKPR Proposition 16.1(1)–(11) 4D Assembly
 (`controlled_prop16_1_assembly_4d`)**:
 Given ANY target continuous positive control radius `η : ControlRadius`, sets the explicit linear

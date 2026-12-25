@@ -22,7 +22,7 @@ open Set Metric Topology Function Filter SwarmV5
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private s1_torusChordMap_zero from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
 
 -- Local version of the cutoff argument in TransferReserveBeforeStage1.
 section Generic

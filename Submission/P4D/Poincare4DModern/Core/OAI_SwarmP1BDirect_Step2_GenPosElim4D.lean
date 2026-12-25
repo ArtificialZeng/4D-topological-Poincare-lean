@@ -37,9 +37,9 @@ open scoped Topology ContDiff Manifold BigOperators Real
 
 open private compact_compl_disjoint_of_c0_small compact_avoid_closed_of_c0_small
   finset_fold_min_spec fderiv_smul_const_norm_le
-  from Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
+  from Submission.P4D.Poincare4DModern.Core.BKKPR15_16GlobalProp16Unconditional4D
 
-open private cinfFramedDisc_of_global_smooth_l4 from Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
+open private cinfFramedDisc_of_global_smooth_l4 from Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Disk_SmoothApprox4D
 
 section GenPosElim
 

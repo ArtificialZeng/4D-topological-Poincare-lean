@@ -3072,6 +3072,7 @@ lemma outerCollarMid_eq_region4 (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (
   · unfold outerCollarMid; dsimp only
     rw [dite_eq_right (by linarith), dite_eq_right (by linarith), dite_eq_right (not_le.mpr hzpos)]
 
+set_option maxHeartbeats 4000000 in
 lemma continuous_outerCollarMid (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (i : ι) :
     Continuous (A.outerCollarMid i) := by
   let S₁ : Set Q4OuterAnnulus := {w | (qHalfOfAnnulus w).1.2.2 ≤ 0}

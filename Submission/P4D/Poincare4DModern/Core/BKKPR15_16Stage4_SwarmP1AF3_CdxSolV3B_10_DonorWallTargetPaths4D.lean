@@ -29,9 +29,9 @@ open Set Metric Topology Function
 open Poincare4DModern.DiffTop
 open scoped Classical Manifold ContDiff
 open private s1_torusChordMap_zero from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5
 open private cdxUltra25B_parallelBdy_sub_stage from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxUltra25B_70_ActualDistinctHitPushDown4D
 
 variable {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,Euc4)) ∞ M]

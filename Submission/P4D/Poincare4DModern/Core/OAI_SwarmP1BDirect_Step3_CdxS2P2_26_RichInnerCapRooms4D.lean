@@ -22,9 +22,9 @@ open Poincare4DModern.DiffTop
 open scoped Topology ContDiff Manifold BigOperators Real
 
 open private fplus06c2_rem2_sub_rem34 fplus06c2_rem34_sub_chart from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_FPlus_06C2_PushEmbeddedCapsToR3Patch4D
 open private close3A_t6_collar_disj_foreign_H5U close3A_exists_precompact_open from
-  Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A3_CloseP3AndAssemblyK2_4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step3_Close3A_04A3_CloseP3AndAssemblyK2_4D
 
 variable {ε : ControlRadius} {M : Type} [MetricSpace M] [SecondCountableTopology M]
   [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]

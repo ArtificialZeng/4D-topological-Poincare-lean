@@ -18,7 +18,7 @@ open Set Metric Topology Function
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
-open private retained_disc_join from Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BaseSurfacePath4D
+open private retained_disc_join from Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_BaseSurfacePath4D
 
 /-- Adjoin a round hole about one prescribed interior point. Original rims
 and the outer boundary remain available as path endpoints. -/

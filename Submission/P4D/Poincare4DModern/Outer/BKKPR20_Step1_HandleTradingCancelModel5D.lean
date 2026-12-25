@@ -263,7 +263,7 @@ theorem exists_smooth_crossing_time_5d
   have hWG_cont : ContinuousOn (fun p : Euc5 × ℝ => X.lieDeriv F (Φ p.2 (e.symm p.1))) (e.target ×ˢ Set.univ) :=
     (X.contMDiff_lieDeriv hF).continuous.comp_continuousOn
       (hΦ_sm.continuous.comp_continuousOn
-        (continuousOn_snd.prodMk (e.continuousOn_symm.comp continuousOn_fst fun _ hp => hp.1)))
+        (continuousOn_snd.prodMk (e.continuousOn_symm.comp continuousOn_fst fun _ hp => (by exact hp.1))))
   have hWG_open : IsOpen W_G := hWG_cont.isOpen_inter_preimage (e.open_target.prod isOpen_univ) isOpen_Ioi
   have hp₀_WG : (y₀, t₀) ∈ W_G := ⟨⟨hy₀_tgt, Set.mem_univ t₀⟩, by simpa [y₀, e.left_inv hx₀_src] using hpos⟩
   have hG_at : ∀ p ∈ W_G, ContDiffAt ℝ ∞ G p ∧
@@ -1002,8 +1002,8 @@ theorem exists_zeroFree_height_of_transiting_vf_5d
     have hτa_eq : Set.EqOn τ_a fa V := fun x hx => (hτ_eq (hV_tr x hx)).1
     have hτb_eq : Set.EqOn τ_b fb V := fun x hx => (hτ_eq (hV_tr x hx)).2
     refine ⟨V, hV_open, hx₀_V, hV_sub,
-      (hfa_sm.mono fun x hx => hx.1.1.1).congr hτa_eq,
-      (hfb_sm.mono fun x hx => hx.1.2.1).congr hτb_eq⟩
+      (hfa_sm.mono fun x hx => (by exact hx.1.1.1)).congr hτa_eq,
+      (hfb_sm.mono fun x hx => (by exact hx.1.2.1)).congr hτb_eq⟩
   -- Build the compact saturation `K_sat_full` of `K_mod` and its interior slice `K_sat`!
   have hKmod_sub_tr : K_mod ⊆ U_tr := fun x hx => by
     obtain ⟨t_a, t_b, hta, htb, hFa, hFb, hst⟩ := hKmod_transit x hx

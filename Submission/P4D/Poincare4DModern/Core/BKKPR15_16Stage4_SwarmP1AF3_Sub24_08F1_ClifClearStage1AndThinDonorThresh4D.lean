@@ -50,7 +50,7 @@ open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 
 open private sub24Prot_exists_eps_ext_of_extEq sub24Prot_exists_band_and_thin_avoids_closed from
-  Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_02C2_MonotoneStage1Handoff4D
+  Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_02C2_MonotoneStage1Handoff4D
 
 /-! ## Section 1: Clifford-Core Union & Thin-Full-Donor Compactness Threshold -/
 

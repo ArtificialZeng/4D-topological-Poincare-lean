@@ -584,7 +584,7 @@ theorem contMDiffAt_regularLevel_subtype_mk
   let _ := regularLevelChartedSpace hg hreg
   obtain ⟨j, hj⟩ := regularLevel_chartAt_eq_dropCoord5 hg hreg (α x₀)
   rw [contMDiffAt_iff]
-  refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hα.continuousAt, ?_⟩
+  refine ⟨(Topology.IsInducing.continuousAt_iff (g := Subtype.val) (f := α) ⟨rfl⟩).mpr hα.continuousAt, ?_⟩
   have hα_chart := (contMDiffAt_iff.mp hα).2
   have hcomp : ContDiffWithinAt ℝ ∞
       (dropCoord5 j ∘ (extChartAt (𝓘(ℝ, Euc 5)) (α x₀).1 ∘ (fun z => (α z).1) ∘

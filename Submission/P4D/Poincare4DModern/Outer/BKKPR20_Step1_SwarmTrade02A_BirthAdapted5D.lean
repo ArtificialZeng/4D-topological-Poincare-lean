@@ -42,7 +42,7 @@ open scoped NNReal Topology ContDiff Manifold BigOperators Classical
 private abbrev Euc5 := Poincare4DModern.DiffTop.Euc 5
 
 open private exists_localBirth23_1d_morseChart from
-  Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingLocalModels5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingLocalModels5D
 
 /-! ## Part 1 — Euclidean `morseGrad2`-Adapted `(2, 3)` Birth Vector Field -/
 

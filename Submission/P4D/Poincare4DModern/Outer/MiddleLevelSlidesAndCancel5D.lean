@@ -250,7 +250,7 @@ theorem locallyFinite_middleLevelExcess_of_proper_r
         exact ⟨w.2, hw⟩
       · rintro ⟨ht0, htR⟩
         exact ⟨⟨t, ht0⟩, htR, rfl⟩
-    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := Topology.IsInducing.subtypeVal
+    have hind : Topology.IsInducing (Subtype.val : HalfLine → ℝ) := ⟨rfl⟩
     exact hind.isCompact_iff.mpr (by rw [hImg]; exact isCompact_Icc)
   have hK_cpt : IsCompact K :=
     (isProperMap_iff_tendsto_cocompact.mpr ⟨S.continuous_r, S.proper_r⟩).isCompact_preimage hIic

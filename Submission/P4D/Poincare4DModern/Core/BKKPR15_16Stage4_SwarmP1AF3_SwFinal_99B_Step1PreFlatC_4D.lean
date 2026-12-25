@@ -38,7 +38,7 @@ open Set Metric Topology Function Filter
 open Poincare4DModern.DiffTop
 open scoped Manifold ContDiff Classical
 open private flipCoord4 flipCoord4_det from
-  Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
+  Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_PartnerOrientation5D
 
 section Euc4SigmaPreservingGerm
 

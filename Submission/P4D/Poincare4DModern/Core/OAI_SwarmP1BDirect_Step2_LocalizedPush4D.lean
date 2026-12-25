@@ -30,7 +30,7 @@ open Poincare4DModern.DiffTop
 open scoped Topology ContDiff Manifold BigOperators
 
 open private l4Seam_euc2ProdToEuc4_norm_sq l4Seam_exists_radialPush1D from
-  Poincare4DModern.Core.OAI_SwarmL4Seam_BalancedDual4D
+  Submission.P4D.Poincare4DModern.Core.OAI_SwarmL4Seam_BalancedDual4D
 
 section LocalizedRadialPush
 
