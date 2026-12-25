@@ -543,7 +543,7 @@ theorem exists_proper_control_map_with_extra_homotopy_and_topPaths
           · simp only [h, ↓reduceDIte]; exact mem_closedBall_self zero_le_one⟩)).1
       have hfA_cont : ContinuousOn fA SA := by
         refine (continuous_subtype_val.comp (P.endHomeo.symm.continuous.comp Gdisc.continuous)).comp_continuousOn ?_
-        rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
         refine (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr ?_
         intro x hx
         have hle : ‖(x : Euc2)‖ ≤ 1 / 2 := hx
@@ -562,7 +562,7 @@ theorem exists_proper_control_map_with_extra_homotopy_and_topPaths
         ⟨max 0 (min 1 (2 - 2 * ‖(x : Euc2)‖)), ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩⟩
       let fB : ClosedD2 → W := fun x => P.H₁ (γ (uB x), sB x)
       have huB_cont : ContinuousOn uB SB := by
-        rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
         have hneB : ∀ x ∈ SB, (x : Euc2) ≠ 0 := fun x hx h0 => by
           have : (1 / 2 : ℝ) ≤ ‖(x : Euc2)‖ := hx
           rw [h0, norm_zero] at this; linarith

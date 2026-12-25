@@ -46,6 +46,10 @@ ignores them, and no axiom or definition is added here.
 alias ContDiff.hasStrictFDerivAt_fderiv := ContDiff.hasStrictFDerivAt
 alias ContDiff.hasStrictDerivAt_deriv := ContDiff.hasStrictDerivAt
 
+/-- `Topology.IsInducing.subtypeVal` for a subtype given by a predicate rather than by a set. -/
+theorem Topology.IsInducing.subtypeVal' {X : Type*} [TopologicalSpace X] {p : X → Prop} :
+    Topology.IsInducing (Subtype.val : Subtype p → X) := ⟨rfl⟩
+
 open Lean Elab Command in
 set_option allowUnsafeReducibility true in
 run_cmd do

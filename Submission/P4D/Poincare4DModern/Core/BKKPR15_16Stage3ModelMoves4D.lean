@@ -937,7 +937,7 @@ theorem exists_exact_pair_roots_1d {δ ε₀ M : ℝ} (hδ : 0 < δ) (hε₀ : 0
       ha hab hb hFa hFb
   have huniq_neg : ∀ a b : ℝ, -ε < a → a < b → b < 0 → F a = 0 → F b = 0 → False := fun a b ha hab hb hFa hFb =>
     unique_root_of_pos_deriv_at_roots (F := fun t => -F t)
-      ((hF_contOn.mono fun t ht => ⟨ht.1, by linarith only [hε_pos, ht.2]⟩).neg)
+      ((hF_contOn.mono fun t ht => ⟨(by exact ht.1), by linarith only [hε_pos, ht.2]⟩).neg)
       (fun t ht hFt => by
         have hFt0 : F t = 0 := neg_eq_zero.mp hFt
         have hd := hF_hasDeriv t ⟨ht.1, by linarith only [hε_pos, ht.2]⟩

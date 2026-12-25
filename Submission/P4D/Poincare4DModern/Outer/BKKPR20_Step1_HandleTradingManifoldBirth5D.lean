@@ -488,6 +488,7 @@ theorem exists_regular_flowbox_chart_5d
     rw [hrel, map_smul]
     exact congrArg (X.lieDeriv F (e_box.symm y) • ·) hXn_chart
 
+set_option maxHeartbeats 1600000 in
 /-- **Local 5D `(2, 3)` Morse Birth in Any Arbitrarily Small Regular Open Set (`exists_local_23_birth_in_regular_open_5d`)**:
 Given a smooth Hausdorff 5-manifold `M`, `C^∞` `F : M → ℝ`, `X : SmoothVectorField 5 M`, a regular
 point `p₀ ∈ W` (`0 < X.lieDeriv F p₀`), and `η_h > 0`, constructs compact `K_box ⊆ W`, flowbox
@@ -748,8 +749,8 @@ theorem exists_local_23_birth_in_regular_open_5d
         change e_box (e_box.symm q) ∈ φ'.source
         rw [e_box.right_inv hqt]; exact ⟨hq_src, ⟨hq_src, hq⟩⟩⟩,
       by change φ (e_box (e_box.symm q)) = 0; rw [e_box.right_inv hqt, hφq], ?_, ?_, fun y hy => ?_⟩
-    · exact (hφ_sm.mono fun _ hz => hz.1).comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
-    · exact (hes_sm.mono fun _ hz => hcb_R (Metric.ball_subset_closedBall hz.2.2)).comp
+    · exact (hφ_sm.mono (t := φ'.source) fun _ hz => (by exact hz.1)).comp (he_sm.mono fun _ hx => hx.1) fun _ hx => hx.2
+    · exact (hes_sm.mono (t := φ'.source) fun _ hz => hcb_R (Metric.ball_subset_closedBall (by exact hz.2.2))).comp
         (hφs_sm.mono fun _ hy => hy.1.1) fun _ hy => φ'.map_target hy.1
     · have hpy : φ.symm y ∈ φ.source ∩ Metric.ball (0 : Euc5) R := (φ'.map_target hy.1).2
       change F_born (e_box.symm (φ.symm y)) = _

@@ -472,6 +472,7 @@ lemma whitneyModelBigCollar_subset_outerThickOpen_A6 :
     lt_of_le_of_lt (show q3Gauge y ≤ 1 from hy) (by norm_num))).trans
     whitneyBigCollarTubeParam_image_open_subset_outerThickOpen
 
+set_option maxHeartbeats 1600000 in
 lemma L_base_euc_A6_not_mem_outerCollar {w : Euc 3} (hw : w ≠ 0) {v : Euc 2} (hv : ‖v‖ ≤ 1) :
     L_base_euc_A6 (w, v) ∉ whitneyModelOuterCollar := by
   rintro ⟨⟨_, hx1_abs, hx23_le⟩, hrad⟩

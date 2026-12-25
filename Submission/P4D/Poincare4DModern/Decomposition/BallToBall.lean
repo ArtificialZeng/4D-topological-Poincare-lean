@@ -939,7 +939,7 @@ lemma isNowhereDense_image_val_of_isClosed {Z : Type*} [TopologicalSpace Z] {V :
   have hsub_cl : ((↑) : V → Z) ⁻¹' interior (closure (((↑) : V → Z) '' K)) ⊆ closure K := by
     intro w hw
     have hw_cl : w.1 ∈ closure (((↑) : V → Z) '' K) := interior_subset hw
-    rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+    rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
     exact hw_cl
   have hx_int : x ∈ interior (closure K) := interior_maximal hsub_cl hopen hz
   rw [hK] at hx_int
@@ -1067,7 +1067,7 @@ lemma isNowhereDense_preimage_val_closedBall {n : ℕ} (a : ClosedUnitBall n) {r
     have hw_int : wV ∈ interior (closure (((↑) : V → ClosedUnitBall n) ⁻¹' S)) := by
       rw [← hW_eq]; exact hwW
     have hw_cl : wV ∈ closure (((↑) : V → ClosedUnitBall n) ⁻¹' S) := interior_subset hw_int
-    rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image] at hw_cl
+    rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image] at hw_cl
     exact closure_mono (Set.image_preimage_subset _ _) hw_cl
   have hz_int : z ∈ interior (closure S) := interior_maximal hsub_clS hopen_int ⟨hzW, hz_ball⟩
   rw [hS] at hz_int
@@ -1904,7 +1904,7 @@ private lemma lemma_10_7 {n : ℕ}
       let x : ↥V := ⟨z, hzV⟩
       have hixP : i x ∈ P := ⟨x, hzQ, rfl⟩
       have hx_cl : x ∈ closure (((↑) : ↥V → ClosedUnitBall n) ⁻¹' (I_r \ U)) := by
-        rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+        rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
         have himg : ((↑) : ↥V → ClosedUnitBall n) '' (((↑) : ↥V → ClosedUnitBall n) ⁻¹' (I_r \ U)) =
             I_r \ U := by
           ext w

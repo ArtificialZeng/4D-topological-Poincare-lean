@@ -708,7 +708,7 @@ theorem exists_smooth_proper_control_cappedInterior
     linarith [show r_ext z ≤ R from hz]
   have hdiff_cpt : IsCompact ({z : CappedCylinder U | r_ext z ≤ R} \ V_collar) :=
     hKR_cpt.diff hV_open
-  rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+  rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
   have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
       {w : CappedInterior U | w.1 ∉ V_collar ∧ (r_ext ∘ Subtype.val) w ≤ R} =
       {z : CappedCylinder U | r_ext z ≤ R} \ V_collar := by
@@ -1631,7 +1631,7 @@ theorem criticalPoints_inter_compact_cappedCylinder_finite
   have hK_diff : IsCompact K_int_cyl := hK.diff hV_open
   let K_int : Set (CappedInterior U) := Subtype.val ⁻¹' K_int_cyl
   have hK_int_compact : IsCompact K_int := by
-    rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+    rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
     have himg : (Subtype.val : CappedInterior U → CappedCylinder U) '' K_int = K_int_cyl := by
       ext z
       constructor

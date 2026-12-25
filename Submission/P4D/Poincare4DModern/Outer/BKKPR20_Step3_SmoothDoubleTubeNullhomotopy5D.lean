@@ -452,7 +452,7 @@ private lemma nullhomotopy_ball_of_homotopy_const_s3n {M : Type*} [TopologicalSp
             fun y => unitVec3 y.1 := by
           filter_upwards [hopen.mem_nhds hx] with y hy
           rw [dite_eq_right hy]
-        exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (h1.congr hevu.symm)
+        exact Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr (h1.congr hevu.symm)
       exact (H.continuous.continuousAt.comp (hc_t.prodMk hc_u)).congr hev.symm
   refine ⟨⟨Ffun, hF_cont⟩, fun w => ?_⟩
   have hne : w.1 ≠ 0 := fun h0 => by have h := mem_sphere_zero_iff_norm.mp w.2; rw [h0, norm_zero] at h; exact zero_ne_one h

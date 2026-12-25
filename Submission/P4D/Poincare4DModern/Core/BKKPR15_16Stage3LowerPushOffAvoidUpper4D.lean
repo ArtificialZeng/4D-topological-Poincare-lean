@@ -470,7 +470,7 @@ private theorem exists_fig15_9_lower_model_setup
     have hcont : ContinuousOn (Φ_col ∘ parabSheetF) K_Ffar := by
       have hEq_on : Set.EqOn (Φ_col ∘ parabSheetF) (W.Ψ_W ∘ parabSheetF) K_Ffar := fun q hq => hF_eq_Ψ q hq.1 hq.2.1
       exact (W.contMDiffOn_Ψ.continuousOn.comp parabSheetF_contDiff.continuous.continuousOn
-        fun q hq => hF_in_thW q hq.1 hq.2.1).congr hEq_on
+        fun q hq => hF_in_thW q (by exact hq.1) (by exact hq.2.1)).congr hEq_on
     exact (hKFfar_cpt.image_of_continuousOn hcont).isClosed
   let U_goodM : Set M := U_nbhd ∩ K_avoidᶜ ∩ (W.wCore '' K_Wfar)ᶜ ∩ ((Φ_col ∘ parabSheetF) '' K_Ffar)ᶜ
   have hUgoodM_open : IsOpen U_goodM :=

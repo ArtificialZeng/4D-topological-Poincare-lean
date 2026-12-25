@@ -517,16 +517,16 @@ lemma contMDiffAt_iotaIntInv [ChartedSpace Euc4 P] [IsManifold (𝓘(ℝ, Euc4))
     (isOpen_lt continuous_const (continuous_snd U)).inter (isOpen_lt (continuous_snd U) continuous_const)
   have hf_cont : ContinuousAt f z₀ := by
     rw [show ContinuousAt f z₀ ↔ ContinuousAt (fun z => (f z).1) z₀ from
-      Topology.IsInducing.subtypeVal.continuousAt_iff]
+      Topology.IsInducing.subtypeVal'.continuousAt_iff]
     rw [show ContinuousAt (fun z => (f z).1) z₀ ↔ ContinuousAt (fun z => (f z).1.1) z₀ from
-      Topology.IsInducing.subtypeVal.continuousAt_iff]
+      Topology.IsInducing.subtypeVal'.continuousAt_iff]
     have h1 : ContinuousAt (fun z => (f z).1.1.1) z₀ :=
       (continuous_fst U).continuousAt.congr (by
         filter_upwards [hopen_int.mem_nhds hz₀] with z hz
         rw [hf z hz]; rfl)
     have h2 : ContinuousAt (fun z => (f z).1.1.2) z₀ := by
       rw [show ContinuousAt (fun z => (f z).1.1.2) z₀ ↔ ContinuousAt (fun z => ((f z).1.1.2 : ℝ)) z₀ from
-        Topology.IsInducing.subtypeVal.continuousAt_iff]
+        Topology.IsInducing.subtypeVal'.continuousAt_iff]
       exact (continuous_snd U).continuousAt.congr (by
         filter_upwards [hopen_int.mem_nhds hz₀] with z hz
         rw [hf z hz]; rfl)
@@ -826,7 +826,7 @@ lemma contMDiff_rExt_and_FExt (S : WallTrappedSelfIndexedStructure hU D eU δ)
         have hopenU : IsOpen {z : CappedExt U | z.val.1 ∈ U} := hU.preimage (CappedExt.continuous_fst U)
         have hcont : ContinuousAt projU z₀ := by
           rw [show ContinuousAt projU z₀ ↔ ContinuousAt (fun z : CappedExt U => (projU z).1) z₀ from
-            Topology.IsInducing.subtypeVal.continuousAt_iff]
+            Topology.IsInducing.subtypeVal'.continuousAt_iff]
           exact (CappedExt.continuous_fst U).continuousAt.congr (by
             filter_upwards [hopenU.mem_nhds (extTop_mem_U S C hz₀)] with z hz; simp [projU, dif_pos hz])
         refine ⟨hcont, ?_⟩

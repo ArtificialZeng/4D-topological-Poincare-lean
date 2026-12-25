@@ -59,14 +59,14 @@ theorem swarm_glue_disc_and_boundary_homotopy
     if ‖(w : Euc 2)‖ ≤ 1 / 2 then D_in (doubleIn w) else H_hom (sRad w, uDir w)
   have h1_cont : ContinuousOn (fun w : ClosedD2 => D_in (doubleIn w)) A_in := by
     refine D_in.continuous.comp_continuousOn ?_
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     exact (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr fun w hw => by
       have h1 : ‖(w : Euc 2)‖ ≤ 1 / 2 := hw
       change (if h : ‖(w : Euc 2)‖ ≤ 1 / 2 then (2 : ℝ) • (w : Euc 2) else 0) = (2 : ℝ) • (w : Euc 2)
       rw [dite_eq_left h1]
   have h2_cont : ContinuousOn (fun w : ClosedD2 => H_hom (sRad w, uDir w)) A_out := by
     have hu_cont : ContinuousOn uDir A_out := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hne : ∀ w ∈ A_out, (w : Euc 2) ≠ 0 := fun w hw h0 => by
         have h1 : (1 / 2 : ℝ) ≤ ‖(w : Euc 2)‖ := hw; rw [h0, norm_zero] at h1; linarith
       exact ((continuous_subtype_val.norm.continuousOn.inv₀

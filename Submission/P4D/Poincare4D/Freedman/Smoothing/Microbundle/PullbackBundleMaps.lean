@@ -47,7 +47,7 @@ def pullback (F : BundleMapRepresentative ξ η f)
   section_mem_source a := F.section_mem_source (g a)
   toFun := pullbackMap F g h square
   continuousOn_toFun := by
-    rw [IsInducing.subtypeVal.continuousOn_iff]
+    rw [IsInducing.subtypeVal'.continuousOn_iff]
     have hc : ContinuousOn (fun z : PullbackTotal ξ g ↦ (z.val.1, F.toFun z.val.2))
         {z | z.val.2 ∈ F.source} :=
       (continuous_fst.comp continuous_subtype_val).continuousOn.prodMk

@@ -2536,7 +2536,7 @@ lemma IsAlgebraicallyBalanced.unordered_of_symmetric {X : Type*} {S : Set (X × 
       · exact hsym q hq.1
   -- Cardinality count: `2 * |S_half^+| = |S^+| = |S^-| = 2 * |S_half^-|`!
   have hfin_half : S_half.Finite := hS.1.subset hsub
-  have : Fintype {p : X × X // p ∈ S ∧ sgn p = 1} := (hS.1.subset fun _ h => h.1).fintype
+  have : Fintype {p : X × X // p ∈ S ∧ sgn p = 1} := (hS.1.subset fun _ h => (by exact h.1)).fintype
   have : Fintype {p : X × X // p ∈ S ∧ sgn p = -1} := (hS.1.subset fun _ h => h.1).fintype
   have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = 1} := (hfin_half.subset fun _ h => h.1).fintype
   have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = -1} := (hfin_half.subset fun _ h => h.1).fintype
@@ -5032,10 +5032,11 @@ theorem disc_pert_transverse_stability_self
       rw [h, sub_self, norm_zero] at hge; linarith
   have hS_cpt : IsCompact S := by
     rw [hS_eq]
-    refine (IsClosed.inter ?_ (isClosed_eq (D.core.continuous.comp continuous_fst)
-      (D.core.continuous.comp continuous_snd))).isCompact
-    exact isClosed_le continuous_const
+    have h₁ : IsClosed {p : ClosedD2 × ClosedD2 | δ_inj ≤ ‖(p.1 : Euc 2) - p.2‖} := isClosed_le continuous_const
       (((continuous_subtype_val.comp continuous_fst).sub (continuous_subtype_val.comp continuous_snd)).norm)
+    have h₂ : IsClosed {p : ClosedD2 × ClosedD2 | D.core p.1 = D.core p.2} :=
+      isClosed_eq (D.core.continuous.comp continuous_fst) (D.core.continuous.comp continuous_snd)
+    exact (h₁.inter h₂).isCompact
   have hloc : ∀ (p : S) (δ : ℝ), 0 < δ → ∃ (r_box ε_p : ℝ), 0 < r_box ∧ r_box ≤ δ ∧ 0 < ε_p ∧
       ∀ {r₀ : ℝ} (hr₀_pos : 0 < r₀) (hr₀_lt : r₀ < 1) (φ : Euc 2 → Euc 2)
         (hφ_cd : ContDiff ℝ ∞ φ) (hφ_supp : ∀ u, r₀ < ‖u‖ → φ u = 0) (hφ_bd : ∀ u, ‖φ u‖ ≤ 1 / 4),
@@ -5787,10 +5788,11 @@ theorem sphere_pert_transverse_stability_self
       rw [h, sub_self, norm_zero] at hge; linarith
   have hS_cpt : IsCompact S := by
     rw [hS_eq]
-    refine (IsClosed.inter ?_ (isClosed_eq (G.core.continuous.comp continuous_fst)
-      (G.core.continuous.comp continuous_snd))).isCompact
-    exact isClosed_le continuous_const
+    have h₁ : IsClosed {p : SphereS2 × SphereS2 | δ_inj ≤ ‖(p.1 : Euc 3) - p.2‖} := isClosed_le continuous_const
       (((continuous_subtype_val.comp continuous_fst).sub (continuous_subtype_val.comp continuous_snd)).norm)
+    have h₂ : IsClosed {p : SphereS2 × SphereS2 | G.core p.1 = G.core p.2} :=
+      isClosed_eq (G.core.continuous.comp continuous_fst) (G.core.continuous.comp continuous_snd)
+    exact (h₁.inter h₂).isCompact
   have hloc : ∀ (p : S) (δ : ℝ), 0 < δ → ∃ (r_box ε_p : ℝ), 0 < r_box ∧ r_box ≤ δ ∧ 0 < ε_p ∧
       ∀ (φ : Euc 3 → Euc 2) (hφ_cd : ContDiff ℝ ∞ φ) (hφ_bd : ∀ y : Euc 3, ‖φ y‖ ≤ 1 / 4),
         (∀ y ∈ SphereS2, ‖φ y‖ < ε_p ∧ ‖fderiv ℝ φ y‖ < ε_p) →
@@ -6141,7 +6143,7 @@ private lemma locallyFinite_finite_inter_compact {X ι : Type*} [TopologicalSpac
     intro x _
     obtain ⟨U, hU_nhds, hU_fin⟩ := hf x
     obtain ⟨V, hVU, hV_open, hxV⟩ := _root_.mem_nhds_iff.mp hU_nhds
-    exact ⟨V, hV_open, hxV, hU_fin.subset fun i hi => hi.mono fun z hz => ⟨hz.2, hVU hz.1⟩⟩
+    exact ⟨V, hV_open, hxV, hU_fin.subset fun i hi => hi.mono fun z hz => ⟨(by exact hz.2), hVU (by exact hz.1)⟩⟩
   choose U hU_open hxU hU_fin using fun x : C => hcov x.1 x.2
   obtain ⟨s, hs⟩ := hC.elim_finite_subcover (fun x : C => U x) (fun x => hU_open x) fun x hx =>
     Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hxU ⟨x, hx⟩⟩
@@ -11138,7 +11140,7 @@ lemma exists_3ring_framing_interp
   have hA_app_cd : ContDiffOn ℝ ∞ (fun q : Euc 2 × Euc 2 => A q.1 (wSq2 q.2))
       (Metric.ball x₀ (2 * R) ×ˢ (Set.univ : Set (Euc 2))) := by
     have h1 : ContDiffOn ℝ ∞ (fun q : Euc 2 × Euc 2 => (A q.1, wSq2 q.2)) (Metric.ball x₀ (2 * R) ×ˢ (Set.univ : Set (Euc 2))) :=
-      (hA_cd.comp contDiff_fst.contDiffOn fun _ h => h.1).prodMk (wSq2_contDiff.comp contDiff_snd).contDiffOn
+      (hA_cd.comp contDiff_fst.contDiffOn fun _ h => (by exact h.1)).prodMk (wSq2_contDiff.comp contDiff_snd).contDiffOn
     exact (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := Euc 2) (F := Euc 2)).contDiff.comp_contDiffOn h1
   have hΦ₁_cd : ContDiffOn ℝ ∞ Φ₁ (Metric.ball x₀ (7 / 4 * ρ₀) ×ˢ (Set.univ : Set (Euc 2))) := by
     have hsub1 : Metric.ball x₀ (7 / 4 * ρ₀) ×ˢ (Set.univ : Set (Euc 2)) ⊆ Metric.ball x₀ (2 * R) ×ˢ (Set.univ : Set (Euc 2)) :=

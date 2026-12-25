@@ -1180,7 +1180,7 @@ private lemma relChartPert_joint_c1 {E_par : Type*} [NormedAddCommGroup E_par] [
       contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas he).comp
         (hf.mono (Metric.ball_subset_closedBall.trans hcb_U)) fun z hz => hcb_src ⟨z, Metric.ball_subset_closedBall hz, rfl⟩)
     have hH_sm : ContDiffOn ℝ ∞ H (Set.univ ×ˢ Metric.ball c (2 * ρ)) :=
-      (hef_sm.comp contDiffOn_snd fun _ hq => hq.2).add
+      (hef_sm.comp contDiffOn_snd fun _ hq => (by exact hq.2)).add
         (((relDiscBump c hρ).contDiff.comp contDiff_snd).contDiffOn.smul hP_sm.contDiffOn)
     have hH0 : H (0, a) = e (f a) := by dsimp only [H]; rw [hP0 a, smul_zero, add_zero]
     have hH0_tgt : H (0, a) ∈ e.target := by rw [hH0]; exact e.map_source (hcb_src ⟨a, Metric.ball_subset_closedBall ha_in, rfl⟩)
@@ -1252,19 +1252,19 @@ private lemma relChartPert_joint_c1 {E_par : Type*} [NormedAddCommGroup E_par] [
       contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas hea).comp
         (hf.mono fun z hz => (hr_sub hz).1.1) fun z hz => (hr_sub hz).1.2)
     have hcomp_cd : ContDiffOn ℝ ∞ (fun q : E_par × Euc 2 => ea (g q.1 q.2)) (Metric.ball (0 : E_par) 1 ×ˢ Metric.ball a r) :=
-      (heaf.comp contDiffOn_snd fun _ hq => hq.2).congr fun q hq => by
+      (heaf.comp contDiffOn_snd fun _ hq => (by exact hq.2)).congr fun q hq => by
         change ea (g q.1 q.2) = ea (f q.2); rw [hg_eq q.1 q.2 hq.2]
     have hfd_cont : ContinuousOn (fun q : E_par × Euc 2 => fderiv ℝ (ea ∘ g q.1) q.2)
         (Metric.ball (0 : E_par) 1 ×ˢ Metric.ball a r) := by
       refine ((heaf.continuousOn_fderiv_of_isOpen Metric.isOpen_ball (by simp)).comp continuousOn_snd
-        fun _ hq => hq.2).congr fun q hq => ?_
+        fun _ hq => (by exact hq.2)).congr fun q hq => ?_
       have hev : (ea ∘ g q.1) =ᶠ[𝓝 q.2] (ea ∘ f) :=
         Filter.eventually_of_mem (Metric.isOpen_ball.mem_nhds hq.2) fun z hz => by
           change ea (g q.1 z) = ea (f z); rw [hg_eq q.1 z hz]
       exact hev.fderiv_eq
     exact ⟨1, r, zero_lt_one, hr_pos, fun z hz => (hr_sub hz).1.1,
       fun p _ z hz => by change g p z ∈ ea.source; rw [hg_eq p z hz]; exact (hr_sub hz).1.2,
-      ((hf.continuousOn.mono fun z hz => (hr_sub hz).1.1).comp continuousOn_snd fun _ hq => hq.2).congr
+      ((hf.continuousOn.mono fun z hz => (hr_sub hz).1.1).comp continuousOn_snd fun _ hq => (by exact hq.2)).congr
         fun q hq => hg_eq q.1 q.2 hq.2,
       hcomp_cd, hfd_cont⟩
 
@@ -1536,8 +1536,8 @@ private lemma exists_relChartPert_local_inj_margin {E_par : Type*} [NormedAddCom
       by_cases hPne : P_far.Nonempty
       · have hd_cont : ContinuousOn (fun q : Euc 2 × Euc 2 => dist (f q.1) (f q.2)) P_far :=
           continuous_dist.comp_continuousOn
-            (((hf.continuousOn.mono hK₀U).comp continuousOn_fst fun _ hq => hq.1.1).prodMk
-              ((hf.continuousOn.mono hK₀U).comp continuousOn_snd fun _ hq => hq.1.2))
+            (((hf.continuousOn.mono hK₀U).comp continuousOn_fst fun _ hq => (by exact hq.1.1)).prodMk
+              ((hf.continuousOn.mono hK₀U).comp continuousOn_snd fun _ hq => (by exact hq.1.2)))
         obtain ⟨q₀, hq₀, hq₀_min⟩ := hP_cpt.exists_isMinOn hPne hd_cont
         refine ⟨dist (f q₀.1) (f q₀.2), dist_pos.mpr fun hEq => ?_, fun q hq => hq₀_min hq⟩
         have hxy := hloc q₀.1 hq₀.1.1 q₀.2 hq₀.1.2 hq₀.2.2 hEq
@@ -2507,7 +2507,7 @@ theorem exists_rel_generic_immersion_2_4
         (hg_sm.continuousOn.mono Set.sdiff_subset).isOpen_inter_preimage (hV.sdiff Metric.isClosed_closedBall) (e₂ idx).open_source
       have hVfar_diff : DifferentiableOn ℝ (e₂ idx ∘ g) V_far :=
         (contMDiffOn_iff_contDiffOn.mp ((contMDiffOn_of_mem_maximalAtlas (he₂_max idx)).comp
-          (hg_sm.mono fun z hz => hz.1.1) fun z hz => hz.2)).differentiableOn (by simp)
+          (hg_sm.mono fun z hz => (by exact hz.1.1)) fun z hz => (by exact hz.2))).differentiableOn (by simp)
       let B' : ℕ := B + 1
       let V_s : Fin B' → Set (Euc 2) := Fin.snoc (fun b => surf b ⁻¹' (e₂ idx).source) V_far
       let g_s : Fin B' → Euc 2 → Euc4 := Fin.snoc (fun b => e₂ idx ∘ surf b) (e₂ idx ∘ g)

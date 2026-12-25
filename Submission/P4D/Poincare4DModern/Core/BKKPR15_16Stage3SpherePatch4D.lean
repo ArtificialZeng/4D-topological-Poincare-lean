@@ -362,7 +362,7 @@ theorem replaceSphereByMovedPatch4D
     have hpair : ContDiffOn ℝ ∞ (fun xv : Euc 3 × Euc 2 => (τ_rad (‖xv.1‖ ^ 2), euc2ProdToEuc4 (p_of_x xv.1, xv.2))) O_in :=
       (hτ_cd.comp hnsq).contDiffOn.prodMk
         (euc2ProdToEuc4_contDiff_local.comp_contDiffOn
-          ((hpofx_cd.comp contDiff_fst.contDiffOn fun xv hxv => hxv.1.1).prodMk contDiff_snd.contDiffOn))
+          ((hpofx_cd.comp contDiff_fst.contDiffOn fun xv hxv => (by exact hxv.1.1)).prodMk contDiff_snd.contDiffOn))
     exact hHmv_sm.comp hpair.contMDiffOn fun xv hxv =>
       ⟨trivial, by simpa [euc4ToEuc2Prod_euc2ProdToEuc4] using hUopen_sub_UP hxv.1.2⟩
   have hextNew_sm : ContMDiff (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ extNew := by

@@ -109,7 +109,7 @@ theorem MDifferentiableAt.subtypeVal_comp_iff {U : TopologicalSpace.Opens N}
   rw [mdifferentiableAt_iff, mdifferentiableAt_iff]
   constructor
   · rintro ⟨hc, hd⟩
-    refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hc, ?_⟩
+    refine ⟨Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr hc, ?_⟩
     exact hd
   · rintro ⟨hc, hd⟩
     exact ⟨continuous_subtype_val.continuousAt.comp hc, hd⟩

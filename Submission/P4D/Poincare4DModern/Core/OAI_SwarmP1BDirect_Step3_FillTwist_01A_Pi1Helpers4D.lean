@@ -273,7 +273,7 @@ lemma ft01_puncturedTorus_hasIness
     let proj : complexTwoSpace → unitCircle := fun z => if h : rC z ≠ 0 then radialDirection (rC z) else 1
     have hproj_c : ContinuousOn proj U₀ := fun z hz => by
       have hrad : ContinuousAt (fun w : complexTwoSpace => radialDirection (rC w)) z := by
-        rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
         refine ((hrC_c.continuousAt.norm.inv₀ (norm_ne_zero_iff.mpr hz.2)).smul
           hrC_c.continuousAt).congr ?_
         filter_upwards [hrC_c.continuousAt.eventually (isOpen_ne.mem_nhds hz.2)] with w hw

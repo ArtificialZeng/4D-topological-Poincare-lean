@@ -254,7 +254,7 @@ private lemma isCompact_interior_slab_diff_collar_bc
   have hslab_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b) :=
     isCompact_slab_of_tendsto_atTop hr_cont hr_prop a b
   have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b \ V) := hslab_cpt.diff hV_open
-  rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+  rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
   have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
       {w : CappedInterior U | a ≤ r_sm w.1 ∧ r_sm w.1 ≤ b ∧ w.1 ∉ V} =
       r_sm ⁻¹' Set.Icc a b \ V := by
@@ -757,7 +757,7 @@ theorem exists_wall_trapped_gradient_with_boundaryCollar_5d
     have hK_cpt : IsCompact {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} := by
       have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'')) :=
         (hsub_cpt k).diff (hV₀''_open.union hV₁''_open)
-      rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+      rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
       have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
           {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} =
           r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'') := by
@@ -2201,7 +2201,7 @@ theorem exists_wall_trapped_self_indexed_structure_with_boundaryCollar_5d
         · linarith [hFself_top u]
       exact ⟨⟨⟨z, hint⟩, hz⟩, rfl⟩
   have hmid_closedEmb : Topology.IsClosedEmbedding midEmb := by
-    refine ⟨⟨Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal,
+    refine ⟨⟨Topology.IsInducing.subtypeVal'.comp Topology.IsInducing.subtypeVal',
       Subtype.val_injective.comp Subtype.val_injective⟩, ?_⟩
     rw [hmid_range]; exact isClosed_singleton.preimage st_self.F_cont
   have hmid_iface : Set.range midEmb ⊆ (layer 0 ∪ layer 1 ∪ layer 2) ∩ (layer 3 ∪ layer 4 ∪ layer 5) := by
@@ -2561,7 +2561,7 @@ def mkWallTrappedSelfIndexedOfInteriorEdit_5d
         · linarith [hFnew_top u]
       exact ⟨⟨⟨z, hint⟩, hz⟩, rfl⟩
   have hmid_closedEmb : Topology.IsClosedEmbedding midEmb := by
-    refine ⟨⟨Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal,
+    refine ⟨⟨Topology.IsInducing.subtypeVal'.comp Topology.IsInducing.subtypeVal',
       Subtype.val_injective.comp Subtype.val_injective⟩, ?_⟩
     rw [hmid_range]; exact isClosed_singleton.preimage hFnew_cont
   have hmid_iface : Set.range midEmb ⊆ (layer 0 ∪ layer 1 ∪ layer 2) ∩ (layer 3 ∪ layer 4 ∪ layer 5) := by

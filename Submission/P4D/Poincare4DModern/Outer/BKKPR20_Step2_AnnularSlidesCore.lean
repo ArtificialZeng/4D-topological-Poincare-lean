@@ -3308,7 +3308,7 @@ def AnnularSmoothFramedNeckData.toAnnularCInfFramedSphere
               (f := fun q : SphereS2 × ClosedD2 => q.1.1)
               (contDiffAt_reparamSphereNorth (by linarith)).continuousAt
               (continuous_subtype_val.comp continuous_fst).continuousAt).congr hev.symm
-          exact (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hfst_val).prodMk continuous_snd.continuousAt
+          exact (Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr hfst_val).prodMk continuous_snd.continuousAt
         refine ⟨gN ⁻¹' U₁ ∩ {q | 1 / 4 < q.1.1 2},
           Filter.inter_mem (hgN_cont.preimage_mem_nhds (hgN_p ▸ hU₁)) (hopenN.mem_nhds hN),
           fun a ha b hb hEq => ?_⟩
@@ -3375,7 +3375,7 @@ def AnnularSmoothFramedNeckData.toAnnularCInfFramedSphere
                 (f := fun q : SphereS2 × ClosedD2 => q.1.1)
                 (contDiffAt_reparamSphereSouth (by linarith)).continuousAt
                 (continuous_subtype_val.comp continuous_fst).continuousAt).congr hev.symm
-            exact (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hfst_val).prodMk continuous_snd.continuousAt
+            exact (Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr hfst_val).prodMk continuous_snd.continuousAt
           refine ⟨gS ⁻¹' U₂ ∩ {q | q.1.1 2 < -1 / 4},
             Filter.inter_mem (hgS_cont.preimage_mem_nhds (hgS_p ▸ hU₂)) (hopenS.mem_nhds hS),
             fun a ha b hb hEq => ?_⟩

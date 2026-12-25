@@ -309,7 +309,7 @@ lemma isCompact_w2_directed_slab_band
       have hint : w ∈ CappedInterior U :=
         mem_w2_directed_interior_band hg_bot hg_top (lt_of_lt_of_le ha hw.2.1) (lt_of_le_of_lt hw.2.2 hb)
       exact ⟨⟨w, hint⟩, hw, rfl⟩
-  rw [Topology.IsInducing.isCompact_iff (Topology.IsInducing.subtypeVal), hK_eq]
+  rw [Topology.IsInducing.isCompact_iff (Topology.IsInducing.subtypeVal'), hK_eq]
   exact hK_cyl_cpt
 
 theorem exists_w2_directed_regular_sublevel_retraction

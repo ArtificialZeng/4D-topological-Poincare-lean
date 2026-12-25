@@ -93,7 +93,7 @@ theorem locallyFinite_of_proper_bound_A7
       exact ⟨by linarith [(abs_le.mp h1).1], by linarith [(abs_le.mp h1).2]⟩
     have hcl : IsClosed (Subtype.val '' Metric.closedBall (r x₀) (C + 1)) :=
       (isClosed_Ici.isClosedEmbedding_subtypeVal.isClosedMap _ Metric.isClosed_closedBall)
-    exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (isCompact_Icc.of_isClosed_subset hcl hsub)
+    exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (isCompact_Icc.of_isClosed_subset hcl hsub)
   let K : Set M := r ⁻¹' Metric.closedBall (r x₀) (C + 1)
   have hK_cpt : IsCompact K := hr.isCompact_preimage hCB_cpt
   have hfinB : {i : α | (B i ∩ K).Nonempty}.Finite := hB_lf.finite_nonempty_inter_compact hK_cpt

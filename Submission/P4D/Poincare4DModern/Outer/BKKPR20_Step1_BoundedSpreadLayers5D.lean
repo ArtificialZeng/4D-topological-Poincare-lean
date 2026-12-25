@@ -276,12 +276,12 @@ variable {M : Type} [MetricSpace M] [ChartedSpace (Euc 5) M]
 -- Reuse the non-wall chart lemmas from the existing Morse adaptation modules.
 local macro "morse_model_smooth" : term =>
   pure (Lean.mkIdent (Lean.mkPrivateNameCore
-    `Poincare4DModern.Outer.WallTrappedMorseSmaleUnconditional5D
+    `Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseSmaleUnconditional5D
     `Poincare4DModern.Outer.contDiff_morseGradVec_5d))
 
 local macro "morse_chartVec_pushforward" : term =>
   pure (Lean.mkIdent (Lean.mkPrivateNameCore
-    `Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerAdaptedFlow5D
+    `Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_SmoothMorseLayerAdaptedFlow5D
     `Poincare4DModern.Outer.chartVec_pushforwardChart_gen5d))
 
 /-- Adapt the field to the Morse model on disjoint, locally finite Morse balls. The

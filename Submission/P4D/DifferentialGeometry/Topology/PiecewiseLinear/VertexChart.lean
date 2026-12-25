@@ -130,7 +130,7 @@ noncomputable def vertexChart
         fun x hx => openStar_subset_closedStar K hp hx
     exact (continuous_stdProj n).comp_continuousOn hcont
   continuousOn_invFun := by
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     have hcont : ContinuousOn (starHomeo K hp hsph ∘ stdLift n) (stdTarget n) :=
       (starHomeo_spec K hp hsph).1.isPiecewiseAffineOn.continuousOn.comp
         (continuous_stdLift n).continuousOn fun y hy =>

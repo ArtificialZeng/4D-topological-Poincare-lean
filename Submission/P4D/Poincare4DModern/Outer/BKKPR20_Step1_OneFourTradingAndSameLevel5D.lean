@@ -347,7 +347,7 @@ lemma compact_int_band_sublevel (S : BoundedSpreadMorseStructure5D hU D eU δ)
     · intro hz
       obtain ⟨w, rfl⟩ := hsub hz
       exact ⟨w, ⟨hz.1, hz.2.1, hz.2.2⟩, rfl⟩
-  exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (by rwa [hEq])
+  exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (by rwa [hEq])
 
 /-- Intermediate smooth 4-manifold level `M_{j + 1/2} = {w ∈ CappedInterior U // F_self w = j + 1/2}`. -/
 abbrev intermediateLevel (S : BoundedSpreadMorseStructure5D hU D eU δ) (j : Fin 5) :=
@@ -2120,7 +2120,7 @@ theorem exists_boundedSpread_regular_band_collar_5d
         have hτs_pos : 0 < τs := lt_of_le_of_ne hτs_mem.1.1 fun h0 => by
           have := hτs_mem.2; rw [← h0, hΦN0] at this; exact this hz_Good
         have hW_lt : ∀ s ∈ Set.Ioo 0 τs, Φ_N N s z ∈ W_N N := fun s hs => by
-          have hnotB : s ∉ Bad := fun hB => not_lt.mpr (csInf_le ⟨0, fun u hu => hu.1.1⟩ hB) hs.2
+          have hnotB : s ∉ Bad := fun hB => not_lt.mpr (csInf_le ⟨0, fun u hu => (by exact hu.1.1)⟩ hB) hs.2
           have hsIcc : s ∈ Set.Icc 0 t := ⟨hs.1.le, hs.2.le.trans hτs_mem.1.2⟩
           by_contra hnotW; exact hnotB ⟨hsIcc, fun hG => hnotW hG.2⟩
         obtain ⟨hcol, hgeq⟩ := hcol_of_good τs hτs_mem.1 hW_lt
@@ -2192,7 +2192,7 @@ theorem exists_boundedSpread_regular_band_collar_5d
         have hτs_pos : 0 < τs := lt_of_le_of_ne hτs_mem.1.1 fun h0 => by
           have := hτs_mem.2; rw [← h0, neg_zero, hΦN0] at this; exact this hz_Good
         have hW_lt : ∀ s ∈ Set.Ioo 0 τs, Φ_N N (-s) z ∈ W_N N := fun s hs => by
-          have hnotB : s ∉ Bad := fun hB => not_lt.mpr (csInf_le ⟨0, fun u hu => hu.1.1⟩ hB) hs.2
+          have hnotB : s ∉ Bad := fun hB => not_lt.mpr (csInf_le ⟨0, fun u hu => (by exact hu.1.1)⟩ hB) hs.2
           have hsIcc : s ∈ Set.Icc 0 (-t) := ⟨hs.1.le, hs.2.le.trans hτs_mem.1.2⟩
           by_contra hnotW; exact hnotB ⟨hsIcc, fun hG => hnotW hG.2⟩
         obtain ⟨hcol, hgeq⟩ := hcol_of_good_neg τs hτs_mem.1 hW_lt

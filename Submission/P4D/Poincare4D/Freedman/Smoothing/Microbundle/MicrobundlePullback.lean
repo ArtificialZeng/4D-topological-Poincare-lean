@@ -43,7 +43,7 @@ private theorem continuousOn_liftPartialMap (ξ : Microbundle E B T)
     (he : ∀ z ∈ e.source, η.projection (e z) = ξ.projection z) :
     ContinuousOn (liftPartialMap ξ η f e he) {z | z.val.2 ∈ e.source} := by
   classical
-  rw [IsInducing.subtypeVal.continuousOn_iff]
+  rw [IsInducing.subtypeVal'.continuousOn_iff]
   have hc : ContinuousOn (fun z : PullbackTotal ξ f ↦ (z.val.1, e z.val.2))
       {z | z.val.2 ∈ e.source} :=
     (continuous_fst.comp continuous_subtype_val).continuousOn.prodMk

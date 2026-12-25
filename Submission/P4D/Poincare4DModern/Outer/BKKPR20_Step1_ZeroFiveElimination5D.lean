@@ -512,7 +512,7 @@ lemma exists_tight_collar_independent_regular_walls
     intro w
     by_cases hw : w ∈ O_top
     · have hrt_at : ContMDiffAt ((𝓘(ℝ, Euc4)).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞ r_top w :=
-        (hr_top_smOn.mono (fun z hz => (hV₁_O₁ hz.1).2)).contMDiffAt (hO_top_open.mem_nhds hw)
+        (hr_top_smOn.mono (fun z hz => (hV₁_O₁ (by exact hz.1)).2)).contMDiffAt (hO_top_open.mem_nhds hw)
       exact (φ 1).contMDiff.contMDiffAt.mul hrt_at
     · have hw_not : w ∉ tsupport (φ 1) := fun hmem => hw (hφ_sub 1 hmem)
       refine (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
@@ -1166,7 +1166,7 @@ lemma isOpen_connectedComponentIn_regular_slab
       let O_int : Set (CappedCylinder U) :=
         {z | (∀ a ∈ lo, a < r_sm z) ∧ r_sm z < hi}
       have hOint_open : IsOpen O_int := by
-        refine IsOpen.inter ?_ (isOpen_lt hr_cont continuous_const)
+        refine IsOpen.inter (s := {z : CappedCylinder U | ∀ a ∈ lo, a < r_sm z}) ?_ (isOpen_lt hr_cont continuous_const)
         cases lo with
         | none =>
           have hEq : {z : CappedCylinder U | ∀ a ∈ (none : Option ℝ), a < r_sm z} = Set.univ := by ext z; simp
@@ -1308,7 +1308,7 @@ lemma exists_collar_independent_bump_family_cappedCylinder
     have hK1_inter : IsCompact (K i ∩ Set.range (cappedTop U)) :=
       (hK_cpt i).inter_right (isClosed_range_cappedTop U)
     have hsub_cpt : IsCompact {w : Set.range (cappedTop U) | w.1 ∈ K i} := by
-      rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+      rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
       have himg : (Subtype.val : Set.range (cappedTop U) → CappedCylinder U) ''
           {w : Set.range (cappedTop U) | w.1 ∈ K i} = K i ∩ Set.range (cappedTop U) := by
         ext z; constructor
@@ -3062,7 +3062,7 @@ private lemma isCompact_interior_slab_diff_collar_zf
   have hslab_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b) :=
     isCompact_slab_of_tendsto_atTop hr_cont hr_prop a b
   have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b \ V) := hslab_cpt.diff hV_open
-  rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+  rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
   have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
       {w : CappedInterior U | a ≤ r_sm w.1 ∧ r_sm w.1 ≤ b ∧ w.1 ∉ V} =
       r_sm ⁻¹' Set.Icc a b \ V := by
@@ -3567,7 +3567,7 @@ theorem exists_capFree_wallTrapped_gradient_5d [ContractibleSpace P]
     have hK_cpt : IsCompact {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} := by
       have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'')) :=
         (hsub_cpt k).diff (hV₀''_open.union hV₁''_open)
-      rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+      rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
       have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
           {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} =
           r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'') := by
@@ -4965,7 +4965,7 @@ theorem exists_capFree_wallTrapped_selfIndexed_with_collar_5d [ContractibleSpace
         · linarith [hFself_top u]
       exact ⟨⟨⟨z, hint⟩, hz⟩, rfl⟩
   have hmid_closedEmb : Topology.IsClosedEmbedding midEmb := by
-    refine ⟨⟨Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal,
+    refine ⟨⟨Topology.IsInducing.subtypeVal'.comp Topology.IsInducing.subtypeVal',
       Subtype.val_injective.comp Subtype.val_injective⟩, ?_⟩
     rw [hmid_range]; exact isClosed_singleton.preimage st_self.F_cont
   have hmid_iface : Set.range midEmb ⊆ (layer 0 ∪ layer 1 ∪ layer 2) ∩ (layer 3 ∪ layer 4 ∪ layer 5) := by

@@ -3679,7 +3679,7 @@ noncomputable def DoubleTubedAnnularNeckData.toAnnularCInfFramedSphere
           have h2 : ContinuousAt (fun q : SphereS2 × ClosedD2 => (gN q).2) p :=
             continuous_snd.continuousAt.congr
               (by filter_upwards [hopenN.mem_nhds hN] with q hq; dsimp only [gN]; rw [dite_eq_left hq])
-          exact (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr h1).prodMk h2
+          exact (Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr h1).prodMk h2
         refine ⟨gN ⁻¹' U ∩ {q | 9 / 16 < q.1.1 2},
           Filter.inter_mem (hgN_ca.preimage_mem_nhds hU) (hopenN.mem_nhds hN), fun a ha b hb hEq => ?_⟩
         have haN : 9 / 16 < a.1.1 2 := ha.2
@@ -3729,7 +3729,7 @@ noncomputable def DoubleTubedAnnularNeckData.toAnnularCInfFramedSphere
             have h2 : ContinuousAt (fun q : SphereS2 × ClosedD2 => (gS q).2) p :=
               continuous_snd.continuousAt.congr
                 (by filter_upwards [hopenS.mem_nhds hS] with q hq; dsimp only [gS]; rw [dite_eq_left hq])
-            exact (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr h1).prodMk h2
+            exact (Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr h1).prodMk h2
           refine ⟨gS ⁻¹' U ∩ {q | q.1.1 2 < -9 / 16},
             Filter.inter_mem (hgS_ca.preimage_mem_nhds hU) (hopenS.mem_nhds hS), fun a ha b hb hEq => ?_⟩
           have haS : a.1.1 2 < -9 / 16 := ha.2
@@ -3785,7 +3785,7 @@ noncomputable def DoubleTubedAnnularNeckData.toAnnularCInfFramedSphere
               have h2 : ContinuousAt (fun q : SphereS2 × ClosedD2 => (gM q).2) p :=
                 continuous_snd.continuousAt.congr
                   (by filter_upwards [hopenM.mem_nhds habs_p] with q hq; dsimp only [gM]; rw [dite_eq_left hq])
-              exact (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr h1).prodMk h2
+              exact (Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr h1).prodMk h2
             refine ⟨gM ⁻¹' U ∩ {q | |q.1.1 2| < 7 / 16},
               Filter.inter_mem (hgM_ca.preimage_mem_nhds hU) (hopenM.mem_nhds habs_p), fun a ha b hb hEq => ?_⟩
             have haM : |a.1.1 2| < 7 / 16 := ha.2

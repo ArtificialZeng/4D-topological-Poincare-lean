@@ -629,7 +629,7 @@ def coneExtensionD2 (φ : C(BoundaryS1, BoundaryS1)) : C(ClosedD2, ClosedD2) := 
         rw [hu_eq]
       rw [continuousAt_congr hev]
       have hu_cont : ContinuousAt uFun x := by
-        rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
         exact (((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
           continuous_subtype_val.continuousAt).congr (by
             filter_upwards [hopen.mem_nhds hx] with y hy
@@ -875,7 +875,7 @@ theorem pi1_negligible_meridian_of_geometric_dual
   -- Continuity of `Hfun` by pasting on closed sets `A_in` and `A_out`!
   have hH_in_cont : ContinuousOn H_in A_in := by
     have hd_cont : ContinuousOn doubleIn A_in := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr fun x hx => by
         have hx' : ‖(x : Euc 2)‖ ≤ 1 / 2 := hx
         change (if h : ‖(x : Euc 2)‖ ≤ 1 / 2 then (2 : ℝ) • (x : Euc 2) else 0) = (2 : ℝ) • (x : Euc 2)
@@ -884,7 +884,7 @@ theorem pi1_negligible_meridian_of_geometric_dual
       ((puncturedSphereCap x₀ hR).continuous.comp (coneExtensionD2 φ).continuous)).comp_continuousOn hd_cont
   have hH_out_cont : ContinuousOn H_out A_out := by
     have hu_cont : ContinuousOn uDir A_out := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hne : ∀ x ∈ A_out, (x : Euc 2) ≠ 0 := fun x hx h0 => by
         have : (1 / 2 : ℝ) ≤ ‖(x : Euc 2)‖ := hx
         rw [h0, norm_zero] at this; linarith
@@ -1150,7 +1150,7 @@ theorem surgical_disc_replacement_via_duals
   have hg_k_cont : ∀ k, ContinuousOn (g_k k) (A_k k) := by
     intro k
     have hr_cont : ContinuousOn (rescalePt k) (A_k k) := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact ((continuous_subtype_val.sub continuous_const).const_smul (ρ k)⁻¹).continuousOn.congr
         fun x hx => by
           change (if h : x ∈ A_k k then (ρ k)⁻¹ • ((x : Euc 2) - u k) else 0) =

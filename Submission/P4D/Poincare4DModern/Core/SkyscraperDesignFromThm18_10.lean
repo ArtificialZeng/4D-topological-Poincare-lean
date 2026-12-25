@@ -383,7 +383,7 @@ private lemma closure_subD_fin
     closure U.subD_fin = Set.univ := by
   ext x
   simp only [Set.mem_univ, iff_true]
-  rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+  rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
   have himg : ((↑) : U.Design_S → S) '' U.subD_fin = U.D_fin := by
     ext s
     constructor
@@ -397,7 +397,7 @@ private lemma closure_subD_fin_H
     closure U.subD_fin_H = Set.univ := by
   ext y
   simp only [Set.mem_univ, iff_true]
-  rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+  rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
   have himg : ((↑) : Hdata.Design_H → StandardHandleH) '' U.subD_fin_H = U.D_fin_H := by
     ext q
     constructor
@@ -484,7 +484,7 @@ theorem extendedHomeo_mem_iff_of_dense_fin
   let subCH : Set Hdata.Design_H := {y : Hdata.Design_H | y.1 ∈ C_H}
   have hsubCS_dense : closure (subCS ∩ U.subD_fin) = subCS := by
     ext x
-    rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+    rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
     have himg : ((↑) : U.Design_S → S) '' (subCS ∩ U.subD_fin) = C_S ∩ U.D_fin := by
       ext s
       constructor
@@ -494,7 +494,7 @@ theorem extendedHomeo_mem_iff_of_dense_fin
     exact ⟨fun hx => hx.1, fun hx => ⟨hx, x.2⟩⟩
   have hsubCH_dense : closure (subCH ∩ U.subD_fin_H) = subCH := by
     ext y
-    rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+    rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
     have himg : ((↑) : Hdata.Design_H → StandardHandleH) '' (subCH ∩ U.subD_fin_H) =
         C_H ∩ U.D_fin_H := by
       ext q

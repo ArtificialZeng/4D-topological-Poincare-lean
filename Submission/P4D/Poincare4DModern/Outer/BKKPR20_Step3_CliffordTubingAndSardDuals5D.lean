@@ -3643,7 +3643,7 @@ noncomputable def SmoothFramedNeckData.toCInfFramedSphere
               (contDiffAt_reparamSphereNorth h18p).continuousAt
               (continuous_subtype_val.comp continuous_fst).continuousAt).congr hev.symm
           have hfst : ContinuousAt (fun q : SphereS2 × ClosedD2 => (gN q).1) p :=
-            Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hfst_val
+            Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr hfst_val
           exact hfst.prodMk continuous_snd.continuousAt
         refine ⟨gN ⁻¹' U₁ ∩ {q | 1 / 4 < q.1.1 2},
           Filter.inter_mem (hgN_cont.preimage_mem_nhds (hgN_p ▸ hU₁)) (hopenN.mem_nhds hN),
@@ -3714,7 +3714,7 @@ noncomputable def SmoothFramedNeckData.toCInfFramedSphere
                 (contDiffAt_reparamSphereSouth h18p).continuousAt
                 (continuous_subtype_val.comp continuous_fst).continuousAt).congr hev.symm
             have hfst : ContinuousAt (fun q : SphereS2 × ClosedD2 => (gS q).1) p :=
-              Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hfst_val
+              Topology.IsInducing.subtypeVal'.continuousAt_iff.mpr hfst_val
             exact hfst.prodMk continuous_snd.continuousAt
           refine ⟨gS ⁻¹' U₂ ∩ {q | q.1.1 2 < -1 / 4},
             Filter.inter_mem (hgS_cont.preimage_mem_nhds (hgS_p ▸ hU₂)) (hopenS.mem_nhds hS),

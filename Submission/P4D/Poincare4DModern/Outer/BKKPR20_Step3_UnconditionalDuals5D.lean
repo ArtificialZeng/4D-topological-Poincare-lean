@@ -3136,7 +3136,7 @@ theorem cinfFramedDisc_of_zero_winding_4d
           hfd_cont.isOpen_inter_preimage hOW_open isOpen_bijective_clm4_d5d
         have hcont_dist : ContinuousOn (fun w : Euc4 => dist (T.π (Ψ_amb w)) (g (pL w))) O_W :=
           continuous_dist.comp_continuousOn
-            ((T.contMDiffOn_π.continuousOn.comp (hΨ_sm.continuousOn.mono Set.inter_subset_left) (fun _ hw => hw.2.1)).prodMk
+            ((T.contMDiffOn_π.continuousOn.comp (hΨ_sm.continuousOn.mono Set.inter_subset_left) (fun _ hw => (by exact hw.2.1))).prodMk
               ((hg_sm.continuousOn.mono (Metric.ball_subset_closedBall.trans hcbR_U₁)).comp
                 pL.continuous.continuousOn (fun _ hw => mem_ball_zero_iff.mpr hw.1.1)))
         have hopen_dist : IsOpen (O_W ∩ (fun w : Euc4 => dist (T.π (Ψ_amb w)) (g (pL w))) ⁻¹' Iio ε_c0) :=

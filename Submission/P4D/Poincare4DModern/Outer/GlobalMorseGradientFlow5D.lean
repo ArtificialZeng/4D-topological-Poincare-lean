@@ -313,7 +313,7 @@ theorem isCompact_sublevel_height_slab_interior
         rw [hEq, S.morseFun_top]
       linarith
   have hind : Topology.IsInducing (Subtype.val : CappedInterior U → CappedCylinder U) :=
-    Topology.IsInducing.subtypeVal
+    Topology.IsInducing.subtypeVal'
   rw [hind.isCompact_iff]
   have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
       {w : CappedInterior U | S.r_sm w.1 ≤ c ∧ a ≤ S.morseFun w.1 ∧ S.morseFun w.1 ≤ b} = K_cyl := by

@@ -1292,10 +1292,15 @@ theorem insert_single_kink_shifts_winding_4d
   have hg_cont_u₀ : ContinuousAt g u₀ := hg_sm.continuousOn.continuousAt (hU₁_open.mem_nhds hu₀_U₁)
   have hgood_nhds : {z : Euc4 | z ∈ Metric.ball (0 : Euc4) ρ₀ ∧ Ψ z ∉ C_out ∧ Ψ z ∉ K_obs ∧
       dist (Ψ z) (g u₀) < ε_ctrl / 2} ∈ 𝓝 (0 : Euc4) := by
-    refine Filter.inter_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hρ₀_pos)) ?_
-    refine Filter.inter_mem (hΨ_cont0.preimage_mem_nhds (hCout_cl.isOpen_compl.mem_nhds (hΨ_0.symm ▸ hgu₀_not_Cout))) ?_
-    refine Filter.inter_mem (hΨ_cont0.preimage_mem_nhds (hK_obs.isOpen_compl.mem_nhds (hΨ_0.symm ▸ hgu₀_not_K))) ?_
-    exact hΨ_cont0.preimage_mem_nhds (Metric.isOpen_ball.mem_nhds (by rw [Metric.mem_ball, hΨ_0, dist_self]; exact half_pos hεctrl_pos))
+    have h₁ : Metric.ball (0 : Euc4) ρ₀ ∈ 𝓝 (0 : Euc4) := Metric.ball_mem_nhds _ hρ₀_pos
+    have h₂ : Ψ ⁻¹' C_outᶜ ∈ 𝓝 (0 : Euc4) :=
+      hΨ_cont0.preimage_mem_nhds (hCout_cl.isOpen_compl.mem_nhds (hΨ_0.symm ▸ hgu₀_not_Cout))
+    have h₃ : Ψ ⁻¹' K_obsᶜ ∈ 𝓝 (0 : Euc4) :=
+      hΨ_cont0.preimage_mem_nhds (hK_obs.isOpen_compl.mem_nhds (hΨ_0.symm ▸ hgu₀_not_K))
+    have h₄ : Ψ ⁻¹' Metric.ball (g u₀) (ε_ctrl / 2) ∈ 𝓝 (0 : Euc4) :=
+      hΨ_cont0.preimage_mem_nhds (Metric.isOpen_ball.mem_nhds (by rw [Metric.mem_ball, hΨ_0, dist_self]; exact half_pos hεctrl_pos))
+    filter_upwards [h₁, h₂, h₃, h₄] with z hz₁ hz₂ hz₃ hz₄
+    exact ⟨hz₁, hz₂, hz₃, hz₄⟩
   obtain ⟨ρ₁a, hρ₁a_pos, hρ₁a_sub⟩ := Metric.mem_nhds_iff.mp hgood_nhds
   obtain ⟨ρ₁b, hρ₁b_pos, hρ₁b_sub⟩ := Metric.mem_nhds_iff.mp
     (hg_cont_u₀.preimage_mem_nhds (Metric.isOpen_ball.mem_nhds (by rw [Metric.mem_ball, dist_self]; exact half_pos hεctrl_pos)))

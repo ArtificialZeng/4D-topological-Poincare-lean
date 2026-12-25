@@ -40,7 +40,7 @@ theorem step3_locallyFinite_of_proper_control_anchors
         exact ⟨z.2,hz⟩
       · intro ht
         exact ⟨⟨t,ht.1⟩,ht.2,rfl⟩
-    exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
+    exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
   let K := r ⁻¹' Z
   have hc : IsCompact K := hr.isCompact_preimage hcZ
   refine ⟨U,hU,(hAlf.finite_nonempty_inter_compact hc).subset ?_⟩

@@ -216,7 +216,7 @@ lemma isCompact_preimage_cappedTop_Icc
     hslab_cpt.inter_right (isClosed_range_cappedTop U)
   have hsub_cpt : IsCompact
       {w : Set.range (cappedTop U) | w.1 ∈ r_sm ⁻¹' Set.Icc a b} := by
-    rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+    rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
     have himg : (Subtype.val : Set.range (cappedTop U) → CappedCylinder U) ''
         {w : Set.range (cappedTop U) | w.1 ∈ r_sm ⁻¹' Set.Icc a b} =
         r_sm ⁻¹' Set.Icc a b ∩ Set.range (cappedTop U) := by
@@ -1863,7 +1863,7 @@ private lemma isCompact_interior_slab_diff_collar
   have hslab_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b) :=
     isCompact_slab_of_tendsto_atTop hr_cont hr_prop a b
   have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Icc a b \ V) := hslab_cpt.diff hV_open
-  rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+  rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
   have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
       {w : CappedInterior U | a ≤ r_sm w.1 ∧ r_sm w.1 ≤ b ∧ w.1 ∉ V} =
       r_sm ⁻¹' Set.Icc a b \ V := by
@@ -2484,7 +2484,7 @@ theorem exists_wall_trapped_gradient_on_cappedCylinder
     have hK_cpt : IsCompact {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} := by
       have hdiff_cpt : IsCompact (r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'')) :=
         (hsub_cpt k).diff (hV₀''_open.union hV₁''_open)
-      rw [Topology.IsInducing.subtypeVal.isCompact_iff]
+      rw [Topology.IsInducing.subtypeVal'.isCompact_iff]
       have himg : (Subtype.val : CappedInterior U → CappedCylinder U) ''
           {w : CappedInterior U | w.1 ∉ V₀'' ∪ V₁'' ∧ r_sm w.1 ≤ slabCut k} =
           r_sm ⁻¹' Set.Iic (slabCut k) \ (V₀'' ∪ V₁'') := by

@@ -411,7 +411,7 @@ lemma extends_to_disc_of_avoids_point_S3
         simp [raw, g, uFun, hy]
       rw [continuousAt_congr heq]
       have hunit : ContinuousAt uFun x := by
-        rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
         have hsmul : ContinuousAt (fun y : ClosedD2 => ‖(y : Euc2)‖⁻¹ • (y : Euc2)) x :=
           ((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
             continuous_subtype_val.continuousAt
@@ -899,7 +899,7 @@ theorem sphere3_loop_extends (γ : C(BoundaryS1, Metric.sphere (0 : Euc4) 1)) :
           exact mem_closedBall_self zero_le_one⟩ : Euc4)
     have hfA_cont : ContinuousOn fA A := by
       refine (continuous_subtype_val.comp G.continuous).comp_continuousOn ?_
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       refine (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr ?_
       intro x hx
       have hle : ‖(x : Euc2)‖ ≤ 1 / 2 := hx
@@ -921,7 +921,7 @@ theorem sphere3_loop_extends (γ : C(BoundaryS1, Metric.sphere (0 : Euc4) 1)) :
       (1 - s) • polyS1Raw (uB x) + s • (γ (uB x) : Euc4)
     let fB : ClosedD2 → Euc4 := fun x => ‖wB x‖⁻¹ • wB x
     have huB_cont : ContinuousOn uB B := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hneB : ∀ x ∈ B, (x : Euc2) ≠ 0 := fun x hx h0 => by
         have : (1 / 2 : ℝ) ≤ ‖(x : Euc2)‖ := hx
         rw [h0, norm_zero] at this; linarith
@@ -1042,7 +1042,7 @@ theorem isDeltaOneConnected_euc4_const {c : ℝ} (hc : 0 < c) :
           filter_upwards [hopen.mem_nhds hx] with y hy; simp [Ffun, g, uFun, hy]
         rw [continuousAt_congr heq]
         have hunit : ContinuousAt uFun x := by
-          rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+          rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
           exact (((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
             continuous_subtype_val.continuousAt).congr (by
               filter_upwards [hopen.mem_nhds hx] with y hy; simp [uFun, hy])
@@ -1132,7 +1132,7 @@ theorem isDeltaOneConnected_euc4_const {c : ℝ} (hc : 0 < c) :
           filter_upwards [hopen.mem_nhds hx] with y hy; simp [rad, g, uFun, hy]
         rw [continuousAt_congr heq]
         have hunit : ContinuousAt uFun x := by
-          rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+          rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
           exact (((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
             continuous_subtype_val.continuousAt).congr (by
               filter_upwards [hopen.mem_nhds hx] with y hy; simp [uFun, hy])

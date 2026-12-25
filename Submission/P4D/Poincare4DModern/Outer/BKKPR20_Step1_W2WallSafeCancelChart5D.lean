@@ -138,7 +138,7 @@ theorem w2_exists_mobius_cancel_chart_of_fourBand_safe_5d
   have hCcont : ContinuousOn C (Set.univ ×ˢ U) :=
     hΦ₀_sm.continuous.comp_continuousOn
       (continuous_fst.continuousOn.prodMk
-        (hslice_cont.comp continuous_snd.continuousOn fun z hz => hz.2))
+        (hslice_cont.comp continuous_snd.continuousOn fun z hz => (by exact hz.2)))
   have hOopen : IsOpen ((Set.univ ×ˢ U) ∩ C ⁻¹' V) :=
     hCcont.isOpen_inter_preimage (isOpen_univ.prod hUopen) hV
   obtain ⟨Ut, Uw, _, hUwopen, hIt, h0Uw, hsub⟩ :=

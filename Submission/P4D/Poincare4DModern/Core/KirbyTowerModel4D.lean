@@ -1039,7 +1039,7 @@ lemma dense_D_fin
   rw [dense_iff_closure_eq]
   ext x
   simp only [mem_univ, iff_true]
-  rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+  rw [IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
   have himg : ((↑) : A.Design_S → S) '' {y : A.Design_S | y.1 ∈ A.D_fin} = A.D_fin := by
     ext s
     constructor

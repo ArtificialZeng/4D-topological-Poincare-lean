@@ -3239,13 +3239,13 @@ theorem controlled_skyscraper_diameter_preservation
     exact hι
   have hcl_eq_preimage : ∀ S : Set K, closure S = Subtype.val ⁻¹' closure (Subtype.val '' S) := by
     intro S
-    rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image]
+    rw [Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image]
   have hval_img : ∀ W : Set T_abs, Subtype.val '' (ιK '' W) = ι '' W := by
     intro W
     ext x; simp [ιK]
   have hιK_trunc : ∀ k, IsCompact (ιK '' E.trunc k) := by
     intro k
-    rw [Topology.IsInducing.subtypeVal.isCompact_iff, hval_img]
+    rw [Topology.IsInducing.subtypeVal'.isCompact_iff, hval_img]
     exact htrunc_cpt k
   have hιK_sep : ∀ k, ∀ W₁ ∈ E.comp k, ∀ W₂ ∈ E.comp k, W₁ ≠ W₂ →
       Disjoint (closure (ιK '' W₁)) (closure (ιK '' W₂)) := by

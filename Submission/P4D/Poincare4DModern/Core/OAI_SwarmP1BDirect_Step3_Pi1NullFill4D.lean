@@ -213,7 +213,7 @@ private lemma p1bStep3_circle_hasIness
     intro z hz
     have hne : rC z ≠ 0 := hz.2
     have hrad : ContinuousAt (fun w : complexTwoSpace => radialDirection (rC w)) z := by
-      rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
       have hinv_c : ContinuousAt (fun w : complexTwoSpace => (‖rC w‖)⁻¹ • rC w) z :=
         (hrC_c.continuousAt.norm.inv₀ (norm_ne_zero_iff.mpr hne)).smul hrC_c.continuousAt
       refine hinv_c.congr ?_

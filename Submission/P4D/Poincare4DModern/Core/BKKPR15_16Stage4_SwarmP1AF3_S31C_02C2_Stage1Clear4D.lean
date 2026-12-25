@@ -88,7 +88,7 @@ private lemma s31c_isCompact_closedBall_halfLine (x : HalfLine) (R : ℝ) :
   have hK_cpt : IsCompact K_sub := by
     have hEq : K_sub = Subtype.val ⁻¹' Set.Icc (0 : ℝ) (x.1 + max R 0) := rfl
     rw [hEq]
-    exact (Topology.IsInducing.subtypeVal.isCompact_preimage_iff (by
+    exact (Topology.IsInducing.subtypeVal'.isCompact_preimage_iff (by
       intro a ha; exact ⟨⟨a, ha.1⟩, rfl⟩)).mpr isCompact_Icc
   refine hK_cpt.of_isClosed_subset Metric.isClosed_closedBall fun y hy => ?_
   have hd : |y.1 - x.1| ≤ R := by simpa [Metric.mem_closedBall, Subtype.dist_eq, Real.dist_eq] using hy

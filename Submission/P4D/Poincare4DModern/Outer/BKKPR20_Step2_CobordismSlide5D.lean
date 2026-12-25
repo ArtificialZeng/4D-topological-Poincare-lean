@@ -5804,8 +5804,8 @@ def slideUpperHalf_5d (H : RegularUpper3Half5D W_hi M_mid M₁ κ)
         have hnorm : Continuous (fun p : ModelH3 => ‖(modelH3ToDiskCap zero_lt_one p).1.1‖) :=
           (continuous_subtype_val.comp (continuous_fst.comp (modelH3ToDiskCap zero_lt_one).continuous)).norm
         have heq : (Subtype.val ⁻¹' ModelAttach3 : Set ModelH3) = {p : ModelH3 | ‖(modelH3ToDiskCap zero_lt_one p).1.1‖ = 1} := by
-          ext p; rw [mem_preimage, mem_setOf_eq, ← mem_sphere_zero_iff_norm]
-          exact (modelH3ToDiskCap_mem_ModelAttach3 zero_lt_one p).symm
+          ext p
+          exact (modelH3ToDiskCap_mem_ModelAttach3 zero_lt_one p).symm.trans mem_sphere_zero_iff_norm
         have hcl_sub : IsClosed (Subtype.val ⁻¹' ModelAttach3 : Set ModelH3) := by
           rw [heq]; exact isClosed_eq hnorm continuous_const
         have himg : ModelAttach3 = Subtype.val '' (Subtype.val ⁻¹' ModelAttach3 : Set ModelH3) := by

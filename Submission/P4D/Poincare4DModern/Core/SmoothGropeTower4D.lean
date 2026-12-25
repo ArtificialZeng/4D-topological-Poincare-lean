@@ -578,11 +578,11 @@ theorem TowerExhaustion.squeezed_closure_homeomorph_endCompact_strict_in_metric
   have hιK_emb : Topology.IsEmbedding ιK := by
     rw [← Topology.IsEmbedding.subtypeVal.of_comp_iff]; exact hι
   have hcl_eq : ∀ S : Set K, closure S = Subtype.val ⁻¹' closure (Subtype.val '' S) := fun S =>
-    Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image S
+    Topology.IsInducing.subtypeVal'.closure_eq_preimage_closure_image S
   have hval_img : ∀ W : Set T, Subtype.val '' (ιK '' W) = ι '' W := fun W => by
     ext x; simp [ιK]
   have hιK_trunc : ∀ k, IsCompact (ιK '' E.trunc k) := fun k => by
-    rw [Topology.IsInducing.subtypeVal.isCompact_iff, hval_img]; exact htrunc_cpt k
+    rw [Topology.IsInducing.subtypeVal'.isCompact_iff, hval_img]; exact htrunc_cpt k
   have hιK_sep : ∀ k, ∀ W₁ ∈ E.comp k, ∀ W₂ ∈ E.comp k, W₁ ≠ W₂ →
       Disjoint (closure (ιK '' W₁)) (closure (ιK '' W₂)) := by
     intro k W₁ hW₁ W₂ hW₂ hne

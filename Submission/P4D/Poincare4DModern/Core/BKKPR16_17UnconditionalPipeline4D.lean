@@ -2520,7 +2520,7 @@ private lemma exists_meridional_cap_for_isolated_crossing
     else H3 w
   -- Continuity of `uDir` on `{w | 1/3 ≤ ‖w‖}`!
   have huDir_cont : ContinuousOn uDir {w : ClosedD2 | 1 / 3 ≤ ‖(w : Euc 2)‖} := by
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     have hne : ∀ w ∈ {w : ClosedD2 | 1 / 3 ≤ ‖(w : Euc 2)‖}, (w : Euc 2) ≠ 0 := fun w hw h0 => by
       have : (1 / 3 : ℝ) ≤ ‖(w : Euc 2)‖ := hw
       rw [h0, norm_zero] at this; linarith
@@ -2532,7 +2532,7 @@ private lemma exists_meridional_cap_for_isolated_crossing
         rw [dite_eq_right (hne w hw)]
   have hH1_cont : ContinuousOn H1 A1 := by
     have hs3_cont : ContinuousOn scale3 A1 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (continuous_subtype_val.const_smul (3 : ℝ)).continuousOn.congr fun w hw => by
         have hw' : ‖(w : Euc 2)‖ ≤ 1 / 3 := hw
         change (if h : ‖(w : Euc 2)‖ ≤ 1 / 3 then (3 : ℝ) • (w : Euc 2) else 0) = (3 : ℝ) • (w : Euc 2)
@@ -2548,7 +2548,7 @@ private lemma exists_meridional_cap_for_isolated_crossing
         (⟨ε_p • (φ (uDir w) : Euc 2), by
           rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hεp_pos,
             norm_eq_one_of_boundaryS1, mul_one]; exact hεp_le1⟩ : ClosedD2)) A2 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact ((continuous_subtype_val.comp φ.continuous).comp_continuousOn hu2).const_smul ε_p
     exact (F' j).framing.continuous.comp_continuousOn (hp1.prodMk hp2)
   have hH3_cont : ContinuousOn H3 A3 := by
@@ -2558,11 +2558,11 @@ private lemma exists_meridional_cap_for_isolated_crossing
       continuous_const.max (continuous_const.min
         (continuous_const.sub (continuous_subtype_val.norm.const_mul (3 : ℝ))))
     have hp1 : ContinuousOn a3Pt A3 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (((continuous_const.sub hs_cont).continuousOn.smul (haLift_cont.comp_continuousOn hu3)).add
         (hs_cont.continuousOn.smul continuousOn_const))
     have hp2 : ContinuousOn b3Pt A3 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (((continuous_const.sub hs_cont).continuousOn.smul (hbLift_cont.comp_continuousOn hu3)).add
         (hs_cont.continuousOn.smul
           (((continuous_subtype_val.comp φ.continuous).comp_continuousOn hu3).const_smul ε_p)))
@@ -3348,7 +3348,7 @@ theorem isDeltaEtaOneConnected_compl_of_geometricDualSystem_twoScale
   let g_k : Fin m → ClosedD2 → M := fun k x => H k (rescalePt k x)
   have hg_k_cont : ∀ k, ContinuousOn (g_k k) (A_k k) := fun k => by
     have hr_cont : ContinuousOn (rescalePt k) (A_k k) := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact ((continuous_subtype_val.sub continuous_const).const_smul (ρ k)⁻¹).continuousOn.congr
         fun x hx => by
           change (if h : x ∈ A_k k then (ρ k)⁻¹ • ((x : Euc 2) - u k) else 0) =

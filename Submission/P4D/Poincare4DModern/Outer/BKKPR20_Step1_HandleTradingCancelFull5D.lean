@@ -2163,7 +2163,7 @@ lemma build_four_band_data_5d
           ((E_in.symm ⁻¹' Metric.ball (0 : Euc4) r₁_dom) ×ˢ Set.univ) :=
         continuous_norm.comp_continuousOn (hMcont.comp_continuousOn
           (continuousOn_snd.prodMk (S4.continuous.comp_continuousOn
-            (hP₁_sm.continuousOn.comp (E_in.symm.continuous.comp continuous_fst).continuousOn fun p hp => hp.1))))
+            (hP₁_sm.continuousOn.comp (E_in.symm.continuous.comp continuous_fst).continuousOn fun p hp => (by exact hp.1)))))
       have hO : IsOpen (((E_in.symm ⁻¹' Metric.ball (0 : Euc4) r₁_dom) ×ˢ Set.univ) ∩
           (fun p : Euc4 × ℝ => ‖matrix4ToCLM (M_pad p.2) (S4 (P₁ (E_in.symm p.1)))‖) ⁻¹' Set.Iio (R₂ / 2)) :=
         hcont.isOpen_inter_preimage (hdom_open.prod isOpen_univ) isOpen_Iio

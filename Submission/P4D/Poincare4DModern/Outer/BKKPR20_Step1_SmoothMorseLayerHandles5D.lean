@@ -1216,7 +1216,7 @@ lemma outer_attach_flowline_exact
       have h0' := hτ₁_mem.2; rw [← h0, O.ΦN_zero N] at h0'; exact h0' hzA_ann
     have hin_Ico : ∀ s ∈ Set.Ico 0 τ₁, O.Φ_N N s zA ∈ openMorseAnnulus D p := fun s hs => by
       by_contra hno
-      have hge := csInf_le ⟨0, fun _ h => h.1.1⟩ (show s ∈ Bad from ⟨⟨hs.1, hs.2.le.trans hτ₁_mem.1.2⟩, hno⟩)
+      have hge := csInf_le ⟨0, fun _ h => (by exact h.1.1)⟩ (show s ∈ Bad from ⟨⟨hs.1, hs.2.le.trans hτ₁_mem.1.2⟩, hno⟩)
       linarith [hs.2]
     have hlim := halfBall_closure_of_openAnnulus_limit D p hγ_cont hτ₁_pos hin_Ico
     have hin_Icc : ∀ s ∈ Set.Icc 0 τ₁,
@@ -2968,7 +2968,7 @@ private lemma cover_lo_exterior_5d
       rw [hd_eq, (stdHandle23HomeoDisk (D.ε_pos p)).symm_apply_apply]; exact hpt_eq
     obtain ⟨p, hp_raw⟩ := Set.mem_iUnion.mp hτ₂_mem.2
     have hno_after : ∀ s ∈ Set.Ioc τ₂ 0, O.Φ_N M s w ∉ ⋃ q, rawHandle2 D q := fun s hs hmem => by
-      have hle := le_csSup ⟨0, fun _ h => h.1.2⟩ (show s ∈ Hit from ⟨⟨hτ₂_mem.1.1.trans hs.1.le, hs.2⟩, hmem⟩)
+      have hle := le_csSup ⟨0, fun _ h => (by exact h.1.2)⟩ (show s ∈ Hit from ⟨⟨hτ₂_mem.1.1.trans hs.1.le, hs.2⟩, hmem⟩)
       linarith [hs.1]
     -- Note `z₂ := O.Φ_N M τ₂ w` cannot be in `clObsSet D` (since `clObsSet D` is strictly inside the interior of `rawHandle2 D p`)!
     set z₂ := O.Φ_N M τ₂ w
@@ -3120,7 +3120,7 @@ private lemma cover_lo_exterior_5d
   -- Verify `F w ≤ hSeam x_a`!
   exact ⟨M, x_a, hM, hx_r, hno_raw, hav_dn, rfl⟩
 
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 8000000 in
 /-- **Main Pure 2-Handle Layer Theorem (`exists_lower2HandleLayer_of_morse2Trajectories_5d`)**:
 Unconditionally constructs `Morse2LayerPackage5D` from `(D, O, T)` using the exact radial-stretch
 and flared-seam handle chart on `ModelH2 = D² × D³`! -/
@@ -3473,7 +3473,7 @@ theorem exists_lower2HandleLayer_of_morse2Trajectories_5d
         ext x; constructor
         · rintro ⟨⟨z, hz⟩, hzr, rfl⟩; exact ⟨hzr, hz⟩
         · rintro ⟨hxr, hxF⟩; exact ⟨⟨x, hxF⟩, hxr, rfl⟩
-      exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr (himg.symm ▸ hK_X)
+      exact (Topology.IsInducing.subtypeVal'.isCompact_iff).mpr (himg.symm ▸ hK_X)
     have hImg_closed : IsClosed (collarLoMap '' (K_M ×ˢ Set.univ)) :=
       (hKM_cpt.prod isCompact_univ).image hcol_cont |>.isClosed
     let U_M : Set W_ab := {w : W_ab | r_sm w.1 < slabCut (2 * M + 2)} \ (collarLoMap '' (K_M ×ˢ Set.univ))
@@ -3509,7 +3509,7 @@ theorem exists_lower2HandleLayer_of_morse2Trajectories_5d
     have hfst_cont : ContinuousAt (fun w : collarLo => (collarLoTo w).1) w₀ := by
       rw [show ContinuousAt (fun w : collarLo => (collarLoTo w).1) w₀ ↔
             ContinuousAt (fun w : collarLo => (collarLoTo w).1.1) w₀ from
-          Topology.IsInducing.subtypeVal.continuousAt_iff]
+          Topology.IsInducing.subtypeVal'.continuousAt_iff]
       have hev : (fun w : collarLo => (collarLoTo w).1.1) =ᶠ[𝓝 w₀]
           fun w : collarLo => O.Φ_N M (a - F w.1.1) w.1.1 := by
         filter_upwards [hO.mem_nhds hM] with w hw; exact (hg_eq w hw).1
@@ -3519,7 +3519,7 @@ theorem exists_lower2HandleLayer_of_morse2Trajectories_5d
     have hsnd_cont : ContinuousAt (fun w : collarLo => (collarLoTo w).2) w₀ := by
       rw [show ContinuousAt (fun w : collarLo => (collarLoTo w).2) w₀ ↔
             ContinuousAt (fun w : collarLo => (collarLoTo w).2.1) w₀ from
-          Topology.IsInducing.subtypeVal.continuousAt_iff]
+          Topology.IsInducing.subtypeVal'.continuousAt_iff]
       have hev : (fun w : collarLo => (collarLoTo w).2.1) =ᶠ[𝓝 w₀]
           fun w : collarLo => (F w.1.1 - a) / (3 * (hSeam (collarLoTo w).1 - a)) := by
         filter_upwards [hO.mem_nhds hM] with w hw; exact (hg_eq w hw).2

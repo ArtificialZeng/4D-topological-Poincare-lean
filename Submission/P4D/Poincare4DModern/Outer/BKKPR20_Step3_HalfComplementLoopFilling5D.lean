@@ -1902,7 +1902,7 @@ private theorem exists_radial_coarsening' {N : Type*} [TopologicalSpace N]
       ext x; constructor
       · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
       · intro hx; exact ⟨⟨x, hx.1⟩, hx.2, rfl⟩
-    exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
+    exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
   have hex (t : ℝ) : ∃ B : ℝ, ∀ x y, (b y).1 ≤ t → ‖e x‖ ≤ ‖e y‖ → (b x).1 ≤ B := by
     obtain ⟨m, hm⟩ := ((hb.isCompact_preimage (hI t)).image e.continuous.norm).bddAbove
     obtain ⟨B, hB⟩ := (((isCompact_closedBall (0 : Euc4) m).image e.symm.continuous).image

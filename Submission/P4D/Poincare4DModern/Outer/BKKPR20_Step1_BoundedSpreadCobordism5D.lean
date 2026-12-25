@@ -956,7 +956,7 @@ lemma compact_int_band_sublevel (S : BoundedSpreadPure23Data5D hU D eU δ)
     · intro hz
       obtain ⟨w, rfl⟩ := hsub hz
       exact ⟨w, ⟨hz.1, hz.2.1, hz.2.2⟩, rfl⟩
-  exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (by rwa [hEq])
+  exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (by rwa [hEq])
 
 /-- The bounded-spread input supplies both middle product strips used by the handle assembly. -/
 theorem exists_middle_regularStrip (S : BoundedSpreadPure23Data5D hU D eU δ)

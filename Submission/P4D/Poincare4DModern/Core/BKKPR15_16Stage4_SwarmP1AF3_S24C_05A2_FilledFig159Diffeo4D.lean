@@ -141,7 +141,7 @@ private lemma s24c_star_cone_fill_in_thickening
           rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
             inv_mul_cancel₀ (norm_ne_zero_iff.mpr hy)]⟩
       have hunit_cont : ContinuousAt uDir x := by
-        rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+        rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
         have hEq_ev : (fun y : ClosedD2 => (uDir y : Euc 2)) =ᶠ[𝓝 x]
             (fun y : ClosedD2 => ‖(y : Euc 2)‖⁻¹ • (y : Euc 2)) := by
           filter_upwards [hU_open.mem_nhds hU_mem] with y hy

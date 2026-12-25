@@ -2675,7 +2675,7 @@ theorem w2_swarm_escape_global_codim2_sep_5d
       ext x; constructor
       · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
       · rintro ⟨hxF, hxr⟩; exact ⟨⟨x, hxF⟩, hxr, rfl⟩
-    exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr (hEq.symm ▸ hK5_cpt)
+    exact (Topology.IsInducing.subtypeVal'.isCompact_iff).mpr (hEq.symm ▸ hK5_cpt)
   have hstrip_rad : ∀ (y : M4) (s : ℝ), s ∈ Set.Ioo a_lo b_hi → |r_sm (strip.Ψ (y, s)) - r_M4 y| ≤ R :=
     fun y s hs => strip.radial_spread hmid_oo hX_pos_oo hX_spread y hs
   have hπ_rad : ∀ x : M, a_lo < F x → F x < b_hi → |r_sm x - r_M4 (strip.π_M4 x)| ≤ R := fun x h1 h2 => by

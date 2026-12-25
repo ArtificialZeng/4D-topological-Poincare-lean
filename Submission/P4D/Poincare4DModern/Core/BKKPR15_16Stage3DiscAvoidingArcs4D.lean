@@ -819,7 +819,7 @@ theorem exists_arc_avoiding_disjoint_closedDiscs_sphereS2 {N : ℕ}
     rw [mem_ball_zero_iff]; dsimp only [b2, toU]
     rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hR, inv_mul_lt_iff₀ hR, mul_one]; exact hb_lt
   let Z2 : Set (Euc 2) := toU '' {z ∈ Z | z.1 ≠ -p_north.1}
-  have hZ2_fin : Z2.Finite := (hZ.subset fun _ h => h.1).image toU
+  have hZ2_fin : Z2.Finite := (hZ.subset fun _ h => (by exact h.1)).image toU
   have ha2_Z2 : a2 ∉ Z2 := by
     rintro ⟨z, ⟨hzZ, hzne⟩, hEq⟩
     exact haZ ((Subtype.ext ((htoU_inv z hzne).symm.trans (by rw [hEq]; exact htoU_inv a ha_ne))) ▸ hzZ)

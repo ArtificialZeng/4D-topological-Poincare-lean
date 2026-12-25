@@ -609,7 +609,7 @@ private lemma isCompact_closedBall_halfLine_A7 (t₀ : HalfLine) (R : ℝ) :
     exact ⟨by linarith [(abs_le.mp h1).1], by linarith [(abs_le.mp h1).2]⟩
   have hcl : IsClosed (Subtype.val '' Metric.closedBall t₀ R) :=
     isClosed_Ici.isClosedEmbedding_subtypeVal.isClosedMap _ Metric.isClosed_closedBall
-  exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (isCompact_Icc.of_isClosed_subset hcl hsub)
+  exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (isCompact_Icc.of_isClosed_subset hcl hsub)
 
 private structure WhitneyDiscAt_A7
     {M : Type} [MetricSpace M] [SecondCountableTopology M]

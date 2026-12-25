@@ -3032,7 +3032,7 @@ lemma isCompact_slabWindow_band_in_interior
       have hint : w ∈ CappedInterior U :=
         mem_cappedInterior_of_gt_bot_lt_top hg_bot hg_top (lt_of_lt_of_le ha hw.2.1) (lt_of_le_of_lt hw.2.2 hb)
       exact ⟨⟨w, hint⟩, hw, rfl⟩
-  rw [Topology.IsInducing.isCompact_iff (Topology.IsInducing.subtypeVal), hK_eq]
+  rw [Topology.IsInducing.isCompact_iff (Topology.IsInducing.subtypeVal'), hK_eq]
   exact hK_cyl_cpt
 
 omit [SecondCountableTopology P] [LocallyCompactSpace P] in

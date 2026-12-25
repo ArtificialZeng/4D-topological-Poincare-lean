@@ -149,7 +149,7 @@ theorem exists_proper_controlRescaling_of_const_bound (C : ℝ) (hC : 0 < C)
       apply Filter.tendsto_atTop.2
       intro x
       have hc : IsCompact (Icc (⟨0, le_rfl⟩ : HalfLine) x) := by
-        apply Topology.IsInducing.subtypeVal.isCompact_iff.mpr
+        apply Topology.IsInducing.subtypeVal'.isCompact_iff.mpr
         have he : (Subtype.val : HalfLine → ℝ) '' Icc (⟨0, le_rfl⟩ : HalfLine) x = Icc 0 x.1 := by
           ext y
           constructor
@@ -1198,7 +1198,7 @@ private theorem exists_radial_control_coarsening {N : Type*} [TopologicalSpace N
         exact ⟨y.2, hy⟩
       · intro hx
         exact ⟨⟨x, hx.1⟩, hx.2, rfl⟩
-    exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
+    exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
   have hex (t : ℝ) : ∃ B : ℝ, ∀ x y, (b y).1 ≤ t → ‖e x‖ ≤ ‖e y‖ → (b x).1 ≤ B := by
     obtain ⟨m, hm⟩ := ((hb.isCompact_preimage (hI t)).image e.continuous.norm).bddAbove
     have hc := ((isCompact_closedBall (0 : Euc4) m).image e.symm.continuous).image

@@ -114,7 +114,7 @@ private theorem paste_disc_meridional_caps_swarm
         exact dist_eq_norm (x : Euc 2) (u k) ▸ Metric.mem_closedBall.mp h
       · rw [dite_eq_right h]; exact mem_closedBall_self zero_le_one⟩
   have hrescale_cont : ∀ k : Fin m, ContinuousOn (rescalePt k) (A_k k) := fun k => by
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     exact ((continuous_subtype_val.sub (continuous_const (y := u k))).const_smul (ρ k)⁻¹).continuousOn.congr fun x hx => by
       change (if h : x ∈ A_k k then (ρ k)⁻¹ • ((x : Euc 2) - u k) else 0) = (ρ k)⁻¹ • ((x : Euc 2) - u k)
       rw [dite_eq_left hx]
@@ -190,7 +190,7 @@ private theorem glue_disc_and_boundary_homotopy_swarm
     if ‖(w : Euc 2)‖ ≤ 1 / 2 then D_in (doubleIn w) else H_hom (sRad w, uDir w)
   have h1_cont : ContinuousOn (fun w : ClosedD2 => D_in (doubleIn w)) A_in :=
     D_in.continuous.comp_continuousOn (by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr fun w hw => by
         have h1 : ‖(w : Euc 2)‖ ≤ 1 / 2 := hw
         change (if h : ‖(w : Euc 2)‖ ≤ 1 / 2 then (2 : ℝ) • (w : Euc 2) else 0) = (2 : ℝ) • (w : Euc 2)
@@ -200,7 +200,7 @@ private theorem glue_disc_and_boundary_homotopy_swarm
       (continuous_const.max (continuous_const.min
         (continuous_const.sub (continuous_const.mul continuous_subtype_val.norm)))).subtype_mk _
     have hu_cont : ContinuousOn uDir A_out := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hne : ∀ w ∈ A_out, ‖(w : Euc 2)‖ ≠ 0 := fun w hw => by
         have h1 : (1 / 2 : ℝ) ≤ ‖(w : Euc 2)‖ := hw; linarith
       refine ((continuous_subtype_val.norm.continuousOn.inv₀ hne).smul

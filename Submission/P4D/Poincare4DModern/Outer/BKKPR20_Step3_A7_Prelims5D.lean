@@ -674,7 +674,7 @@ theorem exists_thinning_radius_A7
         ext x; constructor
         · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
         · intro hx; exact ⟨⟨x, hx.1⟩, hx.2, rfl⟩
-      exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
+      exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
     exact A.proper_midBase_A7.isCompact_preimage hI
   have hSlab : ∀ n : ℕ, ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧
       ∀ (m : M_mid), (A.midBase_A7 m).1 ≤ (n : ℝ) + 1 →

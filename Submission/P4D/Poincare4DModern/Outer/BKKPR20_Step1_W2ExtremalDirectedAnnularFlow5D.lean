@@ -96,7 +96,7 @@ theorem exists_w2_directed_annular_band_cutoff_flow_5d
       have hint : w ∈ CappedInterior U := mem_w2_directed_interior_band Dg.F_self_bot Dg.F_self_top
         (ha.trans_le hw.2.1) (hw.2.2.trans_lt hb)
       exact ⟨⟨w,hint⟩,hw,rfl⟩
-  have hK : IsCompact K := Topology.IsInducing.subtypeVal.isCompact_iff.mpr (by rwa [heq])
+  have hK : IsCompact K := Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (by rwa [heq])
   have hV : IsOpen V :=
     (isOpen_lt (hr.sub continuous_const).abs continuous_const).inter
       ((isOpen_lt continuous_const hF).inter (isOpen_lt hF continuous_const))

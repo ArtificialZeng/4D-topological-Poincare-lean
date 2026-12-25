@@ -477,7 +477,7 @@ lemma modelCancelVF_box_mod_exit_5d
           have hS_ne : S.Nonempty := ⟨t, ⟨ht.1, le_rfl⟩, hge⟩
           have hS_bdd : BddBelow S := ⟨s, fun u hu => hu.1.1⟩
           have hS_cl : IsClosed S :=
-            (hγk_cont.mono (fun u hu => hs1_ab ⟨hu.1, hu.2.trans ht.2⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
+            (hγk_cont.mono (fun u hu => hs1_ab ⟨(by exact hu.1), (by exact hu.2.trans) ht.2⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
           let u₀ : ℝ := sInf S
           have hu₀_mem : u₀ ∈ S := hS_cl.csInf_mem hS_ne hS_bdd
           have hu₀_ge : -(1 + 2 * δ_box / 3) ≤ γ u₀ k := hu₀_mem.2
@@ -513,7 +513,7 @@ lemma modelCancelVF_box_mod_exit_5d
           have hS_ne : S.Nonempty := ⟨t, ⟨le_rfl, ht.2⟩, hle⟩
           have hS_bdd : BddAbove S := ⟨s, fun u hu => hu.1.2⟩
           have hS_cl : IsClosed S :=
-            (hγk_cont.mono (fun u hu => hs1_ab ⟨ht.1.trans hu.1, hu.2⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
+            (hγk_cont.mono (fun u hu => hs1_ab ⟨ht.1.trans (by exact hu.1), (by exact hu.2)⟩)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
           let u₀ : ℝ := sSup S
           have hu₀_mem : u₀ ∈ S := hS_cl.csSup_mem hS_ne hS_bdd
           have hu₀_le : γ u₀ k ≤ 1 + 2 * δ_box / 3 := hu₀_mem.2

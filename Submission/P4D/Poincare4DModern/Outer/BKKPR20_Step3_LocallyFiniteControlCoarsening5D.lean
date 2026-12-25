@@ -218,7 +218,7 @@ theorem exists_slow_coarsening_for_locallyFinite_compact_family
           exact ⟨x.2, hx⟩
         · intro hz
           exact ⟨⟨z, hz.1⟩, hz.2, rfl⟩
-      exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
+      exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (he.symm ▸ isCompact_Icc)
     let J : Set ι := {i | (K i ∩ b ⁻¹' I).Nonempty}
     have hJ : J.Finite := hlf.finite_nonempty_inter_compact (hb.isCompact_preimage hI)
     have hU : IsCompact (⋃ i ∈ J, K i) := hJ.isCompact_biUnion fun i _ => hc i

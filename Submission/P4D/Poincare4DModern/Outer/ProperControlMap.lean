@@ -240,7 +240,7 @@ lemma euc4_shell_loop_extends (γ : C(BoundaryS1, Euc4)) {R_lo R_hi : ℝ}
           filter_upwards [hopen.mem_nhds hx] with y hy; simp [Gfun, g, uFun, hy]
         rw [continuousAt_congr heq]
         have hunit : ContinuousAt uFun x := by
-          rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+          rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
           exact (((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
             continuous_subtype_val.continuousAt).congr (by
               filter_upwards [hopen.mem_nhds hx] with y hy; simp [uFun, hy])
@@ -328,7 +328,7 @@ lemma euc4_shell_loop_extends (γ : C(BoundaryS1, Euc4)) {R_lo R_hi : ℝ}
           filter_upwards [hopen.mem_nhds hx] with y hy; simp [rad, g, uFun, hy]
         rw [continuousAt_congr heq]
         have hunit : ContinuousAt uFun x := by
-          rw [Topology.IsInducing.subtypeVal.continuousAt_iff]
+          rw [Topology.IsInducing.subtypeVal'.continuousAt_iff]
           exact (((continuous_subtype_val.norm.continuousAt).inv₀ (norm_ne_zero_iff.mpr hx)).smul
             continuous_subtype_val.continuousAt).congr (by
               filter_upwards [hopen.mem_nhds hx] with y hy; simp [uFun, hy])
@@ -754,7 +754,7 @@ theorem exists_proper_control_map
         · simp only [h, ↓reduceDIte]; exact mem_closedBall_self zero_le_one⟩)).1
     have hfA_cont : ContinuousOn fA A := by
       refine (continuous_subtype_val.comp (P.endHomeo.symm.continuous.comp G.continuous)).comp_continuousOn ?_
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       refine (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr ?_
       intro x hx
       have hle : ‖(x : Euc2)‖ ≤ 1 / 2 := hx
@@ -773,7 +773,7 @@ theorem exists_proper_control_map
       ⟨max 0 (min 1 (2 - 2 * ‖(x : Euc2)‖)), ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩⟩
     let fB : ClosedD2 → W := fun x => P.H₁ (γ (uB x), sB x)
     have huB_cont : ContinuousOn uB B := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hneB : ∀ x ∈ B, (x : Euc2) ≠ 0 := fun x hx h0 => by
         have : (1 / 2 : ℝ) ≤ ‖(x : Euc2)‖ := hx
         rw [h0, norm_zero] at this; linarith

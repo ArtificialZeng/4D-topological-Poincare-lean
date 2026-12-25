@@ -2114,7 +2114,7 @@ private lemma binBox_isConnected (w : FinWord) (j : Fin 2) : IsConnected (binBox
   have hpre_conn : IsConnected (((↑) : Set.range handleToEuc4 → Euc 4) ⁻¹' binBoxEuc w j) := by
     refine ⟨⟨⟨handleToEuc4 (binCenterPt w j), ⟨binCenterPt w j, rfl⟩⟩,
       binCenterPt_mem_binBox w j⟩, ?_⟩
-    exact (Topology.IsInducing.subtypeVal.isPreconnected_image).mp (by
+    exact (Topology.IsInducing.subtypeVal'.isPreconnected_image).mp (by
       have himg : ((↑) : Set.range handleToEuc4 → Euc 4) ''
           (((↑) : Set.range handleToEuc4 → Euc 4) ⁻¹' binBoxEuc w j) = binBoxEuc w j :=
         Set.image_preimage_eq_iff.mpr (by rw [Subtype.range_coe]; exact hsub)

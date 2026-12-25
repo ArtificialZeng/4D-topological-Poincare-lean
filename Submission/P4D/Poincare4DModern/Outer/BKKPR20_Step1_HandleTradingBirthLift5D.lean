@@ -85,7 +85,7 @@ private lemma deriv_smoothTransition_zero_of_nonpos {u : ℝ} (hu : u ≤ 0) :
   have hlim : Tendsto (fun t : ℝ => (Real.smoothTransition (u + t) - Real.smoothTransition u) / t)
       (𝓝[<] 0) (𝓝 (deriv Real.smoothTransition u)) := by
     have h1 := (hasDerivAt_iff_tendsto_slope_zero.mp hdiff.hasDerivAt).mono_left
-      (nhdsWithin_mono (0 : ℝ) fun t (ht : t < 0) => ne_of_lt ht)
+      (nhdsWithin_mono (s := Set.Iio (0 : ℝ)) (t := {0}ᶜ) (0 : ℝ) fun t ht => (Set.mem_Iio.mp ht).ne)
     refine h1.congr' (Filter.Eventually.of_forall fun t => ?_)
     simp [smul_eq_mul, div_eq_inv_mul]
   have hzero : Tendsto (fun t : ℝ => (Real.smoothTransition (u + t) - Real.smoothTransition u) / t)
@@ -156,7 +156,7 @@ private lemma eq_of_repelling_ode_tendsto {w g' : ℝ → ℝ} {T a c : ℝ}
       let S : Set ℝ := {u ∈ Set.Icc T t | m ≤ w u}
       have hS_ne : S.Nonempty := ⟨t, ⟨ht, le_rfl⟩, hm_le_t⟩
       have hS_cl : IsClosed S :=
-        (hw_contOn.mono (fun u hu => hu.1)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
+        (hw_contOn.mono (fun u hu => (by exact hu.1))).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici
       have hS_cpt : IsCompact S := isCompact_Icc.of_isClosed_subset hS_cl (fun u hu => hu.1)
       obtain ⟨s₀, hs₀_S, hs₀_min⟩ := hS_cpt.exists_isMinOn hS_ne continuous_id.continuousOn
       have hs₀_gt : T < s₀ := lt_of_le_of_ne hs₀_S.1.1 fun h => by
@@ -187,7 +187,7 @@ private lemma eq_of_repelling_ode_tendsto {w g' : ℝ → ℝ} {T a c : ℝ}
       let S : Set ℝ := {u ∈ Set.Icc T t | w u ≤ m}
       have hS_ne : S.Nonempty := ⟨t, ⟨ht, le_rfl⟩, hm_ge_t⟩
       have hS_cl : IsClosed S :=
-        (hw_contOn.mono (fun u hu => hu.1)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
+        (hw_contOn.mono (fun u hu => (by exact hu.1))).preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
       have hS_cpt : IsCompact S := isCompact_Icc.of_isClosed_subset hS_cl (fun u hu => hu.1)
       obtain ⟨s₀, hs₀_S, hs₀_min⟩ := hS_cpt.exists_isMinOn hS_ne continuous_id.continuousOn
       have hs₀_gt : T < s₀ := lt_of_le_of_ne hs₀_S.1.1 fun h => by

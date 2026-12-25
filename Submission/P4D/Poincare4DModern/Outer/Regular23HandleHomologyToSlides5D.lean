@@ -2934,7 +2934,7 @@ lemma handleCollapse2Ext_apply_collar
     rw [hEq]
   · rw [dite_eq_right hlo, dite_eq_left hcol]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 4000000 in
 /-- **EXACT BOUNDARY IDENTIFICATION + CONTROLLED HANDLE-SLIDE DIAGONALIZATION FOR ANY SLAB-CONTROLLED
 REGULAR 2/3-HANDLE COBORDISM (`exists_regular23_controlled_handle_slides_to_delta_5d`)**:
 Given ANY slab-controlled `R : Regular23HandleCobordism5D (CappedCylinder U) P M_mid M₁` with smooth

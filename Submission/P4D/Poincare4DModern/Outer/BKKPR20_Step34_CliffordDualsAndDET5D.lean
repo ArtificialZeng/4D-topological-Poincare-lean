@@ -1651,7 +1651,7 @@ theorem pi1_negligible_meridian_of_sphere_dual_general
     linarith
   have hH_in_cont : ContinuousOn H_in A_in := by
     have hd_cont : ContinuousOn doubleIn A_in := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr fun x hx => by
         have hx' : ‖(x : Euc 2)‖ ≤ 1 / 2 := hx
         change (if h : ‖(x : Euc 2)‖ ≤ 1 / 2 then (2 : ℝ) • (x : Euc 2) else 0) = (2 : ℝ) • (x : Euc 2)
@@ -1660,7 +1660,7 @@ theorem pi1_negligible_meridian_of_sphere_dual_general
       (coneExtensionD2 φ).continuous)).comp_continuousOn hd_cont
   have hH_out_cont : ContinuousOn H_out A_out := by
     have huDir_cont : ContinuousOn uDir A_out := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hne : ∀ x ∈ A_out, (x : Euc 2) ≠ 0 := fun x hx h0 => by
         have h1 : (1 / 2 : ℝ) ≤ ‖(x : Euc 2)‖ := hx
         rw [h0, norm_zero] at h1; linarith
@@ -2218,7 +2218,7 @@ theorem exists_meridional_cap_for_sphere_crossing
     else if ‖(w : Euc 2)‖ ≤ 2 / 3 then H2 w
     else H3 w
   have huDir_cont : ContinuousOn uDir {w : ClosedD2 | 1 / 3 ≤ ‖(w : Euc 2)‖} := by
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     have hne : ∀ w ∈ {w : ClosedD2 | 1 / 3 ≤ ‖(w : Euc 2)‖}, (w : Euc 2) ≠ 0 := fun w hw h0 => by
       have : (1 / 3 : ℝ) ≤ ‖(w : Euc 2)‖ := hw; rw [h0, norm_zero] at this; linarith
     exact ((continuous_subtype_val.norm.continuousOn.inv₀
@@ -2229,7 +2229,7 @@ theorem exists_meridional_cap_for_sphere_crossing
         rw [dite_eq_right (hne w hw)]
   have hH1_cont : ContinuousOn H1 A1 := by
     have hs3_cont : ContinuousOn scale3 A1 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (continuous_subtype_val.const_smul (3 : ℝ)).continuousOn.congr fun w hw => by
         have hw' : ‖(w : Euc 2)‖ ≤ 1 / 3 := hw
         change (if h : ‖(w : Euc 2)‖ ≤ 1 / 3 then (3 : ℝ) • (w : Euc 2) else 0) = (3 : ℝ) • (w : Euc 2)
@@ -2245,7 +2245,7 @@ theorem exists_meridional_cap_for_sphere_crossing
         (⟨ε_p • (φ (uDir w) : Euc 2), by
           rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hεp_pos,
             norm_eq_one_of_boundaryS1, mul_one]; exact hεp_le1⟩ : ClosedD2)) A2 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact ((continuous_subtype_val.comp φ.continuous).comp_continuousOn hu2).const_smul ε_p
     exact S_sph.framing.continuous.comp_continuousOn (hp1.prodMk hp2)
   have hH3_cont : ContinuousOn H3 A3 := by
@@ -2259,7 +2259,7 @@ theorem exists_meridional_cap_for_sphere_crossing
         (((continuous_const.sub hs_cont).continuousOn.smul (haLift_cont.comp_continuousOn hu3)).add
           (hs_cont.continuousOn.smul continuousOn_const))
     have hp2 : ContinuousOn b3Pt A3 := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       exact (((continuous_const.sub hs_cont).continuousOn.smul (hbLift_cont.comp_continuousOn hu3)).add
         (hs_cont.continuousOn.smul
           (((continuous_subtype_val.comp φ.continuous).comp_continuousOn hu3).const_smul ε_p)))
@@ -3073,7 +3073,7 @@ private theorem paste_disc_meridional_caps
         simpa [A_k, Metric.mem_closedBall, dist_eq_norm] using h
       · rw [dite_eq_right h]; exact mem_closedBall_self zero_le_one⟩
   have hrescale_cont : ∀ k : Fin m, ContinuousOn (rescalePt k) (A_k k) := fun k => by
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     refine ((continuous_subtype_val.sub (continuous_const (y := u k))).const_smul (ρ k)⁻¹).continuousOn.congr fun x hx => ?_
     change (if h : x ∈ A_k k then (ρ k)⁻¹ • ((x : Euc 2) - u k) else 0) = (ρ k)⁻¹ • ((x : Euc 2) - u k)
     rw [dite_eq_left hx]
@@ -3196,14 +3196,14 @@ private theorem glue_disc_and_boundary_homotopy
     if ‖(w : Euc 2)‖ ≤ 1 / 2 then D_in (doubleIn w) else H_hom (sRad w, uDir w)
   have h1_cont : ContinuousOn (fun w : ClosedD2 => D_in (doubleIn w)) A_in := by
     refine D_in.continuous.comp_continuousOn ?_
-    rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+    rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
     exact (continuous_subtype_val.const_smul (2 : ℝ)).continuousOn.congr fun w hw => by
       have h1 : ‖(w : Euc 2)‖ ≤ 1 / 2 := hw
       change (if h : ‖(w : Euc 2)‖ ≤ 1 / 2 then (2 : ℝ) • (w : Euc 2) else 0) = (2 : ℝ) • (w : Euc 2)
       rw [dite_eq_left h1]
   have h2_cont : ContinuousOn (fun w : ClosedD2 => H_hom (sRad w, uDir w)) A_out := by
     have hu_cont : ContinuousOn uDir A_out := by
-      rw [Topology.IsInducing.subtypeVal.continuousOn_iff]
+      rw [Topology.IsInducing.subtypeVal'.continuousOn_iff]
       have hne : ∀ w ∈ A_out, (w : Euc 2) ≠ 0 := fun w hw h0 => by
         have h1 : (1 / 2 : ℝ) ≤ ‖(w : Euc 2)‖ := hw; rw [h0, norm_zero] at h1; linarith
       exact ((continuous_subtype_val.norm.continuousOn.inv₀

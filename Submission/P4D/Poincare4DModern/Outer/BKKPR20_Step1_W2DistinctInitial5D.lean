@@ -287,7 +287,7 @@ theorem exists_w2_distinct_capFree_wallTrapped_selfIndexed_with_collar_5d [Contr
         · linarith [hFself_top u]
       exact ⟨⟨⟨z, hint⟩, hz⟩, rfl⟩
   have hmid_closedEmb : Topology.IsClosedEmbedding midEmb := by
-    refine ⟨⟨Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal,
+    refine ⟨⟨Topology.IsInducing.subtypeVal'.comp Topology.IsInducing.subtypeVal',
       Subtype.val_injective.comp Subtype.val_injective⟩, ?_⟩
     rw [hmid_range]; exact isClosed_singleton.preimage (WallTrappedMorseStateZF.F_cont st_self)
   have hmid_iface : Set.range midEmb ⊆ (layer 0 ∪ layer 1 ∪ layer 2) ∩ (layer 3 ∪ layer 4 ∪ layer 5) := by

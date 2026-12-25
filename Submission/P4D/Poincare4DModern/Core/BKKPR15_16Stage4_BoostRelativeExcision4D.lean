@@ -1102,7 +1102,7 @@ def p1aRelativeCollarExcision_of_flatTransverseCharts_Boost
         ext p; constructor
         · rintro ⟨q, hq, rfl⟩; exact hq
         · intro hp; exact ⟨⟨p, hsub hp⟩, hp, rfl⟩
-      exact (Topology.IsInducing.subtypeVal.isCompact_iff).mpr (hEq ▸ isCompact_a4CubeBox _)
+      exact (Topology.IsInducing.subtypeVal'.isCompact_iff).mpr (hEq ▸ isCompact_a4CubeBox _)
     let C₀ : Set M := Subtype.val '' ((e k).symm '' C₀_mod)
     have hC₀_cpt : IsCompact C₀ :=
       (hC₀_mod_cpt.image (e k).symm.continuous).image continuous_subtype_val
@@ -1125,7 +1125,7 @@ def p1aRelativeCollarExcision_of_flatTransverseCharts_Boost
             ext y; constructor
             · rintro ⟨x, hx, rfl⟩; exact hx
             · intro hy; exact ⟨⟨y, hC₀_sub hy.2⟩, hy, rfl⟩
-          exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (hEq ▸ hInter_cpt)
+          exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (hEq ▸ hInter_cpt)
         have hKsub_ne : K_sub.Nonempty := by
           obtain ⟨y, hy⟩ := hne; exact ⟨⟨y, hC₀_sub hy.2⟩, hy⟩
         let φ : U k → ℝ := fun x => a4CubeNorm (e k x).1.2
@@ -1174,7 +1174,7 @@ def p1aRelativeCollarExcision_of_flatTransverseCharts_Boost
         ext p; constructor
         · rintro ⟨q, hq, rfl⟩; exact hq
         · intro hp; exact ⟨⟨p, hsub hp⟩, hp, rfl⟩
-      exact Topology.IsInducing.subtypeVal.isCompact_iff.mpr (hEq ▸ isCompact_a4CubeBox _)
+      exact Topology.IsInducing.subtypeVal'.isCompact_iff.mpr (hEq ▸ isCompact_a4CubeBox _)
     let L : Set M := Subtype.val '' ((e k).symm '' L_mod)
     have hL_cpt : IsCompact L :=
       (hL_mod_cpt.image (e k).symm.continuous).image continuous_subtype_val
