@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 2
       matrix:
         file: ${{ fromJSON(needs.list.outputs.files) }}
     steps:

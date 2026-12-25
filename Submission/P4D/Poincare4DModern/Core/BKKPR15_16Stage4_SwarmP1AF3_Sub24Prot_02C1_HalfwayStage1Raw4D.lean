@@ -1212,7 +1212,13 @@ private theorem s1n_build_single_glued_neck
     hrH_pos := hrH_pos
     hrH_le_rad := hrH_le_rad
     G := G
-    htor_ext_open_and_eq := Gext.htor_ext_open_and_eq
+    htor_ext_open_and_eq := by
+      -- Rewrite both abbreviations first, so that the two statements agree literally.
+      have h (ρ' : ℝ) (h0 : 0 < ρ') (h1 : ρ' ≤ Gext.toBase.ρ_max) := Gext.htor_ext_open_and_eq h0 h1
+      have hT : T_end Gext.toBase.sgnV1 = swarmLiftParTorus Qv hLift l Gext.toBase.sgnV1 hα hρ0 hρ := rfl
+      have hG : Gext.toBase = G := rfl
+      rw [hT, hG] at h
+      exact fun {ρ'} h0 h1 => h ρ' h0 h1
     himg_split_516 := Gext.himg_split_516
     hr_le_half_rad := hGr_le.trans (min_le_left _ _)
     hK_sub_V := fun _ hx => (hK_O hx).1.1
