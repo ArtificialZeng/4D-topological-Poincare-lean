@@ -1,5 +1,7 @@
-# Takes the Lake build of a finished port-scan run in "lake" mode (its run id is in ci/judge-trigger), lets Lake confirm that
-# nothing is out of date, and judges the result with Lean's official `lake comparator --paranoid`.
+# Judges the result of a finished port-scan run. ci/judge-trigger: RUN_ID KIND, where KIND is
+#   lake   the real Lake build: Lake confirms that nothing is out of date, then the official `lake comparator --paranoid` runs;
+#   scan   the .olean files of an "errors" scan: only a rehearsal of the checkers.
+# In both cases the checkers that `--paranoid` runs one after the other are also run side by side, to see how long each needs.
 name: judge
 on:
   push:
@@ -12,7 +14,58 @@ concurrency:
   group: judge
   cancel-in-progress: true
 jobs:
-  judge:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    outputs:
+      kind: ${{ steps.r.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare
+      - id: r
+        run: read -r a b < ci/judge-trigger; echo "run=$a" >> "$GITHUB_OUTPUT"; echo "kind=$b" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: scan-9
+          path: /tmp/in
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: bash ci/ci.sh unpack ${{ steps.r.outputs.kind }}
+      - run: bash ci/ci.sh export ${{ steps.r.outputs.kind }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: export
+          path: /tmp/solution.ndjson.zst
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v7
+        if: steps.r.outputs.kind == 'lake'
+        with:
+          name: build-log
+          path: /tmp/build.log
+  checker:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: [leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash ci/ci.sh prepare > /dev/null 2>&1
+      - uses: actions/download-artifact@v8
+        with:
+          name: export
+          path: /tmp/in
+      - run: bash ci/ci.sh checker ${{ matrix.checker }}
+  comparator:
+    needs: export
+    if: needs.export.outputs.kind == 'lake'
     runs-on: ubuntu-24.04
     timeout-minutes: 358
     steps:
@@ -21,26 +74,17 @@ jobs:
           persist-credentials: false
       - run: bash ci/ci.sh prepare
       - id: r
-        run: echo "run=$(head -1 ci/judge-trigger)" >> "$GITHUB_OUTPUT"
+        run: read -r a b < ci/judge-trigger; echo "run=$a" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v8
         with:
           name: scan-9
           path: /tmp/in
           run-id: ${{ steps.r.outputs.run }}
           github-token: ${{ github.token }}
-      - run: |
-          mkdir -p .lake && rm -rf .lake/build /tmp/x && mkdir /tmp/x && tar --zstd -xf /tmp/in/disc.tar.zst -C /tmp/x && rm -rf /tmp/in
-          mv /tmp/x/oleans .lake/build; df -h /; du -sh .lake/build
-      - id: build
-        run: bash ci/ci.sh build
-      - if: steps.build.outputs.state != 'done'
-        run: exit 1
-      - run: grep -c Built /tmp/build.log || true
+      - run: bash ci/ci.sh unpack lake
       - run: bash ci/ci.sh judge
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: comparator-verdict
-          path: |
-            /tmp/comparator.log
-            /tmp/build.log
+          path: /tmp/comparator.log
