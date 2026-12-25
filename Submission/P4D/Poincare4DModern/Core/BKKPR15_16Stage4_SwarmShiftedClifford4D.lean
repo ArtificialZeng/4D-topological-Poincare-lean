@@ -1122,9 +1122,8 @@ lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
   unfold swarmModelPunctureExt
   rw [swarmRawPunctureExt_eq_a4 hu_hi hv, swarmModelStage_baseMap_apply, a4ModelStage_baseMap_apply,
     hz_raw]
-  congr 1
-  exact a4ModelPunctureExt_eq_twist (⟨u, mem_closedBall_zero_iff.mpr hu_hi⟩,
-    ⟨v, mem_closedBall_zero_iff.mpr hv⟩)
+  exact congrArg swarmPsiShift (a4ModelPunctureExt_eq_twist (⟨u, mem_closedBall_zero_iff.mpr hu_hi⟩,
+    ⟨v, mem_closedBall_zero_iff.mpr hv⟩))
 
 /-- Regularity (`bijective fderiv`) of `swarmModelPunctureExt` at every `handleToEuc4 p`. -/
 lemma swarmModelPunctureExt_bijective_fderiv (p : StandardHandle) :

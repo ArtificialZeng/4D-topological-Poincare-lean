@@ -1128,9 +1128,11 @@ theorem w2_swarm_belt_circle_family_5d
   -- Countable enumeration of `I_all := I₁ ⊕ I₄` into `ℕ`:
   let I_all := I₁ ⊕ I₄
   have hI₁_cnt : Countable I₁ :=
-    (S.toBoundedSpread.crit_countable.mono fun w hw => (by exact hw.1)).to_subtype
+    (Set.Countable.mono (s₁ := {p : CappedInterior U | IsCriticalPt 5 (S.F_self ∘ Subtype.val) p ∧ (S.critIdx p).1 = 1})
+      (fun _ hw => hw.1) S.toBoundedSpread.crit_countable).to_subtype
   have hI₄_cnt : Countable I₄ :=
-    (S.toBoundedSpread.crit_countable.mono fun w hw => hw.1).to_subtype
+    (Set.Countable.mono (s₁ := {p : CappedInterior U | IsCriticalPt 5 (S.F_self ∘ Subtype.val) p ∧ (S.critIdx p).1 = 4})
+      (fun _ hw => hw.1) S.toBoundedSpread.crit_countable).to_subtype
   haveI : Countable I_all := instCountableSum
   obtain ⟨enc, henc_inj⟩ := Countable.exists_injective_nat I_all
   let invEnc (n : ℕ) : Option I_all :=
