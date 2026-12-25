@@ -2842,10 +2842,18 @@ lemma swarmParTorusMap_disjoint_whitneyQuarter (sgnV1 : Bool) {α ρ : ℝ}
     (hα : |α| ≤ 1 / 16) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 32) :
     Disjoint (swarmParTorusMap sgnV1 α ρ '' modelPuncturedTorus4D) DiffTop.ModelWhitneyQuarter := by
   rw [Set.disjoint_left]
-  rintro _ ⟨_, ⟨⟨⟨θ, φ⟩, v⟩, ⟨hq, -⟩, rfl⟩, rfl⟩ hW
-  have ⟨h1, h2⟩ := (swarmParTorusMap_mem_whitneyQuarter_iff sgnV1 hα hρ0 hρ
+  intro x hx hW
+  obtain ⟨y, hy, hyx⟩ := hx
+  obtain ⟨p, hp, hpy⟩ := hy
+  obtain ⟨⟨θ, φ⟩, v⟩ := p
+  have hq : ((θ, φ) : BoundaryS1 × BoundaryS1) ∈ torusPunctured2D := hp.1
+  have hvy : torusThickMap θ.1 φ.1 v.1 = y := hpy
+  rw [← hyx, ← hvy] at hW
+  have h12 := (swarmParTorusMap_mem_whitneyQuarter_iff sgnV1 hα hρ0 hρ
     (mem_sphere_zero_iff_norm.mp θ.2) (mem_sphere_zero_iff_norm.mp φ.2)
     (mem_closedBall_zero_iff.mp v.2)).mp hW
+  have h1 := h12.1
+  have h2 := h12.2
   change (1 / 16 : ℝ) ≤ ‖(θ : Euc 2) - torusBaseE0‖ ^ 2 + ‖(φ : Euc 2) - torusBaseE0‖ ^ 2 at hq
   rw [h1, h2, sub_self, norm_zero] at hq
   norm_num at hq

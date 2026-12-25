@@ -563,6 +563,7 @@ private structure S1BuiltNeck
     Disjoint G.K_neck
       ((Qv.Q.S.whitney k).core '' {x : ClosedD2 | r_H / 2 ≤ ‖(x : Euc 2) - (swarmS1Choice Qv k).u j‖})
 
+set_option maxHeartbeats 1000000 in
 /-- Step 8 standalone builder for a single tubed puncture `(k, j)` guided along `W_l ∘ Φ`. -/
 private theorem s1n_build_single_glued_neck
     (Qv : P1APreparedStage3Output_v4 η P) (hLift : SwarmCliffordModelLiftEq Qv)
@@ -728,6 +729,7 @@ private theorem s1n_build_single_glued_neck
     rw [htc0_eq]
     exact (T_end false).htor_dom_full ⟨torusBaseE0, torusBaseE0, 0,
       norm_torusBaseE0, norm_torusBaseE0, by simp, rfl⟩
+  have h0_dom : torusChordMap 0 ∈ (T_end false).torusOpenDom := Set.mem_preimage.mp h0_Utc.2
   have hUtc_open : IsOpen U_tc :=
     contDiffOn_torusChordMap.continuousOn.isOpen_inter_preimage
       (isOpen_lt euc4FstCLM.continuous.norm continuous_const) (T_end false).htor_open
@@ -742,14 +744,14 @@ private theorem s1n_build_single_glued_neck
       contMDiffAt_iff_contDiffAt.mp
         (((contMDiffOn_chart (I := 𝓘(ℝ, Euc4)) (x := (T_end false).torusMap y0)).contMDiffAt
             ((chartAt Euc4 _).open_source.mem_nhds (mem_chart_source Euc4 _))).comp y0
-          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_Utc.2)))
+          ((T_end false).htor_cd.contMDiffAt ((T_end false).htor_open.mem_nhds h0_dom)))
     have htc_cd0 : ContDiffAt ℝ ∞ torusChordMap 0 :=
       contDiffOn_torusChordMap.contDiffAt
         ((isOpen_lt euc4FstCLM.continuous.norm continuous_const).mem_nhds h0_Utc.1)
     change Function.Bijective (fderiv ℝ ((chartAt Euc4 ((T_end false).torusMap y0) ∘
       (T_end false).torusMap) ∘ torusChordMap) 0)
     rw [fderiv_comp (0 : Euc4) (hTcd0.differentiableAt (by simp)) (htc_cd0.differentiableAt (by simp))]
-    exact ((T_end false).htor_bij y0 h0_Utc.2).comp
+    exact ((T_end false).htor_bij y0 h0_dom).comp
       (swarmNeckGlue_torusChordMap_bijective_fderiv (w := 0) (by rw [h0_pair, norm_zero]; norm_num)
         (by rw [h0_pair, norm_zero]; norm_num))
   have hTe_eq0 : (T_end false).torusMap (torusChordMap 0) =
