@@ -2708,7 +2708,7 @@ structure Prop16_1AssemblyInput
       {y : Euc4 | y ∈ Metric.closedBall (0 : Euc4) 1 ∧ y ∉ DiffTop.PlaneA}
   nTube : κ → ℕ
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 400000 in
 /-- **Complete Controlled BKKPR Proposition 16.1(1)–(11) 4D Assembly
 (`controlled_prop16_1_assembly_4d`)**:
 Given ANY target continuous positive control radius `η : ControlRadius`, sets the explicit linear
@@ -2822,6 +2822,19 @@ theorem controlled_prop16_1_assembly_4d
   have hδ_le_fac : ∀ t : HalfLine, δ t ≤ ε_fac t := fun t => by
     have h := chainControlRadius_le ε_fac (N := 4) (by omega) t
     linarith [ε_fac.pos t]
+  -- Helper: any 3-step `< δ`-chain is a single `< ε_fac`-hop (since `δ = chainControlRadius ε_fac 4 _`)!
+  have hhop3 : ∀ a b c d : M,
+      dist (r a) (r b) < δ (r a) → dist (r b) (r c) < δ (r b) →
+      dist (r c) (r d) < δ (r c) → dist (r a) (r d) < ε_fac (r a) := fun a b c d hab hbc hcd => by
+    have hle := chainControlRadius_step_bound ε_fac (N := 4) (by omega) (k := 3) (by omega)
+      ![r a, r b, r c, r d] (fun j => by fin_cases j <;> assumption)
+    have hlt := chainControlRadius_mul_lt ε_fac (N := 4) (by omega) (r a)
+    have hpos := δ.pos (r a)
+    change dist (r a) (r d) ≤ (2 * (3 : ℝ)) * δ (r a) at hle
+    change (2 * (4 : ℝ)) * δ (r a) < ε_fac (r a) at hlt
+    linarith
+  -- Forget the formula for `δ`, so that the kernel does not compare it with the one for `ε_fac`.
+  clear_value δ
   -- Upgrade `A.GD` from scale `δ` to scale `ε_fac = chainControlRadius η 5 _` via monotonicity!
   let GD_fac : GeometricDualSystem r ε_fac K P.boundary A.F' :=
     { dual := A.GD.dual
@@ -3027,17 +3040,6 @@ theorem controlled_prop16_1_assembly_4d
       Set.range ((A.GD.dual (A.sheetA k)).parallelPushoff (offA k)) ∪
       Set.range ((A.GD.dual (A.sheetB k)).parallelPushoff (offB k)) :=
     fun _ => hUnion13 Subset.rfl
-  -- Helper: any 3-step `< δ`-chain is a single `< ε_fac`-hop (since `δ = chainControlRadius ε_fac 4 _`)!
-  have hhop3 : ∀ a b c d : M,
-      dist (r a) (r b) < δ (r a) → dist (r b) (r c) < δ (r b) →
-      dist (r c) (r d) < δ (r c) → dist (r a) (r d) < ε_fac (r a) := fun a b c d hab hbc hcd => by
-    have hle := chainControlRadius_step_bound ε_fac (N := 4) (by omega) (k := 3) (by omega)
-      ![r a, r b, r c, r d] (fun j => by fin_cases j <;> assumption)
-    have hlt := chainControlRadius_mul_lt ε_fac (N := 4) (by omega) (r a)
-    have hpos := δ.pos (r a)
-    change dist (r a) (r d) ≤ (2 * (3 : ℝ)) * δ (r a) at hle
-    change (2 * (4 : ℝ)) * δ (r a) < ε_fac (r a) at hlt
-    linarith
   -- Step 4: EVERY `x ∈ SigmaC_Config k` has a single bidirectional `< ε_fac`-hop to `A.crossPt k`!
   have h1hop : ∀ (k : A.κ) (x : M), x ∈ SigmaC_Config k →
       dist (r x) (r (A.crossPt k)) < ε_fac (r x) ∧
