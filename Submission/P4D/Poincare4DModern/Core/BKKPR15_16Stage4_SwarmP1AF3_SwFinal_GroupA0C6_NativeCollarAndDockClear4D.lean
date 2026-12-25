@@ -142,7 +142,8 @@ theorem swFinalA0C6_bdyCh_and_hiClear
       let O : Set Euc4 := {z ∈ swFinalGroupA4Usub | ‖euc4SndCLM z‖ < 1}
       have hImg_open : IsOpen (Φ_sub p '' O) :=
         swFinalGroupA0B5_isOpen_image_of_contMDiffOn_bij hU_open
-          (hU_open.inter (isOpen_lt euc4SndCLM.continuous.norm continuous_const)) Set.inter_subset_left (hcd p) (hbij p)
+          (IsOpen.inter (t := {z : Euc4 | ‖euc4SndCLM z‖ < 1}) hU_open
+            (isOpen_lt euc4SndCLM.continuous.norm continuous_const)) (fun _ h => h.1) (hcd p) (hbij p)
       let γ : ℝ → StandardHandle := fun t =>
         (⟨(min 1 (max 0 t)) • q_att.1.1.1, mem_closedBall_zero_iff.mpr (by
           rw [norm_smul, Real.norm_of_nonneg (le_min zero_le_one (le_max_left 0 t)),

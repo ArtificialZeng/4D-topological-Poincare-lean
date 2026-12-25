@@ -1195,16 +1195,20 @@ theorem fplus_stage4_build_height2_grope
       dsimp only [out4, sgn4, Sum.elim_inr]; rw [hρ]
       first | rfl | congr!,
     hH2_in_W, hH2_twoZone, hCov4, fun j => hCov5 (Sum.inl j), fun j => hCov5 (Sum.inr j),
-    fun i₄ i₅ => ⟨(hεg5_dif i₄ i₅).mono (Set.prod_mono (fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ ≤ 1) =>
+    fun i₄ i₅ => ⟨(hεg5_dif i₄ i₅).mono (Set.prod_mono (by
+      exact fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ ≤ 1) =>
         (show 1 - ε_g5 i₄ i₅ ≤ ‖z‖ ∧ ‖z‖ ≤ 1 from ⟨by linarith [hρ₄_eg5 i₄ i₅], hz.2⟩)) Subset.rfl),
-      (image_mono (Set.prod_mono (fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ ≤ 1) =>
+      (image_mono (Set.prod_mono (by
+      exact fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ ≤ 1) =>
         (show 1 - ε_g5 i₄ i₅ ≤ ‖z‖ ∧ ‖z‖ ≤ 1 from ⟨by linarith [hρ₄_eg5 i₄ i₅], hz.2⟩)) Subset.rfl)).trans (hεg5_in i₄ i₅)⟩,
     fun i₄ i₅ z hlo hlt => hδcol5_supp i₄ i₅ z 0 (by linarith [hρ₄_dcol5 i₄]) hlt (by rw [norm_zero]; exact (hδcol5_pos i₄).le),
     fun i₄ i₅ i₅' hne => (hδcol5_pw i₄ i₅ i₅' hne).mono
-      (image_mono (Set.prod_mono (fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ < 1) =>
+      (image_mono (Set.prod_mono (by
+      exact fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ < 1) =>
         (show 1 - δ_col5 i₄ ≤ ‖z‖ ∧ ‖z‖ ≤ 1 from ⟨by linarith [hρ₄_dcol5 i₄], hz.2.le⟩))
         (fun w (hw : w ∈ ({(0 : ℂ)} : Set ℂ)) => by rw [mem_singleton_iff.mp hw]; exact mem_closedBall_self (hδcol5_pos i₄).le)))
-      (image_mono (Set.prod_mono (fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ < 1) =>
+      (image_mono (Set.prod_mono (by
+      exact fun z (hz : 1 - 2 * (ρ₄ / 64) ≤ ‖z‖ ∧ ‖z‖ < 1) =>
         (show 1 - δ_col5 i₄ ≤ ‖z‖ ∧ ‖z‖ < 1 from ⟨by linarith [hρ₄_dcol5 i₄], hz.2⟩))
         (fun w (hw : w ∈ ({(0 : ℂ)} : Set ℂ)) => by rw [mem_singleton_iff.mp hw]; exact mem_closedBall_self (hδcol5_pos i₄).le)))⟩
 

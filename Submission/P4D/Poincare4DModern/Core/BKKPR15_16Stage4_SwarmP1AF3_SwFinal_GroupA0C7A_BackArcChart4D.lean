@@ -188,9 +188,12 @@ theorem swA0C7_psiBack_regular_and_overlap
       swA0C7_swarmParTorusMap_mem_ball4_openDom sgn hα hρ0 hρ (hPar_z z hz).1
     have hEqOn : Set.EqOn Ψ_back ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ F_euc) (swA0C7Uback L_p) :=
       fun z hz => (hPar_z z hz).2
-    obtain ⟨hPsi_cd, hPsi_bij⟩ := a0c7_regular_of_factor
+    -- Name the map in one way only: comparing its two spellings inside a membership would unfold all the formulas.
+    have hFeuc_cd' : ContDiffOn ℝ ∞ F_euc (swA0C7Uback L_p) := hFeuc_cd
+    have hFeuc_bij' : ∀ z ∈ swA0C7Uback L_p, Function.Bijective (fderiv ℝ F_euc z) := hFeuc_bij
+    obtain ⟨hPsi_cd, hPsi_bij⟩ := a0c7_regular_of_factor (F := F_euc)
       (OpenChart4D_A4.ofSmoothChart4D (Qv.Q.cornerChart l).chart (Qv.Q.cornerChart l).scale_four)
-      rfl rfl (swA0C7Uback_isOpen L_p) hFeuc_cd hFeuc_ball hFeuc_bij hEqOn
+      rfl rfl (swA0C7Uback_isOpen L_p) hFeuc_cd' hFeuc_ball hFeuc_bij' hEqOn
     have hPsi_inj : Set.InjOn Ψ_back (swA0C7Uback L_p) := fun z₁ hz₁ z₂ hz₂ hEq => by
       rw [hEqOn hz₁, hEqOn hz₂] at hEq
       have h1 := (Qv.Q.cornerChart l).chart.scaledEmbed_injOn (Qv.Q.cornerChart l).scale_four.le

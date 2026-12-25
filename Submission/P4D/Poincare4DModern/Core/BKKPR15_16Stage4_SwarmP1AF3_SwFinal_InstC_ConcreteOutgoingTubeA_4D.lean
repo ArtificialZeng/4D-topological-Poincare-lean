@@ -205,7 +205,9 @@ lemma swInstC_fst_norm_le (w : Euc4) : ‖(euc4ToEuc2Prod w).1‖ ≤ ‖w‖ :=
   nlinarith [norm_nonneg w, norm_nonneg (euc4ToEuc2Prod w).1, sq_nonneg ‖(euc4ToEuc2Prod w).2‖]
 
 lemma swInstC_finite_sameBase (l : Qv.Q.S.κ) : Finite {i : J_don // swInstC_base (Sel := Sel) i = l} :=
-  ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset fun (i : J_don) (hi : swInstC_base (Sel := Sel) i = l) => ⟨trivial, hi⟩).to_subtype
+  Set.Finite.to_subtype (s := {i : J_don | swInstC_base (Sel := Sel) i = l})
+    ((Set.finite_univ.prod (partnerBase_finite Sel l)).subset
+      fun (i : J_don) (hi : swInstC_base (Sel := Sel) i = l) => ⟨trivial, hi⟩)
 
 lemma swInstC_hdonThin_sub_thinPuncBox (i : J_don) {d : ℝ} (hd0 : 0 < d) (hd1 : d ≤ 1) :
     let H_don := (((R i.1).torus i.2).torusMap ∘ torusNormalScale (1 / 2)) ∘ torusChordMap

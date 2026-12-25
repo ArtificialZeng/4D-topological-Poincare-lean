@@ -493,7 +493,7 @@ theorem p1bStep3_uniEng_contract_pair_disjoint_pushOff
     rw [uniEngH2ReplaceLeafCaps_bodyCarrier]
     have hFr : Disjoint (Set.range (D₁ t).disc.framing) chPos.bodyCarrier :=
       (Disjoint.union_left (hD_disj_PosBody t)
-        (Set.disjoint_left.mpr fun _ hyU hyP => hyU.1.2 hyP)).mono_left (hD₁_rng t)
+        (Set.disjoint_left.mpr (by exact fun _ hyU hyP => hyU.1.2 hyP))).mono_left (hD₁_rng t)
     exact hFr.mono_left (union_subset
       (by rintro _ ⟨u, rfl⟩; exact ⟨(u, ⟨0, mem_closedBall_self zero_le_one⟩), rfl⟩)
       (by rintro _ ⟨p, rfl⟩; exact ⟨p.1, (D₁ t).disc.agrees_boundary p⟩))
@@ -516,7 +516,7 @@ theorem p1bStep3_uniEng_contract_pair_disjoint_pushOff
   have hD₂_disj_both : ∀ t, Disjoint (Set.range (D₂ t).disc.framing) (chNeg_h1.carrier ∪ chPos_h1.carrier) := fun t =>
     Disjoint.union_right
       ((Disjoint.union_left (hD₁_disj_Neg1 t)
-        (Set.disjoint_left.mpr fun _ hyU hyN => hyU.1.2 hyN)).mono_left (hD₂_rng t))
+        (Set.disjoint_left.mpr (by exact fun _ hyU hyN => hyU.1.2 hyN))).mono_left (hD₂_rng t))
       (hD₂_disj_Pos1 t)
   refine ⟨chNeg_h1, chPos_h1, D₂, hNeg1_st, hNeg1_body, hPos1_st, hPos1_body, ?_, ?_, hNeg1_carU, hPos1_carU,
     hNeg1_disj_Pos1, hNeg1_cpt, hPos1_cpt, ?_, ?_, hD₂_disj_both⟩
