@@ -3072,6 +3072,20 @@ lemma outerCollarMid_eq_region4 (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (
   · unfold outerCollarMid; dsimp only
     rw [dite_eq_right (by linarith), dite_eq_right (by linarith), dite_eq_right (not_le.mpr hzpos)]
 
+/-- Stated for an arbitrary map `e`, so that the kernel never unfolds the explicit formulas of a chart. -/
+private lemma continuous_mk_snd_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
+    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → β' × Subtype q} (he : Continuous e)
+    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).2.1) :
+    Continuous fun x => (⟨(e (g x)).2.1, hp x⟩ : Subtype p) :=
+  (continuous_subtype_val.comp (continuous_snd.comp (he.comp hg))).subtype_mk _
+
+/-- The same for the first component. -/
+private lemma continuous_mk_fst_of_comp {X' α' β' γ' : Type*} [TopologicalSpace X'] [TopologicalSpace α']
+    [TopologicalSpace β'] [TopologicalSpace γ'] {p q : γ' → Prop} {e : α' → Subtype q × β'} (he : Continuous e)
+    {g : X' → α'} (hg : Continuous g) (hp : ∀ x, p (e (g x)).1.1) :
+    Continuous fun x => (⟨(e (g x)).1.1, hp x⟩ : Subtype p) :=
+  (continuous_subtype_val.comp (continuous_fst.comp (he.comp hg))).subtype_mk _
+
 set_option maxHeartbeats 4000000 in
 lemma continuous_outerCollarMid (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (i : ι) :
     Continuous (A.outerCollarMid i) := by
@@ -3111,8 +3125,9 @@ lemma continuous_outerCollarMid (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (
     refine (A.continuous_loBeltExt i).comp (Continuous.prodMk ?_ ?_)
     · exact (((continuous_const.add (continuous_tOfAnnulus.comp continuous_subtype_val)).smul
         (hx_cont.comp continuous_subtype_val))).subtype_mk _
-    · exact (continuous_subtype_val.comp (continuous_snd.comp ((modelH2ToDiskCap (A.r_y_pos i)).continuous.comp
-        ((continuous_subtype_val.comp (continuous_qHalfOfAnnulus.comp continuous_subtype_val)).subtype_mk _)))).subtype_mk _
+    · refine continuous_mk_snd_of_comp (e := modelH2ToDiskCap (A.r_y_pos i))
+        (modelH2ToDiskCap (A.r_y_pos i)).continuous ?_ _
+      exact (continuous_subtype_val.comp (continuous_qHalfOfAnnulus.comp continuous_subtype_val)).subtype_mk _
   have hc₂ : ContinuousOn (A.outerCollarMid i) S₂ := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hfun : (S₂.domRestrict (A.outerCollarMid i)) = fun w : S₂ =>
@@ -3181,8 +3196,9 @@ lemma continuous_outerCollarMid (A : AlignedCap23Data W M₀ M_mid M₁ ι κ) (
       funext w; exact A.outerCollarMid_eq_region4 i w.1 w.2
     rw [hfun]
     refine (A.continuous_hiAttExt i).comp (Continuous.prodMk ?_ ?_)
-    · exact (continuous_subtype_val.comp (continuous_fst.comp ((modelH3ToDiskCap (A.r_x_pos i)).continuous.comp
-        ((continuous_subtype_val.comp (continuous_qHalfOfAnnulus.comp continuous_subtype_val)).subtype_mk _)))).subtype_mk _
+    · refine continuous_mk_fst_of_comp (e := modelH3ToDiskCap (A.r_x_pos i))
+        (modelH3ToDiskCap (A.r_x_pos i)).continuous ?_ _
+      exact (continuous_subtype_val.comp (continuous_qHalfOfAnnulus.comp continuous_subtype_val)).subtype_mk _
     · exact (((continuous_const.add (continuous_tOfAnnulus.comp continuous_subtype_val)).smul
         (hy_cont.comp continuous_subtype_val))).subtype_mk _
   have hcov : (Set.univ : Set Q4OuterAnnulus) ⊆ ((S₁ ∪ S₂) ∪ S₃) ∪ S₄ := by
