@@ -1690,7 +1690,7 @@ theorem exists_close3_glued_parTorus_family
       rw [close3SeamHomeo_torusThickMap]
       have hqeq : (((2 - ‖p.1.1.1‖) / 4) * ‖p.1.1.1‖⁻¹) • tgReflX2D b_q p.1.1.1 =
           (1 / 4 : ℝ) • tgReflX2D b_q p.1.1.1 := by rw [hu1]; norm_num
-      exact (hqeq ▸ hc).symm
+      rw [hqeq] at hc; exact hc.symm
     hseam_collar_eq := fun u v h1 h2 h3 =>
       let hc := hCollar u v h1 h2 h3; ⟨_, hc.1, hc.2.1, hc.2.2⟩
     hbasisA := fun p => by

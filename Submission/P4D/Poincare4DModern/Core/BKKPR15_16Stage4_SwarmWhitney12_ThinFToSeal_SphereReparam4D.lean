@@ -1005,9 +1005,10 @@ private lemma swarmW12_sphere_local_chart (g : CInfFramedSphere M K)
             funext fun z => Finset.sum_insert ha
           rw [this]; exact (hterm a).add ih
       exact hsum Finset.univ
-    refine Filter.inter_mem hsrc_nhds ?_
-    filter_upwards [hdet_cont.eventually (isOpen_ne.mem_nhds hdet_ne0)] with z hz
-    exact (swarmW12_det_ne_zero_iff_bijective _).mp hz
+    have hbij_nhds : {z | Function.Bijective (fderiv ℝ (c₀ ∘ sphereLocalFramedMap4D g y) z)} ∈ 𝓝 z₀ := by
+      filter_upwards [hdet_cont.eventually (isOpen_ne.mem_nhds hdet_ne0)] with z hz
+      exact (swarmW12_det_ne_zero_iff_bijective _).mp hz
+    exact Filter.inter_mem hsrc_nhds hbij_nhds
   obtain ⟨r_b, hr_pos, hBsub⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hU_nhds hW_nhds)
   have hBbij : ∀ z ∈ Metric.ball z₀ r_b,
       Function.Bijective (fderiv ℝ (chartAt Euc4 (sphereLocalFramedMap4D g y z) ∘
@@ -1694,8 +1695,9 @@ theorem swarmW12_sphere_reparam_of_range_eq
       have hmaps : ∀ᶠ z in 𝓝 y, ψFun z ∈ Bx := by
         have hYnear : ∀ᶠ z in 𝓝[≠] y, z ∈ Y := by
           rw [eventually_nhdsWithin_iff]
-          filter_upwards [(hYc_fin.sdiff.isClosed.isOpen_compl).mem_nhds (fun h => h.2 rfl)] with z hz hzne
-          by_contra hny; exact hz ⟨hny, fun h => hzne h.symm⟩
+          filter_upwards [((hYc_fin.sdiff (t := {y})).isClosed.isOpen_compl).mem_nhds
+            (fun h => h.2 (Set.mem_singleton y))] with z hz hzne
+          by_contra hny; exact hz ⟨hny, hzne⟩
         have h1 : ∀ᶠ z in 𝓝[≠] y, ψFun z ∈ Bx := by
           filter_upwards [hspec, hYnear] with z hz hzY; rwa [hψ_on_Y hzY]
         rw [eventually_nhdsWithin_iff] at h1

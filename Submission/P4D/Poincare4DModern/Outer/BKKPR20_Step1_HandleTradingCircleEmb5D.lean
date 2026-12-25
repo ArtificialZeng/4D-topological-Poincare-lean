@@ -1401,7 +1401,7 @@ private lemma push_timeDep_vf_5d
             rwa [heq] at h1
           have hcompF : HasFDerivAt (fun u : Euc4 => ψ_loc (u, F x))
               ((fderiv ℝ ψ_loc (e₄ (π_M4 x), F x)).comp (ContinuousLinearMap.inl ℝ Euc4 ℝ)) (e₄ (π_M4 x)) :=
-            hdiff_ψ.hasFDerivAt.comp (e₄ (π_M4 x)) hinl
+            HasFDerivAt.comp (g := ψ_loc) (f := fun u : Euc4 => (u, F x)) (e₄ (π_M4 x)) hdiff_ψ.hasFDerivAt hinl
           exact (HasFDerivAt.hasMFDerivAt hcompF).mfderiv
         rw [hfd_slice]
         change fderiv ℝ ψ_loc (e₄ (π_M4 x), F x) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ (π_M4 x) v, 0) = _
@@ -1878,7 +1878,7 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
           rwa [heq] at h1
         have hcompF : HasFDerivAt (fun u : Euc4 => ψ_loc (u, s))
             ((fderiv ℝ ψ_loc (e₄ y₀, s)).comp (ContinuousLinearMap.inl ℝ Euc4 ℝ)) (e₄ y₀) :=
-          hψloc_diff.hasFDerivAt.comp (e₄ y₀) hinl
+          HasFDerivAt.comp (g := ψ_loc) (f := fun u : Euc4 => (u, s)) (e₄ y₀) hψloc_diff.hasFDerivAt hinl
         exact (HasFDerivAt.hasMFDerivAt hcompF).mfderiv
       rw [hfd_slice]
       change fderiv ℝ ψ_loc (e₄ y₀, s) (mfderiv (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) e₄ y₀ v, 0) = _
