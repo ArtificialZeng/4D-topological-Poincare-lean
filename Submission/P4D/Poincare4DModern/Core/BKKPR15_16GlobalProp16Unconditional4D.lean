@@ -2537,9 +2537,9 @@ lemma IsAlgebraicallyBalanced.unordered_of_symmetric {X : Type*} {S : Set (X × 
   -- Cardinality count: `2 * |S_half^+| = |S^+| = |S^-| = 2 * |S_half^-|`!
   have hfin_half : S_half.Finite := hS.1.subset hsub
   have : Fintype {p : X × X // p ∈ S ∧ sgn p = 1} := (hS.1.subset fun _ h => (by exact h.1)).fintype
-  have : Fintype {p : X × X // p ∈ S ∧ sgn p = -1} := (hS.1.subset fun _ h => h.1).fintype
-  have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = 1} := (hfin_half.subset fun _ h => h.1).fintype
-  have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = -1} := (hfin_half.subset fun _ h => h.1).fintype
+  have : Fintype {p : X × X // p ∈ S ∧ sgn p = -1} := (hS.1.subset fun _ h => (by exact h.1)).fintype
+  have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = 1} := (hfin_half.subset fun _ h => (by exact h.1)).fintype
+  have : Fintype {p : X × X // p ∈ S_half ∧ sgn p = -1} := (hfin_half.subset fun _ h => (by exact h.1)).fintype
   have hcard_eq_S :
       Fintype.card {p : X × X // p ∈ S ∧ sgn p = 1} =
       Fintype.card {p : X × X // p ∈ S ∧ sgn p = -1} :=
