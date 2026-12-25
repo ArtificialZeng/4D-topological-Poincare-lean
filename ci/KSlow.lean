@@ -13,15 +13,20 @@ def ms (type value : Expr) : MetaM Nat := do
   let decl : Declaration ← if ← isProp type then pure (.thmDecl { name := `kslow_tmp, levelParams := s, type, value })
     else pure (.opaqueDecl { name := `kslow_tmp, levelParams := s, type, value, isUnsafe := false, all := [`kslow_tmp] })
   let t0 ← IO.monoMsNow
-  -- The kernel compares its limit with everything this thread has used so far.
-  let hb := (← IO.getNumHeartbeats) + 25000000
-  let r := env.addDeclCore (USize.ofNat hb) 100000 decl none
+  -- Stop after 5 s of wall time: heartbeats hardly grow while real numbers are being unfolded.
+  let tk ← IO.CancelToken.new
+  let _ ← IO.asTask (prio := .dedicated) do
+    for _ in [0:50] do IO.sleep 100
+    tk.set
+  let hb := (← IO.getNumHeartbeats) + 1000000000
+  let r := env.addDeclCore (USize.ofNat hb) 100000 decl (some tk)
   let dt := (← IO.monoMsNow) - t0
   if dt > 20000 then say m!"(one test took {dt} ms)"
   match r with
   | .ok e => if e.contains `kslow_tmp then return (← IO.monoMsNow) - t0 else return 0
   | .error .deterministicTimeout => return 999999
   | .error .deepRecursion => return 888888
+  | .error .interrupted => return 777777
   | .error e => say m!"kernel: {e.toMessageData {}}"; return 0
 def test (e : Expr) (expected? : Option Expr := none) : MetaM Nat := do
   let type ← match expected? with | some t => pure t | none => inferType e
@@ -83,7 +88,18 @@ def run (n : Name) (lim : Nat := 3000) : MetaM Unit := withOptions (fun o => (o.
   let some c := (← getEnv).find? n | throwError "no {n}"
   let some v := c.value? (allowOpaque := true) | throwError "no value"
   let t ← ms c.type v
-  if t > lim then say m!"{n}: total {t} ms"; go lim 0 v
+  if t > lim then
+    say m!"{n}: total {t} ms"
+    -- walk through the leading binders, keeping the stated type
+    let rec root (e ty : Expr) : MetaM Unit := do
+      match e, ty with
+      | .lam n d b bi, .forallE _ _ tb _ => withLocalDecl n bi d fun x => root (b.instantiate1 x) (tb.instantiate1 x)
+      | .mdata _ b, _ => root b ty
+      | .letE .., _ => go lim 0 e
+      | _, _ =>
+        if (← test e) > lim then go lim 0 e
+        else say m!"@@MISMATCH root\nstated: {ty}\nproved: {← inferType e}\nterm: {e}"
+    root v c.type
 end KSlow
 namespace KSlow
 open Lean Meta
