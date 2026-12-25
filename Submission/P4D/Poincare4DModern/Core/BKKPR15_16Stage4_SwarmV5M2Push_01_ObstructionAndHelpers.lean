@@ -227,7 +227,7 @@ theorem swarmV5M2_own_body_rigidity
     obtain ⟨u_out, huU, huNotE⟩ := Set.not_subset.mp hnot
     have hcov : U_dom ⊆ E ∪ (U_dom \ E) := fun u hu => by
       by_cases h : u ∈ E; exact Or.inl h; exact Or.inr ⟨hu, h⟩
-    have hne1 : (U_dom ∩ E).Nonempty := hE_ne.mono fun u hu => ⟨hu.1, hu⟩
+    have hne1 : (U_dom ∩ E).Nonempty := hE_ne.mono fun u hu => ⟨(by exact hu.1), hu⟩
     have hne2 : (U_dom ∩ (U_dom \ E)).Nonempty := ⟨u_out, huU, huU, huNotE⟩
     have hdisj : Disjoint E (U_dom \ E) := Set.disjoint_left.mpr fun _ h1 h2 => h2.2 h1
     obtain ⟨w, _, hwE, hwNotE⟩ := hU_conn.isPreconnected E (U_dom \ E) hE_open hE_compl_open hcov hne1 hne2
@@ -384,7 +384,8 @@ lemma swarmV5M2_locallyFinite_finite_inter_compact {α : Type*}
     intro x _
     obtain ⟨U, hU_nhds, hU_fin⟩ := hf x
     obtain ⟨V, hVU, hVo, hxV⟩ := _root_.mem_nhds_iff.mp hU_nhds
-    exact ⟨V, hVo, hxV, hU_fin.subset fun i hi => hi.mono fun z hz => ⟨hz.2, hVU hz.1⟩⟩
+    exact ⟨V, hVo, hxV, hU_fin.subset fun i hi =>
+      Set.Nonempty.mono (s := V ∩ f i) (t := f i ∩ U) (fun z hz => ⟨hz.2, hVU hz.1⟩) hi⟩
   choose U hVo hxU hUfin using fun x : C => hcov x.1 x.2
   obtain ⟨s, hs⟩ := hC.elim_finite_subcover (fun x : C => U x) (fun x => hVo x)
     fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hxU ⟨x, hx⟩⟩

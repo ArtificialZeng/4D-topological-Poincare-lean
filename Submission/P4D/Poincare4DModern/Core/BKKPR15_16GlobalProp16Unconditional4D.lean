@@ -6147,7 +6147,8 @@ private lemma locallyFinite_finite_inter_compact {X ι : Type*} [TopologicalSpac
     intro x _
     obtain ⟨U, hU_nhds, hU_fin⟩ := hf x
     obtain ⟨V, hVU, hV_open, hxV⟩ := _root_.mem_nhds_iff.mp hU_nhds
-    exact ⟨V, hV_open, hxV, hU_fin.subset fun i hi => hi.mono fun z hz => ⟨(by exact hz.2), hVU (by exact hz.1)⟩⟩
+    exact ⟨V, hV_open, hxV, hU_fin.subset fun i hi =>
+      Set.Nonempty.mono (s := V ∩ f i) (t := f i ∩ U) (fun z hz => ⟨hz.2, hVU hz.1⟩) hi⟩
   choose U hU_open hxU hU_fin using fun x : C => hcov x.1 x.2
   obtain ⟨s, hs⟩ := hC.elim_finite_subcover (fun x : C => U x) (fun x => hU_open x) fun x hx =>
     Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hxU ⟨x, hx⟩⟩

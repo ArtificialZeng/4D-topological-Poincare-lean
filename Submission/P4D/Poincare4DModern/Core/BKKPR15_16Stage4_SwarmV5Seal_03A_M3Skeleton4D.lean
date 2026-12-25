@@ -367,7 +367,8 @@ private lemma swarmV5Seal_locallyFinite_finite_inter_compact {α : Type*}
     intro x _
     obtain ⟨U, hU_nhds, hU_fin⟩ := hf x
     obtain ⟨V, hVU, hVo, hxV⟩ := _root_.mem_nhds_iff.mp hU_nhds
-    exact ⟨V, hVo, hxV, hU_fin.subset fun i hi => hi.mono fun z hz => ⟨hz.2, hVU hz.1⟩⟩
+    exact ⟨V, hVo, hxV, hU_fin.subset fun i hi =>
+      Set.Nonempty.mono (s := V ∩ f i) (t := f i ∩ U) (fun z hz => ⟨hz.2, hVU hz.1⟩) hi⟩
   choose U hVo hxU hUfin using fun x : C => hcov x.1 x.2
   obtain ⟨s, hs⟩ := hC.elim_finite_subcover (fun x : C => U x) (fun x => hVo x)
     fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hxU ⟨x, hx⟩⟩

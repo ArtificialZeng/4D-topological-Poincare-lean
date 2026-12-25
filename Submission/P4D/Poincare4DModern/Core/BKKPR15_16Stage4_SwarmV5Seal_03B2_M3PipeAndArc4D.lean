@@ -753,6 +753,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc
         · exact contDiff_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 4)).contDiff.sub contDiff_const)
         · exact contDiff_const.mul ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff.sub contDiff_const))
     exact hp_cd.comp_contDiffOn hcomp_cd
+  have hU₀_pre : U₀ ⊆ discCoreMap4D W₀ ⁻¹' imgB4 := fun y hy => hy.1.2
   have hU₀_open : IsOpen U₀ := by
     have h1 : IsOpen (Metric.ball (0 : Euc 2) (7 / 16) ∩ (discCoreMap4D W₀ ⁻¹' imgB4)) :=
       isOpen_ball.inter hW₀_open_pre
@@ -842,7 +843,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc
     have hev : (fun y => cInv (discCoreMap4D W₀ y)) =ᶠ[𝓝 x] (fun y => qPt (g y)) :=
       Filter.eventually_of_mem (hU₀_open.mem_nhds hx) fun y hy => (hU₀_qPt y hy).1
     have hg_diff : DifferentiableAt ℝ g x :=
-      ((hg_cd_pre.mono (fun y hy => hy.1.2)).contDiffAt (hU₀_open.mem_nhds hx)).differentiableAt (by simp)
+      ((hg_cd_pre.mono hU₀_pre).contDiffAt (hU₀_open.mem_nhds hx)).differentiableAt (by simp)
     have hq_diff : DifferentiableAt ℝ qPt (g x) := hqPt_cd.differentiable (by simp) (g x)
     have hfd_eq : fderiv ℝ (fun y => cInv (discCoreMap4D W₀ y)) x =
         (fderiv ℝ qPt (g x)).comp (fderiv ℝ g x) := by
@@ -937,7 +938,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc
   have hU4_open : IsOpen U4 := hU₀_open.preimage (continuous_fst.comp euc4ProdCLE.continuous)
   have hG4_cd : ContDiffOn ℝ ∞ G4 U4 :=
     euc4ProdCLE.symm.contDiff.comp_contDiffOn
-      (((hg_cd_pre.mono fun x hx => hx.1.2).comp
+      (((hg_cd_pre.mono hU₀_pre).comp
         (contDiff_fst.comp euc4ProdCLE.contDiff).contDiffOn fun _ hz => hz).prodMk
         (contDiff_snd.comp euc4ProdCLE.contDiff).contDiffOn)
   have hG4_inj : Set.InjOn G4 U4 := fun z₁ hz₁ z₂ hz₂ hEq => by
@@ -948,7 +949,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc
     exact congrArg euc2ProdToEuc4 (Prod.ext (hg_inj hz₁ hz₂ h1) h2)
   have hG4_bij : ∀ z ∈ U4, Function.Bijective (fderiv ℝ (chartAt Euc4 (G4 z) ∘ G4) z) := fun z hz => by
     have hgd : DifferentiableAt ℝ g (euc4ToEuc2Prod z).1 :=
-      ((hg_cd_pre.mono fun x hx => hx.1.2).contDiffAt (hU₀_open.mem_nhds hz)).differentiableAt (by simp)
+      ((hg_cd_pre.mono hU₀_pre).contDiffAt (hU₀_open.mem_nhds hz)).differentiableAt (by simp)
     have hfd : HasFDerivAt G4
         (euc2ProdToEuc4CLM.comp (((fderiv ℝ g (euc4ToEuc2Prod z).1).comp euc4FstCLM).prod euc4SndCLM)) z :=
       euc2ProdToEuc4CLM.hasFDerivAt.comp z ((hgd.hasFDerivAt.comp z euc4FstCLM.hasFDerivAt).prodMk euc4SndCLM.hasFDerivAt)
@@ -1002,7 +1003,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc
         euc4ProdCLE.symm.contDiff.comp (contDiff_id.prodMk contDiff_const)
       exact (contDiff_fst.comp euc4ProdCLE.contDiff).comp_contDiffOn
         (he4_cd.comp hinc.contDiffOn he4_src)
-    cd_inv := hg_cd_pre.mono fun x hx => hx.1.2
+    cd_inv := hg_cd_pre.mono hU₀_pre
     maps_to := by
       ext x; constructor
       · rintro ⟨u, hu, rfl⟩; exact he_mem_U₀ u hu

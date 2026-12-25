@@ -103,11 +103,13 @@ theorem swarmV5FinalM3_etaFill_zero_headroom_obstruction
     {p | 0 ≤ p.2 ∧ p.2 ≤ p.1 ∧ p.1 ≤ c ∧ η_fill (toH p.2) ≤ max p.2 (p.1 - p.2)}
   have hBadPair_cpt : IsCompact BadPair := by
     refine ((isCompact_Icc (a := (0 : ℝ)) (b := c)).prod (isCompact_Icc (a := (0 : ℝ)) (b := c))).of_isClosed_subset ?_ ?_
-    · refine ((isClosed_le continuous_const continuous_snd).inter
-        ((isClosed_le continuous_snd continuous_fst).inter
-          ((isClosed_le continuous_fst continuous_const).inter ?_)))
-      exact isClosed_le (η_fill.continuous_toFun.comp (htoH_cont.comp continuous_snd))
-        (continuous_snd.max (continuous_fst.sub continuous_snd))
+    · have h₁ : IsClosed {p : ℝ × ℝ | 0 ≤ p.2} := isClosed_le continuous_const continuous_snd
+      have h₂ : IsClosed {p : ℝ × ℝ | p.2 ≤ p.1} := isClosed_le continuous_snd continuous_fst
+      have h₃ : IsClosed {p : ℝ × ℝ | p.1 ≤ c} := isClosed_le continuous_fst continuous_const
+      have h₄ : IsClosed {p : ℝ × ℝ | η_fill (toH p.2) ≤ max p.2 (p.1 - p.2)} :=
+        isClosed_le (η_fill.continuous_toFun.comp (htoH_cont.comp continuous_snd))
+          (continuous_snd.max (continuous_fst.sub continuous_snd))
+      exact h₁.inter (h₂.inter (h₃.inter h₄))
     · rintro ⟨u, x⟩ ⟨hx0, hxu, huc, _⟩
       exact ⟨⟨hx0.trans hxu, huc⟩, ⟨hx0, hxu.trans huc⟩⟩
   let Bad : Set ℝ := Prod.fst '' BadPair

@@ -32,11 +32,13 @@ theorem cdxAstra25_full_donor_hit_angles
     (θ φ : BoundaryS1) (v : ClosedD2) (z : ClosedD2)
     (hh : (Qv.Q.S.whitney m).core z = T.torusMap (torusThickMap θ.1 φ.1 v.1)) :
     m = k ∧ θ.1 = torusBaseE0 ∧ φ.1 = torusBaseE0 := by
-  let u := torusThickMap θ.1 φ.1 v.1
+  -- `u` is a plain variable here, so that comparisons never unfold the torus map.
+  obtain ⟨u,hud⟩ : ∃ u, u = torusThickMap θ.1 φ.1 v.1 := ⟨_,rfl⟩
+  rw [← hud] at hh
   have hθ := mem_sphere_zero_iff_norm.mp θ.2
   have hφ := mem_sphere_zero_iff_norm.mp φ.2
   have hv := mem_closedBall_zero_iff.mp v.2
-  have hu : u ∈ swarmFullThickTorus4D := ⟨_,_,_,hθ,hφ,hv,rfl⟩
+  have hu : u ∈ swarmFullThickTorus4D := by rw [hud]; exact ⟨_,_,_,hθ,hφ,hv,rfl⟩
   have hw : T.torusMap u ∈ Set.range (Qv.Q.S.whitney m).core := ⟨z,hh⟩
   have hmk : m = k := by
     by_contra hn
@@ -48,7 +50,8 @@ theorem cdxAstra25_full_donor_hit_angles
   have he' := (Qv.Q.cornerChart k).chart.scaledEmbed_injOn (Qv.Q.cornerChart k).scale_four.le hw4
     (Metric.ball_subset_closedBall (Metric.ball_subset_ball (by norm_num : (2:ℝ) ≤ 4)
       (swarmParTorusMap_mem_ball2 sgn ha hr hr' hu))) he
-  exact ⟨rfl,(swarmParTorusMap_mem_whitneyQuarter_iff sgn ha hr hr' hθ hφ hv).mp (he' ▸ hwQ)⟩
+  rw [he',hud] at hwQ
+  exact ⟨rfl,(swarmParTorusMap_mem_whitneyQuarter_iff sgn ha hr hr' hθ hφ hv).mp hwQ⟩
 
 /-- For sufficiently small positive offsets the complete donor zero sheet
 has exactly one ordered intersection with the Whitney family. Its actual
