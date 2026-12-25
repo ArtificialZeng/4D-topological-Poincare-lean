@@ -47,8 +47,9 @@ lemma sphereRadius_M_B
     {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
     {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
     (W : V0Round1WitnessV2 η_fill Qv hLift S1 S2_r1) :
-    (sphereRadius W).M_B = W.M_B :=
-  V0Round1WitnessV2Gen.widen_M_B _ W
+    (sphereRadius W).M_B = W.M_B := by
+  unfold sphereRadius
+  exact V0Round1WitnessV2Gen.widen_M_B _ W
 
 private theorem nearGA
     {η_fill : ControlRadius}

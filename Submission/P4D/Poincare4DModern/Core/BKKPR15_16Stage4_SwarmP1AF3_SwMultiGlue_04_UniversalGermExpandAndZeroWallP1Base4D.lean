@@ -230,7 +230,9 @@ theorem swMultiGlue04_universal_chart_pointHit_to_fullFramed_germ
           rw [← hphz_eq]; show phz.symm (phz z) ∈ ph.source
           rw [phz.left_inv (hFz_cd.mem_toOpenPartialHomeomorph_source hfdz (by simp))]; exact hz_src⟩
       filter_upwards [hopen.mem_nhds hmem] with w ⟨_, hw_t, hw_s⟩
-      have h1 : ph (phz.symm w) = w := by change (ch ∘ F) (phz.symm w) = w; exact phz.right_inv hw_t
+      have h1 : ph (phz.symm w) = w :=
+        (congrFun (hF_ch_cd.toOpenPartialHomeomorph_coe hfd_f (by simp)) _).trans
+          ((congrFun (hFz_cd.toOpenPartialHomeomorph_coe hfdz (by simp)) _).symm.trans (phz.right_inv hw_t))
       calc ph.symm w = ph.symm (ph (phz.symm w)) := congrArg ph.symm h1.symm
         _ = phz.symm w := ph.left_inv hw_s
     exact (hcd_loc.congr_of_eventuallyEq hEv_loc).contDiffWithinAt

@@ -88,8 +88,9 @@ lemma swV3BSub32_witnessV2_to_sphereRadius_M_B
     {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
     {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
     (W : V0Round1WitnessV2 η_fill Qv hLift S1 S2_r1) :
-    (swV3BSub32_witnessV2_to_sphereRadius W).M_B = W.M_B :=
-  V0Round1WitnessV2Gen.widen_M_B _ W
+    (swV3BSub32_witnessV2_to_sphereRadius W).M_B = W.M_B := by
+  unfold swV3BSub32_witnessV2_to_sphereRadius
+  exact V0Round1WitnessV2Gen.widen_M_B _ W
 
 /-- Self-contained `(9/20) * R`-shell `V3B` Stage-2 `GA` `b_B`-free cap bundle from bare
 `V0Round1WitnessV2` + `CdxAstraV3BStagePaths`. -/

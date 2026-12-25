@@ -3099,8 +3099,8 @@ private lemma capAAffine_coords (x : Euc4) :
     capAAffine x = WithLp.toLp 2 ![(1 / 4 : ℝ) * x 0, (1 / 4 : ℝ) * x 1,
       1 / 4 + (1 / 16 : ℝ) * x 2, (1 / 16 : ℝ) * x 3] := by
   ext i; fin_cases i
-  · rfl
-  · rfl
+  · change (1 / 4 : ℝ) * x 0 = (1 / 4 : ℝ) * x 0; rfl
+  · change (1 / 4 : ℝ) * x 1 = (1 / 4 : ℝ) * x 1; rfl
   · change (1 / 4 : ℝ) * 1 + (1 / 16 : ℝ) * x 2 = 1 / 4 + (1 / 16 : ℝ) * x 2; ring
   · change (1 / 4 : ℝ) * 0 + (1 / 16 : ℝ) * x 3 = (1 / 16 : ℝ) * x 3; ring
 
@@ -3110,8 +3110,8 @@ private lemma capBAffine_coords (x : Euc4) :
   ext i; fin_cases i
   · change (1 / 2 : ℝ) * 1 + (1 / 16 : ℝ) * x 2 = 1 / 2 + (1 / 16 : ℝ) * x 2; ring
   · change (1 / 2 : ℝ) * 0 + (1 / 16 : ℝ) * x 3 = (1 / 16 : ℝ) * x 3; ring
-  · rfl
-  · rfl
+  · change (1 / 4 : ℝ) * x 0 = (1 / 4 : ℝ) * x 0; rfl
+  · change (1 / 4 : ℝ) * x 1 = (1 / 4 : ℝ) * x 1; rfl
 
 private lemma handleToEuc4_coords (p : StandardHandle) :
     handleToEuc4 p = WithLp.toLp 2 ![(p.1 : Euc 2) 0, (p.1 : Euc 2) 1,
@@ -6357,8 +6357,8 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
       match n with
       | 0 => False
       | k + 1 =>
-          (∃ hb : b₁ = stdHandleEuc4.subHandleA.1, s = hb ▸ linkedGropeA k) ∨
-          (∃ hb : b₁ = stdHandleEuc4.subHandleB.1, s = hb ▸ linkedGropeB k)
+          (∃ _ : b₁ = stdHandleEuc4.subHandleA.1, HEq s (linkedGropeA k)) ∨
+          (∃ _ : b₁ = stdHandleEuc4.subHandleB.1, HEq s (linkedGropeB k))
   have hBody_subN : G_sep0.body.thickening ⊆ N :=
     fun _ hx => (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by norm_num)))
       (mem_ball_2_of_mem_stdCarrier hx)
@@ -6369,9 +6369,9 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
     union_subset (iUnion_subset fun _ => linkedGropeA_subset_ball_34 0)
       (iUnion_subset fun _ => linkedGropeB_subset_ball_34 0)
   have hInvA0 : ∀ j : Fin G_sep0.body.genus, SideInv (G_sep0.sideA j) :=
-    fun _ => Or.inl ⟨rfl, rfl⟩
+    fun _ => Or.inl ⟨rfl, HEq.rfl⟩
   have hInvB0 : ∀ j : Fin G_sep0.body.genus, SideInv (G_sep0.sideB j) :=
-    fun _ => Or.inr ⟨rfl, rfl⟩
+    fun _ => Or.inr ⟨rfl, HEq.rfl⟩
   have hbA_ne_bB : stdHandleEuc4.subHandleA.1 ≠ stdHandleEuc4.subHandleB.1 := by
     intro hEq
     have hdisj := stdHandleEuc4.genus1ThickenedSurface.basis_pairwiseDisjoint
@@ -6418,13 +6418,13 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
           have hAeq : sideA = fun _ => linkedGropeA a₀ := by
             funext j
             rcases hIA j with ⟨hb, hs⟩ | ⟨hb, _⟩
-            · exact hs
+            · exact eq_of_heq hs
             · exact False.elim (hbA_ne_bB hb)
           have hBeq : sideB = fun _ => linkedGropeB b₀ := by
             funext j
             rcases hIB j with ⟨hb, _⟩ | ⟨hb, hs⟩
             · exact False.elim (hbA_ne_bB hb.symm)
-            · exact hs
+            · exact eq_of_heq hs
           subst hAeq; subst hBeq
           refine ⟨heightRaisingInputLinkedOrig a₀ b₀, ?_, ?_⟩
           · intro j
@@ -6433,7 +6433,7 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
             change ((linkedGropeA a₀).applyRetube _).carrier ⊆ N_hi ∧
               @SideInv stdHandleEuc4.subHandleA.1 (a₀ + 1) ((linkedGropeA a₀).applyRetube _)
             rw [hret]
-            exact ⟨linkedGropeA_subset_ball_34 a₀, Or.inl ⟨rfl, rfl⟩⟩
+            exact ⟨linkedGropeA_subset_ball_34 a₀, Or.inl ⟨rfl, HEq.rfl⟩⟩
           · intro j
             have hretB : (linkedGropeB b₀).applyRetube ((heightRaisingInputLinkedOrig a₀ b₀).sepInput.retB j) =
                 linkedGropeB b₀ := applyRetube_idTopCapRetube4D _ _
@@ -6451,17 +6451,17 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
                   (Nat.add_comm (a₀ + 1) (b₀ + 1)) (linkedGropeB (a₀ + 1 + b₀)))
             exact ⟨hcar.symm ▸ linkedGropeB_subset_ball_34 (a₀ + 1 + b₀),
               hside.symm ▸ hSideInv_cast (Nat.add_comm (a₀ + 1) (b₀ + 1))
-                (linkedGropeB (a₀ + 1 + b₀)) (Or.inr ⟨rfl, rfl⟩)⟩
+                (linkedGropeB (a₀ + 1 + b₀)) (Or.inr ⟨rfl, HEq.rfl⟩)⟩
         · -- Swapped orientation: `body = outerBodyEuc4.swapBasis`!
           have hAeq : sideA = fun _ => linkedGropeB a₀ := by
             funext j
             rcases hIA j with ⟨hb, _⟩ | ⟨hb, hs⟩
             · exact False.elim (hbA_ne_bB hb.symm)
-            · exact hs
+            · exact eq_of_heq hs
           have hBeq : sideB = fun _ => linkedGropeA b₀ := by
             funext j
             rcases hIB j with ⟨hb, hs⟩ | ⟨hb, _⟩
-            · exact hs
+            · exact eq_of_heq hs
             · exact False.elim (hbA_ne_bB hb)
           subst hAeq; subst hBeq
           refine ⟨heightRaisingInputLinkedSwap a₀ b₀, ?_, ?_⟩
@@ -6471,7 +6471,7 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
             change ((linkedGropeB a₀).applyRetube _).carrier ⊆ N_hi ∧
               @SideInv stdHandleEuc4.subHandleB.1 (a₀ + 1) ((linkedGropeB a₀).applyRetube _)
             rw [hret]
-            exact ⟨linkedGropeB_subset_ball_34 a₀, Or.inr ⟨rfl, rfl⟩⟩
+            exact ⟨linkedGropeB_subset_ball_34 a₀, Or.inr ⟨rfl, HEq.rfl⟩⟩
           · intro j
             have hretB : (linkedGropeA b₀).applyRetube ((heightRaisingInputLinkedSwap a₀ b₀).sepInput.retB j) =
                 linkedGropeA b₀ := applyRetube_idTopCapRetube4D _ _
@@ -6489,19 +6489,19 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
                   (Nat.add_comm (a₀ + 1) (b₀ + 1)) (linkedGropeA (a₀ + 1 + b₀)))
             exact ⟨hcar.symm ▸ linkedGropeA_subset_ball_34 (a₀ + 1 + b₀),
               hside.symm ▸ hSideInv_cast (Nat.add_comm (a₀ + 1) (b₀ + 1))
-                (linkedGropeA (a₀ + 1 + b₀)) (Or.inl ⟨rfl, rfl⟩)⟩
+                (linkedGropeA (a₀ + 1 + b₀)) (Or.inl ⟨rfl, HEq.rfl⟩)⟩
   have hConInv : ∀ {b₁ : FramedDiskBoundary Euc4 ∅} {m : ℕ} (G : EmbeddedCappedGrope4D b₁ (m + 1)),
       G.carrier ⊆ N_hi → @SideInv b₁ (m + 2) G →
       ∃ R : TopStageContraction4D N_hi G,
         @SideInv b₁ (m + 1) (G.applyContraction R) := by
     intro b₁ m G _ hI
-    rcases hI with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    rcases hI with ⟨rfl, hG⟩ | ⟨rfl, hG⟩ <;> obtain rfl := eq_of_heq hG
     · refine ⟨contractLinkedGropeA m, ?_⟩
       rw [applyContraction_contractLinkedGropeA m]
-      exact Or.inl ⟨rfl, rfl⟩
+      exact Or.inl ⟨rfl, HEq.rfl⟩
     · refine ⟨contractLinkedGropeB m, ?_⟩
       rw [applyContraction_contractLinkedGropeB m]
-      exact Or.inr ⟨rfl, rfl⟩
+      exact Or.inr ⟨rfl, HEq.rfl⟩
   have hTrans_hit : ∀ _ : Unit, p_trans ∈ Trans ∧ p_trans ∈ G_sep0.body.coreSurface := fun _ => by
     refine ⟨⟨basePointS2Euc4, by ext i; fin_cases i <;> simp [basePointS2Euc4, p_trans]⟩, Or.inr ⟨?_, ?_⟩⟩
     · have hsq : ‖(euc4ToEuc2Prod p_trans).1‖ ^ 2 = (3 / 4 : ℝ) ^ 2 := by
@@ -6532,13 +6532,13 @@ theorem nonvacuity_bkkpr17_intersecting_caps_to_height5_and_contraction_euc4 :
   have hsubA_eq : subA = fun _ => linkedGropeA 4 := by
     funext j
     rcases hsubA_inv j with ⟨hb, hs⟩ | ⟨hb, _⟩
-    · exact hs
+    · exact eq_of_heq hs
     · exact False.elim (hbA_ne_bB hb)
   have hsubB_eq : subB = fun _ => linkedGropeB 4 := by
     funext j
     rcases hsubB_inv j with ⟨hb, _⟩ | ⟨hb, hs⟩
     · exact False.elim (hbA_ne_bB hb.symm)
-    · exact hs
+    · exact eq_of_heq hs
   let G_5 : EmbeddedCappedGrope4D stdBdryEuc4 5 := .step outerBodyEuc4 subA subB
   -- Step (3): Construct explicit `TopStageContractionCharts4D N G_5` (32 leaves!) and run Part 3
   -- (`bkkpr_lemma17_7_sequential_contraction_4d`) directly on `G_5`!
