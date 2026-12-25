@@ -843,8 +843,12 @@ private theorem s1n_build_single_glued_neck
     have hι_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) 0 :=
       (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff.contMDiffAt
     have hf_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞
-        (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) 0 :=
-      hT_cd.comp (0 : Euc 2) hι_cd
+        (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) 0 := by
+      have hcomp_eq : (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) =
+          ((T_end false).torusMap ∘ torusChordMap) ∘ fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2)) := rfl
+      rw [hcomp_eq]
+      exact ContMDiffAt.comp (g := (T_end false).torusMap ∘ torusChordMap)
+        (f := fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) (0 : Euc 2) hT_cd hι_cd
     have hwl_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D Wl) (Φ (WithLp.toLp 2 ![1, 0])) :=
       (Wl.contMDiff_extMap.comp
         (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff).contMDiffAt
@@ -2595,10 +2599,11 @@ private theorem v0d_exists_swarmTorusStage1NeckHandoff_extSplit_closedLoc_raw
       · have htm : (S1.t k).torusMap j = (BN t).G.torusMap (ρ' k).1 := dite_eq_left h
         rw [htm]
         exact (BN t).himg_split_516 (ρ' k).2.1 (hρ'_rmax k j h)
-      · have htm : (S1.t k).torusMap j = (BN t).G.torusMap (ρ' k).1 := dite_eq_left h
-        have hdom : (S1.t k).torusOpenDom j = (BN t).G.torusOpenDom (ρ' k).1 := dite_eq_left h
+      · have htm : (S1.t k).torusMap j = (BN ⟨⟨k, j⟩, h⟩).G.torusMap (ρ' k).1 := dite_eq_left h
+        have hdom : (S1.t k).torusOpenDom j = (BN ⟨⟨k, j⟩, h⟩).G.torusOpenDom (ρ' k).1 := dite_eq_left h
         rw [htm, hdom]
-        exact (BN t).htor_ext_open_and_eq (ρ' k).2.1 (hρ'_rmax k j h)
+        -- the index is written out as in the goal, so that both sides agree literally
+        exact (BN ⟨⟨k, j⟩, h⟩).htor_ext_open_and_eq (ρ' k).2.1 (hρ'_rmax k j h)
     · have hke : S1.kind k j = kindLoc k j h := dite_eq_right h
       rw [hke]; dsimp only [kindLoc]
       rw [Set.disjoint_left]

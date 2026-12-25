@@ -214,10 +214,11 @@ macro "cdx24P2_raw_stage_4" : tactic => `(tactic| (
         · have htm : (S1.t k).torusMap j = (BN t).G.torusMap (ρ' k).1 := dite_eq_left h
           rw [htm]
           exact (BN t).himg_split_516 (ρ' k).2.1 (hρ'_rmax k j h)
-        · have htm : (S1.t k).torusMap j = (BN t).G.torusMap (ρ' k).1 := dite_eq_left h
-          have hdom : (S1.t k).torusOpenDom j = (BN t).G.torusOpenDom (ρ' k).1 := dite_eq_left h
+        · have htm : (S1.t k).torusMap j = (BN ⟨⟨k, j⟩, h⟩).G.torusMap (ρ' k).1 := dite_eq_left h
+          have hdom : (S1.t k).torusOpenDom j = (BN ⟨⟨k, j⟩, h⟩).G.torusOpenDom (ρ' k).1 := dite_eq_left h
           rw [htm, hdom]
-          exact (BN t).htor_ext_open_and_eq (ρ' k).2.1 (hρ'_rmax k j h)
+          -- the index is written out as in the goal, so that both sides agree literally
+          exact (BN ⟨⟨k, j⟩, h⟩).htor_ext_open_and_eq (ρ' k).2.1 (hρ'_rmax k j h)
       · have hke : S1.kind k j = kindLoc k j h := dite_eq_right h
         rw [hke]; dsimp only [kindLoc]
         rw [Set.disjoint_left]

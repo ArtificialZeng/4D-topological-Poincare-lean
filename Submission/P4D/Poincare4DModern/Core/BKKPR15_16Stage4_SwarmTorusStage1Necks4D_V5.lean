@@ -779,8 +779,12 @@ private theorem s1n_build_single_glued_neck
     have hι_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) 0 :=
       (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff.contMDiffAt
     have hf_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞
-        (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) 0 :=
-      hT_cd.comp (0 : Euc 2) hι_cd
+        (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) 0 := by
+      have hcomp_eq : (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) =
+          ((T_end false).torusMap ∘ torusChordMap) ∘ fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2)) := rfl
+      rw [hcomp_eq]
+      exact ContMDiffAt.comp (g := (T_end false).torusMap ∘ torusChordMap)
+        (f := fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) (0 : Euc 2) hT_cd hι_cd
     have hwl_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D Wl) (Φ (WithLp.toLp 2 ![1, 0])) :=
       (Wl.contMDiff_extMap.comp
         (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff).contMDiffAt

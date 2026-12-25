@@ -453,10 +453,12 @@ theorem sub24_parTorus_has_arbitrarily_small_pos_quarterDefect
     exact cdx24QuarterDefect_continuous.continuousOn.comp
       (hpar_c.comp hzc.continuousOn fun t _ => hzfull t) (Set.mapsTo_univ _ _)
   have hg0 : g 0 = 0 := by
+    have hz0 : z 0 = torusThickMap torusBaseE0 torusBaseE0 0 := by
+      change torusThickMap (rotAngle2D 0 torusBaseE0) torusBaseE0 0 = _
+      rw [rotAngle2D_zero]
+    change cdx24QuarterDefect (swarmParTorusMap sgn α ρ (z 0)) = 0
+    rw [hz0]
     apply cdx24QuarterDefect_eq_zero_of_mem
-    change swarmParTorusMap sgn α ρ (torusThickMap (rotAngle2D 0 torusBaseE0) torusBaseE0 0) ∈
-      DiffTop.ModelWhitneyQuarter
-    rw [rotAngle2D_zero]
     exact (swarmParTorusMap_mem_whitneyQuarter_iff sgn hα16 hρ0 hρ32 norm_torusBaseE0 norm_torusBaseE0
       (show ‖(0 : Euc 2)‖ ≤ 1 by simp)).2 ⟨rfl, rfl⟩
   have hEv : ∀ᶠ t in 𝓝 (0 : ℝ), g t < d :=

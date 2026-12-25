@@ -1108,7 +1108,9 @@ theorem l4DualElim_bodyClear_locallyFinite_crossings
             j' ≠ j ∧ (range (F.D j.1 j.2).disc.core ∩ range (F.D j'.1 j'.2).disc.core).Nonempty},
           Prod.fst '' {p : Euc2 × Euc2 | p.1 ∈ ClosedD2 ∧ p.2 ∈ ClosedD2 ∧
             discCoreMap4D (F.D j.1 j.2).disc p.1 = discCoreMap4D (F.D j'.1 j'.2).disc p.2}).Finite :=
-      ((hHitJ_fin j).subset fun _ h => h.2).biUnion fun j' hj' =>
+      (Set.Finite.subset (t := {j' : Σ k, (T k).tower.Terminal |
+          j' ≠ j ∧ (range (F.D j.1 j.2).disc.core ∩ range (F.D j'.1 j'.2).disc.core).Nonempty})
+        (hHitJ_fin j) fun _ h => h.2).biUnion fun j' hj' =>
         (hCross_pair_fin j' hj'.1).image Prod.fst
     refine ⟨((hSelf_fin.image Prod.fst).union hCross_fin).subset fun u hu => ?_, hopen⟩
     rcases hu with ⟨huD, ⟨v, hvne, heq⟩ | ⟨j', v, hj'ne, heq⟩⟩
@@ -1123,7 +1125,7 @@ theorem l4DualElim_bodyClear_locallyFinite_crossings
       exact heq
   refine ⟨hLF, hHitJ_fin, hSpec, fun j => ?_, fun k => ?_⟩
   · exact l4Thimble_disjoint_guideArcs_in_disk (hSpec j).1 (hSpec j).2 (hS_sub j)
-  · exact l4DualElim_oneHop_thimbleStar_control_le_ε_T F.packet_small (fun l hl => hl)
+  · exact l4DualElim_oneHop_thimbleStar_control_le_ε_T F.packet_small (by exact fun l hl => hl)
 
 end BodyClearFamily
 
