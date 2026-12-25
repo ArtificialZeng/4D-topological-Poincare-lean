@@ -1378,6 +1378,7 @@ lemma eqRec_smoothModelGrope4D_openCapsCarrier
     SmoothModelGrope4D.openCapsCarrier (heq ▸ G) = SmoothModelGrope4D.openCapsCarrier G := by
   subst heq; rfl
 
+set_option maxHeartbeats 1600000 in
 /-- **Rotated Zero-Flow Parallel Sub-Grope (`SmoothModelGrope4D.subGropeRot`)**:
 Attaches along `b.subDiscRot` (matching `modelLinkingAnnulus4D` verbatim at `s = ±1`!),
 with body/caps/openCaps contained in `G` and pairwise disjoint bodies across separated `α₁, α₂`! -/
