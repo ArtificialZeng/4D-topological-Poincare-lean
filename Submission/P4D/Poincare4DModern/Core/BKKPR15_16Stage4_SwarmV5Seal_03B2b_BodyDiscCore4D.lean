@@ -315,7 +315,7 @@ theorem swarmV5Seal_exists_body_embeddedDisc_core
     have hev : (fun y => cInv (discCoreMap4D W₀ y)) =ᶠ[𝓝 x] (fun y => qPt (g y)) :=
       Filter.eventually_of_mem (hU₀_open.mem_nhds hx) fun y hy => (hU₀_qPt y hy).1
     have hg_diff : DifferentiableAt ℝ g x :=
-      ((hg_cd_pre.mono (fun y hy => hy.1.2)).contDiffAt (hU₀_open.mem_nhds hx)).differentiableAt (by simp)
+      ((hg_cd_pre.mono hU₀_pre).contDiffAt (hU₀_open.mem_nhds hx)).differentiableAt (by simp)
     have hq_diff : DifferentiableAt ℝ qPt (g x) := hqPt_cd.differentiable (by simp) (g x)
     have hfd_eq : fderiv ℝ (fun y => cInv (discCoreMap4D W₀ y)) x =
         (fderiv ℝ qPt (g x)).comp (fderiv ℝ g x) := by

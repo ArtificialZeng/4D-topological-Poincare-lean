@@ -486,10 +486,12 @@ variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ,
 /-- Smoothness of `r2bTorusQ` on the open unpack domain `r2bTorusUnpackDom`. -/
 lemma s32c_contDiffOn_r2bTorusQ : ContDiffOn ℝ ∞ r2bTorusQ r2bTorusUnpackDom := by
   have hθ : ContDiffOn ℝ ∞ r2bTorusUnpackTheta r2bTorusUnpackDom :=
-    ((euc4FstCLM.contDiff.contDiffOn.norm ℝ fun _ hz => hz.1).inv fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
+    ((ContDiffOn.norm ℝ (s := r2bTorusUnpackDom) euc4FstCLM.contDiff.contDiffOn fun _ hz => hz.1).inv
+      fun z (hz : z ∈ r2bTorusUnpackDom) => norm_ne_zero_iff.mpr hz.1).smul
       euc4FstCLM.contDiff.contDiffOn
   have hφ : ContDiffOn ℝ ∞ r2bTorusUnpackPhi r2bTorusUnpackDom :=
-    ((euc4SndCLM.contDiff.contDiffOn.norm ℝ fun _ hz => hz.2).inv fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
+    ((ContDiffOn.norm ℝ (s := r2bTorusUnpackDom) euc4SndCLM.contDiff.contDiffOn fun _ hz => hz.2).inv
+      fun z (hz : z ∈ r2bTorusUnpackDom) => norm_ne_zero_iff.mpr hz.2).smul
       euc4SndCLM.contDiff.contDiffOn
   have hEq : r2bTorusQ = fun z : Euc4 =>
       inner ℝ (r2bTorusUnpackTheta z - torusBaseE0) (r2bTorusUnpackTheta z - torusBaseE0) +

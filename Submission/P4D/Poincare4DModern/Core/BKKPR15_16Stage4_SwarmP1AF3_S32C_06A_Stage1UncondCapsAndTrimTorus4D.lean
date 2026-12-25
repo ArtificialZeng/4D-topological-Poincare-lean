@@ -968,7 +968,7 @@ theorem s32c_stage1_retainedBase_meridian_cap_at_radius
     · exact hD1_shell ⟨w', hw'⟩
     · rw [← hEq]; exact (hCollar (rad t) z (hrad_b t).1 (hrad_b t).2).2.2
 
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 8000000 in
 /-- **Unconditional Stage-1 Torus Meridian Cap Along Any Clean Path (`s32c_stage1_torus_meridian_cap_path_uncond`)**. -/
 theorem s32c_stage1_torus_meridian_cap_path_uncond
     {η η_branch η_r1 : ControlRadius}

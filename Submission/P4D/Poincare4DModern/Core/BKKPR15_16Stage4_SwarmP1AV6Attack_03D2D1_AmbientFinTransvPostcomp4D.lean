@@ -352,7 +352,7 @@ private lemma v6_exists_chartBump_margin_preserve_transverse
       hy_tend.eventually (hUy_open.mem_nhds ⟨hD_sub hb, hb_src⟩)
     have heα_cd : ContDiffOn ℝ 1 (e ∘ α) (UA ∩ α ⁻¹' U) :=
       (contMDiffOn_iff_contDiffOn.mp
-        ((contMDiffOn_of_mem_maximalAtlas he).comp (hα_sm.mono Set.inter_subset_left) fun _ hz => hz.2.1)).of_le (by simp)
+        ((contMDiffOn_of_mem_maximalAtlas he).comp (hα_sm.mono (t := UA ∩ α ⁻¹' U) Set.inter_subset_left) fun _ hz => hz.2.1)).of_le (by simp)
     have heβ_cd : ContDiffOn ℝ 1 (e ∘ β) (UB ∩ β ⁻¹' e.source) :=
       (contMDiffOn_iff_contDiffOn.mp
         ((contMDiffOn_of_mem_maximalAtlas he).comp (hβ_sm.mono Set.inter_subset_left) Set.inter_subset_right)).of_le (by simp)
@@ -450,7 +450,7 @@ private lemma v6_exists_chartBump_margin_preserve_transverse
       hy_tend.eventually (hUy_open.mem_nhds ⟨hD_sub hb, hb_src⟩)
     have heα_cd : ContDiffOn ℝ 1 (e_prev ∘ α) (UA ∩ α ⁻¹' U_out) :=
       (contMDiffOn_iff_contDiffOn.mp
-        ((contMDiffOn_of_mem_maximalAtlas he_prev).comp (hα_sm.mono Set.inter_subset_left)
+        ((contMDiffOn_of_mem_maximalAtlas he_prev).comp (hα_sm.mono (t := UA ∩ α ⁻¹' U_out) Set.inter_subset_left)
           fun _ hz => hz.2.1)).of_le (by simp)
     have heβ_cd : ContDiffOn ℝ 1 (e_prev ∘ β) (UB ∩ β ⁻¹' e_prev.source) :=
       (contMDiffOn_iff_contDiffOn.mp
@@ -883,11 +883,11 @@ theorem v6attack_ambient_transverse_preserve_and_localize_4d
         ((e_m m).continuousOn.isOpen_inter_preimage (e_m m).open_source Metric.isOpen_ball).preimage (hQ_sm q).continuous
       have hf₁_diff : DifferentiableOn ℝ (e_m m ∘ α_s) U₁ :=
         (contMDiffOn_iff_contDiffOn.mp
-          ((contMDiffOn_of_mem_maximalAtlas (hem_max m)).comp (hαs_sm.mono Set.inter_subset_left)
+          ((contMDiffOn_of_mem_maximalAtlas (hem_max m)).comp (hαs_sm.mono (t := U₁) Set.inter_subset_left)
             fun _ hz => hz.2.1)).differentiableOn (by simp)
       have hf₂_diff : ∀ q, DifferentiableOn ℝ (e_m m ∘ Q_surf q) (U₂ q) := fun q =>
         (contMDiffOn_iff_contDiffOn.mp
-          ((contMDiffOn_of_mem_maximalAtlas (hem_max m)).comp (hQ_sm q).contMDiffOn
+          ((contMDiffOn_of_mem_maximalAtlas (hem_max m)).comp ((hQ_sm q).contMDiffOn (s := U₂ q))
             fun _ hz => hz.1)).differentiableOn (by simp)
       obtain ⟨v, hv_norm, hv_tr⟩ := exists_small_translation_transverse_fin hdim
         (fun _ : Fin 1 => hU₁_open) hU₂_open (fun _ : Fin 1 => hf₁_diff) hf₂_diff hεm0
