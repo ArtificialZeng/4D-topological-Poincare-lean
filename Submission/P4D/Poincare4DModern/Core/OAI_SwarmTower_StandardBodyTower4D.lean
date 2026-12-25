@@ -1945,7 +1945,7 @@ theorem exists_std_uncapped_stage_box_ST (g : ℕ) (hg : 1 ≤ g) :
       mem_ball_zero_iff.mpr ((mem_ball_zero_iff.mp hx.2).trans_le (hεo_le_b o))⟩
     D_inj := fun o => (hDb_inj o).mono (fun x hx => (⟨mem_ball_zero_iff.mpr (by linarith [mem_ball_zero_iff.mp hx.1, hδo_le_b o]),
       mem_ball_zero_iff.mpr ((mem_ball_zero_iff.mp hx.2).trans_le (hεo_le_b o))⟩ : x ∈ ball (0 : ℂ) (1 + δ_b o) ×ˢ ball (0 : ℂ) (ε_b o)))
-    D_box_sub_half := fun o => (image_mono (fun x hx => (⟨mem_ball_zero_iff.mpr (by linarith [mem_ball_zero_iff.mp hx.1, hδo_le_h o]),
+    D_box_sub_half := fun o => (image_mono (by exact fun x hx => (⟨mem_ball_zero_iff.mpr (by linarith [mem_ball_zero_iff.mp hx.1, hδo_le_h o]),
       mem_ball_zero_iff.mpr ((mem_ball_zero_iff.mp hx.2).trans_le (hεo_le_h o))⟩ : x ∈ ball (0 : ℂ) (1 + δ_h o) ×ˢ ball (0 : ℂ) (ε_h o)))).trans (hDh_sub o)
     D_box_disj_supp := fun o => by
       rw [Set.disjoint_left]

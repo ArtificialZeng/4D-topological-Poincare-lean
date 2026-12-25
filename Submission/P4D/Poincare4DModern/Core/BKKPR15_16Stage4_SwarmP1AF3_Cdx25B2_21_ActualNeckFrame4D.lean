@@ -45,7 +45,7 @@ theorem cdx25B2_actual_neck_chart
   have hLcd : ContMDiffOn (𝓘(ℝ,Euc4)) (𝓘(ℝ,Euc4)) ∞ L V :=
     G.contMDiff_extMap.comp_contMDiffOn
       (((hγcd.comp euc4FstCLM.contDiff.contDiffOn
-        (fun _ hz => mem_ball_zero_iff.mpr hz.1)).prodMk
+        (by exact fun _ hz => mem_ball_zero_iff.mpr hz.1)).prodMk
         euc4SndCLM.contDiff.contDiffOn).contMDiffOn)
   have hLb (z : Euc4) (hz : z ∈ V) :
       Bijective (fderiv ℝ (chartAt Euc4 (L z) ∘ L) z) := by

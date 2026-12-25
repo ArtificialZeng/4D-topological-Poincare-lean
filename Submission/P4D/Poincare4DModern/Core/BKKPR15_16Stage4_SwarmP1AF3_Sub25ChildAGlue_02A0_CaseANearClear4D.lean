@@ -136,11 +136,11 @@ theorem sub25ChildAGlue_exists_rNear_clear_inner_caseA
       (Z_MB_in ∪ Z_self_in) := by
     refine Disjoint.union_right (disjoint_iUnion_right.mpr fun m => ?_) ?_
     · exact ((r2b_MB1_inner58_clear_capBdy sep m).mono
-        (Set.image_mono fun (w : ClosedD2) (hw : ‖(w : Euc 2)‖ ≤ 1 / 2) => show ‖(w : Euc 2)‖ ≤ 5 / 8 by linarith)
+        (Set.image_mono (by exact fun (w : ClosedD2) (hw : ‖(w : Euc 2)‖ ≤ 1 / 2) => show ‖(w : Euc 2)‖ ≤ 5 / 8 by linarith))
         hBdy_sub_all).symm
     · exact (hMB_in_bdy.mono
-        (Set.image_mono fun (q : StandardHandle) (hq : ‖(q.1 : Euc 2)‖ ≤ 1 / 2 ∧ ‖(q.2 : Euc 2)‖ ≤ δ_in) =>
-          show ‖(q.1 : Euc 2)‖ ≤ 5 / 8 ∧ ‖(q.2 : Euc 2)‖ ≤ δ_in from ⟨by linarith [hq.1], hq.2⟩)
+        (Set.image_mono (by exact fun (q : StandardHandle) (hq : ‖(q.1 : Euc 2)‖ ≤ 1 / 2 ∧ ‖(q.2 : Euc 2)‖ ≤ δ_in) =>
+          show ‖(q.1 : Euc 2)‖ ≤ 5 / 8 ∧ ‖(q.2 : Euc 2)‖ ≤ δ_in from ⟨by linarith [hq.1], hq.2⟩))
         hBdy_sub_all).symm
   obtain ⟨r_near, hrn_ge, hrn_lt1, hrn_disj⟩ :=
     sub25ChildAGlue_outerCollar_disj_closed_of_bdy_disj (sep.M_B1 l_y) (hZMBin_cl.union hZself_cl) hrlo_lt1 hBdy_disj

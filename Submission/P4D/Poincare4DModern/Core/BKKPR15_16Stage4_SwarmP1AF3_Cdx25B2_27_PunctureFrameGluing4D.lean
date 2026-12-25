@@ -124,12 +124,12 @@ theorem cdx25B2_glue_puncture_frame
     · exact ite_eq_right h
   have hFicd : ContMDiffOn (𝓘(ℝ,Euc4)) (𝓘(ℝ,Euc4)) ∞ Fi Ui := by
     have hcd : ContDiffOn ℝ ∞ (fun z : Euc4 => (σ (euc4FstCLM z),n (euc4SndCLM z))) Ui :=
-      (hσcd.comp euc4FstCLM.contDiff.contDiffOn (fun z hz => Or.inl hz.1)).prodMk
-        (hncd.comp euc4SndCLM.contDiff.contDiffOn (fun z hz => hz.2.1.1))
+      (hσcd.comp euc4FstCLM.contDiff.contDiffOn (by exact fun z hz => Or.inl hz.1)).prodMk
+        (hncd.comp euc4SndCLM.contDiff.contDiffOn (by exact fun z hz => hz.2.1.1))
     exact (G.contMDiff_extMap.comp_contMDiffOn hcd.contMDiffOn).congr (fun z _ => hFi z)
   have hTvcd : ContDiffOn ℝ ∞ Tv Uo :=
     euc2ProdToEuc4CLM.contDiff.comp_contDiffOn
-      ((hvcd.comp euc4FstCLM.contDiff.contDiffOn (fun z hz => hz.1)).prodMk
+      ((hvcd.comp euc4FstCLM.contDiff.contDiffOn (by exact fun z hz => hz.1)).prodMk
         euc4SndCLM.contDiff.contDiffOn)
   have hFocd : ContMDiffOn (𝓘(ℝ,Euc4)) (𝓘(ℝ,Euc4)) ∞ Fo Uo :=
     hHcd.comp hTvcd.contMDiffOn hTv

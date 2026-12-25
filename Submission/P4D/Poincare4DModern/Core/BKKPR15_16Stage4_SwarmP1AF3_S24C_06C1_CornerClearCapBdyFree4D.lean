@@ -307,9 +307,9 @@ private lemma s24c_06c1_step2_box_clear
       (by have := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 0).trans hv_le; linarith [(abs_le.mp this).1])
       (by have := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 1).trans hv_le; linarith [(abs_le.mp this).1])).1
   have hth_c : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-    (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.1).smul euc4FstCLM.continuous.continuousOn
+    (euc4FstCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.1)).smul euc4FstCLM.continuous.continuousOn
   have hph_c : ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-    (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.2).smul euc4SndCLM.continuous.continuousOn
+    (euc4SndCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.2)).smul euc4SndCLM.continuous.continuousOn
   have hv_c : ContinuousOn r2bTorusUnpackV r2bTorusUnpackDom := contDiffOn_r2bTorusUnpackV.continuousOn
   have hth_sph : ∀ z ∈ r2bTorusUnpackDom, r2bTorusUnpackTheta z ∈ Metric.sphere (0 : Euc 2) 1 := fun z hz => by
     rw [mem_sphere_zero_iff_norm]; dsimp only [r2bTorusUnpackTheta]
@@ -755,9 +755,9 @@ private lemma s24c_06c1_step3_corner_expand
       (by have := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 0).trans hv_le; linarith [(abs_le.mp this).1])
       (by have := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le v 1).trans hv_le; linarith [(abs_le.mp this).1])).1
   have hth_c : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-    (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.1).smul euc4FstCLM.continuous.continuousOn
+    (euc4FstCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.1)).smul euc4FstCLM.continuous.continuousOn
   have hph_c : ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-    (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun z hz => norm_ne_zero_iff.mpr hz.2).smul euc4SndCLM.continuous.continuousOn
+    (euc4SndCLM.continuous.norm.continuousOn.inv₀ (by exact fun z hz => norm_ne_zero_iff.mpr hz.2)).smul euc4SndCLM.continuous.continuousOn
   have hv_c : ContinuousOn r2bTorusUnpackV r2bTorusUnpackDom := contDiffOn_r2bTorusUnpackV.continuousOn
   have hth_sph : ∀ z ∈ r2bTorusUnpackDom, r2bTorusUnpackTheta z ∈ Metric.sphere (0 : Euc 2) 1 := fun z hz => by
     rw [mem_sphere_zero_iff_norm]; dsimp only [r2bTorusUnpackTheta]

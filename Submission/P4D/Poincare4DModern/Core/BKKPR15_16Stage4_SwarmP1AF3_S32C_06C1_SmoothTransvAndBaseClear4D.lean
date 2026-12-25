@@ -814,7 +814,8 @@ theorem s32c_stage1_clear_retainedBase_one
   let S_ring0 : Set (Euc 2 × Euc 2) :=
     ({u ∈ A_ret | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j}) ×ˢ Metric.closedBall (0 : Euc 2) 1
   have hSring0_cpt : IsCompact S_ring0 := by
-    refine (hAret_cpt.of_isClosed_subset (hAret_cpt.isClosed.inter ?_) fun _ h => h.1).prod
+    refine (hAret_cpt.of_isClosed_subset (IsClosed.inter (s₂ := {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j})
+      hAret_cpt.isClosed ?_) fun _ h => h.1).prod
       (isCompact_closedBall (0 : Euc 2) 1)
     have hEq : {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ = (S1.δ l).1 j} =
         ⋃ j : Fin (S1.C l).g, {u : Euc 2 | ‖u - (S1.C l).u j‖ = (S1.δ l).1 j} := by
@@ -873,8 +874,10 @@ theorem s32c_stage1_clear_retainedBase_one
   have hAext_cpt : ∀ d : ℝ, IsCompact (A_ext d) := fun d => by
     refine (isCompact_closedBall (0 : Euc 2) 1).of_isClosed_subset ?_ fun u hu =>
       mem_closedBall_zero_iff.mpr (by linarith [hu.1])
-    refine (isClosed_le continuous_norm continuous_const).inter
-      ((isClosed_le continuous_const (continuous_id.sub continuous_const).norm).inter ?_)
+    refine IsClosed.inter (s₁ := {u : Euc 2 | ‖u‖ ≤ 1 - η_out}) (isClosed_le continuous_norm continuous_const)
+      (IsClosed.inter (s₁ := {u : Euc 2 | r_x0 ≤ ‖u - (ownProbe.x₀ l).1‖})
+        (s₂ := {u : Euc 2 | ∀ j : Fin (S1.C l).g, (S1.δ l).1 j - d ≤ ‖u - (S1.C l).u j‖})
+        (isClosed_le continuous_const (continuous_id.sub continuous_const).norm) ?_)
     have hEq : {u : Euc 2 | ∀ j : Fin (S1.C l).g, (S1.δ l).1 j - d ≤ ‖u - (S1.C l).u j‖} =
         ⋂ j : Fin (S1.C l).g, {u : Euc 2 | (S1.δ l).1 j - d ≤ ‖u - (S1.C l).u j‖} := by
       ext u; simp
@@ -1094,7 +1097,8 @@ theorem s32c_stage1_clear_retainedBase_one
       Metric.closedBall (0 : Euc 2) 1))
   have hKring_cl : IsClosed K_ring := by
     have hU_cpt : IsCompact {u ∈ A_ext δ_seam | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ ≤ (S1.δ l).1 j} := by
-      refine (hAext_cpt δ_seam).of_isClosed_subset ((hAext_cpt δ_seam).isClosed.inter ?_) fun _ h => h.1
+      refine (hAext_cpt δ_seam).of_isClosed_subset (IsClosed.inter
+        (s₂ := {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ ≤ (S1.δ l).1 j}) (hAext_cpt δ_seam).isClosed ?_) fun _ h => h.1
       have hEq : {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ ≤ (S1.δ l).1 j} =
           ⋃ j : Fin (S1.C l).g, {u : Euc 2 | ‖u - (S1.C l).u j‖ ≤ (S1.δ l).1 j} := by ext u; simp
       change IsClosed {u : Euc 2 | ∃ j : Fin (S1.C l).g, ‖u - (S1.C l).u j‖ ≤ (S1.δ l).1 j}

@@ -142,7 +142,8 @@ theorem swP1Wire03B2_upperLink_and_base_openTor
   let Ret_open : Set (Euc 2) := {u | ‖u‖ < 1 / 2 ∧ ∀ m : Fin (S1.C k).g, (S1.δ k).1 m < ‖u - (S1.C k).u m‖}
   have hRet_open : IsOpen Ret_open := by
     dsimp only [Ret_open]
-    refine (isOpen_lt continuous_norm continuous_const).inter ?_
+    refine IsOpen.inter (s := {u : Euc 2 | ‖u‖ < 1 / 2}) (t := {u : Euc 2 | ∀ m : Fin (S1.C k).g, (S1.δ k).1 m < ‖u - (S1.C k).u m‖})
+      (isOpen_lt continuous_norm continuous_const) ?_
     change IsOpen {u : Euc 2 | ∀ m : Fin (S1.C k).g, (S1.δ k).1 m < ‖u - (S1.C k).u m‖}
     rw [show {u : Euc 2 | ∀ m : Fin (S1.C k).g, (S1.δ k).1 m < ‖u - (S1.C k).u m‖} =
         ⋂ m : Fin (S1.C k).g, {u : Euc 2 | (S1.δ k).1 m < ‖u - (S1.C k).u m‖} by ext u; simp]
