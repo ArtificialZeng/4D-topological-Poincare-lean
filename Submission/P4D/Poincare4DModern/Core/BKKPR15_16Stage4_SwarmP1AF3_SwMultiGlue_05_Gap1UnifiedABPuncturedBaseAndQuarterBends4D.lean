@@ -73,6 +73,11 @@ private lemma swMultiGlue05_normalFlip_norm (σ : Bool) (z : Euc4) :
 
 variable {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
 
+/-- Two vectors of `ℝ⁴` with equal entries are equal. -/
+private lemma swMultiGlue05_vec4_congr {a b c d a' b' c' d' : ℝ} (h0 : a = a') (h1 : b = b') (h2 : c = c') (h3 : d = d') :
+    (WithLp.toLp 2 ![a, b, c, d] : Euc4) = WithLp.toLp 2 ![a', b', c', d'] := by
+  rw [h0, h1, h2, h3]
+
 /-- **Single-Branch Unified Mixed A+B Multi-Crossing Zero-Wall Punctured Base & `2n` `#235` Quarter-Bends
 (`swMultiGlue05_singleBranch_mixedAB_puncturedBase_and_2n_quarterBends`)**:
 Combines `SwMultiGlue_04` (self-hit-safe source-local full-4D-framed germ expansion across ALL `n` mixed A+B
@@ -706,9 +711,7 @@ theorem swMultiGlue05_singleBranch_mixedAB_puncturedBase_and_2n_quarterBends
       have his_eq : isPos j = true := by simp [isPos, hlt]
       dsimp only [A_bend]; simp only [hlt, ↓reduceDIte, hp_eq, his_eq, ↓reduceIte]
       rw [hAp_in ⟨j.1, hlt⟩ q]
-      congr 1; ext k; fin_cases k
-      · rfl
-      · rfl
+      congr 1; refine swMultiGlue05_vec4_congr rfl rfl ?_ ?_
       · have hk0 : (k_exp ⟨j.1, hlt⟩) ≠ 0 := (hParams ⟨j.1, hlt⟩).1.ne'
         change (17 / 16) * q.1.1.1 0 =
           (((k_exp ⟨j.1, hlt⟩)⁻¹ • (u_p j + δ_p j • q.1.1.1 - (u₀ ⟨j.1, hlt⟩).1)) 0 - (9 / 2) * ρ_s) / ρ_s
@@ -725,9 +728,7 @@ theorem swMultiGlue05_singleBranch_mixedAB_puncturedBase_and_2n_quarterBends
       have his_eq : isPos j = false := by simp [isPos, hlt]
       dsimp only [A_bend]; simp only [hlt, ↓reduceDIte, hp_eq, his_eq, Bool.false_eq_true, ↓reduceIte]
       rw [hAm_in ⟨j.1 - n, by omega⟩ q]
-      congr 1; ext k; fin_cases k
-      · rfl
-      · rfl
+      congr 1; refine swMultiGlue05_vec4_congr rfl rfl ?_ ?_
       · have hk0 : (k_exp ⟨j.1 - n, by omega⟩) ≠ 0 := (hParams ⟨j.1 - n, by omega⟩).1.ne'
         change -((17 / 16) * q.1.1.1 0) =
           -((((k_exp ⟨j.1 - n, by omega⟩)⁻¹ • (u_p j + δ_p j • q.1.1.1 - (u₀ ⟨j.1 - n, by omega⟩).1)) 0 + (9 / 2) * ρ_s) / ρ_s)

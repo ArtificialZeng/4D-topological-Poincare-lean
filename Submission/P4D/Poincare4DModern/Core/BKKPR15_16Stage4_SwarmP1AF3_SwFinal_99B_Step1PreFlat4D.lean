@@ -155,7 +155,9 @@ theorem s1pf_sigmaPreserving_flat_germ
         exact (loc.continuousOn_symm.isOpen_inter_preimage loc.open_target ph.open_source).mem_nhds
           ⟨loc.map_source hsrc, by change loc.symm (loc z) ∈ ph.source; rwa [loc.left_inv hsrc]⟩
       filter_upwards [hU_ev] with w ⟨hw_t, hw_ps⟩
-      calc ph.symm w = ph.symm (ph (loc.symm w)) := congrArg ph.symm (loc.right_inv hw_t).symm
+      have hpl : ph (loc.symm w) = w := (congrFun (hF_ch_cd.toOpenPartialHomeomorph_coe hfd_f (by simp)) _).trans
+        ((congrFun hsf.toOpenPartialHomeomorph_coe _).symm.trans (loc.right_inv hw_t))
+      calc ph.symm w = ph.symm (ph (loc.symm w)) := congrArg ph.symm hpl.symm
         _ = loc.symm w := ph.left_inv hw_ps
     exact ((hz_eq ▸ hloc_cd).congr_of_eventuallyEq hloc_ev).contDiffWithinAt
   let W_g : Set Euc4 := {x : Euc4 | (Φ_pre ∘ C₀.disc.extMap) (q₀ + x) ∈ ch.source}

@@ -281,7 +281,9 @@ theorem s1pf_coreShear_flat
         exact (loc.continuousOn_symm.isOpen_inter_preimage loc.open_target ph.open_source).mem_nhds
           ⟨loc.map_source hsrc_loc, by change loc.symm (loc u) ∈ ph.source; rwa [loc.left_inv hsrc_loc]⟩
       filter_upwards [hU_ev] with w ⟨hw_t, hw_ps⟩
-      calc ph.symm w = ph.symm (ph (loc.symm w)) := congrArg ph.symm (loc.right_inv hw_t).symm
+      have hpl : ph (loc.symm w) = w := (congrFun (hTu_cd.toOpenPartialHomeomorph_coe hfd_Tu (by simp)) _).trans
+        ((congrFun hsf.toOpenPartialHomeomorph_coe _).symm.trans (loc.right_inv hw_t))
+      calc ph.symm w = ph.symm (ph (loc.symm w)) := congrArg ph.symm hpl.symm
         _ = loc.symm w := ph.left_inv hw_ps
     have hph_y_cd : ContDiffAt ℝ ∞ ph.symm y := (hTu_u_eq ▸ hloc_cd).congr_of_eventuallyEq hloc_ev
     have hf_u_cd : ContDiffAt ℝ ∞ f₀ (inl2 u) := hf.contDiffAt (mem_interior_iff_mem_nhds.mp hu_Wu)
