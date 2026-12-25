@@ -8,40 +8,22 @@
 "t": 1798181380.2057307,
 "run": "51740094234"
 },
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmShiftedClifford4D": {
-"sha": "9b28f6c77d98b9dce0e1b91221cacbd62fe06d99ab617e7f1200265f089bb30c",
-"ok": true,
-"n": 4,
-"sec": 116,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmShiftedClifford4D.lean:1062:71: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmShiftedClifford4D.lean:2445:28: error(lean.unknownIdentifier): Unknown identifier `swarmModelPunctureExt_seam_eq`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmShiftedClifford4D.lean:2445:13: error: Tactic `rcases` failed: `x✝ : ?m.1012` is not an inductive datatype\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmShiftedClifford4D.lean:2535:14: error(lean.unknownIdentifier): Unknown constant `swarmModelPunctureExt_seam_eq`\n@@DONE 4\n",
-"t": 1798181417.3165667,
-"run": "51740094234"
-},
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusParallelLift4D": {
 "sha": "ca86eb0e8f17d2d286d6dbc9008690fe7fd340471b9d81e1c458fcf84a956d3d",
 "ok": true,
 "n": 3,
 "sec": 15,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D.lean:377:32: error(lean.unknownIdentifier): Unknown identifier `swarmParTorusMap_disjoint_whitneyQuarter`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D.lean:378:6: error: Invalid `⟨...⟩` notation: The expected type `?m.1214.1 ?m.1218` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D.lean:366:36: error: unsolved goals\nM : Type\ninst✝³ : MetricSpace M\ninst✝² : SecondCountableTopology M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nr : M → HalfLine\nK : Set M\nι : Type\nη_fill : ControlRadius\nP : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η_fill) K ι\nQv : P1APreparedStage3Output_v4 η_fill P\nhLift : SwarmCliffordModelLiftEq Qv\nl : Qv.Q.S.κ\nsgnV1 : Bool\nα ρ : ℝ\nhα : |α| ≤ 1 / 16\nhρ0 : 0 < ρ\nhρ : ρ ≤ 1 / 32\nz : Euc4\nhz : z ∈ modelPuncturedTorus4D\nhyW : ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z ∈ range ⇑(Qv.Q.S.whitney l).core\nhz' : z ∈ swarmFullThickTorus4D\nhyBP :\n  ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z ∈\n    (Qv.Q.transverseSurface l).body.thickening ∪ range ⇑(Qv.Q.torusPuncture l).framing\nw : Euc4\nhEq : (Qv.Q.cornerChart l).chart.scaledEmbed w = ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z\nhwQ : w ∈ ModelWhitneyQuarter\nhw4 : w ∈ closedBall 0 4\nhz4 : swarmParTorusMap sgnV1 α ρ z ∈ closedBall 0 4\nhInj4 : InjOn (Qv.Q.cornerChart l).chart.scaledEmbed (closedBall 0 4)\nhzw : w = swarmParTorusMap sgnV1 α ρ z\n⊢ False\n@@DONE 3\n",
-"t": 1798178467.2984757,
-"run": "51735227134"
-},
-"Submission.P4D.Poincare4DModern.Core.OAI_SwarmP1BDirect_Step1_ExteriorKeep4D": {
-"sha": "185d0c0dc85efc835a9380819c38f2958a9e7297b782c6cfe1d43a7c41d9e3e4",
-"ok": true,
-"n": 1,
-"sec": 44,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/OAI_SwarmP1BDirect_Step1_ExteriorKeep4D.lean:450:85: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.1468 ∩ ?m.1469 ⊆ ?m.1468\nbut is expected to have type\n  {z | 1 / 4 < ‖(euc4ToEuc2Prod z).1‖ ∧ modelLinkingAnnulus4D α ρ z ∈ extRadShiftDom} ⊆\n    {z | 1 / 4 < ‖(euc4ToEuc2Prod z).1‖}\nin the application\n  ContDiffOn.mono (modelLinkingAnnulus4D_contDiffOn α ρ) inter_subset_left\n@@DONE 1\n",
-"t": 1798179008.120213,
-"run": "51735227134"
+"t": 1798181679.4784896,
+"run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue": {
-"sha": "31778ea8c1404a5d98e0fcc2a2ddac16bdfbfd28d5779b7235824772c8308c0d",
+"sha": "1880a1b555dc486715e9a57efe87a934dafa6548f2b56f5821107e32b69df1d5",
 "ok": true,
 "n": 2,
-"sec": 346,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue.lean:1694:29: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue.lean:1111:63: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@DONE 2\n",
-"t": 1798181664.4065855,
+"sec": 228,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue.lean:1693:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue.lean:1111:63: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@DONE 2\n",
+"t": 1798182005.9811761,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusOblig2B_03A_PushedBranchEngine": {
@@ -54,12 +36,12 @@
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Necks4D": {
-"sha": "f6b0cf7df91c49a812dfaa0d4115fe88add168cbe220cb530f881206d5c34a20",
+"sha": "e01b0fcc373e805f003ec5981452fe017e9855e309ff1b0593785b2eaa3a283c",
 "ok": true,
 "n": 3,
-"sec": 134,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:748:79: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:601:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:1430:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@DONE 3\n",
-"t": 1798181430.1695495,
+"sec": 73,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:772:58: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:601:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D.lean:1429:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@DONE 3\n",
+"t": 1798181967.2884743,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Prod_02_Stage2TubingEngine": {
@@ -80,33 +62,6 @@
 "t": 1798180793.2971199,
 "run": "51740094234"
 },
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Part6A3_UnifiedFourTubing4D": {
-"sha": "3c3b22a28f15c456888ced27e299393992a92a3890b3e82da10e5b3dd63e2fbb",
-"ok": true,
-"n": 2,
-"sec": 98,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney09C_Part6A3_UnifiedFourTubing4D.lean:2170:39: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.20829.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney09C_Part6A3_UnifiedFourTubing4D.lean:2171:41: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.20841.1 x✝` which does not have the necessary form.\n@@DONE 2\n",
-"t": 1798180957.7199652,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney09C_Part6A2_Sym35AndRawMeridians4D": {
-"sha": "5f3ba68e8d4a378b550f06557df3c07b77a14ff91e8a28b6a0d00c96315ff905",
-"ok": true,
-"n": 2,
-"sec": 100,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney09C_Part6A2_Sym35AndRawMeridians4D.lean:1392:10: error: Application type mismatch: The argument\n  LE.le.trans inter_subset_left (ball_subset_ball (LT.lt.le h4lt))\nhas type\n  ball ?m.3090 4 ∩ ?m.3082 ⊆ ball ?m.3090 (C.radius / C.scale)\nbut is expected to have type\n  {z | z ∈ ball 0 4 ∧ z.ofLp 2 < 0} ⊆ ball 0 (C.radius / C.scale)\nin the application\n  SmoothChart4D.scaledEmbed_isOpen_of_subset_ball C\n    (IsOpen.inter isOpen_ball (isOpen_lt (ContinuousLinearMap.continuous (EuclideanSpace.proj 2)) continuous_const))\n    (LE.le.trans inter_subset_left (ball_subset_ball (LT.lt.le h4lt)))\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney09C_Part6A2_Sym35AndRawMeridians4D.lean:1586:10: error: Application type mismatch: The argument\n  LE.le.trans inter_subset_left (ball_subset_ball (LT.lt.le h4lt))\nhas type\n  ball ?m.3096 4 ∩ ?m.3088 ⊆ ball ?m.3096 (C.radius / C.scale)\nbut is expected to have type\n  {z | z ∈ ball 0 4 ∧ z.ofLp 0 < 0} ⊆ ball 0 (C.radius / C.scale)\nin the application\n  SmoothChart4D.scaledEmbed_isOpen_of_subset_ball C\n    (IsOpen.inter isOpen_ball (isOpen_lt (ContinuousLinearMap.continuous (EuclideanSpace.proj 0)) continuous_const))\n    (LE.le.trans inter_subset_left (ball_subset_ball (LT.lt.le h4lt)))\n@@DONE 2\n",
-"t": 1798180859.3393211,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmWhitney13_04HToFinalSeal_Part2A_LocalPatchTransportAndR2Audit4D": {
-"sha": "f71461096001b7bcf6f8e9b22b5c95a0320b4bd0bcb075eeb0ff626445dd5d1d",
-"ok": true,
-"n": 2,
-"sec": 15,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney13_04HToFinalSeal_Part2A_LocalPatchTransportAndR2Audit4D.lean:512:73: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.166.1 z` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmWhitney13_04HToFinalSeal_Part2A_LocalPatchTransportAndR2Audit4D.lean:512:83: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.166.1 z` which does not have the necessary form.\n@@DONE 2\n",
-"t": 1798180783.169724,
-"run": "51740094234"
-},
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusParallelLift4D_V5": {
 "sha": "05f636fb04b1ae8a35a7f4066fcc319ec222c55abdb384a0977fdfc68dad5d6d",
 "ok": true,
@@ -114,15 +69,6 @@
 "sec": 17,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D_V5.lean:197:32: error(lean.unknownIdentifier): Unknown identifier `swarmParTorusMap_disjoint_whitneyQuarter`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D_V5.lean:198:6: error: Invalid `⟨...⟩` notation: The expected type `?m.1214.1 ?m.1218` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusParallelLift4D_V5.lean:186:36: error: unsolved goals\nM : Type\ninst✝³ : MetricSpace M\ninst✝² : SecondCountableTopology M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nr : M → HalfLine\nK : Set M\nι : Type\nη_fill : ControlRadius\nP : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η_fill) K ι\nQv : P1APreparedStage3Output_v5 η_fill P\nhLift : SwarmCliffordModelLiftEq_v5 Qv\nl : Qv.Q.S.κ\nsgnV1 : Bool\nα ρ : ℝ\nhα : |α| ≤ 1 / 16\nhρ0 : 0 < ρ\nhρ : ρ ≤ 1 / 32\nz : Euc4\nhz : z ∈ modelPuncturedTorus4D\nhyW : ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z ∈ range ⇑(Qv.Q.S.whitney l).core\nhz' : z ∈ swarmFullThickTorus4D\nhyBP :\n  ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z ∈\n    (Qv.Q.transverseSurface l).body.thickening ∪ range ⇑(Qv.Q.torusPuncture l).framing\nw : Euc4\nhEq : (Qv.Q.cornerChart l).chart.scaledEmbed w = ((Qv.Q.cornerChart l).chart.scaledEmbed ∘ swarmParTorusMap sgnV1 α ρ) z\nhwQ : w ∈ ModelWhitneyQuarter\nhw4 : w ∈ closedBall 0 4\nhz4 : swarmParTorusMap sgnV1 α ρ z ∈ closedBall 0 4\nhInj4 : InjOn (Qv.Q.cornerChart l).chart.scaledEmbed (closedBall 0 4)\nhzw : w = swarmParTorusMap sgnV1 α ρ z\n⊢ False\n@@DONE 3\n",
 "t": 1798180711.2022636,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusNeckGlue4D_V5": {
-"sha": "129eae3c3dfdb570f037e88ba6df935526a15591a237a9d36b0e59ea74e1b9aa",
-"ok": true,
-"n": 1,
-"sec": 199,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusNeckGlue4D_V5.lean:2663:66: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.24978.1 x✝` which does not have the necessary form.\n@@DONE 1\n",
-"t": 1798180904.26294,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.OAIThinAnnularCoordinates4D": {
@@ -135,30 +81,12 @@
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue_V5": {
-"sha": "0cc8d15207973cade2ba65a6c40b36e9b747389eec85a81e833ab273e5c97e22",
+"sha": "7a1a1d6c2e3be627a5ca9a7b276c30f0c5c890618b3955dce1f732a87b3cfd13",
 "ok": true,
 "n": 2,
-"sec": 258,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue_V5.lean:1698:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue_V5.lean:1115:63: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@DONE 2\n",
-"t": 1798180951.7778566,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5": {
-"sha": "dc1f213daf33243fcacd80e36b93374f409962db3399164686f25015eb0d71f0",
-"ok": true,
-"n": 2,
-"sec": 29,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5.lean:370:64: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hw\nhas type `?m.2911.1 w` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Prep4D_V5.lean:869:38: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.2980.1 x✝` which does not have the necessary form.\n@@DONE 2\n",
-"t": 1798180933.3201125,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusGuide4D_FreshDualHGeom_V5": {
-"sha": "88eec3f973fba57ceb983c81b0cdcfd664bc19e9375ad62fefaf5d0914d06a3b",
-"ok": true,
-"n": 1,
-"sec": 24,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusGuide4D_FreshDualHGeom_V5.lean:856:61: error: Type mismatch\n  hUK k ((L k).hΦ_U z hz)\nhas type\n  (L k).Φ z ∈ K_germ k\nbut is expected to have type\n  z ∈ ?m.6192 k\n@@DONE 1\n",
-"t": 1798180788.0290406,
+"sec": 224,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue_V5.lean:1698:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusClose3_01_NeckGlue_V5.lean:1116:63: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@DONE 2\n",
+"t": 1798181934.1554377,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusOblig2B_03A_PushedBranchEngine_V5": {
@@ -171,12 +99,12 @@
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5": {
-"sha": "d266a57e937aaae66549c6b74f3daf0b218ae3bf831265d5d61e4356bd6fd3aa",
+"sha": "583a615b209fb1cc76c2190a89c8b7259db7952fca7a360c3bb43e1728f4db5f",
 "ok": true,
-"n": 9,
-"sec": 85,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:750:79: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:604:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:1432:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:1694:32: error: Application type mismatch: The argument\n  IsOpen.inter (isOpen_lt (Continuous.norm (ContinuousLinearMap.continuous euc4FstCLM)) continuous_const) ?m.13254\nhas type\n  IsOpen ({b | ‖euc4FstCLM b‖ < ?m.13249} ∩ ?m.13253)\nbut is expected to have type\n  IsOpen\n    {z |\n      ‖(euc4ToEuc2Prod z).1‖ < 1 ∧\n        ∀ (l : Fin (swarmS1Choice Qv k).g), l ≠ j → ↑(δ k) l < ‖(euc4ToEuc2Prod z).1 - (swarmS1Choice Qv k).u l‖}\nin the application\n  IsOpen.inter (hVk_spec k).left\n    (IsOpen.inter (isOpen_lt (Continuous.norm (ContinuousLinearMap.continuous euc4FstCLM)) continuous_const) ?m.13254)\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:2320:32: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.31816.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:2460:64: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.36957.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:2463:64: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.36990.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:2473:61: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.37088.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:2484:63: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.37270.1 p` which does not have the necessary form.\n@@DONE 9\n",
-"t": 1798181341.8641841,
+"n": 3,
+"sec": 83,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:777:58: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:606:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusStage1Necks4D_V5.lean:1434:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@DONE 3\n",
+"t": 1798181803.8426518,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusRound2Prod_02_Stage2TubingEngine_V5": {
@@ -186,15 +114,6 @@
 "sec": 26,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusRound2Prod_02_Stage2TubingEngine_V5.lean:506:4: error(lean.unknownIdentifier): Unknown identifier `exists_close3_glued_parTorus_family`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusRound2Prod_02_Stage2TubingEngine_V5.lean:502:67: error: unsolved goals\nM : Type\ninst✝³ : MetricSpace M\ninst✝² : SecondCountableTopology M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nr : M → HalfLine\nK : Set M\nι : Type\nη η_branch : ControlRadius\nP : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι\nQv : P1APreparedStage3Output_v5 η P\nhLift : SwarmCliffordModelLiftEq_v5 Qv\nb : FramedDiskBoundary M (stage3WhitneyObstacle P Qv.Q.S.F')\nS_lower : Set M\nC : SmoothCap4D b\ng : ℕ\nhg : 1 ≤ g\nR : Fin g → SwarmRound2CapPunctureRoute Qv hLift C\nhu_gap_max : Pairwise fun j₁ j₂ ↦ (R j₁).r_start_max + (R j₂).r_start_max < ‖(R j₁).u_s - (R j₂).u_s‖\nhCore_inj_off : InjOn ⇑C.disc.core {u | ∀ (j : Fin g), ↑u ≠ (R j).u_s}\nhEnv_pw : Pairwise fun j₁ j₂ ↦ Disjoint (R j₁).env (R j₂).env\nhEnv_K : ∀ (j : Fin g), Disjoint (R j).env (stage3WhitneyObstacle P Qv.Q.S.F')\nhC_open_lower : Disjoint (⇑C.disc.framing '' {p | ↑p.1 ∈ OpenD2}) S_lower\nhEnv_lower : ∀ (j : Fin g), Disjoint (R j).env S_lower\nCA :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inl (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nCB :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inr (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nhCA_fin : ∀ (j : Fin g) (sgn : Bool), (CA j sgn).disc.doublePoints.Finite\nhCB_fin : ∀ (j : Fin g) (sgn : Bool), (CB j sgn).disc.doublePoints.Finite\nhCA_disj_env :\n  ∀ (j : Fin g) (sgn : Bool), Disjoint (swarmTwoRoundOpenCap (CA j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).env)\nhCB_disj_env :\n  ∀ (j : Fin g) (sgn : Bool), Disjoint (swarmTwoRoundOpenCap (CB j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).env)\nhCA_sm :\n  ∀ (j : Fin g) (sgn : Bool), HasControlDiameter r (swarmTwoRoundTopCapRadius η_branch) (range ⇑(CA j sgn).disc.framing)\nhCB_sm :\n  ∀ (j : Fin g) (sgn : Bool), HasControlDiameter r (swarmTwoRoundTopCapRadius η_branch) (range ⇑(CB j sgn).disc.framing)\nhC_small : HasControlDiameter r (swarmTwoRoundBranchSubRadius η_branch) (range ⇑C.disc.framing)\nhEnv_small : ∀ (j : Fin g), HasControlDiameter r (swarmTwoRoundTopCapRadius η_branch) (R j).env\n⊢ ∃ B sgn,\n    B.bodyEnv ⊆ range ⇑C.disc.framing ∪ ⋃ j, (R j).env ∧\n      B.openCapsEnv = (⋃ j, swarmTwoRoundOpenCap (CA j (sgn j))) ∪ ⋃ j, swarmTwoRoundOpenCap (CB j (sgn j)) ∧\n        HasControlDiameter r η_branch (B.bodyEnv ∪ B.openCapsEnv)\n@@DONE 2\n",
 "t": 1798181291.6004963,
-"run": "51740094234"
-},
-"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C1_GluedNeckExt4D": {
-"sha": "9cfe4f0149c7f289e284e13ce90a15e948be5470822afcfce8ca48df3a3b8092",
-"ok": true,
-"n": 1,
-"sec": 300,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C1_GluedNeckExt4D.lean:1340:66: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.24986.1 x✝` which does not have the necessary form.\n@@DONE 1\n",
-"t": 1798181575.0692897,
 "run": "51740094234"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_CdxAstra25_UniqueDonorPole4D": {
@@ -249,6 +168,96 @@
 "sec": 95,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2_M3PipeAndArc4D.lean:845:36: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.7986.1 y` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2_M3PipeAndArc4D.lean:940:36: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.10364.1 x` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2_M3PipeAndArc4D.lean:941:72: error: Type mismatch\n  hz\nhas type\n  x✝ ∈ U4\nbut is expected to have type\n  (Prod.fst ∘ ⇑euc4ProdCLE) x✝ ∈ ?m.10380\n@@DONE 3\n",
 "t": 1798181431.391259,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_02A_HalfwayGluedNeck4D": {
+"sha": "3f4ffca65d0b87665e476efb6804fe54ee07649fdd77b2615c376036d5c0ba1e",
+"ok": true,
+"n": 1,
+"sec": 283,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_Sub24Prot_02A_HalfwayGluedNeck4D.lean:1354:66: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.24993.1 x✝` which does not have the necessary form.\n@@DONE 1\n",
+"t": 1798181858.048141,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Geom_03A_WideShellRouteV5": {
+"sha": "03ca28729093fe85ae73fd47b982771d62aa7fa40db64691f8ecf6023252827b",
+"ok": true,
+"n": 2,
+"sec": 21,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Geom_03A_WideShellRouteV5.lean:335:4: error(lean.unknownIdentifier): Unknown identifier `SwarmV5.exists_close3_glued_parTorus_family`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Geom_03A_WideShellRouteV5.lean:332:72: error: unsolved goals\nM : Type\ninst✝³ : MetricSpace M\ninst✝² : SecondCountableTopology M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nr : M → HalfLine\nK : Set M\nι : Type\nη η_branch : ControlRadius\nP : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι\nQv : P1APreparedStage3Output_v5 η P\nhLift : SwarmCliffordModelLiftEq_v5 Qv\nb : FramedDiskBoundary M (stage3WhitneyObstacle P Qv.Q.S.F')\nS_lower : Set M\nhS_cl : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S_lower\nhb_sub : range b.map ⊆ S_lower\nC : SmoothCap4D b\ng : ℕ\nhg : 1 ≤ g\nR : Fin g → V5GeomWideShellRoute Qv hLift C\nhu_gap_max : Pairwise fun j₁ j₂ ↦ (R j₁).r_start_max + (R j₂).r_start_max < ‖(R j₁).u_s - (R j₂).u_s‖\nhCore_inj_off : InjOn ⇑C.disc.core {u | ∀ (j : Fin g), ↑u ≠ (R j).u_s}\nhEnv_pw : Pairwise fun j₁ j₂ ↦ Disjoint (R j₁).hollowEnv (R j₂).hollowEnv\nhEnv_K : ∀ (j : Fin g), Disjoint (R j).hollowEnv (stage3WhitneyObstacle P Qv.Q.S.F')\nr_col : ℝ\nhrcol0 : 0 < r_col\nhrcol1 : r_col < 1\nhC_collar_lower : Disjoint (⇑C.disc.framing '' {p | r_col ≤ ‖↑p.1‖ ∧ ↑p.1 ∈ OpenD2}) S_lower\nhC_core_punc_lower : Disjoint (⇑C.disc.core '' {u | ↑u ∈ OpenD2 ∧ ∀ (j : Fin g), ↑u ≠ (R j).u_s}) S_lower\nhEnv_lower : ∀ (j : Fin g), Disjoint (R j).hollowEnv S_lower\nCA :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inl (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nCB :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inr (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nhCA_fin : ∀ (j : Fin g) (sgn : Bool), (CA j sgn).disc.doublePoints.Finite\nhCB_fin : ∀ (j : Fin g) (sgn : Bool), (CB j sgn).disc.doublePoints.Finite\nhCA_disj_env :\n  ∀ (j : Fin g) (sgn : Bool),\n    Disjoint (SwarmV5.swarmTwoRoundOpenCap (CA j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).hollowEnv)\nhCB_disj_env :\n  ∀ (j : Fin g) (sgn : Bool),\n    Disjoint (SwarmV5.swarmTwoRoundOpenCap (CB j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).hollowEnv)\nhCA_sm :\n  ∀ (j : Fin g) (sgn : Bool),\n    HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (range ⇑(CA j sgn).disc.framing)\nhCB_sm :\n  ∀ (j : Fin g) (sgn : Bool),\n    HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (range ⇑(CB j sgn).disc.framing)\nhC_small : HasControlDiameter r (SwarmV5.swarmTwoRoundBranchSubRadius η_branch) (range ⇑C.disc.framing)\nhEnv_small : ∀ (j : Fin g), HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (R j).hollowEnv\n⊢ ∃ sgn r_punc y_min ρ_self_max r_self_min,\n    (∀ (j : Fin g), 0 < r_punc j ∧ r_punc j ≤ (R j).r_start_max ∧ r_punc j < (R j).r_H / 4 ∧ 0 < y_min j) ∧\n      0 < ρ_self_max ∧\n        ρ_self_max ≤ 1 ∧\n          0 < r_self_min ∧\n            r_self_min < 1 ∧\n              r_col ≤ r_self_min ∧\n                ∀ (ρ' r₀ : ℝ) (hρ'0 : 0 < ρ') (hρ'1 : ρ' ≤ 1),\n                  ρ' ≤ ρ_self_max →\n                    ∀ (hr0_pos : 0 < r₀),\n                      r_self_min ≤ r₀ →\n                        ∀ (hr0_lt1 : r₀ < 1),\n                          let C' := C.thinNormal hρ'0 hρ'1 hr0_pos hr0_lt1;\n                          ∃ B,\n                            B.bodyEnv ⊆\n                                ⇑C'.disc.framing '' {p | ∀ (j : Fin g), r_punc j ≤ ‖↑p.1 - (R j).u_s‖} ∪\n                                  ⋃ j, (R j).wideShellEnv (y_min j) ∧\n                              B.openCapsEnv =\n                                  (⋃ j, SwarmV5.swarmTwoRoundOpenCap (CA j (sgn j))) ∪\n                                    ⋃ j, SwarmV5.swarmTwoRoundOpenCap (CB j (sgn j)) ∧\n                                HasControlDiameter r η_branch (B.bodyEnv ∪ B.openCapsEnv)\n@@DONE 2\n",
+"t": 1798181839.0203712,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.OAIHandleSitesBridge4D": {
+"sha": "0a489d5c388e47c8d1812dafa728269c55e476619d416886ef757dae516c1ebc",
+"ok": false,
+"n": 1,
+"sec": 104,
+"log": "ci/scan1.sh: line 4:  5746 Segmentation fault      (core dumped) lean --run ci/Lenient.lean \"$1\" \"$2\" \"$3\"\nLenient.lean ended with 139; ordinary run:\nci/scan1.sh: line 7:  5776 Segmentation fault      (core dumped) lean -DautoImplicit=false -Ddebug.skipKernelTC=true -o \"$3\" \"$1\" > \"/tmp/p.$$\" 2>&1\n\n@@EXIT 139",
+"t": 1798181894.1066642,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D": {
+"sha": "4262f2c0f9a1d62ad46f306b20881a1b86dee3582c9fcf497a500d905227b2a5",
+"ok": true,
+"n": 8,
+"sec": 135,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:785:58: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:614:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:1455:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:2540:14: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:2541:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:1164:56: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:2646:39: error(lean.unknownIdentifier): Unknown identifier `v0_exists_swarmTorusStage1NeckHandoff_extSplit_raw`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03C2A_Stage1NeckSplitRaw4D.lean:2646:9: error: Tactic `rcases` failed: `x✝ : ?m.1378` is not an inductive datatype\n@@DONE 8\n",
+"t": 1798181876.707211,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmV5Seal_03B2b_BodyDiscCore4D": {
+"sha": "b40e432107c2270c348715e3d37163a15b714c259acf7f22a5bce94f39e5fcd1",
+"ok": true,
+"n": 3,
+"sec": 28,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2b_BodyDiscCore4D.lean:317:36: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.7986.1 y` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2b_BodyDiscCore4D.lean:412:36: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.10364.1 x` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmV5Seal_03B2b_BodyDiscCore4D.lean:413:72: error: Type mismatch\n  hz\nhas type\n  x✝ ∈ U4\nbut is expected to have type\n  (Prod.fst ∘ ⇑euc4ProdCLE) x✝ ∈ ?m.10380\n@@DONE 3\n",
+"t": 1798181778.4184637,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D": {
+"sha": "6abd5e513c900ae7307432ad674df2eebc4b99284620f518bdf1dbc44c61acfe",
+"ok": true,
+"n": 8,
+"sec": 132,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:841:58: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:670:66: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:1512:11: error(lean.unknownIdentifier): Unknown identifier `s1n_build_single_glued_neck`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:2597:14: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:2598:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:1221:41: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:2818:4: error(lean.unknownIdentifier): Unknown identifier `v0d_exists_swarmTorusStage1NeckHandoff_extSplit_closedLoc_raw`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmP1AF3_V0_03D_02A_Stage1ClosedLocalFillRaw4D.lean:2817:9: error: Tactic `rcases` failed: `x✝ : ?m.1390` is not an inductive datatype\n@@DONE 8\n",
+"t": 1798181881.7353094,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Close_01D_WideShellClosersV5": {
+"sha": "f758a9ba4e79fd33a1341b7349026226e7f6bb13f44e80f17747f56417561c9e",
+"ok": true,
+"n": 1,
+"sec": 9,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_01D_WideShellClosersV5.lean:195:55: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.613.1 x✝` which does not have the necessary form.\n@@DONE 1\n",
+"t": 1798181796.9627755,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Close_01B_WideShellBuildV5": {
+"sha": "b63516f4ba9110745b4fdcb28e4f723e861362d2f0db31e4c18e157dfbe03ae9",
+"ok": true,
+"n": 2,
+"sec": 16,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_01B_WideShellBuildV5.lean:174:4: error(lean.unknownIdentifier): Unknown identifier `SwarmV5.exists_close3_glued_parTorus_family`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_01B_WideShellBuildV5.lean:171:72: error: unsolved goals\nM : Type\ninst✝³ : MetricSpace M\ninst✝² : SecondCountableTopology M\ninst✝¹ : ChartedSpace Euc4 M\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ M\nr : M → HalfLine\nK : Set M\nι : Type\nη η_branch : ControlRadius\nP : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι\nQv : P1APreparedStage3Output_v5 η P\nhLift : SwarmCliffordModelLiftEq_v5 Qv\nb : FramedDiskBoundary M (stage3WhitneyObstacle P Qv.Q.S.F')\nS_lower : Set M\nhS_cl : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] S_lower\nhb_sub : range b.map ⊆ S_lower\nC : SmoothCap4D b\ng : ℕ\nhg : 1 ≤ g\nR : Fin g → SwarmV5CloseTransversePunctureRoute Qv hLift C\nhu_gap_max : Pairwise fun j₁ j₂ ↦ (R j₁).r_start_max + (R j₂).r_start_max < ‖(R j₁).u_s - (R j₂).u_s‖\nhCore_inj_off : InjOn ⇑C.disc.core {u | ∀ (j : Fin g), ↑u ≠ (R j).u_s}\nhEnv_pw : Pairwise fun j₁ j₂ ↦ Disjoint (R j₁).hollowEnv (R j₂).hollowEnv\nhEnv_K : ∀ (j : Fin g), Disjoint (R j).hollowEnv (stage3WhitneyObstacle P Qv.Q.S.F')\nr_col : ℝ\nhrcol0 : 0 < r_col\nhrcol1 : r_col < 1\nhC_collar_lower : Disjoint (⇑C.disc.framing '' {p | r_col ≤ ‖↑p.1‖ ∧ ↑p.1 ∈ OpenD2}) S_lower\nhC_core_punc_lower : Disjoint (⇑C.disc.core '' {u | ↑u ∈ OpenD2 ∧ ∀ (j : Fin g), ↑u ≠ (R j).u_s}) S_lower\nhEnv_lower : ∀ (j : Fin g), Disjoint (R j).hollowEnv S_lower\nCA :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inl (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nCB :\n  (j : Fin g) →\n    (sgn : Bool) →\n      SmoothCap4D\n        ((preparedCapBoundary (Qv.Q.transverseSurface (R j).l_t) (Sum.inr (Fin.cast ⋯ 0))).swarmParSubDisc sgn ⋯ ⋯ ⋯)\nhCA_fin : ∀ (j : Fin g) (sgn : Bool), (CA j sgn).disc.doublePoints.Finite\nhCB_fin : ∀ (j : Fin g) (sgn : Bool), (CB j sgn).disc.doublePoints.Finite\nhCA_disj_env :\n  ∀ (j : Fin g) (sgn : Bool), Disjoint (swarmTwoRoundOpenCap (CA j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).hollowEnv)\nhCB_disj_env :\n  ∀ (j : Fin g) (sgn : Bool), Disjoint (swarmTwoRoundOpenCap (CB j sgn)) (range ⇑C.disc.framing ∪ ⋃ l, (R l).hollowEnv)\nhCA_sm :\n  ∀ (j : Fin g) (sgn : Bool),\n    HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (range ⇑(CA j sgn).disc.framing)\nhCB_sm :\n  ∀ (j : Fin g) (sgn : Bool),\n    HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (range ⇑(CB j sgn).disc.framing)\nhC_small : HasControlDiameter r (SwarmV5.swarmTwoRoundBranchSubRadius η_branch) (range ⇑C.disc.framing)\nhEnv_small : ∀ (j : Fin g), HasControlDiameter r (SwarmV5.swarmTwoRoundTopCapRadius η_branch) (R j).hollowEnv\n⊢ ∃ sgn r_punc y_min ρ_self_max r_self_min,\n    (∀ (j : Fin g), 0 < r_punc j ∧ r_punc j ≤ (R j).r_start_max ∧ r_punc j < (R j).r_H / 4 ∧ 0 < y_min j) ∧\n      0 < ρ_self_max ∧\n        ρ_self_max ≤ 1 ∧\n          0 < r_self_min ∧\n            r_self_min < 1 ∧\n              r_col ≤ r_self_min ∧\n                ∀ (ρ' r₀ : ℝ) (hρ'0 : 0 < ρ') (hρ'1 : ρ' ≤ 1),\n                  ρ' ≤ ρ_self_max →\n                    ∀ (hr0_pos : 0 < r₀),\n                      r_self_min ≤ r₀ →\n                        ∀ (hr0_lt1 : r₀ < 1),\n                          let C' := C.thinNormal hρ'0 hρ'1 hr0_pos hr0_lt1;\n                          ∃ B,\n                            B.bodyEnv ⊆\n                                ⇑C'.disc.framing '' {p | ∀ (j : Fin g), r_punc j ≤ ‖↑p.1 - (R j).u_s‖} ∪\n                                  ⋃ j, (R j).wideShellEnv (y_min j) (r_punc j) ∧\n                              B.openCapsEnv =\n                                  (⋃ j, swarmTwoRoundOpenCap (CA j (sgn j))) ∪\n                                    ⋃ j, swarmTwoRoundOpenCap (CB j (sgn j)) ∧\n                                HasControlDiameter r η_branch (B.bodyEnv ∪ B.openCapsEnv)\n@@DONE 2\n",
+"t": 1798181775.9177005,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D": {
+"sha": "5aafb601d1d354fc9b34f463e6074b20d9b56ef9540ccf6018ca6cce0a4d1397",
+"ok": true,
+"n": 7,
+"sec": 37,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:322:87: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.5923.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:325:68: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.6033.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:328:32: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.6151.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:328:93: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.6151.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:330:32: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.6209.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:330:74: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.6209.1 p` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A_SurfaceWindingObstruction4D.lean:401:49: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.1615.1 p` which does not have the necessary form.\n@@DONE 7\n",
+"t": 1798181805.7980936,
+"run": "51740094234"
+},
+"Submission.P4D.Poincare4DModern.Core.BKKPR15_16Stage4_SwarmTorusV5Close_03A1_WindingAndAngleLift4D": {
+"sha": "70024d76bc498714dbd099c9f8358d72cf35e97dad78daffa9616ecf08f4d3e2",
+"ok": true,
+"n": 1,
+"sec": 18,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR15_16Stage4_SwarmTorusV5Close_03A1_WindingAndAngleLift4D.lean:611:28: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.298.1 p` which does not have the necessary form.\n@@DONE 1\n",
+"t": 1798181768.6405227,
 "run": "51740094234"
 }
 }
