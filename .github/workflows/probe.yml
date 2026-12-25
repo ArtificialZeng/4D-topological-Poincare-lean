@@ -14,10 +14,11 @@ jobs:
       files: ${{ steps.p.outputs.files }}
       run: ${{ steps.p.outputs.run }}
       opts: ${{ steps.p.outputs.opts }}
+      plus: ${{ steps.p.outputs.plus }}
     steps:
       - uses: actions/checkout@v7
       - id: p
-        run: for k in files run opts; do echo "$k=$(jq -c -r .$k ci/probe.json)" >> "$GITHUB_OUTPUT"; done
+        run: for k in files run opts plus; do echo "$k=$(jq -c -r .$k ci/probe.json)" >> "$GITHUB_OUTPUT"; done
   probe:
     needs: list
     runs-on: ubuntu-24.04
@@ -36,6 +37,13 @@ jobs:
           path: /tmp/all
           run-id: ${{ needs.list.outputs.run }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8   # newer .olean files of a scan that is still running
+        if: needs.list.outputs.plus != 'null'
+        with:
+          pattern: d-*
+          path: /tmp/plus
+          run-id: ${{ needs.list.outputs.plus }}
+          github-token: ${{ github.token }}
       - name: probe
         env:
           FILE: ${{ matrix.file }}
@@ -43,6 +51,9 @@ jobs:
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p /tmp/disc && tar --zstd -xf "$(find /tmp/all -name disc.tar.zst | sort -V | tail -1)" -C /tmp/disc && rm -rf /tmp/all
+          for a in $(ls -d /tmp/plus/d-*/oleans.tar.zst 2>/dev/null | sort -V); do tar --zstd -xf "$a" -C /tmp/disc/oleans; rm "$a"; done
+          # "FILE options": options for this file only
+          case "$FILE" in *" "*) OPTS="${FILE#* }"; FILE="${FILE%% *}" ;; esac
           export LEAN_PATH="/tmp/disc/oleans:$(lake env printenv LEAN_PATH)"
           # The compatibility layer changes most often; rebuild it first.
           lean Submission/P4D/Port436.lean -o /tmp/disc/oleans/Submission/P4D/Port436.olean
