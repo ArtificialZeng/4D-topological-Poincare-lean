@@ -901,7 +901,7 @@ theorem fplus_lift_oaiStage6_framedDisk_coreAvoid
     · exact hsub_disj
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       exact hrot_disj
 
 /-- Base Case `d = 0` for any inner-contracted Stage-6 `r₆ : TowerStage .partiallyCapped`. -/

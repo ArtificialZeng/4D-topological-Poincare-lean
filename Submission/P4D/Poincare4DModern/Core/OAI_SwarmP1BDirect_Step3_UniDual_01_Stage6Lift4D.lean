@@ -986,7 +986,7 @@ theorem p1bStep3_uniDual_stage6_of_shiftedDisk
     · exact hsub_disj
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       exact hrot_disj
 
 end EmbeddedLiftAndCollarGlue

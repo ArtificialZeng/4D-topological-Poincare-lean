@@ -265,7 +265,7 @@ private lemma close3A_subGropeRot_carrier_subset
     · rcases mem_iUnion.mp h5 with ⟨j, hj⟩; exact Or.inr (mem_iUnion.mpr ⟨j, Or.inr hj⟩)
   unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
   dsimp only
-  rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+  rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
   exact hcarrier_union _
 
 private lemma close3A_shrinkOuterCollar_subGropeRot_carrier

@@ -1378,7 +1378,40 @@ lemma eqRec_smoothModelGrope4D_openCapsCarrier
     SmoothModelGrope4D.openCapsCarrier (heq ▸ G) = SmoothModelGrope4D.openCapsCarrier G := by
   subst heq; rfl
 
-set_option maxHeartbeats 1600000 in
+/-- Transport of a grope along an equality of attaching boundaries. It is `heq ▸ G`, but chosen through its specification:
+with a literal transport the kernel compares the two boundaries by computation each time it meets one. -/
+def SmoothModelGrope4D.castBoundary
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {h : ℕ} {b₁ b₂ : FramedDiskBoundary M K} (G : SmoothModelGrope4D b₁ h) (heq : b₁ = b₂) :
+    SmoothModelGrope4D b₂ h :=
+  (Classical.choice (show Nonempty {G' : SmoothModelGrope4D b₂ h // HEq G' G} by
+    subst heq; exact ⟨⟨G, HEq.rfl⟩⟩)).1
+
+lemma SmoothModelGrope4D.castBoundary_rfl
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {h : ℕ} {b : FramedDiskBoundary M K} (G : SmoothModelGrope4D b h) (heq : b = b) :
+    G.castBoundary heq = G := by
+  unfold SmoothModelGrope4D.castBoundary
+  exact eq_of_heq (Subtype.property _)
+
+lemma castBoundary_bodyCarrier
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {h : ℕ} {b₁ b₂ : FramedDiskBoundary M K} (heq : b₁ = b₂) (G : SmoothModelGrope4D b₁ h) :
+    SmoothModelGrope4D.bodyCarrier (G.castBoundary heq) = SmoothModelGrope4D.bodyCarrier G := by
+  subst heq; rw [SmoothModelGrope4D.castBoundary_rfl]
+
+lemma castBoundary_capsCarrier
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {h : ℕ} {b₁ b₂ : FramedDiskBoundary M K} (heq : b₁ = b₂) (G : SmoothModelGrope4D b₁ h) :
+    SmoothModelGrope4D.capsCarrier (G.castBoundary heq) = SmoothModelGrope4D.capsCarrier G := by
+  subst heq; rw [SmoothModelGrope4D.castBoundary_rfl]
+
+lemma castBoundary_openCapsCarrier
+    {M : Type} [MetricSpace M] [ChartedSpace Euc4 M] [IsManifold (𝓘(ℝ, Euc4)) ∞ M]
+    {K : Set M} {h : ℕ} {b₁ b₂ : FramedDiskBoundary M K} (heq : b₁ = b₂) (G : SmoothModelGrope4D b₁ h) :
+    SmoothModelGrope4D.openCapsCarrier (G.castBoundary heq) = SmoothModelGrope4D.openCapsCarrier G := by
+  subst heq; rw [SmoothModelGrope4D.castBoundary_rfl]
+
 /-- **Rotated Zero-Flow Parallel Sub-Grope (`SmoothModelGrope4D.subGropeRot`)**:
 Attaches along `b.subDiscRot` (matching `modelLinkingAnnulus4D` verbatim at `s = ±1`!),
 with body/caps/openCaps contained in `G` and pairwise disjoint bodies across separated `α₁, α₂`! -/
@@ -1395,12 +1428,12 @@ def SmoothModelGrope4D.subGropeRot
   let hα16 : |α| ≤ 1 / 16 := (hα.trans (gropeShiftBound_le_200 h)).trans (by norm_num)
   let hEqB := b.rotNegPiDivTwo_subDisc_eq_subDiscRot hα16 hρ0 hρ
   let sub := SmoothModelGrope4D.subGrope G.rotNegPiDivTwo hα hρ0 hρ
-  ⟨hEqB ▸ sub.1, by
+  ⟨sub.1.castBoundary hEqB, by
     refine ⟨?_, ?_, ?_, ?_⟩
-    · rw [eqRec_smoothModelGrope4D_bodyCarrier, ← G.rotNegPiDivTwo_bodyCarrier]; exact sub.2.1
-    · rw [eqRec_smoothModelGrope4D_capsCarrier, ← G.rotNegPiDivTwo_capsCarrier]; exact sub.2.2.1
-    · rw [eqRec_smoothModelGrope4D_openCapsCarrier, ← G.rotNegPiDivTwo_openCapsCarrier]; exact sub.2.2.2.1
-    · rw [eqRec_smoothModelGrope4D_bodyCarrier]
+    · rw [castBoundary_bodyCarrier, ← G.rotNegPiDivTwo_bodyCarrier]; exact sub.2.1
+    · rw [castBoundary_capsCarrier, ← G.rotNegPiDivTwo_capsCarrier]; exact sub.2.2.1
+    · rw [castBoundary_openCapsCarrier, ← G.rotNegPiDivTwo_openCapsCarrier]; exact sub.2.2.2.1
+    · rw [castBoundary_bodyCarrier]
       have hB : Set.range b.rotNegPiDivTwo.map = Set.range b.map := by
         ext y; constructor
         · rintro ⟨p, rfl⟩; exact ⟨rotNegPiDivTwoAttachingCoord p, rfl⟩
@@ -1423,7 +1456,7 @@ theorem SmoothModelGrope4D.subGropeRot_body_disjoint
     Disjoint (SmoothModelGrope4D.bodyCarrier (G.subGropeRot hα₁ hρ0 hρ).1)
       (SmoothModelGrope4D.bodyCarrier (G.subGropeRot hα₂ hρ0 hρ).1) := by
   dsimp only [SmoothModelGrope4D.subGropeRot]
-  rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_bodyCarrier]
+  rw [castBoundary_bodyCarrier, castBoundary_bodyCarrier]
   exact SmoothModelGrope4D.subGrope_body_disjoint G.rotNegPiDivTwo hα₁ hα₂ hρ0 hρ hsep
 
 lemma SmoothModelGrope4D.isCompact_bodyCarrier

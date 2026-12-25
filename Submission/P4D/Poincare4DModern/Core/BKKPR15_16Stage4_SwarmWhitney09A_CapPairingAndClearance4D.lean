@@ -1858,6 +1858,7 @@ private lemma swarmW09CastDiscB_prepared {Obs K' : Set M} {hK : K' ⊆ Obs}
     PreparedFramedPipeReplacement (swarmW09CastDiscB h D) (swarmW09CastDiscB h D') g := by
   subst h; exact hp
 
+set_option maxHeartbeats 1600000 in
 /-- **Master Frontier #2 v4 Integration Theorem**:
 Assembles ANY `S3 : SwarmW09Stage3Package η_fill P` (Modules 04F + 06C + 07A) and ANY
 `Caps : SwarmW09TubedCapsPackage S3` (Modules 07B / 07) into a COMPLETE

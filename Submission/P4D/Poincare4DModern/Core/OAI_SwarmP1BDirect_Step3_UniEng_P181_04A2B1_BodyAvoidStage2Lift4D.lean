@@ -304,23 +304,23 @@ private lemma u04A2B1_replace_children_rot_general
     u04A2B1_replace_children_general H.rotNegPiDivTwo hα hρ0 hρ32
       chA chB hchA_body hchB_body hS'_sub_cov hchA_open_disj hchB_open_disj
   let hEqB := b.rotNegPiDivTwo_subDisc_eq_subDiscRot hα16 hρ0 hρ32
-  let G_sub : SmoothModelGrope4D (b.subDiscRot hα16 hρ0 hρ32) 2 := hEqB ▸ G_pre
+  let G_sub : SmoothModelGrope4D (b.subDiscRot hα16 hρ0 hρ32) 2 := G_pre.castBoundary hEqB
   have hBody_sub : SmoothModelGrope4D.bodyCarrier G_sub ⊆
       SmoothModelGrope4D.bodyCarrier (H.subGropeRot hα hρ0 hρ32).1 := by
     dsimp only [G_sub, SmoothModelGrope4D.subGropeRot]
-    rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_bodyCarrier]
+    rw [castBoundary_bodyCarrier, castBoundary_bodyCarrier]
     exact hBody_pre
   have hCaps_eq : SmoothModelGrope4D.capsCarrier G_sub =
       (⋃ j, SmoothModelGrope4D.capsCarrier (chA j)) ∪ (⋃ j, SmoothModelGrope4D.capsCarrier (chB j)) := by
-    dsimp only [G_sub]; rw [eqRec_smoothModelGrope4D_capsCarrier]; exact hCaps_pre
+    dsimp only [G_sub]; rw [castBoundary_capsCarrier]; exact hCaps_pre
   have hOpen_eq : SmoothModelGrope4D.openCapsCarrier G_sub =
       (⋃ j, SmoothModelGrope4D.openCapsCarrier (chA j)) ∪ (⋃ j, SmoothModelGrope4D.openCapsCarrier (chB j)) := by
-    dsimp only [G_sub]; rw [eqRec_smoothModelGrope4D_openCapsCarrier]; exact hOpen_pre
+    dsimp only [G_sub]; rw [castBoundary_openCapsCarrier]; exact hOpen_pre
   have hCar_sub : G_sub.carrier ⊆
       (H.rotNegPiDivTwo.stage.subStage hα200 hρ0 hρ32).toThickened.thickening ∪
         (⋃ j, (chA j).carrier) ∪ (⋃ j, (chB j).carrier) := by
     dsimp only [SmoothModelGrope4D.carrier, G_sub]
-    rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+    rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
     exact hCar_pre
   exact ⟨G_sub, hBody_sub, hCaps_eq, hOpen_eq, hCar_sub⟩
 
@@ -635,7 +635,7 @@ theorem u04A2B1_lift_oaiStage6_framedDisk_bodyAvoidFull
       obtain ⟨v', hv'_ne, heq⟩ := hv_sub p; rw [heq]; exact hq_avoid_g (p.1, v') hv'_ne
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       change Disjoint (SmoothModelGrope4D.carrier (h := 0) (C.rotNegPiDivTwo.subCap hα16 hρs0 hρ32)) _
       rw [hcarrier_sub, Set.disjoint_left]; rintro _ ⟨p, rfl⟩
       obtain ⟨v2, hv2_ne, heq⟩ := hv_rot p; rw [heq]; exact hq_avoid_g (p.1, v2) hv2_ne
@@ -647,7 +647,7 @@ theorem u04A2B1_lift_oaiStage6_framedDisk_bodyAvoidFull
       exact hcol_avoid_supp (p.1.1, v') (by rw [mem_sphere_zero_iff_norm.mp p.2]; linarith) hv'_ne
     · unfold SmoothModelGrope4D.subGropeRot
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier]
+      rw [castBoundary_bodyCarrier]
       rw [Set.disjoint_left]; rintro _ ⟨p, rfl⟩
       have h1 : (b.rotNegPiDivTwo.subDisc hα16 hρs0 hρ32).map p =
           (C.rotNegPiDivTwo.subCap hα16 hρs0 hρ32).disc.framing p.1 :=
@@ -1264,7 +1264,7 @@ theorem u04A2B1_lift_oaiTower_step_bodyAvoidFull
         (disjoint_iUnion_left.mpr fun j => (hchild_disj_body j).2.1))
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       refine Disjoint.mono_left (hcarrier_union _) (Disjoint.union_left (Disjoint.union_left
         (hSt2.mono_right (image_mono (fplusTowerBody_subset_support _)))
         (disjoint_iUnion_left.mpr fun j => (hchild_disj_body j).1))
@@ -1274,7 +1274,7 @@ theorem u04A2B1_lift_oaiTower_step_bodyAvoidFull
         (disjoint_iUnion_left.mpr fun j => (hchild_disj_body j).2.2.2)
     · unfold SmoothModelGrope4D.subGropeRot
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier]
+      rw [castBoundary_bodyCarrier]
       exact Disjoint.union_left (Disjoint.union_left hSt2
         (disjoint_iUnion_left.mpr fun j => (hchild_disj_body j).2.2.1))
         (disjoint_iUnion_left.mpr fun j => (hchild_disj_body j).2.2.2)

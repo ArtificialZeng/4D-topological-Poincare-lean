@@ -59,6 +59,12 @@ jobs:
           lean Submission/P4D/Port436.lean -o /tmp/disc/oleans/Submission/P4D/Port436.olean
           echo "=== $FILE"
           # "FILE#name": skip the kernel for the file, then look for the parts of that proof which are slow for the kernel.
+          # "A+B+C": compile A and B first and keep their output, because C needs their new version.
+          while case "$FILE" in *+*) true ;; *) false ;; esac; do
+            A="${FILE%%+*}"; FILE="${FILE#*+}"; echo "--- $A"; mkdir -p "$(dirname "/tmp/disc/oleans/Submission/P4D/$A")"
+            time timeout 3000 lean -DautoImplicit=false "Submission/P4D/$A.lean" -o "/tmp/disc/oleans/Submission/P4D/$A.olean" 2>&1 | grep -A6 'error' | cut -c1-900 || true
+          done
+          echo "=== last: $FILE"
           G="Submission/P4D/${FILE%%#*}.lean"; case "$FILE" in ci/*) G="$FILE.lean" ;; esac
           case "$FILE" in *#*)
             lean ci/KSlow.lean -o /tmp/disc/oleans/KSlow.olean

@@ -601,7 +601,7 @@ theorem fplus_lift_oaiTower_step_coreAvoid
       · exact disjoint_iUnion_left.mpr fun j => (hchild_disj_all j).2
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       refine Disjoint.mono_left (hcarrier_union _) (Disjoint.union_left (Disjoint.union_left ?_ ?_) ?_)
       · exact hstage_disj_all _
           (S.rotNegPiDivTwo.subStage_thickening_subset hα200 hρs0 hρ32) hst.2.1 hst.2.2

@@ -846,7 +846,7 @@ theorem p1bStep3_uniDual_lift_oaiTower_step_fullAvoid
       · exact disjoint_iUnion_left.mpr fun j => (hchild_disj_all j).2
     · unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
       dsimp only
-      rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+      rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
       refine Disjoint.mono_left (hcarrier_union _) (Disjoint.union_left (Disjoint.union_left ?_ ?_) ?_)
       · exact hstage_disj_all _
           (S.rotNegPiDivTwo.subStage_thickening_subset hα200 hρs0 hρ32) hst.2.1 hst.2.2
@@ -934,7 +934,7 @@ private lemma uniDual_subGropeRot_carrier_subset
     · rcases mem_iUnion.mp h5 with ⟨j, hj⟩; exact Or.inr (mem_iUnion.mpr ⟨j, Or.inr hj⟩)
   unfold SmoothModelGrope4D.subGropeRot SmoothModelGrope4D.carrier
   dsimp only
-  rw [eqRec_smoothModelGrope4D_bodyCarrier, eqRec_smoothModelGrope4D_capsCarrier]
+  rw [castBoundary_bodyCarrier, castBoundary_capsCarrier]
   exact hcarrier_union _
 
 private lemma uniDual_shrinkOuterCollar_subGropeRot_carrier
