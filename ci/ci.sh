@@ -42,7 +42,7 @@ export)
     for m in Submission Solution; do lean -DautoImplicit=false $m.lean -o /tmp/x/oleans/$m.olean; done
   fi
   export LEAN_PATH=$P
-  time leanexport Solution -- $names | tee >(wc > /tmp/wc.txt) >(grep -c sorryAx > /tmp/sorry.txt || true) | zstd -T0 -3 -q -c > /tmp/solution.ndjson.zst
+  time "$(lean --print-prefix)/bin/leanexport" Solution -- $names | tee >(wc > /tmp/wc.txt) >(grep -c sorryAx > /tmp/sorry.txt || true) | zstd -T0 -3 -q -c > /tmp/solution.ndjson.zst
   sleep 5; echo "export: $(cat /tmp/wc.txt) lines/words/bytes, sorryAx mentioned $(cat /tmp/sorry.txt) times"; ls -lh /tmp/solution.ndjson.zst ;;
 checker)
   # Exactly the commands that `lake comparator --paranoid` starts, one per machine.
