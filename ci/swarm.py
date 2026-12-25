@@ -100,9 +100,9 @@ def rnd(i):
     mods, dep, sha, size = graph()
     # A file that uses `module` stores addresses into the output of its imports: redo it when one of those was redone.
     ismod = {m for m in mods if re.search(r"^module\b", src(m).read_text(), re.M)}; drop = set(); T = lambda m: state[m].get("t", 0)
-    old = {"51723073343", "51727371495"} # passed on only one of the output files of such a file
+    # Results from before this time stamp may have been built against an earlier version of an import.
     for m in mods:
-        if m in ismod and m in state and (state[m].get("run") in old or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
+        if m in ismod and m in state and (T(m) < 1798180300 or any(d in ismod and (d in drop or d in state and T(d) > T(m)) for d in dep[m])): drop.add(m)
     newest = max([T(m) for m in ismod if m in state], default=0)
     drop |= {m for m, s in state.items() if not s["ok"] and ("region_reader" in s["log"] and T(m) < newest or s.get("run") != RUN)}
     if drop: print(f"to redo because of their imports: {len(drop)}")

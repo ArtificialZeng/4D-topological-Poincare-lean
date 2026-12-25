@@ -2312,7 +2312,7 @@ theorem exists_swarmTorusStage1NeckHandoff
           rintro _ ⟨_, ⟨p, _, rfl⟩, rfl⟩ hcol
           exact ((B.base k).collarOK (ρ' k).1 (ρ' k).2.1 (ρ' k).2.2).2 m hmk.symm p hcol)
         ((B.N_small k).mono ((Set.image_mono (Set.image_mono fun p hp =>
-          hball_sub_kept k j hf hp.1.le)).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
+          hball_sub_kept k j hf (by exact hp.1.le))).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
   let kindFn (k : Qv.Q.S.κ) (j : Fin (swarmS1Choice Qv k).g) :
       SwarmStage1PunctureKind Qv (swarmS1Choice Qv k) (δ k) ((B.base k).F (ρ' k)) (tPieces k) j :=
     dite (plan.isTubed ⟨k, j⟩ = true) (kindPar k j) (kindLoc k j)
@@ -2452,10 +2452,10 @@ theorem exists_swarmTorusStage1NeckHandoff
             linarith [hp₁, hp₂, hgap, htri]
           · exact (B.N_separated hk).mono
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) hp.1.le)).trans
+                hball_sub_kept k₁ j₁ (Bool.eq_false_iff.mpr h1) (by exact hp.1.le))).trans
                 ((hKept k₁ (ρ' k₁)).2.1.trans interior_subset))
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) hp.1.le)).trans
+                hball_sub_kept k₂ j₂ (Bool.eq_false_iff.mpr h2) (by exact hp.1.le))).trans
                 ((hKept k₂ (ρ' k₂)).2.1.trans interior_subset))
       localFill_disj_foreign_stage1 := fun k m hkm j => by
         dsimp only [kindFn]
@@ -2465,7 +2465,7 @@ theorem exists_swarmTorusStage1NeckHandoff
           refine Disjoint.union_right ?_ ?_
           · exact (B.N_separated hkm).mono
               ((Set.image_mono (Set.image_mono fun p hp =>
-                hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
                 ((hKept k (ρ' k)).2.1.trans interior_subset))
               ((B.base_sub m (ρ' m)).trans interior_subset)
           · rw [Set.disjoint_iUnion_right]; intro j'
@@ -2476,7 +2476,7 @@ theorem exists_swarmTorusStage1NeckHandoff
               exact hbase_disj_foreign_tub k ⟨⟨m, j'⟩, h'⟩ hkm p hy
             · exact (B.N_separated hkm).mono
                 ((Set.image_mono (Set.image_mono fun p hp =>
-                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) hp.1.le)).trans
+                  hball_sub_kept k j (Bool.eq_false_iff.mpr h) (by exact hp.1.le))).trans
                   ((hKept k (ρ' k)).2.1.trans interior_subset))
                 ((fillOf m j' (Bool.eq_false_iff.mpr h')).htor_sub.trans ((Set.image_mono (Set.image_mono
                   (hball_sub_kept m j' (Bool.eq_false_iff.mpr h')))).trans

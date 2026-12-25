@@ -1104,7 +1104,7 @@ lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
     linarith
   have hdom2 : ‖v‖ < 3 / 2 := by linarith
   have hmem_a4 : euc2ProdToEuc4 (w, v) ∈ a4ModelStage.baseOpenDom := by
-    refine ⟨⟨?_, ?_⟩, ?_⟩
+    refine Set.mem_inter (And.intro ?_ ?_) ?_
     · have hf : euc4FstCLM (euc2ProdToEuc4 (w, v)) = w := by
         change (euc4ToEuc2Prod (euc2ProdToEuc4 (w, v))).1 = w; simp
       rwa [hf]
@@ -1114,7 +1114,7 @@ lemma swarmModelPunctureExt_seam_eq {u v : Euc 2}
     · change a4RawBaseMap (euc2ProdToEuc4 (w, v)) ∈ a4TorusAnnulusDom
       rw [hz_raw]; exact hraw_dom
   have hmem_sw : euc2ProdToEuc4 (w, v) ∈ swarmModelStage.baseOpenDom := by
-    refine ⟨hmem_a4, ?_⟩
+    refine Set.mem_inter hmem_a4 ?_
     show a4ModelStage.baseMap (euc2ProdToEuc4 (w, v)) ∈ a4TorusAnnulusDom
     rw [a4ModelStage_baseMap_apply, hz_raw]
     exact a4TorusAnnulusDom_of_mem_tubNhd (a4CliffordTwist_mem_tubNhd hraw_dom)
@@ -2358,6 +2358,7 @@ private lemma swarmLift_body_eq_aux {K : Set M} (C : SmoothChart4D M K)
   rw [(hInj4.mono cliffordTorus_one_subset_closedBall4).image_sdiff, Set.inter_eq_right.mpr hsub]
   congr 1; exact (Set.image_comp C.scaledEmbed swarmModelPuncture.core _).symm
 
+set_option maxHeartbeats 1600000 in
 /-- Universal lift of the shifted twisted Clifford model into any `SmoothChart4D M K`
 with `4 * C.scale < C.radius`. -/
 def swarmLiftCliffordModel {K Obs : Set M} (C : SmoothChart4D M K)

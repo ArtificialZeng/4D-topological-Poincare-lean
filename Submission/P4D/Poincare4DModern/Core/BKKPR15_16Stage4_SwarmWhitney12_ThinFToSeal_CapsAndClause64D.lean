@@ -1703,8 +1703,8 @@ theorem swarmW12_exists_uncondMeridianTubing
       ((fun lb => (y_hit lb).1) '' {lb : S.κ × Bool | swarmW12TargetDisc B lb = i ∧ lb ≠ kb}) ∪
       ((fun lb => (x_end lb).1) '' {lb : S.κ × Bool | swarmW12TargetDisc B lb = i ∧ lb ≠ kb})
     have hQ_fin : Q_other.Finite :=
-      (((hFib_fin i).subset fun _ h => h.1).image _).union
-        (((hFib_fin i).subset fun _ h => h.1).image _)
+      (((hFib_fin i).subset fun _ h => (by exact h.1)).image _).union
+        (((hFib_fin i).subset fun _ h => (by exact h.1)).image _)
     obtain ⟨M_q, D_obs, hDo_sub, hDo_pw, hDo_ends, hDo_ext, hDo_cov⟩ :=
       swarmW12c_append_point_discs (E_disc i) (hE_sub i) (hE_pw i)
         (hy_notE kb) (hxend_notE kb) hQ_fin
