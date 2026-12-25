@@ -210,7 +210,7 @@ theorem swFinalInstC01_flat0_setup_and_surj
       _ = r_1 := mul_div_cancel₀ r_1 (by positivity)
   let H_norm : ℝ → Euc4 → Euc4 := fun α z => (S_sw α).toEquiv (H_sw α (P_lin z))
   have hHnorm_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => H_norm p.1 p.2) (ball (0 : ℝ) α_1 ×ˢ ball (0 : Euc4) r_norm) :=
-    hSH_cd.comp (contDiffOn_fst.prodMk (P_lin.contDiff.contDiffOn.comp contDiffOn_snd (fun _ hp => hp.2))) fun p hp => ⟨hp.1, hPlin_ball p.2 hp.2⟩
+    hSH_cd.comp (contDiffOn_fst.prodMk (P_lin.contDiff.contDiffOn.comp contDiffOn_snd (fun _ hp => (by exact hp.2)))) fun p hp => ⟨hp.1, hPlin_ball p.2 hp.2⟩
   have hHnorm0 : ∀ α ∈ ball (0 : ℝ) α_1, H_norm α 0 = 0 := fun α hα => by dsimp only [H_norm]; rw [map_zero, hSH0 α hα]
   have hHnorm2_zero : ∀ α ∈ ball (0 : ℝ) α_1, ∀ u : Euc 2, ‖u‖ < r_norm → (euc4ToEuc2Prod (H_norm α (mk4 (u, 0)))).2 = 0 := fun α hα u hu => by
     have hP : P_lin (mk4 (u, 0)) = mk4 (eA.symm u, 0) := by rw [hPlin_apply, hfm, hsm, map_zero]

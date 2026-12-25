@@ -531,9 +531,9 @@ theorem swarmW12_sphere_absorb_and_match_all_w
       ((R.contDiff.comp (hnp_cd.comp contDiff_fst)).prodMk (S.contDiff.comp (swarmW07SqWide_contDiff.comp contDiff_snd))).contMDiff
   have hfin_sm : ContMDiffOn (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ f_in (W_north ×ˢ Set.univ) := by
     have hβ_p : ContDiffOn ℝ ∞ (fun p : Euc 3 × Euc 2 => β_g p.1) (W_north ×ˢ Set.univ) :=
-      hβg_cd.comp contDiff_fst.contDiffOn fun _ h => h.1
+      hβg_cd.comp contDiff_fst.contDiffOn fun _ h => (by exact h.1)
     have hq_p : ContDiffOn ℝ ∞ (fun p : Euc 3 × Euc 2 => q_st p.1) (W_north ×ˢ Set.univ) :=
-      hqst_cd.comp contDiff_fst.contDiffOn fun _ h => h.1
+      hqst_cd.comp contDiff_fst.contDiffOn fun _ h => (by exact h.1)
     have hvbl : ContDiffOn ℝ ∞ (fun p : Euc 3 × Euc 2 =>
         (1 - β_g p.1) • swarmW07SqWide p.2 + β_g p.1 • p.2) (W_north ×ˢ Set.univ) :=
       ((contDiffOn_const.sub hβ_p).smul (swarmW07SqWide_contDiff.comp contDiff_snd).contDiffOn).add

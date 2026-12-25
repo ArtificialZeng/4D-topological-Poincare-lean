@@ -2787,7 +2787,7 @@ theorem exists_close_loop_homotopy_manifold
       (ek k).continuousOn.comp_continuous (hα_cont (nextIdx k)) fun s => (hα_next_in_k k s).1
     have huMid_cont : ContinuousOn (fun q : unitInterval × unitInterval => uMid k q.1 q.2) (Set.univ ×ˢ seg k) := by
       have h1 : ContinuousOn (fun q : unitInterval × unitInterval => ek k (g₀ q.2)) (Set.univ ×ˢ seg k) :=
-        hg0_ek.comp continuousOn_snd fun _ hq => hq.2
+        hg0_ek.comp continuousOn_snd fun _ hq => (by exact hq.2)
       have h2 : ContinuousOn (fun q : unitInterval × unitInterval =>
           (1 - lam k q.2) • (ek k (α k q.1) - ek k (g₀ (vk k)))) (Set.univ ×ˢ seg k) :=
         ((continuous_const.sub ((hlam_cont k).comp continuous_snd)).smul

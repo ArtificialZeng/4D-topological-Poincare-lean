@@ -248,7 +248,7 @@ theorem sub32Asm_finite_int_MB_hits_of_resmooth
         hKin_cpt.isClosed.prod isClosed_closedBall
       have hcont : ContinuousOn (fun pu : Euc 2 × Euc 2 => (W.wCore pu.1, B_surf k pu.2))
           (K_in ×ˢ Metric.closedBall (0 : Euc 2) 1) :=
-        ((hW_cont.mono hKin_sub_lens).comp continuous_fst.continuousOn fun _ h => h.1).prodMk
+        ((hW_cont.mono hKin_sub_lens).comp continuous_fst.continuousOn fun _ h => (by exact h.1)).prodMk
           ((hB_cd k).continuous.comp continuous_snd).continuousOn
       have hEq : Pair_k = (K_in ×ˢ Metric.closedBall (0 : Euc 2) 1) ∩
           (fun pu : Euc 2 × Euc 2 => (W.wCore pu.1, B_surf k pu.2)) ⁻¹' Set.diagonal M := by

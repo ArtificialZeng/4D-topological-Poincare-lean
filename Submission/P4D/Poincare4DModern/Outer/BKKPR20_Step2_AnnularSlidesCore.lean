@@ -1230,7 +1230,7 @@ def AnnularCInfFramedSphere.reparamS2Step2 {K : Set M}
   extMap := fun p => g.extMap (φ.extFun p.1, p.2)
   contMDiffOn_extMap :=
     g.contMDiffOn_extMap.comp
-      ((φ.contDiffOn_extFun.comp contDiffOn_fst (fun _ hp => hp.1)).prodMk contDiffOn_snd).contMDiffOn
+      ((φ.contDiffOn_extFun.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).prodMk contDiffOn_snd).contMDiffOn
       (fun _ hp => ⟨φ.maps_ne_zero _ hp.1, trivial⟩)
   extMap_eq := fun w v => by rw [φ.extFun_eq w]; exact g.extMap_eq (φ.toHomeo w) v
 

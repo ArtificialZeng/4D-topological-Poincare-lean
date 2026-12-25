@@ -216,7 +216,7 @@ private lemma v6attack_disc_not_twoSlit {K_obs : Set M} {b : FramedDiskBoundary 
     have hval : ContinuousOn (fun p : ℝ × ℝ => (conePt p : Euc 2))
         (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1) :=
       ((continuous_const.max (continuous_const.min continuous_id)).comp continuous_fst).continuousOn.smul
-        (continuous_subtype_val.comp_continuousOn (htw.1.comp continuousOn_snd fun _ hp => hp.2))
+        (continuous_subtype_val.comp_continuousOn (htw.1.comp continuousOn_snd fun _ hp => (by exact hp.2)))
     exact (hL_cont.comp D.continuous).comp_continuousOn fun p hp => tendsto_subtype_rng.mpr (hval p hp)
   have htop (t : ℝ) : H (1, t) =
       L (b.map ⟨(boundaryS1ToD2 (h t), ⟨0, mem_closedBall_self zero_le_one⟩), (h t).2⟩) := by

@@ -356,7 +356,7 @@ theorem v5c_surfaceStage_not_twoSlit_winding
     have hval_cont : ContinuousOn (fun p : ℝ × ℝ => (conePt p : Euc 2))
         (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1) :=
       (hcl_c.comp continuous_fst).continuousOn.smul
-        (continuous_subtype_val.comp_continuousOn (hh_cont.comp continuousOn_snd fun _ hp => hp.2))
+        (continuous_subtype_val.comp_continuousOn (hh_cont.comp continuousOn_snd fun _ hp => (by exact hp.2)))
     have hmap : ContinuousOn conePt (Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1) := fun p hp =>
       tendsto_subtype_rng.mpr (hval_cont p hp)
     exact hU_cont.comp_continuousOn hmap

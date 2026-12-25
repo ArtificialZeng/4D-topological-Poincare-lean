@@ -190,11 +190,11 @@ theorem swFinalInstC01_straightened_pullback_germ
       (fun α hα => hG0_eq_loc α hα)
   have hG_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => G p.1 p.2) (ball (0 : ℝ) α_G ×ˢ ball (0 : Euc4) r_H0) :=
     ((hHloc_cd.mono (prod_mono (ball_subset_ball ((min_le_left _ _).trans (min_le_left _ _))) Subset.rfl)).add
-      (hG0_cd.comp contDiffOn_fst (fun _ hp => hp.1))).congr (fun p _ => by change G p.1 p.2 = H_loc p.1 p.2 + G p.1 0; rw [hHloc_sub]; abel)
+      (hG0_cd.comp contDiffOn_fst (fun _ hp => (by exact hp.1)))).congr (fun p _ => by change G p.1 p.2 = H_loc p.1 p.2 + G p.1 0; rw [hHloc_sub]; abel)
   let H_loc_str : ℝ → Euc4 → Euc4 := fun α z => Φ_l.toEquiv.symm (G α z) - Φ_l.toEquiv.symm (G α 0)
   have hHs_cd0 : ContDiffOn ℝ ∞ (fun p : ℝ × Euc4 => H_loc_str p.1 p.2) (ball (0 : ℝ) α_G ×ˢ ball (0 : Euc4) r_H0) :=
     (Φ_l.contDiff_invFun.comp_contDiffOn hG_cd).sub
-      (Φ_l.contDiff_invFun.comp_contDiffOn (hG0_cd.comp contDiffOn_fst (fun _ hp => hp.1)))
+      (Φ_l.contDiff_invFun.comp_contDiffOn (hG0_cd.comp contDiffOn_fst (fun _ hp => (by exact hp.1))))
   have hG00 : G 0 0 = p_W :=
     hGα0_of 0 (mem_ball_self hαH0) x₀ (by simp [hδW0]) (hx₀_eq.trans hF0_eq_q.symm)
   have hHs0_comp : H_loc_str 0 = (fun y : Euc4 => Φ_l.toEquiv.symm (y + p_W) - Φ_l.toEquiv.symm p_W) ∘ H_loc 0 := funext fun z => by

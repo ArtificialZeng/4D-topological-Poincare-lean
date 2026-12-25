@@ -67,8 +67,8 @@ theorem s32c_finite_transverse_pairs_on_compact
   have hSpair_cl : IsClosed S_pair := by
     have hKprod_cl : IsClosed (K_in ×ˢ A) := hKin_cpt.isClosed.prod hA_cpt.isClosed
     have hfg_cont : ContinuousOn (fun q : Euc 2 × Euc 2 => (f q.1, g q.2)) (K_in ×ˢ A) :=
-      (hf_cd.continuousOn.mono hKin_sub).comp continuous_fst.continuousOn (fun _ h => h.1) |>.prodMk
-        ((hg_cd.continuousOn.mono hA_sub).comp continuous_snd.continuousOn (fun _ h => h.2))
+      (hf_cd.continuousOn.mono hKin_sub).comp continuous_fst.continuousOn (fun _ h => (by exact h.1)) |>.prodMk
+        ((hg_cd.continuousOn.mono hA_sub).comp continuous_snd.continuousOn (fun _ h => (by exact h.2)))
     have hEq : S_pair = (K_in ×ˢ A) ∩ (fun q : Euc 2 × Euc 2 => (f q.1, g q.2)) ⁻¹' Set.diagonal M := by
       ext ⟨p, u⟩; simp only [S_pair, mem_inter_iff, mem_prod, mem_preimage, Set.mem_diagonal_iff, mem_ofPred_eq, and_assoc]
     rw [hEq]

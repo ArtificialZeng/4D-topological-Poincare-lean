@@ -107,8 +107,8 @@ lemma isManifoldS2xS2_A7 :
          stereographic' 2 w₂ ((stereographic' 2 v₂).symm p.2)))
       (((stereographic' 2 v₁).symm ≫ₕ stereographic' 2 w₁).source ×ˢ
        ((stereographic' 2 v₂).symm ≫ₕ stereographic' 2 w₂).source) :=
-    (hcd1.comp contDiff_fst.contDiffOn fun _ hp => hp.1).prodMk
-      (hcd2.comp contDiff_snd.contDiffOn fun _ hp => hp.2)
+    (hcd1.comp contDiff_fst.contDiffOn fun _ hp => (by exact hp.1)).prodMk
+      (hcd2.comp contDiff_snd.contDiffOn fun _ hp => (by exact hp.2))
   have hcomp : ContDiffOn ℝ ∞
       (fun z : Euc4 => euc2ProdToEuc4
         (stereographic' 2 w₁ ((stereographic' 2 v₁).symm (euc4ToEuc2Prod z).1),

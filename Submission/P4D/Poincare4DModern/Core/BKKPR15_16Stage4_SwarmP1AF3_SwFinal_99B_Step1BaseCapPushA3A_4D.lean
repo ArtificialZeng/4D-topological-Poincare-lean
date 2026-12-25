@@ -150,10 +150,10 @@ theorem s1bp_axis_avoid_radius
   let K_pair : Set (Euc 2 × Euc4) := {q ∈ K_u ×ˢ s1bpKShiftCore c₁ | D_0 q.1 = Φ_ch q.2}
   have hKp_cpt : IsCompact K_pair := by
     have hD_c : ContinuousOn (fun q : Euc 2 × Euc4 => D_0 q.1) (K_u ×ˢ s1bpKShiftCore c₁) :=
-      (hD_cont.mono (Set.inter_subset_left.trans hSub)).comp continuousOn_fst (fun _ h => h.1)
+      (hD_cont.mono (Set.inter_subset_left.trans hSub)).comp continuousOn_fst (fun _ h => (by exact h.1))
     have hΦ_c : ContinuousOn (fun q : Euc 2 × Euc4 => Φ_ch q.2) (K_u ×ˢ s1bpKShiftCore c₁) :=
       (hΦ_cd.continuousOn.mono ((s1bp_KShiftCore_sub_KShiftTall c₁).trans (s1bp_KShiftTall_sub_Usub hc1))).comp
-        continuousOn_snd (fun _ h => h.2)
+        continuousOn_snd (fun _ h => (by exact h.2))
     have hcl_in : IsClosed {q : K_u ×ˢ s1bpKShiftCore c₁ | D_0 q.1.1 = Φ_ch q.1.2} :=
       isClosed_eq hD_c.domRestrict hΦ_c.domRestrict
     have hKprod : IsCompact (K_u ×ˢ s1bpKShiftCore c₁) := hKu_cpt.prod (s1bp_isCompact_KShiftCore c₁)

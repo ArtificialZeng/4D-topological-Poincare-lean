@@ -719,8 +719,8 @@ theorem w2_swarm_05j_equi_down_shift_5d
           (fun q : Euc 2 × ℝ => Φ_i (q.2 * τ_i (S_map q.1)) (S_map q.1))
           (Metric.sphere (0 : Euc 2) (r_lo i) ×ˢ Set.Icc (0 : ℝ) 1) :=
         hΦsm.continuous.comp_continuousOn
-          ((continuous_snd.continuousOn.mul (hτS_cont.comp continuous_fst.continuousOn fun _ h => h.1)).prodMk
-            (hS_cont.comp continuous_fst.continuousOn fun _ h => h.1))
+          ((continuous_snd.continuousOn.mul (hτS_cont.comp continuous_fst.continuousOn fun _ h => (by exact h.1))).prodMk
+            (hS_cont.comp continuous_fst.continuousOn fun _ h => (by exact h.1)))
       exact ((isCompact_sphere (0 : Euc 2) (r_lo i)).prod isCompact_Icc).image_of_continuousOn hpair_cont
     have hKi_cpt : IsCompact K_i := hCi_cpt.union hDi_cpt
     -- Forward flow of any `z ∈ D_i` stays in `B_i ⊆ W_i` and converges to `p i`:

@@ -597,7 +597,7 @@ theorem w2_swarm_exists_invariant_tube_bump_idx1_5d
         fun p hp => ⟨⟨le_trans (hmin hp.1) hp.2.1, hp.2.2⟩, hp.1⟩
       have hcl : IsClosed {p : ℝ × M | p.2 ∈ C_ε ∧ p.1 ∈ Set.Icc (τ_a p.2) 0} := by
         have hcont_sub : ContinuousOn (fun p : ℝ × M => τ_a p.2 - p.1) (Set.Icc M_t 0 ×ˢ C_ε) :=
-          (hτa_contC.comp continuousOn_snd fun _ hp => hp.2).sub continuousOn_fst
+          (hτa_contC.comp continuousOn_snd fun _ hp => (by exact hp.2)).sub continuousOn_fst
         have hEq : {p : ℝ × M | p.2 ∈ C_ε ∧ p.1 ∈ Set.Icc (τ_a p.2) 0} =
             (Set.Icc M_t 0 ×ˢ C_ε) ∩ (fun p : ℝ × M => τ_a p.2 - p.1) ⁻¹' Set.Iic 0 := by
           ext p; constructor

@@ -1913,11 +1913,11 @@ theorem s32c_clear_KbB_on_compact_1D_single_wing
     have hΦ_cont : ContinuousOn Φ (K_rem ×ˢ Set.Icc 0 c₁) := by
       let S_dom : Set (Euc 2 × ℝ) := K_rem ×ˢ Set.Icc 0 c₁
       have hθ1 : ContinuousOn (fun pc : Euc 2 × ℝ => θF pc.1) S_dom :=
-        (hθF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => h.1
+        (hθF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
       have hφ1 : ContinuousOn (fun pc : Euc 2 × ℝ => φF pc.1) S_dom :=
-        (hφF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => h.1
+        (hφF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
       have hv1 : ContinuousOn (fun pc : Euc 2 × ℝ => vF pc.1) S_dom :=
-        (hvF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => h.1
+        (hvF_cd.continuousOn.mono fun _ h => hKsupp_Uw h.1.2).comp continuous_fst.continuousOn fun _ h => (by exact h.1)
       have hsc : ContinuousOn (fun pc : Euc 2 × ℝ => (χ₁ pc.1 * pc.2) • e0) S_dom :=
         (((hχ₁_cd.continuous.comp continuous_fst).mul continuous_snd).smul continuous_const).continuousOn
       have hv_add : ContinuousOn (fun pc : Euc 2 × ℝ => vF pc.1 + (χ₁ pc.1 * pc.2) • e0) S_dom :=

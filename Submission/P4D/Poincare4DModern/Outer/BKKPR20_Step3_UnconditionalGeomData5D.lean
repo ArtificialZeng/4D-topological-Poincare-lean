@@ -455,7 +455,8 @@ def BKKPR20Step34AnnularGeomData.toTwoScaleGenuineSmoothCInfDETInput
           G.continuous_r G.S_sys G.hfill_M ρ hδρ
         let eSub : {y : M // y ∉ G.K_W ∪ ⋃ i : κ, Set.range (G.b_int i).map} ≃ₜ
                    {y : M // y ∉ G.S_sys.ObsAll} :=
-          Homeomorph.setCongr (by rw [hKtot_eq])
+          Homeomorph.subtype (Homeomorph.refl M)
+            (fun y => iff_of_eq (congrArg (fun T : Set M => y ∉ T) hKtot_eq))
         intro γ hγ
         let γ' : C(BoundaryS1, {y : M // y ∉ G.S_sys.ObsAll}) :=
           ⟨fun z => eSub (γ z), eSub.continuous.comp γ.continuous⟩
@@ -1394,7 +1395,7 @@ private lemma relChartPert_joint_c1 {E_par M : Type*}
         (hf.mono (Metric.ball_subset_closedBall.trans hcb_V))
         (fun z hz => hcb_src ⟨z, Metric.ball_subset_closedBall hz, rfl⟩))
     have hH_cd : ContDiffOn ℝ ∞ H (Set.univ ×ˢ Metric.ball c (2 * ρ)) :=
-      (hef_cd.comp contDiffOn_snd (fun _ hq => hq.2)).add
+      (hef_cd.comp contDiffOn_snd (fun _ hq => (by exact hq.2))).add
         ((b.contDiff.contDiffOn.comp contDiffOn_snd (fun _ _ => mem_univ _)).smul hP_sm.contDiffOn)
     let V_e : Set Euc4 := e.target ∩ e.symm ⁻¹' e_a.source
     have hVe_open : IsOpen V_e := e.continuousOn_symm.isOpen_inter_preimage e.open_target e_a.open_source
@@ -1476,12 +1477,12 @@ private lemma relChartPert_joint_c1 {E_par M : Type*}
         (hf.mono fun z hz => (hra_sub hz).1.1) (fun z hz => (hra_sub hz).1.2))
     refine ⟨1, r_a, zero_lt_one, hra_pos, fun z hz => (hra_sub hz).1.1,
       fun p _ z hz => by show g p z ∈ e_a.source; rw [hg_eq_f p z hz]; exact (hra_sub hz).1.2,
-      (hf.continuousOn.mono fun z hz => (hra_sub hz).1.1).comp continuousOn_snd (fun _ hq => hq.2)
+      (hf.continuousOn.mono fun z hz => (hra_sub hz).1.1).comp continuousOn_snd (fun _ hq => (by exact hq.2))
         |>.congr fun q hq => hg_eq_f q.1 q.2 hq.2,
-      (heaf_cd.comp contDiffOn_snd (fun _ hq => hq.2)).congr fun q hq => by
+      (heaf_cd.comp contDiffOn_snd (fun _ hq => (by exact hq.2))).congr fun q hq => by
         show e_a (g q.1 q.2) = e_a (f q.2); rw [hg_eq_f q.1 q.2 hq.2], ?_⟩
     refine (((heaf_cd.fderiv_of_isOpen Metric.isOpen_ball (m := 0) (by simp)).continuousOn).comp
-      continuousOn_snd (fun _ hq => hq.2)).congr fun q hq => ?_
+      continuousOn_snd (fun _ hq => (by exact hq.2))).congr fun q hq => ?_
     have hev : (e_a ∘ g q.1) =ᶠ[𝓝 q.2] (e_a ∘ f) := by
       filter_upwards [Metric.isOpen_ball.mem_nhds hq.2] with z hz
       show e_a (g q.1 z) = e_a (f z); rw [hg_eq_f q.1 z hz]
@@ -1591,7 +1592,7 @@ private lemma relChartPert_stability_margins {E_par M : Type*}
     let F : E_par × Euc 2 → Euc4 := fun q => e (f q.2) + b q.2 • P q
     have hF_cont : ContinuousOn F (Set.univ ×ˢ Metric.closedBall c (2 * ρ)) :=
       ((e.continuousOn.comp (hf.continuousOn.mono hcb_V) (fun x hx => hcb_src ⟨x, hx, rfl⟩)).comp
-        continuousOn_snd (fun _ hq => hq.2)).add
+        continuousOn_snd (fun _ hq => (by exact hq.2))).add
         ((b.continuous.continuousOn.comp continuousOn_snd (fun _ _ => mem_univ _)).smul
           hP_sm.continuous.continuousOn)
     have hpt : ∀ x : Euc 2, ∃ r > 0, (x ∈ Metric.closedBall c (2 * ρ) →
@@ -1665,7 +1666,7 @@ private lemma relChartPert_stability_margins {E_par M : Type*}
         have hd_cont : ContinuousOn (fun q : E_par × Euc 2 => dist (g q.1 q.2) (f q.2))
             (Metric.ball (0 : E_par) ηa ×ˢ Metric.ball a ra) :=
           continuous_dist.comp_continuousOn
-            (hcont_g.prodMk ((hf.continuousOn.mono hraV).comp continuousOn_snd (fun _ hq => hq.2)))
+            (hcont_g.prodMk ((hf.continuousOn.mono hraV).comp continuousOn_snd (fun _ hq => (by exact hq.2))))
         have hopen : IsOpen ((Metric.ball (0 : E_par) ηa ×ˢ Metric.ball a ra) ∩
             (fun q : E_par × Euc 2 => dist (g q.1 q.2) (f q.2)) ⁻¹' Iio ε) :=
           hd_cont.isOpen_inter_preimage (Metric.isOpen_ball.prod Metric.isOpen_ball) isOpen_Iio
@@ -1865,8 +1866,8 @@ private lemma relChartPert_locInj_and_transverse_margin {E_par M : Type*}
         by_cases hPne : P_far.Nonempty
         · have hd_cont : ContinuousOn (fun q : Euc 2 × Euc 2 => dist (f q.1) (f q.2)) P_far :=
             continuous_dist.comp_continuousOn
-              (((hf.continuousOn.mono hK₀V).comp continuousOn_fst (fun _ hq => hq.1.1)).prodMk
-                ((hf.continuousOn.mono hK₀V).comp continuousOn_snd (fun _ hq => hq.1.2)))
+              (((hf.continuousOn.mono hK₀V).comp continuousOn_fst (fun _ hq => (by exact hq.1.1))).prodMk
+                ((hf.continuousOn.mono hK₀V).comp continuousOn_snd (fun _ hq => (by exact hq.1.2))))
           obtain ⟨q₀, hq₀, hq₀_min⟩ := hP_cpt.exists_isMinOn hPne hd_cont
           have hpos : 0 < dist (f q₀.1) (f q₀.2) := dist_pos.mpr fun hEq => by
             have := hloc_inj q₀.1 hq₀.1.1 q₀.2 hq₀.1.2 hq₀.2.2 hEq
@@ -2463,8 +2464,8 @@ theorem exists_rel_generic_immersion_fixing_annulus_4d
               have hd_c : ContinuousOn (fun q : Euc 2 × Euc 2 => dist (g q.1) (g q.2))
                   (Metric.closedBall (a₂ j) (2 * ρ₂ j) ×ˢ Metric.closedBall (b₂ j) (2 * ρ₂ j)) :=
                 continuous_dist.comp_continuousOn
-                  (((hg_sm.continuousOn.mono (ha₂_V j)).comp continuousOn_fst (fun _ hq => hq.1)).prodMk
-                    ((hg_sm.continuousOn.mono (hb₂_V j)).comp continuousOn_snd (fun _ hq => hq.2)))
+                  (((hg_sm.continuousOn.mono (ha₂_V j)).comp continuousOn_fst (fun _ hq => (by exact hq.1))).prodMk
+                    ((hg_sm.continuousOn.mono (hb₂_V j)).comp continuousOn_snd (fun _ hq => (by exact hq.2))))
               obtain ⟨q₀, hq₀, hq₀_min⟩ := hcpt.exists_isMinOn hne hd_c
               have hpos : 0 < dist (g q₀.1) (g q₀.2) := dist_pos.mpr fun hEq =>
                 Set.disjoint_left.mp hd ⟨q₀.1, hq₀.1, rfl⟩ ⟨q₀.2, hq₀.2, hEq.symm⟩

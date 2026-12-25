@@ -239,7 +239,7 @@ private lemma p1bStep3_circle_hasIness
   let seg : ℝ × complexTwoSpace → complexTwoSpace := fun p => (1 - p.1) • p.2 + p.1 • a (proj p.2)
   have hseg_c : ContinuousOn seg (timeInterval ×ˢ U₀) :=
     ((continuousOn_const.sub continuousOn_fst).smul continuousOn_snd).add
-      (continuousOn_fst.smul (hac.comp_continuousOn (hproj_c.comp continuousOn_snd fun _ h => h.2)))
+      (continuousOn_fst.smul (hac.comp_continuousOn (hproj_c.comp continuousOn_snd fun _ h => (by exact h.2))))
   have hnear : ∀ z ∈ range a, ∃ O : Set complexTwoSpace, IsOpen O ∧ z ∈ O ∧ O ⊆ U₀ ∧
       MapsTo seg (timeInterval ×ˢ O) W := fun z hz => by
     have htube : ∀ t ∈ timeInterval, seg (t, z) ∈ W := fun t _ => by
@@ -414,7 +414,7 @@ private lemma p1bStep3_baseImage_hasIness
   let seg : ℝ × complexTwoSpace → complexTwoSpace := fun p => (1 - p.1) • p.2 + p.1 • g (r p.2)
   have hseg_c : ContinuousOn seg (timeInterval ×ˢ U₀) :=
     ((continuousOn_const.sub continuousOn_fst).smul continuousOn_snd).add
-      (continuousOn_fst.smul (hgc.comp (hr_c.comp continuousOn_snd fun _ h => h.2) fun _ h => hr_m h.2))
+      (continuousOn_fst.smul (hgc.comp (hr_c.comp continuousOn_snd fun _ h => (by exact h.2)) fun _ h => hr_m h.2))
   have hnear : ∀ z ∈ g '' C.puncturedDisk, ∃ O : Set complexTwoSpace, IsOpen O ∧ z ∈ O ∧ O ⊆ U₀ ∧
       MapsTo seg (timeInterval ×ˢ O) W := fun z hz => by
     have htube : ∀ t ∈ timeInterval, seg (t, z) ∈ W := fun t _ => by

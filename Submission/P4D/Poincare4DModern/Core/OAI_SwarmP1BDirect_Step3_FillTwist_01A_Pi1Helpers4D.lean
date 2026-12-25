@@ -169,7 +169,7 @@ lemma ft01_open_straightLine_retract
   let seg : ℝ × complexTwoSpace → complexTwoSpace := fun p => (1 - p.1) • p.2 + p.1 • ret p.2
   have hseg_c : ContinuousOn seg (timeInterval ×ˢ U₀) :=
     ((continuousOn_const.sub continuousOn_fst).smul continuousOn_snd).add
-      (continuousOn_fst.smul (hret_c.comp continuousOn_snd fun _ h => h.2))
+      (continuousOn_fst.smul (hret_c.comp continuousOn_snd fun _ h => (by exact h.2)))
   have hnear : ∀ z ∈ S, ∃ O : Set complexTwoSpace, IsOpen O ∧ z ∈ O ∧ O ⊆ U₀ ∧
       MapsTo seg (timeInterval ×ˢ O) W := fun z hz => by
     have htube : ∀ t ∈ timeInterval, seg (t, z) ∈ W := fun t _ => by

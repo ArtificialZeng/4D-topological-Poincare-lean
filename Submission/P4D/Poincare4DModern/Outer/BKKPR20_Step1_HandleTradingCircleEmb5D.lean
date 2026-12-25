@@ -1298,7 +1298,7 @@ private lemma push_timeDep_vf_5d
       have hW_open : IsOpen ((e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) ∩
           (fun p : Euc4 × ℝ => Ψ (e₄.symm p.1, p.2)) ⁻¹' e₅.source) := by
         have hc : ContinuousOn (fun p : Euc4 × ℝ => Ψ (e₄.symm p.1, p.2)) (e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) :=
-          hΨ_sm.continuousOn.comp ((e₄.continuousOn_symm.comp continuousOn_fst (fun _ hp => hp.1)).prodMk continuousOn_snd)
+          hΨ_sm.continuousOn.comp ((e₄.continuousOn_symm.comp continuousOn_fst (fun _ hp => (by exact hp.1))).prodMk continuousOn_snd)
             (fun _ hp => ⟨trivial, hp.2⟩)
         exact hc.isOpen_inter_preimage (e₄.open_target.prod isOpen_Ioo) e₅.open_source
       have hp₀_W : (e₄ y₀, F x₀) ∈ (e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) ∩
@@ -1742,7 +1742,7 @@ theorem exists_simultaneous_collar_twist_of_circle_isotopies_5d
   have hW_open : IsOpen ((e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) ∩
       (fun p : Euc4 × ℝ => Ψ (e₄.symm p.1, p.2)) ⁻¹' e.source) := by
     have hc : ContinuousOn (fun p : Euc4 × ℝ => Ψ (e₄.symm p.1, p.2)) (e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) :=
-      hΨ_sm.continuousOn.comp ((e₄.continuousOn_symm.comp continuousOn_fst (fun _ hp => hp.1)).prodMk continuousOn_snd)
+      hΨ_sm.continuousOn.comp ((e₄.continuousOn_symm.comp continuousOn_fst (fun _ hp => (by exact hp.1))).prodMk continuousOn_snd)
         (fun _ hp => ⟨trivial, hp.2⟩)
     exact hc.isOpen_inter_preimage (e₄.open_target.prod isOpen_Ioo) e.open_source
   have hp₀_W : (e₄ y₀, s) ∈ (e₄.target ×ˢ Set.Ioo (c - δ) (c + ε + δ)) ∩

@@ -632,7 +632,7 @@ theorem exists_c1_perturbation_injOn_bij {U K : Set Euc4} (hU : IsOpen U) (hK : 
         (K ×ˢ Metric.sphere (0 : Euc4) 1) := by
       have h1 : ContinuousOn (fun p : Euc4 × Euc4 => (fderiv ℝ Φ p.1, p.2))
           (K ×ˢ Metric.sphere (0 : Euc4) 1) :=
-        ((hfd_cont.mono hKU).comp continuousOn_fst (fun _ hp => hp.1)).prodMk continuousOn_snd
+        ((hfd_cont.mono hKU).comp continuousOn_fst (fun _ hp => (by exact hp.1))).prodMk continuousOn_snd
       exact (isBoundedBilinearMap_apply.continuous.comp_continuousOn h1).norm
     obtain ⟨p_min, hp_mem, hp_min⟩ := hS_cpt.exists_isMinOn hS_ne hev_cont
     have hc₀_pos : 0 < ‖fderiv ℝ Φ p_min.1 p_min.2‖ := by

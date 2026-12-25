@@ -1509,7 +1509,7 @@ theorem exists_core_and_blend_germ_in_chart
       rwa [hn]
     have hfd_p : ContinuousOn (fun ut : Euc 2 × ℝ => fderiv ℝ g1 (euc2ProdToEuc4 (ut.1, 0)))
         (ball u₀ r_g1 ×ˢ Set.univ) :=
-      hfd_cont.comp continuous_fst.continuousOn (fun _ h => h.1)
+      hfd_cont.comp continuous_fst.continuousOn (fun _ h => (by exact h.1))
     have hterm1 : ContinuousOn (fun ut : Euc 2 × ℝ => (fderiv ℝ g1 (euc2ProdToEuc4 (ut.1, 0))).comp P₁)
         (ball u₀ r_g1 ×ˢ Set.univ) :=
       ((ContinuousLinearMap.compL ℝ Euc4 Euc4 Euc4).flip P₁).continuous.comp_continuousOn hfd_p

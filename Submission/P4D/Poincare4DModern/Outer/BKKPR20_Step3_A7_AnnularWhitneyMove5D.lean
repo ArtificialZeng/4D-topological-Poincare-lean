@@ -289,7 +289,7 @@ lemma locally_injective_of_bij_fderiv_annularSphere_A7
   let toZ : SphereS2 × ClosedD2 → Euc4 := fun q => euc2ProdToEuc4 (invH q.1, q.2.1)
   have htoZ_cont : ContinuousOn toZ (good ×ˢ Set.univ) :=
     euc4ProdCLE_A7.symm.continuous.comp_continuousOn
-      ((hinv_cont.comp continuousOn_fst (fun _ h => h.1)).prodMk (continuous_subtype_val.comp continuous_snd).continuousOn)
+      ((hinv_cont.comp continuousOn_fst (fun _ h => (by exact h.1))).prodMk (continuous_subtype_val.comp continuous_snd).continuousOn)
   have htoZ_p : toZ (x, v) = z₀ := by
     dsimp only [toZ, z₀, invH, sphereLocalCoord4D]
     split_ifs <;> rfl
@@ -1474,7 +1474,7 @@ theorem replaceAnnularSphereByMovedPatch4D_A7
   let extOut : Euc 3 × Euc 2 → M := fun xv => G.extMap (radNorm xv.1, η • smoothClamp2DR (3 / 2) xv.2)
   have hextOut_sm : ContMDiffOn (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ extOut annularSphereDomain := by
     have hmap : ContDiffOn ℝ ∞ (fun xv : Euc 3 × Euc 2 => (radNorm xv.1, η • smoothClamp2DR (3 / 2) xv.2)) annularSphereDomain :=
-      (contDiffOn_radNorm_euc3_A7.comp contDiff_fst.contDiffOn (fun _ h => h.1)).prodMk
+      (contDiffOn_radNorm_euc3_A7.comp contDiff_fst.contDiffOn (fun _ h => (by exact h.1))).prodMk
         (((smoothClamp2DR_contDiff (3 / 2)).comp contDiff_snd).const_smul η).contDiffOn
     exact G.contMDiffOn_extMap.comp hmap.contMDiffOn fun xv hxv =>
       mem_annularSphereDomain_of_sphere ⟨radNorm xv.1, radNorm_mem_sphere_m3b hxv.1⟩ _
@@ -1538,7 +1538,7 @@ theorem replaceAnnularSphereByMovedPatch4D_A7
   have hextIn_sm : ContMDiffOn (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ extIn O_in := by
     have hpair : ContDiffOn ℝ ∞ (fun xv : Euc 3 × Euc 2 => euc2ProdToEuc4 (p_of_x xv.1, xv.2)) O_in :=
       euc4ProdCLE_A7.symm.contDiff.comp_contDiffOn
-        ((hpofx_cd.comp contDiff_fst.contDiffOn fun _ h => h.1.1).prodMk contDiff_snd.contDiffOn)
+        ((hpofx_cd.comp contDiff_fst.contDiffOn fun _ h => (by exact h.1.1)).prodMk contDiff_snd.contDiffOn)
     exact hfmv_sm.comp hpair.contMDiffOn fun xv hxv => by
       simpa [euc4ToEuc2Prod_euc2ProdToEuc4] using hUopen_sub_UP hxv.1.2
   have hextNew_sm : ContMDiffOn (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ extNew annularSphereDomain := by

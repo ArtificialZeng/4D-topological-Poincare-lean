@@ -120,7 +120,7 @@ theorem cdxUltra25_cap_excludes_relative_twoSlit
     have hval_cont : ContinuousOn (fun p : ℝ × ℝ => (conePt p : Euc 2))
         (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :=
       (hcl_c.comp continuous_fst).continuousOn.smul
-        (continuous_subtype_val.comp_continuousOn (hh_cont.comp continuousOn_snd fun _ hp => hp.2))
+        (continuous_subtype_val.comp_continuousOn (hh_cont.comp continuousOn_snd fun _ hp => (by exact hp.2)))
     have hmap : ContinuousOn conePt (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := fun p hp =>
       tendsto_subtype_rng.mpr (hval_cont p hp)
     exact (hL.comp hD).comp_continuousOn hmap

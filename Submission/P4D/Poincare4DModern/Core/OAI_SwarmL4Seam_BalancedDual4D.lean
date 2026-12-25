@@ -2589,7 +2589,7 @@ theorem l4Seam_evenTwist_smooth_SO4_isotopy (q : ℤ) :
   have hsin_cd : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ => (Real.sin (θ p.1) : ℂ)) (Set.univ ×ˢ {z : ℂ | z ≠ 0}) :=
     (Complex.ofRealCLM.contDiff.comp (Real.contDiff_sin.comp (hθ_cd.comp contDiff_fst))).contDiffOn
   have huq_p_cd : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ => uq p.2) (Set.univ ×ˢ {z : ℂ | z ≠ 0}) :=
-    huq_cd.comp contDiffOn_snd (fun _ hp => hp.2)
+    huq_cd.comp contDiffOn_snd (fun _ hp => (by exact hp.2))
   have ha_cd : ContDiffOn ℝ ∞ a (Set.univ ×ˢ {z : ℂ | z ≠ 0}) :=
     hcos_cd.mul (Complex.conjCLE.contDiff.comp_contDiffOn huq_p_cd)
   have hb_cd : ContDiffOn ℝ ∞ b (Set.univ ×ˢ {z : ℂ | z ≠ 0}) := hsin_cd

@@ -555,7 +555,7 @@ lemma exists_normalShear_preserves_transverse
       exact (hF_cd.continuous.comp (euc2ProdToEuc4CLM.continuous.comp
         (continuous_snd.prodMk (((contDiff_boxBump2D c r).continuous.comp continuous_snd).smul continuous_fst)))).continuousOn
     · have hEq : (fun p : Euc2 × Euc2 => β p.1 p.2) = fun p => β₀ p.2 := by ext ⟨w, u⟩; exact hβ₀_eq w u
-      rw [hEq]; exact hβ₀_cd.continuousOn.comp continuousOn_snd fun _ hp => hp.2
+      rw [hEq]; exact hβ₀_cd.continuousOn.comp continuousOn_snd fun _ hp => (by exact hp.2)
   have hhit : ∀ n, α (v (φ n)) (x (φ n)) = β (v (φ n)) (y (φ n)) := fun n => by
     have hn := hnot (φ n); unfold IsManifoldTransverseAt at hn; push Not at hn; exact hn.1
   have hβ_tend : Tendsto (fun n => α (v (φ n)) (x (φ n))) atTop (𝓝 (β 0 b)) := by

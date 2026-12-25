@@ -152,7 +152,7 @@ private lemma pertCurve5D_regularity_and_stability
       have hadd_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc5 => e (γ p.1) + φ p.1 • p.2)
           (Set.Ioo r₁ r₂ ×ˢ Metric.ball (0 : Euc5) ε₀) :=
         ((heγ_cd.mono fun s hs => hIcc_O ⟨hs.1.le, hs.2.le⟩).comp contDiff_fst.contDiffOn
-          fun _ hp => hp.1).add
+          fun _ hp => (by exact hp.1)).add
           ((hφ_cd.comp contDiff_fst).contDiffOn.smul contDiff_snd.contDiffOn)
       have hloc_sm : ContMDiffOn (𝓘(ℝ, ℝ × Euc5)) (𝓘(ℝ, Euc5)) ∞
           (fun p : ℝ × Euc5 => e.symm (e (γ p.1) + φ p.1 • p.2))

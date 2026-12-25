@@ -417,8 +417,8 @@ private lemma outCor_radialProfile_hits_barrier_of_winding
   by_contra hno; push Not at hno
   let F : ℝ × ℝ → Euc 2 := fun p => outCorRadialProfile (γ p.2) - outCorBarrierCurve α p.1
   have hF_cont : ContinuousOn F (Icc 0 s_end ×ˢ Icc 0 (2 * Real.pi)) :=
-    (continuous_outCorRadialProfile.comp_continuousOn (hγ_cont.comp continuousOn_snd fun _ hp => hp.2)).sub
-      (((outCor_continuousOn_barrierCurve α).mono (Icc_subset_Icc_right hs4)).comp continuousOn_fst fun _ hp => hp.1)
+    (continuous_outCorRadialProfile.comp_continuousOn (hγ_cont.comp continuousOn_snd fun _ hp => (by exact hp.2))).sub
+      (((outCor_continuousOn_barrierCurve α).mono (Icc_subset_Icc_right hs4)).comp continuousOn_fst fun _ hp => (by exact hp.1))
   have hF_ne : ∀ p ∈ Icc 0 s_end ×ˢ Icc 0 (2 * Real.pi), F p ≠ 0 := fun p hp h0 =>
     hno p.1 hp.1 p.2 hp.2 (sub_eq_zero.mp h0)
   have hF_closed : ∀ s ∈ Icc 0 s_end, F (s, 2 * Real.pi) = F (s, 0) := fun s _ => by dsimp only [F]; rw [hγ_closed]

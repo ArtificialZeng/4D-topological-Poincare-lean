@@ -392,7 +392,7 @@ def AnnularCInfFramedSphere.applyLocalChartDiffeo
       ⟨smoothCap2D p.2, mem_closedBall_zero_iff.mpr (norm_smoothCap2D_lt_one p.2).le⟩
   have hbase_sm : ContMDiffOn (𝓘(ℝ, Euc 3 × Euc 2)) (𝓘(ℝ, Euc4)) ∞ baseExt annularSphereDomain := by
     have hmap : ContDiffOn ℝ ∞ (fun p : Euc 3 × Euc 2 => (unit3 p.1, smoothCap2D p.2)) annularSphereDomain :=
-      (hunit3_sm.comp contDiffOn_fst (fun _ hp => hp.1)).prodMk
+      (hunit3_sm.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).prodMk
         ((contDiff_smoothCap2D.contDiffOn (s := Set.univ)).comp contDiffOn_snd (fun _ _ => Set.mem_univ _))
     exact g.contMDiffOn_extMap.comp hmap.contMDiffOn hbase_mem_dom
   let U_cone : Set (Euc 3 × Euc 2) :=
@@ -403,7 +403,7 @@ def AnnularCInfFramedSphere.applyLocalChartDiffeo
         have hpos : 0 < ‖p.1.1‖ := norm_pos_iff.mpr p.2.1
         rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hpos, inv_mul_cancel₀ hpos.ne'])⟩
     have hproj_cont : Continuous proj :=
-      ((continuousOn_iff_continuous_domRestrict.mp (hunit3_sm.continuousOn.comp continuousOn_fst fun _ hp => hp.1))).subtype_mk _
+      ((continuousOn_iff_continuous_domRestrict.mp (hunit3_sm.continuousOn.comp continuousOn_fst fun _ hp => (by exact hp.1)))).subtype_mk _
     have hpre_open : IsOpen (proj ⁻¹' U_patch) := hU_open.preimage hproj_cont
     have hEq : U_cone = Subtype.val '' (proj ⁻¹' U_patch) := by
       ext p; constructor
@@ -453,7 +453,7 @@ def AnnularCInfFramedSphere.applyLocalChartDiffeo
             have hpos : 0 < ‖q.1.1‖ := norm_pos_iff.mpr q.2.1
             rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hpos, inv_mul_cancel₀ hpos.ne'])⟩
         have hproj_cont : Continuous proj :=
-          ((continuousOn_iff_continuous_domRestrict.mp (hunit3_sm.continuousOn.comp continuousOn_fst fun _ hq => hq.1))).subtype_mk _
+          ((continuousOn_iff_continuous_domRestrict.mp (hunit3_sm.continuousOn.comp continuousOn_fst fun _ hq => (by exact hq.1)))).subtype_mk _
         have hO_open : IsOpen (Subtype.val '' (proj ⁻¹' (closure U_patch)ᶜ)) :=
           isOpen_annularSphereDomain.isOpenMap_subtype_val _ (isClosed_closure.isOpen_compl.preimage hproj_cont)
         have hp_O : p ∈ Subtype.val '' (proj ⁻¹' (closure U_patch)ᶜ) := ⟨⟨p, hp⟩, hcl, rfl⟩

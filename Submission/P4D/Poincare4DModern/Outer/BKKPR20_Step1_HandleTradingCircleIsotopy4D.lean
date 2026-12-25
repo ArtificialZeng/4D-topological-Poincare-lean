@@ -268,7 +268,7 @@ private lemma exists_local_circle_retraction_4d
       ext q; simp [O]
     rw [hEq]
     have hcont : ContinuousOn (fun q : ℝ × M4 => (q.1, e q.2)) (Set.univ ×ˢ e.source) :=
-      continuousOn_fst.prodMk (e.continuousOn.comp continuousOn_snd fun _ hq => hq.2)
+      continuousOn_fst.prodMk (e.continuousOn.comp continuousOn_snd fun _ hq => (by exact hq.2))
     exact hcont.isOpen_inter_preimage (isOpen_univ.prod e.open_source) Metric.isOpen_ball
   have hpt_O : (t₀, H t₀ θ₀) ∈ O := ⟨hx₀_src, Metric.mem_ball_self hr_tgt_pos⟩
   let p_θ : ℝ × M4 → ℝ := fun q => θ₀ + (ψ.symm (q.1, e q.2)).2 j₀

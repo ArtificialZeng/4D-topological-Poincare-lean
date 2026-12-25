@@ -2207,13 +2207,13 @@ theorem l4Disk_smooth_isotopy_of_angleLift
     have hs_cd : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => s p.1) S :=
       (Real.smoothTransition.contDiff.comp contDiff_fst).contDiffOn
     have hθ_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => θ p.2) S :=
-      hθ_cd.comp contDiffOn_snd (fun _ hp => hp.2)
+      hθ_cd.comp contDiffOn_snd (fun _ hp => (by exact hp.2))
     have hfr_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => fr p.2) S :=
-      hfr_cd.comp contDiffOn_snd (fun _ hp => hp.2)
+      hfr_cd.comp contDiffOn_snd (fun _ hp => (by exact hp.2))
     have hfα_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => fα p.2) S :=
-      hfα_cd.comp contDiffOn_snd (fun _ hp => hp.2)
+      hfα_cd.comp contDiffOn_snd (fun _ hp => (by exact hp.2))
     have hfβ_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => fβ p.2) S :=
-      hfβ_cd.comp contDiffOn_snd (fun _ hp => hp.2)
+      hfβ_cd.comp contDiffOn_snd (fun _ hp => (by exact hp.2))
     have hcos_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => Real.cos (s p.1 * θ p.2)) S :=
       Real.contDiff_cos.comp_contDiffOn (hs_cd.mul hθ_S)
     have hsin_S : ContDiffOn ℝ ∞ (fun p : ℝ × Euc2 => Real.sin (s p.1 * θ p.2)) S :=
@@ -2235,13 +2235,13 @@ theorem l4Disk_smooth_isotopy_of_angleLift
         (S ×ˢ Set.univ) := by
       refine contDiffOn_pi.mpr fun i => ?_
       fin_cases i
-      · exact ((hm00_S.comp contDiffOn_fst (fun _ hp => hp.1)).mul
+      · exact ((hm00_S.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).mul
             ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp contDiff_snd).contDiffOn).add
-          ((hm01_S.comp contDiffOn_fst (fun _ hp => hp.1)).mul
+          ((hm01_S.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).mul
             ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp contDiff_snd).contDiffOn)
-      · exact ((hm10_S.comp contDiffOn_fst (fun _ hp => hp.1)).mul
+      · exact ((hm10_S.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).mul
             ((EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.comp contDiff_snd).contDiffOn).add
-          ((hm11_S.comp contDiffOn_fst (fun _ hp => hp.1)).mul
+          ((hm11_S.comp contDiffOn_fst (fun _ hp => (by exact hp.1))).mul
             ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.comp contDiff_snd).contDiffOn)
     exact (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp_contDiffOn hpi
   · -- `t ≤ 0 → P (t, u) = id`:

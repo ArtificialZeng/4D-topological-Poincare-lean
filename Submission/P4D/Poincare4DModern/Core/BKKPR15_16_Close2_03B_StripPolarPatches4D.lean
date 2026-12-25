@@ -1494,7 +1494,7 @@ private lemma exists_close2StripLocalSetup (fam : Close2CollarCornerFamily A) (k
   let PolW : Euc 2 × Euc 2 → Euc4 := fun p => close2PolarFrame (!side) (γ_w p.1) p.2
   have hPolW_cd : ContDiffOn ℝ ∞ PolW (U_w ×ˢ Set.univ) := by
     have h1 : ContDiffOn ℝ ∞ (fun p : Euc 2 × Euc 2 => (γ_w p.1, p.2)) (U_w ×ˢ Set.univ) :=
-      (hγw_cd.comp contDiff_fst.contDiffOn fun _ hp => hp.1).prodMk contDiff_snd.contDiffOn
+      (hγw_cd.comp contDiff_fst.contDiffOn fun _ hp => (by exact hp.1)).prodMk contDiff_snd.contDiffOn
     change ContDiffOn ℝ ∞ ((fun q : Euc4 × Euc 2 => close2PolarFrame (!side) q.1 q.2) ∘
       fun p : Euc 2 × Euc 2 => (γ_w p.1, p.2)) (U_w ×ˢ Set.univ)
     exact (contDiff_close2PolarFrame (!side)).contDiffOn.comp h1 (fun _ _ => mem_univ _)

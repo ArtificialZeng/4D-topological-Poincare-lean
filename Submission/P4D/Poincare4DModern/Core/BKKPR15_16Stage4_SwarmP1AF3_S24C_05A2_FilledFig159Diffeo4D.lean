@@ -888,7 +888,7 @@ theorem s24c_exists_fig15_9_lower_diffeo_with_fill_4d
         filter_upwards [hU_open.mem_nhds hU_mem] with p hp; simp [H_fun, hp.2]
       refine (ContinuousOn.continuousAt ?_ (hU_open.mem_nhds hU_mem)).congr hEv.symm
       have he_cont : ContinuousOn (fun p : unitInterval × M => e_Eq p.2) (Set.univ ×ˢ e_Eq.source) :=
-        e_Eq.continuousOn.comp continuous_snd.continuousOn (fun _ hp => hp.2)
+        e_Eq.continuousOn.comp continuous_snd.continuousOn (fun _ hp => (by exact hp.2))
       have hcomb_cont : ContinuousOn
           (fun p : unitInterval × M => (1 - (p.1 : ℝ)) • e_Eq p.2 + (p.1 : ℝ) • S.Φ15 (e_Eq p.2))
           (Set.univ ×ˢ e_Eq.source) :=
