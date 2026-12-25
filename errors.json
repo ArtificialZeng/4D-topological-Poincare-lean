@@ -153,47 +153,12 @@
 "sec": 8,
 "log": "@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:145:23: error: Type mismatch\n  fun n ↦ (T n ∩ u).Nonempty\nhas type\n  ℕ → Prop\nbut is expected to have type\n  Set ℕ\n@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:146:30: error: Type mismatch\n  hfin\nhas type\n  {i | (T i ∩ u).Nonempty}.Finite\nbut is expected to have type\n  Bad.Finite\n@@ERR\nSubmission/P4D/GroupedAnnularHoles.lean:153:56: error: Invalid `⟨...⟩` notation: The expected type `Bad.1 n` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n@@DONE 3\n"
 },
-"Submission.P4D.OAI.DifferentialTopology.Homotopies": {
-"sha": "a48c8487da74f1fab88db6ab88f30aabe67f976bc0e8ab3dd72115c2327be485",
-"ok": true,
-"n": 1,
-"sec": 6,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Homotopies.lean:172:6: error: Application type mismatch: The argument\n  image_subset_iff.mpr d\nhas type\n  f ∘ v '' C ⊆ V\nbut is expected to have type\n  MapsTo f (v '' C) V\nin the application\n  compactOpenNhds_open (IsCompact.image_of_continuousOn w (ContinuousOn.mono c t))\n    (image_subset_iff.mpr (MapsTo.mono_left i t)) o (image_subset_iff.mpr d)\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.IsotopyExtension": {
-"sha": "cacce4a8d90e64ea2199aeeee1d1d606071c0131a215fc595b55ffbf0a16338e",
-"ok": true,
-"n": 1,
-"sec": 6,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/IsotopyExtension.lean:97:90: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.66.1 x✝.2` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Handles.ResizeTrace": {
-"sha": "7faded86c5d55e105425a50a05528cbea1b5b3480791d9a393763614d65caff4",
-"ok": true,
-"n": 1,
-"sec": 8,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/ResizeTrace.lean:129:6: error: Tactic `apply` failed: could not unify the conclusion of `@IsOpen.eventually_mem`\n  ∀ᶠ (x : ?X) in 𝓝 ?x, x ∈ ?s\nwith the goal\n  ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n\nNote: The full type of `@IsOpen.eventually_mem` is\n  ∀ {X : Type ?u.219} [inst : TopologicalSpace X] {x : X} {s : Set X}, IsOpen s → x ∈ s → ∀ᶠ (x : X) in 𝓝 x, x ∈ s\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  nhds ↦ 26\n\nX Y : Type\ninst✝⁷ : TopologicalSpace X\ninst✝⁶ : SmoothRetract X\ninst✝⁵ : CompactSpace X\ninst✝⁴ : TopologicalSpace Y\ninst✝³ : SmoothRetract Y\ninst✝² : CompactSpace Y\ninst✝¹ : Nonempty X\nI : Type\ninst✝ : Finite I\nk h : I → ℕ\nf : AttachingMaps k h X\ng : AttachingMaps h k Y\nc : X → Y\na : FramedSurgery f g c\nu : ℝ × X → X\nd : LocalDeformation u 1 (range (attachingMap f)) ∅\nh0 : ∀ (t : ℝ) (i : I) (z : attachingChartDomain (k i) (h i)), ‖z.2‖ ≤ 1 → u (t, f i z) = f i (rescaleNormal t z)\np : ℝ × X → X\nB : Set X\nn : B ⊆ univ\nl : CompactDeformation p 1 B\nj : ∀ᶠ (x : X) in 𝓝ˢ (range (attachingMap f)), ∀ (t : ℝ), p (t, x) = u (t, x)\nz : ∀ (t : ℝ) (i : I) (v : attachingChartDomain (k i) (h i)), ‖v.2‖ ≤ 1 → p (t, f i v) = resized t f i v\nr : Y → X\na' : FramedSurgery g f r\niv : LeftInvOn r c (openExterior f)\niv' : LeftInvOn c r (openExterior g)\nq : ℝ × Y → Y := fun s ↦ if s.2 ∈ openExterior g then c (p (s.1, r s.2)) else s.2\nqe : ∀ (y : Y), q (1, y) = y\nqw :\n  ∀ (t : ℝ),\n    0 < t →\n      ∀ (i : I) (v : attachingChartDomain (h i) (k i)),\n        ‖v.2‖ ≤ 1 → t * ‖v.2‖ ≤ 1 ∨ FramedSurgery (resized t f) (resized t g) c → q (t, g i v) = resized t g i v\ni : I\nv : unitEuclideanSphere (h i)\nt : coreSphere g i v ∉ openExterior g\nm : LocalDiffeoAt (g i) (v, 0)\n⊢ ∀ᶠ (z : ℝ × attachingChartDomain (h i) (k i)) in 𝓝 (1, v, 0), 0 < z.1 ∧ ‖z.2.2‖ < 1 ∧ z.1 * ‖z.2.2‖ < 1\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.ProjectionTransport": {
-"sha": "cee324dc11881730dfe73485a9faaa15eed4e84a6e2e473638adc372d1006da7",
-"ok": true,
-"n": 1,
-"sec": 7,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/ProjectionTransport.lean:117:50: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.359.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
-},
 "Submission.P4D.OAI.DifferentialTopology.Handles.AuxiliaryDisks": {
 "sha": "a377d3d104cc616806c0e665dc3f46c12a891954b79ebd848a2e63a38851b0ac",
 "ok": true,
 "n": 1,
 "sec": 6,
 "log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AuxiliaryDisks.lean:33:56: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  j\nhas type `?m.60.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.OAI.DifferentialTopology.Handles.PatchNeighborhoods": {
-"sha": "50eae1da7cad6a1085a1f14cbaf5cccb6bd9321c920b0c73cf22a322d05bd76d",
-"ok": true,
-"n": 2,
-"sec": 5,
-"log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:37:30: error: Application type mismatch: The argument\n  ProductPatch.image n\nhas type\n  MapsTo f (puncturedProduct A B) (patchExterior f A B U)\nbut is expected to have type\n  puncturedProduct A B ⊆ f ⁻¹' ?m.226\nin the application\n  image_subset_iff.mpr (ProductPatch.image n)\n@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/PatchNeighborhoods.lean:26:27: error: unsolved goals\nX : Type\ninst✝¹ : TopologicalSpace X\ninst✝ : SmoothRetract X\nU : Set X\nx y : X\nA B : Set coordinatePlane\nf : coordinatePlane × coordinatePlane → X\nn : ProductPatch f U A B\na : x ∈ U ∩ f '' A ×ˢ B\nb : y ∈ U ∩ f '' A ×ˢ B\nq : X → coordinatePlane × coordinatePlane\np : PatchInverse f U A B q\nt : q x ∈ puncturedProduct A B\nv : q y ∈ puncturedProduct A B\nw : IsPathConnected (puncturedProduct A B)\n⊢ JoinedIn (U ∩ f '' A ×ˢ B) x y\n@@DONE 2\n"
 },
 "Submission.P4D.OAI.GeometricTopology.TorusCompression.Cutting": {
 "sha": "acbd0d98179e2835e289e882a776fdf9f1f5076ab0be399d9c630d04fd6d8a16",
@@ -223,13 +188,6 @@
 "sec": 6,
 "log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/ThickenFillings.lean:86:104: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  t.right\nhas type `?m.191.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
 },
-"Submission.P4D.Poincare4DModern.Core.CollarAdding": {
-"sha": "8e7d8d6dc50bfc1e5ed93923813c64b7e03986bc2a1ed614d5d95c3f2774fd67",
-"ok": true,
-"n": 1,
-"sec": 39,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/CollarAdding.lean:1606:77: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hy\nhas type `?m.1750.1 y` which does not have the necessary form.\n@@DONE 1\n"
-},
 "Submission.P4D.OAI.GeometricTopology.TorusInsertion.Openings": {
 "sha": "1cbf03c0b15af200a340ea3529c4c4d7a0927022b6ac7ad0b91158aacdc10e22",
 "ok": true,
@@ -237,19 +195,12 @@
 "sec": 5,
 "log": "@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusInsertion/Openings.lean:46:115: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  i\nhas type `?m.37.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/OAI/GeometricTopology/TorusInsertion/Openings.lean:49:108: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  i\nhas type `?m.37.1 x✝` which does not have the necessary form.\n@@DONE 2\n"
 },
-"Submission.P4D.Poincare4DModern.Decomposition.RecursivelyStarlike": {
-"sha": "298487abb236192d84a62df3d57e7fb7e07e3486444ab065ed407d5f45f3d2d5",
-"ok": true,
-"n": 3,
-"sec": 31,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/RecursivelyStarlike.lean:1211:25: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hS\nhas type `?m.857.1 S` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/RecursivelyStarlike.lean:1212:38: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hS\nhas type `?m.857.1 S` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/RecursivelyStarlike.lean:1212:54: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hS\nhas type `?m.857.1 S` which does not have the necessary form.\n@@DONE 3\n"
-},
 "Submission.P4D.Poincare4DModern.Decomposition.BallToBall": {
-"sha": "f64ec125e88877ba47b1f042faddf370ca758b2cdb6388e8ad965dbc71a7aee6",
+"sha": "02bce164c5edd4f9b1b7713e1bf4ed96014731609cfef3994f1e34694e1dce02",
 "ok": true,
 "n": 2,
-"sec": 191,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/BallToBall.lean:2350:16: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/BallToBall.lean:2871:8: error: (kernel) unknown constant '_private.Submission.P4D.Poincare4DModern.Decomposition.BallToBall.0.Poincare4DModern.Decomposition.admissible_elim_point'\n@@DONE 2\n"
+"sec": 134,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/BallToBall.lean:2350:16: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/BallToBall.lean:2876:8: error: (kernel) unknown constant '_private.Submission.P4D.Poincare4DModern.Decomposition.BallToBall.0.Poincare4DModern.Decomposition.admissible_elim_point'\n@@DONE 2\n"
 },
 "Submission.P4D.OAI.DifferentialTopology.Handles.TerminalDisks": {
 "sha": "05ba6bedb95e688ad81fab57051ede325243106be85c7f3119511137a9d97222",
@@ -264,13 +215,6 @@
 "n": 1,
 "sec": 6,
 "log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/AccessPaths.lean:155:92: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  m\nhas type `?m.79.1 x` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.Decomposition.BingWhitehead": {
-"sha": "69f675c1839b3425adfa03c9ab3c159ca7ac85ebd20166af4d5c1e4f83412260",
-"ok": true,
-"n": 1,
-"sec": 269,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Decomposition/BingWhitehead.lean:6647:4: error: Application type mismatch: The argument\n  hint0\nhas type\n  Disjoint (Set.range (⇑G ∘ (spec.emb q).toFun)) A ∨ Disjoint (Set.range (⇑G ∘ (spec.emb q).toFun)) B\nbut is expected to have type\n  Disjoint (Set.range (⇑G ∘ (spec.emb q).toFun)) (⋃ x ∈ ?m.1057, stdDiscA (spec.emb x) k₀) ∨\n    Disjoint (Set.range (⇑G ∘ (spec.emb q).toFun)) (⋃ x ∈ ?m.1069, stdDiscB (spec.emb x) k₀)\nin the application\n  Or.imp (Disjoint.mono_right (Set.subset_biUnion_of_mem ?m.1060))\n    (Disjoint.mono_right (Set.subset_biUnion_of_mem ?m.1072)) hint0\n@@DONE 1\n"
 },
 "Submission.P4D.OAI.DifferentialTopology.Handles.TrimBoundary": {
 "sha": "ba104580c6a72e6a8be6956902eeed7d8496661866f5528f9b817608fafe7bf9",
@@ -307,40 +251,12 @@
 "sec": 6,
 "log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/UniformRadius.lean:155:14: error: Function expected at\n  attachingCircle\nbut this term has type\n  Set complexTwoSpace\n\nNote: Expected a function because this term is being applied to the argument\n  (x, 0)\n@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/UniformRadius.lean:156:14: error: Function expected at\n  attachingCircle\nbut this term has type\n  Set complexTwoSpace\n\nNote: Expected a function because this term is being applied to the argument\n  (y, 0)\n@@DONE 2\n"
 },
-"Submission.P4D.Poincare4DModern.DiffTop.CompactSubmanifoldTube": {
-"sha": "76bef42ad37bb55efedf430089d64bf7a41ac319646b5c53325c985e9f0b3ed9",
-"ok": true,
-"n": 1,
-"sec": 45,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/CompactSubmanifoldTube.lean:928:52: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.452.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.DiffTop.GenericSurfaceImmersion4D": {
-"sha": "dcb95bc6116fe76f726ecca0407bd22ddb8e6826b8e9f31d12746b6128fe97f5",
-"ok": true,
-"n": 3,
-"sec": 63,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GenericSurfaceImmersion4D.lean:374:65: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.248.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GenericSurfaceImmersion4D.lean:921:69: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.2198.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GenericSurfaceImmersion4D.lean:933:69: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.2675.1 x✝` which does not have the necessary form.\n@@DONE 3\n"
-},
 "Submission.P4D.OAI.DifferentialTopology.Handles.CrossingPaths": {
 "sha": "0d93f8160fec0141bd0b2cc5fd84c078c3bcc5d51312ce23175c1065db4dc79d",
 "ok": true,
 "n": 1,
 "sec": 7,
 "log": "@@ERR\nSubmission/P4D/OAI/DifferentialTopology/Handles/CrossingPaths.lean:131:47: error: Application type mismatch: The argument\n  inter_subset_right\nhas type\n  ?m.108 ∩ ?m.109 ⊆ ?m.109\nbut is expected to have type\n  V \\ W ⊆ Wᶜ\nin the application\n  MapsTo.mono_right (puncturedSquare_mapsTo p e h) inter_subset_right\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.Core.SkyscraperStandard": {
-"sha": "aa819b5a2decc122e25d99e10bf8a648e966023d72d447494d5ab26d248b8a94",
-"ok": true,
-"n": 3,
-"sec": 271,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:93:14: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:727:6: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/SkyscraperStandard.lean:1483:8: error: (kernel) unknown constant 'Poincare4DModern.Core.SkyscraperDesignPackage.Psi_attaching'\n@@DONE 3\n"
-},
-"Submission.P4D.Poincare4DModern.Core.KirbySkyscraperDesign": {
-"sha": "edf745eda17ad5e5f5e2b7495e9d9b1d7246441d3729dfc8da30fd577fdb2613",
-"ok": true,
-"n": 1,
-"sec": 20,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/KirbySkyscraperDesign.lean:1625:46: error: Application type mismatch: The argument\n  hdom\nhas type\n  (standardHandleNode (w ++ [false])).vertBdry = (standardHandleNode w).branchZero.vertBdry\nbut is expected to have type\n  (fun x ↦ x ∈ (standardHandleNode (w ++ [false])).vertBdry) = fun x ↦ x ∈ (standardHandleNode w).branchZero.vertBdry\nin the application\n  congrArg Subtype hdom\n@@DONE 1\n"
 },
 "Submission.P4D.Poincare4DModern.DiffTop.SphereAndHandleHomology": {
 "sha": "6ee4a437050b85778348e7d27004bafb09e6431515233127018e69d93435f685",
@@ -356,40 +272,19 @@
 "sec": 63,
 "log": "@@ERR\nSubmission/P4D/OAIBridge/A8_LocalKinkModel.lean:897:26: error: Application type mismatch: The argument\n  fun z hz ↦\n    have this := ?m.3846;\n    this\nhas type\n  ∀ (z : ℂ), 1 / 8 < z.re ^ 2 + z.im ^ 2 → 0 < z.re ^ 2 + z.im ^ 2\nbut is expected to have type\n  ?m.3797 ⊆ {z | 0 < z.re ^ 2 + z.im ^ 2}\nin the application\n  ContDiffOn.mono hU1 fun z hz ↦\n    have this := ?m.3846;\n    this\n@@ERR\nSubmission/P4D/OAIBridge/A8_LocalKinkModel.lean:911:26: error: Application type mismatch: The argument\n  fun z hz ↦\n    have this := ?m.4025;\n    this\nhas type\n  ∀ (z : ℂ), 1 / 8 < z.re ^ 2 + z.im ^ 2 → 0 < z.re ^ 2 + z.im ^ 2\nbut is expected to have type\n  ?m.3976 ⊆ {z | 0 < z.re ^ 2 + z.im ^ 2}\nin the application\n  ContDiffOn.mono hU1 fun z hz ↦\n    have this := ?m.4025;\n    this\n@@DONE 2\n"
 },
-"Submission.P4D.Poincare4DModern.Outer.ProperControlMap": {
-"sha": "2de135e082c6339e8f5b7fe4be21805cf96b1a4d476bb1ea87fbe5a44195baae",
-"ok": true,
-"n": 2,
-"sec": 26,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/ProperControlMap.lean:72:63: error: Application type mismatch: The argument\n  himg\nhas type\n  IsCompact ((@Subtype.val ℝ fun t ↦ 0 ≤ t) '' I)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.339 fun x ↦ x ∈ ?m.337) '' ?m.342)\nin the application\n  (IsInducing.isCompact_iff IsInducing.subtypeVal).mpr himg\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/ProperControlMap.lean:138:6: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase refine_1\nδ : ControlRadius\nk : ℕ\nhk : 1 ≤ k\nhmin : ∀ (m : ℕ), ∃ d, 0 < d ∧ ∀ (x : HalfLine), ↑m ≤ ↑x → ↑x ≤ ↑m + 2 → d ≤ δ.toFun x\nd : ℕ → ℝ := ⋯\nhd_pos : ∀ (m : ℕ), 0 < d m\nhd_le : ∀ (m : ℕ) (x : HalfLine), ↑m ≤ ↑x → ↑x ≤ ↑m + 2 → d m ≤ δ.toFun x\nreq : ℕ → ℕ := ⋯\nN : ℕ → ℕ := ⋯\nhN_mono : Monotone N\nhN_req : ∀ (m : ℕ), req m ≤ N m\nhN_ge_k : ∀ (m : ℕ), k ≤ N m\nhN_pos : ∀ (m : ℕ), 0 < N m\nhN_step : ∀ (m : ℕ), ↑k / ↑(N m) < d m\nt : ℕ → ℝ := ⋯\nht0 : t 0 = 0\nht_succ : ∀ (n : ℕ), t (n + 1) = t n + 1 / ↑(N ⌊t n⌋₊)\nht_strict : StrictMono t\nht_nonneg : ∀ (n : ℕ), 0 ≤ t n\nht_step_le : ∀ (n j : ℕ), t (n + j) ≤ t n + ↑j / ↑(N ⌊t n⌋₊)\nB : ℝ\nM : ℕ := ⋯\nhM_ge : B ≤ ↑M\n⊢ Decidable (∃ n, ↑M ≤ t n)\n@@DONE 2\n"
-},
-"Submission.P4D.Poincare4DModern.Core.ControlRadiusArithmetic": {
-"sha": "a31b149b94d3aca415abe28a26799390859d4665eb4d7b3e8965b4ebf85007fb",
+"Submission.P4D.Poincare4DModern.Outer.SmoothCappedCylinder5D": {
+"sha": "92862bcbb93809214bdfe900470116727e8fa84b8d81cdbbb60219952694c7be",
 "ok": true,
 "n": 1,
-"sec": 15,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/ControlRadiusArithmetic.lean:71:66: error: Type mismatch\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.85 fun x ↦ x ∈ ?m.87)\nbut is expected to have type\n  IsInducing (@Subtype.val ℝ fun t ↦ 0 ≤ t)\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.SmoothCappedCylinder5D": {
-"sha": "0234df92842dd90fa0375e4ba2629c7a15df278ee56ef30cc036305014ccaef5",
-"ok": true,
-"n": 3,
-"sec": 81,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:613:68: error: Type mismatch\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.40 fun x ↦ x ∈ ?m.42)\nbut is expected to have type\n  IsInducing (@Subtype.val ℝ fun t ↦ 0 ≤ t)\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:3626:69: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.5376.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:3862:6: error: Type mismatch\n  IsClosed.inter (IsClosed.preimage hγ_res (IsCompact.isClosed hK_comp)) ?m.701\nhas type\n  IsClosed ((fun t ↦ γ ↑t) ⁻¹' K ∩ ?m.699)\nbut is expected to have type\n  IsClosed Stay\n@@DONE 3\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.GlobalMorseGradientFlow5D": {
-"sha": "90196e01d51ef8c0df896f35b1b5555e420492a8940d3315e690d03ef5fe0f06",
-"ok": true,
-"n": 2,
-"sec": 27,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/GlobalMorseGradientFlow5D.lean:581:52: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.3551.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/GlobalMorseGradientFlow5D.lean:595:28: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz\nhas type `?m.3846.1 x✝` which does not have the necessary form.\n@@DONE 2\n"
+"sec": 65,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/SmoothCappedCylinder5D.lean:3862:6: error: Type mismatch\n  IsClosed.inter (IsClosed.preimage hγ_res (IsCompact.isClosed hK_comp)) ?m.701\nhas type\n  IsClosed ((fun t ↦ γ ↑t) ⁻¹' K ∩ ?m.699)\nbut is expected to have type\n  IsClosed Stay\n@@DONE 1\n"
 },
 "Submission.P4D.Poincare4DModern.DiffTop.GuidingArcChart4D": {
-"sha": "6b44169171435368f0b96d42f09b85b91f17cfbda44d82c27a85bf98e1911c8d",
+"sha": "8d6ab84c7fbe61d758180590012e7dda2a4f81a300e2305c27b81a733d57865b",
 "ok": true,
-"n": 6,
-"sec": 169,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:540:4: error: Type mismatch\n  ContinuousOn.smul\n    (ContinuousOn.inv₀ (ContinuousOn.norm (ContinuousOn.mono (ContDiffOn.continuousOn (hw_cd 0)) inter_subset_left))\n      fun t ht ↦\n      LT.lt.ne'\n        (have this := ?m.880;\n        this))\n    (ContinuousOn.mono (ContDiffOn.continuousOn (hw_cd 0)) inter_subset_left)\nhas type\n  ContinuousOn ((fun x ↦ ‖w 0 x‖)⁻¹ • w 0) (V ∩ ?m.919)\nbut is expected to have type\n  ContinuousOn (fun t ↦ gs3E0 fun j ↦ w j t) V0\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:541:47: error: Type mismatch\n  ht.right\nhas type\n  t ∈ ?m.919\nbut is expected to have type\n  0 < ‖w 0 t‖\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1198:25: error: Application type mismatch: The argument\n  ContDiffOn.contMDiffOn (ContDiffOn.mono hF_cd inter_subset_left)\nhas type\n  ContMDiffOn 𝓘(ℝ, Euc4) 𝓘(ℝ, Euc T.N) ∞ F_amb ({z | z.ofLp 0 ∈ V'} ∩ ?m.4776)\nbut is expected to have type\n  ContMDiffOn 𝓘(ℝ, Euc4) 𝓘(ℝ, Euc T.N) ∞ F_amb {z | z.ofLp 0 ∈ V' ∧ F_amb z ∈ T.W}\nin the application\n  ContMDiffOn.comp T.contMDiffOn_π (ContDiffOn.contMDiffOn (ContDiffOn.mono hF_cd inter_subset_left))\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1716:42: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1733.1 s` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1716:51: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1733.1 s` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1717:22: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.1772.1 x✝` which does not have the necessary form.\n@@DONE 6\n"
+"n": 5,
+"sec": 131,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:540:4: error: Type mismatch\n  ContinuousOn.smul\n    (ContinuousOn.inv₀ (ContinuousOn.norm (ContinuousOn.mono (ContDiffOn.continuousOn (hw_cd 0)) inter_subset_left))\n      fun t ht ↦\n      LT.lt.ne'\n        (have this := ?m.880;\n        this))\n    (ContinuousOn.mono (ContDiffOn.continuousOn (hw_cd 0)) inter_subset_left)\nhas type\n  ContinuousOn ((fun x ↦ ‖w 0 x‖)⁻¹ • w 0) (V ∩ ?m.919)\nbut is expected to have type\n  ContinuousOn (fun t ↦ gs3E0 fun j ↦ w j t) V0\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:541:47: error: Type mismatch\n  ht.right\nhas type\n  t ∈ ?m.919\nbut is expected to have type\n  0 < ‖w 0 t‖\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1198:25: error: Application type mismatch: The argument\n  ContDiffOn.contMDiffOn (ContDiffOn.mono hF_cd inter_subset_left)\nhas type\n  ContMDiffOn 𝓘(ℝ, Euc4) 𝓘(ℝ, Euc T.N) ∞ F_amb ({z | z.ofLp 0 ∈ V'} ∩ ?m.4776)\nbut is expected to have type\n  ContMDiffOn 𝓘(ℝ, Euc4) 𝓘(ℝ, Euc T.N) ∞ F_amb {z | z.ofLp 0 ∈ V' ∧ F_amb z ∈ T.W}\nin the application\n  ContMDiffOn.comp T.contMDiffOn_π (ContDiffOn.contMDiffOn (ContDiffOn.mono hF_cd inter_subset_left))\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1716:52: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1756.1 s` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/GuidingArcChart4D.lean:1716:72: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1756.1 s` which does not have the necessary form.\n@@DONE 5\n"
 },
 "Submission.P4D.Poincare4DModern.Outer.MiddleLevelSlidesAndCancel5D": {
 "sha": "414bc205c43d2a22fa63269125df53e776cd1488ec78b198c66365df398cbb06",
@@ -397,13 +292,6 @@
 "n": 1,
 "sec": 11,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/MiddleLevelSlidesAndCancel5D.lean:253:68: error: Type mismatch\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.342 fun x ↦ x ∈ ?m.344)\nbut is expected to have type\n  IsInducing (@Subtype.val ℝ fun t ↦ 0 ≤ t)\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.GeometricHandleComplex5D": {
-"sha": "9377b0bf928aafcb0a0b3795f3942e2acc71939347e369e2582f6ad925b15097",
-"ok": true,
-"n": 1,
-"sec": 21,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/GeometricHandleComplex5D.lean:864:49: error: Application type mismatch: The argument\n  IsInducing.subtypeVal\nhas type\n  IsInducing (@Subtype.val ?m.5398 fun x ↦ x ∈ ?m.5400)\nbut is expected to have type\n  IsInducing (@Subtype.val ↑(CappedInterior U) fun w ↦ f_global w = 5 / 2)\nin the application\n  IsInducing.comp IsInducing.subtypeVal IsInducing.subtypeVal\n@@DONE 1\n"
 },
 "Submission.P4D.Poincare4DModern.Outer.WallTrappedMorseFlow5D": {
 "sha": "0a67d82d1e417deb862c5f6173039710440149b15da94a29272519b83ad8d7dc",
@@ -427,11 +315,11 @@
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_18TowerToSkyscraper4D.lean:3271:8: error: (kernel) deterministic timeout\n@@DONE 1\n"
 },
 "Submission.P4D.Poincare4DModern.DiffTop.MilnorCollarTwist5D": {
-"sha": "55b42ef3deff5f037001a1ff6b4cd01d606ed4802577cc443ba4a681eca356dd",
+"sha": "c2f687ce23012d28fb47f737828e3decfc943e750dda5e59a520eed9c661adc1",
 "ok": true,
-"n": 4,
-"sec": 306,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:1340:8: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.2674 ∩ ?m.2675 ⊆ ?m.2674\nbut is expected to have type\n  S_in ⊆ closedBall ?m.2645 ?m.2646\nin the application\n  IsCompact.of_isClosed_subset (isCompact_closedBall ?m.2645 ?m.2646)\n    (ContinuousOn.preimage_isClosed_of_isClosed (ContinuousOn.mono hmapNeg_cont hsub) isClosed_closedBall\n      (IsCompact.isClosed hAk_cpt))\n    inter_subset_left\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:1913:83: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hx\nhas type `?m.5190.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:2620:8: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.766 ∩ ?m.767 ⊆ ?m.766\nbut is expected to have type\n  S ⊆ Icc ?m.739 ?m.740\nin the application\n  IsCompact.of_isClosed_subset isCompact_Icc\n    (IsClosed.inter isClosed_Icc (IsClosed.preimage hflow_cont (IsCompact.isClosed hBtiny_cpt))) inter_subset_left\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:2870:69: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.1404 ∩ ?m.1405 ⊆ ?m.1404\nbut is expected to have type\n  S ⊆ Icc ?m.1377 ?m.1378\nin the application\n  IsCompact.of_isClosed_subset isCompact_Icc\n    (IsClosed.inter isClosed_Icc (IsClosed.preimage hflow_cont (IsCompact.isClosed hCcl_cpt))) inter_subset_left\n@@DONE 4\n"
+"n": 3,
+"sec": 374,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:1340:8: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.2674 ∩ ?m.2675 ⊆ ?m.2674\nbut is expected to have type\n  S_in ⊆ closedBall ?m.2645 ?m.2646\nin the application\n  IsCompact.of_isClosed_subset (isCompact_closedBall ?m.2645 ?m.2646)\n    (ContinuousOn.preimage_isClosed_of_isClosed (ContinuousOn.mono hmapNeg_cont hsub) isClosed_closedBall\n      (IsCompact.isClosed hAk_cpt))\n    inter_subset_left\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:2620:8: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.766 ∩ ?m.767 ⊆ ?m.766\nbut is expected to have type\n  S ⊆ Icc ?m.739 ?m.740\nin the application\n  IsCompact.of_isClosed_subset isCompact_Icc\n    (IsClosed.inter isClosed_Icc (IsClosed.preimage hflow_cont (IsCompact.isClosed hBtiny_cpt))) inter_subset_left\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/MilnorCollarTwist5D.lean:2870:69: error: Application type mismatch: The argument\n  inter_subset_left\nhas type\n  ?m.1404 ∩ ?m.1405 ⊆ ?m.1404\nbut is expected to have type\n  S ⊆ Icc ?m.1377 ?m.1378\nin the application\n  IsCompact.of_isClosed_subset isCompact_Icc\n    (IsClosed.inter isClosed_Icc (IsClosed.preimage hflow_cont (IsCompact.isClosed hCcl_cpt))) inter_subset_left\n@@DONE 3\n"
 },
 "Submission.P4D.Poincare4DModern.Core.BKKPR13_28UnconditionalSkyscraper4D": {
 "sha": "d210fbb1e075eec1d490b477ed23369b7e874f3933e4e370123a0726cf96c8d9",
@@ -439,13 +327,6 @@
 "n": 7,
 "sec": 244,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:272:2: error: Type mismatch\n  isOpen_biUnion fun p x ↦ isOpen_openCollarTube (spec.emb p) (towerCarveDepth_pos k)\nhas type\n  IsOpen (⋃ i, iUnion fun (h : i ∈ ?m.12) ↦ openCollarTube (spec.emb i) ⋯)\nbut is expected to have type\n  IsOpen (⋃ p, iUnion fun (h : p ∈ spec.paths k) ↦ openCollarTube (spec.emb p) ⋯)\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4540:12: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4764:2: error(lean.unknownIdentifier): Unknown identifier `oneStoreyTowerToSkyscraperPackage_of_homeo`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4768:12: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4900:3: error(lean.unknownIdentifier): Unknown identifier `generalKirbySkyscraper_of_homeo`\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4944:2: error: Type mismatch\n  generalKirbySkyscraper_isStandard ↑(generalKirbySkyscraper_of_kirbyPermitExhaustion E)\nhas type\n  (↑(generalKirbySkyscraper_of_kirbyPermitExhaustion E)).embedSky.IsStandard\nbut is expected to have type\n  E.embedSky.IsStandard\n@@ERR\nSubmission/P4D/Poincare4DModern/Core/BKKPR13_28UnconditionalSkyscraper4D.lean:4954:2: error: Type mismatch\n  generalKirbySkyscraper_isStandard ↑(generalKirbySkyscraper_of_kirbyExhaustion E)\nhas type\n  (↑(generalKirbySkyscraper_of_kirbyExhaustion E)).embedSky.IsStandard\nbut is expected to have type\n  (squeezedSkyscraperOfStep b T₀ hDisjK E.step).IsStandard\n@@DONE 7\n"
-},
-"Submission.P4D.Poincare4DModern.DiffTop.KupkaSmaleTransversality5D": {
-"sha": "826fc3f45fefefe78281b1375f22e7194e5efc507a18e5e97b73ac6e6283cd68",
-"ok": true,
-"n": 4,
-"sec": 51,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/KupkaSmaleTransversality5D.lean:868:24: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz.right\nhas type `?m.1884.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/KupkaSmaleTransversality5D.lean:977:24: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz.right\nhas type `?m.4300.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/KupkaSmaleTransversality5D.lean:1241:64: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz.right\nhas type `?m.2533.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/DiffTop/KupkaSmaleTransversality5D.lean:1245:69: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hz.right\nhas type `?m.2652.1 x✝` which does not have the necessary form.\n@@DONE 4\n"
 },
 "Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_HandleTradingCircleIsotopy4D": {
 "sha": "bf61c89f1301a610a601b2c08fc237f2d5fc311c14034b9d3a0a50acbd96ee47",
@@ -1027,40 +908,5 @@
 "n": 1,
 "sec": 193,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_CollarSystem5D.lean:96:97: error: Application type mismatch: The argument\n  hsub\nhas type\n  (@Subtype.val ℝ fun t ↦ 0 ≤ t) '' closedBall (r x₀) (C + 1) ⊆ Icc (↑(r x₀) - (C + 1)) (↑(r x₀) + (C + 1))\nbut is expected to have type\n  (@Subtype.val ?m.293 fun x ↦ x ∈ ?m.278) '' ?m.283 ⊆ Icc ?m.291 ?m.292\nin the application\n  IsCompact.of_isClosed_subset isCompact_Icc ?m.297 hsub\n@@DONE 1\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadAssembly5D": {
-"sha": "4cd7e1124eeacf094a2c6205668a9c1c5d3bc1a888826b9ef9ba3d418690249d",
-"ok": true,
-"n": 2,
-"sec": 37,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadAssembly5D.lean:244:19: error(lean.unknownIdentifier): Unknown identifier `exists_lower2HandleLayer_of_morse2Trajectories_5d`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadAssembly5D.lean:244:9: error: Tactic `rcases` failed: `x✝ : ?m.3443` is not an inductive datatype\n@@DONE 2\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadCollarVertical5D": {
-"sha": "c5f8a8acc6c19e4dc162e63ece119dfd039eca4996db39c67aa707fef19c6fad",
-"ok": true,
-"n": 17,
-"sec": 11,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:19:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:21:23: error(lean.unknownIdentifier): Unknown identifier `extBot`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:22:23: error(lean.unknownIdentifier): Unknown identifier `extTop`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:23:27: error(lean.unknownIdentifier): Unknown identifier `isOpen_extBot`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:24:27: error(lean.unknownIdentifier): Unknown identifier `isOpen_extTop`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:25:31: error(lean.unknownIdentifier): Unknown identifier `extInt_of_FExt_Ioo`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:36:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:39:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadCobordism5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:76:14: error(lean.unknownIdentifier): Unknown identifier `N8Private.bot`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:76:35: error(lean.unknownIdentifier): Unknown identifier `N8Private.top`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:80:13: error(lean.unknownIdentifier): Unknown identifier `N8Private.openBot`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:95:57: error(lean.unknownIdentifier): Unknown identifier `N8Private.bot`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:95:78: error(lean.unknownIdentifier): Unknown identifier `N8Private.top`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:69:68: error: unsolved goals\nP : Type\ninst✝⁴ : MetricSpace P\ninst✝³ : SecondCountableTopology P\ninst✝² : LocallyCompactSpace P\ninst✝¹ : ChartedSpace Euc4 P\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ P\nU : Set P\nhU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U\nD : CappedProperEndData U\neU : ↑U ≃ₜ Euc4\nδ : ControlRadius\nS : BoundedSpreadPure23Data5D hU D eU δ\nC : BoundedSpreadVerticalCollar5D S\nthis✝ : ChartedSpace Poincare4DModern.Outer.Euc5✝ (CappedExt U) := CappedExt.chartedSpace hU\nthis : have x := CappedExt.chartedSpace hU;\nIsManifold 𝓘(ℝ, Poincare4DModern.Outer.Euc5✝) ∞ (CappedExt U) :=\n  CappedExt.isManifold hU\nC₀ : BoundedSpreadPure23Collar5D S := C.toBoundedSpreadPure23Collar5D\nx✝ : SigmaCompactSpace (CappedExt U) := CappedExt.sigmaCompactSpace hU\nV : Bool → Set (CappedExt U) := fun b ↦ if b = true then sorry ∪ sorry else extInt U\nhV : ∀ (b : Bool), IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (V b)\nhcov : univ ⊆ ⋃ b, V b\nρ : SmoothPartitionOfUnity Bool 𝓘(ℝ, Euc5) (CappedExt U)\nhρ : ρ.IsSubordinate V\nhsum : ∀ (z : CappedExt U), (ρ true) z + (ρ false) z = 1\nhvals : ∀ (z : CappedExt U), (ρ false) z ∈ Icc 0 1\nhsub : tsupport ⇑(ρ false) ⊆ extInt U\n⊢ ∃ X,\n    (∀ (z : CappedExt U), 0 ≤ X.lieDeriv (FExt S C.toBoundedSpreadPure23Collar5D) z) ∧\n      (∀ (z : CappedExt U),\n          0 < X.lieDeriv (FExt S C.toBoundedSpreadPure23Collar5D) z ↔\n            ¬IsCriticalPt 5 (FExt S C.toBoundedSpreadPure23Collar5D) z) ∧\n        (∀ (z : CappedExt U), z.val.2 ≤ 0 ∨ 1 ≤ z.val.2 → X.lieDeriv (rExt S) z = 0) ∧\n          ∀ (w : ↑(CappedInterior U)),\n            (tangentSpaceCastModel 𝓘(ℝ, Euc5) (CappedExt.iotaInt U w)) (X.toFun (CappedExt.iotaInt U w)) =\n              (tangentSpaceCastModel 𝓘(ℝ, Euc5) w) (S.X_self.toFun w)\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:171:10: error(lean.unknownIdentifier): Unknown identifier `chartVec_chartAt_self_cast_5d`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:314:13: error(lean.unknownIdentifier): Unknown identifier `bsCurve_monotoneOn`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadCollarVertical5D.lean:306:55: error: unsolved goals\nP : Type\ninst✝⁴ : MetricSpace P\ninst✝³ : SecondCountableTopology P\ninst✝² : LocallyCompactSpace P\ninst✝¹ : ChartedSpace Euc4 P\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ P\nU : Set P\nhU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U\nD : CappedProperEndData U\neU : ↑U ≃ₜ Euc4\nδ : ControlRadius\nS : BoundedSpreadPure23Data5D hU D eU δ\nC : BoundedSpreadVerticalCollar5D S\nthis✝ : ChartedSpace Poincare4DModern.Outer.Euc5✝ (CappedExt U) := CappedExt.chartedSpace hU\nthis : have x := CappedExt.chartedSpace hU;\nIsManifold 𝓘(ℝ, Poincare4DModern.Outer.Euc5✝) ∞ (CappedExt U) :=\n  CappedExt.isManifold hU\nX : SmoothVectorField 5 (CappedExt U)\nhnn : ∀ (z : CappedExt U), 0 ≤ X.lieDeriv (FExt S C.toBoundedSpreadPure23Collar5D) z\nhpos :\n  ∀ (z : CappedExt U),\n    0 < X.lieDeriv (FExt S C.toBoundedSpreadPure23Collar5D) z ↔\n      ¬IsCriticalPt 5 (FExt S C.toBoundedSpreadPure23Collar5D) z\nhcap : ∀ (z : CappedExt U), z.val.2 ≤ 0 ∨ 1 ≤ z.val.2 → X.lieDeriv (rExt S) z = 0\nhX :\n  ∀ (w : ↑(CappedInterior U)),\n    (tangentSpaceCastModel 𝓘(ℝ, Euc5) (CappedExt.iotaInt U w)) (X.toFun (CappedExt.iotaInt U w)) =\n      (tangentSpaceCastModel 𝓘(ℝ, Euc5) w) (S.X_self.toFun w)\na b : ℝ\nhab : a ≤ b\nγ : ℝ → CappedExt U\nhγ : IsPosCollinearCurveBS X γ a b\nC₀ : BoundedSpreadPure23Collar5D S := C.toBoundedSpreadPure23Collar5D\nhsm :\n  have x := CappedExt.chartedSpace hU;\n  have x_1 := ⋯;\n  ContMDiff 𝓘(ℝ, Poincare4DModern.Outer.BoundedSpreadAssembly.Euc5✝) 𝓘(ℝ, ℝ) ∞ (rExt S) ∧\n    ContMDiff 𝓘(ℝ, Poincare4DModern.Outer.BoundedSpreadAssembly.Euc5✝) 𝓘(ℝ, ℝ) ∞ (FExt S C₀)\n⊢ |rExt S (γ b) - rExt S (γ a)| ≤ S.R_spread\n@@DONE 17\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalAnnularFlow5D": {
-"sha": "fe3d5338f16210f02e575503062ca1e499d709c2fb5c970ab48d83e2b6383433",
-"ok": true,
-"n": 4,
-"sec": 30,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalAnnularFlow5D.lean:22:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalAnnularFlow5D.lean:121:11: error(lean.unknownIdentifier): Unknown identifier `w2_weak_upper_barrier_Icc`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalAnnularFlow5D.lean:124:8: error: No goals to be solved\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalAnnularFlow5D.lean:130:15: error(lean.unknownIdentifier): Unknown identifier `w2_weak_upper_barrier_Icc`\n@@DONE 4\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D": {
-"sha": "f06e3aef1f5522dd1e0c90d681aa9b04ee0d386140e1a2fa4b0702224076aca0",
-"ok": true,
-"n": 5,
-"sec": 7,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D.lean:20:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_W2Verticalize5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D.lean:36:83: error: Application type mismatch: The argument\n  hγ\nhas type\n  IsPosCollinearCurve (W2DirectedMorseData5D.reverse S).X_self γ a b\nbut is expected to have type\n  IsPosCollinearCurve S.toBoundedSpread.X_self.neg γ a b\nin the application\n  BoundedSpreadMorseStructure5D.X_self_spread_neg S.toBoundedSpread hab hγ\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D.lean:158:11: error(lean.unknownIdentifier): Unknown identifier `w2_weak_upper_barrier_Icc`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D.lean:161:8: error: No goals to be solved\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2ExtremalDirectedAnnularFlow5D.lean:165:15: error(lean.unknownIdentifier): Unknown identifier `w2_weak_upper_barrier_Icc`\n@@DONE 5\n"
-},
-"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2EmbeddedJoiningArcs5D": {
-"sha": "de60645b1bbe6b92dfafd5a609a38abd947b2a91a5bee623ce9dd7ee26e5a3f3",
-"ok": true,
-"n": 3,
-"sec": 207,
-"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2EmbeddedJoiningArcs5D.lean:154:42: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1733.1 s` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2EmbeddedJoiningArcs5D.lean:154:51: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hs\nhas type `?m.1733.1 s` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2EmbeddedJoiningArcs5D.lean:155:22: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.1772.1 x✝` which does not have the necessary form.\n@@DONE 3\n"
 }
 }
