@@ -607,7 +607,7 @@ lemma v5c_exists_rect_angle_lift {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d)
     (G := fun x y => F (x, y)) hF_cont fun x hx y hy => hF_ne (x, y) ⟨hx, hy⟩
   let α : ℝ × ℝ → ℝ := fun p => Complex.arg (F (a, c)) + Δ₀ () p.1 + Δ₁ p.1 p.2
   have hα_cont : ContinuousOn α (Set.Icc a b ×ˢ Set.Icc c d) :=
-    (continuousOn_const.add (hΔ₀_cont.comp (continuousOn_const.prodMk continuousOn_fst)
+    (continuousOn_const.add (hΔ₀_cont.comp (s := Set.Icc a b ×ˢ Set.Icc c d) (continuousOn_const.prodMk continuousOn_fst)
       fun p hp => ⟨trivial, hp.1⟩)).add hΔ₁_cont
   refine ⟨α, hα_cont, fun p hp => ?_⟩
   dsimp only [α]; push_cast

@@ -909,7 +909,8 @@ theorem v0_exists_secondSphere_one
             {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0} := by
           rw [hHalfSlab_eq]; exact hSlab
         have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m)
-        exact Set.disjoint_left.mp h1 (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
+        exact Set.disjoint_left.mp h1 (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
     · -- `exactNeckAndSlab Qv m` avoids all foreign Whitney cores `l ≠ m`:
       refine disjoint_iUnion_right.mpr fun ⟨l, hlm⟩ => Set.disjoint_left.mpr fun x hx hW => ?_
       rcases hx with ⟨u, hu, rfl⟩ | hSlab
@@ -932,7 +933,8 @@ theorem v0_exists_secondSphere_one
             {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0} := by
           rw [hHalfSlab_eq]; exact hSlab
         have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m)
-        exact Set.disjoint_left.mp h1 (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
+        exact Set.disjoint_left.mp h1 (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
     · exact disjoint_iUnion_right.mpr fun l => disjoint_iUnion_right.mpr fun j => (hTorNS m l j).symm
     · exact disjoint_iUnion_right.mpr fun l => Disjoint.union_right
         (disjoint_iUnion_right.mpr fun j =>
@@ -974,7 +976,8 @@ theorem v0_exists_secondSphere_one
       rw [hHalfSlab_eq]
       exact hNS_disj_Zext.mono_left (by rw [hNS_eq_img m]; exact Set.image_mono Set.subset_union_right)) ?_
     have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m)
-    exact (h1.mono_left (Set.image_mono fun _ hp => hp.1)).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨m, hy⟩)
+    exact (h1.mono_left (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+        (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) fun _ hp => hp.1)).mono_right fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨m, hy⟩)
   have hCore_disj_ZextS : Disjoint (Set.range (M_B m).disc.core) Z_ext_sheets :=
     Disjoint.union_right hMB_core_disj_Zext (validMB.hWhitneyCore m m)
   -- Step 2: Two-step slab-preserving thinning of `M_B m`!

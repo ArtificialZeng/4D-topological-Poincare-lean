@@ -563,7 +563,7 @@ private structure S1BuiltNeck
     Disjoint G.K_neck
       ((Qv.Q.S.whitney k).core '' {x : ClosedD2 | r_H / 2 ≤ ‖(x : Euc 2) - (swarmS1Choice Qv k).u j‖})
 
-set_option maxHeartbeats 400000 in
+set_option maxHeartbeats 1800000 in
 set_option cleanup.letToHave false in
 /-- Step 8 standalone builder for a single tubed puncture `(k, j)` guided along `W_l ∘ Φ`. -/
 private theorem s1n_build_single_glued_neck
@@ -767,10 +767,14 @@ private theorem s1n_build_single_glued_neck
     rw [hg_eq]
     have h00 : euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2)) = 0 := by
       ext i; fin_cases i <;> simp [euc2ProdToEuc4]
+    have h00U : euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2)) ∈ U_tc := by rw [h00]; exact h0_Utc
+    have hT_cd : ContMDiffAt (𝓘(ℝ, Euc4)) (𝓘(ℝ, Euc4)) ∞ ((T_end false).torusMap ∘ torusChordMap)
+        (euc2ProdToEuc4 ((0 : Euc 2), (0 : Euc 2))) := hTe_cd.contMDiffAt (hUtc_open.mem_nhds h00U)
+    have hι_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (fun q : Euc 2 => euc2ProdToEuc4 (q, (0 : Euc 2))) 0 :=
+      (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff.contMDiffAt
     have hf_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞
         (fun q : Euc 2 => (T_end false).torusMap (torusChordMap (euc2ProdToEuc4 (q, 0)))) 0 :=
-      (hTe_cd.contMDiffAt (hUtc_open.mem_nhds (h00.symm ▸ h0_Utc))).comp (0 : Euc 2)
-        (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff.contMDiffAt
+      hT_cd.comp (0 : Euc 2) hι_cd
     have hwl_cd : ContMDiffAt (𝓘(ℝ, Euc 2)) (𝓘(ℝ, Euc4)) ∞ (discCoreMap4D Wl) (Φ (WithLp.toLp 2 ![1, 0])) :=
       (Wl.contMDiff_extMap.comp
         (contDiff_euc2ProdToEuc4.comp (contDiff_id.prodMk contDiff_const)).contMDiff).contMDiffAt

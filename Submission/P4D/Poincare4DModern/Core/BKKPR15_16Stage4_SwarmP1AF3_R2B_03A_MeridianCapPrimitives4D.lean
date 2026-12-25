@@ -694,16 +694,18 @@ lemma contDiffOn_r2bTorusUnpackV : ContDiffOn ℝ ∞ r2bTorusUnpackV r2bTorusUn
       ![4 * (‖euc4FstCLM z‖ - 1), 4 * (‖euc4SndCLM z‖ - 1)] i) r2bTorusUnpackDom := by
     refine contDiffOn_pi.mpr fun i => ?_
     fin_cases i
-    · exact contDiffOn_const.mul ((euc4FstCLM.contDiff.contDiffOn.norm ℝ (fun _ hz => hz.1)).sub contDiffOn_const)
-    · exact contDiffOn_const.mul ((euc4SndCLM.contDiff.contDiffOn.norm ℝ (fun _ hz => hz.2)).sub contDiffOn_const)
+    · exact contDiffOn_const.mul ((ContDiffOn.norm ℝ (s := r2bTorusUnpackDom) euc4FstCLM.contDiff.contDiffOn (fun _ hz => hz.1)).sub contDiffOn_const)
+    · exact contDiffOn_const.mul ((ContDiffOn.norm ℝ (s := r2bTorusUnpackDom) euc4SndCLM.contDiff.contDiffOn (fun _ hz => hz.2)).sub contDiffOn_const)
   exact (EuclideanSpace.equiv (Fin 2) ℝ).symm.contDiff.comp_contDiffOn hpi
 
 lemma continuousOn_r2bTorusUnpackTheta : ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-  (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
+  (ContinuousOn.inv₀ (s := r2bTorusUnpackDom) (f := fun z => ‖euc4FstCLM z‖) euc4FstCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
     euc4FstCLM.continuous.continuousOn
 
 lemma continuousOn_r2bTorusUnpackPhi : ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-  (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
+  (ContinuousOn.inv₀ (s := r2bTorusUnpackDom) (f := fun z => ‖euc4SndCLM z‖) euc4SndCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
     euc4SndCLM.continuous.continuousOn
 
 lemma contDiff_torusThickMap_v (θ φ : Euc 2) :

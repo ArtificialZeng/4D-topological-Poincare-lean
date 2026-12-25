@@ -319,15 +319,15 @@ private lemma v5c_exists_sqBdry_angle_lift {F : ℝ × ℝ → ℂ}
     · linarith
     · rfl
   have hcL : ContinuousOn αSq EL :=
-    (hαL_cont.mono fun p hp => ⟨⟨by linarith [Set.mem_singleton_iff.mp hp.1], le_of_eq hp.1⟩,
+    (hαL_cont.mono (t := EL) fun p hp => ⟨⟨by linarith [Set.mem_singleton_iff.mp hp.1], le_of_eq hp.1⟩,
       ⟨by linarith [hp.2.1], by linarith [hp.2.2]⟩⟩).congr hEL_eq
   have hcR : ContinuousOn αSq ER :=
-    (hαR_cont.mono fun p hp => ⟨⟨le_of_eq (Set.mem_singleton_iff.mp hp.1).symm, by linarith [Set.mem_singleton_iff.mp hp.1]⟩,
+    (hαR_cont.mono (t := ER) fun p hp => ⟨⟨le_of_eq (Set.mem_singleton_iff.mp hp.1).symm, by linarith [Set.mem_singleton_iff.mp hp.1]⟩,
       ⟨by linarith [hp.2.1], by linarith [hp.2.2]⟩⟩).congr hER_eq
   have hcB : ContinuousOn αSq EB :=
-    (hαB_cont.mono fun p hp => ⟨hp.1, ⟨by linarith [Set.mem_singleton_iff.mp hp.2], le_of_eq hp.2⟩⟩).congr hEB_eq
+    (hαB_cont.mono (t := EB) fun p hp => ⟨hp.1, ⟨by linarith [Set.mem_singleton_iff.mp hp.2], le_of_eq hp.2⟩⟩).congr hEB_eq
   have hcT : ContinuousOn αSq ET :=
-    (hαT_cont.mono fun p hp => ⟨hp.1, ⟨le_of_eq (Set.mem_singleton_iff.mp hp.2).symm, by linarith [Set.mem_singleton_iff.mp hp.2]⟩⟩).congr hET_eq
+    (hαT_cont.mono (t := ET) fun p hp => ⟨hp.1, ⟨le_of_eq (Set.mem_singleton_iff.mp hp.2).symm, by linarith [Set.mem_singleton_iff.mp hp.2]⟩⟩).congr hET_eq
   have hclL : IsClosed EL := isClosed_singleton.prod isClosed_Icc
   have hclR : IsClosed ER := isClosed_singleton.prod isClosed_Icc
   have hclB : IsClosed EB := isClosed_Icc.prod isClosed_singleton
@@ -397,7 +397,7 @@ theorem v5c_torusPuncturedBdry_angle_lift {U : Euc4 → ℂ}
         (1 - p.2) * (1 / (2 * mNorm p.1)) + p.2) (torusPuncturedBdry ×ˢ Set.Icc (0 : ℝ) 1) :=
       ((continuousOn_const.sub continuousOn_snd).mul
         (continuousOn_const.div (continuousOn_const.mul (hm_cont.comp continuous_fst).continuousOn)
-          fun p hp => mul_ne_zero (by norm_num)
+          fun p (hp : p ∈ torusPuncturedBdry ×ˢ Set.Icc (0 : ℝ) 1) => mul_ne_zero (by norm_num)
             (v5c_torusPuncturedBdry_arcsin_props hp.1).2.2.2.2.ne')).add continuousOn_snd
     exact (hlam.mul (hxy_cont.fst.comp continuous_fst).continuousOn).prodMk
       (hlam.mul (hxy_cont.snd.comp continuous_fst).continuousOn)

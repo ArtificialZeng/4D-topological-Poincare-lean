@@ -220,12 +220,14 @@ private lemma s32c_sub24_unpack_sphere_mem {z : Euc4} (hz : z ∈ r2bTorusUnpack
 
 private lemma s32c_sub24_continuousOn_unpackTheta :
     ContinuousOn r2bTorusUnpackTheta r2bTorusUnpackDom :=
-  (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
+  (ContinuousOn.inv₀ (s := r2bTorusUnpackDom) (f := fun z => ‖euc4FstCLM z‖) euc4FstCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
     euc4FstCLM.continuous.continuousOn
 
 private lemma s32c_sub24_continuousOn_unpackPhi :
     ContinuousOn r2bTorusUnpackPhi r2bTorusUnpackDom :=
-  (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
+  (ContinuousOn.inv₀ (s := r2bTorusUnpackDom) (f := fun z => ‖euc4SndCLM z‖) euc4SndCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
     euc4SndCLM.continuous.continuousOn
 
 private def s32cPushAlpha (ε α₀ α_s r α : ℝ) : ℝ :=

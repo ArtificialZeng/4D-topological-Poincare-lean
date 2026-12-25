@@ -1094,7 +1094,8 @@ theorem sub24_exists_firstSphereFamily_uncond
               {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0} := by
             rw [hHalfSlab_eq]; exact hSlab
           have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m M_B hMB_collar
-          exact Set.disjoint_left.mp h1 (Set.image_mono (fun _ hp => hp.1) hSlab')
+          exact Set.disjoint_left.mp h1 (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab')
             (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
       · refine disjoint_iUnion_right.mpr fun ⟨l, hlm⟩ => Set.disjoint_left.mpr fun x hx hW => ?_
         rcases hx with ⟨u, hu, rfl⟩ | hSlab
@@ -1113,7 +1114,8 @@ theorem sub24_exists_firstSphereFamily_uncond
               {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0} := by
             rw [hHalfSlab_eq]; exact hSlab
           have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m M_B hMB_collar
-          exact Set.disjoint_left.mp h1 (Set.image_mono (fun _ hp => hp.1) hSlab')
+          exact Set.disjoint_left.mp h1 (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab')
             (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
       · exact disjoint_iUnion_right.mpr fun l => disjoint_iUnion_right.mpr fun j => (hTorNS m l j).symm
       · exact disjoint_iUnion_right.mpr fun ⟨l, hlm⟩ =>
@@ -1203,7 +1205,8 @@ theorem sub24_exists_firstSphereFamily_uncond
         rw [hHalfSlab_eq]
         exact hNS_disj_Zext.mono_left (by rw [hNS_eq_img m]; exact Set.image_mono Set.subset_union_right)) ?_
       have h1 := SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m M_B hMB_collar
-      exact (h1.mono_left (Set.image_mono fun _ hp => hp.1)).mono_right
+      exact (h1.mono_left (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+        (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) fun _ hp => hp.1)).mono_right
         fun _ hy => Or.inr (Set.mem_iUnion.mpr ⟨m, hy⟩)
     have hCore_disj_ZextS : Disjoint (Set.range M_B.disc.core) Z_ext_sheets :=
       Disjoint.union_right hMB_core_disj_Zext

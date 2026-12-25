@@ -336,9 +336,11 @@ lemma continuousOn_cliffDirPair :
   unfold cliffDirPair
   refine euc2ProdToEuc4CLM.continuous.comp_continuousOn ?_
   refine ContinuousOn.prodMk ?_ ?_
-  · exact (euc4FstCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
+  · exact (ContinuousOn.inv₀ (s := {z : Euc4 | euc4FstCLM z ≠ 0 ∧ euc4SndCLM z ≠ 0}) (f := fun z => ‖euc4FstCLM z‖) euc4FstCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.1).smul
       euc4FstCLM.continuous.continuousOn
-  · exact (euc4SndCLM.continuous.norm.continuousOn.inv₀ fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
+  · exact (ContinuousOn.inv₀ (s := {z : Euc4 | euc4FstCLM z ≠ 0 ∧ euc4SndCLM z ≠ 0}) (f := fun z => ‖euc4SndCLM z‖) euc4SndCLM.continuous.norm.continuousOn
+    fun _ hz => norm_ne_zero_iff.mpr hz.2).smul
       euc4SndCLM.continuous.continuousOn
 
 lemma isCompact_sub24CliffordRadBox {r_max y_lo y_hi : ℝ} {D_dir : Set Euc4}

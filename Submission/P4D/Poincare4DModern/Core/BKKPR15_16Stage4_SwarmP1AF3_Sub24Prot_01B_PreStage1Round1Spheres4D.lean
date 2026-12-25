@@ -377,7 +377,8 @@ theorem sub24Prot_exists_preSphere_one
           rw [hHalfSlab_eq]; exact hSlab
         exact Set.disjoint_left.mp
           (SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m))
-          (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
+          (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
     · refine disjoint_iUnion_right.mpr fun ⟨l, hlm⟩ => Set.disjoint_left.mpr fun x hx hW => ?_
       rcases hx with ⟨u, hu, rfl⟩ | hSlab
       · have hrho : cliffRhoSq (swarmBlendNeckShifted (1 / 16) (u.1, 0)) ≤ cliffR0 ^ 2 := by
@@ -397,7 +398,8 @@ theorem sub24Prot_exists_preSphere_one
           rw [hHalfSlab_eq]; exact hSlab
         exact Set.disjoint_left.mp
           (SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv m (M_B m) (validMB.hCollar m))
-          (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
+          (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
     · exact disjoint_iUnion_right.mpr fun ⟨k, hkm⟩ =>
         (hCorner_pw hkm.symm).mono (hNS_sub_img m) (hNS_sub_img k)
     · exact disjoint_iUnion_right.mpr fun ⟨k, hkm⟩ =>

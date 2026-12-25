@@ -431,9 +431,9 @@ theorem f3s2_route_hollowEnv_small_native
   have hHol_sub : R.hollowEnv ⊆ N_box ∪ (Qv.Q.cornerChart R.l_t).chart.imgBall := by
     refine union_subset ((Set.image_mono f3s2_close3HollowGuideBox_sub_box).trans
       (hBox_sub.trans subset_union_left)) ?_
-    exact ((Set.image_mono fun _ hp => hp.1).trans
-      (f3s2_parTorus_subset_cornerImgBall Qv hLift R.l_t false hα16 R.hρ0 hρ32)).trans
-      subset_union_right
+    rintro _ ⟨p, hp, rfl⟩
+    exact subset_union_right
+      (f3s2_parTorus_subset_cornerImgBall Qv hLift R.l_t false hα16 R.hρ0 hρ32 ⟨p, hp.1, rfl⟩)
   refine HasControlDiameter.mono hHol_sub ?_
   intro x hx y hy
   let p : Fin 4 → HalfLine := ![r x, r z_mid, r z_mid, r y]

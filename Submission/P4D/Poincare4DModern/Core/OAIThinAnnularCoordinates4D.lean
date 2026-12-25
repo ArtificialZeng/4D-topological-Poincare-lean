@@ -314,3 +314,4 @@ end Poincare4DModern.Core
 
 #print axioms Poincare4DModern.Core.oaiCollarCompress_embedding
 #print axioms Poincare4DModern.Core.oaiCollarCompress_image_interior
+

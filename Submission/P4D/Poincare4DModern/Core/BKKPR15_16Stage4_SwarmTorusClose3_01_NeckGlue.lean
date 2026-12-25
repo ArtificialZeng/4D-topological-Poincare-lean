@@ -1055,7 +1055,7 @@ structure Close3GluedNeckTorus
     ∃ (u v : Euc 2), ‖u‖ = 1 ∧ ‖v‖ ≤ 1 ∧
       torusMap z = F_start (euc2ProdToEuc4 (u_s + r_punc • u, ρ' • v))
 
-set_option maxHeartbeats 2400000 in
+set_option maxHeartbeats 8000000 in
 set_option cleanup.letToHave false in
 /-- **Master Width-Parameterized Neck-to-Parallel-Torus Gluing Theorem (`exists_close3_glued_parTorus_family`)**. -/
 theorem exists_close3_glued_parTorus_family

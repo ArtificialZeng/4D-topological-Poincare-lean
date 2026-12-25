@@ -379,7 +379,8 @@ theorem s31s_build_obstaclePack
           rw [hHalfSlab_eq]; exact hSlab
         exact Set.disjoint_left.mp
           (SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv k (sep.M_B1 k) (sep.validMB1.hCollar k))
-          (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
+          (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inl (Set.mem_iUnion.mpr ⟨l, hCol⟩))
     · refine disjoint_iUnion_right.mpr fun ⟨l, hlk⟩ => Set.disjoint_left.mpr fun x hx hW => ?_
       rcases hx with ⟨u, hu, rfl⟩ | hSlab
       · exact Set.disjoint_left.mp (Qv.swarm_closed_torus_carrier_foreign_whitney_clear k l hlk.symm)
@@ -389,7 +390,8 @@ theorem s31s_build_obstaclePack
           rw [hHalfSlab_eq]; exact hSlab
         exact Set.disjoint_left.mp
           (SwarmV5.swarm_twoRound_capB_collar_clear_collars_whitney Qv k (sep.M_B1 k) (sep.validMB1.hCollar k))
-          (Set.image_mono (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
+          (Set.image_mono (s := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖ ∧ (p.2 : Euc 2) 1 = 0})
+            (t := {p : StandardHandle | (1 / 2 : ℝ) ≤ ‖(p.1 : Euc 2)‖}) (fun _ hp => hp.1) hSlab') (Or.inr (Set.mem_iUnion.mpr ⟨l, hW⟩))
     · exact disjoint_iUnion_right.mpr fun l => disjoint_iUnion_right.mpr fun j =>
         ((sep.hM1_clear_stage1Tor k l j).mono_right (hNS_sub_exact.trans Set.subset_union_right)).symm
     · exact disjoint_iUnion_right.mpr fun ⟨l, hlk⟩ => (hRetNS k l hlk.symm).symm
