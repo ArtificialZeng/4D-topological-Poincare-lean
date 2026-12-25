@@ -38,7 +38,7 @@ def test (e : Expr) (expected? : Option Expr := none) : MetaM Nat := do
 partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
   match e with
   | .mdata _ b => go lim depth b
-  | .lam .. => lambdaLetTelescope e fun _ b => go lim depth b
+  | .lam .. => lambdaTelescope e fun _ b => go lim depth b
   | .letE n t v b nd =>
     if !(← isType v) && (← test v t) > lim then
       if (← test v) > lim then logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
