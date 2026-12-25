@@ -289,7 +289,7 @@ theorem swCaseAAlt07_stagePaths_of_convex_fiberImage_patches
   exact swCaseAAlt07_stagePaths_of_local_fiberImage_walls Qv hLift hCorner_pw st
     c d D W hd hD hRoom hSep (fun _ _ hu => hu.1) (fun i u hu => hIn34 i u hu.1)
     (fun i _ hx _ hy =>
-      swRootWire_ball_minus_convex_joinedIn (c i) (hd i) (hD i) (fun _ hu => hu.1) (hConvex i) hx hy)
+      swRootWire_ball_minus_convex_joinedIn (c i) (hd i) (hD i) (by exact fun _ hu => hu.1) (hConvex i) hx hy)
     hTor l_of θ_of θ₀_of e_of ru_of w_of hθ_of he_of hBounds
     (fun _ _ hu => ⟨fun h => h.2, fun h => ⟨hu, h⟩⟩) hFiberImage hOutside
 

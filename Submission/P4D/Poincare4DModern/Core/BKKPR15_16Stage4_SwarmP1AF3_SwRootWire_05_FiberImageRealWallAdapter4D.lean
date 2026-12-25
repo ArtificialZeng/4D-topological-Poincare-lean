@@ -260,7 +260,7 @@ theorem swRootWire_stagePaths_of_convex_signed_fiber_images
   exact swRootWire_stagePaths_of_signed_fiber_images Qv hLift hCorner st c d D W hd hD hRoom hSep
     (fun _ _ hu => hu.1) (fun i u hu => hInner i u hu.1)
     (fun i _ hx _ hy => swRootWire_ball_minus_convex_joinedIn (c i) (hd i) (hD i)
-      (fun _ hu => hu.1) (hConvex i) hx hy)
+      (by exact fun _ hu => hu.1) (hConvex i) hx hy)
     hTor l θ θ₀ e ru w hθ he hBounds (fun i u hu => ⟨fun h => h.2, fun h => ⟨hu, h⟩⟩)
     hImage hOutside
 

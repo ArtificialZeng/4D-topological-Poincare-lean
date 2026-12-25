@@ -1125,7 +1125,8 @@ theorem l4DualElim_bodyClear_locallyFinite_crossings
       exact heq
   refine ⟨hLF, hHitJ_fin, hSpec, fun j => ?_, fun k => ?_⟩
   · exact l4Thimble_disjoint_guideArcs_in_disk (hSpec j).1 (hSpec j).2 (hS_sub j)
-  · exact l4DualElim_oneHop_thimbleStar_control_le_ε_T F.packet_small (by exact fun l hl => hl)
+  · exact l4DualElim_oneHop_thimbleStar_control_le_ε_T (P := F.packet) (k := k)
+      (Hit := {l : OG.κ | (F.packet k ∩ F.packet l).Nonempty}) F.packet_small (fun l hl => hl)
 
 end BodyClearFamily
 

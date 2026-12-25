@@ -190,11 +190,11 @@ theorem swRSplice_02F1_donor_handle_and_topCaps
     hImg_sub.trans (union_subset (union_subset hA_N (fun _ h => h.1.1)) hD_N)
   have hTor_clear_wall : Disjoint (torusMap '' modelPuncturedTorus4D) (v0AllCapBdy Qv) :=
     (((hA_Z.mono_right subset_union_left).union_left
-      (Set.disjoint_left.mpr fun _ hV hw => hV.1.2 (Or.inl hw))).union_left
+      (Set.disjoint_left.mpr (by exact fun _ hV hw => hV.1.2 (Or.inl hw)))).union_left
       (D.properties.2.2.2.2.1 p)).mono_left hImg_sub
   have hTor_clear_Z : Disjoint (torusMap '' modelPuncturedTorus4D) Z_obs :=
     (((hA_Z.mono_right subset_union_right).union_left
-      (Set.disjoint_left.mpr fun _ hV hz => hV.1.2 (Or.inr hz))).union_left hD_Z).mono_left hImg_sub
+      (Set.disjoint_left.mpr (by exact fun _ hV hz => hV.1.2 (Or.inr hz)))).union_left hD_Z).mono_left hImg_sub
   have hCA_disj_V : Disjoint (CA_ext.disc.framing '' {q : StandardHandle | (q.1 : Euc 2) ∈ OpenD2}) V_seam :=
     Set.disjoint_left.mpr fun _ ⟨q, _, hq⟩ hV => hV.2 (Or.inl ⟨q, hq⟩)
   have hCB_disj_V : Disjoint (CB_ext.disc.framing '' {q : StandardHandle | (q.1 : Euc 2) ∈ OpenD2}) V_seam :=
@@ -325,7 +325,7 @@ theorem swRSplice_twoFlank_exitRim_pair_disjoint_handles
     (hNE_open.inter ((v0AllCapBdy_isClosed Qv).union hZ_cl).isOpen_compl).inter hTorD_cl.isOpen_compl
   have hTorD_disj_AE_E : Disjoint (torMap_D '' modelPuncturedTorus4D) (A_E.F '' cdx25B_annulus ∪ E_thin) :=
     (((hDisj_tubes.union_right hDisj_AD_E).union_left
-      (Set.disjoint_left.mpr fun _ hV hE => hV.2 hE)).union_left
+      (Set.disjoint_left.mpr (by exact fun _ hV hE => hV.2 hE))).union_left
       (hDisj_AE_D.symm.union_right hDE_thin)).mono_left hImgD
   have hRim_E : ∀ q : attachingRegion,
       (((E.torus p).torusMap ∘ torusNormalScale (1 / 2)) ∘ torusChordMap)
@@ -349,12 +349,12 @@ theorem swRSplice_twoFlank_exitRim_pair_disjoint_handles
     hNE_small.mono (hImgE.trans (union_subset (union_subset hAE_N (fun _ h => h.1.1)) hE_N)),
     fun q => ⟨hBasDA q, hBasDB q, hBasEA q, hBasEB q⟩⟩
   · exact ((hTorD_disj_AE_E.mono_right subset_union_left).union_right
-      (Set.disjoint_right.mpr fun _ hV hD => hV.2 hD)).union_right
+      (Set.disjoint_right.mpr (by exact fun _ hV hD => hV.2 hD))).union_right
       (hTorD_disj_AE_E.mono_right subset_union_right) |>.mono_right hImgE
-  · exact (((hAD_Z.union_left (Set.disjoint_left.mpr fun _ hV hz => hV.1.2 hz)).union_left
+  · exact (((hAD_Z.union_left (Set.disjoint_left.mpr (by exact fun _ hV hz => hV.1.2 hz))).union_left
       ((D.properties.2.2.2.2.1 p).union_right hD_Z)).mono_left hImgD).mono_right
       (union_subset_union_left _ swCaseAAlt_v6StepDKbB_subset_v0AllCapBdy)
-  · exact (((hAE_Z.union_left (Set.disjoint_left.mpr fun _ hV hz => hV.1.2 hz)).union_left
+  · exact (((hAE_Z.union_left (Set.disjoint_left.mpr (by exact fun _ hV hz => hV.1.2 hz))).union_left
       ((E.properties.2.2.2.2.1 p).union_right hE_Z)).mono_left hImgE).mono_right
       (union_subset_union_left _ swCaseAAlt_v6StepDKbB_subset_v0AllCapBdy)
 

@@ -428,13 +428,13 @@ theorem p1bStep3_stage1_child_inessential_avoiding
         fun _ _ => by simp [h_rad], fun _ _ => by simp [h_rad, rad_ρ], fun _ _ _ _ m => m.elim⟩
       exact ((continuousOn_const.sub continuousOn_fst).add
         (continuousOn_fst.mul (continuousOn_const.div (continuous_norm.comp continuous_snd).continuousOn
-          fun _ hp => (hρ'_pos.trans hp.2.1).ne'))).smul continuousOn_snd
+          (by exact fun _ hp => (hρ'_pos.trans hp.2.1).ne')))).smul continuousOn_snd
     have hjd : ContinuousInto (j_a ∘ δ) Ann_op :=
       ⟨hja_c.comp hδ.continuous, fun t => (hBmUa0 (hδ.mapsInto t)).2⟩
     change H ((T6.Φ ∘ g) ∘ (j_a ∘ δ)) = 1
     refine hH.homotopicOn (hrad_hom.join hΦc fun _ hz => hVW' ⟨_, hz, rfl⟩) hjd (congrArg j_a hde) ?_
     have hrad_c : ContinuousOn rad_ρ Ann_op :=
-      (continuousOn_const.div continuous_norm.continuousOn fun _ hw => (hρ'_pos.trans hw.1).ne').smul
+      (continuousOn_const.div continuous_norm.continuousOn (by exact fun _ hw => (hρ'_pos.trans hw.1).ne')).smul
         continuousOn_id
     refine hA_iness H hH ⟨(hΦc.comp ((hgc.mono hAnn_sub).comp hrad_c
         (fun w hw => by

@@ -382,7 +382,9 @@ theorem cdx24P2_build_single_bounded_neck
   have hZWl_cl : IsClosed Z_Wl_out := by
     have hcl : IsClosed {x : ClosedD2 | x.1 ∉ Φ '' openStrip ∧
         (k = l → r_H / 2 ≤ ‖(x : Euc 2) - Ck.u j‖)} := by
-      refine (hΦOS_open.isClosed_compl.preimage continuous_subtype_val).inter ?_
+      refine IsClosed.inter (s₁ := {x : ClosedD2 | x.1 ∉ Φ '' openStrip})
+        (s₂ := {x : ClosedD2 | k = l → r_H / 2 ≤ ‖(x : Euc 2) - Ck.u j‖})
+        (hΦOS_open.isClosed_compl.preimage continuous_subtype_val) ?_
       by_cases hkl : k = l
       · simp only [hkl, forall_const]
         exact isClosed_le continuous_const (continuous_subtype_val.sub continuous_const).norm

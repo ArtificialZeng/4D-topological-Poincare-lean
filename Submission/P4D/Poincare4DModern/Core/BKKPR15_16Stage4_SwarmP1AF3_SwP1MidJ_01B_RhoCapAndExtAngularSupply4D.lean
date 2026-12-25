@@ -204,7 +204,8 @@ theorem swP1MidJ_exists_extAngularReserveUnion
     · exact ((swP1MidJ_isCompact_angularReserveShell (μ l)).image_of_continuousOn
         ((Qv.Q.cornerChart l).chart.scaledEmbed_continuousOn (Qv.Q.cornerChart l).scale_four.le
           |>.mono fun _ hz => hball l hz)).isClosed
-  · refine Set.iUnion_mono fun l => Set.image_mono (by exact fun w hw => ⟨hw.1, ?_⟩)
+  · refine Set.iUnion_mono fun l => Set.image_mono ?_
+    refine fun w hw => ⟨hw.1, ?_⟩
     exact hw.2.imp (fun h => (hμle l).trans h) (fun h => (hμle l).trans h)
   · intro k; refine disjoint_iUnion_right.mpr fun l => ?_
     by_cases hlk : l = k

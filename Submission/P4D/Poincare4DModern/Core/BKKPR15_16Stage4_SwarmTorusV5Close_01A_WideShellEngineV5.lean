@@ -229,8 +229,10 @@ lemma wideShellEnv_subset_hollowEnv
     {C : SmoothCap4D b} (R : SwarmV5CloseTransversePunctureRoute Qv hLift C)
     {y_min r_p : ℝ} (hy : 0 < y_min) (hrp : 0 < r_p) :
     R.wideShellEnv y_min r_p ⊆ R.hollowEnv := by
-  refine union_subset_union (Set.image_mono (by exact fun p hp => ⟨hp.1, ?_⟩))
+  refine union_subset_union (Set.image_mono ?_)
     (Set.image_mono (swarmV5Close_diff_chordBall_subset_punctured hrp))
+  intro p hp
+  refine ⟨hp.1, ?_⟩
   intro h0; have hle := hp.2; rw [h0, norm_zero] at hle; linarith
 
 lemma isCompact_wideShellEnv
