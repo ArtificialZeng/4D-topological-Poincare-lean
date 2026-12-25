@@ -475,6 +475,42 @@ structure V0Round1WitnessV2Gen
     Extra05CapPairInZ (r := r) P.orient η_r1
       (v0Stage4Obs Qv) Z_fill_r2 (extra05_topCap S2_r1 t) (M_B k)
 
+/-- A witness for a radius is a witness for every larger radius. -/
+def V0Round1WitnessV2Gen.widen
+    {η η_branch η_r1 η_r1' η_body : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
+    {Qv : P1APreparedStage3Output_v5 η P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 η_branch}
+    (hle : ∀ t : HalfLine, η_r1 t ≤ η_r1' t)
+    (W : V0Round1WitnessV2Gen η_r1 η_body Qv hLift S1 S2_r1) :
+    V0Round1WitnessV2Gen η_r1' η_body Qv hLift S1 S2_r1 :=
+  { W with
+    validMB := { W.validMB with
+      hSmall := fun k => hasControlDiameter_mono_radius hle (W.validMB.hSmall k) }
+    hTop_small := fun t => hasControlDiameter_mono_radius hle (W.hTop_small t)
+    hTop_pair := fun k t =>
+      let ⟨pair, hfill⟩ := W.hTop_pair k t
+      ⟨{ pair with fill := fun p =>
+          let ⟨D, hb, hd, hs⟩ := pair.fill p
+          ⟨D, hb, hd, hasControlDiameter_mono_radius hle hs⟩ },
+       fun p =>
+        let ⟨D, hb, hz, hs⟩ := hfill p
+        ⟨D, hb, hz, hasControlDiameter_mono_radius hle hs⟩⟩ }
+
+/-- Stated for arbitrary radii: for two concrete radii the kernel would first compare them by computation. -/
+lemma V0Round1WitnessV2Gen.widen_M_B
+    {η η_branch η_r1 η_r1' η_body : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
+    {Qv : P1APreparedStage3Output_v5 η P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 η_branch}
+    (hle : ∀ t : HalfLine, η_r1 t ≤ η_r1' t)
+    (W : V0Round1WitnessV2Gen η_r1 η_body Qv hLift S1 S2_r1) :
+    (W.widen hle).M_B = W.M_B := rfl
+
 /-- Canonical V2 Round-1→Round-2 witness (no `hFreePar`, tight `bodyCarrier ≤ r2Whit / 8`). -/
 abbrev V0Round1WitnessV2
     (η_fill : ControlRadius)

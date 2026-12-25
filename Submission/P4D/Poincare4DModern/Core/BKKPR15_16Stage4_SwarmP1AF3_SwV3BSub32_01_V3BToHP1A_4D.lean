@@ -78,18 +78,18 @@ def swV3BSub32_witnessV2_to_sphereRadius
       norm_num
     rw [h1, s32c_chain2_r2Whit_eq_div]
     linarith [(extra05_r2WhitRadius η_fill).pos t]
-  { W with
-    validMB := { W.validMB with
-      hSmall := fun k => hasControlDiameter_mono_radius hle (W.validMB.hSmall k) }
-    hTop_small := fun t => hasControlDiameter_mono_radius hle (W.hTop_small t)
-    hTop_pair := fun k t =>
-      let ⟨pair, hfill⟩ := W.hTop_pair k t
-      ⟨{ pair with fill := fun p =>
-          let ⟨D, hb, hd, hs⟩ := pair.fill p
-          ⟨D, hb, hd, hasControlDiameter_mono_radius hle hs⟩ },
-       fun p =>
-        let ⟨D, hb, hz, hs⟩ := hfill p
-        ⟨D, hb, hz, hasControlDiameter_mono_radius hle hs⟩⟩ }
+  W.widen hle
+
+lemma swV3BSub32_witnessV2_to_sphereRadius_M_B
+    {η_fill : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
+    (W : V0Round1WitnessV2 η_fill Qv hLift S1 S2_r1) :
+    (swV3BSub32_witnessV2_to_sphereRadius W).M_B = W.M_B :=
+  V0Round1WitnessV2Gen.widen_M_B _ W
 
 /-- Self-contained `(9/20) * R`-shell `V3B` Stage-2 `GA` `b_B`-free cap bundle from bare
 `V0Round1WitnessV2` + `CdxAstraV3BStagePaths`. -/
@@ -319,6 +319,7 @@ theorem swV3BSub32_nearGB_corridor_v3b
         S2_r1.branchBodyDisjointForeignStage1 l m (Ne.symm hml) (Sum.inr j')))
     (fun y hy => (h920.1 y (by simpa using hy)).trans (by dsimp only [R]; linarith))
     hV3B
+  rw [swV3BSub32_witnessV2_to_sphereRadius_M_B] at hRaw
   have hKsub : v0Stage4Obs_noCapBdy Qv ∪ (⋃ m : Qv.Q.S.κ, (S1.T m).stage.toThickened.thickening) ∪
       (⋃ m : Qv.Q.S.κ, ⋃ j'' : Fin (S1.T m).stage.toThickened.genus,
         (S2_r1.GA m j'').bodyCarrier ∪ (S2_r1.GB m j'').bodyCarrier) ⊆

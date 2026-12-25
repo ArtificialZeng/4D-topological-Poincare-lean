@@ -223,21 +223,18 @@ def sub32Asm_witnessV3_to_sphereRadius
       norm_num
     rw [h1, s32c_chain2_r2Whit_eq_div]
     linarith [(extra05_r2WhitRadius η_fill).pos t]
-  { toV2 :=
-      { W3.toV2 with
-        validMB := { W3.toV2.validMB with
-          hSmall := fun k => hasControlDiameter_mono_radius hle (W3.toV2.validMB.hSmall k) }
-        hTop_small := fun t => hasControlDiameter_mono_radius hle (W3.toV2.hTop_small t)
-        hTop_pair := fun k t =>
-          let ⟨pair, hfill⟩ := W3.toV2.hTop_pair k t
-          ⟨{ pair with fill := fun p =>
-              let ⟨D, hb, hd, hs⟩ := pair.fill p
-              ⟨D, hb, hd, hasControlDiameter_mono_radius hle hs⟩ },
-           fun p =>
-            let ⟨D, hb, hz, hs⟩ := hfill p
-            ⟨D, hb, hz, hasControlDiameter_mono_radius hle hs⟩⟩ }
-    hGA_openBody_clear_bB := W3.hGA_openBody_clear_bB
-    hGB_openBody_clear_bB := W3.hGB_openBody_clear_bB }
+  W3.widen hle
+
+lemma sub32Asm_witnessV3_to_sphereRadius_M_B
+    {η_fill : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
+    (W3 : V0Round1WitnessV3 η_fill Qv hLift S1 S2_r1) :
+    (sub32Asm_witnessV3_to_sphereRadius W3).toV2.M_B = W3.toV2.M_B :=
+  V0Round1WitnessV3Gen.widen_M_B _ W3
 
 end SharedStage2Helpers
 

@@ -37,18 +37,18 @@ private def sphereRadius
       norm_num
     rw [h1, s32c_chain2_r2Whit_eq_div]
     linarith [(extra05_r2WhitRadius η_fill).pos t]
-  { W with
-        validMB := { W.validMB with
-          hSmall := fun k => hasControlDiameter_mono_radius hle (W.validMB.hSmall k) }
-        hTop_small := fun t => hasControlDiameter_mono_radius hle (W.hTop_small t)
-        hTop_pair := fun k t =>
-          let ⟨pair, hfill⟩ := W.hTop_pair k t
-          ⟨{ pair with fill := fun p =>
-              let ⟨D, hb, hd, hs⟩ := pair.fill p
-              ⟨D, hb, hd, hasControlDiameter_mono_radius hle hs⟩ },
-           fun p =>
-            let ⟨D, hb, hz, hs⟩ := hfill p
-            ⟨D, hb, hz, hasControlDiameter_mono_radius hle hs⟩⟩ }
+  W.widen hle
+
+lemma sphereRadius_M_B
+    {η_fill : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
+    (W : V0Round1WitnessV2 η_fill Qv hLift S1 S2_r1) :
+    (sphereRadius W).M_B = W.M_B :=
+  V0Round1WitnessV2Gen.widen_M_B _ W
 
 private theorem nearGA
     {η_fill : ControlRadius}
@@ -241,6 +241,7 @@ private theorem nearGB
       (Set.disjoint_iUnion_right.mpr fun m => Set.disjoint_iUnion_right.mpr fun hml =>
         S2_r1.branchBodyDisjointForeignStage1 l m (Ne.symm hml) (Sum.inr j')))
     (fun y hy => (h920.1 y (by simpa using hy)).trans (by dsimp only [R]; linarith)) F
+  rw [sphereRadius_M_B] at hRaw
   let K_bad : Set M := K_ext ∪ (S1.T l).stage.toThickened.thickening ∪
       (⋃ m : Qv.Q.S.κ, ⋃ j₂ : Fin (S1.T m).stage.toThickened.genus,
         (S2_r1.GA m j₂).bodyCarrier ∪ (S2_r1.GB m j₂).bodyCarrier)

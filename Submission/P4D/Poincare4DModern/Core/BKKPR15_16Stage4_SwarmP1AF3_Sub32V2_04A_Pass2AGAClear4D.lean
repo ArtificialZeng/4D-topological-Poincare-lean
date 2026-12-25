@@ -273,24 +273,18 @@ def sub32_widen_W3_to_chain2
       norm_num
     rw [h3, s32c_chain2_r2Whit_eq_div]
     linarith [(extra05_r2WhitRadius η_fill).pos t]
-  have hMono : ∀ {S : Set M}, HasControlDiameter r (extra05_r1CapRadius η_fill) S →
-      HasControlDiameter r (chainControlRadius (extra05_r2WhitRadius η_fill) 2 (by omega)) S :=
-    fun hS x hx y hy => (hS x hx y hy).trans_le (hle (r x))
-  { toV2 :=
-      { W3.toV2 with
-        validMB := { W3.toV2.validMB with hSmall := fun k => hMono (W3.toV2.validMB.hSmall k) }
-        hTop_small := fun t => hMono (W3.toV2.hTop_small t)
-        hTop_pair := fun k t => by
-          obtain ⟨pair, hfillZ⟩ := W3.toV2.hTop_pair k t
-          exact ⟨{ pair with
-              fill := fun p => by
-                obtain ⟨D, hD1, hD2, hD3⟩ := pair.fill p
-                exact ⟨D, hD1, hD2, hMono hD3⟩ },
-            fun p => by
-              obtain ⟨D, hD1, hD2, hD3⟩ := hfillZ p
-              exact ⟨D, hD1, hD2, hMono hD3⟩⟩ }
-    hGA_openBody_clear_bB := W3.hGA_openBody_clear_bB
-    hGB_openBody_clear_bB := W3.hGB_openBody_clear_bB }
+  W3.widen hle
+
+lemma sub32_widen_W3_to_chain2_M_B
+    {η_fill : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius (stage4TwoRoundEta_v4 η_fill)) K ι}
+    {Qv : P1APreparedStage3Output_v5 (stage4TwoRoundEta_v4 η_fill) P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 (SwarmV5.swarmGuidePieceRadius η_fill)}
+    (W3 : V0Round1WitnessV3 η_fill Qv hLift S1 S2_r1) :
+    (sub32_widen_W3_to_chain2 W3).toV2.M_B = W3.toV2.M_B :=
+  V0Round1WitnessV3Gen.widen_M_B _ W3
 
 end NearS2Glue
 
@@ -726,6 +720,7 @@ theorem sub32_nearGB_corridor_data
       (Set.disjoint_iUnion_right.mpr fun m => Set.disjoint_iUnion_right.mpr fun hml =>
         S2_r1.branchBodyDisjointForeignStage1 l m (Ne.symm hml) (Sum.inr j')))
     (fun y hy => (h920.1 y (by simpa using hy)).trans (by linarith))
+  rw [sub32_widen_W3_to_chain2_M_B] at hRaw
   have hSub_bad : v0Stage4Obs_noCapBdy Qv ∪ (⋃ m : Qv.Q.S.κ, (S1.T m).stage.toThickened.thickening) ∪
       (⋃ m : Qv.Q.S.κ, ⋃ j'' : Fin (S1.T m).stage.toThickened.genus,
         (S2_r1.GA m j'').bodyCarrier ∪ (S2_r1.GB m j'').bodyCarrier) ⊆

@@ -171,6 +171,32 @@ structure V0Round1WitnessV3Gen
     Disjoint ((S2_r1.GB l j).bodyCarrier \ Set.range ((S1.T l).stage.toThickened.basisB j).map)
       (Set.range (preparedCapBoundary (Qv.Q.transverseSurface m) (extra05_capBIdx Qv m)).map)
 
+/-- A witness for a radius is a witness for every larger radius. -/
+def V0Round1WitnessV3Gen.widen
+    {η η_branch η_r1 η_r1' η_body : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
+    {Qv : P1APreparedStage3Output_v5 η P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 η_branch}
+    (hle : ∀ t : HalfLine, η_r1 t ≤ η_r1' t)
+    (W : V0Round1WitnessV3Gen η_r1 η_body Qv hLift S1 S2_r1) :
+    V0Round1WitnessV3Gen η_r1' η_body Qv hLift S1 S2_r1 where
+  toV2 := W.toV2.widen hle
+  hGA_openBody_clear_bB := W.hGA_openBody_clear_bB
+  hGB_openBody_clear_bB := W.hGB_openBody_clear_bB
+
+lemma V0Round1WitnessV3Gen.widen_M_B
+    {η η_branch η_r1 η_r1' η_body : ControlRadius}
+    {P : TwoScaleGenuineSmoothCInfDETInput r (p1aPieceInputRadius η) K ι}
+    {Qv : P1APreparedStage3Output_v5 η P}
+    {hLift : SwarmCliffordModelLiftEq_v5 Qv}
+    {S1 : SwarmV5.SwarmTorusStage1NeckHandoff Qv hLift}
+    {S2_r1 : SwarmV5.SwarmTorusStage2BranchHandoff S1 η_branch}
+    (hle : ∀ t : HalfLine, η_r1 t ≤ η_r1' t)
+    (W : V0Round1WitnessV3Gen η_r1 η_body Qv hLift S1 S2_r1) :
+    (W.widen hle).toV2.M_B = W.toV2.M_B := rfl
+
 /-- Canonical-radius V3 Round-1→Round-2 witness. -/
 abbrev V0Round1WitnessV3
     (η_fill : ControlRadius)

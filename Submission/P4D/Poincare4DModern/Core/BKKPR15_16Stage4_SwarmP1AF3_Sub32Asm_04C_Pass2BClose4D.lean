@@ -151,6 +151,7 @@ theorem sub32Asm_nearGB_corridor_data
       (Set.disjoint_iUnion_right.mpr fun m => Set.disjoint_iUnion_right.mpr fun hml =>
         S2_r1.branchBodyDisjointForeignStage1 l m (Ne.symm hml) (Sum.inr j')))
     (fun y hy => (h920.1 y (by simpa using hy)).trans (by dsimp only [R]; linarith))
+  rw [sub32Asm_witnessV3_to_sphereRadius_M_B] at hRaw
   have hKsub : v0Stage4Obs_noCapBdy Qv ∪ (⋃ m : Qv.Q.S.κ, (S1.T m).stage.toThickened.thickening) ∪
       (⋃ m : Qv.Q.S.κ, ⋃ j'' : Fin (S1.T m).stage.toThickened.genus,
         (S2_r1.GA m j'').bodyCarrier ∪ (S2_r1.GB m j'').bodyCarrier) ⊆
