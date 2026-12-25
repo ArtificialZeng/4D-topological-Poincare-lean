@@ -485,7 +485,7 @@ theorem step1_multi_prep_stages456
     let F_Z : Set Euc2 := (fun p : ClosedD2 × ClosedD2 => (p.2 : Euc2)) ''
       {p : ClosedD2 × ClosedD2 | (p.1 : Euc2) ∉ Metric.ball (x_hit β i) (r_hit β / 4) ∧
         (P.D_tf β).disc.core p.1 = (C_std c₀).disc.core p.2}
-    have hFZ_fin : F_Z.Finite := ((P.hCD_fin c₀.1 c₀.2.1 c₀.2.2 β).subset fun _ h => h.2).image _
+    have hFZ_fin : F_Z.Finite := ((P.hCD_fin c₀.1 c₀.2.1 c₀.2.2 β).subset fun _ h => (by exact h.2)).image _
     have hu₀_FZ : u_hit β i ∉ F_Z := by
       rintro ⟨⟨x', u'⟩, ⟨hx'out, hEq⟩, hu'⟩
       have hne : (⟨x_hit β i, hx_D2⟩ : ClosedD2) ≠ x' := fun h => hx'out <| by
@@ -782,7 +782,7 @@ theorem step1_multi_prep_stages456
       have hβ : β ∈ RelB := mem_iUnion₂.mpr ⟨c, Or.inl rfl, hEq ▸ hhit_mem_C β i⟩
       exact (hρ_le_f ⟨β, i⟩ (mem_iUnion₂.mpr ⟨β, hβ, i, trivial, rfl⟩)).trans (min_le_left _ _)
     · intro β i hov
-      have hc₀_near : c_hit β i ∈ NearC := Or.inr ⟨hov.1.symm, hov.2.mono fun _ h => ⟨h.2, h.1⟩⟩
+      have hc₀_near : c_hit β i ∈ NearC := Or.inr ⟨hov.1.symm, hov.2.mono fun _ h => ⟨(by exact h.2), (by exact h.1)⟩⟩
       have hβ : β ∈ RelB := mem_iUnion₂.mpr ⟨c_hit β i, hc₀_near, hhit_mem_C β i⟩
       exact (hρ_le_f ⟨β, i⟩ (mem_iUnion₂.mpr ⟨β, hβ, i, trivial, rfl⟩)).trans (min_le_left _ _)
     · intro β i hne hov
@@ -799,7 +799,7 @@ theorem step1_multi_prep_stages456
       have h1 := (hρ_le_f ⟨β, i⟩ (mem_iUnion₂.mpr ⟨β, hβ, i, trivial, rfl⟩)).trans (min_le_right _ _)
       rwa [dite_eq_left hne] at h1
     · intro β hov
-      exact hρ_le_out β (mem_iUnion₂.mpr ⟨c, Or.inl rfl, hov.mono fun _ h => ⟨h.2, h.1⟩⟩)
+      exact hρ_le_out β (mem_iUnion₂.mpr ⟨c, Or.inl rfl, hov.mono fun _ h => ⟨(by exact h.2), (by exact h.1)⟩⟩)
   choose ρ_fin hρfin0 hρfin1 hρfin_self hρfin_ov hρfin_ball hρfin_out using hρ_final_ex
   refine ⟨{
     ρ_fin := ρ_fin, hρ0 := hρfin0, hρ1 := hρfin1,

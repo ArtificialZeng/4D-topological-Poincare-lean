@@ -226,7 +226,7 @@ private lemma step1_basis_single_push
     hWo hFWo (hFl_cd.mono (hW_Usafe.trans inter_subset_left)) hinv_cd hleft hright
     hγ'_cd hγ'_inj hγ'_imm hrin hrio hγ'W hUarc_open hγ'_Uarc
     A' Ann (Z_prot ∪ OtherAnn) (S_B.torusMap l '' modelPuncturedTorus4DInt)
-    ⟨hp_eq'.symm ▸ hp.1, hp_eq'.symm ▸ hp.2⟩ (fun x hx => hT_axis ⟨hx.1, image_mono (fun _ hz => hz.1) hx.2⟩)
+    ⟨hp_eq'.symm ▸ hp.1, hp_eq'.symm ▸ hp.2⟩ (fun x hx => hT_axis ⟨hx.1, image_mono (fun _ hz => (by exact hz.1)) hx.2⟩)
     hAone hq_not_T hL_disj_ZO hL_sub_int
   refine ⟨Φ, fun x hx => hΦ_out x fun h => hx (hL_sub_int h),
     fun x hx => hΦ_out x fun h => Set.disjoint_left.mp hL_disj_ZO h (Or.inl hx),

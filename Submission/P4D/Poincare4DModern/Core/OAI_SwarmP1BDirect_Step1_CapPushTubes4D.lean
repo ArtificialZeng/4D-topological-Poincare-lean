@@ -681,7 +681,7 @@ theorem step1_countable_pushOff_tubes
       hγ'_cd hγ'_inj hγ'_imm hrin hrio hγ'W hUarc_open hγ'_Uarc
       A_in T (K ∪ Z_avoid) (V c.1.2.1)
       ⟨hp_A, hp_T⟩
-      (fun x hx => hT_axis ⟨hx.1, image_mono (fun _ hz => hz.1) hx.2⟩)
+      (fun x hx => hT_axis ⟨hx.1, image_mono (fun _ hz => (by exact hz.1)) hx.2⟩)
       hAone hq_not_T
       (Disjoint.mono_left (hL_sub_Lcl.trans (hLcl_Vc.trans (sdiff_subset.trans inter_subset_right)))
         ((hV_K c.1.2.1).union_right (hV_Z c.1.2.1)))

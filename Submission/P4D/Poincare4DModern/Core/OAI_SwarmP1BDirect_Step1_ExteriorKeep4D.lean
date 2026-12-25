@@ -447,7 +447,7 @@ theorem step1_build_kept_GA
     have hαabs : |α| ≤ 1 / 16 := by rwa [abs_of_pos hα0]
     have hAnn_cd : ContDiffOn ℝ ∞ (extLinkingAnnulus4D ε α ρ) {z | 1 / 4 < ‖(euc4ToEuc2Prod z).1‖ ∧
         modelLinkingAnnulus4D α ρ z ∈ extRadShiftDom} :=
-      (contDiffOn_extRadShift4D ε).comp ((modelLinkingAnnulus4D_contDiffOn α ρ).mono inter_subset_left) (fun _ hz => hz.2)
+      (contDiffOn_extRadShift4D ε).comp ((modelLinkingAnnulus4D_contDiffOn α ρ).mono fun _ h => h.1) (fun _ hz => hz.2)
     have hD_sub : AnnDom ⊆ {z | 1 / 4 < ‖(euc4ToEuc2Prod z).1‖ ∧ modelLinkingAnnulus4D α ρ z ∈ extRadShiftDom} :=
       fun z hz => ⟨by linarith [hz.1], (modelLinkingAnnulus4D_mem_extRadShiftDom hαabs hρ0 hρ32 hz.1 hz.2.1 hz.2.2).1⟩
     have hc1 : IsCompact (extLinkingAnnulus4D ε α ρ '' AnnDom) :=

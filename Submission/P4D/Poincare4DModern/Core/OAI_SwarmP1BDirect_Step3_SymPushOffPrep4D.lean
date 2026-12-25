@@ -698,7 +698,7 @@ theorem p1bStep3_symPushOff_prepare
   have hFbad_fin : ∀ t i, (F_bad t i).Finite := fun t i =>
     (((hC2_sfin (a_h t i)).image _).union
       (Set.finite_iUnion fun ⟨b', hb'⟩ => (hC2_mfin (a_h t i) b' hb'.symm).image _)).union
-      (((hC2_Dfin (a_h t i) t).subset (fun _ hp => hp.2)).image _)
+      (((hC2_Dfin (a_h t i) t).subset (fun _ hp => (by exact hp.2))).image _)
   have hγ1_ex : ∀ t i, ∃ γ₁ : ℝ → Euc2,
       ContDiff ℝ ∞ γ₁ ∧ γ₁ 0 = (uC_h t i : Euc2) ∧ γ₁ 1 = r₁ (a_h t i) • torusAntiE0 ∧
       Function.Injective γ₁ ∧ (∀ τ : ℝ, deriv γ₁ τ ≠ 0) ∧

@@ -137,10 +137,10 @@ private lemma w2_swarm_05j_birth_sector_fwd_5d
         by_cases hkk : k = k₀
         · subst hkk
           have hmem : t ∈ S₀ := ⟨⟨ht₀_mem.1.1.trans ht.1.le, ht.2.le⟩, hk⟩
-          exact not_lt.mpr (le_csSup ⟨t₁, fun _ hs => hs.1.2⟩ hmem) ht.1
+          exact not_lt.mpr (le_csSup ⟨t₁, fun _ hs => (by exact hs.1.2)⟩ hmem) ht.1
         · have hmem : t ∈ S := ⟨⟨ht₀_mem.1.1.trans ht.1.le, ht.2.le.trans ht₁_mem.1.2⟩,
             Set.mem_iUnion.mpr ⟨⟨k, hkk⟩, hk⟩⟩
-          exact not_lt.mpr (csInf_le ⟨a, fun _ hs => hs.1.1⟩ hmem) ht.2
+          exact not_lt.mpr (csInf_le ⟨a, fun _ hs => (by exact hs.1.1)⟩ hmem) ht.2
       have hcv : chartVec e B.X_born.toFun (e (α t)) = chartVec e X.toFun (e (α t)) := by
         unfold chartVec; rw [e.left_inv hsrc, B.hX_out (α t) hnot]
       have hd := hder e he hsrc
@@ -177,7 +177,7 @@ private lemma w2_swarm_05j_birth_sector_fwd_5d
         by_cases hkk : k = k₀
         · subst hkk
           have hmem : s ∈ S₀ := ⟨⟨ht₀_mem.1.1.trans hs.1.le, hs.2.le⟩, hk⟩
-          exact not_lt.mpr (le_csSup ⟨t, fun _ hr => hr.1.2⟩ hmem) hs.1
+          exact not_lt.mpr (le_csSup ⟨t, fun _ hr => (by exact hr.1.2)⟩ hmem) hs.1
         · exact hno_other s ⟨ht₀_mem.1.1.trans hs.1.le, hs.2.le.trans ht.2⟩ (Set.mem_iUnion.mpr ⟨⟨k, hkk⟩, hk⟩)
       have hcv : chartVec e B.X_born.toFun (e (α s)) = chartVec e X.toFun (e (α s)) := by
         unfold chartVec; rw [e.left_inv hsrc, B.hX_out (α s) hnot]
@@ -245,10 +245,10 @@ private lemma w2_swarm_05j_birth_sector_bwd_5d
         by_cases hkk : k = k₀
         · subst hkk
           have hmem : t ∈ S₀ := ⟨⟨ht.1.le, ht.2.le.trans ht₀_mem.1.2⟩, hk⟩
-          exact not_lt.mpr (csInf_le ⟨t₁, fun _ hs => hs.1.1⟩ hmem) ht.2
+          exact not_lt.mpr (csInf_le ⟨t₁, fun _ hs => (by exact hs.1.1)⟩ hmem) ht.2
         · have hmem : t ∈ S := ⟨⟨ht₁_mem.1.1.trans ht.1.le, ht.2.le.trans ht₀_mem.1.2⟩,
             Set.mem_iUnion.mpr ⟨⟨k, hkk⟩, hk⟩⟩
-          exact not_lt.mpr (le_csSup ⟨b, fun _ hs => hs.1.2⟩ hmem) ht.1
+          exact not_lt.mpr (le_csSup ⟨b, fun _ hs => (by exact hs.1.2)⟩ hmem) ht.1
       have hcv : chartVec e B.X_born.toFun (e (α t)) = chartVec e X.toFun (e (α t)) := by
         unfold chartVec; rw [e.left_inv hsrc, B.hX_out (α t) hnot]
       have hd := hder e he hsrc
@@ -285,7 +285,7 @@ private lemma w2_swarm_05j_birth_sector_bwd_5d
         by_cases hkk : k = k₀
         · subst hkk
           have hmem : s ∈ S₀ := ⟨⟨hs.1.le, hs.2.le.trans ht₀_mem.1.2⟩, hk⟩
-          exact not_lt.mpr (csInf_le ⟨t, fun _ hr => hr.1.1⟩ hmem) hs.2
+          exact not_lt.mpr (csInf_le ⟨t, fun _ hr => (by exact hr.1.1)⟩ hmem) hs.2
         · exact hno_other s ⟨ht.1.trans hs.1.le, hs.2.le.trans ht₀_mem.1.2⟩ (Set.mem_iUnion.mpr ⟨⟨k, hkk⟩, hk⟩)
       have hcv : chartVec e B.X_born.toFun (e (α s)) = chartVec e X.toFun (e (α s)) := by
         unfold chartVec; rw [e.left_inv hsrc, B.hX_out (α s) hnot]

@@ -25,7 +25,7 @@ def daemon():
     while not (B / "stop").exists():
         for m, (p, t, h, f) in list(procs.items()):
             rc = p.poll()
-            if rc is None and time.time() - t > FT: p.kill(); p.wait(); rc = 99
+            if rc is None and time.time() - t > FT: subprocess.run(["pkill", "-KILL", "-P", str(p.pid)]); p.kill(); p.wait(); rc = 99
             if rc is None: continue
             f.close(); log = (B / f"log-{m}").read_text(errors="replace"); (B / f"log-{m}").unlink(); n = log.count("@@ERR")
             if rc: log += f"\n@@EXIT {rc}"
@@ -38,7 +38,7 @@ def daemon():
             if m in procs or m in fin or (m in have and m not in redo) or (only is not None and m not in only): continue
             if all(d in have or d in fin and json.loads((RES / f"{d}.json").read_text())["ok"] for d in q["dep"][m]):
                 f = open(B / f"log-{m}", "w"); h = hashlib.sha256(src(m).read_bytes()).hexdigest()
-                procs[m] = (subprocess.Popen(["lean", "--run", "ci/Lenient.lean", str(src(m)), m, str(olean(m))], stdout=f,
+                procs[m] = (subprocess.Popen(["bash", "ci/scan1.sh", str(src(m)), m, str(olean(m))], stdout=f,
                             stderr=subprocess.STDOUT, env=dict(os.environ, LEAN_PATH=lp)), time.time(), h, f)
         jsave(B / "running.json", {m: x[1] for m, x in procs.items()}); time.sleep(1)
     for x in procs.values(): x[0].kill()
