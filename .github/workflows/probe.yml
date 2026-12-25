@@ -54,7 +54,7 @@ jobs:
             n=$(grep -n '^import ' "$G" | tail -1 | cut -d: -f1)
             { echo 'import KSlow'; head -n "$n" "$G"; echo 'set_option debug.skipKernelTC true'; tail -n "+$((n+1))" "$G"
               echo; echo "set_option maxHeartbeats 0 in run_meta KSlow.runS \"${FILE##*#}\" 2000"; } > /tmp/k.lean
-            G=/tmp/k.lean; OPTS="" ;;
+            G=/tmp/k.lean; OPTS=""; LIMIT=1500 ;;
           esac
-          time timeout 9000 lean $OPTS "$G" 2>&1 | grep -vE 'linter|^$|Note: This' | cut -c1-1500 || true
+          time timeout "${LIMIT:-9000}" lean $OPTS "$G" 2>&1 | grep -vE 'linter|^$|Note: This' | cut -c1-1500 || true
           echo "=== end"

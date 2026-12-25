@@ -2,6 +2,10 @@ import Lean
 /-! Diagnostic: find the smallest subproofs that are expensive for the kernel. -/
 open Lean Meta
 namespace KSlow
+/-- Print at once, shortened, so that something is visible even if the run is cut off. -/
+def say (m : MessageData) : MetaM Unit := do
+  let s ← (← addMessageContextFull m).toString
+  let o ← IO.getStderr; o.putStrLn ((s.take 1800).toString); o.flush
 def ms (type value : Expr) : MetaM Nat := do
   let type ← instantiateMVars type; let value ← instantiateMVars value
   let env ← getEnv
@@ -12,11 +16,13 @@ def ms (type value : Expr) : MetaM Nat := do
   -- The kernel compares its limit with everything this thread has used so far.
   let hb := (← IO.getNumHeartbeats) + 25000000
   let r := env.addDeclCore (USize.ofNat hb) 100000 decl none
+  let dt := (← IO.monoMsNow) - t0
+  if dt > 20000 then say m!"(one test took {dt} ms)"
   match r with
   | .ok e => if e.contains `kslow_tmp then return (← IO.monoMsNow) - t0 else return 0
   | .error .deterministicTimeout => return 999999
   | .error .deepRecursion => return 888888
-  | .error e => logInfo m!"kernel: {e.toMessageData {}}"; return 0
+  | .error e => say m!"kernel: {e.toMessageData {}}"; return 0
 def test (e : Expr) (expected? : Option Expr := none) : MetaM Nat := do
   let type ← match expected? with | some t => pure t | none => inferType e
   let lctx ← getLCtx
@@ -41,8 +47,8 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
   | .lam .. => lambdaTelescope e fun _ b => go lim depth b
   | .letE n t v b nd =>
     if !(← isType v) && (← test v t) > lim then
-      if (← test v) > lim then logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
-      else logInfo m!"@@MISMATCH depth {depth} have {n}\nstated: {t}\nproved: {← inferType v}"
+      if (← test v) > lim then say m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
+      else say m!"@@MISMATCH depth {depth} have {n}\nstated: {t}\nproved: {← inferType v}"
     let vslow := !(← isType v) && (← test v t) > lim
     do
       -- `have`: hide the proof, so that the rest is judged on its own.
@@ -51,8 +57,8 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
         let tb ← test b
         if tb > lim then go lim depth b
         else if vslow then return
-        else if !(← isType v) && (← isProof v) then logInfo m!"@@INTERPLAY depth {depth} have {n} : {t}\nrest is fast ({tb} ms) once this is hidden; tail type {← inferType b}"
-        else logInfo m!"@@INTERPLAY depth {depth} let {n} : {t} := {v}\nrest ({tb} ms): {b}"
+        else if !(← isType v) && (← isProof v) then say m!"@@INTERPLAY depth {depth} have {n} : {t}\nrest is fast ({tb} ms) once this is hidden; tail type {← inferType b}"
+        else say m!"@@INTERPLAY depth {depth} let {n} : {t} := {v}\nrest ({tb} ms): {b}"
       if nd || (← isProof v) then withLocalDeclD n t k else withLetDecl n t v k
   | _ =>
     unless e.isApp do return
@@ -67,17 +73,17 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
           if (← test a dom) > lim then
             hit := true
             if (← test a) > lim then go lim (depth+1) a
-            else logInfo m!"@@MISMATCH depth {depth} argument of {e.getAppFn}\nexpected: {dom}\nactual: {← inferType a}\nterm: {a}"
+            else say m!"@@MISMATCH depth {depth} argument of {e.getAppFn}\nexpected: {dom}\nactual: {← inferType a}\nterm: {a}"
     let f := e.getAppFn
     if f.isLambda then
       hit := true; go lim depth f
     unless hit do
-      logInfo m!"@@SLOW depth {depth}, {← test e} ms: {f}\ntype: {← inferType e}\nterm: {e}"
-def run (n : Name) (lim : Nat := 3000) : MetaM Unit := do
+      say m!"@@SLOW depth {depth}, {← test e} ms: {f}\ntype: {← inferType e}\nterm: {e}"
+def run (n : Name) (lim : Nat := 3000) : MetaM Unit := withOptions (fun o => (o.set `pp.maxSteps 400).set `pp.proofs false) do
   let some c := (← getEnv).find? n | throwError "no {n}"
   let some v := c.value? (allowOpaque := true) | throwError "no value"
   let t ← ms c.type v
-  if t > lim then logInfo m!"{n}: total {t} ms"; go lim 0 v
+  if t > lim then say m!"{n}: total {t} ms"; go lim 0 v
 end KSlow
 namespace KSlow
 open Lean Meta
@@ -85,6 +91,6 @@ def runS (s : String) (lim : Nat := 3000) : MetaM Unit := do
   let mut found := #[]
   for (n, c) in (← getEnv).constants.map₂.toList do
     if (((privateToUserName? n).getD n).toString.splitOn s).length > 1 && (c.value? (allowOpaque := true)).isSome then found := found.push n
-  if found.isEmpty then logInfo m!"KSlow: {s} not found"
+  if found.isEmpty then say m!"KSlow: {s} not found"
   for n in found do run n lim
 end KSlow
