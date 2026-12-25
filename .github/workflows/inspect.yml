@@ -1,0 +1,24 @@
+# Diagnostic: look into the export of a judge run (ci/inspect-run holds the run id).
+name: inspect
+on:
+  push:
+    branches: [leaneval-4.36]
+    paths: [ci/inspect-run]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - id: r
+        run: echo "run=$(cat ci/inspect-run)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: export
+          path: /tmp/in
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: zstd -dc /tmp/in/solution.ndjson.zst | python3 ci/inspect_export.py
