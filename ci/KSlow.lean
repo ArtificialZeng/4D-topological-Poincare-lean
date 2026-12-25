@@ -43,7 +43,17 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
     if !(← isType v) && (← test v t) > lim then
       if (← test v) > lim then logInfo m!"{depth} slow have {n} : {t}"; go lim (depth+1) v
       else logInfo m!"@@MISMATCH depth {depth} have {n}\nstated: {t}\nproved: {← inferType v}"
-    withLetDecl n t v (nondep := nd) fun x => go lim depth (b.instantiate1 x)
+    let vslow := !(← isType v) && (← test v t) > lim
+    do
+      -- `have`: hide the proof, so that the rest is judged on its own.
+      let k (x : Expr) : MetaM Unit := do
+        let b := b.instantiate1 x
+        let tb ← test b
+        if tb > lim then go lim depth b
+        else if vslow then return
+        else if !(← isType v) && (← isProof v) then logInfo m!"@@INTERPLAY depth {depth} have {n} : {t}\nrest is fast ({tb} ms) once this is hidden; tail type {← inferType b}"
+        else logInfo m!"@@INTERPLAY depth {depth} let {n} : {t} := {v}\nrest ({tb} ms): {b}"
+      if nd || (← isProof v) then withLocalDeclD n t k else withLetDecl n t v k
   | _ =>
     unless e.isApp do return
     let mut hit := false
