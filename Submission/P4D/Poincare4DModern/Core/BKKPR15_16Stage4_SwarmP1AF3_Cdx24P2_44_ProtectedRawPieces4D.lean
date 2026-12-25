@@ -435,8 +435,7 @@ macro "cdx24P2_raw_stage_3" : tactic => `(tactic| (
             rw [Set.disjoint_left]
             rintro _ ⟨_, ⟨p, _, rfl⟩, rfl⟩ hcol
             exact ((B.base k).collarOK (ρ' k).1 (ρ' k).2.1 (ρ' k).2.2).2 m hmk.symm p hcol)
-          ((B.N_small k).mono ((Set.image_mono (Set.image_mono (by exact fun p hp =>
-            hball_sub_kept k j hf hp.1.le))).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
+          ((B.N_small k).mono ((Set.image_mono (Set.image_mono (by exact fun p hp => hball_sub_kept k j hf hp.1.le))).trans ((hKept k (ρ' k)).2.1.trans interior_subset)))
     let kindFn (k : Qv.Q.S.κ) (j : Fin (swarmS1Choice Qv k).g) :
         SwarmStage1PunctureKind Qv (swarmS1Choice Qv k) (δ k) ((B.base k).F (ρ' k)) (tPieces k) j :=
       dite (plan.isTubed ⟨k, j⟩ = true) (kindPar k j) (kindLoc k j)
