@@ -3514,7 +3514,9 @@ theorem nonvacuity_oneStoreyTowerToSkyscraperPackage_fullBinary_euc4 :
           (eS.symm.image attachingBoundaryH).symm
         have hcomp : Function.uncurry collarMinusS =
             eS.symm ∘ Function.uncurry collarMinus ∘ Prod.map eA id := by
-          funext ⟨p, t⟩; rfl
+          funext ⟨p, t⟩
+          -- Compare the points before the collar: the kernel must not unfold the formulas of `collarMinus`.
+          exact congrArg (fun q : attachingBoundaryH => eS.symm (collarMinus q t)) (Subtype.ext rfl)
         rw [hcomp]
         exact eS.symm.isEmbedding.comp
           (collarMinus_isEmbedding.comp (eA.isEmbedding.prodMap Topology.IsEmbedding.id))
