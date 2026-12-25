@@ -84,22 +84,22 @@ partial def go (lim : Nat) (depth : Nat) (e : Expr) : MetaM Unit := do
       hit := true; go lim depth f
     unless hit do
       say m!"@@SLOW depth {depth}, {← test e} ms: {f}\ntype: {← inferType e}\nterm: {e}"
+/-- Walk through the leading binders, keeping the stated type. -/
+partial def root (lim : Nat) (e ty : Expr) : MetaM Unit := do
+  match e, ty with
+  | .lam n d b bi, .forallE _ _ tb _ => withLocalDecl n bi d fun x => root lim (b.instantiate1 x) (tb.instantiate1 x)
+  | .mdata _ b, _ => root lim b ty
+  | .letE .., _ => go lim 0 e
+  | _, _ =>
+    if (← test e) > lim then go lim 0 e
+    else say m!"@@MISMATCH root\nstated: {ty}\nproved: {← inferType e}\nterm: {e}"
 def run (n : Name) (lim : Nat := 3000) : MetaM Unit := withOptions (fun o => (o.set `pp.maxSteps 400).set `pp.proofs false) do
   let some c := (← getEnv).find? n | throwError "no {n}"
   let some v := c.value? (allowOpaque := true) | throwError "no value"
   let t ← ms c.type v
   if t > lim then
     say m!"{n}: total {t} ms"
-    -- walk through the leading binders, keeping the stated type
-    let rec root (e ty : Expr) : MetaM Unit := do
-      match e, ty with
-      | .lam n d b bi, .forallE _ _ tb _ => withLocalDecl n bi d fun x => root (b.instantiate1 x) (tb.instantiate1 x)
-      | .mdata _ b, _ => root b ty
-      | .letE .., _ => go lim 0 e
-      | _, _ =>
-        if (← test e) > lim then go lim 0 e
-        else say m!"@@MISMATCH root\nstated: {ty}\nproved: {← inferType e}\nterm: {e}"
-    root v c.type
+    root lim v c.type
 end KSlow
 namespace KSlow
 open Lean Meta
