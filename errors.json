@@ -915,5 +915,103 @@
 "n": 14,
 "sec": 26,
 "log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:800:0: error: unknown module Poincare4DModern.Outer.WallTrappedSelfIndex5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:813:15: error(lean.unknownIdentifier): Unknown identifier `isCriticalPt_and_isMorse_affine_5d`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:809:50: error: unsolved goals\nP : Type\ninst✝⁴ : MetricSpace P\ninst✝³ : SecondCountableTopology P\ninst✝² : LocallyCompactSpace P\ninst✝¹ : ChartedSpace Euc4 P\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ P\nU✝ : Set P\nhU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U✝\nD : CappedProperEndData U✝\neU : ↑U✝ ≃ₜ Euc4\nδ : ControlRadius\nU : Set P\nr_sm : ↑(CappedCylinder U) → ℝ\nslabCut δ_wall : ℕ → ℝ\nA_bot B_top : ℝ\ns : Bool\ncritSet : Set ↑(CappedInterior U)\ncritIdx : ↑(CappedInterior U) → Fin 6\nst : W2IncidenceMorseState r_sm slabCut δ_wall A_bot B_top s critSet critIdx\nhneg_eq : (fun z ↦ -st.F z) ∘ Subtype.val = fun w ↦ -1 * (st.F ∘ Subtype.val) w + 0\n⊢ W2IncidenceMorseState r_sm slabCut δ_wall (-B_top) (-A_bot) (!s) critSet fun w ↦ ⟨5 - ↑(critIdx w), ⋯⟩\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:916:7: error: Type mismatch\n  this\nhas type\n  -hi < -st.F ↑p_i\nbut is expected to have type\n  -hi < st.neg.F ↑p_i\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:919:37: error: 'change' tactic failed, pattern\n  -st.F ↑q < -st.F ↑p_i\nis not definitionally equal to target\n  st.neg.F ↑q < st.neg.F ↑p_i\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:920:14: error: 'change' tactic failed, pattern\n  -hi < -st.F ↑q\nis not definitionally equal to target\n  -hi < st.neg.F ↑q\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:929:5: error: Type mismatch\n  this\nhas type\n  lo < -st_neg'.F ↑p_i\nbut is expected to have type\n  lo < st_neg'.unneg.F ↑p_i\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:930:5: error: Type mismatch\n  this\nhas type\n  -st_neg'.F ↑p_i < hi\nbut is expected to have type\n  st_neg'.unneg.F ↑p_i < hi\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:923:19: error: 'change' tactic failed, pattern\n  -st_neg'.F z = st.F z\nis not definitionally equal to target\n  st_neg'.unneg.F z = st.F z\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:925:6: error: 'change' tactic failed, pattern\n  -1 • st_neg'.X.toFun w = st.X.toFun w\nis not definitionally equal to target\n  st_neg'.unneg.X.toFun w = st.X.toFun w\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:932:6: error: 'change' tactic failed, pattern\n  -st_neg'.F ↑q = st.F ↑q\nis not definitionally equal to target\n  st_neg'.unneg.F ↑q = st.F ↑q\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:936:4: error: 'change' tactic failed, pattern\n  -st_neg'.F ↑p_i < -st_neg'.F ↑x\nis not definitionally equal to target\n  st_neg'.unneg.F ↑p_i < st_neg'.unneg.F ↑x\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:941:4: error: 'change' tactic failed, pattern\n  hi ≤ -st_neg'.F ↑x\nis not definitionally equal to target\n  hi ≤ st_neg'.unneg.F ↑x\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2IncidenceReordering5D.lean:947:4: error: 'change' tactic failed, pattern\n  st_neg'.F ↑w = -st.F ↑w + (st_neg'.F ↑p_i - -st.F ↑p_i)\nis not definitionally equal to target\n  st_neg'.F ↑w = st.neg.F ↑w + (st_neg'.F ↑p_i - st.neg.F ↑p_i)\n@@DONE 14\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2LocalExtremalPreparation5D": {
+"sha": "45718c6be91e6e5d7797abf5d0cba3fbf80b2a4be0c3d8e7f63751bac57b4179",
+"ok": true,
+"n": 3,
+"sec": 11,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2LocalExtremalPreparation5D.lean:25:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_W2SlabCoreAttachment5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2LocalExtremalPreparation5D.lean:225:11: error(lean.unknownIdentifier): Unknown identifier `not_isCriticalPt_of_mem_morse_chart_ne`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2LocalExtremalPreparation5D.lean:226:10: error: No goals to be solved\n@@DONE 3\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeBirthAssembly5D": {
+"sha": "5a6d74a64e07479da1ed5cb5b1642b49a7e10eb742c9f5a17162c951020f3602",
+"ok": true,
+"n": 9,
+"sec": 11,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:22:0: error: unknown module Poincare4DModern.Outer.WallTrappedSelfIndex5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:30:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:167:12: error(lean.unknownIdentifier): Unknown identifier `restrict_morse_chart_of_eventuallyEq_add_zf`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:205:11: error(lean.unknownIdentifier): Unknown identifier `WallTrappedMorseState`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:206:4: error(lean.unknownIdentifier): Unknown identifier `WallTrappedMorseState.mk`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:216:7: error(lean.unknownIdentifier): Unknown identifier `WallTrappedMorseState.F`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:216:42: error(lean.unknownIdentifier): Unknown identifier `WallTrappedMorseState.F`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:217:9: error(lean.unknownIdentifier): Unknown identifier `WallTrappedMorseState.F`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthAssembly5D.lean:127:68: error: unsolved goals\nP : Type\ninst✝⁴ : MetricSpace P\ninst✝³ : SecondCountableTopology P\ninst✝² : LocallyCompactSpace P\ninst✝¹ : ChartedSpace Euc4 P\ninst✝ : IsManifold 𝓘(ℝ, Euc4) ∞ P\nU : Set P\nhU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U\nD : CappedProperEndData U\neU : ↑U ≃ₜ Euc4\nδ : ControlRadius\nS : WallTrappedSelfIndexedStructure hU D eU δ\nC : CappedBoundaryCollarData5D S\np q : ↑(CappedInterior U)\nhp : IsCriticalPt 5 (S.F_self ∘ Subtype.val) p\nhip : S.critIdx p = 1\nhqold : ¬IsCriticalPt 5 (S.F_self ∘ Subtype.val) q\nK : Set ↑(CappedInterior U)\nhK : IsCompact K\nhqK : q ∈ K\nd : ℝ\nhKrad : ∀ w ∈ K, |S.r_sm ↑w - S.r_sm ↑p| ≤ d\ng : ↑(CappedInterior U) → ℝ\nY : SmoothVectorField 5 ↑(CappedInterior U)\nhg : ContMDiff 𝓘(ℝ, Euc5) 𝓘(ℝ, ℝ) ∞ g\nhg_morse : IsMorse 5 g\nhout : ∀ w ∉ K, g w = S.F_self ↑w ∧ Y.toFun w = S.X_self.toFun w\nhcrit : ∀ (w : ↑(CappedInterior U)), IsCriticalPt 5 g w ↔ w = q ∨ IsCriticalPt 5 (S.F_self ∘ Subtype.val) w ∧ w ≠ p\nhold :\n  ∀ (w : { x // x ∈ CappedInterior U }),\n    IsCriticalPt 5 (S.F_self ∘ Subtype.val) w → w ≠ p → g =ᶠ[𝓝 w] S.F_self ∘ Subtype.val\nhqchart :\n  ∃ φ,\n    q ∈ φ.source ∧\n      ↑φ q = 0 ∧\n        ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ) φ.source ∧\n          ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ.symm) φ.target ∧ ∀ y ∈ φ.target, g (↑φ.symm y) = g q + morseQuad 3 5 y\nhqheight : -(1 / 2) < g q ∧ g q < 13 / 4\nhqwall : ∀ (k : ℕ), S.δ_wall k < |S.r_sm ↑q - S.slabCut k|\nhDistinct : ∀ (m : ℕ), InjOn g ({w | IsCriticalPt 5 g w} ∩ slabB5 S.r_sm S.slabCut m)\nhY_nn : ∀ (w : ↑(CappedInterior U)), 0 ≤ Y.lieDeriv g w\nhY_pos : ∀ (w : ↑(CappedInterior U)), 0 < Y.lieDeriv g w ↔ ¬IsCriticalPt 5 g w\nhYwalls : HasAlternatingWallSigns S.r_sm S.slabCut S.δ_wall true Y\nM : Set ↑(CappedCylinder U) := CappedInterior U\nE : Set ↑M := {w | IsCriticalPt 5 g w}\nidx : ↑M → Fin 6 := fun w ↦ if w = q then 3 else S.critIdx w\nhqE : q ∈ E\nhidxq : idx q = 3\nhidxold : ∀ (w : ↑M), w ≠ q → idx w = S.critIdx w\nhgOld : ∀ (w : ↑M), IsCriticalPt 5 (S.F_self ∘ Subtype.val) w → w ≠ p → g w = S.F_self ↑w\nhbounds : ∀ (x : ↑(CappedInterior U)), -(1 / 2) < g x ∧ g x < 11 / 2\nhfin : ∀ (k : ℕ), (E ∩ {w | S.r_sm ↑w ≤ S.slabCut k}).Finite\nhnw : ∀ w ∈ E, ∀ (k : ℕ), S.δ_wall k < |S.r_sm ↑w - S.slabCut k|\nhChart :\n  ∀ w ∈ E,\n    ∃ φ,\n      w ∈ φ.source ∧\n        ↑φ w = 0 ∧\n          ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ) φ.source ∧\n            ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ.symm) φ.target ∧\n              ∀ y ∈ φ.target, g (↑φ.symm y) = g w + morseQuad (↑(idx w)) 5 y\nF : ↑(CappedCylinder U) → ℝ := fun z ↦ if hz : z ∈ CappedInterior U then g ⟨z, hz⟩ else S.F_self z\nhF : ∀ (w : ↑M), F ↑w = g w\nhFc : F ∘ Subtype.val = g\nhFout : ∀ z ∉ Subtype.val '' K, F z = S.F_self z\nhF_cont : Continuous[instTopologicalSpaceSubtype, _] F\nhChartF :\n  ∀ w ∈ E,\n    ∃ φ,\n      w ∈ φ.source ∧\n        ↑φ w = 0 ∧\n          ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ) φ.source ∧\n            ContMDiffOn 𝓘(ℝ, Euc5) 𝓘(ℝ, Euc5) ∞ (↑φ.symm) φ.target ∧\n              ∀ y ∈ φ.target, F ↑(↑φ.symm y) = F ↑w + morseQuad (↑(idx w)) 5 y\nhbot : ∀ (x : P), F ((cappedBottom U) x) = -(1 / 2)\nhtop : ∀ (u : ↑U), F ((cappedTop U) u) = 11 / 2\nst : sorry := sorry\nm : ℕ\nhqm : q ∈ slabO1 S.r_sm S.slabCut m\n⊢ ∃ T x K',\n    IsCompact K' ∧\n      (∀ w ∈ K', |S.r_sm ↑w - S.r_sm ↑p| ≤ d + 6) ∧\n        T.Wctrl = S.Wctrl ∧\n          T.r_sm = S.r_sm ∧\n            T.slabCut = S.slabCut ∧\n              T.δ_wall = S.δ_wall ∧\n                W2LocalDistinctCriticalHeights5D T ∧\n                  (∀ w ∉ K', T.F_self ↑w = S.F_self ↑w ∧ T.X_self.toFun w = S.X_self.toFun w) ∧\n                    (∀ (w : { x // x ∈ CappedInterior U }),\n                        IsCriticalPt 5 (T.F_self ∘ Subtype.val) w ↔\n                          w = q ∨ IsCriticalPt 5 (S.F_self ∘ Subtype.val) w ∧ w ≠ p) ∧\n                      T.critIdx q = 3 ∧ ∀ (w : ↑(CappedInterior U)), w ≠ q → T.critIdx w = S.critIdx w\n@@DONE 9\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeBirthBoundedAssembly5D": {
+"sha": "af89514f85d5a45e9810d04d99785facc378cfb808a36c434c1cb131c6691bb6",
+"ok": true,
+"n": 2,
+"sec": 10,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthBoundedAssembly5D.lean:22:0: error: unknown module Poincare4DModern.Outer.BKKPR20_Step1_W2IncidenceReordering5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthBoundedAssembly5D.lean:149:12: error(lean.unknownIdentifier): Unknown identifier `restrict_morse_chart_of_eventuallyEq_add_zf`\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeBirthBoundedRaw5D": {
+"sha": "f9fd811865939aa015fa4c134f638ae8f04190a591f0dd3ff91e1c9656f52bc2",
+"ok": true,
+"n": 2,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthBoundedRaw5D.lean:80:4: error(lean.unknownIdentifier): Unknown identifier `exists_local_23_birth_in_regular_open_5d`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthBoundedRaw5D.lean:78:9: error: Tactic `rcases` failed: `x✝ : ?m.1045` is not an inductive datatype\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step2_PreparedProductReduction5D": {
+"sha": "9e7e2df62e638b91931a0c45605dcf2d6f14e5e2db7d62798f68f4cd4b5cb9af",
+"ok": true,
+"n": 2,
+"sec": 12,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step2_PreparedProductReduction5D.lean:137:4: error(lean.unknownIdentifier): Unknown identifier `exists_regular23_controlled_handle_slides_to_delta_5d`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step2_PreparedProductReduction5D.lean:136:9: error: Tactic `rcases` failed: `x✝ : ?m.709` is not an inductive datatype\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_W2TradeBirthHeightShift5D": {
+"sha": "42a2d2d1af9eedcaf20637835296b73b7813c133831e3f8a56d0a2ab4acc267b",
+"ok": true,
+"n": 3,
+"sec": 8,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthHeightShift5D.lean:22:0: error: unknown module Poincare4DModern.DiffTop.MorseRearrangement5D\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthHeightShift5D.lean:109:10: error(lean.unknownIdentifier): Unknown identifier `isCriticalPt_add_const_iff`\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_W2TradeBirthHeightShift5D.lean:119:8: error(lean.unknownIdentifier): Unknown identifier `isNondegenerateCrit_add_const_iff`\n@@DONE 3\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_LocallyFiniteControlCoarsening5D": {
+"sha": "4ee4224294e3dca00bb3908416457a8df6bafc11c57fe4976dbc42d75baeceaa",
+"ok": true,
+"n": 1,
+"sec": 12,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_LocallyFiniteControlCoarsening5D.lean:221:62: error: Type mismatch\n  Eq.symm he ▸ isCompact_Icc\nhas type\n  IsCompact ((@Subtype.val ℝ fun t ↦ 0 ≤ t) '' I)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.154 fun x ↦ x ∈ ?m.152) '' ?m.157)\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_FingerMoveDualsPart2_5D": {
+"sha": "d368557f726846cd1b57023935d6f5b1c36f18a66af768151a4769352ede95b0",
+"ok": true,
+"n": 3,
+"sec": 42,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_FingerMoveDualsPart2_5D.lean:395:50: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.2133.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_FingerMoveDualsPart2_5D.lean:406:109: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.2394.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_FingerMoveDualsPart2_5D.lean:456:113: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hq\nhas type `?m.3231.1 x✝` which does not have the necessary form.\n@@DONE 3\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_HalfComplementLoopFilling5D": {
+"sha": "3439c7e7f8639df69c29c05e05f101f6ca222b9d015ad0be29307123361af612",
+"ok": true,
+"n": 1,
+"sec": 54,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_HalfComplementLoopFilling5D.lean:1905:60: error: Type mismatch\n  Eq.symm he ▸ isCompact_Icc\nhas type\n  IsCompact ((@Subtype.val ℝ fun t ↦ 0 ≤ t) '' I t)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.175 fun x ↦ x ∈ ?m.173) '' ?m.178)\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_FingerIsotopy5D": {
+"sha": "8530de8cec883b8adedaebb792d0a0885f1771d635429e23235ea62be4847513",
+"ok": true,
+"n": 2,
+"sec": 115,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_FingerIsotopy5D.lean:599:32: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hq\nhas type `?m.12429.1 q` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_FingerIsotopy5D.lean:599:37: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hq\nhas type `?m.12429.1 q` which does not have the necessary form.\n@@DONE 2\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_Prelims5D": {
+"sha": "de197447c3a3487c1500ceda4c7c7b151bf49fe46f04fb6628f494b14fdeb047",
+"ok": true,
+"n": 1,
+"sec": 32,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_Prelims5D.lean:677:62: error: Type mismatch\n  Eq.symm he ▸ isCompact_Icc\nhas type\n  IsCompact ((@Subtype.val ℝ fun t ↦ 0 ≤ t) '' I)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.596 fun x ↦ x ∈ ?m.594) '' ?m.599)\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_NonVacuity5D": {
+"sha": "3fce9e81e6380ffd24c8484806debc9eec4f93f24ed58e0a0fc6ee129af18660",
+"ok": true,
+"n": 1,
+"sec": 34,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_NonVacuity5D.lean:110:51: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  hp\nhas type `?m.668.1 x✝` which does not have the necessary form.\n@@DONE 1\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step3_A7_AnnularWhitneyMove5D": {
+"sha": "9cda60277aa0319417f46566eff82ec114bc287b3757cd5113a2dd845b98fcd1",
+"ok": true,
+"n": 3,
+"sec": 123,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_AnnularWhitneyMove5D.lean:292:52: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.909.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_AnnularWhitneyMove5D.lean:1477:75: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.1493.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step3_A7_AnnularWhitneyMove5D.lean:1541:59: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.2472.1 x✝` which does not have the necessary form.\n@@DONE 3\n"
+},
+"Submission.P4D.Poincare4DModern.Outer.BKKPR20_Step1_BoundedSpreadExtAndFlow5D": {
+"sha": "c04865ec808e8a20c967ead79570d17feb567175fdbfeadb46236a7374399ee3",
+"ok": true,
+"n": 6,
+"sec": 1270,
+"log": "@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:5787:42: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.2840.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:7535:42: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression\n  h\nhas type `?m.1544.1 x✝` which does not have the necessary form.\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:8040:64: error: Type mismatch\n  Eq.symm himg ▸ hK_X\nhas type\n  IsCompact ((@Subtype.val X fun x ↦ F x = a) '' K_M)\nbut is expected to have type\n  IsCompact ((@Subtype.val ?m.6423 fun x ↦ x ∈ ?m.6421) '' ?m.6426)\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:8076:10: error: Type mismatch\n  IsInducing.continuousAt_iff IsInducing.subtypeVal\nhas type\n  ContinuousAt ?m.7059 ?m.7064 ↔ ContinuousAt (Subtype.val ∘ ?m.7059) ?m.7064\nbut is expected to have type\n  ContinuousAt (fun w ↦ (collarLoTo w).1) w₀ ↔ ContinuousAt (fun w ↦ ↑(collarLoTo w).1) w₀\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:7691:8: error: (kernel) deterministic timeout\n@@ERR\nSubmission/P4D/Poincare4DModern/Outer/BKKPR20_Step1_BoundedSpreadExtAndFlow5D.lean:8566:8: error: (kernel) unknown constant 'Poincare4DModern.Outer.BoundedSpreadAssembly.exists_lower2HandleLayer_of_morse2Trajectories_5d'\n@@DONE 6\n"
 }
 }
