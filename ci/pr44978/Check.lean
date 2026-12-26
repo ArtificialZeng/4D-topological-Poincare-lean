@@ -30,8 +30,18 @@ end
 
 #print axioms AntilipschitzWith.weaken
 #print axioms AntilipschitzWith.of_nnNorm_sub_lt
-#print axioms AntilipschitzWith.exists_eventually_nhds
+#print axioms AntilipschitzWith.eventually_nhds
 #print axioms IsCompact.exists_antilipschitzWith
 #print axioms IsCompact.exists_antilipschitzWith_of_norm_sub_lt
 #print axioms old1
 #print axioms old2
+
+/-- With `K' < K` the statement is false: take the identity of `ℝ`, `K = 1`, `K' = 1 / 2`. -/
+theorem wrong_direction : ¬ ∀ (f : ℝ →L[ℝ] ℝ) (K K' : ℝ≥0), K' < K → AntilipschitzWith K f →
+    ∀ᶠ g : ℝ →L[ℝ] ℝ in 𝓝 f, AntilipschitzWith K' g := by
+  intro h
+  have h1 := (h (ContinuousLinearMap.id ℝ ℝ) 1 (1 / 2) (by norm_num)
+    (by simpa using AntilipschitzWith.id)).self_of_nhds.le_mul_dist 1 0
+  norm_num at h1
+
+#print axioms wrong_direction
