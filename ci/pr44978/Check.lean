@@ -28,7 +28,7 @@ theorem old1 [FiniteDimensional 𝕜 E] {s : Set X} (hs : IsCompact s)
 end
 
 
-#print axioms AntilipschitzWith.weaken
+#print axioms AntilipschitzWith.mono
 #print axioms AntilipschitzWith.of_nnNorm_sub_lt
 #print axioms AntilipschitzWith.eventually_nhds
 #print axioms IsCompact.exists_antilipschitzWith
@@ -45,3 +45,9 @@ theorem wrong_direction : ¬ ∀ (f : ℝ →L[ℝ] ℝ) (K K' : ℝ≥0), K' < 
   norm_num at h1
 
 #print axioms wrong_direction
+
+/-- The `gcongr` tag works. -/
+example {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β] {K K' : ℝ≥0} {f : α → β}
+    (h : K ≤ K') (hf : AntilipschitzWith K f) : AntilipschitzWith K' f := by
+  revert hf
+  gcongr
